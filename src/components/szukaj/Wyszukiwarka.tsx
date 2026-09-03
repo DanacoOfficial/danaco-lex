@@ -71,6 +71,16 @@ export default function Wyszukiwarka({ pytanieStartowe = "" }: { pytanieStartowe
         } else {
           const nowy = tresc.wynik as WynikSzukania;
           ustawWynik(nowy);
+          // Zapytanie trafia do adresu, żeby wynik dało się odesłać i wrócić
+          // do niego z historii przeglądarki. Bez tego każde odświeżenie
+          // kasowało kilkuminutową pracę.
+          try {
+            const adres = new URL(window.location.href);
+            adres.searchParams.set("q", pytanie);
+            window.history.replaceState(null, "", adres.toString());
+          } catch {
+            // Adres bez parametru jest niedogodnością, nie awarią.
+          }
           ustawSciezke((s) => [
             ...s,
             {
