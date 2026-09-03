@@ -35,7 +35,7 @@ export default function StronaDlaKogos({
       <h2>Co daje Danaco LEX</h2>
       <div style={{ display: "grid", gap: "1rem", margin: "1.5rem 0 2.5rem" }}>
         {korzysci.map((k) => (
-          <div key={k.tytul} className="karta" style={{ padding: "1.125rem 1.375rem" }}>
+          <div key={k.tytul} className="lx-karta" style={{ padding: "1.125rem 1.375rem" }}>
             <h3 style={{ fontSize: "1.0625rem", marginTop: 0, marginBottom: "0.375rem" }}>
               {k.tytul}
             </h3>
@@ -52,7 +52,7 @@ export default function StronaDlaKogos({
           <li key={z.pytanie}>
             <Link
               href={`/szukaj?q=${encodeURIComponent(z.pytanie)}`}
-              className="karta"
+              className="lx-karta"
               style={{
                 display: "block",
                 padding: "0.75rem 1rem",

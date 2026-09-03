@@ -20,7 +20,7 @@ export default function Strona() {
       aktualizacja={STAN_BAZY.data}
     >
       <div
-        className="karta"
+        className="lx-karta"
         style={{
           padding: "1.375rem 1.625rem",
           borderLeft: "3px solid var(--color-warning)",

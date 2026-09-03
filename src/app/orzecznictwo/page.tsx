@@ -35,7 +35,7 @@ export default function Strona() {
         }}
       >
         {GALEZIE.map((g) => (
-          <div key={g.nazwa} className="karta" style={{ padding: "1.375rem" }}>
+          <div key={g.nazwa} className="lx-karta" style={{ padding: "1.375rem" }}>
             <h3 style={{ fontSize: "1.125rem", marginTop: 0, marginBottom: "0.375rem" }}>
               {g.nazwa}
             </h3>

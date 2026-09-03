@@ -35,7 +35,7 @@ export default function Strona() {
         }}
       >
         {KODEKSY_STRONY.map((k) => (
-          <div key={k.skrot} className="karta" style={{ padding: "1.375rem" }}>
+          <div key={k.skrot} className="lx-karta" style={{ padding: "1.375rem" }}>
             <p
               style={{
                 margin: "0 0 0.375rem",

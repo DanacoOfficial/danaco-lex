@@ -63,7 +63,7 @@ export default function Strona() {
           <Link
             key={d.href}
             href={d.href}
-            className="karta"
+            className="lx-karta"
             style={{ padding: "1.125rem 1.375rem", textDecoration: "none", color: "inherit" }}
           >
             <h3

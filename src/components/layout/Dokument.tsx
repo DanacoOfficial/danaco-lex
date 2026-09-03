@@ -21,7 +21,7 @@ export default function Dokument({
   spis?: { id: string; nazwa: string }[];
 }) {
   return (
-    <article className="kontener" style={{ paddingBlock: "3rem 2rem" }}>
+    <article className="lx-pojemnik lx-pojemnik--waski" style={{ paddingBlock: "3rem 2rem" }}>
       <header style={{ marginBottom: "2.5rem", maxWidth: "72ch" }}>
         {nadtytul && (
           <p
@@ -57,7 +57,7 @@ export default function Dokument({
       {spis && spis.length > 0 && (
         <nav
           aria-label="Spis treści"
-          className="karta"
+          className="lx-karta"
           style={{ padding: "1.125rem 1.375rem", marginBottom: "2.5rem", maxWidth: "72ch" }}
         >
           <p

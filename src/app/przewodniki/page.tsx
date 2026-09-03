@@ -65,7 +65,7 @@ export default function Strona() {
       <h2 id="pary">Cztery pary: gorzej i lepiej</h2>
       <div style={{ display: "grid", gap: "1rem", margin: "1.5rem 0 2.5rem" }}>
         {PARY.map((p) => (
-          <div key={p.zle} className="karta" style={{ padding: "1.125rem 1.375rem" }}>
+          <div key={p.zle} className="lx-karta" style={{ padding: "1.125rem 1.375rem" }}>
             <p
               style={{
                 margin: "0 0 0.5rem",

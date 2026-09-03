@@ -203,3 +203,28 @@ a:hover { color: var(--color-text-link-hover); text-decoration: underline; }
     scroll-behavior: auto !important;
   }
 }
+
+/* ============================================================
+   Widok wyszukiwarki i elementy źródeł — klasy używane przez
+   komponenty React (Wyszukiwarka, KartaZrodla, Odpowiedz…).
+   Uzupełniają warstwę .lx-* nazwami, których używa kod strony.
+   ============================================================ */
+.uklad-szukania { display: grid; grid-template-columns: 236px minmax(0,1fr) 300px; gap: 2rem; align-items: start; }
+@media (max-width:1200px){ .uklad-szukania{ grid-template-columns: 236px minmax(0,1fr); } .kolumna-prawa{ grid-column:1/-1; } }
+@media (max-width:900px){ .uklad-szukania{ grid-template-columns: minmax(0,1fr); gap:1.5rem; } .kolumna-lewa{ display:none; } .kolumna-lewa.otwarta{ display:block; } }
+
+.kotwica { display:inline-flex; align-items:center; gap:.25rem; margin-left:.375rem; padding:.0625rem .4375rem;
+  font-family:var(--font-legal); font-size:.75rem; line-height:1.4; white-space:nowrap; color:var(--color-kotwica);
+  background:var(--color-kotwica-bg); border-radius:.375rem; border:1px solid transparent; cursor:pointer;
+  transition:color var(--duration-fast) var(--easing-default), border-color var(--duration-fast) var(--easing-default); }
+.kotwica:hover { color:var(--color-kotwica-hover); border-color:var(--color-kotwica); text-decoration:none; }
+
+.stan { display:inline-flex; align-items:center; gap:.375rem; padding:.125rem .5rem; font-size:.75rem; font-weight:600; letter-spacing:.01em; border-radius:.375rem; }
+.stan-obowiazujacy { color:var(--color-stan-obowiazujacy); background:var(--color-stan-obowiazujacy-bg); }
+.stan-uchylony { color:var(--color-stan-uchylony); background:var(--color-stan-uchylony-bg); }
+.stan-przyszly { color:var(--color-stan-przyszly); background:var(--color-stan-przyszly-bg); }
+.stan-archiwalny { color:var(--color-stan-archiwalny); background:var(--color-stan-archiwalny-bg); }
+
+.tekst-aktu { font-family:var(--font-legal); font-size:.9375rem; line-height:1.75; color:var(--color-text-primary); }
+.miara-odpowiedz { max-width:var(--measure-odpowiedz); }
+.miara-akt { max-width:var(--measure-akt); }

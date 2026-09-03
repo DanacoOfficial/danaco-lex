@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function NieZnaleziono() {
   return (
     <div
-      className="kontener-waski"
+      className="lx-pojemnik lx-pojemnik--waski"
       style={{ paddingBlock: "5rem 6rem", textAlign: "center" }}
     >
       <p

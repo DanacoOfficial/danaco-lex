@@ -13,7 +13,7 @@ export default function PokrycieZrodlami({ wynik }: { wynik: WynikSzukania }) {
 
   return (
     <div
-      className="karta"
+      className="lx-karta"
       style={{ padding: "0.875rem 1rem", display: "grid", gap: "0.625rem" }}
     >
       <p

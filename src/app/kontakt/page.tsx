@@ -49,7 +49,7 @@ export default function Strona() {
     >
       <div style={{ display: "grid", gap: "1rem", margin: "1.5rem 0 2.5rem" }}>
         {SPRAWY.map((s) => (
-          <div key={s.tytul} className="karta" style={{ padding: "1.125rem 1.375rem" }}>
+          <div key={s.tytul} className="lx-karta" style={{ padding: "1.125rem 1.375rem" }}>
             <h3 style={{ fontSize: "1.0625rem", marginTop: 0, marginBottom: "0.375rem" }}>
               {s.tytul}
             </h3>

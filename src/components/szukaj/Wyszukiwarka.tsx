@@ -112,7 +112,7 @@ export default function Wyszukiwarka({ pytanieStartowe = "" }: { pytanieStartowe
   );
 
   return (
-    <div className="kontener" style={{ paddingBlock: "2rem 4rem" }}>
+    <div className="lx-pojemnik" style={{ paddingBlock: "2rem 4rem" }}>
       {/* Każda strona musi mieć nagłówek pierwszego stopnia — czytnik ekranu
           zaczyna od niego, a bez niego widok wyszukiwarki był bezimienny. */}
       <h1
@@ -153,7 +153,7 @@ export default function Wyszukiwarka({ pytanieStartowe = "" }: { pytanieStartowe
       </div>
 
       {pracuje && (
-        <div className="karta" style={{ padding: "2rem", textAlign: "center" }}>
+        <div className="lx-karta" style={{ padding: "2rem", textAlign: "center" }}>
           <p
             aria-live="polite"
             style={{ margin: 0, fontSize: "1rem", color: "var(--color-text-primary)" }}
@@ -176,7 +176,7 @@ export default function Wyszukiwarka({ pytanieStartowe = "" }: { pytanieStartowe
       {blad && !pracuje && (
         <div
           role="alert"
-          className="karta"
+          className="lx-karta"
           style={{
             padding: "1.25rem 1.5rem",
             borderColor: "var(--color-error)",
@@ -191,7 +191,7 @@ export default function Wyszukiwarka({ pytanieStartowe = "" }: { pytanieStartowe
         <div className="uklad-szukania">
           <aside className="kolumna-lewa" style={{ display: "grid", gap: "1rem" }}>
             {sciezka.length > 1 && (
-              <div className="karta" style={{ padding: "1rem", display: "grid", gap: "0.625rem" }}>
+              <div className="lx-karta" style={{ padding: "1rem", display: "grid", gap: "0.625rem" }}>
                 <p
                   style={{
                     margin: 0,
@@ -223,7 +223,7 @@ export default function Wyszukiwarka({ pytanieStartowe = "" }: { pytanieStartowe
               </div>
             )}
 
-            <div className="karta" style={{ padding: "1rem", display: "grid", gap: "0.75rem" }}>
+            <div className="lx-karta" style={{ padding: "1rem", display: "grid", gap: "0.75rem" }}>
               <p
                 style={{
                   margin: 0,
@@ -331,7 +331,7 @@ export default function Wyszukiwarka({ pytanieStartowe = "" }: { pytanieStartowe
             <PokrycieZrodlami wynik={wynik} />
 
             {wskazana && (
-              <div className="karta" style={{ padding: "0.875rem 1rem" }}>
+              <div className="lx-karta" style={{ padding: "0.875rem 1rem" }}>
                 <p
                   style={{
                     margin: "0 0 0.375rem",
@@ -357,7 +357,7 @@ export default function Wyszukiwarka({ pytanieStartowe = "" }: { pytanieStartowe
               </div>
             )}
 
-            <div className="karta" style={{ padding: "0.875rem 1rem" }}>
+            <div className="lx-karta" style={{ padding: "0.875rem 1rem" }}>
               <p
                 style={{
                   margin: "0 0 0.5rem",
@@ -386,7 +386,7 @@ export default function Wyszukiwarka({ pytanieStartowe = "" }: { pytanieStartowe
             </div>
 
             {wynik._meta && (
-              <div className="karta" style={{ padding: "0.875rem 1rem" }}>
+              <div className="lx-karta" style={{ padding: "0.875rem 1rem" }}>
                 <p
                   style={{
                     margin: "0 0 0.5rem",

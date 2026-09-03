@@ -17,7 +17,7 @@ export const revalidate = 0;
 function Wiersz({ nazwa, sprawny, opis }: { nazwa: string; sprawny: boolean; opis: string }) {
   return (
     <div
-      className="karta"
+      className="lx-karta"
       style={{
         padding: "1rem 1.25rem",
         display: "flex",
@@ -76,7 +76,7 @@ export default async function Strona() {
 
       {karencja > 0 && (
         <div
-          className="karta"
+          className="lx-karta"
           style={{
             padding: "1rem 1.25rem",
             borderColor: "var(--color-warning)",

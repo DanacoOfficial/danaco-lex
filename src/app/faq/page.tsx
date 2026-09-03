@@ -43,7 +43,7 @@ export default function Strona() {
             <h2 id={g.grupa.toLowerCase().replace(/\s+/g, "-")}>{g.grupa}</h2>
             <div style={{ display: "grid", gap: "0.75rem", marginBottom: "1rem" }}>
               {g.pytania.map((q) => (
-                <details key={q.p} className="karta" style={{ padding: "1rem 1.25rem" }}>
+                <details key={q.p} className="lx-karta" style={{ padding: "1rem 1.25rem" }}>
                   <summary
                     style={{
                       cursor: "pointer",

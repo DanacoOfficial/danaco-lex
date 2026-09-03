@@ -18,7 +18,7 @@ function Etykieta({ tekst }: { tekst: string }) {
 
 export function KartaPrzepisu({ przepis, id }: { przepis: Przepis; id?: string }) {
   return (
-    <article id={id} className="karta" style={{ padding: "1.125rem 1.25rem" }}>
+    <article id={id} className="lx-karta" style={{ padding: "1.125rem 1.25rem" }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: "0.625rem", flexWrap: "wrap" }}>
         <Etykieta tekst="Przepis" />
         <h3
@@ -70,7 +70,7 @@ export function KartaPrzepisu({ przepis, id }: { przepis: Przepis; id?: string }
 
 export function KartaOrzeczenia({ orzeczenie, id }: { orzeczenie: Orzeczenie; id?: string }) {
   return (
-    <article id={id} className="karta" style={{ padding: "1.125rem 1.25rem" }}>
+    <article id={id} className="lx-karta" style={{ padding: "1.125rem 1.25rem" }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: "0.625rem", flexWrap: "wrap" }}>
         <Etykieta tekst="Orzeczenie" />
         <h3

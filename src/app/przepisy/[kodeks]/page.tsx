@@ -41,7 +41,7 @@ export default async function Strona({ params }: { params: Promise<{ kodeks: str
       aktualizacja={STAN_BAZY.data}
     >
       <div
-        className="karta"
+        className="lx-karta"
         style={{ padding: "0.875rem 1.125rem", marginBottom: "2rem", display: "inline-block" }}
       >
         <span style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)" }}>Publikator: </span>
@@ -76,7 +76,7 @@ export default async function Strona({ params }: { params: Promise<{ kodeks: str
           <Link
             key={p.jednostka}
             href={`/szukaj?q=${encodeURIComponent(`${p.jednostka} ${k.skrot}`)}`}
-            className="karta"
+            className="lx-karta"
             style={{ padding: "1rem 1.25rem", textDecoration: "none", color: "inherit", display: "block" }}
           >
             <div style={{ display: "flex", alignItems: "baseline", gap: "0.625rem", flexWrap: "wrap" }}>
@@ -109,7 +109,7 @@ export default async function Strona({ params }: { params: Promise<{ kodeks: str
           <li key={p}>
             <Link
               href={`/szukaj?q=${encodeURIComponent(p)}`}
-              className="karta"
+              className="lx-karta"
               style={{
                 display: "block",
                 padding: "0.75rem 1rem",

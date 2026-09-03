@@ -55,7 +55,7 @@ export default async function Strona({ params }: { params: Promise<{ slug: strin
       </ul>
 
       <div
-        className="karta"
+        className="lx-karta"
         style={{
           padding: "1rem 1.25rem",
           borderLeft: "3px solid var(--color-warning)",
@@ -76,7 +76,7 @@ export default async function Strona({ params }: { params: Promise<{ slug: strin
           <li key={p}>
             <Link
               href={`/szukaj?q=${encodeURIComponent(p)}`}
-              className="karta"
+              className="lx-karta"
               style={{
                 display: "block",
                 padding: "0.75rem 1rem",

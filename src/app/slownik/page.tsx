@@ -28,7 +28,7 @@ export default function Strona() {
           <h2 id={g.toLowerCase().replace(/\s+/g, "-")}>{g}</h2>
           <dl style={{ margin: "1.25rem 0 2rem", display: "grid", gap: "1rem" }}>
             {SLOWNIK.filter((h) => h.grupa === g).map((h) => (
-              <div key={h.termin} className="karta" style={{ padding: "1rem 1.25rem" }}>
+              <div key={h.termin} className="lx-karta" style={{ padding: "1rem 1.25rem" }}>
                 <dt
                   style={{
                     fontWeight: 600,

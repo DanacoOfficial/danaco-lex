@@ -30,7 +30,7 @@ export default function Strona() {
               <Link
                 key={z.slug}
                 href={`/zagadnienia/${z.slug}`}
-                className="karta"
+                className="lx-karta"
                 style={{ padding: "1rem 1.25rem", textDecoration: "none", color: "inherit", display: "block" }}
               >
                 <h3

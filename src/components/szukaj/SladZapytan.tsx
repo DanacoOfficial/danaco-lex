@@ -9,7 +9,7 @@ export default function SladZapytan({ zapytania }: { zapytania: Zapytanie[] }) {
   if (!zapytania?.length) return null;
 
   return (
-    <details className="karta" style={{ padding: "0.875rem 1rem" }}>
+    <details className="lx-karta" style={{ padding: "0.875rem 1rem" }}>
       <summary
         style={{
           cursor: "pointer",
