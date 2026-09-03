@@ -178,7 +178,16 @@ export default function Wyszukiwarka({ pytanieStartowe = "" }: { pytanieStartowe
       )}
 
       {wynik && !pracuje && (
-        <div className="uklad-szukania">
+        <div className="lx-powloka" style={{ marginBottom: "1rem" }}>
+          <div className="lx-pasek">
+            <span className="lx-pasek__znak">
+              <span className="lx-pasek__znak-a">Danaco</span>{" "}
+              <span className="lx-pasek__znak-b">LEX</span>
+            </span>
+            <span className="lx-omniboks">{pytanieWyniku}</span>
+            <span className="lx-zeton-daty">stan na {dataOdniesienia.current}</span>
+          </div>
+          <div className="uklad-szukania" style={{ padding: "1.5rem" }}>
           <aside className="kolumna-lewa" style={{ display: "grid", gap: "1rem" }}>
             {sciezka.length > 1 && (
               <div className="lx-karta" style={{ padding: "1rem", display: "grid", gap: "0.625rem" }}>
@@ -397,6 +406,7 @@ export default function Wyszukiwarka({ pytanieStartowe = "" }: { pytanieStartowe
               </div>
             )}
           </aside>
+          </div>
         </div>
       )}
     </div>
