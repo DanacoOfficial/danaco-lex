@@ -115,23 +115,13 @@ export default function Wyszukiwarka({ pytanieStartowe = "" }: { pytanieStartowe
     <div className="lx-pojemnik" style={{ paddingBlock: "2rem 4rem" }}>
       {/* Każda strona musi mieć nagłówek pierwszego stopnia — czytnik ekranu
           zaczyna od niego, a bez niego widok wyszukiwarki był bezimienny. */}
-      <h1
-        style={{
-          fontSize: "clamp(1.5rem, 3vw, 2rem)",
-          marginBottom: "0.5rem",
-        }}
-      >
-        Wyszukiwarka bazy prawa
+      <p className="sekcja__nad" style={{ marginBottom: ".5rem" }}>Wyszukiwarka</p>
+      <h1 className="lx-naglowek" style={{ marginBottom: ".625rem" }}>
+        Napisz, czego szukasz — resztę zrobi baza
       </h1>
-      <p
-        style={{
-          margin: "0 0 1.5rem",
-          maxWidth: "62ch",
-          color: "var(--color-text-secondary)",
-        }}
-      >
-        Napisz zwykłym zdaniem, czego szukasz. Zapytania ułoży i wykona za Ciebie
-        wyszukiwarka — zobaczysz jakie.
+      <p className="lx-tresc" style={{ margin: "0 0 1.75rem", maxWidth: "62ch" }}>
+        Zwykłe zdanie wystarczy. Wyszukiwarka ułoży zapytania, wykona je w bazie
+        i pokaże jakie — każda odpowiedź ze wskazaniem źródła.
       </p>
 
       <div style={{ marginBottom: "2rem" }}>
@@ -168,7 +158,7 @@ export default function Wyszukiwarka({ pytanieStartowe = "" }: { pytanieStartowe
             }}
           >
             Wyszukiwarka układa i wykonuje zapytania za Ciebie. Zwykle trwa to od
-            kilkudziesięciu sekund do dwóch minut — baza liczy ponad trzy miliony orzeczeń.
+            minuty do trzech minut — baza liczy ponad trzy miliony orzeczeń.
           </p>
         </div>
       )}
@@ -307,16 +297,15 @@ export default function Wyszukiwarka({ pytanieStartowe = "" }: { pytanieStartowe
                         );
                         window.scrollTo({ top: 0, behavior: "smooth" });
                       }}
+                      className="lx-karta"
                       style={{
                         textAlign: "left",
-                        background: "var(--color-bg-surface)",
-                        border: "1px solid var(--color-border-default)",
-                        borderRadius: "var(--radius-input)",
                         padding: "0.75rem 1rem",
                         fontSize: "0.9375rem",
                         color: "var(--color-text-primary)",
                         cursor: "pointer",
                         fontFamily: "var(--font-ui)",
+                        width: "100%",
                       }}
                     >
                       {d}
