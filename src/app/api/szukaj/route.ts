@@ -5,6 +5,9 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const LIMIT_ZNAKOW = 500;
+// Kontekst poprzedniego kroku — na tyle duzy, zeby zmiescic wczesniejsze
+// zapytanie i kotwice, na tyle maly, zeby nie wydluzal biegu modelu.
+const LIMIT_KONTEKSTU = 1200;
 
 // Prosty licznik na adres — wyszukiwanie kosztuje bieg modelu i zapytania
 // do bazy, więc nie może być darmowe w nieskończoność dla jednego klienta.
@@ -51,7 +54,8 @@ export async function POST(zadanie: Request) {
     return NextResponse.json({ blad: "Puste pytanie." }, { status: 400 });
   }
 
-  const odp = await szukaj(pytanie, tresc.zakres || "wszystko", tresc.kontekst);
+  const kontekst = (tresc.kontekst || "").trim().slice(0, LIMIT_KONTEKSTU);
+  const odp = await szukaj(pytanie, tresc.zakres || "wszystko", kontekst || undefined);
 
   if (!odp.ok) {
     // Kod silnika zostaje po stronie serwera; użytkownik dostaje zdanie.

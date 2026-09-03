@@ -29,6 +29,10 @@ export default function Wyszukiwarka({ pytanieStartowe = "" }: { pytanieStartowe
   const [blad, ustawBlad] = useState("");
   const [etap, ustawEtap] = useState(0);
   const [wskazana, ustawWskazana] = useState("");
+  // Ścieżka wyszukiwania w tej sesji. Kolejny krok dostaje streszczenie
+  // poprzedniego, żeby model nie zaczynał od zera — bez tego „Co dalej"
+  // gubi wątek i potrafi wrócić do punktu wyjścia.
+  const [sciezka, ustawSciezke] = useState<{ pytanie: string; kotwice: string[] }[]>([]);
   const dataOdniesienia = useRef(dzisiaj());
 
   // Widok stanu pracy: wyszukiwanie trwa kilkadziesiąt sekund, bo model
@@ -44,7 +48,7 @@ export default function Wyszukiwarka({ pytanieStartowe = "" }: { pytanieStartowe
   }, [pracuje]);
 
   const wykonaj = useCallback(
-    async (pytanie: string, wybranyZakres: string) => {
+    async (pytanie: string, wybranyZakres: string, kontekst?: string) => {
       ustawPracuje(true);
       ustawBlad("");
       ustawWynik(null);
@@ -53,13 +57,24 @@ export default function Wyszukiwarka({ pytanieStartowe = "" }: { pytanieStartowe
         const odp = await fetch("/api/szukaj", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ pytanie, zakres: wybranyZakres }),
+          body: JSON.stringify({ pytanie, zakres: wybranyZakres, kontekst }),
         });
         const tresc = await odp.json();
         if (!odp.ok) {
           ustawBlad(tresc.blad || "Wyszukiwanie się nie powiodło.");
         } else {
-          ustawWynik(tresc.wynik as WynikSzukania);
+          const nowy = tresc.wynik as WynikSzukania;
+          ustawWynik(nowy);
+          ustawSciezke((s) => [
+            ...s,
+            {
+              pytanie,
+              kotwice: (nowy.odpowiedz || [])
+                .map((z) => z.kotwica)
+                .filter((k) => (k || "").trim().length > 0)
+                .slice(0, 6),
+            },
+          ]);
         }
       } catch {
         ustawBlad("Nie udało się połączyć z wyszukiwarką. Spróbuj ponownie.");
@@ -86,7 +101,12 @@ export default function Wyszukiwarka({ pytanieStartowe = "" }: { pytanieStartowe
         <PoleZapytania
           wartosc={wpis}
           naZmiane={ustawWpis}
-          naWyslanie={wykonaj}
+          naWyslanie={(pytanie, wybranyZakres) => {
+            // Wpis z klawiatury zaczyna nowy wątek; ścieżka poprzedniego
+            // wyszukiwania nie ma wtedy związku z pytaniem.
+            ustawSciezke([]);
+            void wykonaj(pytanie, wybranyZakres);
+          }}
           zakres={zakres}
           naZmianeZakresu={ustawZakres}
           pracuje={pracuje}
@@ -132,7 +152,40 @@ export default function Wyszukiwarka({ pytanieStartowe = "" }: { pytanieStartowe
 
       {wynik && !pracuje && (
         <div className="uklad-szukania">
-          <aside className="kolumna-lewa">
+          <aside className="kolumna-lewa" style={{ display: "grid", gap: "1rem" }}>
+            {sciezka.length > 1 && (
+              <div className="karta" style={{ padding: "1rem", display: "grid", gap: "0.625rem" }}>
+                <p
+                  style={{
+                    margin: 0,
+                    fontSize: "0.6875rem",
+                    fontWeight: 700,
+                    letterSpacing: "0.07em",
+                    textTransform: "uppercase",
+                    color: "var(--color-text-muted)",
+                  }}
+                >
+                  Ścieżka wyszukiwania
+                </p>
+                <ol style={{ margin: 0, paddingLeft: "1.125rem", display: "grid", gap: "0.4375rem" }}>
+                  {sciezka.map((k, i) => (
+                    <li
+                      key={i}
+                      style={{
+                        fontSize: "0.8125rem",
+                        color:
+                          i === sciezka.length - 1
+                            ? "var(--color-text-primary)"
+                            : "var(--color-text-muted)",
+                      }}
+                    >
+                      {k.pytanie.length > 58 ? k.pytanie.slice(0, 58) + "…" : k.pytanie}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
+
             <div className="karta" style={{ padding: "1rem", display: "grid", gap: "0.75rem" }}>
               <p
                 style={{
@@ -205,7 +258,16 @@ export default function Wyszukiwarka({ pytanieStartowe = "" }: { pytanieStartowe
                       type="button"
                       onClick={() => {
                         ustawWpis(d);
-                        void wykonaj(d, zakres);
+                        void wykonaj(
+                          d,
+                          zakres,
+                          `Poprzednie pytanie: ${pytanieWyniku}\nŹródła, które już podano: ${
+                            (wynik.odpowiedz || [])
+                              .map((z) => z.kotwica)
+                              .filter(Boolean)
+                              .join(", ") || "brak"
+                          }\nNie powtarzaj tego samego materiału — pogłęb wątek.`,
+                        );
                         window.scrollTo({ top: 0, behavior: "smooth" });
                       }}
                       style={{
