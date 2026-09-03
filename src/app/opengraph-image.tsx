@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { STAN_BAZY, liczba } from "@/data/baza";
+import { tokeny } from "@/data/tokeny";
 
 export const alt = "Danaco LEX — baza polskiego prawa z wyszukiwarką, która szuka za Ciebie";
 export const size = { width: 1200, height: 630 };
@@ -11,6 +12,9 @@ export const contentType = "image/png";
  * z innego formatu złamałoby pole ochronne znaku.
  */
 export default function Obraz() {
+  // Satori sklada obraz poza przegladarka i nie rozwiazuje zmiennych CSS,
+  // wiec wartosci biora sie tu wprost z wygenerowanego zrodla tokenow.
+  const k = tokeny.kolor;
   return new ImageResponse(
     (
       <div
@@ -20,7 +24,7 @@ export default function Obraz() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#0C1F14",
+          background: k.bgHero,
           padding: "72px 80px",
           fontFamily: "sans-serif",
         }}
@@ -31,31 +35,31 @@ export default function Obraz() {
               width: 64,
               height: 64,
               borderRadius: 14,
-              border: "3px solid #AE8A38",
+              border: `3px solid ${k.brandGold}`,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              color: "#AE8A38",
+              color: k.brandGold,
               fontSize: 30,
               fontWeight: 700,
             }}
           >
             DL
           </div>
-          <div style={{ display: "flex", fontSize: 34, color: "#F3F1EB", fontWeight: 700 }}>
-            Danaco&nbsp;<span style={{ color: "#AE8A38" }}>LEX</span>
+          <div style={{ display: "flex", fontSize: 34, color: k.textLight, fontWeight: 700 }}>
+            Danaco&nbsp;<span style={{ color: k.brandGold }}>LEX</span>
           </div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
-          <div style={{ display: "flex", fontSize: 78, color: "#F3F1EB", fontWeight: 700, lineHeight: 1.05 }}>
+          <div style={{ display: "flex", fontSize: 78, color: k.textLight, fontWeight: 700, lineHeight: 1.05 }}>
             Nie musisz umieć szukać
           </div>
           <div
             style={{
               display: "flex",
               fontSize: 30,
-              color: "rgba(243,241,235,0.82)",
+              color: k.textLightSecondary,
               maxWidth: 900,
               lineHeight: 1.4,
             }}
@@ -69,7 +73,7 @@ export default function Obraz() {
           style={{
             display: "flex",
             gap: 56,
-            borderTop: "1px solid rgba(243,241,235,0.16)",
+            borderTop: `1px solid ${k.borderLight}`,
             paddingTop: 26,
           }}
         >
@@ -79,8 +83,8 @@ export default function Obraz() {
             [liczba(STAN_BAZY.akty), "aktów prawnych"],
           ].map(([n, opis]) => (
             <div key={opis} style={{ display: "flex", flexDirection: "column" }}>
-              <div style={{ fontSize: 38, color: "#AE8A38", fontWeight: 700 }}>{n}</div>
-              <div style={{ fontSize: 21, color: "rgba(243,241,235,0.55)" }}>{opis}</div>
+              <div style={{ fontSize: 38, color: k.brandGold, fontWeight: 700 }}>{n}</div>
+              <div style={{ fontSize: 21, color: k.textLightMuted }}>{opis}</div>
             </div>
           ))}
         </div>

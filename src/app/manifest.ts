@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { tokeny } from "@/data/tokeny";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -8,8 +9,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Baza polskiego prawa z wyszukiwarką, która układa i wykonuje zapytania za Ciebie.",
     start_url: "/",
     display: "standalone",
-    background_color: "#F3F1EB",
-    theme_color: "#0C1F14",
+    background_color: tokeny.kolor.bgPage,
+    theme_color: tokeny.kolor.bgHero,
     lang: "pl",
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },

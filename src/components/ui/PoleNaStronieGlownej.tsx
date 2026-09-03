@@ -93,7 +93,7 @@ export default function PoleNaStronieGlownej() {
             style={{
               fontSize: "0.8125rem",
               color: "var(--color-text-light-secondary)",
-              background: "rgba(243, 241, 235, 0.07)",
+              background: "var(--color-border-light)",
               border: "1px solid var(--color-border-light)",
               borderRadius: "999px",
               padding: "0.375rem 0.875rem",
