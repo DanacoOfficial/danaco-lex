@@ -68,7 +68,7 @@ export default function Strona() {
               <td>3. Silnik</td>
               <td>serwer zaplecza</td>
               <td>
-                Model dobiera frazy, wykonuje od dwóch do sześciu zapytań, czyta wyniki
+                Model dobiera frazy, wykonuje zwykle od czterech do siedmiu zapytań, czyta wyniki
                 i składa odpowiedź.
               </td>
             </tr>

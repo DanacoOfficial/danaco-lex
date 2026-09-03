@@ -65,6 +65,9 @@ export const KOMUNIKAT_BLEDU: Record<string, string> = {
   brak_sekretu: "Wyszukiwarka nie jest skonfigurowana na tym serwerze.",
 };
 
+/** Odczekanie przed powtórką — restart usługi silnika trwa kilka sekund. */
+const PRZERWA_MS = 4000;
+
 export async function szukaj(
   pytanie: string,
   zakres = "wszystko",
@@ -72,6 +75,21 @@ export async function szukaj(
 ): Promise<OdpowiedzSilnika> {
   if (!SEKRET) return { ok: false, kod: "brak_sekretu" };
 
+  const pierwsza = await jedenBieg(pytanie, zakres, kontekst);
+  // Zerwane połączenie to zwykle restart usługi silnika, nie awaria. Jedna
+  // powtórka po krótkiej przerwie przykrywa całe okno restartu; użytkownik
+  // czeka wtedy cztery sekundy dłużej zamiast dostać komunikat o błędzie.
+  // Przekroczenia czasu nie powtarzamy — bieg trwa i tak do trzech minut.
+  if (pierwsza.ok || pierwsza.kod !== "brak_polaczenia") return pierwsza;
+  await new Promise((r) => setTimeout(r, PRZERWA_MS));
+  return jedenBieg(pytanie, zakres, kontekst);
+}
+
+async function jedenBieg(
+  pytanie: string,
+  zakres: string,
+  kontekst?: string,
+): Promise<OdpowiedzSilnika> {
   const stoper = new AbortController();
   const budzik = setTimeout(() => stoper.abort(), LIMIT_MS);
   try {

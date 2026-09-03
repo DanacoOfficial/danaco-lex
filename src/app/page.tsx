@@ -15,7 +15,7 @@ const KROKI = [
     nr: "2",
     tytul: "Wyszukiwarka układa zapytania",
     tresc:
-      "Model rozpoznaje zagadnienie i sam dobiera frazy — zwykle od dwóch do sześciu. " +
+      "Model rozpoznaje zagadnienie i sam dobiera frazy — zwykle od czterech do siedmiu. " +
       "Pierwsze nietrafione przeformułowuje i szuka jeszcze raz, innym słownictwem.",
   },
   {

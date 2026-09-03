@@ -18,7 +18,7 @@ export const FAQ: { grupa: string; pytania: Pytanie[] }[] = [
       },
       {
         p: "Dlaczego wyszukiwanie trwa kilkadziesiąt sekund?",
-        o: "Bo to czas realnej pracy, nie opóźnienie sieci. System wykonuje od dwóch do sześciu zapytań w bazie liczącej ponad trzy miliony orzeczeń, pobiera brzmienie przepisów i składa odpowiedź ze wskazaniem źródeł.",
+        o: "Bo to czas realnej pracy, nie opóźnienie sieci. System wykonuje zwykle od czterech do siedmiu zapytań w bazie liczącej ponad trzy miliony orzeczeń, pobiera brzmienie przepisów i składa odpowiedź ze wskazaniem źródeł.",
       },
     ],
   },

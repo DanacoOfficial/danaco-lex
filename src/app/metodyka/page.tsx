@@ -92,7 +92,7 @@ export default function Strona() {
 
       <h2 id="trafnosc">Trafność i jej granice</h2>
       <p>
-        Wyszukiwarka dobiera zwykle od dwóch do sześciu zapytań na jedno pytanie
+        Wyszukiwarka dobiera zwykle od czterech do siedmiu zapytań na jedno pytanie
         użytkownika. Pierwsze nietrafione przeformułowuje i powtarza innym słownictwem.
         Nie oznacza to jednak, że przeszukała wszystko, co istotne.
       </p>

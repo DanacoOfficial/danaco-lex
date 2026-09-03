@@ -25,7 +25,7 @@ export default function Strona() {
         {
           tytul: "Zapytania układa system",
           tresc:
-            "Opisujesz zagadnienie zdaniem, jakim opisałbyś je wspólnikowi. Wyszukiwarka dobiera frazy, wykonuje od dwóch do sześciu zapytań i przeformułowuje te, które nie trafiły.",
+            "Opisujesz zagadnienie zdaniem, jakim opisałbyś je wspólnikowi. Wyszukiwarka dobiera frazy, wykonuje zwykle od czterech do siedmiu zapytań i przeformułowuje te, które nie trafiły.",
         },
         {
           tytul: "Widzisz, czego szukano",
