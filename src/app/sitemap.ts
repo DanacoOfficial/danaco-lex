@@ -1,0 +1,45 @@
+import type { MetadataRoute } from "next";
+import { STAN_BAZY } from "@/data/baza";
+
+const BAZA = "https://danaco-lex.pl";
+
+/** Data stanu, nie chwila żądania — inaczej lastmod zmienia się przy każdym
+ *  pobraniu mapy i traci znaczenie dla robota. */
+const ZMIANA = new Date(STAN_BAZY.data);
+
+const STRONY: { sciezka: string; waga: number; czestosc: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
+  { sciezka: "", waga: 1.0, czestosc: "daily" },
+  { sciezka: "/szukaj", waga: 0.95, czestosc: "daily" },
+  { sciezka: "/przepisy", waga: 0.9, czestosc: "weekly" },
+  { sciezka: "/orzecznictwo", waga: 0.9, czestosc: "weekly" },
+  { sciezka: "/komentarze", waga: 0.7, czestosc: "monthly" },
+  { sciezka: "/o-bazie", waga: 0.8, czestosc: "weekly" },
+  { sciezka: "/aktualnosc", waga: 0.7, czestosc: "weekly" },
+  { sciezka: "/jak-to-dziala", waga: 0.85, czestosc: "monthly" },
+  { sciezka: "/metodyka", waga: 0.75, czestosc: "monthly" },
+  { sciezka: "/granice", waga: 0.8, czestosc: "monthly" },
+  { sciezka: "/dokumentacja", waga: 0.75, czestosc: "monthly" },
+  { sciezka: "/dokumentacja/api", waga: 0.7, czestosc: "monthly" },
+  { sciezka: "/dla-kancelarii", waga: 0.7, czestosc: "monthly" },
+  { sciezka: "/dla-firm", waga: 0.7, czestosc: "monthly" },
+  { sciezka: "/dla-uczelni", waga: 0.7, czestosc: "monthly" },
+  { sciezka: "/faq", waga: 0.7, czestosc: "monthly" },
+  { sciezka: "/o-nas", waga: 0.6, czestosc: "monthly" },
+  { sciezka: "/kontakt", waga: 0.6, czestosc: "monthly" },
+  { sciezka: "/regulamin", waga: 0.4, czestosc: "yearly" },
+  { sciezka: "/polityka-prywatnosci", waga: 0.4, czestosc: "yearly" },
+  { sciezka: "/polityka-cookies", waga: 0.3, czestosc: "yearly" },
+  { sciezka: "/licencja", waga: 0.5, czestosc: "yearly" },
+  { sciezka: "/zastrzezenia", waga: 0.5, czestosc: "yearly" },
+  { sciezka: "/dostepnosc", waga: 0.4, czestosc: "yearly" },
+  { sciezka: "/mapa-strony", waga: 0.4, czestosc: "monthly" },
+];
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return STRONY.map((s) => ({
+    url: `${BAZA}${s.sciezka}`,
+    lastModified: ZMIANA,
+    changeFrequency: s.czestosc,
+    priority: s.waga,
+  }));
+}

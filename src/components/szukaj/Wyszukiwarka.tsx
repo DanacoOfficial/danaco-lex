@@ -1,0 +1,316 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { WynikSzukania } from "@/lib/silnik";
+import PoleZapytania from "./PoleZapytania";
+import OdpowiedzZrodlowa from "./OdpowiedzZrodlowa";
+import PokrycieZrodlami from "./PokrycieZrodlami";
+import SladZapytan from "./SladZapytan";
+import { KartaPrzepisu, KartaOrzeczenia } from "./KartaZrodla";
+
+const ETAPY = [
+  "Czytam pytanie i dobieram frazy…",
+  "Przeszukuję przepisy…",
+  "Przeszukuję orzecznictwo…",
+  "Pobieram brzmienie przepisów…",
+  "Składam odpowiedź ze wskazaniem źródeł…",
+];
+
+function dzisiaj(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
+export default function Wyszukiwarka({ pytanieStartowe = "" }: { pytanieStartowe?: string }) {
+  const [wpis, ustawWpis] = useState(pytanieStartowe);
+  const [zakres, ustawZakres] = useState("wszystko");
+  const [pracuje, ustawPracuje] = useState(false);
+  const [wynik, ustawWynik] = useState<WynikSzukania | null>(null);
+  const [pytanieWyniku, ustawPytanieWyniku] = useState("");
+  const [blad, ustawBlad] = useState("");
+  const [etap, ustawEtap] = useState(0);
+  const [wskazana, ustawWskazana] = useState("");
+  const dataOdniesienia = useRef(dzisiaj());
+
+  // Widok stanu pracy: wyszukiwanie trwa kilkadziesiąt sekund, bo model
+  // realnie wykonuje kilka zapytań w bazie. Milczący spinner przez minutę
+  // czyta się jak awaria — dlatego etapy lecą po kolei.
+  useEffect(() => {
+    if (!pracuje) return;
+    ustawEtap(0);
+    const zegar = setInterval(() => {
+      ustawEtap((e) => (e + 1 < ETAPY.length ? e + 1 : e));
+    }, 12_000);
+    return () => clearInterval(zegar);
+  }, [pracuje]);
+
+  const wykonaj = useCallback(
+    async (pytanie: string, wybranyZakres: string) => {
+      ustawPracuje(true);
+      ustawBlad("");
+      ustawWynik(null);
+      ustawPytanieWyniku(pytanie);
+      try {
+        const odp = await fetch("/api/szukaj", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ pytanie, zakres: wybranyZakres }),
+        });
+        const tresc = await odp.json();
+        if (!odp.ok) {
+          ustawBlad(tresc.blad || "Wyszukiwanie się nie powiodło.");
+        } else {
+          ustawWynik(tresc.wynik as WynikSzukania);
+        }
+      } catch {
+        ustawBlad("Nie udało się połączyć z wyszukiwarką. Spróbuj ponownie.");
+      } finally {
+        ustawPracuje(false);
+      }
+    },
+    [],
+  );
+
+  useEffect(() => {
+    if (pytanieStartowe.trim()) void wykonaj(pytanieStartowe.trim(), "wszystko");
+    // Bieg wyłącznie na wejściu z parametru adresu.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const akty = Array.from(
+    new Set((wynik?.przepisy || []).map((p) => p.akt).filter(Boolean)),
+  );
+
+  return (
+    <div className="kontener" style={{ paddingBlock: "2rem 4rem" }}>
+      <div style={{ marginBottom: "2rem" }}>
+        <PoleZapytania
+          wartosc={wpis}
+          naZmiane={ustawWpis}
+          naWyslanie={wykonaj}
+          zakres={zakres}
+          naZmianeZakresu={ustawZakres}
+          pracuje={pracuje}
+          dataOdniesienia={dataOdniesienia.current}
+          autoFocus
+        />
+      </div>
+
+      {pracuje && (
+        <div className="karta" style={{ padding: "2rem", textAlign: "center" }}>
+          <p
+            aria-live="polite"
+            style={{ margin: 0, fontSize: "1rem", color: "var(--color-text-primary)" }}
+          >
+            {ETAPY[etap]}
+          </p>
+          <p
+            style={{
+              margin: "0.625rem 0 0",
+              fontSize: "0.875rem",
+              color: "var(--color-text-muted)",
+            }}
+          >
+            Wyszukiwarka układa i wykonuje zapytania za Ciebie. Zwykle trwa to od
+            kilkudziesięciu sekund do dwóch minut — baza liczy ponad trzy miliony orzeczeń.
+          </p>
+        </div>
+      )}
+
+      {blad && !pracuje && (
+        <div
+          role="alert"
+          className="karta"
+          style={{
+            padding: "1.25rem 1.5rem",
+            borderColor: "var(--color-error)",
+            background: "var(--color-error-bg)",
+          }}
+        >
+          <p style={{ margin: 0, color: "var(--color-text-primary)" }}>{blad}</p>
+        </div>
+      )}
+
+      {wynik && !pracuje && (
+        <div className="uklad-szukania">
+          <aside className="kolumna-lewa">
+            <div className="karta" style={{ padding: "1rem", display: "grid", gap: "0.75rem" }}>
+              <p
+                style={{
+                  margin: 0,
+                  fontSize: "0.6875rem",
+                  fontWeight: 700,
+                  letterSpacing: "0.07em",
+                  textTransform: "uppercase",
+                  color: "var(--color-text-muted)",
+                }}
+              >
+                Akty w odpowiedzi
+              </p>
+              {akty.length ? (
+                <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: "0.5rem" }}>
+                  {akty.map((a) => (
+                    <li key={a} style={{ fontSize: "0.875rem", color: "var(--color-text-secondary)" }}>
+                      {a}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p style={{ margin: 0, fontSize: "0.875rem", color: "var(--color-text-muted)" }}>
+                  Brak przepisów w tej odpowiedzi.
+                </p>
+              )}
+            </div>
+          </aside>
+
+          <div style={{ display: "grid", gap: "1.5rem", minWidth: 0 }}>
+            <p
+              style={{
+                margin: 0,
+                fontSize: "0.875rem",
+                color: "var(--color-text-muted)",
+              }}
+            >
+              Zapytanie: <span style={{ color: "var(--color-text-primary)" }}>{pytanieWyniku}</span>
+            </p>
+
+            <OdpowiedzZrodlowa wynik={wynik} naKotwice={ustawWskazana} />
+
+            <SladZapytan zapytania={wynik.zapytania || []} />
+
+            {(wynik.przepisy || []).length > 0 && (
+              <section style={{ display: "grid", gap: "1rem" }}>
+                <h2 style={{ fontSize: "1.25rem" }}>Przepisy</h2>
+                {wynik.przepisy.map((p, i) => (
+                  <KartaPrzepisu key={i} przepis={p} id={`zrodlo-${i}`} />
+                ))}
+              </section>
+            )}
+
+            {(wynik.orzeczenia || []).length > 0 && (
+              <section style={{ display: "grid", gap: "1rem" }}>
+                <h2 style={{ fontSize: "1.25rem" }}>Orzecznictwo</h2>
+                {wynik.orzeczenia.map((o, i) => (
+                  <KartaOrzeczenia key={i} orzeczenie={o} id={`orzeczenie-${i}`} />
+                ))}
+              </section>
+            )}
+
+            {(wynik.dalej || []).length > 0 && (
+              <section style={{ display: "grid", gap: "0.75rem" }}>
+                <h2 style={{ fontSize: "1.25rem" }}>Co dalej</h2>
+                <div style={{ display: "grid", gap: "0.5rem" }}>
+                  {wynik.dalej.map((d, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => {
+                        ustawWpis(d);
+                        void wykonaj(d, zakres);
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                      }}
+                      style={{
+                        textAlign: "left",
+                        background: "var(--color-bg-surface)",
+                        border: "1px solid var(--color-border-default)",
+                        borderRadius: "var(--radius-input)",
+                        padding: "0.75rem 1rem",
+                        fontSize: "0.9375rem",
+                        color: "var(--color-text-primary)",
+                        cursor: "pointer",
+                        fontFamily: "var(--font-ui)",
+                      }}
+                    >
+                      {d}
+                    </button>
+                  ))}
+                </div>
+              </section>
+            )}
+          </div>
+
+          <aside className="kolumna-prawa" style={{ display: "grid", gap: "1rem" }}>
+            <PokrycieZrodlami wynik={wynik} />
+
+            {wskazana && (
+              <div className="karta" style={{ padding: "0.875rem 1rem" }}>
+                <p
+                  style={{
+                    margin: "0 0 0.375rem",
+                    fontSize: "0.6875rem",
+                    fontWeight: 700,
+                    letterSpacing: "0.07em",
+                    textTransform: "uppercase",
+                    color: "var(--color-text-muted)",
+                  }}
+                >
+                  Cytowana jednostka
+                </p>
+                <p
+                  style={{
+                    margin: 0,
+                    fontFamily: "var(--font-legal)",
+                    fontSize: "0.875rem",
+                    color: "var(--color-brand-primary)",
+                  }}
+                >
+                  {wskazana}
+                </p>
+              </div>
+            )}
+
+            <div className="karta" style={{ padding: "0.875rem 1rem" }}>
+              <p
+                style={{
+                  margin: "0 0 0.5rem",
+                  fontSize: "0.6875rem",
+                  fontWeight: 700,
+                  letterSpacing: "0.07em",
+                  textTransform: "uppercase",
+                  color: "var(--color-text-muted)",
+                }}
+              >
+                Stan prawny
+              </p>
+              <span className="stan stan-obowiazujacy">
+                stan na {dataOdniesienia.current}
+              </span>
+              <p
+                style={{
+                  margin: "0.625rem 0 0",
+                  fontSize: "0.8125rem",
+                  color: "var(--color-text-secondary)",
+                }}
+              >
+                Wyniki czytaj względem tej daty. Brzmienie archiwalne jest oznaczane osobno
+                przy każdej jednostce.
+              </p>
+            </div>
+
+            {wynik._meta && (
+              <div className="karta" style={{ padding: "0.875rem 1rem" }}>
+                <p
+                  style={{
+                    margin: "0 0 0.5rem",
+                    fontSize: "0.6875rem",
+                    fontWeight: 700,
+                    letterSpacing: "0.07em",
+                    textTransform: "uppercase",
+                    color: "var(--color-text-muted)",
+                  }}
+                >
+                  Ten bieg
+                </p>
+                <p style={{ margin: 0, fontSize: "0.8125rem", color: "var(--color-text-secondary)" }}>
+                  {wynik._meta.czas_ms
+                    ? `${Math.round(wynik._meta.czas_ms / 1000)} s`
+                    : "—"}{" "}
+                  · {(wynik.zapytania || []).length} zapytań do bazy
+                </p>
+              </div>
+            )}
+          </aside>
+        </div>
+      )}
+    </div>
+  );
+}

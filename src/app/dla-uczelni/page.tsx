@@ -1,0 +1,54 @@
+import type { Metadata } from "next";
+import StronaDlaKogos from "@/components/layout/StronaDlaKogos";
+import { STAN_BAZY } from "@/data/baza";
+
+export const metadata: Metadata = {
+  title: "Dla uczelni",
+  description:
+    "Bezpłatny dostęp do 3,17 mln orzeczeń dla studentów, doktorantów i badaczy. " +
+    "Danaco LEX z jawnym śladem zapytań — nadaje się do opisania w metodologii.",
+  alternates: { canonical: "https://danaco-lex.pl/dla-uczelni" },
+};
+
+export default function Strona() {
+  return (
+    <StronaDlaKogos
+      nadtytul="Dla instytucji"
+      tytul="Dla uczelni"
+      wprowadzenie="Dostęp do orzecznictwa bywa dla studenta barierą finansową. Tu jej nie ma — a jawny ślad zapytań sprawia, że kwerendę da się opisać w pracy."
+      aktualizacja={STAN_BAZY.data}
+      problem={[
+        "Komercyjne bazy prawa są dla studenta i doktoranta kosztowne, a dostęp uczelniany bywa ograniczony liczbą stanowisk i wygasa po obronie.",
+        "Przy pracy naukowej liczy się nie tylko wynik kwerendy, ale i jej powtarzalność. Wyszukiwarka, która nie pokazuje, czego szukała, jest w metodologii bezużyteczna.",
+      ]}
+      korzysci={[
+        {
+          tytul: "Kwerenda, którą da się opisać",
+          tresc:
+            "Każde wyszukiwanie zwraca listę wykonanych zapytań: narzędzie, dokładną frazę i liczbę trafień. To materiał wprost do rozdziału metodologicznego.",
+        },
+        {
+          tytul: "Wyszukiwanie po znaczeniu",
+          tresc:
+            "Przydaje się tam, gdzie terminologia nie jest ustalona: znajduje orzeczenia opisujące to samo zagadnienie innymi słowami niż Twoje zapytanie.",
+        },
+        {
+          tytul: "Linie orzecznicze",
+          tresc:
+            "Gotowy punkt wyjścia do analizy ewolucji wykładni — orzeczenia spięte w kierunki, z powiązaniami cytowań.",
+        },
+        {
+          tytul: "Bezpłatnie i bez limitu stanowisk",
+          tresc:
+            "Bez konta, bez licencji uczelnianej, bez wygaśnięcia po obronie. Dla badań wymagających przetwarzania wsadowego jest API.",
+        },
+      ]}
+      zastosowania={[
+        { pytanie: "jak zmieniała się wykładnia pojęcia rażącego naruszenia interesów konsumenta" },
+        { pytanie: "kiedy Sąd Najwyższy dopuszcza zasądzenie zadośćuczynienia na rzecz osoby najbliższej" },
+        { pytanie: "jak sądy rozumieją przesłankę winy w rozkładzie pożycia" },
+        { pytanie: "jak orzecznictwo traktuje nadużycie prawa podmiotowego przy zarzucie przedawnienia" },
+      ]}
+    />
+  );
+}

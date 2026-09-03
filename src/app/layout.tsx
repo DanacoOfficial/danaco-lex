@@ -1,0 +1,73 @@
+import type { Metadata } from "next";
+import { Plus_Jakarta_Sans, Cormorant_Garamond, IBM_Plex_Mono } from "next/font/google";
+import "./globals.css";
+import Naglowek from "@/components/layout/Naglowek";
+import Stopka from "@/components/layout/Stopka";
+
+const ui = Plus_Jakarta_Sans({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-ui-google",
+  display: "swap",
+});
+const display = Cormorant_Garamond({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-display-google",
+  display: "swap",
+});
+const mono = IBM_Plex_Mono({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600"],
+  variable: "--font-legal-google",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://danaco-lex.pl"),
+  title: {
+    default: "Danaco LEX — baza polskiego prawa z wyszukiwarką, która szuka za Ciebie",
+    template: "%s | Danaco LEX",
+  },
+  description:
+    "Bezpłatna baza polskiego prawa: 3,17 mln orzeczeń, 870 tys. przepisów, 37 tys. aktów. " +
+    "Piszesz zwykłym zdaniem, czego szukasz — wyszukiwarka układa zapytania i wykonuje je za Ciebie.",
+  keywords: [
+    "baza orzeczeń",
+    "wyszukiwarka orzeczeń",
+    "polskie prawo",
+    "kodeks cywilny",
+    "orzecznictwo SN",
+    "przepisy online",
+    "baza aktów prawnych",
+  ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
+  alternates: { canonical: "https://danaco-lex.pl" },
+  openGraph: {
+    title: "Danaco LEX — baza polskiego prawa z wyszukiwarką, która szuka za Ciebie",
+    description:
+      "3,17 mln orzeczeń i 870 tys. przepisów. Piszesz, czego szukasz — wyszukiwarka robi resztę.",
+    url: "https://danaco-lex.pl",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="pl" className={`${ui.variable} ${display.variable} ${mono.variable}`}>
+      <body>
+        <a href="#tresc" className="przeskocz">
+          Przejdź do treści
+        </a>
+        <Naglowek />
+        <main id="tresc">{children}</main>
+        <Stopka />
+      </body>
+    </html>
+  );
+}

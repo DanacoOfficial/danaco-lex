@@ -1,0 +1,205 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@import "./tokeny.css";
+
+/* ============================================================
+   danaco-lex.pl — warstwa aplikacji
+   Tokeny pochodzą z pakietu identyfikacji (design/system/wyjscie/tokeny.css)
+   i nie są tu powtarzane. Ten plik dodaje wyłącznie to, czego tokeny nie
+   opisują: reset, typografię dokumentu i klasy widoków wyszukiwarki.
+   ============================================================ */
+
+/* next/font ładuje kroje pod wygenerowanymi nazwami rodzin. Tokeny nazywają
+   rodziny dosłownie ("Plus Jakarta Sans"), więc bez tego mostka przeglądarka
+   sięgnęłaby po zapasową rodzinę systemową zamiast po wczytany plik. */
+:root {
+  --font-ui: var(--font-ui-google), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-display-google), Georgia, serif;
+  --font-legal: var(--font-legal-google), ui-monospace, monospace;
+}
+
+@theme inline {
+  --color-marka: var(--color-brand-primary);
+  --color-zloto: var(--color-brand-gold);
+  --color-tlo: var(--color-bg-page);
+  --color-powierzchnia: var(--color-bg-surface);
+  --color-tekst: var(--color-text-primary);
+  --color-tekst-drugi: var(--color-text-secondary);
+  --color-obramowanie: var(--color-border-default);
+  --font-ui: var(--font-ui);
+  --font-display: var(--font-display);
+  --font-legal: var(--font-legal);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--color-text-primary);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+a { color: var(--color-text-link); text-decoration: none; }
+a:hover { color: var(--color-text-link-hover); text-decoration: underline; }
+
+:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Pominięcie nawigacji — wymóg deklaracji dostępności. */
+.przeskocz {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: var(--z-toast);
+  background: var(--color-brand-primary);
+  color: var(--color-text-on-brand);
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-button);
+}
+.przeskocz:focus { left: 1rem; top: 1rem; }
+
+/* ---- Kontenery ---- */
+.kontener { width: 100%; max-width: var(--container-max); margin-inline: auto; padding-inline: 1.5rem; }
+.kontener-waski { width: 100%; max-width: var(--container-narrow); margin-inline: auto; padding-inline: 1.5rem; }
+
+/* ---- Kotwica źródła (DESIGN-VIEW 5.1) ----
+   Zdanie bez kotwicy nie pojawia się na ekranie; kotwica jest elementem
+   sterującym, nie ozdobą — musi być osiągalna z klawiatury. */
+.kotwica {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: 0.375rem;
+  padding: 0.0625rem 0.4375rem;
+  font-family: var(--font-legal);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--color-kotwica);
+  background: var(--color-kotwica-bg);
+  border-radius: 0.375rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--easing-default),
+              border-color var(--duration-fast) var(--easing-default);
+}
+.kotwica:hover { color: var(--color-kotwica-hover); border-color: var(--color-kotwica); text-decoration: none; }
+
+/* ---- Znacznik stanu prawnego (DESIGN-VIEW 6) ----
+   Kolor nie jest jedynym nośnikiem: każdemu stanowi towarzyszy słowo. */
+.stan {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border-radius: 0.375rem;
+}
+.stan-obowiazujacy { color: var(--color-stan-obowiazujacy); background: var(--color-stan-obowiazujacy-bg); }
+.stan-uchylony     { color: var(--color-stan-uchylony);     background: var(--color-stan-uchylony-bg); }
+.stan-przyszly     { color: var(--color-stan-przyszly);     background: var(--color-stan-przyszly-bg); }
+.stan-archiwalny   { color: var(--color-stan-archiwalny);   background: var(--color-stan-archiwalny-bg); }
+
+/* ---- Karty ---- */
+.karta {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-xs);
+}
+
+/* ---- Miara wiersza (DESIGN-SYSTEM 11) ---- */
+.miara-odpowiedz { max-width: var(--measure-odpowiedz); }
+.miara-akt { max-width: var(--measure-akt); }
+
+/* ---- Tekst aktu ---- */
+.tekst-aktu {
+  font-family: var(--font-legal);
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: var(--color-text-primary);
+}
+
+/* ---- Układ trójkolumnowy wyszukiwarki (DESIGN-VIEW 3) ----
+   Przełomy: 1200 px zdejmuje kolumnę prawą, 900 px lewą. Znacznik stanu
+   i data odniesienia nie schodzą z ekranu na żadnym z nich. */
+.uklad-szukania {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr) 300px;
+  gap: 2rem;
+  align-items: start;
+}
+@media (max-width: 1200px) {
+  .uklad-szukania { grid-template-columns: 236px minmax(0, 1fr); }
+  .kolumna-prawa { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
+  .uklad-szukania { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .kolumna-lewa { display: none; }
+  .kolumna-lewa.otwarta { display: block; }
+}
+@media (max-width: 600px) {
+  .kontener, .kontener-waski { padding-inline: 1rem; }
+}
+
+/* ---- Proza dokumentów ---- */
+.proza { max-width: 72ch; }
+.proza h2 { font-size: 1.75rem; margin-top: 2.75rem; margin-bottom: 0.875rem; }
+.proza h3 { font-size: 1.25rem; margin-top: 2rem; margin-bottom: 0.625rem; }
+.proza p { margin: 0 0 1.125rem; color: var(--color-text-secondary); }
+.proza ul, .proza ol { margin: 0 0 1.125rem; padding-left: 1.375rem; color: var(--color-text-secondary); }
+.proza li { margin-bottom: 0.4375rem; }
+.proza table { width: 100%; border-collapse: collapse; margin: 0 0 1.5rem; font-size: 0.9375rem; }
+.proza th, .proza td { text-align: left; padding: 0.625rem 0.875rem; border-bottom: 1px solid var(--color-border-subtle); }
+.proza th { font-weight: 600; color: var(--color-text-primary); background: var(--color-bg-surface-2); }
+.proza td { color: var(--color-text-secondary); }
+.proza code {
+  font-family: var(--font-legal);
+  font-size: 0.875em;
+  background: var(--color-bg-surface-2);
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+}
+.proza pre {
+  font-family: var(--font-legal);
+  font-size: 0.8125rem;
+  background: var(--color-bg-hero);
+  color: var(--color-text-light);
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-card);
+  overflow-x: auto;
+  margin: 0 0 1.5rem;
+}
+.proza pre code { background: none; padding: 0; }
+
+/* Tabela w prozie nigdy nie rozpycha strony w poziomie. */
+.przewijana { overflow-x: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
