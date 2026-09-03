@@ -97,6 +97,27 @@ export default function Wyszukiwarka({ pytanieStartowe = "" }: { pytanieStartowe
 
   return (
     <div className="kontener" style={{ paddingBlock: "2rem 4rem" }}>
+      {/* Każda strona musi mieć nagłówek pierwszego stopnia — czytnik ekranu
+          zaczyna od niego, a bez niego widok wyszukiwarki był bezimienny. */}
+      <h1
+        style={{
+          fontSize: "clamp(1.5rem, 3vw, 2rem)",
+          marginBottom: "0.5rem",
+        }}
+      >
+        Wyszukiwarka bazy prawa
+      </h1>
+      <p
+        style={{
+          margin: "0 0 1.5rem",
+          maxWidth: "62ch",
+          color: "var(--color-text-secondary)",
+        }}
+      >
+        Napisz zwykłym zdaniem, czego szukasz. Zapytania ułoży i wykona za Ciebie
+        wyszukiwarka — zobaczysz jakie.
+      </p>
+
       <div style={{ marginBottom: "2rem" }}>
         <PoleZapytania
           wartosc={wpis}
