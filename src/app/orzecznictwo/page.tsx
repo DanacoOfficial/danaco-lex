@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Dokument from "@/components/layout/Dokument";
-import { GALEZIE } from "@/data/kodeksy";
+import { GALEZIE } from "@/data/galezie";
 import { STAN_BAZY, liczba } from "@/data/baza";
 
 export const metadata: Metadata = {

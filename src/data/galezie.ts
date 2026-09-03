@@ -1,44 +1,7 @@
-/** Kodeksy podstawowe — punkty wejścia do przeglądania przepisów. */
-export const KODEKSY = [
-  {
-    skrot: "KC",
-    nazwa: "Kodeks cywilny",
-    opis: "Zobowiązania, własność, spadki, czynności prawne, przedawnienie.",
-    przyklady: ["art. 118 KC", "art. 385(1) KC", "art. 415 KC"],
-  },
-  {
-    skrot: "KPC",
-    nazwa: "Kodeks postępowania cywilnego",
-    opis: "Proces cywilny, postępowanie nakazowe i upominawcze, egzekucja.",
-    przyklady: ["art. 187 KPC", "art. 339 KPC", "art. 840 KPC"],
-  },
-  {
-    skrot: "KP",
-    nazwa: "Kodeks pracy",
-    opis: "Stosunek pracy, wypowiedzenie, wynagrodzenie, mobbing i dyskryminacja.",
-    przyklady: ["art. 30 KP", "art. 52 KP", "art. 183a KP"],
-  },
-  {
-    skrot: "KRO",
-    nazwa: "Kodeks rodzinny i opiekuńczy",
-    opis: "Małżeństwo, rozwód, alimenty, władza rodzicielska.",
-    przyklady: ["art. 23 KRO", "art. 56 KRO", "art. 133 KRO"],
-  },
-  {
-    skrot: "KK",
-    nazwa: "Kodeks karny",
-    opis: "Przestępstwa, kary, środki karne, przedawnienie karalności.",
-    przyklady: ["art. 156 KK", "art. 207 KK", "art. 286 KK"],
-  },
-  {
-    skrot: "KPA",
-    nazwa: "Kodeks postępowania administracyjnego",
-    opis: "Postępowanie przed organami, decyzje, odwołania, terminy.",
-    przyklady: ["art. 7 KPA", "art. 10 KPA", "art. 104 KPA"],
-  },
-] as const;
-
-/** Gałęzie orzecznictwa — punkty wejścia do przeglądania orzeczeń. */
+/**
+ * Gałęzie prawa — punkty wejścia do przeglądania orzecznictwa.
+ * Kodeksy mają własny, bogatszy zbiór w `kodeksy-strony.ts`.
+ */
 export const GALEZIE = [
   {
     nazwa: "Prawo cywilne",
