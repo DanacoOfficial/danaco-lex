@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { STOPKA } from "@/data/nawigacja";
 import { STAN_BAZY, liczba } from "@/data/baza";
+import Znak from "./Znak";
 
 export default function Stopka() {
   return (
@@ -22,16 +23,9 @@ export default function Stopka() {
           }}
         >
           <div>
-            <p
-              style={{
-                fontFamily: "var(--font-display)",
-                fontSize: "1.375rem",
-                fontWeight: 700,
-                margin: "0 0 0.625rem",
-              }}
-            >
-              Danaco <span style={{ color: "var(--color-brand-gold)" }}>LEX</span>
-            </p>
+            <div style={{ marginBottom: "0.875rem" }}>
+              <Znak wysokosc={36} naCiemnym />
+            </div>
             <p
               style={{
                 fontSize: "0.875rem",

@@ -31,21 +31,8 @@ export default function Naglowek() {
           gap: "1.5rem",
         }}
       >
-        <Link
-          href="/"
-          style={{ display: "flex", alignItems: "center", gap: "0.625rem", color: "inherit" }}
-        >
-          <Znak />
-          <span
-            style={{
-              fontFamily: "var(--font-display)",
-              fontSize: "1.375rem",
-              fontWeight: 700,
-              letterSpacing: "-0.01em",
-            }}
-          >
-            Danaco <span style={{ color: "var(--color-brand-gold)" }}>LEX</span>
-          </span>
+        <Link href="/" aria-label="Danaco LEX — strona główna" style={{ display: "flex", alignItems: "center" }}>
+          <Znak wysokosc={34} />
         </Link>
 
         <nav
