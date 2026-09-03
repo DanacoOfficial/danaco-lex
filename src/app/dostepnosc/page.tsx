@@ -76,7 +76,7 @@ export default function Strona() {
       <h2 id="ograniczenia">Znane ograniczenia</h2>
       <ul>
         <li>
-          Wyszukiwanie trwa od kilkudziesięciu sekund do dwóch minut. Czas ten wynika
+          Wyszukiwanie trwa od minuty do trzech minut. Czas ten wynika
           z realnej pracy w bazie i nie da się go skrócić bez pogorszenia wyniku. Postęp jest
           komunikowany tekstem.
         </li>

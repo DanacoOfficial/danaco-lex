@@ -118,7 +118,7 @@ export default function Strona() {
 
       <h2 id="czas">Dlaczego to trwa</h2>
       <p>
-        Wyszukiwanie zajmuje zwykle od kilkudziesięciu sekund do dwóch minut. To nie jest
+        Wyszukiwanie zajmuje zwykle od minuty do trzech minut. To nie jest
         opóźnienie sieci — to czas realnej pracy: kilka zapytań do bazy liczącej ponad trzy
         miliony orzeczeń, pobranie brzmienia przepisów i złożenie odpowiedzi.
       </p>

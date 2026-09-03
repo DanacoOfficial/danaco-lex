@@ -8,12 +8,18 @@ import PokrycieZrodlami from "./PokrycieZrodlami";
 import SladZapytan from "./SladZapytan";
 import { KartaPrzepisu, KartaOrzeczenia } from "./KartaZrodla";
 
+// Bieg trwa od minuty do trzech. Etapy muszą pokryć całe oczekiwanie, bo
+// komunikat, który przestaje się zmieniać, czyta się jak zawieszenie usługi.
 const ETAPY = [
   "Czytam pytanie i dobieram frazy…",
   "Przeszukuję przepisy…",
   "Przeszukuję orzecznictwo…",
   "Pobieram brzmienie przepisów…",
+  "Sprawdzam komentarze i linie orzecznicze…",
+  "Przeglądam znalezione uzasadnienia…",
+  "Odrzucam trafienia, które nie pasują do pytania…",
   "Składam odpowiedź ze wskazaniem źródeł…",
+  "Domykam wynik — to już ostatni krok…",
 ];
 
 function dzisiaj(): string {
@@ -43,7 +49,7 @@ export default function Wyszukiwarka({ pytanieStartowe = "" }: { pytanieStartowe
     ustawEtap(0);
     const zegar = setInterval(() => {
       ustawEtap((e) => (e + 1 < ETAPY.length ? e + 1 : e));
-    }, 12_000);
+    }, 20_000);
     return () => clearInterval(zegar);
   }, [pracuje]);
 
