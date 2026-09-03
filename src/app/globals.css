@@ -4,9 +4,9 @@
 @import "./komponenty.css";
 
 :root {
-  --font-ui: var(--font-ui-google), system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-display-google), Georgia, serif;
-  --font-legal: var(--font-legal-google), ui-monospace, monospace;
+  --font-ui: var(--font-ui-google), system-ui, -apple-system, sans-serif !important;
+  --font-display: var(--font-display-google), Georgia, serif !important;
+  --font-legal: var(--font-legal-google), "IBM Plex Mono", ui-monospace, monospace !important;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
