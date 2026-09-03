@@ -5,93 +5,24 @@ import Znak from "./Znak";
 
 export default function Stopka() {
   return (
-    <footer
-      style={{
-        marginTop: "var(--space-section-y)",
-        background: "var(--color-bg-hero)",
-        color: "var(--color-text-light)",
-        paddingBlock: "3.5rem 2rem",
-      }}
-    >
-      <div className="kontener">
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))",
-            gap: "2.5rem",
-            marginBottom: "3rem",
-          }}
-        >
+    <footer className="stopka">
+      <div className="lx-pojemnik lx-pojemnik--szeroki">
+        <div className="stopka__siatka">
           <div>
-            <div style={{ marginBottom: "0.875rem" }}>
-              <Znak wysokosc={36} naCiemnym />
-            </div>
-            <p
-              style={{
-                fontSize: "0.875rem",
-                color: "var(--color-text-light-secondary)",
-                margin: "0 0 0.875rem",
-                maxWidth: "26ch",
-              }}
-            >
-              Baza polskiego prawa z wyszukiwarką, która układa zapytania za Ciebie.
-            </p>
-            <p style={{ fontSize: "0.8125rem", color: "var(--color-text-light-muted)", margin: 0 }}>
-              {liczba(STAN_BAZY.orzeczenia)} orzeczeń · {liczba(STAN_BAZY.artykuly)} przepisów
-              <br />
-              stan na {STAN_BAZY.data}
-            </p>
+            <div style={{ marginBottom:".875rem" }}><Znak wysokosc={34} naCiemnym /></div>
+            <p style={{ fontSize:".875rem", color:"var(--color-text-light-secondary)", margin:"0 0 .875rem", maxWidth:"26ch" }}>Baza polskiego prawa z wyszukiwarką, która układa zapytania za Ciebie.</p>
+            <p style={{ fontSize:".8125rem", color:"var(--color-text-light-muted)", margin:0 }}>{liczba(STAN_BAZY.orzeczenia)} orzeczeń · {liczba(STAN_BAZY.artykuly)} przepisów<br />stan na {STAN_BAZY.data}</p>
           </div>
-
-          {STOPKA.map((grupa) => (
-            <div key={grupa.tytul}>
-              <p
-                style={{
-                  fontSize: "0.75rem",
-                  fontWeight: 700,
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
-                  color: "var(--color-brand-gold)",
-                  margin: "0 0 0.875rem",
-                }}
-              >
-                {grupa.tytul}
-              </p>
-              <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: "0.5rem" }}>
-                {grupa.pozycje.map((p) => (
-                  <li key={p.href}>
-                    <Link
-                      href={p.href}
-                      style={{ fontSize: "0.875rem", color: "var(--color-text-light-secondary)" }}
-                    >
-                      {p.nazwa}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+          {STOPKA.map((g) => (
+            <div key={g.tytul}>
+              <p className="stopka__grupa-tyt">{g.tytul}</p>
+              <ul className="stopka__lista">{g.pozycje.map((p) => (<li key={p.href}><Link href={p.href} className="stopka__link">{p.nazwa}</Link></li>))}</ul>
             </div>
           ))}
         </div>
-
-        <div
-          style={{
-            borderTop: "1px solid var(--color-border-light)",
-            paddingTop: "1.5rem",
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "1rem 2rem",
-            justifyContent: "space-between",
-            fontSize: "0.8125rem",
-            color: "var(--color-text-light-muted)",
-          }}
-        >
-          <p style={{ margin: 0 }}>
-            Danaco LEX v1.0.0 / © Danaco Holding Group
-          </p>
-          <p style={{ margin: 0, maxWidth: "60ch" }}>
-            Serwis udostępnia materiał źródłowy. Nie stanowi porady prawnej ani opinii
-            i nie zastępuje pomocy adwokata lub radcy prawnego.
-          </p>
+        <div className="stopka__dol">
+          <p style={{ margin:0 }}>Danaco LEX v1.0.0 / © Danaco Holding Group</p>
+          <p style={{ margin:0, maxWidth:"60ch" }}>Serwis udostępnia materiał źródłowy. Nie stanowi porady prawnej ani opinii i nie zastępuje pomocy adwokata lub radcy prawnego.</p>
         </div>
       </div>
     </footer>

@@ -1,5 +1,4 @@
 "use client";
-
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -9,96 +8,25 @@ import Znak from "./Znak";
 export default function Naglowek() {
   const sciezka = usePathname();
   const [otwarte, ustawOtwarte] = useState(false);
-
   return (
-    <header
-      style={{
-        position: "sticky",
-        top: 0,
-        zIndex: "var(--z-sticky)" as unknown as number,
-        background: "color-mix(in srgb, var(--color-bg-page) 92%, transparent)",
-        backdropFilter: "blur(8px)",
-        borderBottom: "1px solid var(--color-border-subtle)",
-      }}
-    >
-      <div
-        className="kontener"
-        style={{
-          height: "var(--navbar-h)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: "1.5rem",
-        }}
-      >
-        <Link href="/" aria-label="Danaco LEX — strona główna" style={{ display: "flex", alignItems: "center" }}>
-          <Znak wysokosc={34} />
-        </Link>
-
-        <nav
-          aria-label="Nawigacja główna"
-          className="nawigacja-desktop"
-          style={{ display: "flex", alignItems: "center", gap: "1.75rem" }}
-        >
+    <header className="naglowek">
+      <div className="naglowek__rzad lx-pojemnik lx-pojemnik--szeroki">
+        <Link href="/" aria-label="Danaco LEX — strona główna" style={{ display:"flex", alignItems:"center" }}><Znak wysokosc={32} /></Link>
+        <nav className="naglowek__naw" aria-label="Nawigacja główna">
           {NAWIGACJA_GLOWNA.map((p) => {
-            const aktywna = sciezka === p.href || sciezka.startsWith(p.href + "/");
-            return (
-              <Link
-                key={p.href}
-                href={p.href}
-                aria-current={aktywna ? "page" : undefined}
-                style={{
-                  fontSize: "0.9375rem",
-                  fontWeight: aktywna ? 600 : 500,
-                  color: aktywna ? "var(--color-brand-primary)" : "var(--color-text-secondary)",
-                }}
-              >
-                {p.nazwa}
-              </Link>
-            );
+            const a = sciezka === p.href || sciezka.startsWith(p.href + "/");
+            return (<Link key={p.href} href={p.href} aria-current={a ? "page" : undefined} className={`naglowek__link${a ? " naglowek__link--aktywny" : ""}`}>{p.nazwa}</Link>);
           })}
+          <Link href="/szukaj" className="naglowek__cta">Szukaj w bazie</Link>
         </nav>
-
-        <button
-          type="button"
-          onClick={() => ustawOtwarte((v) => !v)}
-          aria-expanded={otwarte}
-          aria-label={otwarte ? "Zamknij menu" : "Otwórz menu"}
-          className="przycisk-menu"
-          style={{
-            display: "none",
-            background: "none",
-            border: "1px solid var(--color-border-default)",
-            borderRadius: "var(--radius-input)",
-            padding: "0.5rem 0.75rem",
-            color: "var(--color-text-primary)",
-            cursor: "pointer",
-          }}
-        >
-          Menu
-        </button>
+        <button type="button" className="naglowek__menu" aria-expanded={otwarte} aria-label={otwarte ? "Zamknij menu" : "Otwórz menu"} onClick={() => ustawOtwarte((v) => !v)}>Menu</button>
       </div>
-
       {otwarte && (
-        <nav
-          aria-label="Nawigacja główna, widok wąski"
-          className="kontener"
-          style={{ paddingBottom: "1rem", display: "grid", gap: "0.75rem" }}
-        >
-          {NAWIGACJA_GLOWNA.map((p) => (
-            <Link key={p.href} href={p.href} onClick={() => ustawOtwarte(false)}>
-              {p.nazwa}
-            </Link>
-          ))}
+        <nav aria-label="Nawigacja główna, widok wąski" className="lx-pojemnik" style={{ paddingBottom:"1rem", display:"grid", gap:".75rem" }}>
+          {NAWIGACJA_GLOWNA.map((p) => (<Link key={p.href} href={p.href} className="naglowek__link" onClick={() => ustawOtwarte(false)}>{p.nazwa}</Link>))}
+          <Link href="/szukaj" className="naglowek__cta" onClick={() => ustawOtwarte(false)} style={{ justifySelf:"start" }}>Szukaj w bazie</Link>
         </nav>
       )}
-
-      <style>{`
-        @media (max-width: 900px) {
-          .nawigacja-desktop { display: none !important; }
-          .przycisk-menu { display: block !important; }
-        }
-      `}</style>
     </header>
   );
 }
