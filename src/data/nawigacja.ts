@@ -4,6 +4,7 @@ export const NAWIGACJA_GLOWNA: Pozycja[] = [
   { href: "/szukaj", nazwa: "Wyszukiwarka" },
   { href: "/przepisy", nazwa: "Przepisy" },
   { href: "/orzecznictwo", nazwa: "Orzecznictwo" },
+  { href: "/zagadnienia", nazwa: "Zagadnienia" },
   { href: "/jak-to-dziala", nazwa: "Jak to działa" },
   { href: "/dokumentacja", nazwa: "Dokumentacja" },
 ];
@@ -16,6 +17,7 @@ export const STOPKA: { tytul: string; pozycje: Pozycja[] }[] = [
       { href: "/przepisy", nazwa: "Przepisy" },
       { href: "/orzecznictwo", nazwa: "Orzecznictwo" },
       { href: "/komentarze", nazwa: "Komentarze" },
+      { href: "/zagadnienia", nazwa: "Zagadnienia" },
       { href: "/o-bazie", nazwa: "Co jest w bazie" },
       { href: "/aktualnosc", nazwa: "Aktualność danych" },
     ],
@@ -24,6 +26,8 @@ export const STOPKA: { tytul: string; pozycje: Pozycja[] }[] = [
     tytul: "Jak to działa",
     pozycje: [
       { href: "/jak-to-dziala", nazwa: "Zasada działania" },
+      { href: "/przewodniki", nazwa: "Jak pytać, żeby znaleźć" },
+      { href: "/slownik", nazwa: "Słownik pojęć" },
       { href: "/metodyka", nazwa: "Metodyka wyszukiwania" },
       { href: "/granice", nazwa: "Granice systemu" },
       { href: "/faq", nazwa: "Pytania i odpowiedzi" },

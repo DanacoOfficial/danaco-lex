@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Dokument from "@/components/layout/Dokument";
-import { KODEKSY } from "@/data/kodeksy";
+import { KODEKSY_STRONY } from "@/data/kodeksy-strony";
 import { STAN_BAZY, liczba } from "@/data/baza";
 
 export const metadata: Metadata = {
@@ -34,7 +34,7 @@ export default function Strona() {
           margin: "2rem 0 2.5rem",
         }}
       >
-        {KODEKSY.map((k) => (
+        {KODEKSY_STRONY.map((k) => (
           <div key={k.skrot} className="karta" style={{ padding: "1.375rem" }}>
             <p
               style={{
@@ -48,30 +48,19 @@ export default function Strona() {
               {k.skrot}
             </p>
             <h3 style={{ fontSize: "1.125rem", marginTop: 0, marginBottom: "0.5rem" }}>
-              {k.nazwa}
+              <Link href={`/przepisy/${k.slug}`} style={{ color: "inherit" }}>
+                {k.nazwa}
+              </Link>
             </h3>
             <p style={{ margin: "0 0 0.875rem", fontSize: "0.875rem", color: "var(--color-text-secondary)" }}>
-              {k.opis}
+              {k.wstep.split(".")[0]}.
             </p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.375rem" }}>
-              {k.przyklady.map((p) => (
-                <Link
-                  key={p}
-                  href={`/szukaj?q=${encodeURIComponent(p)}`}
-                  style={{
-                    fontFamily: "var(--font-legal)",
-                    fontSize: "0.75rem",
-                    color: "var(--color-brand-primary)",
-                    background: "var(--color-bg-brand-subtle)",
-                    borderRadius: "0.375rem",
-                    padding: "0.1875rem 0.5rem",
-                    textDecoration: "none",
-                  }}
-                >
-                  {p}
-                </Link>
-              ))}
-            </div>
+            <Link
+              href={`/przepisy/${k.slug}`}
+              style={{ fontSize: "0.875rem", fontWeight: 600, color: "var(--color-brand-primary)" }}
+            >
+              Otwórz kodeks →
+            </Link>
           </div>
         ))}
       </div>

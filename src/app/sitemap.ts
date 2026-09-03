@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 import { STAN_BAZY } from "@/data/baza";
+import { KODEKSY_STRONY } from "@/data/kodeksy-strony";
+import { ZAGADNIENIA } from "@/data/zagadnienia";
 
 const BAZA = "https://danaco-lex.pl";
 
@@ -13,6 +15,9 @@ const STRONY: { sciezka: string; waga: number; czestosc: MetadataRoute.Sitemap[n
   { sciezka: "/przepisy", waga: 0.9, czestosc: "weekly" },
   { sciezka: "/orzecznictwo", waga: 0.9, czestosc: "weekly" },
   { sciezka: "/komentarze", waga: 0.7, czestosc: "monthly" },
+  { sciezka: "/zagadnienia", waga: 0.85, czestosc: "weekly" },
+  { sciezka: "/przewodniki", waga: 0.75, czestosc: "monthly" },
+  { sciezka: "/slownik", waga: 0.65, czestosc: "monthly" },
   { sciezka: "/o-bazie", waga: 0.8, czestosc: "weekly" },
   { sciezka: "/aktualnosc", waga: 0.7, czestosc: "weekly" },
   { sciezka: "/jak-to-dziala", waga: 0.85, czestosc: "monthly" },
@@ -36,10 +41,26 @@ const STRONY: { sciezka: string; waga: number; czestosc: MetadataRoute.Sitemap[n
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return STRONY.map((s) => ({
+  const stale = STRONY.map((s) => ({
     url: `${BAZA}${s.sciezka}`,
     lastModified: ZMIANA,
     changeFrequency: s.czestosc,
     priority: s.waga,
   }));
+
+  const kodeksy = KODEKSY_STRONY.map((k) => ({
+    url: `${BAZA}/przepisy/${k.slug}`,
+    lastModified: ZMIANA,
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
+  const zagadnienia = ZAGADNIENIA.map((z) => ({
+    url: `${BAZA}/zagadnienia/${z.slug}`,
+    lastModified: ZMIANA,
+    changeFrequency: "monthly" as const,
+    priority: 0.75,
+  }));
+
+  return [...stale, ...kodeksy, ...zagadnienia];
 }

@@ -3,6 +3,8 @@ import Link from "next/link";
 import Dokument from "@/components/layout/Dokument";
 import { STOPKA } from "@/data/nawigacja";
 import { STAN_BAZY } from "@/data/baza";
+import { KODEKSY_STRONY } from "@/data/kodeksy-strony";
+import { ZAGADNIENIA } from "@/data/zagadnienia";
 
 export const metadata: Metadata = {
   title: "Mapa strony",
@@ -31,6 +33,30 @@ export default function Strona() {
             <li>
               <Link href="/o-nas">O projekcie</Link>
             </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 style={{ marginTop: 0 }}>Kodeksy</h2>
+          <ul>
+            {KODEKSY_STRONY.map((k) => (
+              <li key={k.slug}>
+                <Link href={`/przepisy/${k.slug}`}>
+                  {k.nazwa} ({k.skrot})
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section>
+          <h2 style={{ marginTop: 0 }}>Zagadnienia</h2>
+          <ul>
+            {ZAGADNIENIA.map((z) => (
+              <li key={z.slug}>
+                <Link href={`/zagadnienia/${z.slug}`}>{z.tytul}</Link>
+              </li>
+            ))}
           </ul>
         </section>
 

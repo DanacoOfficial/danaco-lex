@@ -1,6 +1,7 @@
 import Link from "next/link";
 import PoleNaStronieGlownej from "@/components/ui/PoleNaStronieGlownej";
 import { ZBIORY, STAN_BAZY, liczba } from "@/data/baza";
+import { ZAGADNIENIA } from "@/data/zagadnienia";
 
 const KROKI = [
   {
@@ -220,6 +221,51 @@ export default function Strona() {
             ))}
           </div>
         </div>
+      </section>
+
+      <section className="kontener" style={{ paddingBlock: "var(--space-section-y)" }}>
+        <h2 style={{ fontSize: "2rem", marginBottom: "0.75rem" }}>Nie wiesz, jak to nazwać</h2>
+        <p style={{ maxWidth: "62ch", color: "var(--color-text-secondary)", marginBottom: "2.5rem" }}>
+          Zacznij od zagadnienia. Każde prowadzi do wyszukiwarki z gotowym pytaniem.
+        </p>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
+            gap: "1rem",
+          }}
+        >
+          {ZAGADNIENIA.slice(0, 8).map((z) => (
+            <Link
+              key={z.slug}
+              href={`/zagadnienia/${z.slug}`}
+              className="karta"
+              style={{ padding: "1.125rem", textDecoration: "none", color: "inherit" }}
+            >
+              <p
+                style={{
+                  margin: "0 0 0.25rem",
+                  fontSize: "0.6875rem",
+                  fontWeight: 700,
+                  letterSpacing: "0.07em",
+                  textTransform: "uppercase",
+                  color: "var(--color-brand-gold-dark)",
+                }}
+              >
+                {z.galaz}
+              </p>
+              <h3 style={{ fontSize: "1.0625rem", marginBottom: "0.375rem" }}>{z.tytul}</h3>
+              <p style={{ margin: 0, fontSize: "0.875rem", color: "var(--color-text-secondary)" }}>
+                {z.skrot}
+              </p>
+            </Link>
+          ))}
+        </div>
+        <p style={{ marginTop: "1.5rem" }}>
+          <Link href="/zagadnienia" style={{ fontWeight: 600 }}>
+            Wszystkie zagadnienia →
+          </Link>
+        </p>
       </section>
 
       <section className="kontener" style={{ paddingBlock: "var(--space-section-y)" }}>
