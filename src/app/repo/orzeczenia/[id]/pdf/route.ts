@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { sesja, tokenSesji } from "@/lib/sesja";
 import { konta } from "@/lib/konta";
 import { pobierzPdf } from "@/lib/pdf";
+import { tokeny } from "@/data/tokeny";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -47,6 +48,8 @@ export async function GET(zadanie: Request, { params }: { params: Promise<{ id: 
 }
 
 function strona(tytul: string, tresc: string, powrot: string, odswiez?: string): string {
+  // Strona komunikatu poza React: barwy z wygenerowanego tokeny.ts, jak obraz OG i manifest.
+  const k = tokeny.kolor;
   const meta = odswiez ? `<meta http-equiv="refresh" content="8;url=${odswiez}">` : "";
-  return `<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${tytul} — Danaco LEX</title>${meta}<style>body{margin:0;background:#F3F1EB;font-family:system-ui,sans-serif;color:#0C1F14}main{max-width:36rem;margin:12vh auto;padding:2rem;background:#fff;border:1px solid #E8E5DD;border-radius:16px}h1{font-size:1.5rem;margin:0 0 .75rem}p{line-height:1.6;color:#4A5C52}a{color:#2D6B48}</style></head><body><main><h1>${tytul}</h1><p>${tresc}</p><p><a href="${powrot}">Wróć do orzeczenia</a>${odswiez ? ` · <a href="${odswiez}">Sprawdź teraz</a>` : ""}</p></main></body></html>`;
+  return `<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${tytul} — Danaco LEX</title>${meta}<style>body{margin:0;background:${k.bgPage};font-family:system-ui,sans-serif;color:${k.textPrimary}}main{max-width:36rem;margin:12vh auto;padding:2rem;background:${k.bgSurface};border:1px solid ${k.borderSubtle};border-radius:16px}h1{font-size:1.5rem;margin:0 0 .75rem}p{line-height:1.6;color:${k.textSecondary}}a{color:${k.textLink}}</style></head><body><main><h1>${tytul}</h1><p>${tresc}</p><p><a href="${powrot}">Wróć do orzeczenia</a>${odswiez ? ` · <a href="${odswiez}">Sprawdź teraz</a>` : ""}</p></main></body></html>`;
 }
