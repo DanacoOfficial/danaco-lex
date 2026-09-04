@@ -9,7 +9,7 @@ import { STAN_BAZY } from "@/data/baza";
 type Bieg = { pytanie: string; wynik: WynikSzukania; czas_ms?: number; bieg_id?: string };
 
 /** Nazwy narzędzi silnika są wewnętrzne — czytelnik widzi, co zrobiono, nie jak to się nazywa w kodzie. */
-export function nazwaNarzedzia(n: string): string {
+function nazwaNarzedzia(n: string): string {
   const t = (n || "").toLowerCase();
   if (t.includes("artykul")) return "przepisy";
   if (t.includes("orzecz")) return "orzecznictwo";
@@ -20,7 +20,7 @@ export function nazwaNarzedzia(n: string): string {
 }
 
 /** Nazwy narzędzi silnika są wewnętrzne — czytelnik widzi, co zrobiono, nie jak to się nazywa w kodzie. */
-export function nazwaNarzedzia(n: string): string {
+function nazwaNarzedzia(n: string): string {
   const t = (n || "").toLowerCase();
   if (t.includes("artykul")) return "przepisy";
   if (t.includes("orzecz")) return "orzecznictwo";
