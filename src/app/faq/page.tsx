@@ -72,7 +72,7 @@ export default function Strona() {
         <h2>Nie ma tu Twojego pytania</h2>
         <p>
           Napisz na <a href="mailto:support@danaco-core.pl">support@danaco-core.pl</a>.
-          Zobacz też <Link href="/granice">Granice systemu</Link> — tam jest pełne
+          Zobacz też <Link href="/granice">Czego nie robimy</Link> — tam jest pełne
           wyliczenie tego, czego serwis nie robi.
         </p>
       </Dokument>

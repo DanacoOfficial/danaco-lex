@@ -32,7 +32,7 @@ export default function Strona() {
               {" "}{DOSTEP.krotko}. Jednorazowej opłaty aktywacyjnej nie ma, umowy na czas
               określony nie ma.</>}
         dzialania={[
-          { href: "/rejestracja", nazwa: <>Wypróbuj {OKRES_PROBNY_DNI} dni &rarr;</>, glowne: true },
+          { href: "/rejestracja", nazwa: <>Załóż konto &rarr;</>, glowne: true },
           { href: "/wyszukiwarka", nazwa: <>Zobacz, jak działa wyszukiwarka</>, glowne: false },
         ]}
       />
@@ -154,7 +154,7 @@ export default function Strona() {
           </h2>
           <p className="cta-pas__lead">{DOSTEP.probny}</p>
           <Link href="/rejestracja" className="btn-hero btn-hero--glowny">
-            Wypróbuj {OKRES_PROBNY_DNI} dni bezpłatnie &rarr;
+            Załóż konto &rarr;
           </Link>
         </div>
       </section>

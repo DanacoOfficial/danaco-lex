@@ -4,7 +4,7 @@ import Dokument from "@/components/layout/Dokument";
 import { STAN_BAZY } from "@/data/baza";
 
 export const metadata: Metadata = {
-  title: "Granice systemu",
+  title: "Czego nie robimy",
   description:
     "Czego Danaco LEX nie robi i czego nie wie. Pełne wyliczenie ograniczeń serwisu, " +
     "spisane wprost zamiast ukrywania ich w regulaminie.",
@@ -15,7 +15,7 @@ export default function Strona() {
   return (
     <Dokument
       nadtytul="Zastrzeżenia"
-      tytul="Granice systemu"
+      tytul="Czego nie robimy"
       wprowadzenie="Produkt prawniczy, który nie mówi wprost, czego nie potrafi, jest niebezpieczny. Poniżej pełna lista — bez łagodzenia."
       aktualizacja={STAN_BAZY.data}
       spis={[

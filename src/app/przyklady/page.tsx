@@ -18,7 +18,7 @@ const BIEGI = PRZYKLADY as unknown as Bieg[];
 export default function Strona() {
   return (
     <>
-      <HeroPodstrony nadtytul="Wyszukiwarka · przykłady" tytul="Prawdziwe odpowiedzi," wyrozniony="nie makiety" lead={<>Poniżej wyniki wykonane w bazie kontem testowym {BIEGI[0]?.wynik._meta?.wykonano ? `w dniu ${BIEGI[0].wynik._meta.wykonano.slice(0, 10)}` : ""}. Nic nie zostało dopisane ani poprawione: to, co widzisz, to dokładnie to, co dostaje użytkownik — łącznie ze listą sprawdzonych zapytań i zdaniami, które mają źródło.</>} dzialania={[{ href: "/rejestracja", nazwa: <>Wypróbuj {OKRES_PROBNY_DNI} dni &rarr;</>, glowne: true }, { href: "/jak-to-dziala", nazwa: "Jak to działa" }]} />
+      <HeroPodstrony nadtytul="Wyszukiwarka · przykłady" tytul="Prawdziwe odpowiedzi," wyrozniony="nie makiety" lead={<>Poniżej wyniki wykonane w bazie kontem testowym {BIEGI[0]?.wynik._meta?.wykonano ? `w dniu ${BIEGI[0].wynik._meta.wykonano.slice(0, 10)}` : ""}. Nic nie zostało dopisane ani poprawione: to, co widzisz, to dokładnie to, co dostaje użytkownik — łącznie ze listą sprawdzonych zapytań i zdaniami, które mają źródło.</>} dzialania={[{ href: "/rejestracja", nazwa: <>Załóż konto &rarr;</>, glowne: true }, { href: "/jak-to-dziala", nazwa: "Jak to działa" }]} />
       {BIEGI.map((b, i) => (
         <section key={i} className={`sekcja ${i % 2 ? "sekcja--tlo" : ""}`}>
           <div className="lx-pojemnik">

@@ -85,7 +85,7 @@ export default function Strona() {
       </p>
 
       <p style={{ marginTop: "2rem" }}>
-        Zanim powołasz orzeczenie, przeczytaj <Link href="/granice">Granice systemu</Link> —
+        Zanim powołasz orzeczenie, przeczytaj <Link href="/granice">Czego nie robimy</Link> —
         w szczególności o tym, że brak trafienia nie dowodzi braku orzeczenia.
       </p>
     </Dokument>

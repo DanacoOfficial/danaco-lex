@@ -85,7 +85,7 @@ export default function Strona() {
       </p>
 
       <p style={{ marginTop: "2rem" }}>
-        Pełne wyliczenie ograniczeń: <Link href="/granice">Granice systemu</Link>. Zasady
+        Pełne wyliczenie ograniczeń: <Link href="/granice">Czego nie robimy</Link>. Zasady
         korzystania: <Link href="/regulamin">Regulamin</Link>.
       </p>
     </Dokument>

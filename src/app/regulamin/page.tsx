@@ -77,7 +77,7 @@ export default function Strona() {
           Wyszukiwanie jest wykonywane z udziałem wyszukiwarki, który dobiera i wykonuje
           zapytania w bazie. Sposób działania opisuje{" "}
           <Link href="/jak-to-dziala">Zasada działania</Link>, a ograniczenia —{" "}
-          <Link href="/granice">Granice systemu</Link>.
+          <Link href="/granice">Czego nie robimy</Link>.
         </li>
       </ol>
 

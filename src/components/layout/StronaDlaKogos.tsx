@@ -75,7 +75,7 @@ export default function StronaDlaKogos({
       </p>
       <p>
         Przed wdrożeniem w pracy zawodowej przeczytaj{" "}
-        <Link href="/granice">Granice systemu</Link>. Serwis jest narzędziem wyszukiwawczym
+        <Link href="/granice">Czego nie robimy</Link>. Serwis jest narzędziem wyszukiwawczym
         i nie zastępuje weryfikacji w publikatorze urzędowym.
       </p>
     </Dokument>

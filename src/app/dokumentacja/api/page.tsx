@@ -122,7 +122,7 @@ export default function Strona() {
 
       <p style={{ marginTop: "2rem" }}>
         Zobacz też <Link href="/licencja">Licencję i źródła</Link> oraz{" "}
-        <Link href="/granice">Granice systemu</Link>.
+        <Link href="/granice">Czego nie robimy</Link>.
       </p>
     </Dokument>
   );

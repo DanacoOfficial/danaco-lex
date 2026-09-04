@@ -166,7 +166,7 @@ export default function Strona() {
       </p>
       <p>
         Zobacz też <Link href="/slownik">Słownik pojęć</Link> i{" "}
-        <Link href="/granice">Granice systemu</Link>.
+        <Link href="/granice">Czego nie robimy</Link>.
       </p>
     </Dokument>
   );

@@ -55,10 +55,10 @@ export default function Strona() {
       <HeroPodstrony
         nadtytul="Produkt · wyszukiwarka"
         tytul="Pracę wyszukiwawczą"
-        wyrozniony="robi system"
+        wyrozniony="robi za Ciebie wyszukiwarka"
         lead={<>Różnica wobec zwykłej wyszukiwarki jest jedna: nie Ty układasz zapytania.
               Opisujesz, czego potrzebujesz, a resztę — dobór fraz, przejście po wynikach
-              i zwięzłe omówienie ze wskazaniem źródeł — wykonuje system.</>}
+              i zwięzłe omówienie ze wskazaniem źródeł — wykonuje wyszukiwarka.</>}
         dzialania={[
           { href: "/szukaj", nazwa: <>Otwórz wyszukiwarkę &rarr;</>, glowne: true },
           { href: "/przewodniki", nazwa: <>Jak pytać, żeby znaleźć</>, glowne: false },
@@ -120,7 +120,7 @@ export default function Strona() {
             Nie rozstrzyga sprawy, nie udziela porady prawnej i nie zastępuje adwokata ani
             radcy prawnego. Nie twierdzi też niczego o prawie bez wskazania artykułu — jeśli baza czegoś nie potwierdza, mówi wprost, że nie znalazła.
           </p>
-          <Link href="/granice" className="cennik__odsylacz">Granice systemu &rarr;</Link>
+          <Link href="/granice" className="cennik__odsylacz">Czego nie robimy &rarr;</Link>
         </div>
       </section>
 

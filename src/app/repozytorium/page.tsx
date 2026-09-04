@@ -40,7 +40,7 @@ const ZBIORY_REPO = [
     ikona: BookOpen,
     nazwa: "Przepisy",
     liczba: STAN_BAZY.artykuly,
-    jednostka: "jednostek redakcyjnych",
+    jednostka: "przepisów",
     opis:
       "Artykuły, paragrafy, ustępy i punkty w pełnym brzmieniu, każdy przypisany " +
       "do aktu i do wersji czasowej.",
@@ -50,7 +50,7 @@ const ZBIORY_REPO = [
     ikona: FileWarning,
     nazwa: "Autotezy",
     liczba: STAN_BAZY.autotezy,
-    jednostka: "autotez",
+    jednostka: "tez opracowanych",
     opis:
       "Tezy wyprowadzone maszynowo z uzasadnień orzeczeń SN, SA i SO — dla orzeczeń, " +
       "które własnej tezy nie mają. Zawsze oznaczone jako opracowanie, nie jako " +
@@ -88,7 +88,7 @@ export default function Strona() {
               między portalami. Każdy rekord z metryką: skąd pochodzi, od kiedy obowiązuje
               i co się z nim wiąże.</>}
         dzialania={[
-          { href: "/repo", nazwa: <>Wejdź do repozytorium &rarr;</>, glowne: true },
+          { href: "/repo", nazwa: <>Wejdź do biblioteki &rarr;</>, glowne: true },
           { href: "/o-bazie", nazwa: <>Pełny skład bazy</>, glowne: false },
         ]}
       />

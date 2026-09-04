@@ -101,7 +101,7 @@ export default function Strona() {
         <li>Piśmiennictwa naukowego poza komentarzami do przepisów.</li>
       </ul>
       <p>
-        O ograniczeniach mówi szerzej <Link href="/granice">Granice systemu</Link>,
+        O ograniczeniach mówi szerzej <Link href="/granice">Czego nie robimy</Link>,
         a o dacie danych — <Link href="/aktualnosc">Aktualność danych</Link>.
       </p>
     </Dokument>

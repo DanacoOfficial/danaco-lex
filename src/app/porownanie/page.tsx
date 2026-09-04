@@ -33,7 +33,7 @@ function Kom({ w }: { w: string | boolean }) {
 export default function Strona() {
   return (
     <>
-      <HeroPodstrony nadtytul="Porównanie" tytul="Ręczne szukanie" wyrozniony="a Danaco LEX" lead={<>Ta sama praca: znaleźć przepis, orzecznictwo do niego i sprawdzić, czy nic nie umknęło. Różnica jest w tym, kto ją wykonuje i co zostaje po drodze.</>} dzialania={[{ href: "/rejestracja", nazwa: <>Wypróbuj {OKRES_PROBNY_DNI} dni &rarr;</>, glowne: true }, { href: "/przyklady", nazwa: "Przykładowe odpowiedzi" }]} />
+      <HeroPodstrony nadtytul="Porównanie" tytul="Ręczne szukanie" wyrozniony="a Danaco LEX" lead={<>Ta sama praca: znaleźć przepis, orzecznictwo do niego i sprawdzić, czy nic nie umknęło. Różnica jest w tym, kto ją wykonuje i co zostaje po drodze.</>} dzialania={[{ href: "/rejestracja", nazwa: <>Załóż konto &rarr;</>, glowne: true }, { href: "/przyklady", nazwa: "Przykładowe odpowiedzi" }]} />
       <section className="sekcja lx-pojemnik">
         <div className="przewijana">
           <table className="tabela por">
@@ -41,7 +41,7 @@ export default function Strona() {
             <tbody>{WIERSZE.map((w) => (<tr key={w.cecha}><th scope="row">{w.cecha}</th><td><Kom w={w.reczne} /></td><td><Kom w={w.lex} /></td></tr>))}</tbody>
           </table>
         </div>
-        <p className="konto__drobne"><Minus size={12} aria-hidden="true" /> Ostatni wiersz jest celowy: ani portale, ani Danaco LEX nie udzielają porady prawnej. Serwis podaje przepisy i wyroki i wskazuje, co z niego wynika. <Link href="/granice">Granice systemu</Link>.</p>
+        <p className="konto__drobne"><Minus size={12} aria-hidden="true" /> Ostatni wiersz jest celowy: ani portale, ani Danaco LEX nie udzielają porady prawnej. Serwis podaje przepisy i wyroki i wskazuje, co z niego wynika. <Link href="/granice">Czego nie robimy</Link>.</p>
       </section>
       <section className="sekcja sekcja--tlo"><div className="lx-pojemnik">
         <p className="sekcja__nad">Uczciwie</p>

@@ -92,7 +92,7 @@ export default function Strona() {
         Nie udzielamy porad prawnych i nie oceniamy indywidualnych spraw — także mailem.
         Serwis udostępnia materiał źródłowy; sprawa wymagająca oceny prawnej należy do
         adwokata lub radcy prawnego. Zakres opisuje{" "}
-        <Link href="/granice">Granice systemu</Link>.
+        <Link href="/granice">Czego nie robimy</Link>.
       </p>
     </Dokument>
   );

@@ -39,7 +39,7 @@ const DZIALY = [
   },
   {
     href: "/granice",
-    nazwa: "Granice systemu",
+    nazwa: "Czego nie robimy",
     opis: "Czego serwis nie robi i czego nie wie — spisane wprost.",
   },
   {
