@@ -119,3 +119,12 @@
 .pole-glowne__przyklad { font-size: .8125rem; color: var(--color-text-secondary); background: var(--color-bg-surface); border: 1px solid var(--color-border-default); border-radius: 999px; padding: .375rem .875rem; cursor: pointer; font-family: var(--font-ui); }
 .pas-szukania .pole-glowne__przyklad { color: var(--color-text-light-secondary); border-color: var(--color-border-light); background: color-mix(in srgb, var(--color-text-light) 8%, transparent); }
 .pas-szukania .pole-glowne__przyklad:hover { color: var(--color-text-light); border-color: var(--color-brand-gold); }
+/* Pojemnik hero jest elementem kolumny flex: margin:auto z .lx-pojemnik zwezal go do tresci i centrowal. */
+.hero .hero__pojemnik { width: 100%; }
+.produkt { position: relative; overflow: hidden; }
+
+.por th[scope="row"] { font-weight: 600; background: transparent; width: 16rem; }
+.por__tak { display: inline-flex; gap: .375rem; align-items: center; color: var(--color-success); font-weight: 600; }
+.por__nie { display: inline-flex; gap: .375rem; align-items: center; color: var(--color-text-muted); }
+.liczby--szeroko { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.liczby--szeroko dd { font-size: .8125rem; }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Dokument from "@/components/layout/Dokument";
 import { SLOWNIK } from "@/data/slownik";
+import { slugPojecia } from "./[pojecie]/page";
 import { STAN_BAZY } from "@/data/baza";
 
 export const metadata: Metadata = {

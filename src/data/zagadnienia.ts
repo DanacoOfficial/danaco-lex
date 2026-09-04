@@ -340,4 +340,544 @@ export const ZAGADNIENIA: Zagadnienie[] = [
     ],
     powiazane: ["przedawnienie-roszczen", "odpowiedzialnosc-odszkodowawcza"],
   },
+  {
+    slug: "umowa-najmu-mieszkania",
+    tytul: "Najem mieszkania",
+    galaz: "Prawo mieszkaniowe",
+    skrot: "Wypowiedzenie, podwyżka czynszu, kaucja i eksmisja — co wolno wynajmującemu, a co najemcy.",
+    wstep:
+      "Najem lokalu mieszkalnego rządzi się dwoma zbiorami przepisów naraz: Kodeksem cywilnym " +
+      "i ustawą o ochronie praw lokatorów. Ta druga ogranicza swobodę wynajmującego dużo " +
+      "mocniej, niż wynika z samej umowy.",
+    odCzegoZaczac: [
+      "Ustal rodzaj najmu: zwykły, okazjonalny czy instytucjonalny — od tego zależy tryb wypowiedzenia.",
+      "Sprawdź, czy umowa jest na czas oznaczony i czy przewiduje przyczyny wypowiedzenia.",
+      "Policz terminy: wypowiedzenie, podwyżka czynszu i zwrot kaucji mają ustawowe minimum.",
+    ],
+    naCoUwazac: [
+      "Wypowiedzenie najmu mieszkania wymaga formy pisemnej i wskazania przyczyny z ustawy.",
+      "Podwyżka czynszu ponad określony próg może być zakwestionowana przed sądem.",
+      "Samodzielne usunięcie lokatora bez wyroku eksmisyjnego jest bezprawne niezależnie od zaległości.",
+    ],
+    pytania: [
+      "kiedy wynajmujący może wypowiedzieć umowę najmu mieszkania na czas nieoznaczony",
+      "w jakim terminie trzeba zwrócić kaucję po zakończeniu najmu",
+      "czym różni się najem okazjonalny od zwykłego najmu",
+      "kiedy sąd przyznaje prawo do lokalu socjalnego przy eksmisji",
+    ],
+    powiazane: ["klauzule-niedozwolone", "egzekucja-komornicza"],
+  },
+  {
+    slug: "reklamacja-i-rekojmia",
+    tytul: "Reklamacja i rękojmia",
+    galaz: "Prawo konsumenckie",
+    skrot: "Wadliwy towar, odmowa naprawy, zwrot pieniędzy — uprawnienia kupującego i obowiązki sprzedawcy.",
+    wstep:
+      "Konsument reklamuje towar u sprzedawcy na podstawie ustawy o prawach konsumenta, " +
+      "przedsiębiorca — z rękojmi w Kodeksie cywilnym. Gwarancja producenta jest trzecią, " +
+      "osobną ścieżką i nie wyłącza pozostałych.",
+    odCzegoZaczac: [
+      "Ustal, kto kupował: konsument, przedsiębiorca na prawach konsumenta czy przedsiębiorca.",
+      "Sprawdź datę wydania towaru — od niej liczy się okres odpowiedzialności sprzedawcy.",
+      "Wybierz żądanie: naprawa, wymiana, obniżenie ceny albo odstąpienie od umowy.",
+    ],
+    naCoUwazac: [
+      "Brak odpowiedzi sprzedawcy na reklamację w ustawowym terminie oznacza jej uznanie.",
+      "Odstąpienie od umowy nie przysługuje, gdy wada jest nieistotna.",
+      "Domniemanie istnienia wady w chwili wydania działa na korzyść konsumenta tylko przez określony czas.",
+    ],
+    pytania: [
+      "ile czasu ma sprzedawca na rozpatrzenie reklamacji konsumenta",
+      "kiedy konsument może odstąpić od umowy z powodu wady towaru",
+      "czy przedsiębiorca może reklamować towar z rękojmi",
+      "czy gwarancja wyłącza uprawnienia z rękojmi",
+    ],
+    powiazane: ["klauzule-niedozwolone", "odstapienie-od-umowy-zawartej-na-odleglosc"],
+  },
+  {
+    slug: "odstapienie-od-umowy-zawartej-na-odleglosc",
+    tytul: "Odstąpienie od umowy zawartej na odległość",
+    galaz: "Prawo konsumenckie",
+    skrot: "14 dni na zwrot zakupu przez internet — kiedy przysługuje, kiedy nie i kto płaci za odesłanie.",
+    wstep:
+      "Zakup przez internet albo poza lokalem przedsiębiorcy daje konsumentowi prawo odstąpienia " +
+      "bez podania przyczyny. Prawo to ma jednak wyjątki, o których sprzedawcy chętnie " +
+      "zapominają w regulaminach — i o których konsumenci nie wiedzą.",
+    odCzegoZaczac: [
+      "Sprawdź, czy sprzedawca poinformował o prawie odstąpienia — brak informacji wydłuża termin.",
+      "Ustal, czy towar nie należy do kategorii wyłączonych (rzeczy na zamówienie, treści cyfrowe, produkty łatwo psujące się).",
+      "Złóż oświadczenie w formie dającej dowód nadania.",
+    ],
+    naCoUwazac: [
+      "Termin liczy się od objęcia rzeczy w posiadanie, nie od dnia zamówienia.",
+      "Konsument odpowiada za zmniejszenie wartości rzeczy wynikające z korzystania ponad sprawdzenie.",
+      "Regulamin sklepu nie może skracać ustawowego terminu ani obciążać konsumenta kosztami ponad zwrot przesyłki.",
+    ],
+    pytania: [
+      "od kiedy liczy się 14 dni na odstąpienie od umowy zawartej przez internet",
+      "kiedy konsument nie może odstąpić od umowy zawartej na odległość",
+      "kto ponosi koszt odesłania towaru przy odstąpieniu od umowy",
+      "jaki jest termin odstąpienia gdy sprzedawca nie poinformował o tym prawie",
+    ],
+    powiazane: ["reklamacja-i-rekojmia", "klauzule-niedozwolone"],
+  },
+  {
+    slug: "kara-umowna",
+    tytul: "Kara umowna",
+    galaz: "Prawo cywilne",
+    skrot: "Kiedy kara umowna się należy, kiedy sąd ją obniża i czy można żądać więcej niż zastrzeżono.",
+    wstep:
+      "Kara umowna zastępuje odszkodowanie za niewykonanie zobowiązania niepieniężnego. " +
+      "Nie trzeba udowadniać szkody, ale dłużnik może żądać jej miarkowania, a wierzyciel " +
+      "odszkodowania ponad karę tylko wtedy, gdy umowa to przewiduje.",
+    odCzegoZaczac: [
+      "Sprawdź, czy kara dotyczy zobowiązania niepieniężnego — za opóźnienie w zapłacie kara umowna jest nieważna.",
+      "Ustal, czy zastrzeżono karę za zwłokę czy za opóźnienie: przy zwłoce liczy się wina dłużnika.",
+      "Porównaj wysokość kary z wartością zobowiązania — rażące wygórowanie uzasadnia miarkowanie.",
+    ],
+    naCoUwazac: [
+      "Kara umowna należy się co do zasady bez względu na wysokość poniesionej szkody.",
+      "Dłużnik może żądać zmniejszenia kary, gdy zobowiązanie wykonał w znacznej części.",
+      "Kara bez określenia jej maksymalnej wysokości albo terminu końcowego bywa uznawana za nieważną.",
+    ],
+    pytania: [
+      "czy można zastrzec karę umowną za opóźnienie w zapłacie",
+      "kiedy sąd miarkuje karę umowną jako rażąco wygórowaną",
+      "czy wierzyciel musi wykazać szkodę żeby żądać kary umownej",
+      "czy kara umowna bez górnej granicy jest ważna",
+    ],
+    powiazane: ["odpowiedzialnosc-odszkodowawcza", "klauzule-niedozwolone"],
+  },
+  {
+    slug: "zasiedzenie-nieruchomosci",
+    tytul: "Zasiedzenie nieruchomości",
+    galaz: "Prawo cywilne",
+    skrot: "Po jakim czasie posiadacz staje się właścicielem i co znaczy dobra oraz zła wiara.",
+    wstep:
+      "Zasiedzenie przenosi własność na posiadacza samoistnego po upływie ustawowego terminu. " +
+      "Kluczem jest charakter posiadania — władanie jak właściciel, nie jak najemca czy " +
+      "dzierżawca — oraz to, czy posiadacz wiedział, że właścicielem nie jest.",
+    odCzegoZaczac: [
+      "Ustal początek posiadania samoistnego i sposób jego wykonywania.",
+      "Oceń dobrą albo złą wiarę w chwili objęcia w posiadanie — od tego zależy termin.",
+      "Sprawdź, czy bieg terminu nie został przerwany pozwem o wydanie nieruchomości.",
+    ],
+    naCoUwazac: [
+      "Posiadanie zależne (najem, dzierżawa, użyczenie) nie prowadzi do zasiedzenia.",
+      "Nieruchomości należące do Skarbu Państwa i gmin miały w przeszłości wyłączenia — liczy się data.",
+      "Zasiedzenie stwierdza sąd w postępowaniu nieprocesowym; wniosek może złożyć każdy zainteresowany.",
+    ],
+    pytania: [
+      "ile lat trwa zasiedzenie nieruchomości w złej wierze",
+      "czym różni się posiadanie samoistne od zależnego przy zasiedzeniu",
+      "czy można zasiedzieć udział we współwłasności nieruchomości",
+      "czy pozew o wydanie nieruchomości przerywa bieg zasiedzenia",
+    ],
+    powiazane: ["sluzebnosc-i-droga-konieczna", "spadek-i-zachowek"],
+  },
+  {
+    slug: "sluzebnosc-i-droga-konieczna",
+    tytul: "Służebność i droga konieczna",
+    galaz: "Prawo cywilne",
+    skrot: "Dostęp do drogi publicznej przez cudzy grunt, służebność przesyłu i wynagrodzenie za nią.",
+    wstep:
+      "Nieruchomość bez dostępu do drogi publicznej może uzyskać go sądownie przez cudzy grunt " +
+      "za wynagrodzeniem. Podobną konstrukcję ma służebność przesyłu dla urządzeń sieciowych — " +
+      "z osobnym orzecznictwem o wynagrodzeniu i zasiedzeniu.",
+    odCzegoZaczac: [
+      "Ustal, czy nieruchomość rzeczywiście nie ma odpowiedniego dostępu — nie wystarczy dostęp niewygodny.",
+      "Rozważ przebieg drogi najmniej uciążliwy dla gruntu obciążonego.",
+      "Przy słupach i rurach sprawdź, czy przedsiębiorstwo przesyłowe nie zasiedziało już służebności.",
+    ],
+    naCoUwazac: [
+      "Droga konieczna jest ustanawiana za wynagrodzeniem, także gdy właściciel obciążonego gruntu nie żąda go wprost.",
+      "Brak dostępu wywołany własnym działaniem właściciela może wyłączyć roszczenie.",
+      "Wynagrodzenie za bezumowne korzystanie z gruntu pod urządzeniami przesyłowymi przedawnia się jak inne roszczenia majątkowe.",
+    ],
+    pytania: [
+      "kiedy sąd ustanawia drogę konieczną przez sąsiednią działkę",
+      "jak liczy się wynagrodzenie za ustanowienie służebności przesyłu",
+      "czy przedsiębiorstwo energetyczne może zasiedzieć służebność przesyłu",
+      "czy dostęp do drogi publicznej przez drogę wewnętrzną jest odpowiedni",
+    ],
+    powiazane: ["zasiedzenie-nieruchomosci", "odpowiedzialnosc-odszkodowawcza"],
+  },
+  {
+    slug: "umowa-o-dzielo-a-zlecenie",
+    tytul: "Umowa o dzieło a zlecenie",
+    galaz: "Prawo cywilne",
+    skrot: "Rezultat czy staranne działanie — od tego zależą składki ZUS, odpowiedzialność i wypowiedzenie.",
+    wstep:
+      "Rozróżnienie dzieła od zlecenia ma skutki daleko poza Kodeksem cywilnym: ZUS kwestionuje " +
+      "umowy o dzieło zawarte na czynności powtarzalne, a sądy badają, czy strony umówiły się " +
+      "na konkretny, sprawdzalny rezultat.",
+    odCzegoZaczac: [
+      "Nazwij rezultat: czy da się go zbadać na istnienie wad w chwili odbioru.",
+      "Sprawdź, czy czynności są powtarzalne i ciągłe — to cechy zlecenia lub stosunku pracy.",
+      "Przy sporze z ZUS zbierz dowody na indywidualny charakter dzieła.",
+    ],
+    naCoUwazac: [
+      "Nazwa umowy nie przesądza jej charakteru — liczy się treść i sposób wykonania.",
+      "Umowa zlecenia może być wypowiedziana w każdym czasie, dzieło — tylko na zasadach szczególnych.",
+      "Roszczenia z umowy o dzieło przedawniają się z krótszym terminem niż ogólny.",
+    ],
+    pytania: [
+      "czym różni się umowa o dzieło od umowy zlecenia w orzecznictwie Sądu Najwyższego",
+      "kiedy ZUS może uznać umowę o dzieło za umowę zlecenia",
+      "jaki jest termin przedawnienia roszczeń z umowy o dzieło",
+      "czy wykonawca dzieła odpowiada za wady po odbiorze",
+    ],
+    powiazane: ["wypowiedzenie-umowy-o-prace", "przedawnienie-roszczen"],
+  },
+  {
+    slug: "wynagrodzenie-i-nadgodziny",
+    tytul: "Wynagrodzenie i nadgodziny",
+    galaz: "Prawo pracy",
+    skrot: "Niewypłacona pensja, praca w nadgodzinach, dodatki i termin dochodzenia zaległości.",
+    wstep:
+      "Wynagrodzenie za pracę podlega szczególnej ochronie: nie można się go zrzec, potrącenia " +
+      "są ograniczone, a za pracę ponad normę należy się dodatek albo czas wolny. Spory najczęściej " +
+      "dotyczą dowodów — ewidencji czasu pracy, którą prowadzi pracodawca.",
+    odCzegoZaczac: [
+      "Zbierz własne zapisy czasu pracy — grafiki, wiadomości, logowania do systemów.",
+      "Ustal system czasu pracy i okres rozliczeniowy z regulaminu pracy.",
+      "Sprawdź termin przedawnienia roszczeń ze stosunku pracy — jest krótszy niż w prawie cywilnym.",
+    ],
+    naCoUwazac: [
+      "Brak ewidencji czasu pracy obciąża pracodawcę, ale nie zwalnia pracownika z uprawdopodobnienia nadgodzin.",
+      "Ryczałt za nadgodziny jest dopuszczalny tylko przy pracy stale poza zakładem i musi odpowiadać przewidywanemu wymiarowi.",
+      "Kierownicy wyodrębnionych komórek nie mają prawa do dodatku, chyba że nadgodziny są stałe.",
+    ],
+    pytania: [
+      "jak udowodnić pracę w nadgodzinach gdy pracodawca nie prowadził ewidencji",
+      "ile wynosi dodatek za pracę w godzinach nadliczbowych w niedzielę",
+      "kiedy przedawnia się roszczenie o zaległe wynagrodzenie",
+      "czy kierownik ma prawo do wynagrodzenia za nadgodziny",
+    ],
+    powiazane: ["wypowiedzenie-umowy-o-prace", "mobbing-i-dyskryminacja"],
+  },
+  {
+    slug: "urlop-i-zwolnienie-lekarskie",
+    tytul: "Urlop i zwolnienie lekarskie",
+    galaz: "Prawo pracy",
+    skrot: "Wymiar urlopu, zaległy urlop, ekwiwalent, zwolnienie chorobowe i ochrona przed wypowiedzeniem.",
+    wstep:
+      "Prawo do urlopu i do świadczeń w czasie choroby to dwa najczęstsze punkty sporu przy " +
+      "rozstaniu z pracodawcą. Zasady wydają się proste, ale terminy wykorzystania urlopu, " +
+      "kontrola zwolnień i ochrona w czasie choroby mają bogate orzecznictwo.",
+    odCzegoZaczac: [
+      "Policz wymiar urlopu na podstawie stażu, w tym okresów nauki.",
+      "Ustal, do kiedy pracodawca musi udzielić zaległego urlopu.",
+      "Przy chorobie sprawdź długość okresu ochronnego zależnego od stażu.",
+    ],
+    naCoUwazac: [
+      "Ekwiwalent za niewykorzystany urlop należy się tylko przy rozwiązaniu umowy.",
+      "Pracodawca może wysłać na zaległy urlop bez zgody pracownika, ale nie na bieżący.",
+      "Wypowiedzenie w czasie usprawiedliwionej nieobecności jest niedopuszczalne tylko do upływu okresu ochronnego.",
+    ],
+    pytania: [
+      "czy pracodawca może zmusić do wykorzystania zaległego urlopu",
+      "kiedy pracodawca może rozwiązać umowę z pracownikiem na długim zwolnieniu lekarskim",
+      "jak liczy się ekwiwalent za niewykorzystany urlop",
+      "czy urlop na żądanie może być odmówiony",
+    ],
+    powiazane: ["wypowiedzenie-umowy-o-prace", "rozwiazanie-bez-wypowiedzenia"],
+  },
+  {
+    slug: "podzial-majatku-po-rozwodzie",
+    tytul: "Podział majątku po rozwodzie",
+    galaz: "Prawo rodzinne",
+    skrot: "Co wchodzi do majątku wspólnego, nierówne udziały, nakłady i rozliczenie kredytu.",
+    wstep:
+      "Po ustaniu wspólności majątkowej każdy z małżonków ma udział w majątku wspólnym. " +
+      "Spór toczy się o to, co do niego należy, czy udziały są równe i jak rozliczyć nakłady " +
+      "z majątku osobistego oraz kredyt hipoteczny na wspólne mieszkanie.",
+    odCzegoZaczac: [
+      "Sporządź spis składników majątku wspólnego według stanu z dnia ustania wspólności.",
+      "Zbierz dowody nakładów z majątku osobistego — darowizny, spadki, środki sprzed ślubu.",
+      "Rozważ, czy zachodzą ważne powody do nierównych udziałów.",
+    ],
+    naCoUwazac: [
+      "Wartość składników sąd ustala według cen z chwili podziału, nie z dnia rozwodu.",
+      "Kredyt hipoteczny nie jest dzielony między małżonków wobec banku — rozliczenie dotyczy tylko spłat.",
+      "Nierówne udziały wymagają wykazania rażącego i uporczywego nieprzyczyniania się do majątku, nie samej różnicy zarobków.",
+    ],
+    pytania: [
+      "czy przy podziale majątku sąd uwzględnia kredyt hipoteczny",
+      "kiedy sąd ustala nierówne udziały w majątku wspólnym",
+      "jak rozliczyć nakłady z majątku osobistego na wspólne mieszkanie",
+      "według jakiej daty ustala się wartość majątku wspólnego",
+    ],
+    powiazane: ["rozwod", "alimenty"],
+  },
+  {
+    slug: "kontakty-z-dzieckiem",
+    tytul: "Kontakty z dzieckiem",
+    galaz: "Prawo rodzinne",
+    skrot: "Uregulowanie kontaktów, ich egzekwowanie, ograniczenie i zakaz — niezależnie od władzy rodzicielskiej.",
+    wstep:
+      "Kontakty z dzieckiem są prawem i obowiązkiem rodzica, odrębnym od władzy rodzicielskiej. " +
+      "Sąd ustala je, gdy rodzice nie potrafią się porozumieć, a przy utrudnianiu może nakazać " +
+      "zapłatę sumy pieniężnej za każde naruszenie.",
+    odCzegoZaczac: [
+      "Spisz dotychczasowy sposób kontaktów i próby porozumienia.",
+      "Sformułuj wniosek konkretnie: dni, godziny, miejsce, święta, wakacje, kontakt telefoniczny.",
+      "Przy utrudnianiu kontaktów rozważ wniosek o zagrożenie sumą pieniężną.",
+    ],
+    naCoUwazac: [
+      "Pozbawienie władzy rodzicielskiej nie odbiera prawa do kontaktów.",
+      "Ograniczenie kontaktów wymaga wykazania zagrożenia dobra dziecka, nie konfliktu rodziców.",
+      "Suma pieniężna za naruszenie kontaktów wymaga wcześniejszego postanowienia o zagrożeniu.",
+    ],
+    pytania: [
+      "jak sąd ustala kontakty z dzieckiem gdy rodzice mieszkają w różnych miastach",
+      "co zrobić gdy matka utrudnia kontakty z dzieckiem ustalone przez sąd",
+      "czy dziadkowie mogą żądać uregulowania kontaktów z wnukiem",
+      "kiedy sąd zakazuje kontaktów z dzieckiem",
+    ],
+    powiazane: ["wladza-rodzicielska", "alimenty"],
+  },
+  {
+    slug: "dziedziczenie-i-testament",
+    tytul: "Dziedziczenie ustawowe i testament",
+    galaz: "Prawo spadkowe",
+    skrot: "Kto dziedziczy bez testamentu, jak ważnie sporządzić testament i kiedy można go podważyć.",
+    wstep:
+      "Brak testamentu uruchamia dziedziczenie ustawowe według kolejności krewnych i małżonka. " +
+      "Testament zmienia tę kolejność, ale musi spełnić wymogi formy; nieważny testament " +
+      "odsyła do ustawy, a zapisy windykacyjne wymagają formy aktu notarialnego.",
+    odCzegoZaczac: [
+      "Ustal krąg spadkobierców ustawowych i ich udziały.",
+      "Sprawdź formę testamentu: własnoręczny musi być w całości napisany ręką, datowany i podpisany.",
+      "Policz termin na odrzucenie spadku — od dowiedzenia się o tytule powołania.",
+    ],
+    naCoUwazac: [
+      "Testament sporządzony w stanie wyłączającym świadome powzięcie decyzji jest nieważny, ale zarzut ma termin.",
+      "Przyjęcie spadku z dobrodziejstwem inwentarza jest dziś zasadą przy milczeniu spadkobiercy.",
+      "Wydziedziczenie wymaga wskazania w testamencie przyczyny z ustawy.",
+    ],
+    pytania: [
+      "kto dziedziczy po zmarłym gdy nie ma testamentu i dzieci",
+      "jakie wymogi musi spełniać testament własnoręczny",
+      "w jakim terminie można odrzucić spadek",
+      "kiedy testament jest nieważny z powodu stanu psychicznego spadkodawcy",
+    ],
+    powiazane: ["spadek-i-zachowek", "podzial-majatku-po-rozwodzie"],
+  },
+  {
+    slug: "przestepstwo-oszustwa",
+    tytul: "Oszustwo",
+    galaz: "Prawo karne",
+    skrot: "Kiedy niewykonanie umowy staje się oszustwem, zamiar i rozporządzenie mieniem.",
+    wstep:
+      "Nie każdy niezapłacony dług jest oszustwem. Przestępstwo wymaga zamiaru wprowadzenia " +
+      "w błąd już w chwili zawierania umowy i doprowadzenia do niekorzystnego rozporządzenia " +
+      "mieniem — sądy karne badają to bardzo szczegółowo.",
+    odCzegoZaczac: [
+      "Ustal, co sprawca wiedział i zamierzał w chwili transakcji — dowody z tego okresu są kluczowe.",
+      "Odróżnij oszustwo od zwykłego niewykonania zobowiązania.",
+      "Rozważ zawiadomienie o przestępstwie i pozew cywilny równolegle.",
+    ],
+    naCoUwazac: [
+      "Późniejsza niewypłacalność nie dowodzi zamiaru w chwili umowy.",
+      "Pokrzywdzony może dochodzić naprawienia szkody w procesie karnym.",
+      "Oszustwo na małą wartość może być wykroczeniem, nie przestępstwem.",
+    ],
+    pytania: [
+      "kiedy niewykonanie umowy jest oszustwem a kiedy sprawą cywilną",
+      "czym jest niekorzystne rozporządzenie mieniem przy oszustwie",
+      "czy pokrzywdzony oszustwem może żądać naprawienia szkody w procesie karnym",
+      "jaka jest kara za oszustwo w stosunku do mienia znacznej wartości",
+    ],
+    powiazane: ["odpowiedzialnosc-odszkodowawcza", "nakaz-zaplaty"],
+  },
+  {
+    slug: "jazda-po-alkoholu",
+    tytul: "Prowadzenie pojazdu po alkoholu",
+    galaz: "Prawo karne",
+    skrot: "Stan nietrzeźwości a stan po użyciu, zakaz prowadzenia pojazdów, warunkowe umorzenie i blokada alkoholowa.",
+    wstep:
+      "Granica między wykroczeniem a przestępstwem przebiega przez stężenie alkoholu. " +
+      "Konsekwencje obejmują nie tylko karę, ale obligatoryjny zakaz prowadzenia pojazdów " +
+      "i świadczenie pieniężne; orzecznictwo dotyczy głównie ich wymiaru i skrócenia.",
+    odCzegoZaczac: [
+      "Ustal wynik badania i sposób jego przeprowadzenia — błędy procedury bywają podstawą obrony.",
+      "Sprawdź przesłanki warunkowego umorzenia postępowania.",
+      "Rozważ wniosek o blokadę alkoholową po połowie okresu zakazu.",
+    ],
+    naCoUwazac: [
+      "Zakaz prowadzenia pojazdów jest obligatoryjny, a jego minimalny wymiar wynika z ustawy.",
+      "Ponowne prowadzenie w stanie nietrzeźwości w okresie zakazu jest odrębnym przestępstwem.",
+      "Warunkowe umorzenie nie wyłącza zakazu, ale pozwala go skrócić.",
+    ],
+    pytania: [
+      "od jakiego stężenia alkoholu prowadzenie pojazdu jest przestępstwem",
+      "kiedy sąd może warunkowo umorzyć postępowanie za jazdę po alkoholu",
+      "kiedy można ubiegać się o blokadę alkoholową zamiast zakazu",
+      "jaka jest kara za prowadzenie pojazdu mimo zakazu sądowego",
+    ],
+    powiazane: ["przestepstwo-oszustwa", "odpowiedzialnosc-odszkodowawcza"],
+  },
+  {
+    slug: "odwolanie-od-decyzji-administracyjnej",
+    tytul: "Odwołanie od decyzji administracyjnej",
+    galaz: "Prawo administracyjne",
+    skrot: "Terminy, organ odwoławczy, skarga do WSA i co znaczy, że decyzja jest ostateczna.",
+    wstep:
+      "Decyzja organu pierwszej instancji podlega odwołaniu do organu wyższego stopnia, " +
+      "a potem skardze do sądu administracyjnego. Każdy etap ma własny termin i własne " +
+      "wymogi; przekroczenie któregokolwiek zamyka drogę bez badania sprawy.",
+    odCzegoZaczac: [
+      "Sprawdź pouczenie w decyzji — błędne pouczenie nie może szkodzić stronie.",
+      "Policz termin od doręczenia, uwzględniając zasady doręczeń zastępczych.",
+      "Przy skardze do WSA pamiętaj o wyczerpaniu środków zaskarżenia i o wpisie sądowym.",
+    ],
+    naCoUwazac: [
+      "Odwołanie nie wymaga uzasadnienia — wystarczy, że strona nie jest zadowolona z decyzji.",
+      "Uchybienie terminu można naprawić wnioskiem o przywrócenie tylko przy braku winy.",
+      "Skarga do WSA idzie za pośrednictwem organu, nie bezpośrednio do sądu.",
+    ],
+    pytania: [
+      "w jakim terminie wnosi się odwołanie od decyzji administracyjnej",
+      "kiedy sąd administracyjny przywraca termin do wniesienia skargi",
+      "czy organ odwoławczy może wydać decyzję mniej korzystną dla odwołującego",
+      "co oznacza że decyzja administracyjna jest ostateczna i prawomocna",
+    ],
+    powiazane: ["dostep-do-informacji-publicznej", "pozwolenie-na-budowe"],
+  },
+  {
+    slug: "pozwolenie-na-budowe",
+    tytul: "Pozwolenie na budowę i samowola",
+    galaz: "Prawo administracyjne",
+    skrot: "Co wymaga pozwolenia, co zgłoszenia, legalizacja samowoli i nakaz rozbiórki.",
+    wstep:
+      "Prawo budowlane rozróżnia roboty wymagające pozwolenia, zgłoszenia i te wolne od obu. " +
+      "Budowa bez wymaganej zgody to samowola, którą można zalegalizować za opłatą albo " +
+      "która kończy się nakazem rozbiórki — orzecznictwo WSA i NSA jest tu obszerne.",
+    odCzegoZaczac: [
+      "Zakwalifikuj roboty: budowa, przebudowa, remont czy rozbiórka — każda ma inny reżim.",
+      "Sprawdź zgodność z planem miejscowym albo warunkami zabudowy.",
+      "Przy samowoli oceń możliwość legalizacji i wysokość opłaty.",
+    ],
+    naCoUwazac: [
+      "Milczenie organu po zgłoszeniu oznacza zgodę dopiero po upływie ustawowego terminu.",
+      "Nakaz rozbiórki dotyczy obiektu niezależnie od zmiany właściciela.",
+      "Legalizacja uproszczona dotyczy obiektów zakończonych co najmniej dwadzieścia lat wcześniej.",
+    ],
+    pytania: [
+      "jakie budynki gospodarcze można postawić bez pozwolenia na budowę",
+      "kiedy organ nadzoru budowlanego nakazuje rozbiórkę samowoli budowlanej",
+      "jak przebiega legalizacja samowoli budowlanej i ile kosztuje",
+      "czy sprzeciw do zgłoszenia budowy można zaskarżyć",
+    ],
+    powiazane: ["odwolanie-od-decyzji-administracyjnej", "sluzebnosc-i-droga-konieczna"],
+  },
+  {
+    slug: "dostep-do-informacji-publicznej",
+    tytul: "Dostęp do informacji publicznej",
+    galaz: "Prawo administracyjne",
+    skrot: "Co jest informacją publiczną, terminy, odmowa i bezczynność organu przed WSA.",
+    wstep:
+      "Każdy może żądać informacji publicznej bez wykazywania interesu. Organ ma krótki termin, " +
+      "odmawia decyzją, a jego bezczynność zaskarża się do sądu administracyjnego. Spory dotyczą " +
+      "granic pojęcia informacji publicznej i informacji przetworzonej.",
+    odCzegoZaczac: [
+      "Sformułuj wniosek konkretnie: jaki dokument, jaka informacja, w jakiej formie.",
+      "Licz termin od dnia wpływu wniosku do organu.",
+      "Przy milczeniu organu rozważ skargę na bezczynność bez wcześniejszego ponaglenia.",
+    ],
+    naCoUwazac: [
+      "Informacja przetworzona wymaga wykazania szczególnie istotnego interesu publicznego.",
+      "Odmowa musi mieć formę decyzji administracyjnej z uzasadnieniem.",
+      "Spółki komunalne i inne podmioty wykonujące zadania publiczne też są zobowiązane.",
+    ],
+    pytania: [
+      "czym różni się informacja publiczna prosta od przetworzonej",
+      "w jakim terminie organ musi udostępnić informację publiczną",
+      "czy umowa zawarta przez gminę jest informacją publiczną",
+      "jak złożyć skargę na bezczynność w sprawie informacji publicznej",
+    ],
+    powiazane: ["odwolanie-od-decyzji-administracyjnej"],
+  },
+  {
+    slug: "odpowiedzialnosc-czlonkow-zarzadu",
+    tytul: "Odpowiedzialność członków zarządu",
+    galaz: "Prawo gospodarcze",
+    skrot: "Kiedy członek zarządu spółki z o.o. odpowiada za długi spółki własnym majątkiem i jak się uwolnić.",
+    wstep:
+      "Bezskuteczność egzekucji przeciwko spółce z ograniczoną odpowiedzialnością otwiera wierzycielowi " +
+      "drogę do majątku członków zarządu. Obroną jest wykazanie, że wniosek o upadłość złożono " +
+      "w czasie właściwym albo że wierzyciel i tak nie poniósłby szkody.",
+    odCzegoZaczac: [
+      "Zbierz dowód bezskuteczności egzekucji wobec spółki — postanowienie komornika albo inne.",
+      "Ustal skład zarządu w chwili powstania i wymagalności zobowiązania.",
+      "Sprawdź, kiedy spółka stała się niewypłacalna i czy złożono wniosek o upadłość.",
+    ],
+    naCoUwazac: [
+      "Odpowiedzialność obejmuje także byłych członków zarządu za zobowiązania z okresu ich kadencji.",
+      "Roszczenie przedawnia się z terminem właściwym dla czynów niedozwolonych.",
+      "Podobna odpowiedzialność za zaległości podatkowe działa na zasadach Ordynacji podatkowej.",
+    ],
+    pytania: [
+      "kiedy członek zarządu spółki z o.o. odpowiada za jej długi",
+      "co znaczy złożenie wniosku o upadłość we właściwym czasie",
+      "czy były członek zarządu odpowiada za zobowiązania powstałe po jego odwołaniu",
+      "jak przedawnia się roszczenie przeciwko członkowi zarządu",
+    ],
+    powiazane: ["egzekucja-komornicza", "nakaz-zaplaty"],
+  },
+  {
+    slug: "spor-z-bankiem-o-kredyt",
+    tytul: "Spór z bankiem o kredyt",
+    galaz: "Prawo konsumenckie",
+    skrot: "Klauzule przeliczeniowe, nieważność umowy, sankcja kredytu darmowego i rozliczenie stron.",
+    wstep:
+      "Spory kredytowe toczą się o abuzywność postanowień umownych i skutki ich usunięcia: " +
+      "od nieważności całej umowy, przez rozliczenie świadczeń, po sankcję kredytu darmowego " +
+      "przy błędach w umowie konsumenckiej. Orzecznictwo SN i TSUE zmienia się szybko.",
+    odCzegoZaczac: [
+      "Zidentyfikuj kwestionowane postanowienia i ich wpływ na wysokość świadczeń.",
+      "Ustal, czy kredytobiorca był konsumentem w chwili zawarcia umowy.",
+      "Policz roszczenia obu stron przy założeniu nieważności umowy.",
+    ],
+    naCoUwazac: [
+      "Bieg przedawnienia roszczeń konsumenta zaczyna się od chwili, gdy dowiedział się o abuzywności.",
+      "Bank nie może żądać wynagrodzenia za korzystanie z kapitału po unieważnieniu umowy.",
+      "Sankcja kredytu darmowego ma roczny termin od wykonania umowy.",
+    ],
+    pytania: [
+      "jakie są skutki uznania klauzuli przeliczeniowej za niedozwoloną",
+      "od kiedy biegnie przedawnienie roszczeń konsumenta wobec banku",
+      "czy bank może żądać wynagrodzenia za korzystanie z kapitału",
+      "kiedy konsumentowi przysługuje sankcja kredytu darmowego",
+    ],
+    powiazane: ["klauzule-niedozwolone", "przedawnienie-roszczen"],
+  },
+  {
+    slug: "wypadek-komunikacyjny",
+    tytul: "Wypadek komunikacyjny",
+    galaz: "Prawo cywilne",
+    skrot: "Zadośćuczynienie, odszkodowanie z OC, przyczynienie się poszkodowanego i roszczenia bliskich.",
+    wstep:
+      "Szkoda z wypadku drogowego jest naprawiana z OC sprawcy: koszty leczenia, utracony dochód, " +
+      "zadośćuczynienie za krzywdę, a przy śmierci — roszczenia bliskich. Spór toczy się " +
+      "o wysokość i o przyczynienie się poszkodowanego.",
+    odCzegoZaczac: [
+      "Zbierz dokumentację medyczną i dowody kosztów — one wyznaczają odszkodowanie.",
+      "Zgłoś szkodę ubezpieczycielowi; odmowa albo zaniżenie otwierają drogę sądową.",
+      "Przy śmierci bliskiego ustal krąg uprawnionych do zadośćuczynienia.",
+    ],
+    naCoUwazac: [
+      "Brak pasów albo jazda z nietrzeźwym kierowcą bywa uznawane za przyczynienie się i obniża świadczenie.",
+      "Zadośćuczynienie ma być odpowiednie — orzecznictwo daje przedziały, nie tabelę.",
+      "Roszczenia z OC przedawniają się z terminem dłuższym, gdy szkoda wynika z przestępstwa.",
+    ],
+    pytania: [
+      "od czego zależy wysokość zadośćuczynienia po wypadku komunikacyjnym",
+      "kiedy poszkodowany przyczynił się do szkody w wypadku drogowym",
+      "komu przysługuje zadośćuczynienie po śmierci osoby bliskiej w wypadku",
+      "jak przedawniają się roszczenia z OC sprawcy wypadku",
+    ],
+    powiazane: ["odpowiedzialnosc-odszkodowawcza", "jazda-po-alkoholu"],
+  },
 ];

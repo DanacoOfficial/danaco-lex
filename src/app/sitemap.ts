@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { STAN_BAZY } from "@/data/baza";
 import { KODEKSY_STRONY } from "@/data/kodeksy-strony";
 import { ZAGADNIENIA } from "@/data/zagadnienia";
+import { SLOWNIK } from "@/data/slownik";
+import { slugPojecia } from "./slownik/[pojecie]/page";
 
 const BAZA = "https://danaco-lex.pl";
 
@@ -33,6 +35,15 @@ const STRONY: { sciezka: string; waga: number; czestosc: MetadataRoute.Sitemap[n
   { sciezka: "/dla-firm", waga: 0.7, czestosc: "monthly" },
   { sciezka: "/dla-uczelni", waga: 0.7, czestosc: "monthly" },
   { sciezka: "/faq", waga: 0.7, czestosc: "monthly" },
+  { sciezka: "/cennik", waga: 0.85, czestosc: "monthly" },
+  { sciezka: "/rejestracja", waga: 0.8, czestosc: "monthly" },
+  { sciezka: "/repozytorium", waga: 0.85, czestosc: "monthly" },
+  { sciezka: "/wyszukiwarka", waga: 0.85, czestosc: "monthly" },
+  { sciezka: "/porownanie", waga: 0.7, czestosc: "monthly" },
+  { sciezka: "/dla-mediow", waga: 0.5, czestosc: "monthly" },
+  { sciezka: "/klauzule", waga: 0.8, czestosc: "weekly" },
+  { sciezka: "/linie", waga: 0.75, czestosc: "weekly" },
+  { sciezka: "/przyklady", waga: 0.75, czestosc: "monthly" },
   { sciezka: "/o-nas", waga: 0.6, czestosc: "monthly" },
   { sciezka: "/kontakt", waga: 0.6, czestosc: "monthly" },
   { sciezka: "/regulamin", waga: 0.4, czestosc: "yearly" },
@@ -66,5 +77,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  return [...stale, ...kodeksy, ...zagadnienia];
+  const sady = ["sn", "sa", "so", "sr", "nsa", "wsa", "tk", "kio", "interpretacje"].map((s) => ({
+    url: `${BAZA}/orzecznictwo/przeglad/${s}`, lastModified: ZMIANA, changeFrequency: "monthly" as const, priority: 0.7,
+  }));
+  const slownik = SLOWNIK.map((h) => ({ url: `${BAZA}/slownik/${slugPojecia(h.termin)}`, lastModified: ZMIANA, changeFrequency: "monthly" as const, priority: 0.5 }));
+  return [...stale, ...kodeksy, ...zagadnienia, ...sady, ...slownik];
 }
