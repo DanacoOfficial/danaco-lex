@@ -85,13 +85,15 @@
 /* Jedna barwa dzialania glownego w calym serwisie — na e-kancelarii byla
    zielona na stronie glownej i zlota na cenniku. */
 .naglowek__cta {
-  font-family: var(--font-ui); font-size: .875rem; font-weight: 700;
-  padding: .55rem 1rem; border-radius: var(--radius-button);
-  background: var(--color-brand-gold); color: var(--color-brand-900);
-  text-decoration: none; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-family: var(--font-ui); font-size: .875rem; font-weight: 600;
+  padding: .6rem 1.25rem; border-radius: var(--radius-button);
+  background: var(--color-brand-primary); color: var(--color-text-on-brand);
+  text-decoration: none; white-space: nowrap; box-shadow: var(--shadow-md);
   transition: background 140ms, transform 140ms;
 }
-.naglowek__cta:hover { background: var(--color-brand-gold-hover); transform: translateY(-1px); }
+.naglowek__cta:hover { background: var(--color-brand-primary-hover); color: var(--color-text-on-brand); transform: translateY(-1px); }
+.naglowek__wejscie { display: inline-flex; align-items: center; gap: .4rem; }
 
 /* Widok waski */
 .naglowek__menu {

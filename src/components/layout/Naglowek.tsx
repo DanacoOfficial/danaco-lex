@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Menu, X, Search } from "lucide-react";
+import { ChevronDown, Menu, X, Search, LogIn, ArrowRight, LayoutDashboard } from "lucide-react";
 import { NAWIGACJA_GLOWNA } from "@/data/nawigacja";
 import Znak from "./Znak";
 
@@ -127,11 +127,11 @@ export default function Naglowek() {
             <Search size={17} strokeWidth={2} aria-hidden="true" />
           </Link>
           {zalogowany ? (
-            <Link href="/panel" className="naglowek__wejscie naglowek__wejscie--panel">Panel</Link>
+            <Link href="/panel" className="naglowek__wejscie naglowek__wejscie--panel"><LayoutDashboard size={15} aria-hidden="true" /> Panel</Link>
           ) : (
             <>
-              <Link href="/zaloguj" className="naglowek__wejscie">Zaloguj</Link>
-              <Link href="/rejestracja" className="naglowek__cta">Wypróbuj 7 dni</Link>
+              <Link href="/zaloguj" className="naglowek__wejscie"><LogIn size={15} aria-hidden="true" /> Zaloguj</Link>
+              <Link href="/rejestracja" className="naglowek__cta">Wypróbuj 7 dni <ArrowRight size={15} aria-hidden="true" /></Link>
             </>
           )}
         </div>
@@ -164,11 +164,11 @@ export default function Naglowek() {
             ))}
             <div className="naglowek__waskie-dzialania">
               {zalogowany ? (
-                <Link href="/panel" className="naglowek__wejscie naglowek__wejscie--panel">Panel</Link>
+                <Link href="/panel" className="naglowek__wejscie naglowek__wejscie--panel"><LayoutDashboard size={15} aria-hidden="true" /> Panel</Link>
               ) : (
                 <>
-                  <Link href="/zaloguj" className="naglowek__wejscie">Zaloguj</Link>
-                  <Link href="/rejestracja" className="naglowek__cta">Wypróbuj 7 dni</Link>
+                  <Link href="/zaloguj" className="naglowek__wejscie"><LogIn size={15} aria-hidden="true" /> Zaloguj</Link>
+                  <Link href="/rejestracja" className="naglowek__cta">Wypróbuj 7 dni <ArrowRight size={15} aria-hidden="true" /></Link>
                 </>
               )}
             </div>

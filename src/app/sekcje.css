@@ -106,13 +106,7 @@
 
 /* Przycisk obrysowy na jasnym tle: wariant hero ma jasny tekst i na sekcji
    jasnej znika. Jedna barwa dzialania glownego (zloto) zostaje bez zmian. */
-.sekcja .btn-hero--obrys, .produkt .btn-hero--obrys {
-  color: var(--color-text-primary);
-  border-color: color-mix(in srgb, var(--color-text-primary) 28%, transparent);
-}
-.sekcja .btn-hero--obrys:hover, .produkt .btn-hero--obrys:hover {
-  color: var(--color-text-primary); border-color: var(--color-text-primary);
-  background: var(--apla-ciemna-1);
-}
+.sekcja .btn-hero--obrys, .produkt .btn-hero--obrys { color: var(--color-brand-gold-darker); }
+.sekcja .btn-hero--obrys:hover, .produkt .btn-hero--obrys:hover { color: var(--color-brand-gold-darker); }
 .sekcja .cta-pas .btn-hero--obrys { color: var(--color-text-light); border-color: color-mix(in srgb, var(--color-text-light) 34%, transparent); }
 .sekcja .cta-pas .btn-hero--obrys:hover { color: var(--color-text-light); border-color: var(--color-text-light); background: var(--apla-biel-2); }

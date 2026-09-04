@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans, Cormorant_Garamond, IBM_Plex_Mono } from "next/font/
 import "./globals.css";
 import Naglowek from "@/components/layout/Naglowek";
 import Stopka from "@/components/layout/Stopka";
+import PlywajacyCta from "@/components/glowna/PlywajacyCta";
 
 const ui = Plus_Jakarta_Sans({
   subsets: ["latin", "latin-ext"],
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Naglowek />
         <main id="tresc">{children}</main>
         <Stopka />
+        <PlywajacyCta />
       </body>
     </html>
   );
