@@ -97,7 +97,7 @@ export default function Strona() {
       <p>
         Konsekwencja jest widoczna na ekranie: <strong>każde zdanie odpowiedzi ma źródło</strong>{" "}
         do artykułu albo sygnatury. Zdanie, dla którego wyszukiwarka nie wskazała
-        źródła, nie trafia na ekran — nie trafia do Ciebie, a serwis pisze, ile
+        źródła, nie trafia na ekran, a serwis pisze, ile
         takich zdań pominął.
       </p>
       <p>
