@@ -55,3 +55,16 @@
 .repo-klauzula__tresc a:hover { color: var(--color-text-link); }
 .repo-zapisz[aria-pressed="true"] { border-color: var(--color-brand-gold); color: var(--color-brand-gold-darker); }
 .stronicowanie { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; margin-top: 1.5rem; font-size: .875rem; color: var(--color-text-muted); }
+
+/* Tresc jednostki krojem tekstowym; kroj maszynowy zostaje dla oznaczen i sygnatur. */
+.repo-jednostka .lx-jednostka__tresc { font-family: var(--font-ui); font-size: 1.0625rem; line-height: 1.7; }
+/* Waskie okno: filtry i spis nie moga wypychac strony w bok. */
+.repo-filtry .lx-pole { flex: 1 1 10rem; min-width: 0; }
+.repo-filtry .lx-pole__wejscie, .repo-filtry select { max-width: 100%; width: 100%; }
+.repo-chip { max-width: 100%; }
+@media (max-width: 600px) {
+  .repo-spis__poz a { grid-template-columns: minmax(0, 6.5rem) 1fr; gap: .5rem; }
+  .lx-lista__wiersz.repo-wiersz { grid-template-columns: minmax(0, 1fr); gap: .125rem; }
+  .lx-lista__wiersz.repo-wiersz .lx-lista__meta { text-align: left; }
+  .repo-klauzula, .repo-teza { overflow-wrap: anywhere; }
+}
