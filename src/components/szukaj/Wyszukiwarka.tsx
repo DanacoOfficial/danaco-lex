@@ -217,7 +217,7 @@ export default function Wyszukiwarka({
             </span>
             <span className="lx-omniboks">{pytanieWyniku}</span>
             <span className="lx-zeton-daty">stan na {dataOdniesienia.current}</span>
-            {pytania && (
+            {kredyty && (
               <span className="lx-zeton-daty">
                 pytania {Math.max(0, kredyty.przydzial - kredyty.zuzyto)} z {kredyty.przydzial}
               </span>
