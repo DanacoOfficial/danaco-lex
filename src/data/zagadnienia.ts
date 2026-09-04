@@ -880,4 +880,193 @@ export const ZAGADNIENIA: Zagadnienie[] = [
     ],
     powiazane: ["odpowiedzialnosc-odszkodowawcza", "jazda-po-alkoholu"],
   },
+  {
+    slug: "zamowienia-publiczne-odwolanie-kio",
+    tytul: "Odwołanie do KIO w zamówieniach publicznych",
+    galaz: "Prawo gospodarcze",
+    skrot: "Terminy, wpis, rażąco niska cena, wykluczenie wykonawcy i unieważnienie postępowania.",
+    wstep:
+      "Wykonawca, który uważa, że zamawiający naruszył prawo zamówień publicznych, wnosi odwołanie " +
+      "do Krajowej Izby Odwoławczej. Terminy liczy się w dniach od powzięcia wiadomości, " +
+      "a orzecznictwo Izby rozstrzyga większość praktycznych sporów o warunki udziału i ocenę ofert.",
+    odCzegoZaczac: [
+      "Ustal wartość zamówienia — od niej zależy termin odwołania i wysokość wpisu.",
+      "Sprecyzuj zarzuty: każda czynność zamawiającego to osobny zarzut z własnym terminem.",
+      "Zbierz dowody, że naruszenie miało wpływ na wynik postępowania.",
+    ],
+    naCoUwazac: [
+      "Odwołanie wniesione po terminie Izba odrzuca bez badania zarzutów.",
+      "Wezwanie do wyjaśnień rażąco niskiej ceny przenosi ciężar dowodu na wykonawcę.",
+      "Skarga na orzeczenie KIO idzie do Sądu Zamówień Publicznych w krótkim terminie.",
+    ],
+    pytania: [
+      "w jakim terminie wnosi się odwołanie do KIO od wyboru najkorzystniejszej oferty",
+      "kiedy zamawiający może odrzucić ofertę z powodu rażąco niskiej ceny",
+      "jakie są przesłanki wykluczenia wykonawcy z postępowania o zamówienie publiczne",
+      "kiedy zamawiający może unieważnić postępowanie o udzielenie zamówienia",
+    ],
+    powiazane: ["odwolanie-od-decyzji-administracyjnej", "kara-umowna"],
+  },
+  {
+    slug: "interpretacja-podatkowa",
+    tytul: "Interpretacja indywidualna prawa podatkowego",
+    galaz: "Prawo podatkowe",
+    skrot: "Jak uzyskać interpretację, jaką daje ochronę i jak zaskarżyć niekorzystną do WSA.",
+    wstep:
+      "Interpretacja indywidualna chroni podatnika, który zastosował się do jej treści. " +
+      "Wniosek wymaga wyczerpującego opisu stanu faktycznego; niekorzystną interpretację " +
+      "zaskarża się do sądu administracyjnego, a orzecznictwo WSA i NSA jest tu najobszerniejsze w bazie.",
+    odCzegoZaczac: [
+      "Opisz stan faktyczny wyczerpująco — ochrona sięga tylko tak daleko, jak opis.",
+      "Sformułuj własne stanowisko z uzasadnieniem prawnym.",
+      "Licz termin na wydanie interpretacji; milczenie organu oznacza interpretację milczącą.",
+    ],
+    naCoUwazac: [
+      "Interpretacja nie chroni, gdy stan faktyczny różni się od opisanego we wniosku.",
+      "Zmiana interpretacji przez Szefa KAS działa na przyszłość.",
+      "Skargę do WSA wnosi się bez wezwania do usunięcia naruszenia prawa, w ustawowym terminie.",
+    ],
+    pytania: [
+      "jaką ochronę daje zastosowanie się do interpretacji indywidualnej",
+      "kiedy organ może odmówić wydania interpretacji indywidualnej",
+      "co oznacza interpretacja milcząca w Ordynacji podatkowej",
+      "jak zaskarżyć interpretację indywidualną do sądu administracyjnego",
+    ],
+    powiazane: ["odwolanie-od-decyzji-administracyjnej", "odpowiedzialnosc-czlonkow-zarzadu"],
+  },
+  {
+    slug: "ochrona-danych-osobowych-rodo",
+    tytul: "Ochrona danych osobowych",
+    galaz: "Prawo administracyjne",
+    skrot: "Podstawy przetwarzania, prawa osoby, kary Prezesa UODO i odszkodowanie za naruszenie.",
+    wstep:
+      "RODO stosuje się bezpośrednio, a polska ustawa dokłada organ nadzorczy i postępowanie. " +
+      "Spory dotyczą podstawy przetwarzania, zakresu obowiązku informacyjnego, monitoringu " +
+      "i wysokości kar; decyzje Prezesa UODO trafiają do WSA w Warszawie.",
+    odCzegoZaczac: [
+      "Ustal podstawę przetwarzania dla każdego celu — zgoda jest tylko jedną z sześciu.",
+      "Sprawdź, czy administrator spełnił obowiązek informacyjny.",
+      "Przy naruszeniu rozważ skargę do Prezesa UODO i osobno roszczenie cywilne.",
+    ],
+    naCoUwazac: [
+      "Zgoda musi być dobrowolna i odwoływalna — nie może być warunkiem usługi, jeśli nie jest niezbędna.",
+      "Monitoring wizyjny w pracy wymaga poinformowania pracowników i określenia celu.",
+      "Odszkodowanie za naruszenie RODO wymaga wykazania szkody, także niemajątkowej.",
+    ],
+    pytania: [
+      "kiedy pracodawca może przetwarzać dane pracownika bez jego zgody",
+      "jakie kary nakłada Prezes UODO za brak obowiązku informacyjnego",
+      "czy można żądać odszkodowania za naruszenie ochrony danych osobowych",
+      "czy monitoring w miejscu pracy jest zgodny z RODO",
+    ],
+    powiazane: ["dostep-do-informacji-publicznej", "mobbing-i-dyskryminacja"],
+  },
+  {
+    slug: "ubezwlasnowolnienie-i-opieka",
+    tytul: "Ubezwłasnowolnienie i opieka",
+    galaz: "Prawo rodzinne",
+    skrot: "Przesłanki ubezwłasnowolnienia całkowitego i częściowego, opiekun, kurator i zgoda sądu na czynności.",
+    wstep:
+      "Ubezwłasnowolnienie ogranicza zdolność do czynności prawnych osoby, która z powodu " +
+      "choroby albo zaburzeń nie jest w stanie kierować swoim postępowaniem. Orzeka sąd okręgowy; " +
+      "opiekun potrzebuje zgody sądu na ważniejsze czynności majątkowe.",
+    odCzegoZaczac: [
+      "Zbierz dokumentację medyczną — sąd i tak powoła biegłych, ale wniosek musi być uprawdopodobniony.",
+      "Ustal krąg osób uprawnionych do złożenia wniosku.",
+      "Rozważ, czy wystarczy kurator dla osoby niepełnosprawnej zamiast ubezwłasnowolnienia.",
+    ],
+    naCoUwazac: [
+      "Ubezwłasnowolnienie służy dobru osoby, nie wygodzie rodziny — sąd bada interes ubezwłasnowolnianego.",
+      "Osoba ubezwłasnowolniona częściowo może sama zawierać drobne umowy życia codziennego.",
+      "Sprzedaż nieruchomości podopiecznego wymaga zezwolenia sądu opiekuńczego.",
+    ],
+    pytania: [
+      "jakie są przesłanki ubezwłasnowolnienia całkowitego",
+      "kto może złożyć wniosek o ubezwłasnowolnienie",
+      "na jakie czynności opiekun potrzebuje zgody sądu opiekuńczego",
+      "czym różni się kurator dla osoby niepełnosprawnej od ubezwłasnowolnienia",
+    ],
+    powiazane: ["dziedziczenie-i-testament", "wladza-rodzicielska"],
+  },
+  {
+    slug: "znieslawienie-i-dobra-osobiste",
+    tytul: "Zniesławienie i dobra osobiste",
+    galaz: "Prawo cywilne",
+    skrot: "Naruszenie czci i wizerunku, przeprosiny, zadośćuczynienie oraz odpowiedzialność karna za pomówienie.",
+    wstep:
+      "Ochrona dobrego imienia biegnie dwiema drogami: cywilną (usunięcie skutków, zadośćuczynienie) " +
+      "i karną (prywatny akt oskarżenia o zniesławienie). Granicę wyznacza prawo do krytyki " +
+      "i wolność wypowiedzi, o których orzecznictwo SN i ETPC mówi dużo.",
+    odCzegoZaczac: [
+      "Zabezpiecz dowód wypowiedzi: zrzuty, adresy, świadkowie, data.",
+      "Odróżnij twierdzenie o faktach od oceny — ocena podlega innej mierze.",
+      "Wybierz drogę: pozew cywilny, prywatny akt oskarżenia albo obie.",
+    ],
+    naCoUwazac: [
+      "Bezprawność wyłącza działanie w obronie uzasadnionego interesu społecznego przy prawdziwości zarzutu.",
+      "Wpis anonimowy w internecie wymaga najpierw ustalenia sprawcy — także przez sąd.",
+      "Termin na prywatny akt oskarżenia jest krótki i liczy się od dowiedzenia się o sprawcy.",
+    ],
+    pytania: [
+      "kiedy krytyka w internecie narusza dobra osobiste",
+      "jak ustalić tożsamość autora anonimowego wpisu naruszającego dobre imię",
+      "czym różni się zniesławienie od zniewagi",
+      "jak sąd ustala wysokość zadośćuczynienia za naruszenie dóbr osobistych",
+    ],
+    powiazane: ["odpowiedzialnosc-odszkodowawcza", "przestepstwo-oszustwa"],
+  },
+  {
+    slug: "upadlosc-konsumencka",
+    tytul: "Upadłość konsumencka",
+    galaz: "Prawo gospodarcze",
+    skrot: "Kto może ogłosić upadłość, plan spłaty, umorzenie długów i skutki dla majątku oraz małżonka.",
+    wstep:
+      "Upadłość konsumencka pozwala osobie fizycznej nieprowadzącej działalności wyjść z długów " +
+      "przez likwidację majątku i plan spłaty albo umorzenie. Sąd bada, czy niewypłacalność " +
+      "nie wynika z umyślnego działania albo rażącego niedbalstwa.",
+    odCzegoZaczac: [
+      "Spisz wszystkich wierzycieli i cały majątek — pominięcie może kosztować umorzenie.",
+      "Ustal przyczyny niewypłacalności i zbierz dokumenty na ich poparcie.",
+      "Rozważ skutki dla wspólnego majątku małżonków — wspólność ustaje z dniem ogłoszenia.",
+    ],
+    naCoUwazac: [
+      "Umyślne doprowadzenie do niewypłacalności wydłuża plan spłaty, a nie zawsze wyklucza oddłużenie.",
+      "Ze sprzedaży mieszkania upadłego wydziela się kwotę na wynajem na okres do dwóch lat.",
+      "Niektóre zobowiązania — alimenty, grzywny, naprawienie szkody z przestępstwa — nie podlegają umorzeniu.",
+    ],
+    pytania: [
+      "kiedy sąd może odmówić ogłoszenia upadłości konsumenckiej",
+      "jakie długi nie podlegają umorzeniu w upadłości konsumenckiej",
+      "co dzieje się z mieszkaniem w upadłości konsumenckiej",
+      "jak ustala się plan spłaty wierzycieli w upadłości konsumenckiej",
+    ],
+    powiazane: ["egzekucja-komornicza", "spor-z-bankiem-o-kredyt"],
+  },
+  {
+    slug: "wspolnota-mieszkaniowa",
+    tytul: "Wspólnota mieszkaniowa",
+    galaz: "Prawo mieszkaniowe",
+    skrot: "Uchwały właścicieli, ich zaskarżanie, zarząd, koszty utrzymania i spory o części wspólne.",
+    wstep:
+      "Właściciele lokali tworzą wspólnotę z mocy ustawy. Decyzje przekraczające zwykły zarząd " +
+      "wymagają uchwały, którą każdy właściciel może zaskarżyć do sądu w krótkim terminie. " +
+      "Spory dotyczą kosztów, remontów i granicy między lokalem a częścią wspólną.",
+    odCzegoZaczac: [
+      "Sprawdź, czy wspólnota jest mała czy duża — od tego zależą zasady zarządu.",
+      "Licz termin na zaskarżenie uchwały od dnia jej podjęcia albo powiadomienia.",
+      "Ustal, co jest częścią wspólną: balkon, okna, instalacje bywają sporne.",
+    ],
+    naCoUwazac: [
+      "Uchwała podjęta niezgodnie z prawem albo naruszająca interes właściciela podlega uchyleniu, nie jest nieważna z mocy prawa.",
+      "Wspólnota może żądać sprzedaży lokalu właściciela, który długotrwale zalega z opłatami.",
+      "Fundusz remontowy jest obowiązkowy tylko wtedy, gdy uchwalono go w tym trybie.",
+    ],
+    pytania: [
+      "w jakim terminie można zaskarżyć uchwałę wspólnoty mieszkaniowej",
+      "czy balkon jest częścią wspólną nieruchomości",
+      "kiedy wspólnota może żądać sprzedaży lokalu w drodze licytacji",
+      "jak dzieli się koszty zarządu nieruchomością wspólną",
+    ],
+    powiazane: ["umowa-najmu-mieszkania", "sluzebnosc-i-droga-konieczna"],
+  },
 ];

@@ -42,7 +42,7 @@ const DLA_KOGO = [
 const IKONY_GALEZI: Record<string, typeof Scale> = {
   "Prawo cywilne": Scale, "Postępowanie cywilne": Gavel, "Prawo konsumenckie": HandCoins, "Prawo pracy": Briefcase,
   "Prawo rodzinne": Heart, "Prawo karne": ShieldCheck, "Prawo administracyjne": Landmark, "Prawo gospodarcze": Building2,
-  "Prawo spadkowe": ScrollText, "Egzekucja": Banknote, "Prawo mieszkaniowe": Home, "Rodzina": Users, "Dzieci": Baby,
+  "Prawo spadkowe": ScrollText, "Prawo podatkowe": Banknote, "Egzekucja": Banknote, "Prawo mieszkaniowe": Home, "Rodzina": Users, "Dzieci": Baby,
 };
 
 const PYTANIA = FAQ.flatMap((g) => g.pytania).slice(0, 10);

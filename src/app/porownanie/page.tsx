@@ -21,7 +21,7 @@ const WIERSZE: { cecha: string; reczne: string | boolean; lex: string | boolean 
   { cecha: "Orzeczenie do akt", reczne: "Kopiuj–wklej", lex: "PDF z tezą, autotezą i pełnym uzasadnieniem" },
   { cecha: "Czas na typowe pytanie", reczne: "od 30 minut do kilku godzin", lex: "od minuty do trzech" },
   { cecha: "Koszt", reczne: "Twój czas", lex: `${PRO.cena} miesięcznie; pierwsze ${OKRES_PROBNY_DNI} dni bezpłatnie` },
-  { cecha: "Porada prawna", reczne: false, lex: false },
+  { cecha: "Zastępuje adwokata lub radcę prawnego", reczne: false, lex: false },
 ];
 
 function Kom({ w }: { w: string | boolean }) {
