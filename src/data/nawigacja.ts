@@ -9,7 +9,7 @@ export type Grupa = { nazwa: string; href?: string; pozycje: Pozycja[] };
  */
 export const NAWIGACJA_GLOWNA: Grupa[] = [
   {
-    nazwa: "Repozytorium",
+    nazwa: "Biblioteka",
     href: "/repozytorium",
     pozycje: [
       { href: "/repo", nazwa: "Wejdź do biblioteki", opis: "Ustawy, wyroki, komentarze, linie orzecznicze, klauzule — po zalogowaniu" },
@@ -57,12 +57,12 @@ export const NAWIGACJA_GLOWNA: Grupa[] = [
 
 export const STOPKA: { tytul: string; pozycje: Pozycja[] }[] = [
   {
-    tytul: "Repozytorium",
+    tytul: "Biblioteka",
     pozycje: [
-      { href: "/repozytorium", nazwa: "Czym jest repozytorium" },
-      { href: "/repo", nazwa: "Wejdź do repozytorium" },
-      { href: "/repo/akty", nazwa: "Akty i przepisy" },
-      { href: "/repo/orzeczenia", nazwa: "Orzecznictwo" },
+      { href: "/repozytorium", nazwa: "Czym jest biblioteka" },
+      { href: "/repo", nazwa: "Wejdź do biblioteki" },
+      { href: "/repo/akty", nazwa: "Ustawy i przepisy" },
+      { href: "/repo/orzeczenia", nazwa: "Wyroki" },
       { href: "/repo/komentarze", nazwa: "Komentarze" },
       { href: "/repo/linie", nazwa: "Linie orzecznicze" },
       { href: "/repo/klauzule", nazwa: "Klauzule niedozwolone" },
@@ -74,8 +74,8 @@ export const STOPKA: { tytul: string; pozycje: Pozycja[] }[] = [
     tytul: "Wyszukiwarka",
     pozycje: [
       { href: "/wyszukiwarka", nazwa: "Czym jest wyszukiwarka" },
-      { href: "/szukaj", nazwa: "Szukaj w bazie" },
-      { href: "/jak-to-dziala", nazwa: "Zasada działania" },
+      { href: "/szukaj", nazwa: "Zadaj pytanie" },
+      { href: "/jak-to-dziala", nazwa: "Jak to działa" },
       { href: "/przewodniki", nazwa: "Jak pytać, żeby znaleźć" },
       { href: "/metodyka", nazwa: "Metodyka wyszukiwania" },
       { href: "/granice", nazwa: "Czego nie robimy" },
