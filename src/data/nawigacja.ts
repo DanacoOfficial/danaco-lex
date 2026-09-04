@@ -36,8 +36,6 @@ export const NAWIGACJA_GLOWNA: Grupa[] = [
     pozycje: [
       { href: "/zagadnienia", nazwa: "Wszystkie zagadnienia", opis: "Punkty wejścia w tematy prawa" },
       { href: "/slownik", nazwa: "Słownik pojęć" },
-      { href: "/klauzule", nazwa: "Klauzule niedozwolone" },
-      { href: "/linie", nazwa: "Linie orzecznicze" },
     ],
   },
   {
@@ -80,8 +78,6 @@ export const STOPKA: { tytul: string; pozycje: Pozycja[] }[] = [
     pozycje: [
       { href: "/zagadnienia", nazwa: "Wszystkie zagadnienia" },
       { href: "/slownik", nazwa: "Słownik pojęć" },
-      { href: "/klauzule", nazwa: "Klauzule niedozwolone" },
-      { href: "/linie", nazwa: "Linie orzecznicze" },
       { href: "/faq", nazwa: "Pytania i odpowiedzi" },
       { href: "/status", nazwa: "Stan usługi" },
     ],

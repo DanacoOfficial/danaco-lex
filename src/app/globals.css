@@ -4,6 +4,7 @@
 @import "./komponenty.css";
 @import "./warstwy.css";
 @import "./naglowek.css";
+@import "./cennik.css";
 
 :root {
   --font-ui: var(--font-ui-google), system-ui, -apple-system, sans-serif !important;

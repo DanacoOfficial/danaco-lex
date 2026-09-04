@@ -1,0 +1,107 @@
+/* CENNIK i hero stron ofertowych. Barwy wylacznie z tokenow (DL-CSS-01). */
+
+/* Hero bez zdjecia — na stronach, gdzie fotografia nie ma czego powiedziec.
+   Nizsze od hero strony glownej, bo tresc zaczyna sie zaraz pod nim. */
+.hero--dokument { min-height: auto; }
+.hero--dokument .hero__pojemnik { padding-top: 4.5rem; padding-bottom: 3.5rem; }
+.hero--dokument .hero__tytul { font-size: clamp(2.25rem, 4.5vw, 3.5rem); }
+
+.cennik {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1.5rem; margin: 2rem 0 0;
+}
+.cennik__karta { padding: 1.75rem; }
+.cennik__nazwa {
+  margin: 0 0 .5rem; font-size: .75rem; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--color-brand-gold-dark);
+}
+.cennik__cena {
+  margin: 0; font-family: var(--font-display); font-weight: 700;
+  font-size: 3rem; line-height: 1; color: var(--color-text-primary);
+}
+.cennik__okres {
+  font-family: var(--font-ui); font-size: 1rem; font-weight: 500;
+  color: var(--color-text-muted);
+}
+.cennik__probny {
+  margin: .625rem 0 1.375rem; font-size: .9375rem; font-weight: 600;
+  color: var(--color-brand-primary);
+}
+.cennik__lista { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; gap: .625rem; }
+.cennik__poz {
+  display: grid; grid-template-columns: 1.125rem 1fr; gap: .625rem;
+  font-size: .9375rem; line-height: 1.5; color: var(--color-text-secondary);
+}
+.cennik__poz--nie { color: var(--color-text-muted); }
+.cennik__tak { color: var(--color-brand-primary); margin-top: .2rem; }
+.cennik__nie { color: var(--color-text-muted); margin-top: .2rem; }
+.cennik__akcja { width: 100%; justify-content: center; }
+.cennik__drobne {
+  margin: .875rem 0 0; font-size: .8125rem; line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.cennik__obok { display: grid; gap: 1.5rem; align-content: start; }
+.cennik__obok .lx-karta { padding: 1.375rem 1.5rem; }
+.cennik__pod-tyt { margin: 0 0 .5rem; font-size: 1.0625rem; }
+.cennik__pod-tresc {
+  margin: 0 0 .875rem; font-size: .9375rem; line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+.cennik__odsylacz { font-size: .875rem; font-weight: 600; color: var(--color-text-link); }
+.cennik__odsylacz:hover { color: var(--color-text-link-hover); }
+
+.cennik__otwarte {
+  list-style: none; margin: 1.5rem 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: .75rem 2rem;
+}
+.cennik__otwarte li {
+  display: grid; grid-template-columns: 1.125rem 1fr; gap: .625rem;
+  font-size: .9375rem; color: var(--color-text-secondary);
+}
+
+.cennik__faq { margin: 1.75rem 0 0; }
+.cennik__faq dt {
+  margin: 1.5rem 0 .5rem; font-family: var(--font-display);
+  font-size: 1.125rem; font-weight: 700; color: var(--color-text-primary);
+}
+.cennik__faq dt:first-child { margin-top: 0; }
+.cennik__faq dd {
+  margin: 0; font-size: .9375rem; line-height: 1.65;
+  color: var(--color-text-secondary); max-width: 62ch;
+}
+
+/* Pas konczacy strone — jedno dzialanie, bez powtarzania calej oferty. */
+.cta-pas__tresc { position: relative; z-index: 1; text-align: center; display: grid; justify-items: center; gap: 1rem; }
+.cta-pas__tytul {
+  margin: 0; font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem); line-height: 1.1;
+  color: var(--color-text-light);
+}
+.cta-pas__lead {
+  margin: 0; max-width: 56ch; font-size: 1.0625rem; line-height: 1.6;
+  color: var(--color-text-light-secondary);
+}
+
+@media (max-width: 900px) {
+  .cennik { grid-template-columns: 1fr; }
+  .cennik__cena { font-size: 2.5rem; }
+}
+
+/* Karty produktowe: liczba, nazwa, opis, odsylacz na dole. */
+.repo__karta { padding: 1.5rem; }
+.repo__ikona { color: var(--color-brand-gold-dark); margin-bottom: .875rem; }
+.repo__liczba {
+  margin: 0; font-family: var(--font-display); font-weight: 700;
+  font-size: 1.875rem; line-height: 1; color: var(--color-text-primary);
+}
+.repo__jednostka {
+  margin: .25rem 0 .75rem; font-size: .75rem; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--color-text-muted);
+}
+.repo__nazwa { margin: 0 0 .5rem; font-size: 1.0625rem; }
+.repo__opis {
+  margin: 0 0 1rem; font-size: .9375rem; line-height: 1.6;
+  color: var(--color-text-secondary);
+}
