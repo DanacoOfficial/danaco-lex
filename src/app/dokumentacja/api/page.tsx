@@ -43,7 +43,7 @@ export default function Strona() {
         Klucz nadajemy indywidualnie. Napisz na{" "}
         <a href="mailto:support@danaco-core.pl">support@danaco-core.pl</a>, podając nazwę
         instytucji, przewidywane zastosowanie i szacowaną liczbę zapytań dziennie. Dostęp
-        do samej bazy jest bezpłatny; limity ustalamy pod obciążenie.
+        do samej bazy dla instytucji wyceniamy osobno; limity ustalamy pod obciążenie.
       </p>
 
       <h2 id="uwierzytelnianie">Uwierzytelnianie</h2>

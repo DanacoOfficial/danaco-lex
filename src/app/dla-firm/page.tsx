@@ -38,9 +38,9 @@ export default function Strona() {
             "Wchodzisz na spotkanie z konkretnymi przepisami i sygnaturami zamiast z opisem problemu. Godzina doradztwa idzie wtedy na rozstrzygnięcie, nie na rozpoznanie.",
         },
         {
-          tytul: "Bez konta i bez opłat",
+          tytul: "Jedno konto, jedna cena",
           tresc:
-            "Wyszukiwarka jest bezpłatna i nie wymaga rejestracji. Dla integracji z systemem wewnętrznym jest API, również bezpłatne.",
+            "Pakiet Pro to 299 zł miesięcznie za repozytorium bez ograniczeń i wyszukiwanie na miesięczny limit kredytów; pierwsze 7 dni bezpłatnie. Dla integracji z systemem wewnętrznym jest API, wyceniane osobno.",
         },
       ]}
       zastosowania={[

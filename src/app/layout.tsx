@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     template: "%s | Danaco LEX",
   },
   description:
-    "Bezpłatna baza polskiego prawa: 3,17 mln orzeczeń, 870 tys. przepisów, 37 tys. aktów. " +
+    "Baza polskiego prawa: 3,17 mln orzeczeń, 870 tys. przepisów, 37 tys. aktów. Pierwsze 7 dni bezpłatnie. " +
     "Piszesz zwykłym zdaniem, czego szukasz — wyszukiwarka układa zapytania i wykonuje je za Ciebie.",
   keywords: [
     "baza orzeczeń",

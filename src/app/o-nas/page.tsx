@@ -6,7 +6,7 @@ import { STAN_BAZY, liczba } from "@/data/baza";
 export const metadata: Metadata = {
   title: "O projekcie",
   description:
-    "Kto stoi za Danaco LEX, po co powstał bezpłatny dostęp do bazy polskiego prawa " +
+    "Kto stoi za Danaco LEX, po co powstał dostęp do bazy polskiego prawa z wyszukiwarką " +
     "i jakimi zasadami kieruje się ten serwis.",
   alternates: { canonical: "https://danaco-lex.pl/o-nas" },
 };
@@ -16,7 +16,7 @@ export default function Strona() {
     <Dokument
       nadtytul="O projekcie"
       tytul="O Danaco LEX"
-      wprowadzenie="Baza polskiego prawa z wyszukiwarką, która wykonuje pracę wyszukiwawczą za użytkownika. Dostęp bezpłatny, bez konta."
+      wprowadzenie="Baza polskiego prawa z wyszukiwarką, która wykonuje pracę wyszukiwawczą za użytkownika. Pierwsze 7 dni bezpłatnie, potem pakiet Pro."
       aktualizacja={STAN_BAZY.data}
     >
       <h2>Po co to powstało</h2>
@@ -75,9 +75,7 @@ export default function Strona() {
 
       <h2>Model utrzymania</h2>
       <p>
-        Dostęp do bazy jest bezpłatny i taki ma pozostać. Utrzymanie finansuje działalność
-        Danaco Holding Group; serwis nie sprzedaje danych użytkowników, nie wyświetla reklam
-        i nie wymaga rejestracji.
+        Dostęp do bazy jest płatny w pakiecie Pro, z siedmioma dniami bezpłatnie na start — z tego finansujemy utrzymanie bazy, silnika i serwerów. Strony tematyczne, słownik i dokumenty serwisu pozostają otwarte dla każdego.
       </p>
 
       <p style={{ marginTop: "2rem" }}>

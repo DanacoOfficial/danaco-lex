@@ -14,7 +14,7 @@ export default function Strona() {
     <Dokument
       nadtytul="Dokumenty"
       tytul="Regulamin serwisu"
-      wprowadzenie="Zasady korzystania z danaco-lex.pl. Dostęp jest bezpłatny i nie wymaga zawarcia umowy o świadczenie usług prawnych."
+      wprowadzenie="Zasady korzystania z danaco-lex.pl. Repozytorium i wyszukiwarka są dostępne po rejestracji: 7 dni bezpłatnie, potem w płatnym pakiecie Pro. Korzystanie nie oznacza zawarcia umowy o świadczenie usług prawnych."
       aktualizacja={STAN_BAZY.data}
       spis={[
         { id: "p1", nazwa: "§ 1. Postanowienia ogólne" },

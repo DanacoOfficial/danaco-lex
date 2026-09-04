@@ -16,6 +16,16 @@ export default function Naglowek() {
   const [przewiniete, ustawPrzewiniete] = useState(false);
   const [otwarteMenu, ustawOtwarteMenu] = useState(false);
   const [otwartaGrupa, ustawOtwartaGrupe] = useState<string | null>(null);
+  // Stan zalogowania pobierany po stronie klienta, zeby strony zostaly statyczne.
+  const [zalogowany, ustawZalogowany] = useState(false);
+  useEffect(() => {
+    let zywy = true;
+    fetch("/api/konto/sesja", { cache: "no-store" })
+      .then((o) => (o.ok ? o.json() : { zalogowany: false }))
+      .then((d) => { if (zywy) ustawZalogowany(!!d.zalogowany); })
+      .catch(() => {});
+    return () => { zywy = false; };
+  }, [sciezka]);
   // Strony bez ciemnego hero potrzebuja pelnego tla naglowka od pierwszej chwili.
   // Naglowek rozpoznaje to sam z drzewa, zeby nie oznaczac 46 stron po jednej.
   const [maCiemneHero, ustawMaCiemneHero] = useState(false);
@@ -115,8 +125,14 @@ export default function Naglowek() {
           <Link href="/szukaj" className="naglowek__ikona" aria-label="Szukaj w bazie">
             <Search size={17} strokeWidth={2} aria-hidden="true" />
           </Link>
-          <Link href="/zaloguj" className="naglowek__wejscie">Zaloguj</Link>
-          <Link href="/rejestracja" className="naglowek__cta">Wypróbuj 7 dni</Link>
+          {zalogowany ? (
+            <Link href="/panel" className="naglowek__wejscie naglowek__wejscie--panel">Panel</Link>
+          ) : (
+            <>
+              <Link href="/zaloguj" className="naglowek__wejscie">Zaloguj</Link>
+              <Link href="/rejestracja" className="naglowek__cta">Wypróbuj 7 dni</Link>
+            </>
+          )}
         </div>
 
         <button
@@ -146,8 +162,14 @@ export default function Naglowek() {
               </div>
             ))}
             <div className="naglowek__waskie-dzialania">
-              <Link href="/zaloguj" className="naglowek__wejscie">Zaloguj</Link>
-              <Link href="/rejestracja" className="naglowek__cta">Wypróbuj 7 dni</Link>
+              {zalogowany ? (
+                <Link href="/panel" className="naglowek__wejscie naglowek__wejscie--panel">Panel</Link>
+              ) : (
+                <>
+                  <Link href="/zaloguj" className="naglowek__wejscie">Zaloguj</Link>
+                  <Link href="/rejestracja" className="naglowek__cta">Wypróbuj 7 dni</Link>
+                </>
+              )}
             </div>
           </div>
         </nav>

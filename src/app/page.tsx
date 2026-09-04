@@ -13,7 +13,7 @@ const ZAUFANIE = [
   { ikona: Search, text: "Zapytania układa i wykonuje za Ciebie" },
   { ikona: Scale, text: "Każde zdanie ze wskazaniem źródła" },
   { ikona: Layers, text: `${liczbaZ(STAN_BAZY.orzeczenia, ORZECZENIA)}, ${liczbaZ(STAN_BAZY.artykuly, PRZEPISY)}` },
-  { ikona: ShieldCheck, text: "Dostęp bezpłatny, bez konta" },
+  { ikona: ShieldCheck, text: "7 dni bezpłatnie, bez karty" },
 ];
 const KROKI = [
   { nr: "1", tytul: "Piszesz zwykłym zdaniem", tresc: "Bez operatorów, bez cudzysłowów, bez znajomości nazw aktów. Opisujesz problem tak, jak drugiemu człowiekowi." },
@@ -76,7 +76,7 @@ export default function Strona() {
         />
         <div className="hero__pojemnik lx-pojemnik lx-pojemnik--szeroki">
           <div className="hero__tresc">
-            <p className="hero__nad">Baza polskiego prawa · dostęp bezpłatny</p>
+            <p className="hero__nad">Baza polskiego prawa · 7 dni bezpłatnie</p>
             <h1 className="hero__tytul">Nie musisz<br />umieć <em>szukać</em></h1>
             <p className="hero__lead">
               Napisz zwykłym zdaniem, czego potrzebujesz. Danaco LEX ułoży zapytania,

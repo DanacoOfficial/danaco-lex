@@ -12,6 +12,10 @@ const ZMIANA = new Date(STAN_BAZY.data);
 const STRONY: { sciezka: string; waga: number; czestosc: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
   { sciezka: "", waga: 1.0, czestosc: "daily" },
   { sciezka: "/szukaj", waga: 0.95, czestosc: "daily" },
+  { sciezka: "/repozytorium", waga: 0.9, czestosc: "weekly" },
+  { sciezka: "/wyszukiwarka", waga: 0.9, czestosc: "weekly" },
+  { sciezka: "/cennik", waga: 0.85, czestosc: "monthly" },
+  { sciezka: "/rejestracja", waga: 0.7, czestosc: "monthly" },
   { sciezka: "/przepisy", waga: 0.9, czestosc: "weekly" },
   { sciezka: "/orzecznictwo", waga: 0.9, czestosc: "weekly" },
   { sciezka: "/komentarze", waga: 0.7, czestosc: "monthly" },

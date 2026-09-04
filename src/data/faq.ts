@@ -5,12 +5,12 @@ export const FAQ: { grupa: string; pytania: Pytanie[] }[] = [
     grupa: "Podstawy",
     pytania: [
       {
-        p: "Czy korzystanie jest bezpłatne?",
-        o: "Tak. Wyszukiwarka i cała baza są dostępne bez opłat i bez zakładania konta. Bezpłatne jest również API dla instytucji, z limitem ustalanym indywidualnie.",
+        p: "Ile to kosztuje?",
+        o: "Pierwsze 7 dni po potwierdzeniu adresu są bezpłatne i obejmują pełne repozytorium oraz wyszukiwarkę. Potem dostęp do obu wymaga pakietu Pro — 299 zł miesięcznie, bez umowy na czas określony. Strony tematyczne, słownik i dokumenty serwisu są otwarte dla każdego.",
       },
       {
         p: "Czy muszę zakładać konto?",
-        o: "Nie. Wyszukiwarka działa bez rejestracji i bez podawania danych. Nie prowadzimy kont użytkowników.",
+        o: "Tak, do repozytorium i wyszukiwarki. Konto to jeden adres poczty — bez hasła i bez karty; logowanie odbywa się jednorazowym linkiem z listu. Strony tematyczne czytasz bez konta.",
       },
       {
         p: "Czym to się różni od zwykłej wyszukiwarki prawa?",

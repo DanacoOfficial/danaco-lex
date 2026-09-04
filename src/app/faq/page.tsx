@@ -7,7 +7,7 @@ import { STAN_BAZY } from "@/data/baza";
 export const metadata: Metadata = {
   title: "Pytania i odpowiedzi",
   description:
-    "Czy to bezpłatne, skąd wiadomo, że odpowiedź nie jest zmyślona, jak aktualne są dane " +
+    "Ile to kosztuje, skąd wiadomo, że odpowiedź nie jest zmyślona, jak aktualne są dane " +
     "i czy wyniku można użyć w piśmie procesowym.",
   alternates: { canonical: "https://danaco-lex.pl/faq" },
 };

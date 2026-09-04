@@ -5,7 +5,7 @@ import { STAN_BAZY } from "@/data/baza";
 export const metadata: Metadata = {
   title: "Dla uczelni",
   description:
-    "Bezpłatny dostęp do 3,17 mln orzeczeń dla studentów, doktorantów i badaczy. " +
+    "Dostęp do 3,17 mln orzeczeń dla studentów, doktorantów i badaczy. " +
     "Danaco LEX z jawnym śladem zapytań — nadaje się do opisania w metodologii.",
   alternates: { canonical: "https://danaco-lex.pl/dla-uczelni" },
 };
@@ -38,9 +38,9 @@ export default function Strona() {
             "Gotowy punkt wyjścia do analizy ewolucji wykładni — orzeczenia spięte w kierunki, z powiązaniami cytowań.",
         },
         {
-          tytul: "Bezpłatnie i bez limitu stanowisk",
+          tytul: "Licencja uczelniana ustalana osobno",
           tresc:
-            "Bez konta, bez licencji uczelnianej, bez wygaśnięcia po obronie. Dla badań wymagających przetwarzania wsadowego jest API.",
+            "Konto indywidualne to 7 dni bezpłatnie i pakiet Pro; dla wydziałów i bibliotek ustalamy licencję zespołową z dostępem dla studentów i doktorantów. Dla badań wymagających przetwarzania wsadowego jest API.",
         },
       ]}
       zastosowania={[

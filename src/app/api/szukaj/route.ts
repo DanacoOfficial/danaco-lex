@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { szukaj, KOMUNIKAT_BLEDU } from "@/lib/silnik";
+import { konta, komunikat, type Dostep } from "@/lib/konta";
+import { tokenSesji } from "@/lib/sesja";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -42,6 +44,17 @@ export async function POST(zadanie: Request) {
     );
   }
 
+  // Bramka po stronie serwera: bez sesji nie ma biegu, po okresie bezpłatnym
+  // bez pakietu nie ma biegu, bez kredytu nie ma biegu. Witryna niczego tu
+  // nie rozstrzyga sama — pyta usługę kont.
+  const token = await tokenSesji();
+  if (!token) return NextResponse.json({ blad: komunikat("brak_sesji"), kod: "brak_sesji" }, { status: 401 });
+  const bramka = await konta<{ dostep: Dostep }>("/bramka-szukaj", { sesja: token });
+  if (!bramka.ok) {
+    const status = bramka.kod === "brak_sesji" ? 401 : bramka.kod === "wygasly" || bramka.kod === "brak_kredytow" ? 402 : 503;
+    return NextResponse.json({ blad: komunikat(bramka.kod), kod: bramka.kod }, { status });
+  }
+
   let tresc: { pytanie?: string; zakres?: string; kontekst?: string };
   try {
     tresc = await zadanie.json();
@@ -55,7 +68,17 @@ export async function POST(zadanie: Request) {
   }
 
   const kontekst = (tresc.kontekst || "").trim().slice(0, LIMIT_KONTEKSTU);
-  const odp = await szukaj(pytanie, tresc.zakres || "wszystko", kontekst || undefined);
+  const zakres = tresc.zakres || "wszystko";
+  const odp = await szukaj(pytanie, zakres, kontekst || undefined);
+
+  // Zapis biegu i kredyt: kredyt odejmuje usługa kont i wyłącznie po udanym
+  // biegu; błąd silnika i przekroczenie czasu nic nie kosztują.
+  const bieg = await konta<{ bieg_id: string; kredyt_odjety: boolean; dostep: Dostep }>("/bieg", {
+    sesja: token,
+    bieg: odp.ok
+      ? { ok: true, pytanie, zakres, kontekst, wynik: odp.wynik, czas_ms: odp.czas_ms, konto: odp.wynik._meta?.konto }
+      : { ok: false, pytanie, zakres, kontekst, kod: odp.kod, czas_ms: odp.czas_ms },
+  });
 
   if (!odp.ok) {
     // Kod silnika zostaje po stronie serwera; użytkownik dostaje zdanie.
@@ -65,5 +88,10 @@ export async function POST(zadanie: Request) {
     );
   }
 
-  return NextResponse.json({ wynik: odp.wynik, czas_ms: odp.czas_ms });
+  return NextResponse.json({
+    wynik: odp.wynik,
+    czas_ms: odp.czas_ms,
+    bieg_id: bieg.ok ? bieg.bieg_id : undefined,
+    kredyty: bieg.ok ? bieg.dostep.kredyty : undefined,
+  });
 }
