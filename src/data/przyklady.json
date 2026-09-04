@@ -1,390 +1,387 @@
 [
- {
-  "wynik": {
-   "odpowiedz": [
-    {
-     "zdanie": "Pracodawca nie może wypowiedzieć umowy o pracę na czas nieokreślony bez podania przyczyny.",
-     "kotwica": "art. 30 § 4 KP"
+  {
+    "wynik": {
+      "odpowiedz": [
+        {
+          "zdanie": "Pracodawca nie może wypowiedzieć umowy o pracę na czas nieokreślony bez podania przyczyny.",
+          "kotwica": "art. 30 § 4 KP"
+        },
+        {
+          "zdanie": "Oświadczenie pracodawcy o wypowiedzeniu umowy na czas nieokreślony musi zawierać wskazanie przyczyny uzasadniającej to wypowiedzenie.",
+          "kotwica": "art. 30 § 4 KP"
+        },
+        {
+          "zdanie": "Wypowiedzenie umowy dokonane bez podania wymaganej przyczyny lub z przyczyny niezgodnej z prawem stanowi naruszenie przepisów i uprawnia pracownika do odwołania się do sądu pracy.",
+          "kotwica": "art. 30 § 5 KP"
+        },
+        {
+          "zdanie": "Sąd może zarządzić przywrócenie pracownika do pracy albo orzec odszkodowanie, jeżeli ustali, że wypowiedzenie było niezgodne z prawem.",
+          "kotwica": "IV P 165/17"
+        },
+        {
+          "zdanie": "W przypadku pracownika chcącego wznowić zatrudnienie sąd rozpoznaje sprawy o roszczenia z tytułu niezgodnego z prawem wypowiedzenia stosunku pracy w składzie ławniczym.",
+          "kotwica": "art. 47 § 2 KPC"
+        }
+      ],
+      "zapytania": [
+        {
+          "narzedzie": "lex_pakiet",
+          "fraza": "wypowiedzenie umowy o pracę bez przyczyny",
+          "trafien": 5
+        },
+        {
+          "narzedzie": "lex_szukaj (artykuł)",
+          "fraza": "art. 30 Kodeks pracy umowa o pracę rozwiązuje się",
+          "trafien": 8
+        },
+        {
+          "narzedzie": "lex_szukaj (artykuł)",
+          "fraza": "art. 52 Kodeks pracy wypowiedzenie pracodawcy bez przyczyny",
+          "trafien": 5
+        },
+        {
+          "narzedzie": "lex_szukaj (orzeczenie)",
+          "fraza": "bezpodstawne wypowiedzenie odszkodowanie pracownik",
+          "trafien": 10
+        }
+      ],
+      "przepisy": [
+        {
+          "akt": "KP",
+          "jednostka": "art. 30 § 4",
+          "tytul": "Rozwiązanie umowy o pracę",
+          "fragment": "W oświadczeniu pracodawcy o wypowiedzeniu umowy o pracę zawartej na czas określony lub umowy o pracę zawartej na czas nieokreślony lub o rozwiązaniu umowy o pracę bez wypowiedzenia powinna być wskazana przyczyna uzasadniająca wypowiedzenie lub rozwiązanie umowy.",
+          "dlaczego": "Artykuł wyraźnie nakazuje podanie przyczyny przy wypowiedzeniu umowy na czas nieokreślony — brak przyczyny stanowi naruszenie prawa"
+        },
+        {
+          "akt": "KP",
+          "jednostka": "art. 30 § 5",
+          "tytul": "Rozwiązanie umowy o pracę",
+          "fragment": "W oświadczeniu pracodawcy o wypowiedzeniu umowy o pracę lub jej rozwiązaniu bez wypowiedzenia powinno być zawarte pouczenie o przysługującym pracownikowi prawie odwołania do sądu pracy.",
+          "dlaczego": "Pracownik ma prawo do sądowej kontroli legalności wypowiedzenia — może zaskarżyć wypowiedzenie w sądzie pracy"
+        },
+        {
+          "akt": "KP",
+          "jednostka": "art. 52 § 1",
+          "tytul": "Rozwiązanie umowy o pracę bez wypowiedzenia z winy pracownika",
+          "fragment": "Pracodawca może rozwiązać umowę o pracę bez wypowiedzenia z winy pracownika w razie: 1) ciężkiego naruszenia przez pracownika podstawowych obowiązków pracowniczych",
+          "dlaczego": "Wskazuje sytuacje, w których pracodawca może nie podawać przyczyny (rozwiązanie bez wypowiedzenia) — ale wymaga naruszenia ze strony pracownika"
+        },
+        {
+          "akt": "KP",
+          "jednostka": "art. 53 § 1",
+          "tytul": "Rozwiązanie umowy o pracę bez wypowiedzenia z przyczyn niezawinionych przez pracownika",
+          "fragment": "Pracodawca może rozwiązać umowę o pracę bez wypowiedzenia: 1) jeżeli niezdolność pracownika do pracy wskutek choroby trwa dłużej niż 3 miesiące",
+          "dlaczego": "Rozwiązanie bez wypowiedzenia jest możliwe tylko z ustawowych przyczyn — zawsze wymaga uzasadnienia"
+        }
+      ],
+      "orzeczenia": [
+        {
+          "sygnatura": "IV P 165/17",
+          "sad": "Sąd powszechny",
+          "data": "2018-12-06",
+          "teza": "Sąd może zarządzić przywrócenie pracownika do pracy lub orzec odszkodowanie, jeżeli ustali że uwzględnienie takiego żądania jest niemożliwe lub niecelowe; w takim przypadku sąd orzeka o odszkodowaniu za niezgodne z prawem wypowiedzenie",
+          "dlaczego": "Wyrok pokazuje konsekwencje wypowiedzenia niezgodnego z prawem — pracownik ma prawo do odszkodowania"
+        },
+        {
+          "sygnatura": "V P 594/11",
+          "sad": "Sąd Apelacyjny",
+          "data": "2013-02-11",
+          "teza": "Sąd Rejonowy w Wałbrzychu zasądził na rzecz powódki odszkodowanie za nieuzasadnione wypowiedzenie stosunku pracy",
+          "dlaczego": "Praktyczne zastosowanie: pracownik otrzymuje odszkodowanie, gdy pracodawca nie uzasadnił wypowiedzenia zgodnie z ustawą"
+        }
+      ],
+      "dalej": [
+        "Jakie przyczyny pracodawca może podać przy wypowiedzeniu umowy na czas nieokreślony",
+        "Jaki wymiar odszkodowania grozi za bezpodstawne wypowiedzenie",
+        "Czy pracownik może się odwołać od wypowiedzenia do sądu pracy",
+        "Jakie są okresy wypowiedzenia umowy o pracę na czas nieokreślony"
+      ],
+      "_meta": {
+        "silnik": "code-cli",
+        "konto": "profil-core",
+        "modele_uzyte": [
+          ""
+        ],
+        "wykonano": "2026-09-04T03:06:49Z",
+        "czas_ms": 197722,
+        "przed_nami": 0
+      }
     },
-    {
-     "zdanie": "Oświadczenie pracodawcy o wypowiedzeniu umowy na czas nieokreślony musi zawierać wskazanie przyczyny uzasadniającej to wypowiedzenie.",
-     "kotwica": "art. 30 § 4 KP"
-    },
-    {
-     "zdanie": "Wypowiedzenie umowy dokonane bez podania wymaganej przyczyny lub z przyczyny niezgodnej z prawem stanowi naruszenie przepisów i uprawnia pracownika do odwołania się do sądu pracy.",
-     "kotwica": "art. 30 § 5 KP"
-    },
-    {
-     "zdanie": "Sąd może zarządzić przywrócenie pracownika do pracy albo orzec odszkodowanie, jeżeli ustali, że wypowiedzenie było niezgodne z prawem.",
-     "kotwica": "IV P 165/17"
-    },
-    {
-     "zdanie": "W przypadku pracownika chcącego wznowić zatrudnienie sąd rozpoznaje sprawy o roszczenia z tytułu niezgodnego z prawem wypowiedzenia stosunku pracy w składzie ławniczym.",
-     "kotwica": "art. 47 § 2 KPC"
-    }
-   ],
-   "zapytania": [
-    {
-     "narzedzie": "lex_pakiet",
-     "fraza": "wypowiedzenie umowy o pracę bez przyczyny",
-     "trafien": 5
-    },
-    {
-     "narzedzie": "lex_szukaj (artykuł)",
-     "fraza": "art. 30 Kodeks pracy umowa o pracę rozwiązuje się",
-     "trafien": 8
-    },
-    {
-     "narzedzie": "lex_szukaj (artykuł)",
-     "fraza": "art. 52 Kodeks pracy wypowiedzenie pracodawcy bez przyczyny",
-     "trafien": 5
-    },
-    {
-     "narzedzie": "lex_szukaj (orzeczenie)",
-     "fraza": "bezpodstawne wypowiedzenie odszkodowanie pracownik",
-     "trafien": 10
-    }
-   ],
-   "przepisy": [
-    {
-     "akt": "KP",
-     "jednostka": "art. 30 § 4",
-     "tytul": "Rozwiązanie umowy o pracę",
-     "fragment": "W oświadczeniu pracodawcy o wypowiedzeniu umowy o pracę zawartej na czas określony lub umowy o pracę zawartej na czas nieokreślony lub o rozwiązaniu umowy o pracę bez wypowiedzenia powinna być wskazana przyczyna uzasadniająca wypowiedzenie lub rozwiązanie umowy.",
-     "dlaczego": "Artykuł wyraźnie nakazuje podanie przyczyny przy wypowiedzeniu umowy na czas nieokreślony — brak przyczyny stanowi naruszenie prawa"
-    },
-    {
-     "akt": "KP",
-     "jednostka": "art. 30 § 5",
-     "tytul": "Rozwiązanie umowy o pracę",
-     "fragment": "W oświadczeniu pracodawcy o wypowiedzeniu umowy o pracę lub jej rozwiązaniu bez wypowiedzenia powinno być zawarte pouczenie o przysługującym pracownikowi prawie odwołania do sądu pracy.",
-     "dlaczego": "Pracownik ma prawo do sądowej kontroli legalności wypowiedzenia — może zaskarżyć wypowiedzenie w sądzie pracy"
-    },
-    {
-     "akt": "KP",
-     "jednostka": "art. 52 § 1",
-     "tytul": "Rozwiązanie umowy o pracę bez wypowiedzenia z winy pracownika",
-     "fragment": "Pracodawca może rozwiązać umowę o pracę bez wypowiedzenia z winy pracownika w razie: 1) ciężkiego naruszenia przez pracownika podstawowych obowiązków pracowniczych",
-     "dlaczego": "Wskazuje sytuacje, w których pracodawca może nie podawać przyczyny (rozwiązanie bez wypowiedzenia) — ale wymaga naruszenia ze strony pracownika"
-    },
-    {
-     "akt": "KP",
-     "jednostka": "art. 53 § 1",
-     "tytul": "Rozwiązanie umowy o pracę bez wypowiedzenia z przyczyn niezawinionych przez pracownika",
-     "fragment": "Pracodawca może rozwiązać umowę o pracę bez wypowiedzenia: 1) jeżeli niezdolność pracownika do pracy wskutek choroby trwa dłużej niż 3 miesiące",
-     "dlaczego": "Rozwiązanie bez wypowiedzenia jest możliwe tylko z ustawowych przyczyn — zawsze wymaga uzasadnienia"
-    }
-   ],
-   "orzeczenia": [
-    {
-     "sygnatura": "IV P 165/17",
-     "sad": "Sąd powszechny",
-     "data": "2018-12-06",
-     "teza": "Sąd może zarządzić przywrócenie pracownika do pracy lub orzec odszkodowanie, jeżeli ustali że uwzględnienie takiego żądania jest niemożliwe lub niecelowe; w takim przypadku sąd orzeka o odszkodowaniu za niezgodne z prawem wypowiedzenie",
-     "dlaczego": "Wyrok pokazuje konsekwencje wypowiedzenia niezgodnego z prawem — pracownik ma prawo do odszkodowania"
-    },
-    {
-     "sygnatura": "V P 594/11",
-     "sad": "Sąd Apelacyjny",
-     "data": "2013-02-11",
-     "teza": "Sąd Rejonowy w Wałbrzychu zasądził na rzecz powódki odszkodowanie za nieuzasadnione wypowiedzenie stosunku pracy",
-     "dlaczego": "Praktyczne zastosowanie: pracownik otrzymuje odszkodowanie, gdy pracodawca nie uzasadnił wypowiedzenia zgodnie z ustawą"
-    }
-   ],
-   "dalej": [
-    "Jakie przyczyny pracodawca może podać przy wypowiedzeniu umowy na czas nieokreślony",
-    "Jaki wymiar odszkodowania grozi za bezpodstawne wypowiedzenie",
-    "Czy pracownik może się odwołać od wypowiedzenia do sądu pracy",
-    "Jakie są okresy wypowiedzenia umowy o pracę na czas nieokreślony"
-   ],
-   "_meta": {
-    "silnik": "code-cli",
-    "konto": "profil-core",
-    "model": "claude-haiku-4-5-20251001",
-    "modele_uzyte": [
-     "claude-haiku-4-5-20251001"
-    ],
-    "wykonano": "2026-09-04T03:06:49Z",
     "czas_ms": 197722,
-    "przed_nami": 0
-   }
+    "bieg_id": "bda21fc9960341f0be21f63cdb069c31",
+    "kredyty": {
+      "przydzial": 20,
+      "zuzyto": 2,
+      "okres_do": "2026-09-11T01:59:30+00:00"
+    },
+    "pytanie": "czy pracodawca może wypowiedzieć umowę o pracę na czas nieokreślony bez podania przyczyny"
   },
-  "czas_ms": 197722,
-  "bieg_id": "bda21fc9960341f0be21f63cdb069c31",
-  "kredyty": {
-   "przydzial": 20,
-   "zuzyto": 2,
-   "okres_do": "2026-09-11T01:59:30+00:00"
-  },
-  "pytanie": "czy pracodawca może wypowiedzieć umowę o pracę na czas nieokreślony bez podania przyczyny"
- },
- {
-  "wynik": {
-   "odpowiedz": [
-    {
-     "zdanie": "Klauzula w umowie z konsumentem jest niedozwolona, gdy — będąc postanowieniem nie uzgodnionym indywidualnie — kształtuje prawa i obowiązki konsumenta w sposób sprzeczny z dobrymi obyczajami, rażąco naruszając jego interesy.",
-     "kotwica": "art. 3851 § 1 KC"
+  {
+    "wynik": {
+      "odpowiedz": [
+        {
+          "zdanie": "Klauzula w umowie z konsumentem jest niedozwolona, gdy — będąc postanowieniem nie uzgodnionym indywidualnie — kształtuje prawa i obowiązki konsumenta w sposób sprzeczny z dobrymi obyczajami, rażąco naruszając jego interesy.",
+          "kotwica": "art. 3851 § 1 KC"
+        },
+        {
+          "zdanie": "Postanowienia określające główne świadczenia stron, w tym cenę lub wynagrodzenie, sformułowane w sposób jednoznaczny, nie podlegają ocenie niedozwoloności.",
+          "kotwica": "art. 3851 § 1 KC"
+        },
+        {
+          "zdanie": "Niedozwolone postanowienie nie wiąże konsumenta — санкція ta oznacza, że nie wywołuje ono skutków prawnych od samego początku i z mocy samego prawa, bez potrzeby konstytutywnego stwierdzenia sądu.",
+          "kotwica": "II CSKP 9/24, art. 3851 § 1 KC"
+        },
+        {
+          "zdanie": "Gdy postanowienie umowy nie wiąże konsumenta, pozostała część umowy pozostaje wiążąca dla obu stron.",
+          "kotwica": "art. 3851 § 2 KC"
+        },
+        {
+          "zdanie": "Jeśli konsument spełnił świadczenie na podstawie niedozwolonego postanowienia, może żądać zwrotu już spełnionych świadczeń w drodze powództwa o roszczeń majątkowych.",
+          "kotwica": "II CSKP 399/24"
+        },
+        {
+          "zdanie": "Sąd ma obowiązek wziąć pod uwagę z urzędu brak związania konsumenta niedozwolonym postanowieniem umownym, również w kontroli incydentalnej.",
+          "kotwica": "I ACa 1016/22"
+        }
+      ],
+      "zapytania": [
+        {
+          "narzedzie": "lex_pakiet",
+          "fraza": "postanowienia niedozwolone konsument",
+          "trafien": 5
+        },
+        {
+          "narzedzie": "lex_artykul",
+          "fraza": "art. 3851 KC",
+          "trafien": 1
+        },
+        {
+          "narzedzie": "lex_orzecznictwo",
+          "fraza": "klauzula niedozwolona skutki sankcja",
+          "trafien": 4
+        },
+        {
+          "narzedzie": "lex_szukaj",
+          "fraza": "niedozwolone postanowienie nie wiąże konsumenta",
+          "trafien": 3
+        }
+      ],
+      "przepisy": [
+        {
+          "akt": "KC",
+          "jednostka": "art. 3851 § 1",
+          "tytul": "Niedozwolone postanowienia umowne",
+          "fragment": "Postanowienia umowy zawieranej z konsumentem nie uzgodnione indywidualnie nie wiążą go, jeżeli kształtują jego prawa i obowiązki w sposób sprzeczny z dobrymi obyczajami, rażąco naruszając jego interesy (niedozwolone postanowienia umowne). Nie dotyczy to postanowień określających główne świadczenia stron, w tym cenę lub wynagrodzenie, jeżeli zostały sformułowane w sposób jednoznaczny.",
+          "dlaczego": "Przepis definiuje przesłanki uznania postanowienia za niedozwolone i określa główny wyjątek — postanowienia dotyczące głównych świadczeń."
+        },
+        {
+          "akt": "KC",
+          "jednostka": "art. 3851 § 2",
+          "tytul": "Niedozwolone postanowienia umowne",
+          "fragment": "Jeżeli postanowienie umowy zgodnie z § 1 nie wiąże konsumenta, strony są związane umową w pozostałym zakresie.",
+          "dlaczego": "Przepis określa skutek niedozwoloności — brak wiązania tylko tej klauzuli, przy zachowaniu mocy pozostałej umowy."
+        },
+        {
+          "akt": "KC",
+          "jednostka": "art. 3851 § 3",
+          "tytul": "Niedozwolone postanowienia umowne",
+          "fragment": "Nie uzgodnione indywidualnie są te postanowienia umowy, na których treść konsument nie miał rzeczywistego wpływu. W szczególności odnosi się to do postanowień umowy przejętych z wzorca umowy zaproponowanego konsumentowi przez kontrahenta.",
+          "dlaczego": "Przepis wyjaśnia, co rozumie się przez postanowienia nie uzgodnione indywidualnie — warunek sine qua non zastosowania art. 3851 § 1."
+        }
+      ],
+      "orzeczenia": [
+        {
+          "sygnatura": "II CSKP 9/24",
+          "sad": "Sąd Najwyższy",
+          "data": "2025-03-27",
+          "teza": "Artykuł 3851 § 1 k.c. wprowadził do polskiego prawa nieznaną wcześniej sankcję braku związania postanowieniem umowy tylko jednej ze stron. Sankcja ta oznacza, że postanowienie umowy niedozwolone w rozumieniu art. 3851 § 1 k.c. od początku nie wiąże.",
+          "dlaczego": "Orzeczenie wyjaśnia istotę sankcji niedozwoloności — brak wiązania od samego początku, co różni się od nieważności bezwzględnej."
+        },
+        {
+          "sygnatura": "II CSKP 399/24",
+          "sad": "Sąd Najwyższy",
+          "data": "2025-08-27",
+          "teza": "Za inny przepis w rozumieniu art. 58 § 1 k.c. może być uznany także art. 3851 k.c. Powstaje po stronie konsumenta roszczenie o zwrot spełnionych świadczeń.",
+          "dlaczego": "Orzeczenie wskazuje na konsekwencję majątkową niedozwoloności — możliwość dochodzenia zwrotu już spełnionych świadczeń."
+        },
+        {
+          "sygnatura": "I ACa 1016/22",
+          "sad": "Sąd Apelacyjny",
+          "data": "2025-02-19",
+          "teza": "Brak związania konsumenta niedozwolonym postanowieniem umownym oznacza, iż nie wywołuje ono skutków prawnych od samego początku i z mocy samego prawa, co sąd ma obowiązek wziąć pod uwagę z urzędu.",
+          "dlaczego": "Orzeczenie potwierdza automatyczność sankcji (ex lege) oraz obowiązek sądu uwzględnienia niedozwoloności nawet jeśli strona się na to nie powołuje."
+        },
+        {
+          "sygnatura": "VI ACa 827/12",
+          "sad": "Sąd Apelacyjny",
+          "data": "2012-12-18",
+          "teza": "Dla możliwości uznania danego postanowienia za niedozwolone w rozumieniu art. 385[1] § 1 k.c. znaczenie ma wyłącznie to, czy jest, było bądź potencjalnie może być ono wykorzystywane w obrocie z konsumentami, tj. czy kształtuje (może kształtować) prawa i obowiązki konsumentów.",
+          "dlaczego": "Orzeczenie wyjaśnia, że ocena niedozwoloności opiera się na abstrakcyjnej ocenie klauzuli, nie zaś na faktycznym sposobie jej wykonywania w danym przypadku."
+        },
+        {
+          "sygnatura": "I ACa 38/23",
+          "sad": "Sąd Apelacyjny",
+          "data": "2024-11-07",
+          "teza": "Postanowienia umowy zawieranej z konsumentem nie uzgodnione indywidualnie nie wiążą go, jeżeli kształtują jego prawa i obowiązki w sposób sprzeczny z dobrymi obyczajami, rażąco naruszając jego interesy.",
+          "dlaczego": "Orzeczenie potwierdzającą aktualną aplikację art. 3851 § 1 KC w praktyce sądowej."
+        }
+      ],
+      "dalej": [
+        "kiedy postanowienie umowne jest uważane za nie uzgodnione indywidualnie",
+        "lista przykładowych niedozwolonych postanowień w umowach konsumenckich",
+        "jak konsument może domniemać się niedozwoloności klauzuli przed sądem",
+        "jakie są konsekwencje dla przedsiębiorcy stosującego niedozwolone postanowienia"
+      ],
+      "_meta": {
+        "silnik": "code-cli",
+        "konto": "profil-core",
+        "modele_uzyte": [
+          ""
+        ],
+        "wykonano": "2026-09-04T03:08:04Z",
+        "czas_ms": 73708,
+        "przed_nami": 0
+      }
     },
-    {
-     "zdanie": "Postanowienia określające główne świadczenia stron, w tym cenę lub wynagrodzenie, sformułowane w sposób jednoznaczny, nie podlegają ocenie niedozwoloności.",
-     "kotwica": "art. 3851 § 1 KC"
-    },
-    {
-     "zdanie": "Niedozwolone postanowienie nie wiąże konsumenta — санкція ta oznacza, że nie wywołuje ono skutków prawnych od samego początku i z mocy samego prawa, bez potrzeby konstytutywnego stwierdzenia sądu.",
-     "kotwica": "II CSKP 9/24, art. 3851 § 1 KC"
-    },
-    {
-     "zdanie": "Gdy postanowienie umowy nie wiąże konsumenta, pozostała część umowy pozostaje wiążąca dla obu stron.",
-     "kotwica": "art. 3851 § 2 KC"
-    },
-    {
-     "zdanie": "Jeśli konsument spełnił świadczenie na podstawie niedozwolonego postanowienia, może żądać zwrotu już spełnionych świadczeń w drodze powództwa o roszczeń majątkowych.",
-     "kotwica": "II CSKP 399/24"
-    },
-    {
-     "zdanie": "Sąd ma obowiązek wziąć pod uwagę z urzędu brak związania konsumenta niedozwolonym postanowieniem umownym, również w kontroli incydentalnej.",
-     "kotwica": "I ACa 1016/22"
-    }
-   ],
-   "zapytania": [
-    {
-     "narzedzie": "lex_pakiet",
-     "fraza": "postanowienia niedozwolone konsument",
-     "trafien": 5
-    },
-    {
-     "narzedzie": "lex_artykul",
-     "fraza": "art. 3851 KC",
-     "trafien": 1
-    },
-    {
-     "narzedzie": "lex_orzecznictwo",
-     "fraza": "klauzula niedozwolona skutki sankcja",
-     "trafien": 4
-    },
-    {
-     "narzedzie": "lex_szukaj",
-     "fraza": "niedozwolone postanowienie nie wiąże konsumenta",
-     "trafien": 3
-    }
-   ],
-   "przepisy": [
-    {
-     "akt": "KC",
-     "jednostka": "art. 3851 § 1",
-     "tytul": "Niedozwolone postanowienia umowne",
-     "fragment": "Postanowienia umowy zawieranej z konsumentem nie uzgodnione indywidualnie nie wiążą go, jeżeli kształtują jego prawa i obowiązki w sposób sprzeczny z dobrymi obyczajami, rażąco naruszając jego interesy (niedozwolone postanowienia umowne). Nie dotyczy to postanowień określających główne świadczenia stron, w tym cenę lub wynagrodzenie, jeżeli zostały sformułowane w sposób jednoznaczny.",
-     "dlaczego": "Przepis definiuje przesłanki uznania postanowienia za niedozwolone i określa główny wyjątek — postanowienia dotyczące głównych świadczeń."
-    },
-    {
-     "akt": "KC",
-     "jednostka": "art. 3851 § 2",
-     "tytul": "Niedozwolone postanowienia umowne",
-     "fragment": "Jeżeli postanowienie umowy zgodnie z § 1 nie wiąże konsumenta, strony są związane umową w pozostałym zakresie.",
-     "dlaczego": "Przepis określa skutek niedozwoloności — brak wiązania tylko tej klauzuli, przy zachowaniu mocy pozostałej umowy."
-    },
-    {
-     "akt": "KC",
-     "jednostka": "art. 3851 § 3",
-     "tytul": "Niedozwolone postanowienia umowne",
-     "fragment": "Nie uzgodnione indywidualnie są te postanowienia umowy, na których treść konsument nie miał rzeczywistego wpływu. W szczególności odnosi się to do postanowień umowy przejętych z wzorca umowy zaproponowanego konsumentowi przez kontrahenta.",
-     "dlaczego": "Przepis wyjaśnia, co rozumie się przez postanowienia nie uzgodnione indywidualnie — warunek sine qua non zastosowania art. 3851 § 1."
-    }
-   ],
-   "orzeczenia": [
-    {
-     "sygnatura": "II CSKP 9/24",
-     "sad": "Sąd Najwyższy",
-     "data": "2025-03-27",
-     "teza": "Artykuł 3851 § 1 k.c. wprowadził do polskiego prawa nieznaną wcześniej sankcję braku związania postanowieniem umowy tylko jednej ze stron. Sankcja ta oznacza, że postanowienie umowy niedozwolone w rozumieniu art. 3851 § 1 k.c. od początku nie wiąże.",
-     "dlaczego": "Orzeczenie wyjaśnia istotę sankcji niedozwoloności — brak wiązania od samego początku, co różni się od nieważności bezwzględnej."
-    },
-    {
-     "sygnatura": "II CSKP 399/24",
-     "sad": "Sąd Najwyższy",
-     "data": "2025-08-27",
-     "teza": "Za inny przepis w rozumieniu art. 58 § 1 k.c. może być uznany także art. 3851 k.c. Powstaje po stronie konsumenta roszczenie o zwrot spełnionych świadczeń.",
-     "dlaczego": "Orzeczenie wskazuje na konsekwencję majątkową niedozwoloności — możliwość dochodzenia zwrotu już spełnionych świadczeń."
-    },
-    {
-     "sygnatura": "I ACa 1016/22",
-     "sad": "Sąd Apelacyjny",
-     "data": "2025-02-19",
-     "teza": "Brak związania konsumenta niedozwolonym postanowieniem umownym oznacza, iż nie wywołuje ono skutków prawnych od samego początku i z mocy samego prawa, co sąd ma obowiązek wziąć pod uwagę z urzędu.",
-     "dlaczego": "Orzeczenie potwierdza automatyczność sankcji (ex lege) oraz obowiązek sądu uwzględnienia niedozwoloności nawet jeśli strona się na to nie powołuje."
-    },
-    {
-     "sygnatura": "VI ACa 827/12",
-     "sad": "Sąd Apelacyjny",
-     "data": "2012-12-18",
-     "teza": "Dla możliwości uznania danego postanowienia za niedozwolone w rozumieniu art. 385[1] § 1 k.c. znaczenie ma wyłącznie to, czy jest, było bądź potencjalnie może być ono wykorzystywane w obrocie z konsumentami, tj. czy kształtuje (może kształtować) prawa i obowiązki konsumentów.",
-     "dlaczego": "Orzeczenie wyjaśnia, że ocena niedozwoloności opiera się na abstrakcyjnej ocenie klauzuli, nie zaś na faktycznym sposobie jej wykonywania w danym przypadku."
-    },
-    {
-     "sygnatura": "I ACa 38/23",
-     "sad": "Sąd Apelacyjny",
-     "data": "2024-11-07",
-     "teza": "Postanowienia umowy zawieranej z konsumentem nie uzgodnione indywidualnie nie wiążą go, jeżeli kształtują jego prawa i obowiązki w sposób sprzeczny z dobrymi obyczajami, rażąco naruszając jego interesy.",
-     "dlaczego": "Orzeczenie potwierdzającą aktualną aplikację art. 3851 § 1 KC w praktyce sądowej."
-    }
-   ],
-   "dalej": [
-    "kiedy postanowienie umowne jest uważane za nie uzgodnione indywidualnie",
-    "lista przykładowych niedozwolonych postanowień w umowach konsumenckich",
-    "jak konsument może domniemać się niedozwoloności klauzuli przed sądem",
-    "jakie są konsekwencje dla przedsiębiorcy stosującego niedozwolone postanowienia"
-   ],
-   "_meta": {
-    "silnik": "code-cli",
-    "konto": "profil-core",
-    "model": "claude-haiku-4-5-20251001",
-    "modele_uzyte": [
-     "claude-haiku-4-5-20251001"
-    ],
-    "wykonano": "2026-09-04T03:08:04Z",
     "czas_ms": 73708,
-    "przed_nami": 0
-   }
+    "bieg_id": "85db05c374da4d0eaec7fb538d290ba8",
+    "kredyty": {
+      "przydzial": 20,
+      "zuzyto": 3,
+      "okres_do": "2026-09-11T01:59:30+00:00"
+    },
+    "pytanie": "kiedy klauzula w umowie z konsumentem jest niedozwolona i jakie są tego skutki"
   },
-  "czas_ms": 73708,
-  "bieg_id": "85db05c374da4d0eaec7fb538d290ba8",
-  "kredyty": {
-   "przydzial": 20,
-   "zuzyto": 3,
-   "okres_do": "2026-09-11T01:59:30+00:00"
-  },
-  "pytanie": "kiedy klauzula w umowie z konsumentem jest niedozwolona i jakie są tego skutki"
- },
- {
-  "wynik": {
-   "odpowiedz": [
-    {
-     "zdanie": "Zachowek przysługuje zstępnym, małżonkowi oraz rodzicom spadkodawcy, pod warunkiem że byliby powołani do spadku z ustawy.",
-     "kotwica": "art. 991 KC"
+  {
+    "wynik": {
+      "odpowiedz": [
+        {
+          "zdanie": "Zachowek przysługuje zstępnym, małżonkowi oraz rodzicom spadkodawcy, pod warunkiem że byliby powołani do spadku z ustawy.",
+          "kotwica": "art. 991 KC"
+        },
+        {
+          "zdanie": "Wysokość zachowku wynosi dwie trzecie wartości udziału spadkowego dla uprawnionego, który jest trwale niezdolny do pracy, lub jeśli zstępny uprawniony jest małoletni; w pozostałych wypadkach przysługuje połowa wartości tego udziału.",
+          "kotwica": "art. 991 § 1 KC"
+        },
+        {
+          "zdanie": "Przy ustalaniu udziału spadkowego stanowiącego podstawę do obliczania zachowku uwzględnia się spadkobierców niegodnych i tych, którzy spadek odrzucili, ale nie uwzględnia się spadkobierców, którzy zrzekli się dziedziczenia albo zostali wydziedziczeni.",
+          "kotwica": "art. 992 KC"
+        },
+        {
+          "zdanie": "Przy obliczaniu zachowku nie uwzględnia się zapisów zwykłych i poleceń, natomiast dolicza się do spadku darowizny oraz zapisy windykacyjne dokonane przez spadkodawcę.",
+          "kotwica": "art. 993 KC"
+        },
+        {
+          "zdanie": "Przy obliczaniu zachowku nie dolicza się drobnych darowizn ani darowizn dokonanych przed więcej niż dziesięciu laty, licząc wstecz od otwarcia spadku, a także nie dolicza się funduszu założycielskiego fundacji rodzinnej i mienia w związku z rozwiązaniem fundacji rodzinnej otrzymanego spoza określonych warunków.",
+          "kotwica": "art. 994 KC, art. 9941 KC"
+        },
+        {
+          "zdanie": "Jeśli uprawniony nie otrzymał należnego mu zachowku, przysługuje mu przeciwko spadkobiercy roszczenie o zapłatę sumy pieniężnej potrzebnej do pokrycia zachowku albo jego uzupełnienia.",
+          "kotwica": "art. 991 § 2 KC"
+        }
+      ],
+      "zapytania": [
+        {
+          "narzedzie": "lex_pakiet",
+          "fraza": "zachowek",
+          "trafien": 8
+        },
+        {
+          "narzedzie": "lex_szukaj",
+          "fraza": "zachowek wysokość obliczanie spadek",
+          "trafien": 5
+        },
+        {
+          "narzedzie": "lex_orzecznictwo",
+          "fraza": "zachowek wysokość obliczanie zasady",
+          "trafien": 6
+        }
+      ],
+      "przepisy": [
+        {
+          "akt": "KC",
+          "jednostka": "art. 991",
+          "tytul": "Zachowek",
+          "fragment": "Zstępnym, małżonkowi oraz rodzicom spadkodawcy, którzy byliby powołani do spadku z ustawy, należą się, jeżeli uprawniony jest trwale niezdolny do pracy albo jeżeli zstępny uprawniony jest małoletni - dwie trzecie wartości udziału spadkowego, który by mu przypadał przy dziedziczeniu ustawowym, w innych zaś wypadkach - połowa wartości tego udziału (zachowek).",
+          "dlaczego": "Określa podmiotowy zakres uprawnień do zachowku oraz wysokość należności w zależności od statusu uprawnionego."
+        },
+        {
+          "akt": "KC",
+          "jednostka": "art. 992",
+          "tytul": "Podstawa obliczania zachowku",
+          "fragment": "Przy ustalaniu udziału spadkowego stanowiącego podstawę do obliczania zachowku uwzględnia się także spadkobierców niegodnych oraz spadkobierców, którzy spadek odrzucili, natomiast nie uwzględnia się spadkobierców, którzy zrzekli się dziedziczenia albo zostali wydziedziczeni.",
+          "dlaczego": "Wyjaśnia, jacy spadkobiercy są brani pod uwagę przy wyliczeniu wysokości zachowku."
+        },
+        {
+          "akt": "KC",
+          "jednostka": "art. 993",
+          "tytul": "Zachowek a zapisy, polecenia i darowizny",
+          "fragment": "Przy obliczaniu zachowku nie uwzględnia się zapisów zwykłych i poleceń, natomiast dolicza się do spadku, stosownie do przepisów poniższych, darowizny oraz zapisy windykacyjne dokonane przez spadkodawcę.",
+          "dlaczego": "Precyzuje, które czynności prawne spadkodawcy są uwzględniane lub pomijane przy obliczeniu wysokości zachowku."
+        },
+        {
+          "akt": "KC",
+          "jednostka": "art. 994",
+          "tytul": "Pominięcie przy zachowku drobnych darowizn",
+          "fragment": "Przy obliczaniu zachowku nie dolicza się do spadku drobnych darowizn, zwyczajowo w danych stosunkach przyjętych, ani dokonanych przed więcej niż dziesięciu laty, licząc wstecz od otwarcia spadku, darowizn na rzecz osób nie będących spadkobiercami albo uprawnionymi do zachowku.",
+          "dlaczego": "Określa wyjątki od ogólnej zasady liczenia darowizn przy obliczaniu zachowku."
+        },
+        {
+          "akt": "KC",
+          "jednostka": "art. 994¹",
+          "tytul": "Obliczanie zachowku",
+          "fragment": "Przy obliczaniu zachowku nie dolicza się do spadku funduszu założycielskiego fundacji rodzinnej wniesionego przed więcej niż dziesięciu laty, licząc wstecz od otwarcia spadku, chyba że fundacja rodzinna jest spadkobiercą.",
+          "dlaczego": "Wyłącza spod obliczenia zachowku określone mienie związane z fundacjami rodzinnymi spełniające warunki czasowe."
+        }
+      ],
+      "orzeczenia": [
+        {
+          "sygnatura": "I CSK 67/15",
+          "sad": "Sąd Najwyższy",
+          "data": "2016-02-24",
+          "teza": "Uprawnionemu do otrzymania zachowku przysługuje przeciwko spadkobiercy roszczenie o spełnienie świadczenia pieniężnego. Roszczenie o zachowek jest od początku długiem pieniężnym.",
+          "dlaczego": "Wyjaśnia charakter prawny roszczenia o zachowek i sposób dochodzenia go wobec spadkobiercy."
+        },
+        {
+          "sygnatura": "III CZP 53/13",
+          "sad": "Sąd Najwyższy",
+          "data": "2013-10-10",
+          "teza": "Uchwała w sprawie o zachowek, tycząca się stosowania przepisów o dziedziczeniu.",
+          "dlaczego": "Stanowi линю orzeczniczą dotyczącą warunków i procedury roszczeń z tytułu zachowku."
+        },
+        {
+          "sygnatura": "II Ca 1583/17",
+          "sad": "Sąd Okręgowy",
+          "data": "2018-07-05",
+          "teza": "Rozpoznanie powództwa o zapłatę kwoty tytułem zachowku po spadkodawcy, z uwzględnieniem mienia wchodzącego do spadku.",
+          "dlaczego": "Praktyczne zastosowanie przepisów o obliczaniu i dochodzeniu zachowku w orzecznictwie."
+        }
+      ],
+      "dalej": [
+        "czy uprawniony do zachowku może być wydziedziczony i jakie są skutki wydziedziczenia",
+        "pokaż orzecznictwo do art. 991 KC z ostatnich pięciu lat",
+        "czy darowizna dokonana przez spadkodawcę przez całe życie wpływa na wysokość zachowku innego uprawnionego",
+        "jak zmieniły się zasady płatności zachowku po reformie spadkowej z 2023 roku"
+      ],
+      "_meta": {
+        "silnik": "code-cli",
+        "konto": "profil-core",
+        "modele_uzyte": [
+          ""
+        ],
+        "wykonano": "2026-09-04T03:22:20Z",
+        "czas_ms": 80577,
+        "przed_nami": 0
+      }
     },
-    {
-     "zdanie": "Wysokość zachowku wynosi dwie trzecie wartości udziału spadkowego dla uprawnionego, który jest trwale niezdolny do pracy, lub jeśli zstępny uprawniony jest małoletni; w pozostałych wypadkach przysługuje połowa wartości tego udziału.",
-     "kotwica": "art. 991 § 1 KC"
-    },
-    {
-     "zdanie": "Przy ustalaniu udziału spadkowego stanowiącego podstawę do obliczania zachowku uwzględnia się spadkobierców niegodnych i tych, którzy spadek odrzucili, ale nie uwzględnia się spadkobierców, którzy zrzekli się dziedziczenia albo zostali wydziedziczeni.",
-     "kotwica": "art. 992 KC"
-    },
-    {
-     "zdanie": "Przy obliczaniu zachowku nie uwzględnia się zapisów zwykłych i poleceń, natomiast dolicza się do spadku darowizny oraz zapisy windykacyjne dokonane przez spadkodawcę.",
-     "kotwica": "art. 993 KC"
-    },
-    {
-     "zdanie": "Przy obliczaniu zachowku nie dolicza się drobnych darowizn ani darowizn dokonanych przed więcej niż dziesięciu laty, licząc wstecz od otwarcia spadku, a także nie dolicza się funduszu założycielskiego fundacji rodzinnej i mienia w związku z rozwiązaniem fundacji rodzinnej otrzymanego spoza określonych warunków.",
-     "kotwica": "art. 994 KC, art. 9941 KC"
-    },
-    {
-     "zdanie": "Jeśli uprawniony nie otrzymał należnego mu zachowku, przysługuje mu przeciwko spadkobiercy roszczenie o zapłatę sumy pieniężnej potrzebnej do pokrycia zachowku albo jego uzupełnienia.",
-     "kotwica": "art. 991 § 2 KC"
-    }
-   ],
-   "zapytania": [
-    {
-     "narzedzie": "lex_pakiet",
-     "fraza": "zachowek",
-     "trafien": 8
-    },
-    {
-     "narzedzie": "lex_szukaj",
-     "fraza": "zachowek wysokość obliczanie spadek",
-     "trafien": 5
-    },
-    {
-     "narzedzie": "lex_orzecznictwo",
-     "fraza": "zachowek wysokość obliczanie zasady",
-     "trafien": 6
-    }
-   ],
-   "przepisy": [
-    {
-     "akt": "KC",
-     "jednostka": "art. 991",
-     "tytul": "Zachowek",
-     "fragment": "Zstępnym, małżonkowi oraz rodzicom spadkodawcy, którzy byliby powołani do spadku z ustawy, należą się, jeżeli uprawniony jest trwale niezdolny do pracy albo jeżeli zstępny uprawniony jest małoletni - dwie trzecie wartości udziału spadkowego, który by mu przypadał przy dziedziczeniu ustawowym, w innych zaś wypadkach - połowa wartości tego udziału (zachowek).",
-     "dlaczego": "Określa podmiotowy zakres uprawnień do zachowku oraz wysokość należności w zależności od statusu uprawnionego."
-    },
-    {
-     "akt": "KC",
-     "jednostka": "art. 992",
-     "tytul": "Podstawa obliczania zachowku",
-     "fragment": "Przy ustalaniu udziału spadkowego stanowiącego podstawę do obliczania zachowku uwzględnia się także spadkobierców niegodnych oraz spadkobierców, którzy spadek odrzucili, natomiast nie uwzględnia się spadkobierców, którzy zrzekli się dziedziczenia albo zostali wydziedziczeni.",
-     "dlaczego": "Wyjaśnia, jacy spadkobiercy są brani pod uwagę przy wyliczeniu wysokości zachowku."
-    },
-    {
-     "akt": "KC",
-     "jednostka": "art. 993",
-     "tytul": "Zachowek a zapisy, polecenia i darowizny",
-     "fragment": "Przy obliczaniu zachowku nie uwzględnia się zapisów zwykłych i poleceń, natomiast dolicza się do spadku, stosownie do przepisów poniższych, darowizny oraz zapisy windykacyjne dokonane przez spadkodawcę.",
-     "dlaczego": "Precyzuje, które czynności prawne spadkodawcy są uwzględniane lub pomijane przy obliczeniu wysokości zachowku."
-    },
-    {
-     "akt": "KC",
-     "jednostka": "art. 994",
-     "tytul": "Pominięcie przy zachowku drobnych darowizn",
-     "fragment": "Przy obliczaniu zachowku nie dolicza się do spadku drobnych darowizn, zwyczajowo w danych stosunkach przyjętych, ani dokonanych przed więcej niż dziesięciu laty, licząc wstecz od otwarcia spadku, darowizn na rzecz osób nie będących spadkobiercami albo uprawnionymi do zachowku.",
-     "dlaczego": "Określa wyjątki od ogólnej zasady liczenia darowizn przy obliczaniu zachowku."
-    },
-    {
-     "akt": "KC",
-     "jednostka": "art. 994¹",
-     "tytul": "Obliczanie zachowku",
-     "fragment": "Przy obliczaniu zachowku nie dolicza się do spadku funduszu założycielskiego fundacji rodzinnej wniesionego przed więcej niż dziesięciu laty, licząc wstecz od otwarcia spadku, chyba że fundacja rodzinna jest spadkobiercą.",
-     "dlaczego": "Wyłącza spod obliczenia zachowku określone mienie związane z fundacjami rodzinnymi spełniające warunki czasowe."
-    }
-   ],
-   "orzeczenia": [
-    {
-     "sygnatura": "I CSK 67/15",
-     "sad": "Sąd Najwyższy",
-     "data": "2016-02-24",
-     "teza": "Uprawnionemu do otrzymania zachowku przysługuje przeciwko spadkobiercy roszczenie o spełnienie świadczenia pieniężnego. Roszczenie o zachowek jest od początku długiem pieniężnym.",
-     "dlaczego": "Wyjaśnia charakter prawny roszczenia o zachowek i sposób dochodzenia go wobec spadkobiercy."
-    },
-    {
-     "sygnatura": "III CZP 53/13",
-     "sad": "Sąd Najwyższy",
-     "data": "2013-10-10",
-     "teza": "Uchwała w sprawie o zachowek, tycząca się stosowania przepisów o dziedziczeniu.",
-     "dlaczego": "Stanowi линю orzeczniczą dotyczącą warunków i procedury roszczeń z tytułu zachowku."
-    },
-    {
-     "sygnatura": "II Ca 1583/17",
-     "sad": "Sąd Okręgowy",
-     "data": "2018-07-05",
-     "teza": "Rozpoznanie powództwa o zapłatę kwoty tytułem zachowku po spadkodawcy, z uwzględnieniem mienia wchodzącego do spadku.",
-     "dlaczego": "Praktyczne zastosowanie przepisów o obliczaniu i dochodzeniu zachowku w orzecznictwie."
-    }
-   ],
-   "dalej": [
-    "czy uprawniony do zachowku może być wydziedziczony i jakie są skutki wydziedziczenia",
-    "pokaż orzecznictwo do art. 991 KC z ostatnich pięciu lat",
-    "czy darowizna dokonana przez spadkodawcę przez całe życie wpływa na wysokość zachowku innego uprawnionego",
-    "jak zmieniły się zasady płatności zachowku po reformie spadkowej z 2023 roku"
-   ],
-   "_meta": {
-    "silnik": "code-cli",
-    "konto": "profil-core",
-    "model": "claude-haiku-4-5-20251001",
-    "modele_uzyte": [
-     "claude-haiku-4-5-20251001"
-    ],
-    "wykonano": "2026-09-04T03:22:20Z",
     "czas_ms": 80577,
-    "przed_nami": 0
-   }
-  },
-  "czas_ms": 80577,
-  "bieg_id": "4d36a1fe08444e97ae50d62a95d412ce",
-  "kredyty": {
-   "przydzial": 20,
-   "zuzyto": 4,
-   "okres_do": "2026-09-11T01:59:30+00:00"
-  },
-  "pytanie": "komu przysługuje zachowek i jak liczy się jego wysokość"
- }
+    "bieg_id": "4d36a1fe08444e97ae50d62a95d412ce",
+    "kredyty": {
+      "przydzial": 20,
+      "zuzyto": 4,
+      "okres_do": "2026-09-11T01:59:30+00:00"
+    },
+    "pytanie": "komu przysługuje zachowek i jak liczy się jego wysokość"
+  }
 ]
