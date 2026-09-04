@@ -44,7 +44,7 @@ export default async function Strona({ params }: { params: Promise<{ skrot: stri
       <div className="repo-dwie">
         <article className={`lx-jednostka ${j.uchylony ? "lx-jednostka--uchylona" : ""} repo-jednostka`}>
           <p className="lx-jednostka__oznaczenie">{j.oznaczenie || `art. ${j.numer}`}</p>
-          <div className="lx-jednostka__tresc">
+          <div className="lx-jednostka__tresc repo-jednostka__tekst">
             {akapity.length > 1 ? akapity.map((x, i) => <p key={i}>{x}</p>) : <p>{j.tekst}</p>}
           </div>
           <nav className="repo-jednostka__sasiedzi" aria-label="Sąsiednie jednostki">

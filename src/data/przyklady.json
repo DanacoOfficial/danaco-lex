@@ -254,5 +254,137 @@
    "okres_do": "2026-09-11T01:59:30+00:00"
   },
   "pytanie": "kiedy klauzula w umowie z konsumentem jest niedozwolona i jakie są tego skutki"
+ },
+ {
+  "wynik": {
+   "odpowiedz": [
+    {
+     "zdanie": "Zachowek przysługuje zstępnym, małżonkowi oraz rodzicom spadkodawcy, pod warunkiem że byliby powołani do spadku z ustawy.",
+     "kotwica": "art. 991 KC"
+    },
+    {
+     "zdanie": "Wysokość zachowku wynosi dwie trzecie wartości udziału spadkowego dla uprawnionego, który jest trwale niezdolny do pracy, lub jeśli zstępny uprawniony jest małoletni; w pozostałych wypadkach przysługuje połowa wartości tego udziału.",
+     "kotwica": "art. 991 § 1 KC"
+    },
+    {
+     "zdanie": "Przy ustalaniu udziału spadkowego stanowiącego podstawę do obliczania zachowku uwzględnia się spadkobierców niegodnych i tych, którzy spadek odrzucili, ale nie uwzględnia się spadkobierców, którzy zrzekli się dziedziczenia albo zostali wydziedziczeni.",
+     "kotwica": "art. 992 KC"
+    },
+    {
+     "zdanie": "Przy obliczaniu zachowku nie uwzględnia się zapisów zwykłych i poleceń, natomiast dolicza się do spadku darowizny oraz zapisy windykacyjne dokonane przez spadkodawcę.",
+     "kotwica": "art. 993 KC"
+    },
+    {
+     "zdanie": "Przy obliczaniu zachowku nie dolicza się drobnych darowizn ani darowizn dokonanych przed więcej niż dziesięciu laty, licząc wstecz od otwarcia spadku, a także nie dolicza się funduszu założycielskiego fundacji rodzinnej i mienia w związku z rozwiązaniem fundacji rodzinnej otrzymanego spoza określonych warunków.",
+     "kotwica": "art. 994 KC, art. 9941 KC"
+    },
+    {
+     "zdanie": "Jeśli uprawniony nie otrzymał należnego mu zachowku, przysługuje mu przeciwko spadkobiercy roszczenie o zapłatę sumy pieniężnej potrzebnej do pokrycia zachowku albo jego uzupełnienia.",
+     "kotwica": "art. 991 § 2 KC"
+    }
+   ],
+   "zapytania": [
+    {
+     "narzedzie": "lex_pakiet",
+     "fraza": "zachowek",
+     "trafien": 8
+    },
+    {
+     "narzedzie": "lex_szukaj",
+     "fraza": "zachowek wysokość obliczanie spadek",
+     "trafien": 5
+    },
+    {
+     "narzedzie": "lex_orzecznictwo",
+     "fraza": "zachowek wysokość obliczanie zasady",
+     "trafien": 6
+    }
+   ],
+   "przepisy": [
+    {
+     "akt": "KC",
+     "jednostka": "art. 991",
+     "tytul": "Zachowek",
+     "fragment": "Zstępnym, małżonkowi oraz rodzicom spadkodawcy, którzy byliby powołani do spadku z ustawy, należą się, jeżeli uprawniony jest trwale niezdolny do pracy albo jeżeli zstępny uprawniony jest małoletni - dwie trzecie wartości udziału spadkowego, który by mu przypadał przy dziedziczeniu ustawowym, w innych zaś wypadkach - połowa wartości tego udziału (zachowek).",
+     "dlaczego": "Określa podmiotowy zakres uprawnień do zachowku oraz wysokość należności w zależności od statusu uprawnionego."
+    },
+    {
+     "akt": "KC",
+     "jednostka": "art. 992",
+     "tytul": "Podstawa obliczania zachowku",
+     "fragment": "Przy ustalaniu udziału spadkowego stanowiącego podstawę do obliczania zachowku uwzględnia się także spadkobierców niegodnych oraz spadkobierców, którzy spadek odrzucili, natomiast nie uwzględnia się spadkobierców, którzy zrzekli się dziedziczenia albo zostali wydziedziczeni.",
+     "dlaczego": "Wyjaśnia, jacy spadkobiercy są brani pod uwagę przy wyliczeniu wysokości zachowku."
+    },
+    {
+     "akt": "KC",
+     "jednostka": "art. 993",
+     "tytul": "Zachowek a zapisy, polecenia i darowizny",
+     "fragment": "Przy obliczaniu zachowku nie uwzględnia się zapisów zwykłych i poleceń, natomiast dolicza się do spadku, stosownie do przepisów poniższych, darowizny oraz zapisy windykacyjne dokonane przez spadkodawcę.",
+     "dlaczego": "Precyzuje, które czynności prawne spadkodawcy są uwzględniane lub pomijane przy obliczeniu wysokości zachowku."
+    },
+    {
+     "akt": "KC",
+     "jednostka": "art. 994",
+     "tytul": "Pominięcie przy zachowku drobnych darowizn",
+     "fragment": "Przy obliczaniu zachowku nie dolicza się do spadku drobnych darowizn, zwyczajowo w danych stosunkach przyjętych, ani dokonanych przed więcej niż dziesięciu laty, licząc wstecz od otwarcia spadku, darowizn na rzecz osób nie będących spadkobiercami albo uprawnionymi do zachowku.",
+     "dlaczego": "Określa wyjątki od ogólnej zasady liczenia darowizn przy obliczaniu zachowku."
+    },
+    {
+     "akt": "KC",
+     "jednostka": "art. 994¹",
+     "tytul": "Obliczanie zachowku",
+     "fragment": "Przy obliczaniu zachowku nie dolicza się do spadku funduszu założycielskiego fundacji rodzinnej wniesionego przed więcej niż dziesięciu laty, licząc wstecz od otwarcia spadku, chyba że fundacja rodzinna jest spadkobiercą.",
+     "dlaczego": "Wyłącza spod obliczenia zachowku określone mienie związane z fundacjami rodzinnymi spełniające warunki czasowe."
+    }
+   ],
+   "orzeczenia": [
+    {
+     "sygnatura": "I CSK 67/15",
+     "sad": "Sąd Najwyższy",
+     "data": "2016-02-24",
+     "teza": "Uprawnionemu do otrzymania zachowku przysługuje przeciwko spadkobiercy roszczenie o spełnienie świadczenia pieniężnego. Roszczenie o zachowek jest od początku długiem pieniężnym.",
+     "dlaczego": "Wyjaśnia charakter prawny roszczenia o zachowek i sposób dochodzenia go wobec spadkobiercy."
+    },
+    {
+     "sygnatura": "III CZP 53/13",
+     "sad": "Sąd Najwyższy",
+     "data": "2013-10-10",
+     "teza": "Uchwała w sprawie o zachowek, tycząca się stosowania przepisów o dziedziczeniu.",
+     "dlaczego": "Stanowi линю orzeczniczą dotyczącą warunków i procedury roszczeń z tytułu zachowku."
+    },
+    {
+     "sygnatura": "II Ca 1583/17",
+     "sad": "Sąd Okręgowy",
+     "data": "2018-07-05",
+     "teza": "Rozpoznanie powództwa o zapłatę kwoty tytułem zachowku po spadkodawcy, z uwzględnieniem mienia wchodzącego do spadku.",
+     "dlaczego": "Praktyczne zastosowanie przepisów o obliczaniu i dochodzeniu zachowku w orzecznictwie."
+    }
+   ],
+   "dalej": [
+    "czy uprawniony do zachowku może być wydziedziczony i jakie są skutki wydziedziczenia",
+    "pokaż orzecznictwo do art. 991 KC z ostatnich pięciu lat",
+    "czy darowizna dokonana przez spadkodawcę przez całe życie wpływa na wysokość zachowku innego uprawnionego",
+    "jak zmieniły się zasady płatności zachowku po reformie spadkowej z 2023 roku"
+   ],
+   "_meta": {
+    "silnik": "code-cli",
+    "konto": "profil-core",
+    "model": "claude-haiku-4-5-20251001",
+    "modele_uzyte": [
+     "claude-haiku-4-5-20251001"
+    ],
+    "wykonano": "2026-09-04T03:22:20Z",
+    "czas_ms": 80577,
+    "przed_nami": 0
+   }
+  },
+  "czas_ms": 80577,
+  "bieg_id": "4d36a1fe08444e97ae50d62a95d412ce",
+  "kredyty": {
+   "przydzial": 20,
+   "zuzyto": 4,
+   "okres_do": "2026-09-11T01:59:30+00:00"
+  },
+  "pytanie": "komu przysługuje zachowek i jak liczy się jego wysokość"
  }
 ]

@@ -78,3 +78,10 @@
 .pakiet__pole { display: flex; align-items: center; justify-content: center; height: 3.25rem; border-bottom: 1px solid transparent; }
 .pakiet__pole input { accent-color: var(--color-brand-primary); width: 1rem; height: 1rem; }
 @media (max-width: 600px) { .pakiet-uklad { grid-template-columns: 1.5rem minmax(0, 1fr); } }
+
+/* Tresc przepisu krojem tekstowym; kroj maszynowy zostaje dla oznaczen i sygnatur. */
+.repo-jednostka__tekst { font-family: var(--font-ui); font-size: 1.0625rem; line-height: 1.7; color: var(--color-text-primary); }
+/* Filtry w waskim oknie: pola nie moga wymusic przewijania w bok. */
+.repo-filtry .lx-pole { min-width: 0; flex: 1 1 10rem; }
+.repo-filtry .lx-pole__wejscie, .repo-filtry select { max-width: 100%; width: 100%; box-sizing: border-box; }
+@media (max-width: 600px) { .repo-spis__poz a { grid-template-columns: minmax(0, 6.5rem) 1fr; } .repo-metryka { grid-template-columns: 1fr 1fr; } }
