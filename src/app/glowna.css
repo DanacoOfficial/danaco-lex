@@ -333,7 +333,7 @@
 .g-koniec__chipy svg { color: var(--color-brand-primary); }
 
 /* ---------- stopka jak w e-kancelarii ---------- */
-.g-stopka { margin-top: 0; background: var(--color-bg-hero); color: var(--color-text-light); }
+.g-stopka { margin-top: clamp(3rem, 6vw, 5rem); background: var(--color-bg-hero); color: var(--color-text-light); }
 .g-stopka__b2b { border-bottom: 1px solid var(--apla-biel-2); }
 .g-stopka__b2b-w { padding: 2rem 0; }
 .g-stopka__b2b-karta { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 2rem; border-radius: 1rem;
