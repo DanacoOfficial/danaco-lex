@@ -41,7 +41,7 @@ export default function Strona() {
                 )}
                 {b.wynik.dalej.length > 0 && (<><p className="lx-etykieta dokument__etykieta">Co dalej</p><div className="dokument__dalej">{b.wynik.dalej.map((d, j) => <span key={j}>{d}</span>)}</div></>)}
               </div>
-              <div className="dokument__stopka"><span>Wynik wyszukiwarki · model {b.wynik._meta?.model || ""}</span><span className="mono">{b.czas_ms ? `${Math.round(b.czas_ms / 1000)} s` : ""} · {b.wynik.zapytania.length} zapytań</span></div>
+              <div className="dokument__stopka"><span>Wynik wyszukiwarki Danaco LEX</span><span className="mono">{b.czas_ms ? `${Math.round(b.czas_ms / 1000)} s` : ""} · {b.wynik.zapytania.length} zapytań</span></div>
             </div>
           </div>
         </section>
