@@ -96,11 +96,13 @@
    pierwszenstwo ma tresc oferty, fotografia tylko domyka prawa polowe. */
 /* Podstrony: ta sama obrobka co strona glowna i e-kancelaria — zdjecie na calej
    szerokosci pod gradientem ciemnej zieleni (95 % → 85 % → 60 %), bez maski. */
-.hero__zdjecie--podstrona { width: 100%; opacity: 1; object-position: center; -webkit-mask-image: none; mask-image: none; }
+.hero__zdjecie--podstrona { width: 100%; opacity: 1; object-position: center; -webkit-mask-image: none; mask-image: none;
+  /* Zdjecie podstron jest jasne i nasycone (drewno); zeby siedzialo w zieleni jak Temida, schodzi z nasycenia i jasnosci. */
+  filter: saturate(.55) brightness(.7); }
 .hero--dokument.hero--zdjecie::before { background: linear-gradient(90deg,
   color-mix(in srgb, var(--color-bg-hero) 95%, transparent) 0%,
   color-mix(in srgb, var(--color-bg-hero) 85%, transparent) 50%,
-  color-mix(in srgb, var(--color-bg-hero) 60%, transparent) 100%); }
+  color-mix(in srgb, var(--color-bg-hero) 68%, transparent) 100%); }
 @media (max-width: 900px) {
   .hero__zdjecie--podstrona { width: 100%; opacity: 1; object-position: 70% center; }
   .hero--dokument.hero--zdjecie::before { background: linear-gradient(180deg,
