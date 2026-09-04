@@ -1,16 +1,17 @@
 /**
  * Liczby opisujące bazę. Jedno miejsce — te same wartości na stronie głównej,
- * w „Co jest w bazie" i w dokumentacji. Stan zmierzony na danaco-data.
+ * w „Co jest w bazie" i w dokumentacji. Stan zmierzony na danaco-data;
+ * autotezy = tylko zaakceptowane (tyle pokazuje repozytorium).
  */
 export const STAN_BAZY = {
-  data: "2026-09-03",
-  orzeczenia: 3_165_187,
-  artykuly: 869_962,
-  akty: 37_018,
-  autotezy: 87_156,
+  data: "2026-09-04",
+  orzeczenia: 3_165_426,
+  artykuly: 869_970,
+  akty: 37_021,
+  autotezy: 83_696,
   komentarze: 3_378,
   linie: 1_115,
-  rozmiarGiB: 101,
+  rozmiarGiB: 102,
 } as const;
 
 export const ZBIORY = [
