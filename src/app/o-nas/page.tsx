@@ -16,7 +16,7 @@ export default function Strona() {
     <Dokument
       nadtytul="O projekcie"
       tytul="O Danaco LEX"
-      wprowadzenie="Baza polskiego prawa z wyszukiwarką, która wykonuje pracę wyszukiwawczą za użytkownika. Pierwsze 7 dni bezpłatnie, potem pakiet Pro."
+      wprowadzenie="Baza polskiego prawa z wyszukiwarką, która wykonuje pracę wyszukiwawczą za użytkownika."
       aktualizacja={STAN_BAZY.data}
     >
       <h2>Po co to powstało</h2>
@@ -75,7 +75,7 @@ export default function Strona() {
 
       <h2>Wyszukiwarka utrzymania</h2>
       <p>
-        Dostęp do bazy jest płatny w pakiecie Pro, z siedmioma dniami bezpłatnie na start — z tego finansujemy utrzymanie bazy, wyszukiwarki i serwerów. Strony tematyczne, słownik i dokumenty serwisu pozostają otwarte dla każdego.
+        Dostęp do bazy jest płatny w pakiecie Pro — z tego finansujemy utrzymanie bazy, wyszukiwarki i serwerów. Strony tematyczne, słownik i dokumenty serwisu pozostają otwarte dla każdego.
       </p>
 
       <p style={{ marginTop: "2rem" }}>

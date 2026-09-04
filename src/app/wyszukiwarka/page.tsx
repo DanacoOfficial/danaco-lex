@@ -37,15 +37,15 @@ const KROKI = [
     tytul: "Wykonuje je w bazie",
     tresc:
       "Przepisy, orzecznictwo, komentarze i linie orzecznicze — pełnotekstowo " +
-      "i znaczeniowo. Widzisz pełna lista tego, o co pytała i ile znalazła.",
+      "i znaczeniowo. Widzisz pełną listę tego, o co pytała i ile znalazła.",
   },
   {
     ikona: Quote,
     nr: "4",
     tytul: "Dostajesz materiał ze źródłem",
     tresc:
-      "Każde zdanie ma źródło do artykułu albo sygnatury. Zdanie bez " +
-      "źródła nie trafia na ekran — widok je odrzuca.",
+      "Każde zdanie wskazuje artykuł albo sygnaturę wyroku. Zdanie bez " +
+      "źródła nie trafia na ekran.",
   },
 ];
 
@@ -67,7 +67,7 @@ export default function Strona() {
 
       <section className="sekcja lx-pojemnik">
         <p className="sekcja__nad">Zasada działania</p>
-        <h2 className="sekcja__tytul">Cztery kroki, jeden wyszukiwanie</h2>
+        <h2 className="sekcja__tytul">Cztery kroki, jedno pytanie</h2>
         <p className="sekcja__lead">
           Jedno pytanie to zwykle od czterech do siedmiu zapytań w bazie liczącej{" "}
           {liczba(STAN_BAZY.orzeczenia)} orzeczeń.
@@ -93,15 +93,15 @@ export default function Strona() {
               <Quote size={20} strokeWidth={1.75} aria-hidden="true" className="repo__ikona" />
               <h3 className="repo__nazwa">Źródło przy każdym zdaniu</h3>
               <p className="repo__opis">
-                Każde zdanie niosące twierdzenie o prawie ma wskazaną artykuł
+                Każde zdanie niosące twierdzenie o prawie ma wskazany artykuł
                 albo sygnaturę, z której wynika. Zdanie bez źródła jest odrzucane przez
-                widok, więc nie ma jak trafić na ekran — również wtedy, gdy wyszukiwarka chciałby
+                widok, więc nie ma jak trafić na ekran — również wtedy, gdy wyszukiwarka chciałaby
                 je napisać.
               </p>
             </div>
             <div className="lx-karta repo__karta">
               <Route size={20} strokeWidth={1.75} aria-hidden="true" className="repo__ikona" />
-              <h3 className="repo__nazwa">Jawny lista sprawdzonych zapytań</h3>
+              <h3 className="repo__nazwa">Pełna lista sprawdzonych zapytań</h3>
               <p className="repo__opis">
                 Widzisz listę zapytań, które faktycznie padły w bazie, i liczbę trafień
                 każdego. Bez tego nie wiedziałbyś, czego <em>nie</em> sprawdzono — a to
@@ -130,7 +130,7 @@ export default function Strona() {
         <div className="lx-pojemnik">
           <p className="sekcja__nad">Dostęp</p>
           <h2 className="sekcja__tytul">Jak zacząć</h2>
-          <p className="sekcja__lead">{DOSTEP.probny}</p>
+          <p className="sekcja__lead">Wyszukiwarka jest dostępna po założeniu konta — wystarczy adres e-mail, bez hasła. Zasady dostępu i cena są w cenniku.</p>
           <div className="hero__cta sekcja__cta">
             <Link href="/cennik" className="btn-hero btn-hero--glowny">Zobacz cennik &rarr;</Link>
             <Link href="/repozytorium" className="btn-hero btn-hero--obrys">

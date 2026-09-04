@@ -38,7 +38,7 @@ export default function Strona() {
         <p className="sekcja__nad">Zasady, o które warto pytać</p>
         <div className="siatka siatka--3">
           <div className="lx-karta repo__karta"><h3 className="repo__nazwa">Źródło przy każdym zdaniu</h3><p className="repo__opis">Wyszukiwarka nie ma prawa podać sygnatury spoza wyniku wyszukiwania. Zdanie bez źródła nie trafia na ekran. To ograniczenie architektoniczne, nie obietnica.</p></div>
-          <div className="lx-karta repo__karta"><h3 className="repo__nazwa">Jawny lista sprawdzonych zapytań</h3><p className="repo__opis">Użytkownik widzi zapytania wykonane w jego imieniu i liczbę trafień — także to, czego nie sprawdzono.</p></div>
+          <div className="lx-karta repo__karta"><h3 className="repo__nazwa">Pełna lista sprawdzonych zapytań</h3><p className="repo__opis">Użytkownik widzi zapytania wykonane w jego imieniu i liczbę trafień — także to, czego nie sprawdzono.</p></div>
           <div className="lx-karta repo__karta"><h3 className="repo__nazwa">Nie porada prawna</h3><p className="repo__opis">Serwis podaje przepisy i wyroki i nie zastępuje adwokata ani radcy prawnego. Mówimy o tym na każdej stronie.</p></div>
         </div>
         <h2 className="sekcja__tytul sekcja__tytul--maly">Znak i zasady użycia</h2>

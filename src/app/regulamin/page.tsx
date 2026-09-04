@@ -187,7 +187,7 @@ export default function Strona() {
           instrumentu płatniczego.
         </li>
         <li>
-          Po upływie 7 dni konto pozostaje aktywne, a dostęp do biblioteka i wyszukiwarki
+          Po upływie 7 dni konto pozostaje aktywne, a dostęp do biblioteki i wyszukiwarki
           wymaga pakietu Pro. Zapisane materiały i historia wyszukiwań pozostają na koncie.
         </li>
         <li>

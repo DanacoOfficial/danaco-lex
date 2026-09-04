@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import HeroPodstrony from "@/components/layout/HeroPodstrony";
-import { OKRES_PROBNY_DNI } from "@/data/cennik";
 
 export const metadata: Metadata = {
   title: "Klauzule niedozwolone — rejestr z wyszukiwarką",
@@ -29,7 +28,7 @@ export default function Strona() {
           <div className="lx-karta repo__karta"><h3 className="repo__nazwa">Przejdź do orzeczenia</h3><p className="repo__opis">Wpis prowadzi do orzeczenia SOKiK w bazie, gdy jest — z pełnym uzasadnieniem.</p></div>
           <div className="lx-karta repo__karta"><h3 className="repo__nazwa">Zapytaj wyszukiwarkę</h3><p className="repo__opis">„czy klauzula o karze umownej 30% w umowie z konsumentem jest dozwolona” — odpowiedź ze źródłami do art. 385¹ KC i orzecznictwa.</p></div>
         </div>
-        <p className="konto__drobne">Rejestr jest dostępny po zalogowaniu: {OKRES_PROBNY_DNI} dni bezpłatnie. Wpis w rejestrze dotyczy konkretnego wzorca i przedsiębiorcy; ocena innej umowy wymaga własnej analizy — serwis nie udziela porady prawnej.</p>
+        <p className="konto__drobne">Rejestr jest dostępny po zalogowaniu. Wpis w rejestrze dotyczy konkretnego wzorca i przedsiębiorcy; ocena innej umowy wymaga własnej analizy — serwis nie udziela porady prawnej.</p>
       </div></section>
     </>
   );

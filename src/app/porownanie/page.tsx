@@ -16,11 +16,11 @@ const WIERSZE: { cecha: string; reczne: string | boolean; lex: string | boolean 
   { cecha: "Źródła w jednym miejscu", reczne: false, lex: `Przepisy, ${liczba(STAN_BAZY.orzeczenia)} orzeczeń, komentarze, linie, klauzule` },
   { cecha: "Orzecznictwo do konkretnego artykułu", reczne: "Ręczne przeglądanie trafień pełnotekstowych", lex: "16 mln powiązań orzeczenie–przepis; wejście od strony jednostki" },
   { cecha: "Brzmienie przepisu na dzień zdarzenia", reczne: "Rekonstrukcja z Dziennika Ustaw", lex: "Wersje czasowe aktu w metryce" },
-  { cecha: "Wiedza o tym, czego nie sprawdzono", reczne: false, lex: "Jawny lista sprawdzonych zapytań z liczbą trafień" },
-  { cecha: "Zdanie bez źródła", reczne: "Możliwe — zależy od Ciebie", lex: "Odrzucane przez widok, zanim trafi na ekran" },
+  { cecha: "Wiedza o tym, czego nie sprawdzono", reczne: false, lex: "Pełna lista sprawdzonych zapytań z liczbą trafień" },
+  { cecha: "Zdanie bez źródła", reczne: "Możliwe — zależy od Ciebie", lex: "Nie trafia na ekran" },
   { cecha: "Orzeczenie do akt", reczne: "Kopiuj–wklej", lex: "PDF z tezą, autotezą i pełnym uzasadnieniem" },
   { cecha: "Czas na typowe pytanie", reczne: "od 30 minut do kilku godzin", lex: "od minuty do trzech" },
-  { cecha: "Koszt", reczne: "Twój czas", lex: `${PRO.cena} miesięcznie; pierwsze ${OKRES_PROBNY_DNI} dni bezpłatnie` },
+  { cecha: "Koszt", reczne: "Twój czas", lex: `${PRO.cena} miesięcznie, bez umowy na czas określony` },
   { cecha: "Zastępuje adwokata lub radcę prawnego", reczne: false, lex: false },
 ];
 

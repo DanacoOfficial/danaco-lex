@@ -40,7 +40,7 @@ export default function Strona() {
         {
           tytul: "Licencja uczelniana ustalana osobno",
           tresc:
-            "Konto indywidualne to 7 dni bezpłatnie i pakiet Pro; dla wydziałów i bibliotek ustalamy licencję zespołową z dostępem dla studentów i doktorantów. Dla badań wymagających przetwarzania wsadowego jest API.",
+            "Konto indywidualne to pakiet Pro; dla wydziałów i bibliotek ustalamy licencję zespołową z dostępem dla studentów i doktorantów. Dla badań wymagających przetwarzania wsadowego jest API.",
         },
       ]}
       zastosowania={[

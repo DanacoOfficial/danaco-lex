@@ -91,7 +91,7 @@ export default function Strona() {
               <p className="cennik__pod-tresc">
                 Przeglądanie biblioteka jest bez ograniczeń. Pytanie zużywa jedno
                 inteligentne wyszukiwanie — wyszukiwanie wyszukiwarki, który dobiera frazy, wykonuje
-                zapytania w bazie i składa odpowiedź z źródłami. Nieudany wyszukiwanie nie zabiera
+                zapytania w bazie i składa odpowiedź ze źródłami. Nieudane wyszukiwanie nie zabiera
                 pytania.
               </p>
               <Link href="/metodyka" className="cennik__odsylacz">Metodyka wyszukiwania &rarr;</Link>

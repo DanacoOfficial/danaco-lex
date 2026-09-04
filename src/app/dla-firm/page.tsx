@@ -40,7 +40,7 @@ export default function Strona() {
         {
           tytul: "Jedno konto, jedna cena",
           tresc:
-            "Pakiet Pro to 299 zł miesięcznie za biblioteka bez ograniczeń i wyszukiwanie na miesięczny limit pytań; pierwsze 7 dni bezpłatnie. Dla integracji z systemem wewnętrznym jest API, wyceniane osobno.",
+            "Pakiet Pro to 299 zł miesięcznie za bibliotekę bez ograniczeń i wyszukiwarkę z miesięcznym limitem pytań. Dla integracji z systemem wewnętrznym jest API, wyceniane osobno.",
         },
       ]}
       zastosowania={[

@@ -69,7 +69,7 @@ export default function StronaDlaKogos({
 
       <h2>Dostęp i koszt</h2>
       <p>
-        Konto indywidualne: 7 dni bezpłatnie, potem pakiet Pro za 299 zł miesięcznie. Dla zastosowań
+        Konto indywidualne: pakiet Pro za 299 zł miesięcznie. Dla zastosowań
         instytucjonalnych jest <Link href="/dokumentacja/api">API dla instytucji</Link>, wyceniane osobno, z limitem
         ustalanym indywidualnie.
       </p>

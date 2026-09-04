@@ -95,7 +95,7 @@ export default function Strona() {
 
       <section className="sekcja lx-pojemnik">
         <p className="sekcja__nad">Zbiory</p>
-        <h2 className="sekcja__tytul">Co znajdziesz w biblioteka</h2>
+        <h2 className="sekcja__tytul">Co znajdziesz w bibliotece</h2>
         <p className="sekcja__lead">
           Liczby ze stanu bazy na {STAN_BAZY.data}. To pomiar, nie zapowiedź.
         </p>
@@ -154,8 +154,8 @@ export default function Strona() {
 
       <section className="sekcja lx-pojemnik">
         <p className="sekcja__nad">Dostęp</p>
-        <h2 className="sekcja__tytul">Jak wejść do biblioteka</h2>
-        <p className="sekcja__lead">{DOSTEP.probny} {DOSTEP.poProbnym}</p>
+        <h2 className="sekcja__tytul">Jak wejść do biblioteki</h2>
+        <p className="sekcja__lead">Biblioteka i wyszukiwarka są dostępne po założeniu konta — wystarczy adres e-mail, bez hasła. Zasady dostępu i cena są w cenniku.</p>
         <div className="hero__cta sekcja__cta">
           <Link href="/cennik" className="btn-hero btn-hero--glowny">Zobacz cennik &rarr;</Link>
           <Link href="/wyszukiwarka" className="btn-hero btn-hero--obrys">

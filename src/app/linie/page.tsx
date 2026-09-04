@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import HeroPodstrony from "@/components/layout/HeroPodstrony";
 import { STAN_BAZY, liczba } from "@/data/baza";
-import { OKRES_PROBNY_DNI } from "@/data/cennik";
 
 export const metadata: Metadata = {
   title: "Linie orzecznicze",
@@ -20,7 +19,7 @@ export default function Strona() {
         <p className="sekcja__nad">Dziedziny</p>
         <h2 className="sekcja__tytul">Wejdź od dziedziny</h2>
         <ul className="lista-czysta repo-sady">{DZIEDZINY.map(([k, n]) => <li key={k}><Link href={`/repo/linie?dziedzina=${k}`} className="lx-karta repo-sady__poz"><span className="repo-sady__nazwa">{n}</span><span className="repo-sady__n">&rarr;</span></Link></li>)}</ul>
-        <p className="konto__drobne">Linie są dostępne po zalogowaniu: {OKRES_PROBNY_DNI} dni bezpłatnie. Każda linia prowadzi do orzeczeń w bazie; sygnatury spoza bazy są oznaczone.</p>
+        <p className="konto__drobne">Linie są dostępne po zalogowaniu. Każda linia prowadzi do orzeczeń w bazie; sygnatury spoza bazy są oznaczone.</p>
       </section>
     </>
   );
