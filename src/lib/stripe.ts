@@ -53,7 +53,7 @@ function daneKlienta(email: string, uzytkownikId: string): Record<string, string
     "metadata[uzytkownik_id]": uzytkownikId,
     "metadata[witryna]": "danaco-lex.pl",
     "invoice_settings[footer]": WYSTAWCA.stopka,
-    preferred_locales: "pl",
+    "preferred_locales[0]": "pl",
   };
   WYSTAWCA.pola.forEach((p, i) => {
     d[`invoice_settings[custom_fields][${i}][name]`] = p.name;
