@@ -11,7 +11,6 @@ export async function GET() {
     silnik: silnik ? "sprawny" : "niedostepny",
     szczegoly: silnik
       ? {
-          model: silnik.model,
           profile: silnik.profile,
           na_karencji: silnik.na_karencji,
           w_toku: silnik.w_toku,

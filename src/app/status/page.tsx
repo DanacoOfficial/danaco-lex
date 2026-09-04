@@ -63,7 +63,7 @@ export default async function Strona() {
           sprawny={Boolean(silnik)}
           opis={
             silnik
-              ? `Model ${String(silnik.model ?? "—")} · ${dostepne} z ${kont} kont dostępnych · ${String(silnik.w_toku ?? 0)} zapytań w toku`
+              ? `Silnik wyszukiwarki · ${dostepne} z ${kont} kont dostępnych · ${String(silnik.w_toku ?? 0)} zapytań w toku`
               : "Silnik nie odpowiada. Przeglądanie stron działa, wyszukiwanie nie."
           }
         />
