@@ -1,0 +1,153 @@
+/* NAGLOWEK — wzor e-kancelaria.app: przypiety, przezroczysty nad hero,
+   pelny po przewinieciu. Klasy .lx-* z pakietu, barwy wylacznie z tokenow. */
+
+:root { --naglowek-wys: 4.5rem; }
+
+.naglowek {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: var(--z-sticky);
+  height: var(--naglowek-wys);
+  display: flex; align-items: center;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background 200ms ease-out, border-color 200ms ease-out, backdrop-filter 200ms ease-out;
+}
+.naglowek--przewiniete {
+  background: color-mix(in srgb, var(--color-bg-page) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom-color: var(--color-border-default);
+}
+.naglowek__rzad {
+  width: 100%; display: flex; align-items: center; gap: 1.25rem; flex-wrap: nowrap;
+}
+.naglowek__znak { display: flex; align-items: center; flex: none; }
+
+.naglowek__naw { display: flex; align-items: center; gap: .25rem; margin-left: 1rem;
+  flex: 0 1 auto; min-width: 0; flex-wrap: nowrap; }
+.naglowek__grupa { position: relative; }
+
+.naglowek__link {
+  display: inline-flex; align-items: center; gap: .3rem;
+  font-family: var(--font-ui); font-size: .9375rem; font-weight: 500;
+  padding: .5rem .7rem; border-radius: var(--radius-button);
+  color: var(--color-text-light-secondary);
+  background: none; border: 0; cursor: pointer;
+  text-decoration: none; white-space: nowrap;
+  transition: color 140ms, background 140ms;
+}
+.naglowek--przewiniete .naglowek__link { color: var(--color-text-secondary); }
+.naglowek__link:hover { color: var(--color-text-light); background: var(--apla-biel-1); }
+.naglowek--przewiniete .naglowek__link:hover { color: var(--color-text-primary); background: var(--apla-ciemna-1); }
+.naglowek__link--aktywny { color: var(--color-brand-gold); }
+.naglowek--przewiniete .naglowek__link--aktywny { color: var(--color-brand-gold); }
+
+/* Rozwiniecie grupy */
+.naglowek__pod {
+  position: absolute; top: calc(100% + .5rem); left: 0;
+  min-width: 19rem; padding: .5rem;
+  background: var(--color-bg-surface-elevated); border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-card); box-shadow: 0 18px 40px var(--apla-ciemna-2);
+  display: grid; gap: .125rem;
+  animation: var(--ruch-podniesienie);
+}
+.naglowek__pod-poz {
+  display: grid; gap: .1rem; padding: .55rem .7rem;
+  border-radius: var(--radius-button); text-decoration: none;
+  transition: background 140ms;
+}
+.naglowek__pod-poz:hover { background: var(--color-bg-surface-2); }
+.naglowek__pod-poz--glowna { border-bottom: 1px solid var(--color-border-default); border-radius: 0; margin-bottom: .25rem; }
+.naglowek__pod-nazwa { font-size: .9375rem; font-weight: 600; color: var(--color-text-primary); }
+.naglowek__pod-opis { font-size: .8125rem; line-height: 1.4; color: var(--color-text-muted); }
+
+/* Dzialania po prawej */
+.naglowek__dzialania { display: flex; align-items: center; gap: .5rem; margin-left: auto; flex: none; }
+.naglowek__ikona {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.25rem; height: 2.25rem; border-radius: 999px;
+  color: var(--color-text-light-secondary);
+  border: 1px solid var(--apla-biel-3);
+  transition: color 140ms, border-color 140ms, background 140ms;
+}
+.naglowek--przewiniete .naglowek__ikona { color: var(--color-text-secondary); border-color: var(--color-border-default); }
+.naglowek__ikona:hover { color: var(--color-brand-gold); border-color: var(--color-brand-gold); }
+
+.naglowek__wejscie {
+  font-family: var(--font-ui); font-size: .875rem; font-weight: 600;
+  padding: .5rem .85rem; border-radius: var(--radius-button);
+  color: var(--color-text-light-secondary); text-decoration: none; white-space: nowrap;
+  border: 1px solid var(--apla-biel-3);
+  transition: color 140ms, border-color 140ms;
+}
+.naglowek--przewiniete .naglowek__wejscie { color: var(--color-text-secondary); border-color: var(--color-border-default); }
+.naglowek__wejscie:hover { color: var(--color-brand-gold); border-color: var(--color-brand-gold); }
+
+/* Jedna barwa dzialania glownego w calym serwisie — na e-kancelarii byla
+   zielona na stronie glownej i zlota na cenniku. */
+.naglowek__cta {
+  font-family: var(--font-ui); font-size: .875rem; font-weight: 700;
+  padding: .55rem 1rem; border-radius: var(--radius-button);
+  background: var(--color-brand-gold); color: var(--color-brand-900);
+  text-decoration: none; white-space: nowrap;
+  transition: background 140ms, transform 140ms;
+}
+.naglowek__cta:hover { background: var(--color-brand-gold-hover); transform: translateY(-1px); }
+
+/* Widok waski */
+.naglowek__menu {
+  display: none; margin-left: auto;
+  width: 2.5rem; height: 2.5rem; align-items: center; justify-content: center;
+  background: none; border: 1px solid var(--apla-biel-3); border-radius: var(--radius-button);
+  color: var(--color-text-light); cursor: pointer;
+}
+.naglowek--przewiniete .naglowek__menu { color: var(--color-text-primary); border-color: var(--color-border-default); }
+
+.naglowek__waskie {
+  position: absolute; top: var(--naglowek-wys); left: 0; right: 0;
+  max-height: calc(100vh - var(--naglowek-wys)); overflow-y: auto;
+  padding: 1.25rem 0 1.75rem;
+  background: var(--color-bg-page); border-bottom: 1px solid var(--color-border-default);
+  animation: var(--ruch-podniesienie);
+}
+.naglowek__waskie-grupa { padding: .75rem 0; border-bottom: 1px solid var(--color-border-default); }
+.naglowek__waskie-tyt {
+  display: block; margin: 0 0 .5rem;
+  font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--color-brand-gold); text-decoration: none;
+}
+.naglowek__waskie-poz {
+  display: block; padding: .45rem 0;
+  font-size: .9375rem; color: var(--color-text-primary); text-decoration: none;
+}
+.naglowek__waskie-poz:hover { color: var(--color-brand-gold); }
+.naglowek__waskie-dzialania { display: flex; gap: .625rem; padding-top: 1.25rem; }
+
+/* Prog przelaczenia wynika z pomiaru, nie z okraglej liczby: pelny pasek
+   z pieciu grup i dwoma dzialaniami mierzy ~1080 px. */
+@media (max-width: 1120px) {
+  .naglowek__naw, .naglowek__dzialania { display: none; }
+  .naglowek__menu { display: inline-flex; }
+}
+
+/* Strony bez ciemnego hero zaczynaja tresc pod przypietym naglowkiem. */
+.pod-naglowkiem { padding-top: var(--naglowek-wys); }
+
+/* Naglowek jest przypiety, wiec tresc zaczyna sie pod nim. Sekcja hero
+   wchodzi pod naglowek celowo — znak i pasek stoja na ciemnym tle zdjecia. */
+main { padding-top: var(--naglowek-wys); }
+.hero { margin-top: calc(-1 * var(--naglowek-wys)); padding-top: var(--naglowek-wys); }
+
+/* Naglowek nad ciemnym hero jest przezroczysty i pisze jasnym; na stronach bez
+   hero i po przewinieciu — pelne tlo i ciemny tekst. Znak zmienia wariant razem
+   z tlem, bo znak nie jest inwersja barw. Klase ustawia layout na podstawie
+   tego, czy strona zaczyna sie hero. */
+.naglowek--na-jasnym {
+  background: color-mix(in srgb, var(--color-bg-page) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom-color: var(--color-border-default);
+}
+.naglowek--na-jasnym .naglowek__link { color: var(--color-text-secondary); }
+.naglowek--na-jasnym .naglowek__link:hover { color: var(--color-text-primary); background: var(--apla-ciemna-1); }
+.naglowek--na-jasnym .naglowek__ikona,
+.naglowek--na-jasnym .naglowek__wejscie { color: var(--color-text-secondary); border-color: var(--color-border-default); }
+.naglowek--na-jasnym .naglowek__menu { color: var(--color-text-primary); border-color: var(--color-border-default); }

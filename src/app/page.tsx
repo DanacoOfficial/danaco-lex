@@ -20,9 +20,19 @@ const KROKI = [
 export default function Strona() {
   return (
     <>
-      <section className="hero">
+      <section className="hero hero--zdjecie">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/sygnet-na-ciemnym.svg" alt="" aria-hidden="true" className="hero__monogram" />
+        <img
+          src="/hero-temida-1600.webp"
+          srcSet="/hero-temida-800.webp 800w, /hero-temida-1200.webp 1200w, /hero-temida-1600.webp 1600w"
+          sizes="(max-width:900px) 100vw, 62vw"
+          width={1600}
+          height={920}
+          alt=""
+          aria-hidden="true"
+          className="hero__zdjecie"
+          fetchPriority="high"
+        />
         <div className="hero__pojemnik lx-pojemnik lx-pojemnik--szeroki">
           <div className="hero__tresc">
             <p className="hero__nad">Baza polskiego prawa · dostęp bezpłatny</p>
