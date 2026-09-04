@@ -34,8 +34,11 @@ export default function Strona() {
       <h2 id="p1">§ 1. Postanowienia ogólne</h2>
       <ol>
         <li>
-          Serwis danaco-lex.pl (dalej: „Serwis") prowadzi Danaco Holding Group Sp. z o.o.
-          (dalej: „Usługodawca") w ramach systemu Danaco Core CRS.
+          Serwis danaco-lex.pl (dalej: „Serwis") prowadzi Danaco Holding Group sp. z o.o.
+          z siedzibą w Cieszynie, wpisana do rejestru przedsiębiorców Krajowego Rejestru Sądowego
+          pod numerem KRS 0000882447, NIP 5482734802, REGON 388115432, adres: ul. gen. J. Hallera 81,
+          43-400 Cieszyn, e-mail: support@danaco-core.pl (dalej: „Usługodawca"), w ramach systemu
+          Danaco Core CRS.
         </li>
         <li>
           Regulamin określa zasady udostępniania bazy źródeł prawa polskiego (biblioteka)
