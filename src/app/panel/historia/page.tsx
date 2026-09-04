@@ -17,7 +17,7 @@ export default async function Strona() {
     <section className="sekcja lx-pojemnik">
       <p className="sekcja__nad"><Link href="/panel">Panel</Link> · Historia</p>
       <h1 className="sekcja__tytul">Historia wyszukiwań</h1>
-      <p className="sekcja__lead">Ostatnie sto biegów. Nieudane biegi nie zużyły kredytu. Powrót do pytania uruchamia nowy bieg.</p>
+      <p className="sekcja__lead">Ostatnie sto biegów. Otwarcie zapisanego wyniku nie zużywa kredytu; ponowienie nieudanego biegu — tak.</p>
       {biegi.length === 0 ? (
         <p className="repo__opis">Jeszcze nic tu nie ma. <Link href="/szukaj">Zadaj pierwsze pytanie</Link>.</p>
       ) : (
@@ -32,7 +32,7 @@ export default async function Strona() {
                   <td>{b.zakres}</td>
                   <td>{b.ok ? <span className="stan stan-obowiazujacy">udany{b.kredyt ? " · 1 kredyt" : ""}</span> : <span className="stan stan-uchylony">{b.kod || "błąd"}</span>}</td>
                   <td className="tabela__data">{b.czas_ms ? `${Math.round(b.czas_ms / 1000)} s` : ""}</td>
-                  <td><Link href={`/szukaj?q=${encodeURIComponent(b.pytanie)}`}>Wróć do pytania &rarr;</Link></td>
+                  <td>{b.ok ? <Link href={`/szukaj?bieg=${b.id}`}>Otwórz wynik &rarr;</Link> : <Link href={`/szukaj?q=${encodeURIComponent(b.pytanie)}`}>Ponów &rarr;</Link>}</td>
                 </tr>
               ))}
             </tbody>

@@ -4,8 +4,9 @@ import Link from "next/link";
 import Wyszukiwarka from "@/components/szukaj/Wyszukiwarka";
 import Bramka from "@/components/konto/Bramka";
 import OknoPro from "@/components/konto/OknoPro";
-import { sesja } from "@/lib/sesja";
-import { dataPl } from "@/lib/konta";
+import { sesja, tokenSesji } from "@/lib/sesja";
+import { dataPl, konta } from "@/lib/konta";
+import type { WynikSzukania } from "@/lib/silnik";
 
 export const metadata: Metadata = {
   title: "Wyszukiwarka bazy prawa",
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
 export default async function Strona({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string }>;
+  searchParams: Promise<{ q?: string; bieg?: string }>;
 }) {
   const parametry = await searchParams;
   const pytanie = (parametry.q || "").slice(0, 500);
@@ -42,6 +43,13 @@ export default async function Strona({
     return <OknoPro dostep={s.dostep} co="Wyszukiwarka" />;
   }
   const k = s.dostep.kredyty;
+  // Powrót do wątku z historii: zapisany wynik zamiast nowego biegu — bez kredytu.
+  let wynikStartowy: WynikSzukania | null = null;
+  let pytanieBiegu = "";
+  if (parametry.bieg && /^[a-f0-9]{32}$/.test(parametry.bieg)) {
+    const h = await konta<{ bieg: { pytanie: string; wynik: WynikSzukania | null } }>("/historia", { sesja: await tokenSesji(), bieg_id: parametry.bieg });
+    if (h.ok && h.bieg?.wynik) { wynikStartowy = h.bieg.wynik; pytanieBiegu = h.bieg.pytanie; }
+  }
   return (
     <>
       <p className="szukaj__kredyty">
@@ -51,7 +59,7 @@ export default async function Strona({
         {" "}<Link href="/panel">Panel</Link>
       </p>
       <Suspense>
-        <Wyszukiwarka pytanieStartowe={pytanie} />
+        <Wyszukiwarka pytanieStartowe={wynikStartowy ? pytanieBiegu : pytanie} wynikStartowy={wynikStartowy} />
       </Suspense>
     </>
   );

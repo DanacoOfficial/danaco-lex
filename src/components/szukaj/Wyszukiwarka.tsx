@@ -26,19 +26,33 @@ function dzisiaj(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
-export default function Wyszukiwarka({ pytanieStartowe = "" }: { pytanieStartowe?: string }) {
+export default function Wyszukiwarka({
+  pytanieStartowe = "",
+  wynikStartowy = null,
+}: {
+  pytanieStartowe?: string;
+  /** Wynik zapisany w historii — powrót do wątku bez nowego biegu i bez kredytu. */
+  wynikStartowy?: WynikSzukania | null;
+}) {
   const [wpis, ustawWpis] = useState(pytanieStartowe);
   const [zakres, ustawZakres] = useState("wszystko");
   const [pracuje, ustawPracuje] = useState(false);
-  const [wynik, ustawWynik] = useState<WynikSzukania | null>(null);
-  const [pytanieWyniku, ustawPytanieWyniku] = useState("");
+  const [wynik, ustawWynik] = useState<WynikSzukania | null>(wynikStartowy);
+  const [pytanieWyniku, ustawPytanieWyniku] = useState(wynikStartowy ? pytanieStartowe : "");
+  // Prawda o czekaniu: liczba biegów w toku z /api/stan, odświeżana w trakcie pracy.
+  const [wToku, ustawWToku] = useState<number | null>(null);
+  const [kredyty, ustawKredyty] = useState<{ przydzial: number; zuzyto: number } | null>(null);
   const [blad, ustawBlad] = useState("");
   const [etap, ustawEtap] = useState(0);
   const [wskazana, ustawWskazana] = useState("");
   // Ścieżka wyszukiwania w tej sesji. Kolejny krok dostaje streszczenie
   // poprzedniego, żeby model nie zaczynał od zera — bez tego „Co dalej"
   // gubi wątek i potrafi wrócić do punktu wyjścia.
-  const [sciezka, ustawSciezke] = useState<{ pytanie: string; kotwice: string[] }[]>([]);
+  const [sciezka, ustawSciezke] = useState<{ pytanie: string; kotwice: string[] }[]>(
+    wynikStartowy
+      ? [{ pytanie: pytanieStartowe, kotwice: (wynikStartowy.odpowiedz || []).map((z) => z.kotwica).filter((k) => (k || "").trim().length > 0).slice(0, 6) }]
+      : [],
+  );
   const dataOdniesienia = useRef(dzisiaj());
 
   // Widok stanu pracy: wyszukiwanie trwa kilkadziesiąt sekund, bo model
@@ -51,6 +65,19 @@ export default function Wyszukiwarka({ pytanieStartowe = "" }: { pytanieStartowe
       ustawEtap((e) => (e + 1 < ETAPY.length ? e + 1 : e));
     }, 20_000);
     return () => clearInterval(zegar);
+  }, [pracuje]);
+
+  useEffect(() => {
+    if (!pracuje) { ustawWToku(null); return; }
+    let zywy = true;
+    const odczyt = () =>
+      fetch("/api/stan", { cache: "no-store" })
+        .then((o) => (o.ok ? o.json() : null))
+        .then((d) => { if (zywy && d?.szczegoly) ustawWToku(Number(d.szczegoly.w_toku) || 0); })
+        .catch(() => {});
+    odczyt();
+    const zegar = setInterval(odczyt, 10_000);
+    return () => { zywy = false; clearInterval(zegar); };
   }, [pracuje]);
 
   const wykonaj = useCallback(
@@ -71,6 +98,7 @@ export default function Wyszukiwarka({ pytanieStartowe = "" }: { pytanieStartowe
         } else {
           const nowy = tresc.wynik as WynikSzukania;
           ustawWynik(nowy);
+          if (tresc.kredyty) ustawKredyty(tresc.kredyty);
           // Zapytanie trafia do adresu, żeby wynik dało się odesłać i wrócić
           // do niego z historii przeglądarki. Bez tego każde odświeżenie
           // kasowało kilkuminutową pracę.
@@ -102,7 +130,7 @@ export default function Wyszukiwarka({ pytanieStartowe = "" }: { pytanieStartowe
   );
 
   useEffect(() => {
-    if (pytanieStartowe.trim()) void wykonaj(pytanieStartowe.trim(), "wszystko");
+    if (pytanieStartowe.trim() && !wynikStartowy) void wykonaj(pytanieStartowe.trim(), "wszystko");
     // Bieg wyłącznie na wejściu z parametru adresu.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -159,6 +187,9 @@ export default function Wyszukiwarka({ pytanieStartowe = "" }: { pytanieStartowe
           >
             Wyszukiwarka układa i wykonuje zapytania za Ciebie. Zwykle trwa to od
             minuty do trzech minut — baza liczy ponad trzy miliony orzeczeń.
+            {wToku !== null && wToku > 1
+              ? ` W tej chwili silnik prowadzi ${wToku} biegi naraz, więc może potrwać dłużej.`
+              : ""}
           </p>
         </div>
       )}
@@ -186,6 +217,11 @@ export default function Wyszukiwarka({ pytanieStartowe = "" }: { pytanieStartowe
             </span>
             <span className="lx-omniboks">{pytanieWyniku}</span>
             <span className="lx-zeton-daty">stan na {dataOdniesienia.current}</span>
+            {kredyty && (
+              <span className="lx-zeton-daty">
+                kredyty {Math.max(0, kredyty.przydzial - kredyty.zuzyto)} z {kredyty.przydzial}
+              </span>
+            )}
           </div>
           <div className="uklad-szukania" style={{ padding: "1.5rem" }}>
           <aside className="kolumna-lewa" style={{ display: "grid", gap: "1rem" }}>
