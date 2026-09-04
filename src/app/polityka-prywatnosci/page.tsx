@@ -59,7 +59,7 @@ export default function Strona() {
               <td>od Ciebie</td>
               <td>
                 Identyfikuje konto i służy do wysyłki jednorazowych odsyłaczy logowania oraz
-                powiadomień o okresie bezpłatnym, płatnościach i kredytach. Przechowywany
+                powiadomień o okresie bezpłatnym, płatnościach i limicie pytań. Przechowywany
                 do usunięcia konta.
               </td>
             </tr>

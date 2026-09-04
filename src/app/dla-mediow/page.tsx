@@ -26,7 +26,7 @@ export default function Strona() {
       <section className="sekcja lx-pojemnik">
         <p className="sekcja__nad">W jednym akapicie</p>
         <h2 className="sekcja__tytul">Opis do cytowania</h2>
-        <blockquote className="lx-karta repo-teza"><p className="repo-teza__tresc">Danaco LEX (danaco-lex.pl) udostępnia repozytorium polskiego prawa — {liczba(STAN_BAZY.orzeczenia)} orzeczeń i {liczba(STAN_BAZY.artykuly)} przepisów — oraz wyszukiwarkę, która sama układa i wykonuje zapytania w bazie na podstawie pytania zadanego zwykłym zdaniem. Każde zdanie odpowiedzi ma wskazane źródło: jednostkę redakcyjną albo sygnaturę; zdanie bez źródła nie jest pokazywane. Serwis prowadzi Danaco Holding Group; dostęp: {OKRES_PROBNY_DNI} dni bezpłatnie, potem pakiet {PRO.nazwa} za {PRO.cena} miesięcznie.</p></blockquote>
+        <blockquote className="lx-karta repo-teza"><p className="repo-teza__tresc">Danaco LEX (danaco-lex.pl) udostępnia repozytorium polskiego prawa — {liczba(STAN_BAZY.orzeczenia)} orzeczeń i {liczba(STAN_BAZY.artykuly)} przepisów — oraz wyszukiwarkę, która sama układa i wykonuje zapytania w bazie na podstawie pytania zadanego zwykłym zdaniem. Każde zdanie odpowiedzi ma wskazane źródło: artykuł albo sygnaturę wyroku; zdanie bez źródła nie jest pokazywane. Serwis prowadzi Danaco Holding Group; dostęp: {OKRES_PROBNY_DNI} dni bezpłatnie, potem pakiet {PRO.nazwa} za {PRO.cena} miesięcznie.</p></blockquote>
       </section>
       <section className="sekcja sekcja--tlo"><div className="lx-pojemnik">
         <p className="sekcja__nad">Liczby</p>
