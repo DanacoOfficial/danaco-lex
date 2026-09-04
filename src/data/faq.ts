@@ -6,19 +6,19 @@ export const FAQ: { grupa: string; pytania: Pytanie[] }[] = [
     pytania: [
       {
         p: "Ile to kosztuje?",
-        o: "Pierwsze 7 dni po potwierdzeniu adresu są bezpłatne i obejmują pełne repozytorium oraz wyszukiwarkę. Potem dostęp do obu wymaga pakietu Pro — 299 zł miesięcznie, bez umowy na czas określony. Strony tematyczne, słownik i dokumenty serwisu są otwarte dla każdego.",
+        o: "Pierwsze 7 dni po potwierdzeniu adresu e-mail są bezpłatne i obejmują całą bibliotekę oraz wyszukiwarkę. Potem dostęp do obu wymaga pakietu Pro — 299 zł miesięcznie, bez umowy na czas określony. Strony tematyczne, słownik i dokumenty serwisu są otwarte dla każdego.",
       },
       {
         p: "Czy muszę zakładać konto?",
-        o: "Tak, do repozytorium i wyszukiwarki. Konto to jeden adres poczty — bez hasła i bez karty; logowanie odbywa się jednorazowym linkiem z listu. Strony tematyczne czytasz bez konta.",
+        o: "Tak, do biblioteki i wyszukiwarki. Konto to tylko adres e-mail — bez hasła i bez karty; logujesz się jednorazowym linkiem z wiadomości. Strony tematyczne czytasz bez konta.",
       },
       {
         p: "Czym to się różni od zwykłej wyszukiwarki prawa?",
-        o: "Tym, że nie musisz umieć szukać. W klasycznej bazie sam układasz zapytanie i sam je poprawiasz, gdy nie trafi. Tutaj opisujesz zagadnienie zwykłym zdaniem, a system dobiera frazy, wykonuje kilka zapytań i przeformułowuje te nietrafione.",
+        o: "Tym, że nie musisz umieć szukać. W klasycznej bazie sam układasz zapytanie i sam je poprawiasz, gdy nie trafi. Tutaj opisujesz sprawę zwykłym zdaniem, a wyszukiwarka sama układa kilka zapytań i poprawia te, które nie trafiły.",
       },
       {
         p: "Dlaczego wyszukiwanie trwa kilkadziesiąt sekund?",
-        o: "Bo to czas realnej pracy, nie opóźnienie sieci. System wykonuje zwykle od czterech do siedmiu zapytań w bazie liczącej ponad trzy miliony orzeczeń, pobiera brzmienie przepisów i składa odpowiedź ze wskazaniem źródeł.",
+        o: "Bo w tym czasie naprawdę trwa szukanie. Wyszukiwarka zadaje bazie kilka zapytań, przegląda ponad trzy miliony orzeczeń, pobiera pełne brzmienie przepisów i składa odpowiedź ze wskazaniem źródeł.",
       },
     ],
   },
@@ -27,19 +27,19 @@ export const FAQ: { grupa: string; pytania: Pytanie[] }[] = [
     pytania: [
       {
         p: "Skąd wiem, że odpowiedź nie jest zmyślona?",
-        o: "Każde zdanie odpowiedzi ma kotwicę do jednostki redakcyjnej albo sygnatury. Zdanie bez wskazania źródła jest odrzucane przez widok i nie trafia na ekran — serwis podaje wtedy, ile takich zdań pominął. Model nie ma prawa podać sygnatury spoza wyniku wyszukiwania.",
+        o: "Każde zdanie odpowiedzi wskazuje konkretny artykuł albo sygnaturę wyroku. Zdanie bez źródła nie trafia na ekran — serwis podaje wtedy, ile takich zdań pominął. Wyszukiwarka może powołać tylko wyroki, które naprawdę znalazła; nie może podać sygnatury spoza wyniku wyszukiwania.",
       },
       {
         p: "Czy mogę sprawdzić, czego wyszukiwarka szukała?",
-        o: "Tak, i warto to robić. Pod każdą odpowiedzią jest rozwijana lista wykonanych zapytań: użyte narzędzie, dokładna fraza i liczba trafień. Stamtąd najszybciej zobaczysz, czego nie sprawdzono.",
+        o: "Tak, i warto to robić. Pod każdą odpowiedzią jest lista wykonanych zapytań: gdzie szukano, jakie hasło padło i ile dało trafień. Stamtąd najszybciej zobaczysz, czego nie sprawdzono.",
       },
       {
         p: "Co znaczy pusty wynik?",
-        o: "Że baza nic nie zwróciła na te zapytania. Pusty wynik jest poprawną odpowiedzią — brak trafienia nie dowodzi jednak, że orzeczenia nie ma. Może go nie być w tej bazie albo zapytanie mogło go nie objąć.",
+        o: "Że baza nic nie znalazła na te zapytania. To uczciwa odpowiedź — brak trafienia nie znaczy jednak, że takiego wyroku nie ma. Może go nie być w tej bazie albo zapytanie mogło go nie objąć.",
       },
       {
         p: "Czy teza w wyniku to dosłowny cytat?",
-        o: "Teza pochodzi z bazy, ale jej streszczenie w polu odpowiedzi jest sformułowaniem systemu. Przed powołaniem w piśmie otwórz orzeczenie i sprawdź uzasadnienie w oryginale.",
+        o: "Teza pochodzi z bazy, ale zdanie w odpowiedzi jest jej streszczeniem. Zanim powołasz wyrok w piśmie, otwórz go i sprawdź uzasadnienie w oryginale.",
       },
     ],
   },
@@ -52,11 +52,11 @@ export const FAQ: { grupa: string; pytania: Pytanie[] }[] = [
       },
       {
         p: "Jak aktualne są dane?",
-        o: "Materiał jest pobierany cyklicznie i wciągany do bazy od razu, bez pośredniej poczekalni. Pozostaje opóźnienie po stronie źródeł: publikacja orzeczenia w zbiorze publicznym potrafi trwać tygodnie od jego wydania.",
+        o: "Nowe orzeczenia i zmiany przepisów trafiają do bazy od razu po pobraniu. Opóźnienie bierze się ze źródeł: sądy publikują wyroki w swoich zbiorach nieraz tygodnie po ich wydaniu.",
       },
       {
         p: "Czy przepis w wyniku na pewno obowiązuje?",
-        o: "Przy każdej jednostce widzisz stan: obowiązujący, uchylony, przyszły albo archiwalny, oraz datę odniesienia. Przed powołaniem przepisu w piśmie procesowym sprawdź jego brzmienie w publikatorze urzędowym.",
+        o: "Przy każdym przepisie widzisz, czy obowiązuje, został uchylony, dopiero wejdzie w życie albo jest archiwalny, oraz datę, na którą to sprawdzono. Przed powołaniem przepisu w piśmie sprawdź jego brzmienie w Dzienniku Ustaw.",
       },
       {
         p: "Czy baza obejmuje prawo unijne?",
@@ -69,19 +69,19 @@ export const FAQ: { grupa: string; pytania: Pytanie[] }[] = [
     pytania: [
       {
         p: "Czy to jest porada prawna?",
-        o: "Nie. Serwis podaje materiał źródłowy i wskazuje, co z niego wynika dla zadanego pytania. Nie ocenia sprawy, nie przewiduje rozstrzygnięcia i nie zastępuje adwokata ani radcy prawnego.",
+        o: "Nie. Serwis pokazuje, co mówią przepisy i sądy, i wskazuje, co z tego wynika dla Twojego pytania. Nie ocenia sprawy, nie przewiduje wyroku i nie zastępuje adwokata ani radcy prawnego.",
       },
       {
         p: "Czy mogę użyć wyniku w piśmie procesowym?",
-        o: "Możesz użyć znalezionych źródeł, po sprawdzeniu ich w oryginale. Nie kopiuj streszczenia z pola odpowiedzi jako cytatu — to sformułowanie systemu, nie tekst orzeczenia.",
+        o: "Możesz powołać znalezione przepisy i wyroki, po sprawdzeniu ich w oryginale. Nie kopiuj zdań z odpowiedzi jako cytatu — to streszczenie, nie tekst orzeczenia.",
       },
       {
         p: "Czy moje zapytania są zapisywane?",
-        o: "Treść zapytania jest przekazywana do silnika wyłącznie po to, żeby je wykonać, i nie jest wiązana z Tobą. Szczegóły w polityce prywatności.",
+        o: "Historię pytań widzisz w swoim panelu i możesz do niej wracać. Poza tym treść pytania służy wyłącznie do wykonania wyszukiwania. Szczegóły w polityce prywatności.",
       },
       {
         p: "Znalazłem błąd w treści. Co zrobić?",
-        o: "Napisz na support@danaco-core.pl, podając zapytanie i to, co się nie zgadza. Dane wejściowe poprawiamy u źródła, a nie obchodzimy ich w interfejsie.",
+        o: "Napisz przez formularz kontaktowy, podając pytanie i to, co się nie zgadza. Błędy poprawiamy w bazie, u źródła.",
       },
     ],
   },

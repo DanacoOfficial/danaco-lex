@@ -131,7 +131,7 @@ export default function Naglowek() {
           ) : (
             <>
               <Link href="/zaloguj" className="naglowek__wejscie"><LogIn size={15} aria-hidden="true" /> Zaloguj</Link>
-              <Link href="/rejestracja" className="naglowek__cta">Wypróbuj 7 dni <ArrowRight size={15} aria-hidden="true" /></Link>
+              <Link href="/rejestracja" className="naglowek__cta">Załóż konto <ArrowRight size={15} aria-hidden="true" /></Link>
             </>
           )}
         </div>
@@ -168,7 +168,7 @@ export default function Naglowek() {
               ) : (
                 <>
                   <Link href="/zaloguj" className="naglowek__wejscie"><LogIn size={15} aria-hidden="true" /> Zaloguj</Link>
-                  <Link href="/rejestracja" className="naglowek__cta">Wypróbuj 7 dni <ArrowRight size={15} aria-hidden="true" /></Link>
+                  <Link href="/rejestracja" className="naglowek__cta">Załóż konto <ArrowRight size={15} aria-hidden="true" /></Link>
                 </>
               )}
             </div>

@@ -5,7 +5,6 @@ import Link from "next/link";
 import { Mail, Globe, Lock, Shield, CheckCircle, ArrowRight, ArrowUp, Send, ChevronDown } from "lucide-react";
 import { STOPKA } from "@/data/nawigacja";
 import { STAN_BAZY, liczba } from "@/data/baza";
-import { OKRES_PROBNY_DNI, PRO } from "@/data/cennik";
 import Znak from "./Znak";
 
 const WIDOCZNYCH = 6;
@@ -76,7 +75,7 @@ export default function Stopka() {
           <div className="g-stopka__uklad">
             <div className="g-stopka__marka">
               <div className="g-stopka__znak"><Znak wysokosc={44} naCiemnym /></div>
-              <p className="g-stopka__opis">Baza polskiego prawa z wyszukiwarką, która układa zapytania za Ciebie. Repozytorium, wynik ze źródłem przy każdym zdaniu, PDF orzeczeń. Pierwsze {OKRES_PROBNY_DNI} dni bezpłatnie, potem {PRO.cena} miesięcznie.</p>
+              <p className="g-stopka__opis">Baza polskiego prawa online. Zadajesz pytanie własnymi słowami, dostajesz odpowiedź z przepisem albo wyrokiem przy każdym zdaniu.</p>
               <div className="g-stopka__kontakt">
                 <Link href="/kontakt"><Mail size={14} aria-hidden="true" /> Formularz kontaktowy</Link>
                 <a href="https://danaco-lex.pl"><Globe size={14} aria-hidden="true" /> danaco-lex.pl</a>
@@ -87,7 +86,7 @@ export default function Stopka() {
                 <span><CheckCircle size={11} aria-hidden="true" /> Konto bez hasła</span>
                 <span>🇪🇺 Serwery UE</span>
               </div>
-              <Link href="/rejestracja" className="g-btn g-btn--zloty g-btn--maly g-stopka__cta">Wypróbuj {OKRES_PROBNY_DNI} dni <ArrowRight size={14} aria-hidden="true" /></Link>
+              <Link href="/szukaj" className="g-btn g-btn--zloty g-btn--maly g-stopka__cta">Zadaj pytanie <ArrowRight size={14} aria-hidden="true" /></Link>
               <p className="g-stopka__dowod"><strong>{liczba(STAN_BAZY.orzeczenia)}</strong> orzeczeń i <strong>{liczba(STAN_BAZY.artykuly)}</strong> przepisów · stan na {STAN_BAZY.data}</p>
               <div>
                 <p className="g-stopka__newsletter-tyt">Newsletter prawny</p>
@@ -116,7 +115,7 @@ export default function Stopka() {
             </div>
             <div className="g-stopka__dol-rzad">
               <p>danaco-lex.pl · Danaco LEX v1.0.0 · &copy; {new Date().getFullYear()} Danaco Holding Group. Wszelkie prawa zastrzeżone.</p>
-              <p>Serwis udostępnia materiał źródłowy. Nie stanowi porady prawnej i nie zastępuje adwokata lub radcy prawnego.</p>
+              <p>Serwis pokazuje treść przepisów i wyroków. Nie jest poradą prawną i nie zastępuje adwokata ani radcy prawnego.</p>
             </div>
           </div>
         </div>

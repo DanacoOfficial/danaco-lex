@@ -11,19 +11,19 @@ export const PRO = {
   cena: "299 zł",
   okres: "miesięcznie",
   opis:
-    "Repozytorium prawa bez ograniczeń i inteligentne wyszukiwanie " +
-    "z miesięcznym limitem kredytów.",
+    "Biblioteka prawa bez ograniczeń i wyszukiwarka, która szuka za Ciebie — " +
+    "do 200 pytań miesięcznie.",
   zawiera: [
-    "Repozytorium bez ograniczeń — akty, orzecznictwo, komentarze, linie orzecznicze",
-    "Inteligentne wyszukiwanie zwykłym zdaniem, z jawnym śladem kwerendy",
-    "Każde zdanie odpowiedzi z kotwicą do jednostki redakcyjnej albo sygnatury",
-    "Historia wyszukiwań z powrotem do wątku",
-    "Zapisane akty i orzeczenia",
-    "Pobieranie orzeczeń jako dokumentów PDF",
+    "Biblioteka bez ograniczeń — ustawy, wyroki, komentarze, linie orzecznicze",
+    "Wyszukiwarka, której pytasz zwykłym zdaniem — do 200 pytań miesięcznie",
+    "Przy każdym zdaniu odpowiedzi konkretny przepis albo wyrok",
+    "Historia pytań — wracasz do wątku, kiedy chcesz",
+    "Zapisane przepisy i wyroki pod ręką",
+    "Wyroki do pobrania w PDF, z pełnym uzasadnieniem",
   ],
   pozaZakresem: [
-    "Porada prawna — serwis podaje materiał źródłowy, nie rozstrzyga sprawy",
-    "Pisma procesowe i reprezentacja przed sądem",
+    "Porady prawnej — serwis pokazuje przepisy i wyroki, nie ocenia sprawy",
+    "Pism procesowych i reprezentacji przed sądem",
   ],
 } as const;
 

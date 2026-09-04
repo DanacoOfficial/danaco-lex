@@ -8,6 +8,28 @@ import { STAN_BAZY } from "@/data/baza";
 
 type Bieg = { pytanie: string; wynik: WynikSzukania; czas_ms?: number; bieg_id?: string };
 
+/** Nazwy narzędzi silnika są wewnętrzne — czytelnik widzi, co zrobiono, nie jak to się nazywa w kodzie. */
+export function nazwaNarzedzia(n: string): string {
+  const t = (n || "").toLowerCase();
+  if (t.includes("artykul")) return "przepisy";
+  if (t.includes("orzecz")) return "orzecznictwo";
+  if (t.includes("pakiet") || t.includes("szukaj")) return "orzeczenia i przepisy";
+  if (t.includes("komentarz")) return "komentarze";
+  if (t.includes("lini")) return "linie orzecznicze";
+  return "baza";
+}
+
+/** Nazwy narzędzi silnika są wewnętrzne — czytelnik widzi, co zrobiono, nie jak to się nazywa w kodzie. */
+export function nazwaNarzedzia(n: string): string {
+  const t = (n || "").toLowerCase();
+  if (t.includes("artykul")) return "przepisy";
+  if (t.includes("orzecz")) return "orzecznictwo";
+  if (t.includes("pakiet") || t.includes("szukaj")) return "orzeczenia i przepisy";
+  if (t.includes("komentarz")) return "komentarze";
+  if (t.includes("lini")) return "linie orzecznicze";
+  return "baza";
+}
+
 /**
  * Makieta wyniku jako dokument — odpowiednik „Analizy prawnej" z e-kancelarii,
  * ale z prawdziwych biegów wyszukiwarki (te same trzy, co na /przyklady).
@@ -32,21 +54,21 @@ export default function DokumentPrzyklad() {
         <div className="g-dok__rzad">
           <div>
             <div className="g-dok__marka"><span className="g-dok__marka-a">Danaco</span> <span className="g-dok__marka-b">LEX</span></div>
-            <p className="g-dok__drobne">Baza polskiego prawa z wyszukiwarką</p>
+            <p className="g-dok__drobne">Baza polskiego prawa online</p>
           </div>
           <div className="g-dok__meta">
-            <p className="g-dok__drobne">Nr wyniku</p>
+            <p className="g-dok__drobne">Nr odpowiedzi</p>
             <strong>{numer}</strong>
             <p className="g-dok__drobne">Stan bazy: {STAN_BAZY.data}</p>
           </div>
         </div>
-        <h3 className="g-dok__tytul">MATERIAŁ ŹRÓDŁOWY</h3>
+        <h3 className="g-dok__tytul">ODPOWIEDŹ ZE ŹRÓDŁAMI</h3>
         <p className="g-dok__pytanie">Pytanie: „{b.pytanie}”</p>
       </div>
 
       <div className="g-dok__blok">
-        <p className="g-dok__etykieta">I. Odpowiedź ze źródłami</p>
-        <div className="g-dok__ocena"><FileCheck size={12} aria-hidden="true" /> {zdania.length} zdania, każde z kotwicą</div>
+        <p className="g-dok__etykieta">I. Co mówi prawo</p>
+        <div className="g-dok__ocena"><FileCheck size={12} aria-hidden="true" /> {zdania.length} zdania, każde ze źródłem</div>
         {zdania.map((z, i) => (
           <p key={i} className="g-dok__zdanie">{z.zdanie}<span className="g-dok__kotwica">{z.kotwica}</span></p>
         ))}
@@ -54,15 +76,15 @@ export default function DokumentPrzyklad() {
 
       <div className="g-dok__blok">
         <div className="g-dok__rzad g-dok__rzad--ciasny">
-          <p className="g-dok__etykieta" style={undefined}>II. Ślad kwerendy — {b.wynik.zapytania.length} zapytań</p>
-          <span className="g-dok__zywo">Prawdziwy bieg</span>
+          <p className="g-dok__etykieta" style={undefined}>II. Co sprawdziliśmy — {b.wynik.zapytania.length} zapytań</p>
+          <span className="g-dok__zywo">Prawdziwa odpowiedź</span>
         </div>
         <div className="g-dok__lista">
           {zapytania.map((q, i) => (
             <div key={i} className="g-dok__poz">
               <div className="g-dok__poz-tyt">
                 <span className={`g-dok__odznaka${q.trafien > 0 ? "" : " g-dok__odznaka--zlota"}`}>{q.trafien > 0 ? `${q.trafien} trafień` : "bez trafień"}</span>
-                <span className="mono">{q.narzedzie}</span>
+                <span>{nazwaNarzedzia(q.narzedzie)}</span>
               </div>
               <p>„{q.fraza}”</p>
             </div>
@@ -82,28 +104,28 @@ export default function DokumentPrzyklad() {
 
       {dalej.length > 0 && (
         <div className="g-dok__dzialanie">
-          <p className="g-dok__etykieta">III. Co dalej</p>
-          <p><strong>Kolejny krok pogłębia wątek:</strong> {dalej[0]}</p>
+          <p className="g-dok__etykieta">III. O co zapytać dalej</p>
+          <p><strong>Podpowiedź:</strong> {dalej[0]}</p>
         </div>
       )}
 
       <div className="g-dok__pliki">
-        <span className="g-dok__plik"><FileText size={12} aria-hidden="true" /> wynik-{numer.toLowerCase().replace(/\//g, "-")}.pdf <small>ze źródłami</small></span>
-        <span className="g-dok__plik"><FileText size={12} aria-hidden="true" /> orzeczenia.zip <small>{orzeczenia.length || 1} plik.</small></span>
+        <span className="g-dok__plik"><FileText size={12} aria-hidden="true" /> odpowiedz-{numer.toLowerCase().replace(/\//g, "-")}.pdf <small>ze źródłami</small></span>
+        <span className="g-dok__plik"><FileText size={12} aria-hidden="true" /> wyroki.zip <small>{orzeczenia.length || 1} plik.</small></span>
       </div>
 
       <div className="g-dok__stopka">
-        <span>{sekundy ? `${sekundy} s` : "wynik"} · kredyt 1 z 200</span>
+        <span>{sekundy ? `odpowiedź w ${sekundy} s` : "odpowiedź"} · 1 z 200 w tym miesiącu</span>
         <div className="g-dok__strony">
-          <button type="button" className="g-dok__strzalka" onClick={() => ustawStrone(Math.max(0, strona - 1))} disabled={strona === 0} aria-label="Poprzedni bieg">
+          <button type="button" className="g-dok__strzalka" onClick={() => ustawStrone(Math.max(0, strona - 1))} disabled={strona === 0} aria-label="Poprzednia odpowiedź">
             <ChevronLeft size={16} aria-hidden="true" />
           </button>
           <div className="g-dok__kropki">
             {biegi.map((_, i) => (
-              <button key={i} type="button" className="g-dok__kropka" aria-label={`Bieg ${i + 1} z ${biegi.length}`} aria-current={strona === i ? "true" : undefined} onClick={() => ustawStrone(i)} />
+              <button key={i} type="button" className="g-dok__kropka" aria-label={`Odpowiedź ${i + 1} z ${biegi.length}`} aria-current={strona === i ? "true" : undefined} onClick={() => ustawStrone(i)} />
             ))}
           </div>
-          <button type="button" className="g-dok__strzalka" onClick={() => ustawStrone(Math.min(biegi.length - 1, strona + 1))} disabled={strona === biegi.length - 1} aria-label="Następny bieg">
+          <button type="button" className="g-dok__strzalka" onClick={() => ustawStrone(Math.min(biegi.length - 1, strona + 1))} disabled={strona === biegi.length - 1} aria-label="Następna odpowiedź">
             <ChevronRight size={16} aria-hidden="true" />
           </button>
         </div>

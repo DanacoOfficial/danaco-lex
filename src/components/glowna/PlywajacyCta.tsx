@@ -13,7 +13,7 @@ export default function PlywajacyCta() {
   if (!sciezka || sciezka.startsWith("/szukaj") || sciezka.startsWith("/panel") || sciezka.startsWith("/repo") || sciezka.startsWith("/administracja")) return null;
   return (
     <div className="g-plyw">
-      <Link href="/szukaj" className="g-plyw__dymek"><MessageSquareText size={15} aria-hidden="true" /> Zadaj pytanie bazie</Link>
+      <Link href="/szukaj" className="g-plyw__dymek"><MessageSquareText size={15} aria-hidden="true" /> Zadaj pytanie</Link>
       <Link href="/szukaj" className="g-plyw__kolo" aria-label="Otwórz wyszukiwarkę">
         <Search size={22} aria-hidden="true" />
         <span className="g-plyw__licznik" aria-hidden="true">7</span>
