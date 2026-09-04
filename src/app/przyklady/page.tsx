@@ -4,6 +4,7 @@ import HeroPodstrony from "@/components/layout/HeroPodstrony";
 import PRZYKLADY from "@/data/przyklady.json";
 import type { WynikSzukania } from "@/lib/silnik";
 import { OKRES_PROBNY_DNI } from "@/data/cennik";
+import { nazwaNarzedzia } from "@/lib/narzedzia";
 
 export const metadata: Metadata = {
   title: "Przykładowe odpowiedzi wyszukiwarki",
@@ -31,7 +32,7 @@ export default function Strona() {
                 ))}
                 <p className="lx-etykieta dokument__etykieta">Co sprawdziliśmy</p>
                 <ul className="lista-czysta dokument__slad">
-                  {b.wynik.zapytania.map((q, j) => <li key={j}><span className="mono">{q.narzedzie}</span> „{q.fraza}” <span className="dokument__trafien">{q.trafien} trafień</span></li>)}
+                  {b.wynik.zapytania.map((q, j) => <li key={j}><span>{nazwaNarzedzia(q.narzedzie)}</span> „{q.fraza}” <span className="dokument__trafien">{q.trafien} trafień</span></li>)}
                 </ul>
                 {(b.wynik.przepisy.length > 0 || b.wynik.orzeczenia.length > 0) && (
                   <div className="dokument__zrodla">

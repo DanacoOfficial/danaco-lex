@@ -6,12 +6,12 @@ export const SLOWNIK: Haslo[] = [
     grupa: "Wynik wyszukiwania",
     termin: "Kotwica",
     opis:
-      "Oznaczenie jednostki redakcyjnej albo sygnatury, z której wynika dane zdanie odpowiedzi. " +
-      "Zdanie bez kotwicy nie jest w tym serwisie pokazywane.",
+      "Oznaczenie artykułu albo sygnatury, z której wynika dane zdanie odpowiedzi. " +
+      "Zdanie bez źródła nie jest w tym serwisie pokazywane.",
   },
   {
     grupa: "Wynik wyszukiwania",
-    termin: "Ślad kwerendy",
+    termin: "Lista sprawdzonych zapytań",
     opis:
       "Jawna lista zapytań, które wyszukiwarka wykonała w Twoim imieniu, wraz z liczbą trafień. " +
       "Pozwala ocenić, czego nie sprawdzono.",
@@ -30,7 +30,7 @@ export const SLOWNIK: Haslo[] = [
   },
   {
     grupa: "Baza",
-    termin: "Jednostka redakcyjna",
+    termin: "Artykuł (jednostka redakcyjna)",
     opis:
       "Najmniejsza wyodrębniona część aktu prawnego: artykuł, paragraf, ustęp, punkt. " +
       "Do niej, a nie do aktu jako całości, przypięte są komentarze i orzecznictwo.",

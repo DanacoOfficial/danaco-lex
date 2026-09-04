@@ -14,7 +14,7 @@ export default function Strona() {
     <Dokument
       nadtytul="Dokumenty"
       tytul="Regulamin serwisu"
-      wprowadzenie="Zasady korzystania z danaco-lex.pl. Repozytorium i wyszukiwarka są dostępne po rejestracji: 7 dni bezpłatnie, potem w płatnym pakiecie Pro. Korzystanie nie oznacza zawarcia umowy o świadczenie usług prawnych."
+      wprowadzenie="Zasady korzystania z danaco-lex.pl. Biblioteka i wyszukiwarka są dostępne po rejestracji: 7 dni bezpłatnie, potem w płatnym pakiecie Pro. Korzystanie nie oznacza zawarcia umowy o świadczenie usług prawnych."
       aktualizacja={STAN_BAZY.data}
       spis={[
         { id: "p1", nazwa: "§ 1. Postanowienia ogólne" },
@@ -38,7 +38,7 @@ export default function Strona() {
           (dalej: „Usługodawca") w ramach systemu Danaco Core CRS.
         </li>
         <li>
-          Regulamin określa zasady udostępniania bazy źródeł prawa polskiego (repozytorium)
+          Regulamin określa zasady udostępniania bazy źródeł prawa polskiego (biblioteka)
           wraz z wyszukiwarką: po rejestracji, przez okres bezpłatny, a następnie w ramach
           odpłatnego pakietu Pro (§ 9–12).
         </li>
@@ -55,7 +55,7 @@ export default function Strona() {
       <h2 id="p2">§ 2. Charakter serwisu</h2>
       <ol>
         <li>
-          Serwis udostępnia materiał źródłowy: teksty aktów prawnych, orzeczenia, komentarze
+          Serwis udostępnia przepisy i wyroki: teksty aktów prawnych, orzeczenia, komentarze
           i opracowania pomocnicze, wraz z narzędziem wyszukiwawczym.
         </li>
         <li>
@@ -71,7 +71,7 @@ export default function Strona() {
           objęte tajemnicą zawodową.
         </li>
         <li>
-          Wyszukiwanie jest wykonywane z udziałem modelu językowego, który dobiera i wykonuje
+          Wyszukiwanie jest wykonywane z udziałem wyszukiwarki, który dobiera i wykonuje
           zapytania w bazie. Sposób działania opisuje{" "}
           <Link href="/jak-to-dziala">Zasada działania</Link>, a ograniczenia —{" "}
           <Link href="/granice">Granice systemu</Link>.
@@ -82,7 +82,7 @@ export default function Strona() {
       <ol>
         <li>
           Strony tematyczne, słownik, metodyka i dokumenty Serwisu są dostępne nieodpłatnie
-          i bez konta. Repozytorium i wyszukiwarka wymagają konta (§ 9) i — po okresie
+          i bez konta. Biblioteka i wyszukiwarka wymagają konta (§ 9) i — po okresie
           bezpłatnym — pakietu Pro (§ 10).
         </li>
         <li>
@@ -179,12 +179,12 @@ export default function Strona() {
         </li>
         <li>
           Od chwili potwierdzenia adresu Użytkownik ma 7 dni bezpłatnego dostępu do
-          repozytorium i wyszukiwarki, z limitem 20 kredytów wyszukiwania i 5 pobrań PDF
+          biblioteka i wyszukiwarki, z limitem 20 pytań do wyszukiwarki i 5 pobrań PDF
           na dobę (dokument w tym okresie nosi znak wodny). Nie wymagamy karty ani innego
           instrumentu płatniczego.
         </li>
         <li>
-          Po upływie 7 dni konto pozostaje aktywne, a dostęp do repozytorium i wyszukiwarki
+          Po upływie 7 dni konto pozostaje aktywne, a dostęp do biblioteka i wyszukiwarki
           wymaga pakietu Pro. Zapisane materiały i historia wyszukiwań pozostają na koncie.
         </li>
         <li>
@@ -222,16 +222,16 @@ export default function Strona() {
         <li>Zmiana ceny pakietu jest ogłaszana co najmniej 30 dni wcześniej i obowiązuje od następnego okresu rozliczeniowego.</li>
       </ol>
 
-      <h2 id="p11">§ 11. Kredyty wyszukiwania i pobrania PDF</h2>
+      <h2 id="p11">§ 11. Limit pytań i pobrań PDF</h2>
       <ol>
         <li>
           Jeden kredyt to jeden udany bieg wyszukiwarki (zapytanie zwykłym zdaniem).
           Kredyt jest odejmowany wyłącznie po dostarczeniu wyniku; błąd usługi albo
           przekroczenie czasu nie zużywają kredytu. Przeglądanie repozytorium nie zużywa kredytów.
         </li>
-        <li>Kredyty są przypisane do okresu rozliczeniowego, nie przechodzą na kolejny okres i nie podlegają przeliczeniu na pieniądze.</li>
+        <li>Pytania są przypisane do okresu rozliczeniowego, nie przechodzą na kolejny okres i nie podlegają przeliczeniu na pieniądze.</li>
         <li>
-          Pobranie orzeczenia jako pliku PDF nie zużywa kredytu, ale podlega limitowi dobowemu
+          Pobranie orzeczenia jako pliku PDF nie zużywa pytania, ale podlega limitowi dobowemu
           (30 dokumentów i 6 pakietów w pakiecie Pro). Limity chronią bazę przed masowym
           zrzutem i mogą być korygowane z zachowaniem § 8.
         </li>

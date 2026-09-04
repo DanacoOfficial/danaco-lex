@@ -62,7 +62,7 @@ export default function Strona() {
       <ul>
         <li>Sygnaturę, sąd i datę wydania.</li>
         <li>Tezę redakcyjną, a gdy jej nie ma — autotezę, wyraźnie oznaczoną.</li>
-        <li>Powołane przepisy, powiązane z jednostką redakcyjną.</li>
+        <li>Powołane przepisy, powiązane z artykułem.</li>
         <li>Orzeczenia cytowane i cytujące, o ile baza zna powiązanie.</li>
       </ul>
 

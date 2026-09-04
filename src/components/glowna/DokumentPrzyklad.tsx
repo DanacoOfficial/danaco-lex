@@ -5,19 +5,9 @@ import { ChevronLeft, ChevronRight, FileText, FileCheck } from "lucide-react";
 import PRZYKLADY from "@/data/przyklady.json";
 import type { WynikSzukania } from "@/lib/silnik";
 import { STAN_BAZY } from "@/data/baza";
+import { nazwaNarzedzia } from "@/lib/narzedzia";
 
 type Bieg = { pytanie: string; wynik: WynikSzukania; czas_ms?: number; bieg_id?: string };
-
-/** Nazwy narzędzi silnika są wewnętrzne — czytelnik widzi, co zrobiono, nie jak to się nazywa w kodzie. */
-function nazwaNarzedzia(n: string): string {
-  const t = (n || "").toLowerCase();
-  if (t.includes("artykul")) return "przepisy";
-  if (t.includes("orzecz")) return "orzecznictwo";
-  if (t.includes("pakiet") || t.includes("szukaj")) return "orzeczenia i przepisy";
-  if (t.includes("komentarz")) return "komentarze";
-  if (t.includes("lini")) return "linie orzecznicze";
-  return "baza";
-}
 
 /**
  * Makieta wyniku jako dokument — odpowiednik „Analizy prawnej" z e-kancelarii,

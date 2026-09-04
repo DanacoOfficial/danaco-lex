@@ -8,7 +8,7 @@ import { STAN_BAZY } from "@/data/baza";
 export const metadata: Metadata = {
   title: "Słownik pojęć",
   description:
-    "Kotwica, ślad kwerendy, autoteza, linia orzecznicza, metryka aktu — pojęcia potrzebne, " +
+    "Źródło przy zdaniu, lista sprawdzonych zapytań, autoteza, linia orzecznicza, metryka aktu — pojęcia potrzebne, " +
     "żeby zrozumieć wynik wyszukiwania w Danaco LEX.",
   alternates: { canonical: "https://danaco-lex.pl/slownik" },
 };

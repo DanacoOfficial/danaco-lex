@@ -24,7 +24,7 @@ export default async function Strona({ params }: { params: Promise<{ pojecie: st
   return (
     <Dokument nadtytul={`Słownik · ${h.grupa}`} tytul={h.termin} wprowadzenie={h.opis} aktualizacja={STAN_BAZY.data}>
       <h2>Gdzie to zobaczysz</h2>
-      <p>{h.grupa === "Wynik wyszukiwania" ? "W widoku wyniku wyszukiwarki, przy każdej odpowiedzi." : "W repozytorium prawa — przy aktach, jednostkach redakcyjnych i orzeczeniach."} Pojęcie opisuje to, co widać na ekranie, nie termin ustawowy; definicji prawnych szukaj w przepisach przez <Link href="/szukaj">wyszukiwarkę</Link>.</p>
+      <p>{h.grupa === "Wynik wyszukiwania" ? "W widoku wyniku wyszukiwarki, przy każdej odpowiedzi." : "W biblioteka prawa — przy aktach, artykułach i orzeczeniach."} Pojęcie opisuje to, co widać na ekranie, nie termin ustawowy; definicji prawnych szukaj w przepisach przez <Link href="/szukaj">wyszukiwarkę</Link>.</p>
       {sasiednie.length > 0 && (<><h2>Pojęcia z tej grupy</h2><ul>{sasiednie.map((x) => <li key={x.termin}><Link href={`/slownik/${slugPojecia(x.termin)}`}>{x.termin}</Link></li>)}</ul></>)}
       <p><Link href="/slownik">Cały słownik</Link></p>
     </Dokument>

@@ -35,7 +35,7 @@ const DZIALY = [
   {
     href: "/aktualnosc",
     nazwa: "Aktualność danych",
-    opis: "Cykl odświeżania, data odniesienia, stany jednostki redakcyjnej.",
+    opis: "Cykl odświeżania, data odniesienia, stany artykułu.",
   },
   {
     href: "/granice",
@@ -45,7 +45,7 @@ const DZIALY = [
   {
     href: "/status",
     nazwa: "Stan usługi",
-    opis: "Bieżący stan witryny, silnika wyszukiwania i połączenia z bazą.",
+    opis: "Bieżący stan witryny, wyszukiwarki i połączenia z bazą.",
   },
 ];
 
@@ -102,8 +102,8 @@ export default function Strona() {
                 <code>odpowiedz</code>
               </td>
               <td>
-                Tablica zdań. Każde zdanie ma <code>kotwica</code> — oznaczenie jednostki
-                albo sygnaturę. Zdanie bez kotwicy nie jest pokazywane.
+                Lista zdań. Każde zdanie ma <code>źródło</code> — oznaczenie jednostki
+                albo sygnaturę. Zdanie bez źródła nie jest pokazywane.
               </td>
             </tr>
             <tr>
@@ -138,7 +138,7 @@ export default function Strona() {
       <p>
         Jedna reguła stoi ponad resztą dokumentacji:{" "}
         <strong>
-          treść wygenerowana bez wskazania jednostki redakcyjnej nie pojawia się na ekranie
+          treść wygenerowana bez wskazania artykułu nie pojawia się na ekranie
         </strong>
         . Nie ma widoku, w którym serwis twierdzi coś o prawie bez podania źródła. Wynika
         z tego budowa wszystkich widoków odpowiedzi: najpierw źródło, potem zdanie.

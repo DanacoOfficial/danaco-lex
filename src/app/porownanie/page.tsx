@@ -16,7 +16,7 @@ const WIERSZE: { cecha: string; reczne: string | boolean; lex: string | boolean 
   { cecha: "Źródła w jednym miejscu", reczne: false, lex: `Przepisy, ${liczba(STAN_BAZY.orzeczenia)} orzeczeń, komentarze, linie, klauzule` },
   { cecha: "Orzecznictwo do konkretnego artykułu", reczne: "Ręczne przeglądanie trafień pełnotekstowych", lex: "16 mln powiązań orzeczenie–przepis; wejście od strony jednostki" },
   { cecha: "Brzmienie przepisu na dzień zdarzenia", reczne: "Rekonstrukcja z Dziennika Ustaw", lex: "Wersje czasowe aktu w metryce" },
-  { cecha: "Wiedza o tym, czego nie sprawdzono", reczne: false, lex: "Jawny ślad kwerendy z liczbą trafień" },
+  { cecha: "Wiedza o tym, czego nie sprawdzono", reczne: false, lex: "Jawny lista sprawdzonych zapytań z liczbą trafień" },
   { cecha: "Zdanie bez źródła", reczne: "Możliwe — zależy od Ciebie", lex: "Odrzucane przez widok, zanim trafi na ekran" },
   { cecha: "Orzeczenie do akt", reczne: "Kopiuj–wklej", lex: "PDF z tezą, autotezą i pełnym uzasadnieniem" },
   { cecha: "Czas na typowe pytanie", reczne: "od 30 minut do kilku godzin", lex: "od minuty do trzech" },
@@ -33,7 +33,7 @@ function Kom({ w }: { w: string | boolean }) {
 export default function Strona() {
   return (
     <>
-      <HeroPodstrony nadtytul="Porównanie" tytul="Ręczne szukanie" wyrozniony="a Danaco LEX" lead={<>Ta sama praca: znaleźć przepis, orzecznictwo do niego i sprawdzić, czy nic nie umknęło. Różnica jest w tym, kto ją wykonuje i co zostaje po drodze.</>} dzialania={[{ href: "/rejestracja", nazwa: <>Wypróbuj {OKRES_PROBNY_DNI} dni &rarr;</>, glowne: true }, { href: "/przyklady", nazwa: "Przykładowe biegi" }]} />
+      <HeroPodstrony nadtytul="Porównanie" tytul="Ręczne szukanie" wyrozniony="a Danaco LEX" lead={<>Ta sama praca: znaleźć przepis, orzecznictwo do niego i sprawdzić, czy nic nie umknęło. Różnica jest w tym, kto ją wykonuje i co zostaje po drodze.</>} dzialania={[{ href: "/rejestracja", nazwa: <>Wypróbuj {OKRES_PROBNY_DNI} dni &rarr;</>, glowne: true }, { href: "/przyklady", nazwa: "Przykładowe odpowiedzi" }]} />
       <section className="sekcja lx-pojemnik">
         <div className="przewijana">
           <table className="tabela por">
@@ -41,7 +41,7 @@ export default function Strona() {
             <tbody>{WIERSZE.map((w) => (<tr key={w.cecha}><th scope="row">{w.cecha}</th><td><Kom w={w.reczne} /></td><td><Kom w={w.lex} /></td></tr>))}</tbody>
           </table>
         </div>
-        <p className="konto__drobne"><Minus size={12} aria-hidden="true" /> Ostatni wiersz jest celowy: ani portale, ani Danaco LEX nie udzielają porady prawnej. Serwis podaje materiał źródłowy i wskazuje, co z niego wynika. <Link href="/granice">Granice systemu</Link>.</p>
+        <p className="konto__drobne"><Minus size={12} aria-hidden="true" /> Ostatni wiersz jest celowy: ani portale, ani Danaco LEX nie udzielają porady prawnej. Serwis podaje przepisy i wyroki i wskazuje, co z niego wynika. <Link href="/granice">Granice systemu</Link>.</p>
       </section>
       <section className="sekcja sekcja--tlo"><div className="lx-pojemnik">
         <p className="sekcja__nad">Uczciwie</p>

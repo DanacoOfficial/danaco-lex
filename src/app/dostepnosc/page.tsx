@@ -69,7 +69,7 @@ export default function Strona() {
         obramowanie fokusa nie jest usuwane nigdzie w interfejsie.
       </p>
       <p>
-        Kotwice źródeł przy zdaniach odpowiedzi są przyciskami, nie ozdobnikami: da się je
+        Źródła źródeł przy zdaniach odpowiedzi są przyciskami, nie ozdobnikami: da się je
         osiągnąć tabulatorem i uruchomić klawiszem.
       </p>
 

@@ -6,7 +6,7 @@ import { STAN_BAZY, liczba } from "@/data/baza";
 export const metadata: Metadata = {
   title: "Komentarze",
   description:
-    "Komentarze do przepisów powiązane z jednostką redakcyjną. Kiedy sięgnąć po komentarz, " +
+    "Komentarze do przepisów powiązane z artykułem. Kiedy sięgnąć po komentarz, " +
     "a kiedy wystarczy orzecznictwo.",
   alternates: { canonical: "https://danaco-lex.pl/komentarze" },
 };
@@ -16,7 +16,7 @@ export default function Strona() {
     <Dokument
       nadtytul="Baza"
       tytul="Komentarze"
-      wprowadzenie={`${liczba(STAN_BAZY.komentarze)} komentarzy przypiętych do konkretnych jednostek redakcyjnych. Wyszukiwarka sięga po nie sama, gdy zagadnienie jest sporne.`}
+      wprowadzenie={`${liczba(STAN_BAZY.komentarze)} komentarzy przypiętych do konkretnych artykułów. Wyszukiwarka sięga po nie sama, gdy zagadnienie jest sporne.`}
       aktualizacja={STAN_BAZY.data}
     >
       <h2>Do czego służą</h2>
@@ -35,7 +35,7 @@ export default function Strona() {
 
       <h2>Jak są powiązane</h2>
       <p>
-        Każdy komentarz jest przypięty do jednostki redakcyjnej, nie do aktu jako całości.
+        Każdy komentarz jest przypięty do artykułu, nie do aktu jako całości.
         Dzięki temu przy artykule widzisz od razu, czy istnieje do niego komentarz, i nie
         musisz przeglądać całego tomu.
       </p>

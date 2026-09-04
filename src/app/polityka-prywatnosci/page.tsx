@@ -50,7 +50,7 @@ export default function Strona() {
               <td>Treść zapytania</td>
               <td>od Ciebie</td>
               <td>
-                Przekazywana do silnika wyłącznie po to, żeby je wykonać. Nie jest wiązana
+                Przekazywana do wyszukiwarki wyłącznie po to, żeby je wykonać. Nie jest wiązana
                 z Twoją osobą ani z historią.
               </td>
             </tr>
@@ -67,7 +67,7 @@ export default function Strona() {
               <td>Historia wyszukiwań i zapisane materiały</td>
               <td>z Twojego korzystania</td>
               <td>
-                Treść pytań, wyniki biegów i zapisane akty lub orzeczenia — na Twoim koncie,
+                Treść pytań, odpowiedzi i zapisane akty lub orzeczenia — na Twoim koncie,
                 do wglądu w panelu. Usuwane wraz z kontem (pytania są wtedy anonimizowane).
               </td>
             </tr>
@@ -121,9 +121,9 @@ export default function Strona() {
 
       <h2 id="odbiorcy">Odbiorcy danych</h2>
       <p>
-        Treść zapytania jest przekazywana do modelu językowego wykonującego wyszukiwanie.
-        Dostawcą modelu jest Anthropic PBC (Stany Zjednoczone). Przekazanie następuje na
-        podstawie standardowych klauzul umownych. Do modelu trafia wyłącznie treść zapytania —
+        Treść zapytania jest przekazywana do wyszukiwarki wykonującego wyszukiwanie.
+        Dostawcą wyszukiwarki jest Anthropic PBC (Stany Zjednoczone). Przekazanie następuje na
+        podstawie standardowych klauzul umownych. Do wyszukiwarki trafia wyłącznie treść zapytania —
         bez adresu IP i bez danych identyfikujących.
       </p>
       <p>

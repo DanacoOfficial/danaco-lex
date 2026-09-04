@@ -14,7 +14,7 @@ const BRANZE = [["HANDEL ELEKTRONICZNY", 1853], ["INNE USŁUGI", 1317], ["TURYST
 export default function Strona() {
   return (
     <>
-      <HeroPodstrony nadtytul="Repozytorium · klauzule niedozwolone" tytul="Rejestr klauzul" wyrozniony="niedozwolonych" lead={<>7 463 postanowienia wzorców umów uznane za niedozwolone — z treścią, sygnaturą Sądu Ochrony Konkurencji i Konsumentów, branżą i datą wpisu. Do sprawdzenia własnej umowy albo cudzego regulaminu.</>} dzialania={[{ href: "/repo/klauzule", nazwa: <>Otwórz rejestr &rarr;</>, glowne: true }, { href: "/zagadnienia/klauzule-niedozwolone", nazwa: "Czym są klauzule niedozwolone" }]} />
+      <HeroPodstrony nadtytul="Biblioteka · klauzule niedozwolone" tytul="Rejestr klauzul" wyrozniony="niedozwolonych" lead={<>7 463 postanowienia wzorców umów uznane za niedozwolone — z treścią, sygnaturą Sądu Ochrony Konkurencji i Konsumentów, branżą i datą wpisu. Do sprawdzenia własnej umowy albo cudzego regulaminu.</>} dzialania={[{ href: "/repo/klauzule", nazwa: <>Otwórz rejestr &rarr;</>, glowne: true }, { href: "/zagadnienia/klauzule-niedozwolone", nazwa: "Czym są klauzule niedozwolone" }]} />
       <section className="sekcja lx-pojemnik">
         <p className="sekcja__nad">Branże</p>
         <h2 className="sekcja__tytul">Najliczniejsze działy rejestru</h2>
@@ -27,7 +27,7 @@ export default function Strona() {
         <div className="siatka siatka--3">
           <div className="lx-karta repo__karta"><h3 className="repo__nazwa">Szukaj po słowach</h3><p className="repo__opis">„odstąpienie od umowy”, „kara umowna”, „zmiana ceny” — wyszukiwanie pełnotekstowe po treści klauzuli, bez odmiany.</p></div>
           <div className="lx-karta repo__karta"><h3 className="repo__nazwa">Przejdź do orzeczenia</h3><p className="repo__opis">Wpis prowadzi do orzeczenia SOKiK w bazie, gdy jest — z pełnym uzasadnieniem.</p></div>
-          <div className="lx-karta repo__karta"><h3 className="repo__nazwa">Zapytaj wyszukiwarkę</h3><p className="repo__opis">„czy klauzula o karze umownej 30% w umowie z konsumentem jest dozwolona” — bieg z kotwicami do art. 385¹ KC i orzecznictwa.</p></div>
+          <div className="lx-karta repo__karta"><h3 className="repo__nazwa">Zapytaj wyszukiwarkę</h3><p className="repo__opis">„czy klauzula o karze umownej 30% w umowie z konsumentem jest dozwolona” — odpowiedź ze źródłami do art. 385¹ KC i orzecznictwa.</p></div>
         </div>
         <p className="konto__drobne">Rejestr jest dostępny po zalogowaniu: {OKRES_PROBNY_DNI} dni bezpłatnie. Wpis w rejestrze dotyczy konkretnego wzorca i przedsiębiorcy; ocena innej umowy wymaga własnej analizy — serwis nie udziela porady prawnej.</p>
       </div></section>

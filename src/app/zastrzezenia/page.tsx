@@ -33,7 +33,7 @@ export default function Strona() {
             Treści w Serwisie nie stanowią porady prawnej ani opinii prawnej i nie zastępują
             pomocy adwokata lub radcy prawnego.
           </strong>{" "}
-          Serwis udostępnia materiał źródłowy i narzędzie do jego wyszukiwania.
+          Serwis udostępnia przepisy i wyroki i narzędzie do jego wyszukiwania.
         </p>
       </div>
 
@@ -67,9 +67,9 @@ export default function Strona() {
         stan prawny mógł się po tej dacie zmienić.
       </p>
 
-      <h2>Udział modelu językowego</h2>
+      <h2>Udział wyszukiwarki</h2>
       <p>
-        Wyszukiwanie prowadzi model językowy. Model może źle zrozumieć pytanie, dobrać
+        Wyszukiwanie prowadzi wyszukiwarka. Wyszukiwarka może źle zrozumieć pytanie, dobrać
         nietrafione frazy albo błędnie streścić znalezioną tezę. Konstrukcja Serwisu
         ogranicza szkodę — sygnatura i przepis muszą pochodzić z wyniku wyszukiwania,
         a zdanie bez wskazania źródła nie jest pokazywane — ale jej nie usuwa.

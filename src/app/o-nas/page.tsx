@@ -35,11 +35,11 @@ export default function Strona() {
       <ol>
         <li>
           <strong>Bez źródła nie ma zdania.</strong> Treść, której nie da się przypiąć do
-          jednostki redakcyjnej albo sygnatury, nie pojawia się na ekranie. To reguła
+          artykułu albo sygnatury, nie pojawia się na ekranie. To reguła
           konstrukcyjna, nie deklaracja.
         </li>
         <li>
-          <strong>Jawność kwerendy.</strong> Skoro zapytania układa system, użytkownik musi
+          <strong>Jawność zapytań.</strong> Skoro zapytania układa system, użytkownik musi
           widzieć, jakie padły — inaczej nie wie, czego nie sprawdzono.
         </li>
         <li>
@@ -70,12 +70,12 @@ export default function Strona() {
         Danaco LEX jest częścią systemu <strong>Danaco Core CRS</strong>, którego
         właścicielem jest Danaco Holding Group Sp. z o.o. Serwis jest witryną bliźniaczą
         wobec <a href="https://e-kancelaria.app">e-kancelaria.app</a> — tam prowadzona jest
-        analiza konkretnej sprawy, tutaj udostępniany jest materiał źródłowy.
+        analiza konkretnej sprawy, tutaj udostępniany jest przepisy i wyroki.
       </p>
 
-      <h2>Model utrzymania</h2>
+      <h2>Wyszukiwarka utrzymania</h2>
       <p>
-        Dostęp do bazy jest płatny w pakiecie Pro, z siedmioma dniami bezpłatnie na start — z tego finansujemy utrzymanie bazy, silnika i serwerów. Strony tematyczne, słownik i dokumenty serwisu pozostają otwarte dla każdego.
+        Dostęp do bazy jest płatny w pakiecie Pro, z siedmioma dniami bezpłatnie na start — z tego finansujemy utrzymanie bazy, wyszukiwarki i serwerów. Strony tematyczne, słownik i dokumenty serwisu pozostają otwarte dla każdego.
       </p>
 
       <p style={{ marginTop: "2rem" }}>
