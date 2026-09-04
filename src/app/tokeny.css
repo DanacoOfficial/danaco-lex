@@ -138,43 +138,10 @@
 
 /* Tryb ciemny — zamiana rol powierzchni, nie inwersja palety (pozycja C-09).
    Blok pierwszy obsluguje ustawienie systemowe, drugi jawny wybor uzytkownika. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-motyw="jasny"]) {
-  --color-bg-page: #0C1F14;
-  --color-bg-surface: #133A22;
-  --color-bg-surface-2: #102E1B;
-  --color-bg-surface-elevated: #17452A;
-  --color-bg-brand-subtle: rgba(79, 168, 125, 0.10);
-  --color-text-primary: #F3F1EB;
-  --color-text-secondary: rgba(243, 241, 235, 0.78);
-  --color-text-muted: rgba(243, 241, 235, 0.62);
-  --color-text-link: #7CC29A;
-  --color-text-link-hover: #B3DBBF;
-  --color-border-default: rgba(243, 241, 235, 0.16);
-  --color-border-subtle: rgba(243, 241, 235, 0.10);
-  --color-border-strong: rgba(243, 241, 235, 0.28);
-  --color-border-focus: #7CC29A;
-  --color-brand-primary: #4FA87D;
-  --color-brand-primary-hover: #7CC29A;
-  --color-brand-gold: #C49E4A;
-  --color-brand-gold-hover: #E4CB8C;
-  --color-brand-gold-darker: #F0DCA8;
-  --color-stan-obowiazujacy: #7CC29A;
-  --color-stan-obowiazujacy-bg: rgba(79, 168, 125, 0.18);
-  --color-stan-uchylony: #E88C80;
-  --color-stan-uchylony-bg: rgba(196, 57, 42, 0.22);
-  --color-stan-przyszly: #F0DCA8;
-  --color-stan-przyszly-bg: rgba(174, 138, 56, 0.24);
-  --color-stan-archiwalny: rgba(243, 241, 235, 0.62);
-  --color-stan-archiwalny-bg: rgba(243, 241, 235, 0.08);
-  --color-kotwica: #7CC29A;
-  --color-kotwica-bg: rgba(79, 168, 125, 0.16);
-  --color-kotwica-hover: #B3DBBF;
-  --color-trafienie-bg: rgba(174, 138, 56, 0.32);
-  --color-trafienie-line: #C49E4A;
-  --color-znak-rama-na-jasnym: #C49E4A;
-  }
-}
+/* Automatyczny tryb ciemny wylaczony (04.09.2026, decyzja Operatora: wyglad
+   identyczny z e-kancelaria.app, ktora trybu ciemnego nie ma). Blok
+   @media (prefers-color-scheme: dark) usuniety; jawny wybor data-motyw="ciemny"
+   zostaje na przyszlosc, ale zaden przelacznik go dzis nie ustawia. */
 :root[data-motyw="ciemny"] {
   --color-bg-page: #0C1F14;
   --color-bg-surface: #133A22;

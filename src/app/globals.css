@@ -17,6 +17,7 @@
   --font-legal: var(--font-legal-google), "IBM Plex Mono", ui-monospace, monospace !important;
 }
 * { box-sizing: border-box; }
+html { color-scheme: light; }
 html { scroll-behavior: smooth; }
 body { margin:0; background:var(--color-bg-page); color:var(--color-text-primary);
   font-family:var(--font-ui); font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
