@@ -7,6 +7,7 @@
 @import "./cennik.css";
 @import "./sekcje.css";
 @import "./konto.css";
+@import "./repo.css";
 
 :root {
   --font-ui: var(--font-ui-google), system-ui, -apple-system, sans-serif !important;

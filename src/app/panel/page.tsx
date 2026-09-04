@@ -63,7 +63,7 @@ export default async function Strona({ searchParams }: { searchParams: Promise<{
           <p className="repo__opis">Zwykłym zdaniem. {d.wyszukiwarka ? `Masz ${liczbaZ(Math.max(0, k.przydzial - k.zuzyto), KREDYTY)}.` : "Dziś niedostępna — zob. Dostęp."}</p>
         </Link>
 
-        <Link href="/repozytorium" className="lx-karta panel__karta">
+        <Link href="/repo" className="lx-karta panel__karta">
           <Library size={20} strokeWidth={1.75} aria-hidden="true" className="repo__ikona" />
           <p className="repo__jednostka">Repozytorium</p>
           <h2 className="karta__tytul">Przeglądaj prawo</h2>

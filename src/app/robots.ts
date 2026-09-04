@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         // /szukaj z parametrem uruchamia bieg modelu i zapytania do bazy —
         // robot nie ma powodu tego wywoływać, a koszt byłby realny.
-        disallow: ["/api/", "/szukaj?", "/status", "/panel", "/potwierdz-email", "/wypisz", "/zaloguj"],
+        disallow: ["/api/", "/szukaj?", "/status", "/panel", "/potwierdz-email", "/wypisz", "/zaloguj", "/repo/"],
       },
     ],
     sitemap: "https://danaco-lex.pl/sitemap.xml",

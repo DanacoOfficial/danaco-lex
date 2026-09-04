@@ -24,7 +24,7 @@ const ZBIORY_REPO = [
       "Sąd Najwyższy, sądy apelacyjne, okręgowe i rejonowe, sądy administracyjne, " +
       "Krajowa Izba Odwoławcza oraz interpretacje podatkowe. Każde z treścią, " +
       "sygnaturą, datą i składem sądu.",
-    href: "/orzecznictwo",
+    href: "/repo/orzeczenia",
   },
   {
     ikona: Library,
@@ -34,7 +34,7 @@ const ZBIORY_REPO = [
     opis:
       "Ustawy, rozporządzenia i akty wykonawcze wraz z publikatorem, datą wejścia " +
       "w życie i stanem obowiązywania — od obowiązującego po uchylony.",
-    href: "/przepisy",
+    href: "/repo/akty",
   },
   {
     ikona: BookOpen,
@@ -44,7 +44,7 @@ const ZBIORY_REPO = [
     opis:
       "Artykuły, paragrafy, ustępy i punkty w pełnym brzmieniu, każdy przypisany " +
       "do aktu i do wersji czasowej.",
-    href: "/przepisy",
+    href: "/repo/akty",
   },
   {
     ikona: FileWarning,
@@ -55,7 +55,7 @@ const ZBIORY_REPO = [
       "Tezy wyprowadzone maszynowo z uzasadnień orzeczeń SN, SA i SO — dla orzeczeń, " +
       "które własnej tezy nie mają. Zawsze oznaczone jako opracowanie, nie jako " +
       "teza sądu.",
-    href: "/orzecznictwo",
+    href: "/repo/orzeczenia",
   },
   {
     ikona: BookOpen,
@@ -63,7 +63,7 @@ const ZBIORY_REPO = [
     liczba: STAN_BAZY.komentarze,
     jednostka: "komentarzy",
     opis: "Opracowania przypisane do konkretnych jednostek redakcyjnych.",
-    href: "/komentarze",
+    href: "/repo/komentarze",
   },
   {
     ikona: GitBranch,
@@ -73,7 +73,7 @@ const ZBIORY_REPO = [
     opis:
       "Ustalone kierunki wykładni, spinające orzeczenia rozstrzygające to samo " +
       "zagadnienie — razem z rozbieżnościami.",
-    href: "/orzecznictwo",
+    href: "/repo/orzeczenia",
   },
 ];
 
@@ -88,7 +88,7 @@ export default function Strona() {
               między portalami. Każdy rekord z metryką: skąd pochodzi, od kiedy obowiązuje
               i co się z nim wiąże.</>}
         dzialania={[
-          { href: "/przepisy", nazwa: <>Wejdź w przepisy &rarr;</>, glowne: true },
+          { href: "/repo", nazwa: <>Wejdź do repozytorium &rarr;</>, glowne: true },
           { href: "/o-bazie", nazwa: <>Pełny skład bazy</>, glowne: false },
         ]}
       />
