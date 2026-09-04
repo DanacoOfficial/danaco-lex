@@ -181,8 +181,7 @@ export default function Strona() {
           się takim odsyłaczem.
         </li>
         <li>
-          Od chwili potwierdzenia adresu Użytkownik ma 7 dni bezpłatnego dostępu do
-          biblioteka i wyszukiwarki, z limitem 20 pytań do wyszukiwarki i 5 pobrań PDF
+          Od chwili potwierdzenia adresu Użytkownik ma 7 dni bezpłatnego dostępu do biblioteki i wyszukiwarki, z limitem 20 pytań do wyszukiwarki i 5 pobrań PDF
           na dobę (dokument w tym okresie nosi znak wodny). Nie wymagamy karty ani innego
           instrumentu płatniczego.
         </li>

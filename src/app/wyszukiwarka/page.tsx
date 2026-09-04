@@ -94,8 +94,7 @@ export default function Strona() {
               <h3 className="repo__nazwa">Źródło przy każdym zdaniu</h3>
               <p className="repo__opis">
                 Każde zdanie niosące twierdzenie o prawie ma wskazany artykuł
-                albo sygnaturę, z której wynika. Zdanie bez źródła jest odrzucane przez
-                widok, więc nie ma jak trafić na ekran — również wtedy, gdy wyszukiwarka chciałaby
+                albo sygnaturę, z której wynika. Zdanie bez źródła nie trafia na ekran — również wtedy, gdy wyszukiwarka chciałaby
                 je napisać.
               </p>
             </div>
@@ -119,8 +118,7 @@ export default function Strona() {
           <ShieldAlert size={20} strokeWidth={1.75} aria-hidden="true" className="repo__ikona" />
           <p className="repo__opis">
             Nie rozstrzyga sprawy, nie udziela porady prawnej i nie zastępuje adwokata ani
-            radcy prawnego. Nie twierdzi też niczego o prawie bez wskazania artykułu
-            redakcyjnej — jeśli baza czegoś nie potwierdza, mówi wprost, że nie znalazła.
+            radcy prawnego. Nie twierdzi też niczego o prawie bez wskazania artykułu — jeśli baza czegoś nie potwierdza, mówi wprost, że nie znalazła.
           </p>
           <Link href="/granice" className="cennik__odsylacz">Granice systemu &rarr;</Link>
         </div>
