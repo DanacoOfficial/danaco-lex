@@ -53,9 +53,9 @@ export default async function Strona({
   return (
     <>
       <p className="szukaj__kredyty">
-        Kredyty: <strong>{Math.max(0, k.przydzial - k.zuzyto)} z {k.przydzial}</strong>
+        Pytania: <strong>{Math.max(0, k.przydzial - k.zuzyto)} z {k.przydzial}</strong>
         {k.okres_do ? ` do ${dataPl(k.okres_do)}` : ""}
-        {!s.dostep.wyszukiwarka ? " — limit wyczerpany, repozytorium działa bez ograniczeń." : "."}
+        {!s.dostep.wyszukiwarka ? " — limit wyczerpany, biblioteka działa bez ograniczeń." : "."}
         {" "}<Link href="/panel">Panel</Link>
       </p>
       <Suspense>

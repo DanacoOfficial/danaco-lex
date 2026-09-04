@@ -12,7 +12,7 @@ export default function Bramka({ co, powrot, tytul }: { co: string; powrot: stri
           <h1 className="sekcja__tytul">{tytul}</h1>
           <p className="sekcja__lead">
             {co} jest dostępna po zalogowaniu. Rejestracja to jeden adres poczty — bez hasła
-            i bez karty — i otwiera {OKRES_PROBNY_DNI} dni bezpłatnego dostępu do repozytorium
+            i bez karty — i otwiera {OKRES_PROBNY_DNI} dni bezpłatnego dostępu do biblioteka
             i wyszukiwarki. Potem {PRO.cena} miesięcznie, albo nic, jeśli nie zdecydujesz się zostać.
           </p>
           <p className="konto__drobne">

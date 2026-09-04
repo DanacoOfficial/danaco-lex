@@ -6,7 +6,7 @@ import { STAN_BAZY, liczba } from "@/data/baza";
 export const metadata: Metadata = {
   title: "Jak działa wyszukiwarka",
   description:
-    "Piszesz zwykłym zdaniem, model układa i wykonuje zapytania w bazie prawa, a wynik " +
+    "Piszesz zwykłym zdaniem, wyszukiwarka układa i wykonuje zapytania w bazie prawa, a wynik " +
     "wraca ze wskazaniem źródła przy każdym zdaniu. Opis drogi zapytania od pola do bazy.",
   alternates: { canonical: "https://danaco-lex.pl/jak-to-dziala" },
 };
@@ -68,7 +68,7 @@ export default function Strona() {
               <td>3. Silnik</td>
               <td>serwer zaplecza</td>
               <td>
-                Model dobiera frazy, wykonuje zwykle od czterech do siedmiu zapytań, czyta wyniki
+                Wyszukiwarka dobiera frazy, wykonuje zwykle od czterech do siedmiu zapytań, czyta wyniki
                 i składa odpowiedź.
               </td>
             </tr>
@@ -90,13 +90,13 @@ export default function Strona() {
 
       <h2 id="kotwice">Dlaczego każde zdanie ma źródło</h2>
       <p>
-        Model językowy potrafi napisać zdanie o prawie, które brzmi poprawnie i jest
+        Wyszukiwarka potrafi napisać zdanie o prawie, które brzmi poprawnie i jest
         nieprawdziwe. To nie jest usterka do naprawienia lepszym promptem — to właściwość
-        narzędzia. Dlatego serwis nie pyta modelu o wiedzę, tylko o wykonanie wyszukiwania.
+        narzędzia. Dlatego serwis nie pyta wyszukiwarki o wiedzę, tylko o wykonanie wyszukiwania.
       </p>
       <p>
-        Konsekwencja jest widoczna na ekranie: <strong>każde zdanie odpowiedzi ma kotwicę</strong>{" "}
-        do jednostki redakcyjnej albo sygnatury. Zdanie, dla którego model nie wskazał
+        Konsekwencja jest widoczna na ekranie: <strong>każde zdanie odpowiedzi ma źródło</strong>{" "}
+        do artykułu albo sygnatury. Zdanie, dla którego wyszukiwarka nie wskazał
         źródła, jest odrzucane przez widok — nie trafia do Ciebie, a serwis pisze, ile
         takich zdań pominął.
       </p>

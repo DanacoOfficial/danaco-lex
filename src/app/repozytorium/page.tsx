@@ -6,11 +6,11 @@ import { STAN_BAZY, liczba } from "@/data/baza";
 import { DOSTEP } from "@/data/cennik";
 
 export const metadata: Metadata = {
-  title: "Repozytorium prawa polskiego",
+  title: "Biblioteka prawa polskiego",
   description:
     `Akty prawne, orzecznictwo, komentarze, linie orzecznicze i klauzule niedozwolone ` +
     `w jednym miejscu: ${liczba(STAN_BAZY.orzeczenia)} orzeczeń i ${liczba(STAN_BAZY.artykuly)} ` +
-    "jednostek redakcyjnych z metryką aktu i stanem obowiązywania.",
+    "artykułów z metryką aktu i stanem obowiązywania.",
   alternates: { canonical: "https://danaco-lex.pl/repozytorium" },
 };
 
@@ -62,7 +62,7 @@ const ZBIORY_REPO = [
     nazwa: "Komentarze",
     liczba: STAN_BAZY.komentarze,
     jednostka: "komentarzy",
-    opis: "Opracowania przypisane do konkretnych jednostek redakcyjnych.",
+    opis: "Opracowania przypisane do konkretnych artykułów.",
     href: "/repo/komentarze",
   },
   {
@@ -81,7 +81,7 @@ export default function Strona() {
   return (
     <>
       <HeroPodstrony
-        nadtytul="Produkt · repozytorium"
+        nadtytul="Produkt · biblioteka"
         tytul="Całe prawo"
         wyrozniony="w jednym miejscu"
         lead={<>Akty prawne, orzecznictwo, komentarze i linie orzecznicze bez przeskakiwania
@@ -95,7 +95,7 @@ export default function Strona() {
 
       <section className="sekcja lx-pojemnik">
         <p className="sekcja__nad">Zbiory</p>
-        <h2 className="sekcja__tytul">Co znajdziesz w repozytorium</h2>
+        <h2 className="sekcja__tytul">Co znajdziesz w biblioteka</h2>
         <p className="sekcja__lead">
           Liczby ze stanu bazy na {STAN_BAZY.data}. To pomiar, nie zapowiedź.
         </p>
@@ -118,8 +118,8 @@ export default function Strona() {
           <p className="sekcja__nad">Powiązania</p>
           <h2 className="sekcja__tytul">Najmocniejsze w tej bazie</h2>
           <p className="sekcja__lead">
-            Repozytorium nie jest zbiorem osobnych dokumentów. Orzeczenia są przypisane do
-            konkretnych jednostek redakcyjnych, a jednostki wiedzą, które orzeczenia ich
+            Biblioteka nie jest zbiorem osobnych dokumentów. Orzeczenia są przypisane do
+            konkretnych artykułów, a jednostki wiedzą, które orzeczenia ich
             dotyczą — stąd pytanie, na które trudno odpowiedzieć ręcznie:
             <strong> co sądy mówiły o tym artykule</strong>.
           </p>
@@ -128,7 +128,7 @@ export default function Strona() {
               <Link2 size={20} strokeWidth={1.75} aria-hidden="true" className="repo__ikona" />
               <h3 className="repo__nazwa">Orzeczenie &rarr; przepis</h3>
               <p className="repo__opis">
-                Powiązania między orzeczeniami a jednostkami redakcyjnymi, na których
+                Powiązania między orzeczeniami a artykułami, na których
                 się opierają. Wejście od strony artykułu daje orzecznictwo do niego.
               </p>
             </div>
@@ -144,7 +144,7 @@ export default function Strona() {
               <BookOpen size={20} strokeWidth={1.75} aria-hidden="true" className="repo__ikona" />
               <h3 className="repo__nazwa">Wersje czasowe</h3>
               <p className="repo__opis">
-                Jednostka redakcyjna ma zapisany okres obowiązywania, więc da się czytać
+                Artykuł ma zapisany okres obowiązywania, więc da się czytać
                 brzmienie na dzień zdarzenia, nie tylko dzisiejsze.
               </p>
             </div>
@@ -154,7 +154,7 @@ export default function Strona() {
 
       <section className="sekcja lx-pojemnik">
         <p className="sekcja__nad">Dostęp</p>
-        <h2 className="sekcja__tytul">Jak wejść do repozytorium</h2>
+        <h2 className="sekcja__tytul">Jak wejść do biblioteka</h2>
         <p className="sekcja__lead">{DOSTEP.probny} {DOSTEP.poProbnym}</p>
         <div className="hero__cta sekcja__cta">
           <Link href="/cennik" className="btn-hero btn-hero--glowny">Zobacz cennik &rarr;</Link>

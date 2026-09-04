@@ -15,15 +15,15 @@ export default function Strona() {
     <StronaDlaKogos
       nadtytul="Dla instytucji"
       tytul="Dla uczelni"
-      wprowadzenie="Dostęp do orzecznictwa bywa dla studenta barierą finansową. Tu jej nie ma — a jawny ślad zapytań sprawia, że kwerendę da się opisać w pracy."
+      wprowadzenie="Dostęp do orzecznictwa bywa dla studenta barierą finansową. Tu jej nie ma — a pełna lista zapytań sprawia, że zapytanie da się opisać w pracy."
       aktualizacja={STAN_BAZY.data}
       problem={[
         "Komercyjne bazy prawa są dla studenta i doktoranta kosztowne, a dostęp uczelniany bywa ograniczony liczbą stanowisk i wygasa po obronie.",
-        "Przy pracy naukowej liczy się nie tylko wynik kwerendy, ale i jej powtarzalność. Wyszukiwarka, która nie pokazuje, czego szukała, jest w metodologii bezużyteczna.",
+        "Przy pracy naukowej liczy się nie tylko wynik zapytania, ale i jej powtarzalność. Wyszukiwarka, która nie pokazuje, czego szukała, jest w metodologii bezużyteczna.",
       ]}
       korzysci={[
         {
-          tytul: "Kwerenda, którą da się opisać",
+          tytul: "Zapytanie, którą da się opisać",
           tresc:
             "Każde wyszukiwanie zwraca listę wykonanych zapytań: narzędzie, dokładną frazę i liczbę trafień. To materiał wprost do rozdziału metodologicznego.",
         },

@@ -72,7 +72,7 @@ export default function Strona() {
       <h2 id="akty">Zakres aktów prawnych</h2>
       <p>
         {liczba(STAN_BAZY.akty)} aktów — ustawy, rozporządzenia i akty wykonawcze —
-        rozłożonych na {liczba(STAN_BAZY.artykuly)} jednostek redakcyjnych. Każdy akt ma
+        rozłożonych na {liczba(STAN_BAZY.artykuly)} artykułów. Każdy akt ma
         metrykę: publikator, datę wejścia w życie, wersję i status.
       </p>
       <p>
@@ -90,7 +90,7 @@ export default function Strona() {
       </p>
       <p>
         Dzięki temu wyszukiwarka może przejść od przepisu do orzecznictwa i z powrotem
-        w jednym biegu, zamiast traktować każde zapytanie jak osobne.
+        w jednym wyszukiwania, zamiast traktować każde zapytanie jak osobne.
       </p>
 
       <h2 id="czego-nie-ma">Czego w bazie nie ma</h2>

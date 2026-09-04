@@ -8,8 +8,8 @@ import { STAN_BAZY, liczba } from "@/data/baza";
 export const metadata: Metadata = {
   title: "Cennik",
   description:
-    `Pakiet Pro — ${PRO.cena} miesięcznie: repozytorium polskiego prawa bez ograniczeń ` +
-    `i inteligentne wyszukiwanie z limitem kredytów. Pierwsze ${OKRES_PROBNY_DNI} dni bezpłatnie.`,
+    `Pakiet Pro — ${PRO.cena} miesięcznie: biblioteka polskiego prawa bez ograniczeń ` +
+    `i inteligentne wyszukiwanie z limitem pytań. Pierwsze ${OKRES_PROBNY_DNI} dni bezpłatnie.`,
   alternates: { canonical: "https://danaco-lex.pl/cennik" },
 };
 
@@ -28,7 +28,7 @@ export default function Strona() {
         nadtytul="Cennik"
         tytul="Jeden pakiet."
         wyrozniony="Bez widełek"
-        lead={<>Repozytorium polskiego prawa i wyszukiwarka, która układa zapytania za Ciebie.
+        lead={<>Biblioteka polskiego prawa i wyszukiwarka, która układa zapytania za Ciebie.
               {" "}{DOSTEP.krotko}. Jednorazowej opłaty aktywacyjnej nie ma, umowy na czas
               określony nie ma.</>}
         dzialania={[
@@ -77,7 +77,7 @@ export default function Strona() {
 
           <div className="cennik__obok">
             <div className="lx-karta">
-              <h3 className="cennik__pod-tyt">Co obejmuje repozytorium</h3>
+              <h3 className="cennik__pod-tyt">Co obejmuje biblioteka</h3>
               <p className="cennik__pod-tresc">
                 {liczba(STAN_BAZY.orzeczenia)} orzeczeń, {liczba(STAN_BAZY.artykuly)} jednostek
                 redakcyjnych z {liczba(STAN_BAZY.akty)} aktów prawnych,{" "}
@@ -87,12 +87,12 @@ export default function Strona() {
               <Link href="/o-bazie" className="cennik__odsylacz">Pełny skład bazy &rarr;</Link>
             </div>
             <div className="lx-karta">
-              <h3 className="cennik__pod-tyt">Czym są kredyty</h3>
+              <h3 className="cennik__pod-tyt">Czym są pytania</h3>
               <p className="cennik__pod-tresc">
-                Przeglądanie repozytorium jest bez ograniczeń. Kredyt zużywa jedno
-                inteligentne wyszukiwanie — bieg modelu, który dobiera frazy, wykonuje
-                zapytania w bazie i składa odpowiedź z kotwicami. Nieudany bieg nie zabiera
-                kredytu.
+                Przeglądanie biblioteka jest bez ograniczeń. Pytanie zużywa jedno
+                inteligentne wyszukiwanie — wyszukiwanie wyszukiwarki, który dobiera frazy, wykonuje
+                zapytania w bazie i składa odpowiedź z źródłami. Nieudany wyszukiwanie nie zabiera
+                pytania.
               </p>
               <Link href="/metodyka" className="cennik__odsylacz">Metodyka wyszukiwania &rarr;</Link>
             </div>
@@ -130,12 +130,12 @@ export default function Strona() {
           </dd>
           <dt>Co się dzieje po {OKRES_PROBNY_DNI} dniach?</dt>
           <dd>
-            Repozytorium i wyszukiwarka przestają być dostępne, a konto zostaje. Zapisane
+            Biblioteka i wyszukiwarka przestają być dostępne, a konto zostaje. Zapisane
             akty i historia wyszukiwań czekają na wypadek, gdybyś wrócił.
           </dd>
           <dt>Czy to jest porada prawna?</dt>
           <dd>
-            Nie. Serwis podaje materiał źródłowy ze wskazaniem jednostki redakcyjnej albo
+            Nie. Serwis podaje przepisy i wyroki ze wskazaniem artykułu albo
             sygnatury. Nie rozstrzyga sprawy, nie udziela porady i nie zastępuje adwokata
             ani radcy prawnego. Zob. <Link href="/granice">granice systemu</Link>.
           </dd>

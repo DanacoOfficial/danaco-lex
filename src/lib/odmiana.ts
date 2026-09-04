@@ -23,4 +23,4 @@ export const PRZEPISY: Formy = ["przepis", "przepisy", "przepisów"];
 export const AKTY: Formy = ["akt prawny", "akty prawne", "aktów prawnych"];
 export const ZAPYTANIA: Formy = ["zapytanie", "zapytania", "zapytań"];
 export const DNI: Formy = ["dzień", "dni", "dni"];
-export const KREDYTY: Formy = ["kredyt", "kredyty", "kredytów"];
+export const KREDYTY: Formy = ["pytanie", "pytania", "pytań"];

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description:
     "Napisz zwykłym zdaniem, czego potrzebujesz. Wyszukiwarka dobiera frazy, wykonuje " +
     "zapytania w bazie i wraca z przepisami i orzecznictwem — każde zdanie odpowiedzi " +
-    "ze wskazaniem jednostki redakcyjnej albo sygnatury.",
+    "ze wskazaniem artykułu albo sygnatury.",
   alternates: { canonical: "https://danaco-lex.pl/wyszukiwarka" },
 };
 
@@ -28,7 +28,7 @@ const KROKI = [
     nr: "2",
     tytul: "Wyszukiwarka układa zapytania",
     tresc:
-      "Model rozpoznaje zagadnienie i dobiera frazy — zwykle od czterech do siedmiu. " +
+      "Wyszukiwarka rozpoznaje zagadnienie i dobiera frazy — zwykle od czterech do siedmiu. " +
       "Nietrafione przeformułowuje i próbuje inaczej.",
   },
   {
@@ -37,14 +37,14 @@ const KROKI = [
     tytul: "Wykonuje je w bazie",
     tresc:
       "Przepisy, orzecznictwo, komentarze i linie orzecznicze — pełnotekstowo " +
-      "i znaczeniowo. Widzisz jawny ślad tego, o co pytała i ile znalazła.",
+      "i znaczeniowo. Widzisz pełna lista tego, o co pytała i ile znalazła.",
   },
   {
     ikona: Quote,
     nr: "4",
     tytul: "Dostajesz materiał ze źródłem",
     tresc:
-      "Każde zdanie ma kotwicę do jednostki redakcyjnej albo sygnatury. Zdanie bez " +
+      "Każde zdanie ma źródło do artykułu albo sygnatury. Zdanie bez " +
       "źródła nie trafia na ekran — widok je odrzuca.",
   },
 ];
@@ -67,7 +67,7 @@ export default function Strona() {
 
       <section className="sekcja lx-pojemnik">
         <p className="sekcja__nad">Zasada działania</p>
-        <h2 className="sekcja__tytul">Cztery kroki, jeden bieg</h2>
+        <h2 className="sekcja__tytul">Cztery kroki, jeden wyszukiwanie</h2>
         <p className="sekcja__lead">
           Jedno pytanie to zwykle od czterech do siedmiu zapytań w bazie liczącej{" "}
           {liczba(STAN_BAZY.orzeczenia)} orzeczeń.
@@ -87,21 +87,21 @@ export default function Strona() {
       <section className="sekcja sekcja--tlo">
         <div className="lx-pojemnik">
           <p className="sekcja__nad">Czego nie zobaczysz w innych wyszukiwarkach</p>
-          <h2 className="sekcja__tytul">Kotwica i ślad kwerendy</h2>
+          <h2 className="sekcja__tytul">Źródło i lista sprawdzonych zapytań</h2>
           <div className="siatka siatka--2 siatka--gora">
             <div className="lx-karta repo__karta">
               <Quote size={20} strokeWidth={1.75} aria-hidden="true" className="repo__ikona" />
-              <h3 className="repo__nazwa">Kotwica przy każdym zdaniu</h3>
+              <h3 className="repo__nazwa">Źródło przy każdym zdaniu</h3>
               <p className="repo__opis">
-                Każde zdanie niosące twierdzenie o prawie ma wskazaną jednostkę redakcyjną
-                albo sygnaturę, z której wynika. Zdanie bez kotwicy jest odrzucane przez
-                widok, więc nie ma jak trafić na ekran — również wtedy, gdy model chciałby
+                Każde zdanie niosące twierdzenie o prawie ma wskazaną artykuł
+                albo sygnaturę, z której wynika. Zdanie bez źródła jest odrzucane przez
+                widok, więc nie ma jak trafić na ekran — również wtedy, gdy wyszukiwarka chciałby
                 je napisać.
               </p>
             </div>
             <div className="lx-karta repo__karta">
               <Route size={20} strokeWidth={1.75} aria-hidden="true" className="repo__ikona" />
-              <h3 className="repo__nazwa">Jawny ślad kwerendy</h3>
+              <h3 className="repo__nazwa">Jawny lista sprawdzonych zapytań</h3>
               <p className="repo__opis">
                 Widzisz listę zapytań, które faktycznie padły w bazie, i liczbę trafień
                 każdego. Bez tego nie wiedziałbyś, czego <em>nie</em> sprawdzono — a to
@@ -134,7 +134,7 @@ export default function Strona() {
           <div className="hero__cta sekcja__cta">
             <Link href="/cennik" className="btn-hero btn-hero--glowny">Zobacz cennik &rarr;</Link>
             <Link href="/repozytorium" className="btn-hero btn-hero--obrys">
-              Drugi produkt: repozytorium
+              Drugi produkt: biblioteka
             </Link>
           </div>
         </div>

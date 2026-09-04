@@ -18,7 +18,7 @@ export default async function Strona() {
     <section className="sekcja lx-pojemnik">
       <p className="sekcja__nad"><Link href="/panel">Panel</Link> · Zapisane</p>
       <h1 className="sekcja__tytul">Zapisane materiały</h1>
-      <p className="sekcja__lead">Akty, przepisy i orzeczenia odłożone przyciskiem „Zapisz” w repozytorium i w wynikach wyszukiwania.</p>
+      <p className="sekcja__lead">Akty, przepisy i orzeczenia odłożone przyciskiem „Zapisz” w biblioteka i w wynikach wyszukiwania.</p>
       {lista.length === 0 ? (
         <p className="repo__opis">Lista jest pusta. Zapisywać można z widoku przepisu, orzeczenia i z wyników wyszukiwania.</p>
       ) : (

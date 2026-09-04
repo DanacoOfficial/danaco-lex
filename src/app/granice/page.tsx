@@ -22,14 +22,14 @@ export default function Strona() {
         { id: "nie-porada", nazwa: "To nie jest porada prawna" },
         { id: "kompletnosc", nazwa: "Baza nie jest kompletna" },
         { id: "aktualnosc", nazwa: "Dane mają datę" },
-        { id: "model", nazwa: "Ograniczenia modelu" },
+        { id: "model", nazwa: "Ograniczenia wyszukiwarki" },
         { id: "wyszukiwanie", nazwa: "Ograniczenia wyszukiwania" },
         { id: "co-robic", nazwa: "Jak z tym pracować" },
       ]}
     >
       <h2 id="nie-porada">To nie jest porada prawna</h2>
       <p>
-        Serwis podaje materiał źródłowy i wskazuje, co z niego wynika dla zadanego pytania.
+        Serwis podaje przepisy i wyroki i wskazuje, co z niego wynika dla zadanego pytania.
         Nie ocenia Twojej sprawy, nie przewiduje rozstrzygnięcia i nie rekomenduje czynności
         procesowej.
       </p>
@@ -63,13 +63,13 @@ export default function Strona() {
         to zrobić szybko.
       </p>
 
-      <h2 id="model">Ograniczenia modelu</h2>
+      <h2 id="model">Ograniczenia wyszukiwarki</h2>
       <p>
-        Wyszukiwanie prowadzi model językowy. Model może źle zrozumieć pytanie, dobrać
+        Wyszukiwanie prowadzi wyszukiwarka. Wyszukiwarka może źle zrozumieć pytanie, dobrać
         nietrafione frazy albo błędnie streścić znalezioną tezę.
       </p>
       <p>
-        Konstrukcja serwisu ogranicza szkodę, ale jej nie usuwa: model nie ma prawa podać
+        Konstrukcja serwisu ogranicza szkodę, ale jej nie usuwa: wyszukiwarka nie ma prawa podać
         sygnatury ani przepisu spoza wyniku narzędzia, a zdanie bez wskazania źródła jest
         odrzucane przez widok. Mimo to <strong>streszczenie tezy zawsze sprawdzaj
         w oryginale</strong> — od tego jest pełny tekst orzeczenia.
@@ -78,7 +78,7 @@ export default function Strona() {
       <h2 id="wyszukiwanie">Ograniczenia wyszukiwania</h2>
       <ul>
         <li>
-          Wyszukiwarka wykonuje kilka zapytań, nie kwerendę wyczerpującą. To rozpoznanie,
+          Wyszukiwarka wykonuje kilka zapytań, nie zapytanie wyczerpującą. To rozpoznanie,
           nie badanie.
         </li>
         <li>

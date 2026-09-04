@@ -6,13 +6,13 @@ import { PRO, OKRES_PROBNY_DNI } from "@/data/cennik";
 
 export const metadata: Metadata = {
   title: "Dla mediów",
-  description: "Materiały prasowe Danaco LEX: czym jest serwis, liczby bazy, zasada kotwicy, znak i kontakt.",
+  description: "Materiały prasowe Danaco LEX: czym jest serwis, liczby bazy, zasada źródła, znak i kontakt.",
   alternates: { canonical: "https://danaco-lex.pl/dla-mediow" },
 };
 
 const LICZBY = [
   [liczba(STAN_BAZY.orzeczenia), "orzeczeń SN, sądów powszechnych, NSA, WSA, TK i KIO"],
-  [liczba(STAN_BAZY.artykuly), "jednostek redakcyjnych aktów prawnych"],
+  [liczba(STAN_BAZY.artykuly), "artykułów aktów prawnych"],
   [liczba(STAN_BAZY.akty), "aktów prawnych z metryką"],
   [liczba(STAN_BAZY.autotezy), "autotez — tez wyprowadzonych maszynowo, oznaczonych jako opracowanie"],
   ["7 463", "klauzul niedozwolonych z rejestru UOKiK"],
@@ -37,9 +37,9 @@ export default function Strona() {
       <section className="sekcja lx-pojemnik">
         <p className="sekcja__nad">Zasady, o które warto pytać</p>
         <div className="siatka siatka--3">
-          <div className="lx-karta repo__karta"><h3 className="repo__nazwa">Kotwica przy każdym zdaniu</h3><p className="repo__opis">Model nie ma prawa podać sygnatury spoza wyniku wyszukiwania. Widok odrzuca zdanie bez źródła. To ograniczenie architektoniczne, nie obietnica.</p></div>
-          <div className="lx-karta repo__karta"><h3 className="repo__nazwa">Jawny ślad kwerendy</h3><p className="repo__opis">Użytkownik widzi zapytania wykonane w jego imieniu i liczbę trafień — także to, czego nie sprawdzono.</p></div>
-          <div className="lx-karta repo__karta"><h3 className="repo__nazwa">Nie porada prawna</h3><p className="repo__opis">Serwis podaje materiał źródłowy i nie zastępuje adwokata ani radcy prawnego. Mówimy o tym na każdej stronie.</p></div>
+          <div className="lx-karta repo__karta"><h3 className="repo__nazwa">Źródło przy każdym zdaniu</h3><p className="repo__opis">Wyszukiwarka nie ma prawa podać sygnatury spoza wyniku wyszukiwania. Widok odrzuca zdanie bez źródła. To ograniczenie architektoniczne, nie obietnica.</p></div>
+          <div className="lx-karta repo__karta"><h3 className="repo__nazwa">Jawny lista sprawdzonych zapytań</h3><p className="repo__opis">Użytkownik widzi zapytania wykonane w jego imieniu i liczbę trafień — także to, czego nie sprawdzono.</p></div>
+          <div className="lx-karta repo__karta"><h3 className="repo__nazwa">Nie porada prawna</h3><p className="repo__opis">Serwis podaje przepisy i wyroki i nie zastępuje adwokata ani radcy prawnego. Mówimy o tym na każdej stronie.</p></div>
         </div>
         <h2 className="sekcja__tytul sekcja__tytul--maly">Znak i zasady użycia</h2>
         <p className="repo__opis">Znak Danaco LEX w wersji poziomej i sygnet są do pobrania jako pliki SVG: <a href="/znak-poziomy.svg" download>znak poziomy</a>, <a href="/znak-poziomy-na-ciemnym.svg" download>na ciemnym tle</a>. Nie zmieniamy proporcji, barw ani pola ochronnego; nazwę zapisujemy „Danaco LEX”.</p>

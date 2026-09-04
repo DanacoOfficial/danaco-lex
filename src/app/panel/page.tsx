@@ -24,7 +24,7 @@ function OpisStanu({ d }: { d: Dostep }) {
   if (d.stan === "probny") {
     return <>Okres bezpłatny: zostało {liczbaZ(d.dni_pozostale ?? 0, DNI)} (do {dataPl(d.okres_do)}).</>;
   }
-  return <>Okres bezpłatny zakończył się {dataPl(d.okres_do)}. Repozytorium i wyszukiwarka wymagają pakietu {PRO.nazwa}.</>;
+  return <>Okres bezpłatny zakończył się {dataPl(d.okres_do)}. Biblioteka i wyszukiwarka wymagają pakietu {PRO.nazwa}.</>;
 }
 
 export default async function Strona({ searchParams }: { searchParams: Promise<{ witaj?: string }> }) {
@@ -50,8 +50,8 @@ export default async function Strona({ searchParams }: { searchParams: Promise<{
           <h2 className="karta__tytul">{d.stan === "pro" ? `Pakiet ${PRO.nazwa}` : d.stan === "probny" ? `${OKRES_PROBNY_DNI} dni bezpłatnie` : "Bez dostępu do bazy"}</h2>
           <p className="repo__opis"><OpisStanu d={d} /></p>
           <p className="repo__opis">
-            Kredyty wyszukiwania: <strong>{Math.max(0, k.przydzial - k.zuzyto)} z {k.przydzial}</strong>
-            {k.okres_do ? ` do ${dataPl(k.okres_do)}` : ""}. Przeglądanie repozytorium nie zużywa kredytów.
+            Pytania do wyszukiwarki: <strong>{Math.max(0, k.przydzial - k.zuzyto)} z {k.przydzial}</strong>
+            {k.okres_do ? ` do ${dataPl(k.okres_do)}` : ""}. Przeglądanie biblioteka nie zużywa limitu pytań.
           </p>
           <Link href="/panel/subskrypcja" className="cennik__odsylacz">{d.stan === "pro" ? "Subskrypcja i faktury" : `Przejdź na ${PRO.nazwa}`} &rarr;</Link>
         </div>
@@ -65,7 +65,7 @@ export default async function Strona({ searchParams }: { searchParams: Promise<{
 
         <Link href="/repo" className="lx-karta panel__karta">
           <Library size={20} strokeWidth={1.75} aria-hidden="true" className="repo__ikona" />
-          <p className="repo__jednostka">Repozytorium</p>
+          <p className="repo__jednostka">Biblioteka</p>
           <h2 className="karta__tytul">Przeglądaj prawo</h2>
           <p className="repo__opis">Akty, przepisy, orzecznictwo, komentarze, linie orzecznicze.</p>
         </Link>
@@ -74,7 +74,7 @@ export default async function Strona({ searchParams }: { searchParams: Promise<{
           <History size={20} strokeWidth={1.75} aria-hidden="true" className="repo__ikona" />
           <p className="repo__jednostka">Historia</p>
           <h2 className="karta__tytul">{liczbaZ(p.liczby.biegi, ["wyszukiwanie", "wyszukiwania", "wyszukiwań"])}</h2>
-          <p className="repo__opis">Własne biegi z możliwością powrotu do pytania.</p>
+          <p className="repo__opis">Własne wyszukiwania z możliwością powrotu do pytania.</p>
         </Link>
 
         <Link href="/panel/zapisane" className="lx-karta panel__karta">

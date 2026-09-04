@@ -74,9 +74,9 @@ export default function Strona() {
       </p>
       <p>
         Każde trafienie jest następnie rozwiązywane do rekordu bazy: fragment tekstu musi
-        dać się przypisać do konkretnego orzeczenia albo jednostki redakcyjnej. Trafienie,
+        dać się przypisać do konkretnego orzeczenia albo artykułu. Trafienie,
         którego nie da się rozwiązać, jest odrzucane. To ta sama zasada, która na ekranie
-        objawia się kotwicą przy zdaniu.
+        objawia się źródłem przy zdaniu.
       </p>
 
       <h2 id="autotezy">Autotezy</h2>
@@ -97,7 +97,7 @@ export default function Strona() {
         Nie oznacza to jednak, że przeszukała wszystko, co istotne.
       </p>
       <p>
-        Traktuj wynik jak dobrze wykonane pierwsze rozpoznanie, nie jak wyczerpującą kwerendę.
+        Traktuj wynik jak dobrze wykonane pierwsze rozpoznanie, nie jak wyczerpującą zapytanie.
         Lista wykonanych zapytań jest jawna właśnie po to, żebyś mógł ocenić, czego nie
         sprawdzono, i dopytać.
       </p>

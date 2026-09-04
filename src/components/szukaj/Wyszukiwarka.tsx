@@ -188,7 +188,7 @@ export default function Wyszukiwarka({
             Wyszukiwarka układa i wykonuje zapytania za Ciebie. Zwykle trwa to od
             minuty do trzech minut — baza liczy ponad trzy miliony orzeczeń.
             {wToku !== null && wToku > 1
-              ? ` W tej chwili silnik prowadzi ${wToku} biegi naraz, więc może potrwać dłużej.`
+              ? ` W tej chwili wyszukiwarka prowadzi ${wToku} wyszukiwania naraz, więc może potrwać dłużej.`
               : ""}
           </p>
         </div>
@@ -217,9 +217,9 @@ export default function Wyszukiwarka({
             </span>
             <span className="lx-omniboks">{pytanieWyniku}</span>
             <span className="lx-zeton-daty">stan na {dataOdniesienia.current}</span>
-            {kredyty && (
+            {pytania && (
               <span className="lx-zeton-daty">
-                kredyty {Math.max(0, kredyty.przydzial - kredyty.zuzyto)} z {kredyty.przydzial}
+                pytania {Math.max(0, kredyty.przydzial - kredyty.zuzyto)} z {kredyty.przydzial}
               </span>
             )}
           </div>
@@ -431,7 +431,7 @@ export default function Wyszukiwarka({
                     color: "var(--color-text-muted)",
                   }}
                 >
-                  Ten bieg
+                  Ten wyszukiwanie
                 </p>
                 <p style={{ margin: 0, fontSize: "0.8125rem", color: "var(--color-text-secondary)" }}>
                   {wynik._meta.czas_ms

@@ -18,7 +18,7 @@ export default function Strona() {
       wprowadzenie="Pierwsze rozpoznanie zagadnienia zajmuje w klasycznej bazie kwadrans i wymaga wiedzy, od czego zacząć. Tutaj zajmuje minutę i nie wymaga jej wcale."
       aktualizacja={STAN_BAZY.data}
       problem={[
-        "Rozpoznanie nowego zagadnienia zaczyna się od pytania, którego nie da się jeszcze dobrze zadać. Nie wiadomo, jakim terminem posłużył się ustawodawca ani jak sąd nazwał tę instytucję w uzasadnieniu. Kwerenda rozłazi się na kilkanaście prób.",
+        "Rozpoznanie nowego zagadnienia zaczyna się od pytania, którego nie da się jeszcze dobrze zadać. Nie wiadomo, jakim terminem posłużył się ustawodawca ani jak sąd nazwał tę instytucję w uzasadnieniu. Zapytanie rozłazi się na kilkanaście prób.",
         "Delegowanie tego aplikantowi kosztuje godzinę jego czasu i drugie tyle na sprawdzenie, czy niczego nie pominął — bo nie widać, czego szukał.",
       ]}
       korzysci={[
@@ -52,7 +52,7 @@ export default function Strona() {
         { pytanie: "jakie przyczyny wypowiedzenia umowy o pracę sąd uznaje za nieuzasadnione" },
         { pytanie: "kiedy sąd oddala powództwo z weksla in blanco wypełnionego niezgodnie z porozumieniem" },
         { pytanie: "jak liczy się termin na sprzeciw od nakazu zapłaty doręczonego przez awizo" },
-        { pytanie: "kiedy klauzula waloryzacyjna w umowie kredytu jest niedozwolona" },
+        { pytanie: "kiedy klauzula waloryzacyjna w umowie pytania jest niedozwolona" },
       ]}
     />
   );

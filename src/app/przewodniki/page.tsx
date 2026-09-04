@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Jak pytać, żeby znaleźć",
   description:
     "Praktyczny przewodnik po zadawaniu pytań wyszukiwarce Danaco LEX: co daje dobry wynik, " +
-    "co go psuje i jak czytać ślad kwerendy.",
+    "co go psuje i jak czytać lista sprawdzonych zapytań.",
   alternates: { canonical: "https://danaco-lex.pl/przewodniki" },
 };
 
@@ -16,7 +16,7 @@ const PARY = [
     zle: "umowa",
     dobrze: "czy umowa zawarta przez telefon bez potwierdzenia na piśmie jest ważna",
     dlaczego:
-      "Jedno słowo nie zawiera zagadnienia. Model nie ma z czego wyprowadzić fraz i szuka po omacku.",
+      "Jedno słowo nie zawiera zagadnienia. Wyszukiwarka nie ma z czego wyprowadzić fraz i szuka po omacku.",
   },
   {
     zle: "chcę wiedzieć wszystko o przedawnieniu i o nakazach zapłaty i o egzekucji",
@@ -50,14 +50,14 @@ export default function Strona() {
         { id: "zasada", nazwa: "Zasada podstawowa" },
         { id: "pary", nazwa: "Cztery pary: gorzej i lepiej" },
         { id: "tryby", nazwa: "Cztery tryby pola" },
-        { id: "slad", nazwa: "Czytanie śladu kwerendy" },
+        { id: "slad", nazwa: "Czytanie listy sprawdzonych zapytań" },
         { id: "dalej", nazwa: "Praca krokami" },
       ]}
     >
       <h2 id="zasada">Zasada podstawowa</h2>
       <p>
         <strong>Opisz sytuację, nie hasło.</strong> Zdanie, którym opisałbyś sprawę drugiemu
-        człowiekowi, jest lepszym zapytaniem niż lista słów kluczowych. Model potrzebuje
+        człowiekowi, jest lepszym zapytaniem niż lista słów kluczowych. Wyszukiwarka potrzebuje
         kontekstu, żeby dobrać terminologię prawniczą — a to jest dokładnie ta praca, którą
         wykonuje za Ciebie.
       </p>
@@ -139,14 +139,14 @@ export default function Strona() {
         </table>
       </div>
 
-      <h2 id="slad">Czytanie śladu kwerendy</h2>
+      <h2 id="slad">Czytanie listy sprawdzonych zapytań</h2>
       <p>
         Pod odpowiedzią rozwija się lista wykonanych zapytań. To najważniejszy element
         kontroli, jaki masz.
       </p>
       <ul>
         <li>
-          <strong>Wszystkie frazy podobne do siebie</strong> — model utknął w jednym ujęciu.
+          <strong>Wszystkie frazy podobne do siebie</strong> — wyszukiwarka utknął w jednym ujęciu.
           Zadaj pytanie innymi słowami albo z innego punktu widzenia.
         </li>
         <li>

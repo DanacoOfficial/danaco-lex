@@ -30,7 +30,7 @@ export default async function Strona() {
                   <td className="tabela__data">{new Date(b.utworzono).toLocaleString("pl-PL", { dateStyle: "short", timeStyle: "short" })}</td>
                   <td>{b.pytanie}</td>
                   <td>{b.zakres}</td>
-                  <td>{b.ok ? <span className="stan stan-obowiazujacy">udany{b.kredyt ? " · 1 kredyt" : ""}</span> : <span className="stan stan-uchylony">{b.kod || "błąd"}</span>}</td>
+                  <td>{b.ok ? <span className="stan stan-obowiazujacy">udany{b.kredyt ? " · 1 pytanie" : ""}</span> : <span className="stan stan-uchylony">{b.kod || "błąd"}</span>}</td>
                   <td className="tabela__data">{b.czas_ms ? `${Math.round(b.czas_ms / 1000)} s` : ""}</td>
                   <td>{b.ok ? <Link href={`/szukaj?bieg=${b.id}`}>Otwórz wynik &rarr;</Link> : <Link href={`/szukaj?q=${encodeURIComponent(b.pytanie)}`}>Ponów &rarr;</Link>}</td>
                 </tr>

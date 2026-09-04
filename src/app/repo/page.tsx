@@ -18,13 +18,13 @@ export default async function Strona() {
   const ZBIORY = [
     { ikona: Library, nazwa: "Akty prawne", liczba: liczba(STAN_BAZY.akty), href: "/repo/akty", opis: "Ustawy, rozporządzenia, akty wykonawcze — z metryką, publikatorem i stanem obowiązywania." },
     { ikona: Scale, nazwa: "Orzecznictwo", liczba: liczba(STAN_BAZY.orzeczenia), href: "/repo/orzeczenia", opis: "SN, sądy powszechne, NSA i WSA, TK, KIO, interpretacje. Filtry po sądzie, dacie, treści i sygnaturze." },
-    { ikona: BookOpen, nazwa: "Komentarze", liczba: liczba(STAN_BAZY.komentarze), href: "/repo/komentarze", opis: "Opracowania przypisane do jednostek redakcyjnych kodeksów." },
+    { ikona: BookOpen, nazwa: "Komentarze", liczba: liczba(STAN_BAZY.komentarze), href: "/repo/komentarze", opis: "Opracowania przypisane do artykułów kodeksów." },
     { ikona: GitBranch, nazwa: "Linie orzecznicze", liczba: liczba(STAN_BAZY.linie), href: "/repo/linie", opis: "Ustalone kierunki wykładni z listą orzeczeń, które je tworzą." },
     { ikona: FileWarning, nazwa: "Klauzule niedozwolone", liczba: "7 463", href: "/repo/klauzule", opis: "Rejestr klauzul z sygnaturą SOKiK, branżą i datą wpisu." },
   ];
   return (
     <section className="sekcja lx-pojemnik">
-      <NaglowekRepo sciezka={[]} tytul="Repozytorium prawa" lead={`Stan bazy na ${STAN_BAZY.data}. Przeglądanie nie zużywa kredytów.`} />
+      <NaglowekRepo sciezka={[]} tytul="Biblioteka prawa" lead={`Stan bazy na ${STAN_BAZY.data}. Przeglądanie nie zużywa limitu pytań.`} />
       <form action="/repo/orzeczenia" method="get" className="repo-szukaj" role="search">
         <label className="lx-pole__etykieta" htmlFor="repo-syg">Sygnatura albo słowa z treści orzeczenia</label>
         <div className="repo-szukaj__rzad">

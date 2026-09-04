@@ -6,8 +6,8 @@ import type { WynikSzukania } from "@/lib/silnik";
 import { OKRES_PROBNY_DNI } from "@/data/cennik";
 
 export const metadata: Metadata = {
-  title: "Przykładowe biegi wyszukiwarki",
-  description: "Prawdziwe wyniki wyszukiwarki Danaco LEX: pytanie zwykłym zdaniem, odpowiedź z kotwicami, ślad kwerendy, przepisy i orzeczenia — bez konta.",
+  title: "Przykładowe odpowiedzi wyszukiwarki",
+  description: "Prawdziwe wyniki wyszukiwarki Danaco LEX: pytanie zwykłym zdaniem, odpowiedź z źródłami, lista sprawdzonych zapytań, przepisy i orzeczenia — bez konta.",
   alternates: { canonical: "https://danaco-lex.pl/przyklady" },
 };
 
@@ -17,11 +17,11 @@ const BIEGI = PRZYKLADY as unknown as Bieg[];
 export default function Strona() {
   return (
     <>
-      <HeroPodstrony nadtytul="Wyszukiwarka · przykłady" tytul="Prawdziwe biegi," wyrozniony="nie makiety" lead={<>Poniżej wyniki wykonane w bazie kontem testowym {BIEGI[0]?.wynik._meta?.wykonano ? `w dniu ${BIEGI[0].wynik._meta.wykonano.slice(0, 10)}` : ""}. Nic nie zostało dopisane ani poprawione: to, co widzisz, to dokładnie to, co dostaje użytkownik — łącznie ze śladem kwerendy i zdaniami, które mają kotwicę.</>} dzialania={[{ href: "/rejestracja", nazwa: <>Wypróbuj {OKRES_PROBNY_DNI} dni &rarr;</>, glowne: true }, { href: "/jak-to-dziala", nazwa: "Jak to działa" }]} />
+      <HeroPodstrony nadtytul="Wyszukiwarka · przykłady" tytul="Prawdziwe odpowiedzi," wyrozniony="nie makiety" lead={<>Poniżej wyniki wykonane w bazie kontem testowym {BIEGI[0]?.wynik._meta?.wykonano ? `w dniu ${BIEGI[0].wynik._meta.wykonano.slice(0, 10)}` : ""}. Nic nie zostało dopisane ani poprawione: to, co widzisz, to dokładnie to, co dostaje użytkownik — łącznie ze listą sprawdzonych zapytań i zdaniami, które mają źródło.</>} dzialania={[{ href: "/rejestracja", nazwa: <>Wypróbuj {OKRES_PROBNY_DNI} dni &rarr;</>, glowne: true }, { href: "/jak-to-dziala", nazwa: "Jak to działa" }]} />
       {BIEGI.map((b, i) => (
         <section key={i} className={`sekcja ${i % 2 ? "sekcja--tlo" : ""}`}>
           <div className="lx-pojemnik">
-            <p className="sekcja__nad">Bieg {i + 1} · {b.wynik.zapytania.length} zapytań · {b.czas_ms ? `${Math.round(b.czas_ms / 1000)} s` : ""}</p>
+            <p className="sekcja__nad">Odpowiedź {i + 1} · {b.wynik.zapytania.length} zapytań · {b.czas_ms ? `${Math.round(b.czas_ms / 1000)} s` : ""}</p>
             <h2 className="sekcja__tytul">„{b.pytanie}”</h2>
             <div className="lx-powloka dokument">
               <div className="dokument__tresc">
@@ -29,7 +29,7 @@ export default function Strona() {
                 {b.wynik.odpowiedz.filter((z) => z.kotwica).map((z, j) => (
                   <p key={j} className="dokument__zdanie">{z.zdanie}<span className="kotwica">{z.kotwica}</span></p>
                 ))}
-                <p className="lx-etykieta dokument__etykieta">Ślad kwerendy</p>
+                <p className="lx-etykieta dokument__etykieta">Co sprawdziliśmy</p>
                 <ul className="lista-czysta dokument__slad">
                   {b.wynik.zapytania.map((q, j) => <li key={j}><span className="mono">{q.narzedzie}</span> „{q.fraza}” <span className="dokument__trafien">{q.trafien} trafień</span></li>)}
                 </ul>
@@ -50,9 +50,9 @@ export default function Strona() {
         <p className="sekcja__nad">Czytaj krytycznie</p>
         <h2 className="sekcja__tytul">Co te przykłady pokazują, a czego nie</h2>
         <div className="siatka siatka--3">
-          <div className="lx-karta repo__karta"><h3 className="repo__nazwa">Pokazują</h3><p className="repo__opis">Jak wyszukiwarka układa zapytania, ile trafień daje każde i jak wygląda odpowiedź, w której każde zdanie ma kotwicę.</p></div>
+          <div className="lx-karta repo__karta"><h3 className="repo__nazwa">Pokazują</h3><p className="repo__opis">Jak wyszukiwarka układa zapytania, ile trafień daje każde i jak wygląda odpowiedź, w której każde zdanie ma źródło.</p></div>
           <div className="lx-karta repo__karta"><h3 className="repo__nazwa">Nie pokazują</h3><p className="repo__opis">Twojej sprawy. Ten sam bieg powtórzony innego dnia może dać inny dobór fraz i inne orzeczenia; baza rośnie codziennie.</p></div>
-          <div className="lx-karta repo__karta"><h3 className="repo__nazwa">Zawsze sprawdź</h3><p className="repo__opis">Brzmienie przepisu w publikatorze i uzasadnienie orzeczenia w <Link href="/repo">repozytorium</Link>. Serwis nie udziela porady prawnej.</p></div>
+          <div className="lx-karta repo__karta"><h3 className="repo__nazwa">Zawsze sprawdź</h3><p className="repo__opis">Brzmienie przepisu w publikatorze i uzasadnienie orzeczenia w <Link href="/repo">biblioteka</Link>. Serwis nie udziela porady prawnej.</p></div>
         </div>
       </section>
     </>
