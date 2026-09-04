@@ -19,17 +19,6 @@ function nazwaNarzedzia(n: string): string {
   return "baza";
 }
 
-/** Nazwy narzędzi silnika są wewnętrzne — czytelnik widzi, co zrobiono, nie jak to się nazywa w kodzie. */
-function nazwaNarzedzia(n: string): string {
-  const t = (n || "").toLowerCase();
-  if (t.includes("artykul")) return "przepisy";
-  if (t.includes("orzecz")) return "orzecznictwo";
-  if (t.includes("pakiet") || t.includes("szukaj")) return "orzeczenia i przepisy";
-  if (t.includes("komentarz")) return "komentarze";
-  if (t.includes("lini")) return "linie orzecznicze";
-  return "baza";
-}
-
 /**
  * Makieta wyniku jako dokument — odpowiednik „Analizy prawnej" z e-kancelarii,
  * ale z prawdziwych biegów wyszukiwarki (te same trzy, co na /przyklady).
