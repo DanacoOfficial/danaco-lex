@@ -94,13 +94,17 @@
 
 /* Zdjecie w hero podstrony: wezsze i ciszej niz na stronie glownej — tu
    pierwszenstwo ma tresc oferty, fotografia tylko domyka prawa polowe. */
-.hero__zdjecie--podstrona {
-  width: 54%; opacity: .82;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 52%, black 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, black 52%, black 100%);
-}
+/* Podstrony: ta sama obrobka co strona glowna i e-kancelaria — zdjecie na calej
+   szerokosci pod gradientem ciemnej zieleni (95 % → 85 % → 60 %), bez maski. */
+.hero__zdjecie--podstrona { width: 100%; opacity: 1; object-position: center; -webkit-mask-image: none; mask-image: none; }
+.hero--dokument.hero--zdjecie::before { background: linear-gradient(90deg,
+  color-mix(in srgb, var(--color-bg-hero) 95%, transparent) 0%,
+  color-mix(in srgb, var(--color-bg-hero) 85%, transparent) 50%,
+  color-mix(in srgb, var(--color-bg-hero) 60%, transparent) 100%); }
 @media (max-width: 900px) {
-  .hero__zdjecie--podstrona { width: 100%; opacity: .38; }
+  .hero__zdjecie--podstrona { width: 100%; opacity: 1; object-position: 70% center; }
+  .hero--dokument.hero--zdjecie::before { background: linear-gradient(180deg,
+    color-mix(in srgb, var(--color-bg-hero) 85%, transparent) 0%, color-mix(in srgb, var(--color-bg-hero) 92%, transparent) 100%); }
 }
 .repo__karta--waska { max-width: 62ch; margin-top: 1.5rem; }
 
