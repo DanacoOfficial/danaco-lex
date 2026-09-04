@@ -3,7 +3,7 @@ import { STAN_BAZY } from "@/data/baza";
 import { KODEKSY_STRONY } from "@/data/kodeksy-strony";
 import { ZAGADNIENIA } from "@/data/zagadnienia";
 import { SLOWNIK } from "@/data/slownik";
-import { slugPojecia } from "./slownik/[pojecie]/page";
+import { slugHasla } from "./slownik/[pojecie]/page";
 
 const BAZA = "https://danaco-lex.pl";
 
@@ -80,6 +80,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const sady = ["sn", "sa", "so", "sr", "nsa", "wsa", "tk", "kio", "interpretacje"].map((s) => ({
     url: `${BAZA}/orzecznictwo/przeglad/${s}`, lastModified: ZMIANA, changeFrequency: "monthly" as const, priority: 0.7,
   }));
-  const slownik = SLOWNIK.map((h) => ({ url: `${BAZA}/slownik/${slugPojecia(h.termin)}`, lastModified: ZMIANA, changeFrequency: "monthly" as const, priority: 0.5 }));
+  const slownik = SLOWNIK.map((h) => ({ url: `${BAZA}/slownik/${slugHasla(h)}`, lastModified: ZMIANA, changeFrequency: "monthly" as const, priority: 0.5 }));
   return [...stale, ...kodeksy, ...zagadnienia, ...sady, ...slownik];
 }

@@ -119,7 +119,7 @@ export default function Strona() {
           <ShieldAlert size={20} strokeWidth={1.75} aria-hidden="true" className="repo__ikona" />
           <p className="repo__opis">
             Nie rozstrzyga sprawy, nie udziela porady prawnej i nie zastępuje adwokata ani
-            radcy prawnego. Nie twierdzi też niczego o prawie bez wskazania jednostki
+            radcy prawnego. Nie twierdzi też niczego o prawie bez wskazania artykułu
             redakcyjnej — jeśli baza czegoś nie potwierdza, mówi wprost, że nie znalazła.
           </p>
           <Link href="/granice" className="cennik__odsylacz">Granice systemu &rarr;</Link>

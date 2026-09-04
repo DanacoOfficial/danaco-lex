@@ -1,10 +1,11 @@
 /** Słownik pojęć potrzebnych, żeby zrozumieć wynik wyszukiwania. */
-export type Haslo = { termin: string; opis: string; grupa: string };
+export type Haslo = { termin: string; opis: string; grupa: string; slug?: string };
 
 export const SLOWNIK: Haslo[] = [
   {
     grupa: "Wynik wyszukiwania",
-    termin: "Kotwica",
+    termin: "Źródło przy zdaniu",
+    slug: "kotwica",
     opis:
       "Oznaczenie artykułu albo sygnatury, z której wynika dane zdanie odpowiedzi. " +
       "Zdanie bez źródła nie jest w tym serwisie pokazywane.",
@@ -12,6 +13,7 @@ export const SLOWNIK: Haslo[] = [
   {
     grupa: "Wynik wyszukiwania",
     termin: "Lista sprawdzonych zapytań",
+    slug: "slad-kwerendy",
     opis:
       "Jawna lista zapytań, które wyszukiwarka wykonała w Twoim imieniu, wraz z liczbą trafień. " +
       "Pozwala ocenić, czego nie sprawdzono.",
@@ -31,6 +33,7 @@ export const SLOWNIK: Haslo[] = [
   {
     grupa: "Baza",
     termin: "Artykuł (jednostka redakcyjna)",
+    slug: "jednostka-redakcyjna",
     opis:
       "Najmniejsza wyodrębniona część aktu prawnego: artykuł, paragraf, ustęp, punkt. " +
       "Do niej, a nie do aktu jako całości, przypięte są komentarze i orzecznictwo.",

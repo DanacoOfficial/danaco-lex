@@ -27,7 +27,7 @@ export default function Strona() {
         { id: "p8", nazwa: "§ 8. Zmiany regulaminu" },
         { id: "p9", nazwa: "§ 9. Konto i okres bezpłatny" },
         { id: "p10", nazwa: "§ 10. Pakiet Pro i płatności" },
-        { id: "p11", nazwa: "§ 11. Kredyty wyszukiwania i pobrania PDF" },
+        { id: "p11", nazwa: "§ 11. Limit pytań i pobrań PDF" },
         { id: "p12", nazwa: "§ 12. Odstąpienie od umowy i rezygnacja" },
       ]}
     >
@@ -199,7 +199,7 @@ export default function Strona() {
         <li>
           Pakiet Pro to odpłatna usługa subskrypcyjna w cenie <strong>299 zł brutto miesięcznie</strong>
           (cena zawiera podatek VAT w obowiązującej stawce), obejmująca repozytorium bez
-          ograniczeń oraz wyszukiwarkę z miesięcznym przydziałem 200 kredytów.
+          ograniczeń oraz wyszukiwarkę z limitem 200 pytań miesięcznie.
         </li>
         <li>
           Umowa o pakiet Pro zawierana jest na czas nieokreślony z miesięcznym okresem
@@ -225,9 +225,9 @@ export default function Strona() {
       <h2 id="p11">§ 11. Limit pytań i pobrań PDF</h2>
       <ol>
         <li>
-          Jeden kredyt to jeden udany bieg wyszukiwarki (zapytanie zwykłym zdaniem).
-          Kredyt jest odejmowany wyłącznie po dostarczeniu wyniku; błąd usługi albo
-          przekroczenie czasu nie zużywają kredytu. Przeglądanie repozytorium nie zużywa kredytów.
+          Jedno pytanie z limitu to jedno udane wyszukiwanie (pytanie zadane zwykłym zdaniem).
+          Pytanie jest odliczane od limitu wyłącznie po dostarczeniu odpowiedzi; błąd usługi albo
+          przekroczenie czasu nie zużywają limitu. Przeglądanie biblioteki nie zużywa limitu pytań.
         </li>
         <li>Pytania są przypisane do okresu rozliczeniowego, nie przechodzą na kolejny okres i nie podlegają przeliczeniu na pieniądze.</li>
         <li>
