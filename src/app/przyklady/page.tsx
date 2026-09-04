@@ -53,7 +53,7 @@ export default function Strona() {
         <div className="siatka siatka--3">
           <div className="lx-karta repo__karta"><h3 className="repo__nazwa">Pokazują</h3><p className="repo__opis">Jak wyszukiwarka układa zapytania, ile trafień daje każde i jak wygląda odpowiedź, w której każde zdanie ma źródło.</p></div>
           <div className="lx-karta repo__karta"><h3 className="repo__nazwa">Nie pokazują</h3><p className="repo__opis">Twojej sprawy. To samo pytanie zadane innego dnia może dać inny dobór fraz i inne orzeczenia; baza rośnie codziennie.</p></div>
-          <div className="lx-karta repo__karta"><h3 className="repo__nazwa">Zawsze sprawdź</h3><p className="repo__opis">Brzmienie przepisu w publikatorze i uzasadnienie orzeczenia w <Link href="/repo">biblioteka</Link>. Serwis nie udziela porady prawnej.</p></div>
+          <div className="lx-karta repo__karta"><h3 className="repo__nazwa">Zawsze sprawdź</h3><p className="repo__opis">Brzmienie przepisu w publikatorze i uzasadnienie orzeczenia w <Link href="/repo">bibliotece</Link>. Serwis nie udziela porady prawnej.</p></div>
         </div>
       </section>
     </>
