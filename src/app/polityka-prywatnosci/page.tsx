@@ -55,6 +55,32 @@ export default function Strona() {
               </td>
             </tr>
             <tr>
+              <td>Adres poczty konta</td>
+              <td>od Ciebie</td>
+              <td>
+                Identyfikuje konto i służy do wysyłki jednorazowych odsyłaczy logowania oraz
+                powiadomień o okresie bezpłatnym, płatnościach i kredytach. Przechowywany
+                do usunięcia konta.
+              </td>
+            </tr>
+            <tr>
+              <td>Historia wyszukiwań i zapisane materiały</td>
+              <td>z Twojego korzystania</td>
+              <td>
+                Treść pytań, wyniki biegów i zapisane akty lub orzeczenia — na Twoim koncie,
+                do wglądu w panelu. Usuwane wraz z kontem (pytania są wtedy anonimizowane).
+              </td>
+            </tr>
+            <tr>
+              <td>Dane płatności</td>
+              <td>od operatora płatności</td>
+              <td>
+                Identyfikator płatności, kwota, data i faktura. Dane karty pozostają u operatora
+                płatności; Serwis ich nie przechowuje. Dane faktur przechowujemy przez okres
+                wymagany przepisami podatkowymi.
+              </td>
+            </tr>
+            <tr>
               <td>Adres IP</td>
               <td>połączenie</td>
               <td>
@@ -109,7 +135,9 @@ export default function Strona() {
 
       <h2 id="okres">Okres przechowywania</h2>
       <ul>
-        <li>Treść zapytania — na czas jego wykonania; nie budujemy historii wyszukiwań.</li>
+        <li>Treść zapytania i wynik — na koncie użytkownika do czasu usunięcia konta; po usunięciu treść jest anonimizowana, a liczniki pozostają bez powiązania z osobą.</li>
+        <li>Adres poczty, sesje i zapisane materiały — do usunięcia konta.</li>
+        <li>Dokumenty księgowe — przez okres wymagany przepisami (5 lat od końca roku podatkowego).</li>
         <li>Dzienniki serwera z adresem IP — do 30 dni.</li>
         <li>Korespondencja mailowa — przez czas potrzebny do rozpatrzenia sprawy.</li>
       </ul>

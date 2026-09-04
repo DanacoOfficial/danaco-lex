@@ -1,0 +1,121 @@
+/* Strona glowna v2 — wzorce sekcji e-kancelaria.app na klasach pakietu. Barwy z tokenow. */
+.hero--glowna .hero__pojemnik { justify-content: center; }
+.hero__tresc--glowna { max-width: 44rem; margin: 0; }
+.hero__marka { margin: 0 0 .5rem; font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; color: var(--color-brand-400); letter-spacing: -.01em; }
+.hero__marka em { font-style: normal; color: var(--color-brand-gold); }
+.hero__tytul--glowny { font-size: clamp(2.5rem, 5.6vw, 4.5rem); line-height: 1.02; }
+.hero__cena { margin: 1.25rem 0 0; font-size: .9375rem; color: var(--color-text-light-secondary); }
+.hero__cena strong { color: var(--color-brand-gold); font-weight: 700; }
+
+.sekcja__nad--kreska { display: flex; align-items: center; gap: .75rem; }
+.sekcja__nad--kreska::before { content: ""; width: 2.5rem; height: 1px; background: var(--color-brand-gold); }
+.sekcja__tytul--duzy { font-size: clamp(2.25rem, 4.6vw, 3.5rem); line-height: 1.05; max-width: 22ch; }
+.zloty { font-style: normal; color: var(--color-brand-gold-dark); }
+
+/* Trzy kroki z duzym numerem — trzeci wyrozniony zlotem. */
+.kroki { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); margin-top: 2.25rem; }
+.krok { position: relative; overflow: hidden; padding: 1.75rem 1.5rem 1.5rem; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-modal); background: var(--color-bg-surface); display: flex; flex-direction: column; gap: .5rem; min-height: 15rem; transition: transform var(--duration-normal) var(--easing-default), box-shadow var(--duration-normal) var(--easing-default); }
+.krok:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.krok--wyrozniony { background: color-mix(in srgb, var(--color-brand-gold) 22%, var(--color-bg-surface)); border-color: color-mix(in srgb, var(--color-brand-gold) 45%, transparent); }
+.krok__numer { position: absolute; right: .75rem; top: .25rem; font-family: var(--font-display); font-size: 7rem; font-weight: 700; line-height: 1; color: color-mix(in srgb, var(--color-text-primary) 6%, transparent); pointer-events: none; }
+.krok--wyrozniony .krok__numer { color: color-mix(in srgb, var(--color-brand-gold-darker) 16%, transparent); }
+.krok__znak { position: absolute; right: 1rem; top: .75rem; font-size: .5625rem; font-weight: 700; letter-spacing: .06em; color: var(--color-text-muted); opacity: .5; }
+.krok__ikona, .cecha__ikona, .dla-kogo__ikona, .zag__ikona { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; border-radius: .625rem; background: var(--color-bg-brand-subtle); color: var(--color-brand-primary); flex: none; }
+.krok--wyrozniony .krok__ikona { background: color-mix(in srgb, var(--color-brand-gold) 30%, transparent); color: var(--color-brand-gold-darker); }
+.krok__tytul { font-size: 1.25rem; margin-top: .5rem; }
+.krok__tresc { margin: 0; font-size: .9375rem; line-height: 1.55; color: var(--color-text-secondary); }
+.krok__czas { margin-top: auto; align-self: flex-end; display: inline-flex; align-items: center; gap: .3rem; font-size: .75rem; font-weight: 600; padding: .25rem .625rem; border-radius: 999px; background: var(--color-bg-surface-2); color: var(--color-text-muted); }
+.krok--wyrozniony .krok__czas { background: color-mix(in srgb, var(--color-brand-gold) 30%, transparent); color: var(--color-brand-gold-darker); }
+
+/* Podglad wyniku jako dokument */
+.podglad { display: grid; gap: 3rem; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); align-items: start; }
+@media (max-width: 1000px) { .podglad { grid-template-columns: 1fr; } }
+.cechy { display: grid; gap: 1rem; margin: 0 0 1.5rem; }
+.cecha { display: grid; grid-template-columns: 2.25rem 1fr; gap: .875rem; }
+.cecha__tytul { font-family: var(--font-ui); font-size: 1rem; margin: 0 0 .2rem; }
+.cecha__tresc { margin: 0; font-size: .9rem; line-height: 1.55; color: var(--color-text-secondary); }
+.podglad__zastrzezenie { padding: .875rem 1rem; font-size: .8125rem; font-style: italic; color: var(--color-text-muted); background: var(--color-bg-surface-2); }
+.podglad__dokument { position: sticky; top: 6rem; }
+.dokument { box-shadow: var(--shadow-xl, 0 30px 60px -30px rgba(0,0,0,.25)); background: var(--color-bg-surface); }
+.dokument__tresc { padding: 1.25rem 1.5rem; display: grid; gap: .625rem; }
+.dokument__zdanie { margin: 0; font-size: .9375rem; line-height: 1.6; color: var(--color-text-primary); }
+.dokument__etykieta { margin-top: .75rem; }
+.dokument__slad { display: grid; gap: .3rem; font-size: .8125rem; color: var(--color-text-secondary); }
+.dokument__slad .mono { font-family: var(--font-legal); font-size: .75rem; color: var(--color-brand-primary); margin-right: .375rem; }
+.dokument__trafien { font-family: var(--font-legal); font-size: .7rem; color: var(--color-text-muted); margin-left: .375rem; }
+.dokument__zrodla { display: grid; gap: .625rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); margin-top: .5rem; }
+.dokument__zrodlo { display: grid; gap: .2rem; padding: .75rem .875rem; border: 1px solid var(--color-border-subtle); border-left: 2px solid var(--color-brand-gold); border-radius: .625rem; font-size: .8125rem; color: var(--color-text-secondary); }
+.dokument__zrodlo .mono { font-family: var(--font-legal); color: var(--color-brand-primary); font-size: .875rem; }
+.dokument__dalej { display: flex; flex-wrap: wrap; gap: .5rem; }
+.dokument__dalej span { font-size: .8125rem; padding: .375rem .75rem; border-radius: 999px; border: 1px solid var(--color-border-default); color: var(--color-text-secondary); background: var(--color-bg-surface-2); }
+.dokument__stopka { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem 1.5rem; background: var(--color-bg-hero); color: var(--color-text-light-muted); font-size: .75rem; }
+.dokument__stopka .mono { font-family: var(--font-legal); }
+
+/* Ciemny pas z wyszukiwarka */
+.pas-szukania { background: var(--color-bg-hero); color: var(--color-text-light); padding-block: clamp(3rem, 6vw, 5rem); position: relative; overflow: hidden; }
+.pas-szukania::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(70% 90% at 50% 0%, color-mix(in srgb, var(--color-brand-400) 22%, transparent), transparent 60%); }
+.pas-szukania__tresc { position: relative; text-align: center; display: grid; justify-items: center; gap: .5rem; }
+.pas-szukania__nad { color: var(--color-brand-gold); }
+.pas-szukania__tytul { font-size: clamp(1.75rem, 3.4vw, 2.5rem); color: var(--color-text-light); }
+.pas-szukania__lead { margin: 0 0 1.5rem; max-width: 46rem; color: var(--color-text-light-secondary); }
+
+/* Dla kogo / wiarygodnosc — tekst po lewej, siatka po prawej */
+.dla-kogo { display: grid; gap: 2.5rem; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); align-items: start; }
+@media (max-width: 1000px) { .dla-kogo { grid-template-columns: 1fr; } }
+.dla-kogo__lista { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.dla-kogo__poz { display: grid; grid-template-columns: 2.25rem 1fr; gap: .875rem; padding: 1.25rem; }
+.dla-kogo__poz .karta__tytul { font-size: 1rem; margin-bottom: .25rem; }
+.liczby { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin: 1.5rem 0 0; }
+.liczby div { padding: .875rem .75rem; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-card); background: var(--color-bg-surface); text-align: center; }
+.liczby dt { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--color-brand-primary); line-height: 1.1; }
+.liczby dd { margin: .25rem 0 0; font-size: .75rem; color: var(--color-text-muted); }
+
+/* Siatka zagadnien z numeracja */
+.zagadnienia-siatka { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.zag { position: relative; overflow: hidden; display: grid; gap: .5rem; padding: 1.5rem 1.25rem 1.25rem; min-height: 9.5rem; }
+.zag__numer { position: absolute; right: .5rem; bottom: -.75rem; font-family: var(--font-display); font-size: 5rem; font-weight: 700; line-height: 1; color: color-mix(in srgb, var(--color-text-primary) 5%, transparent); pointer-events: none; }
+.zag .karta__tytul { font-size: 1.0625rem; margin: .25rem 0 0; }
+
+/* Porownanie cennika */
+.porownanie { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; }
+@media (max-width: 1100px) { .porownanie { grid-template-columns: 1fr 1fr; } .porownanie__tekst { grid-column: 1 / -1; } }
+@media (max-width: 700px) { .porownanie { grid-template-columns: 1fr; } }
+.porownanie__argumenty { display: grid; gap: .625rem; margin-top: 1.25rem; font-size: .9375rem; color: var(--color-text-secondary); }
+.porownanie__argumenty li { display: flex; gap: .5rem; align-items: center; }
+.porownanie__argumenty svg { color: var(--color-brand-primary); }
+.porownanie__karta { position: relative; padding: 1.75rem; }
+.porownanie__karta--reczne { background: var(--color-bg-surface-2); }
+.porownanie__karta--pro { border-color: var(--color-brand-gold); box-shadow: var(--shadow-lg); }
+.porownanie__odznaka { position: absolute; top: -.75rem; right: 1.25rem; padding: .25rem .75rem; border-radius: 999px; background: var(--color-brand-gold); color: var(--color-brand-900); font-size: .6875rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.porownanie__nazwa { margin: 0 0 .5rem; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--color-brand-gold-dark); }
+.porownanie__cena { margin: 0; font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; line-height: 1; }
+.porownanie__opis { margin: .5rem 0 1.25rem; font-size: .875rem; color: var(--color-text-secondary); }
+.porownanie__lista { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; gap: .5rem; font-size: .9rem; color: var(--color-text-secondary); }
+.porownanie__lista li { display: flex; gap: .5rem; align-items: flex-start; }
+.porownanie__lista svg { color: var(--color-brand-primary); margin-top: .25rem; flex: none; }
+.porownanie__lista--minus svg { color: var(--color-text-muted); }
+
+.faq-skrot--szeroki { max-width: none; }
+.cta-koncowe { text-align: center; display: grid; justify-items: center; gap: .75rem; }
+.cta-koncowe__tytul { font-size: clamp(2rem, 4.2vw, 3.25rem); max-width: 24ch; }
+.cta-koncowe__tytul em { font-style: normal; color: var(--color-brand-gold-dark); }
+.cta-koncowe__lead { margin: 0; max-width: 40rem; color: var(--color-text-secondary); }
+.cta-koncowe__cta { justify-content: center; margin-top: .5rem; }
+.cta-koncowe__chipy { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; margin: .25rem 0 0; font-size: .8125rem; color: var(--color-text-muted); }
+.cta-koncowe__chipy span { display: inline-flex; align-items: center; gap: .3rem; }
+.cta-koncowe__chipy svg { color: var(--color-brand-primary); }
+.cta-pas--waski { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; padding: 1.5rem 2rem; margin-bottom: -1rem; }
+.cta-pas__nad { margin: 0 0 .25rem; font-weight: 700; color: var(--color-text-light); }
+.cta-pas--waski .cta-pas__tresc-lewa { margin: 0; font-size: .9rem; }
+
+.pole-glowne { width: 100%; max-width: 46rem; }
+.pole-glowne__forma { display: flex; gap: .5rem; align-items: center; background: var(--color-bg-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-card); padding: .5rem .5rem .5rem 1.125rem; box-shadow: var(--shadow-lg); }
+.pole-glowne__lupa { color: var(--color-text-muted); flex: none; }
+.przeskocz-etykieta { position: absolute; left: -9999px; }
+.pole-glowne__wejscie { flex: 1; min-width: 0; border: none; outline: none; background: transparent; font-size: 1.0625rem; font-family: var(--font-ui); color: var(--color-text-primary); padding: .75rem 0; }
+.pole-glowne__przycisk { flex: none; }
+.pole-glowne__przyklady { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+.pas-szukania .pole-glowne__przyklady button, .pas-szukania .pole-glowne__przyklady a { color: var(--color-text-light-secondary); border-color: var(--color-border-light); background: color-mix(in srgb, var(--color-text-light) 6%, transparent); }
+.pole-glowne__przyklad { font-size: .8125rem; color: var(--color-text-secondary); background: var(--color-bg-surface); border: 1px solid var(--color-border-default); border-radius: 999px; padding: .375rem .875rem; cursor: pointer; font-family: var(--font-ui); }
+.pas-szukania .pole-glowne__przyklad { color: var(--color-text-light-secondary); border-color: var(--color-border-light); background: color-mix(in srgb, var(--color-text-light) 8%, transparent); }
+.pas-szukania .pole-glowne__przyklad:hover { color: var(--color-text-light); border-color: var(--color-brand-gold); }

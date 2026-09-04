@@ -35,10 +35,17 @@ export default async function Strona() {
             ))}
           </ul>
           {d.stan === "pro" ? (
+            <>
             <p className="cennik__drobne">
               Opłacony okres do {dataPl(d.okres_do)}.{" "}
               {d.anulowana_na_koniec ? "Subskrypcja jest wyłączona i nie odnowi się." : "Odnawia się automatycznie; wyłączenie działa do końca opłaconego okresu."}
             </p>
+            {!d.anulowana_na_koniec && (
+              <form action="/api/platnosci/anuluj" method="post">
+                <button type="submit" className="lx-btn lx-btn--obrys">Wyłącz subskrypcję z końcem okresu</button>
+              </form>
+            )}
+            </>
           ) : platnosciWlaczone ? (
             <form action="/api/platnosci/zamow" method="post">
               <button type="submit" className="btn-hero btn-hero--glowny cennik__akcja">Zapłać {PRO.cena} i włącz {PRO.nazwa} &rarr;</button>

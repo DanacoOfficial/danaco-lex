@@ -25,6 +25,10 @@ export default function Strona() {
         { id: "p6", nazwa: "§ 6. Prawa do treści" },
         { id: "p7", nazwa: "§ 7. Reklamacje i zgłoszenia" },
         { id: "p8", nazwa: "§ 8. Zmiany regulaminu" },
+        { id: "p9", nazwa: "§ 9. Konto i okres bezpłatny" },
+        { id: "p10", nazwa: "§ 10. Pakiet Pro i płatności" },
+        { id: "p11", nazwa: "§ 11. Kredyty wyszukiwania i pobrania PDF" },
+        { id: "p12", nazwa: "§ 12. Odstąpienie od umowy i rezygnacja" },
       ]}
     >
       <h2 id="p1">§ 1. Postanowienia ogólne</h2>
@@ -34,8 +38,9 @@ export default function Strona() {
           (dalej: „Usługodawca") w ramach systemu Danaco Core CRS.
         </li>
         <li>
-          Regulamin określa zasady nieodpłatnego udostępniania bazy źródeł prawa polskiego
-          wraz z wyszukiwarką.
+          Regulamin określa zasady udostępniania bazy źródeł prawa polskiego (repozytorium)
+          wraz z wyszukiwarką: po rejestracji, przez okres bezpłatny, a następnie w ramach
+          odpłatnego pakietu Pro (§ 9–12).
         </li>
         <li>
           Korzystanie z Serwisu jest równoznaczne z zapoznaniem się z Regulaminem
@@ -75,7 +80,11 @@ export default function Strona() {
 
       <h2 id="p3">§ 3. Zakres i sposób korzystania</h2>
       <ol>
-        <li>Korzystanie z Serwisu jest nieodpłatne.</li>
+        <li>
+          Strony tematyczne, słownik, metodyka i dokumenty Serwisu są dostępne nieodpłatnie
+          i bez konta. Repozytorium i wyszukiwarka wymagają konta (§ 9) i — po okresie
+          bezpłatnym — pakietu Pro (§ 10).
+        </li>
         <li>
           Użytkownik zobowiązuje się korzystać z Serwisu zgodnie z prawem i Regulaminem,
           w szczególności nie podejmować działań zakłócających jego działanie.
@@ -157,6 +166,98 @@ export default function Strona() {
         <li>
           Usługodawca rozpatruje zgłoszenia w terminie 30 dni od otrzymania kompletnej
           informacji.
+        </li>
+      </ol>
+
+
+      <h2 id="p9">§ 9. Konto i okres bezpłatny</h2>
+      <ol>
+        <li>
+          Konto zakłada się przez podanie adresu poczty elektronicznej i potwierdzenie go
+          jednorazowym odsyłaczem z listu. Serwis nie używa haseł; każde logowanie odbywa
+          się takim odsyłaczem.
+        </li>
+        <li>
+          Od chwili potwierdzenia adresu Użytkownik ma 7 dni bezpłatnego dostępu do
+          repozytorium i wyszukiwarki, z limitem 20 kredytów wyszukiwania i 5 pobrań PDF
+          na dobę (dokument w tym okresie nosi znak wodny). Nie wymagamy karty ani innego
+          instrumentu płatniczego.
+        </li>
+        <li>
+          Po upływie 7 dni konto pozostaje aktywne, a dostęp do repozytorium i wyszukiwarki
+          wymaga pakietu Pro. Zapisane materiały i historia wyszukiwań pozostają na koncie.
+        </li>
+        <li>
+          Użytkownik może w każdej chwili usunąć konto w panelu. Usunięcie jest nieodwracalne;
+          zasady przetwarzania danych po usunięciu opisuje <Link href="/polityka-prywatnosci">polityka prywatności</Link>.
+        </li>
+        <li>Jedna osoba może posiadać jedno konto. Konto jest niezbywalne i nie może być współdzielone.</li>
+      </ol>
+
+      <h2 id="p10">§ 10. Pakiet Pro i płatności</h2>
+      <ol>
+        <li>
+          Pakiet Pro to odpłatna usługa subskrypcyjna w cenie <strong>299 zł brutto miesięcznie</strong>
+          (cena zawiera podatek VAT w obowiązującej stawce), obejmująca repozytorium bez
+          ograniczeń oraz wyszukiwarkę z miesięcznym przydziałem 200 kredytów.
+        </li>
+        <li>
+          Umowa o pakiet Pro zawierana jest na czas nieokreślony z miesięcznym okresem
+          rozliczeniowym. Opłata pobierana jest z góry za każdy okres i odnawia się
+          automatycznie, dopóki Użytkownik nie wyłączy subskrypcji w panelu.
+        </li>
+        <li>
+          Płatności obsługuje operator płatności (karta, BLIK, przelew online). Usługodawca
+          nie przechowuje danych karty. Do każdej płatności wystawiana jest faktura dostępna
+          w panelu; Użytkownik będący przedsiębiorcą podaje NIP przy zakupie.
+        </li>
+        <li>
+          Wyłączenie subskrypcji nie wymaga okresu wypowiedzenia: pakiet działa do końca
+          opłaconego okresu, po czym kolejna opłata nie jest pobierana.
+        </li>
+        <li>
+          Jeżeli operator płatności nie zdoła pobrać opłaty za kolejny okres, Usługodawca
+          ponawia próbę przez 7 dni, a następnie ogranicza dostęp do zakresu konta bez pakietu.
+        </li>
+        <li>Zmiana ceny pakietu jest ogłaszana co najmniej 30 dni wcześniej i obowiązuje od następnego okresu rozliczeniowego.</li>
+      </ol>
+
+      <h2 id="p11">§ 11. Kredyty wyszukiwania i pobrania PDF</h2>
+      <ol>
+        <li>
+          Jeden kredyt to jeden udany bieg wyszukiwarki (zapytanie zwykłym zdaniem).
+          Kredyt jest odejmowany wyłącznie po dostarczeniu wyniku; błąd usługi albo
+          przekroczenie czasu nie zużywają kredytu. Przeglądanie repozytorium nie zużywa kredytów.
+        </li>
+        <li>Kredyty są przypisane do okresu rozliczeniowego, nie przechodzą na kolejny okres i nie podlegają przeliczeniu na pieniądze.</li>
+        <li>
+          Pobranie orzeczenia jako pliku PDF nie zużywa kredytu, ale podlega limitowi dobowemu
+          (30 dokumentów i 6 pakietów w pakiecie Pro). Limity chronią bazę przed masowym
+          zrzutem i mogą być korygowane z zachowaniem § 8.
+        </li>
+        <li>Zabronione jest zautomatyzowane wywoływanie wyszukiwarki lub pobrań poza interfejsem Serwisu i API.</li>
+      </ol>
+
+      <h2 id="p12">§ 12. Odstąpienie od umowy i rezygnacja</h2>
+      <ol>
+        <li>
+          Konsument oraz osoba fizyczna zawierająca umowę bezpośrednio związaną z jej
+          działalnością gospodarczą, gdy z treści umowy wynika, że nie ma ona dla niej
+          charakteru zawodowego, może odstąpić od umowy o pakiet Pro w terminie 14 dni od
+          jej zawarcia bez podania przyczyny, składając oświadczenie na adres
+          support@danaco-core.pl albo z panelu.
+        </li>
+        <li>
+          Pakiet Pro jest usługą cyfrową świadczoną od chwili zakupu. Rozpoczęcie
+          korzystania przed upływem terminu odstąpienia odbywa się na wyraźne żądanie
+          Użytkownika; w razie odstąpienia zwrot jest pomniejszany proporcjonalnie o zakres
+          usługi wykonanej do chwili odstąpienia.
+        </li>
+        <li>Rezygnacja z subskrypcji po upływie terminu odstąpienia następuje przez jej wyłączenie w panelu (§ 10 ust. 4).</li>
+        <li>
+          Reklamacje dotyczące płatności i dostępu rozpatrujemy na zasadach § 7 w terminie
+          14 dni. Konsument może skorzystać z pozasądowych sposobów rozpatrywania reklamacji,
+          w tym z platformy ODR Komisji Europejskiej.
         </li>
       </ol>
 

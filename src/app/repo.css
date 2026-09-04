@@ -68,3 +68,13 @@
   .lx-lista__wiersz.repo-wiersz .lx-lista__meta { text-align: left; }
   .repo-klauzula, .repo-teza { overflow-wrap: anywhere; }
 }
+
+/* Pakiet PDF: kolumna pol wyboru obok listy orzeczen, pasek z przyciskiem nad lista. */
+.pakiet-uklad { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0 .5rem; align-items: start; }
+.pakiet { display: contents; }
+.pakiet__pasek { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; justify-content: space-between; margin-bottom: .75rem; font-size: .875rem; color: var(--color-text-secondary); }
+.pakiet__przycisk--wyl { opacity: .5; pointer-events: none; }
+.pakiet__pola { display: grid; gap: 0; }
+.pakiet__pole { display: flex; align-items: center; justify-content: center; height: 3.25rem; border-bottom: 1px solid transparent; }
+.pakiet__pole input { accent-color: var(--color-brand-primary); width: 1rem; height: 1rem; }
+@media (max-width: 600px) { .pakiet-uklad { grid-template-columns: 1.5rem minmax(0, 1fr); } }
