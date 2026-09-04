@@ -1,0 +1,118 @@
+/* Wzorce sekcji strony glownej i podstron — rytm e-kancelaria.app na klasach
+   pakietu. Barwy wylacznie z tokenow (DL-CSS-01); zero stylow inline w widoku. */
+
+.lista-czysta { list-style: none; margin: 0; padding: 0; }
+.siatka--gora { margin-top: 2rem; }
+.sekcja__wiecej { margin: 1.5rem 0 0; }
+.sekcja__wiecej a { font-weight: 600; }
+.sekcja__cta { margin-top: 1.5rem; }
+
+/* Karta zbioru: liczba, nazwa, opis. */
+.karta__liczba {
+  margin: 0 0 .25rem; font-family: var(--font-display); font-size: 1.875rem;
+  font-weight: 700; line-height: 1; color: var(--color-brand-primary);
+}
+.karta__tytul { font-size: 1.0625rem; margin: 0 0 .5rem; }
+.karta__tytul--krok { font-size: 1.125rem; }
+.karta__tresc { margin: 0; }
+.karta__etykieta { margin-bottom: .4rem; }
+
+/* Dwa produkty — odpowiednik „Co dostajesz" z e-kancelarii. */
+.produkty {
+  display: grid; gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+.produkt { padding: 2rem; }
+.produkt__ikona { color: var(--color-brand-gold-dark); margin-bottom: 1rem; }
+.produkt__nad {
+  margin: 0 0 .5rem; font-size: .75rem; font-weight: 700; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--color-brand-gold-dark);
+}
+.produkt__tytul { font-size: 1.625rem; margin: 0 0 .75rem; }
+.produkt__tresc { margin: 0 0 1.25rem; color: var(--color-text-secondary); line-height: 1.6; }
+.produkt__lista { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; gap: .5rem; }
+.produkt__poz {
+  display: grid; grid-template-columns: 1.125rem 1fr; gap: .625rem;
+  font-size: .9375rem; line-height: 1.5; color: var(--color-text-secondary);
+}
+.produkt__poz svg { color: var(--color-brand-primary); margin-top: .2rem; }
+.produkt__akcje { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: auto; }
+
+/* Cennik w skrocie — karta pakietu obok argumentu. */
+.cennik-skrot {
+  display: grid; gap: 2.5rem; align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+}
+.cennik-skrot__karta { padding: 2rem; border-color: var(--color-brand-gold); }
+.cennik-skrot__argument { display: grid; gap: 1rem; }
+.cennik-skrot__punkt {
+  display: grid; grid-template-columns: 2.25rem 1fr; gap: .875rem; align-items: start;
+}
+.cennik-skrot__punkt-ikona {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.25rem; height: 2.25rem; border-radius: 999px;
+  background: var(--color-bg-brand-subtle); color: var(--color-brand-primary);
+}
+.cennik-skrot__punkt h3 { font-family: var(--font-ui); font-size: 1.0625rem; margin: 0 0 .25rem; }
+.cennik-skrot__punkt p { margin: 0; font-size: .9375rem; line-height: 1.55; color: var(--color-text-secondary); }
+@media (max-width: 900px) { .cennik-skrot { grid-template-columns: 1fr; } }
+
+/* Pytania — rozwijane, bez skryptu. */
+.faq-skrot { display: grid; gap: .75rem; max-width: 52rem; }
+.faq-skrot details {
+  border: 1px solid var(--color-border-subtle); border-radius: var(--radius-card);
+  background: var(--color-bg-surface);
+}
+.faq-skrot details[open] { border-color: var(--color-brand-gold); }
+.faq-skrot summary {
+  cursor: pointer; padding: 1rem 1.25rem; font-weight: 600; list-style: none;
+  display: flex; justify-content: space-between; gap: 1rem; color: var(--color-text-primary);
+}
+.faq-skrot summary::-webkit-details-marker { display: none; }
+.faq-skrot summary::after { content: "+"; color: var(--color-brand-gold-dark); font-weight: 700; flex: none; }
+.faq-skrot details[open] summary::after { content: "\2212"; }
+.faq-skrot__odp {
+  padding: 0 1.25rem 1.125rem; margin: 0; font-size: .9375rem; line-height: 1.65;
+  color: var(--color-text-secondary);
+}
+
+/* Cytat w pasie zamykajacym. */
+.cta-pas__ikona { color: var(--color-brand-gold); margin-bottom: 1rem; }
+.cta-pas__tytul-lewy {
+  margin: 0 0 1rem; max-width: 24ch; font-size: clamp(1.5rem, 3vw, 2rem);
+  color: var(--color-text-light);
+}
+.cta-pas__tytul-lewy em { font-style: normal; color: var(--color-brand-gold); }
+.cta-pas__tresc-lewa { margin: 0 0 1.5rem; max-width: 60ch; color: var(--color-text-light-secondary); }
+
+/* Stopka — klasy zamiast stylow inline. */
+.stopka__znak { margin-bottom: .875rem; }
+.stopka__opis { margin: 0 0 .875rem; max-width: 26ch; font-size: .875rem; color: var(--color-text-light-secondary); }
+.stopka__liczby { margin: 0; font-size: .8125rem; color: var(--color-text-light-muted); }
+.stopka__dol p { margin: 0; }
+.stopka__zastrzezenie { max-width: 60ch; }
+
+/* Zdjecie w hero podstrony: wezsze i ciszej niz na stronie glownej — tu
+   pierwszenstwo ma tresc oferty, fotografia tylko domyka prawa polowe. */
+.hero__zdjecie--podstrona {
+  width: 54%; opacity: .82;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 52%, black 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, black 52%, black 100%);
+}
+@media (max-width: 900px) {
+  .hero__zdjecie--podstrona { width: 100%; opacity: .38; }
+}
+.repo__karta--waska { max-width: 62ch; margin-top: 1.5rem; }
+
+/* Przycisk obrysowy na jasnym tle: wariant hero ma jasny tekst i na sekcji
+   jasnej znika. Jedna barwa dzialania glownego (zloto) zostaje bez zmian. */
+.sekcja .btn-hero--obrys, .produkt .btn-hero--obrys {
+  color: var(--color-text-primary);
+  border-color: color-mix(in srgb, var(--color-text-primary) 28%, transparent);
+}
+.sekcja .btn-hero--obrys:hover, .produkt .btn-hero--obrys:hover {
+  color: var(--color-text-primary); border-color: var(--color-text-primary);
+  background: var(--apla-ciemna-1);
+}
+.sekcja .cta-pas .btn-hero--obrys { color: var(--color-text-light); border-color: color-mix(in srgb, var(--color-text-light) 34%, transparent); }
+.sekcja .cta-pas .btn-hero--obrys:hover { color: var(--color-text-light); border-color: var(--color-text-light); background: var(--apla-biel-2); }

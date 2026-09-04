@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import HeroPodstrony from "@/components/layout/HeroPodstrony";
 import { Check, X } from "lucide-react";
 import { PRO, DOSTEP, OKRES_PROBNY_DNI } from "@/data/cennik";
 import { STAN_BAZY, liczba } from "@/data/baza";
@@ -23,29 +24,18 @@ const CO_JEST_OTWARTE = [
 export default function Strona() {
   return (
     <>
-      <section className="hero hero--dokument">
-        <div className="hero__pojemnik lx-pojemnik lx-pojemnik--szeroki">
-          <div className="hero__tresc">
-            <p className="hero__nad">Cennik</p>
-            <h1 className="hero__tytul">
-              Jeden pakiet.<br />Bez <em>widełek</em>
-            </h1>
-            <p className="hero__lead">
-              Repozytorium polskiego prawa i wyszukiwarka, która układa zapytania za Ciebie.
+      <HeroPodstrony
+        nadtytul="Cennik"
+        tytul="Jeden pakiet."
+        wyrozniony="Bez widełek"
+        lead={<>Repozytorium polskiego prawa i wyszukiwarka, która układa zapytania za Ciebie.
               {" "}{DOSTEP.krotko}. Jednorazowej opłaty aktywacyjnej nie ma, umowy na czas
-              określony nie ma.
-            </p>
-            <div className="hero__cta">
-              <Link href="/rejestracja" className="btn-hero btn-hero--glowny">
-                Wypróbuj {OKRES_PROBNY_DNI} dni &rarr;
-              </Link>
-              <Link href="/wyszukiwarka" className="btn-hero btn-hero--obrys">
-                Zobacz, jak działa wyszukiwarka
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+              określony nie ma.</>}
+        dzialania={[
+          { href: "/rejestracja", nazwa: <>Wypróbuj {OKRES_PROBNY_DNI} dni &rarr;</>, glowne: true },
+          { href: "/wyszukiwarka", nazwa: <>Zobacz, jak działa wyszukiwarka</>, glowne: false },
+        ]}
+      />
 
       <section className="sekcja lx-pojemnik" id="pakiet">
         <p className="sekcja__nad">Pakiet</p>

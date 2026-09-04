@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import HeroPodstrony from "@/components/layout/HeroPodstrony";
 import { PenLine, SearchCode, Database, Quote, Route, ShieldAlert } from "lucide-react";
 import { STAN_BAZY, liczba } from "@/data/baza";
 import { DOSTEP } from "@/data/cennik";
@@ -51,29 +52,18 @@ const KROKI = [
 export default function Strona() {
   return (
     <>
-      <section className="hero hero--dokument">
-        <div className="hero__pojemnik lx-pojemnik lx-pojemnik--szeroki">
-          <div className="hero__tresc">
-            <p className="hero__nad">Produkt · wyszukiwarka</p>
-            <h1 className="hero__tytul">
-              Pracę wyszukiwawczą<br />robi <em>system</em>
-            </h1>
-            <p className="hero__lead">
-              Różnica wobec zwykłej wyszukiwarki jest jedna: nie Ty układasz zapytania.
+      <HeroPodstrony
+        nadtytul="Produkt · wyszukiwarka"
+        tytul="Pracę wyszukiwawczą"
+        wyrozniony="robi system"
+        lead={<>Różnica wobec zwykłej wyszukiwarki jest jedna: nie Ty układasz zapytania.
               Opisujesz, czego potrzebujesz, a resztę — dobór fraz, przejście po wynikach
-              i zwięzłe omówienie ze wskazaniem źródeł — wykonuje system.
-            </p>
-            <div className="hero__cta">
-              <Link href="/szukaj" className="btn-hero btn-hero--glowny">
-                Otwórz wyszukiwarkę &rarr;
-              </Link>
-              <Link href="/przewodniki" className="btn-hero btn-hero--obrys">
-                Jak pytać, żeby znaleźć
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+              i zwięzłe omówienie ze wskazaniem źródeł — wykonuje system.</>}
+        dzialania={[
+          { href: "/szukaj", nazwa: <>Otwórz wyszukiwarkę &rarr;</>, glowne: true },
+          { href: "/przewodniki", nazwa: <>Jak pytać, żeby znaleźć</>, glowne: false },
+        ]}
+      />
 
       <section className="sekcja lx-pojemnik">
         <p className="sekcja__nad">Zasada działania</p>
@@ -82,7 +72,7 @@ export default function Strona() {
           Jedno pytanie to zwykle od czterech do siedmiu zapytań w bazie liczącej{" "}
           {liczba(STAN_BAZY.orzeczenia)} orzeczeń.
         </p>
-        <div className="siatka siatka--4" style={{ marginTop: "2rem" }}>
+        <div className="siatka siatka--4 siatka--gora">
           {KROKI.map((k) => (
             <div key={k.nr} className="lx-karta repo__karta">
               <k.ikona size={20} strokeWidth={1.75} aria-hidden="true" className="repo__ikona" />
@@ -98,7 +88,7 @@ export default function Strona() {
         <div className="lx-pojemnik">
           <p className="sekcja__nad">Czego nie zobaczysz w innych wyszukiwarkach</p>
           <h2 className="sekcja__tytul">Kotwica i ślad kwerendy</h2>
-          <div className="siatka siatka--2" style={{ marginTop: "1.75rem" }}>
+          <div className="siatka siatka--2 siatka--gora">
             <div className="lx-karta repo__karta">
               <Quote size={20} strokeWidth={1.75} aria-hidden="true" className="repo__ikona" />
               <h3 className="repo__nazwa">Kotwica przy każdym zdaniu</h3>
@@ -125,7 +115,7 @@ export default function Strona() {
       <section className="sekcja lx-pojemnik">
         <p className="sekcja__nad">Granice</p>
         <h2 className="sekcja__tytul">Czego wyszukiwarka nie robi</h2>
-        <div className="lx-karta repo__karta" style={{ maxWidth: "62ch", marginTop: "1.5rem" }}>
+        <div className="lx-karta repo__karta repo__karta--waska">
           <ShieldAlert size={20} strokeWidth={1.75} aria-hidden="true" className="repo__ikona" />
           <p className="repo__opis">
             Nie rozstrzyga sprawy, nie udziela porady prawnej i nie zastępuje adwokata ani
@@ -141,7 +131,7 @@ export default function Strona() {
           <p className="sekcja__nad">Dostęp</p>
           <h2 className="sekcja__tytul">Jak zacząć</h2>
           <p className="sekcja__lead">{DOSTEP.probny}</p>
-          <div className="hero__cta" style={{ marginTop: "1.5rem" }}>
+          <div className="hero__cta sekcja__cta">
             <Link href="/cennik" className="btn-hero btn-hero--glowny">Zobacz cennik &rarr;</Link>
             <Link href="/repozytorium" className="btn-hero btn-hero--obrys">
               Drugi produkt: repozytorium

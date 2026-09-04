@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import HeroPodstrony from "@/components/layout/HeroPodstrony";
 import { Library, Scale, BookOpen, GitBranch, FileWarning, Link2 } from "lucide-react";
 import { STAN_BAZY, liczba } from "@/data/baza";
 import { DOSTEP } from "@/data/cennik";
@@ -79,29 +80,18 @@ const ZBIORY_REPO = [
 export default function Strona() {
   return (
     <>
-      <section className="hero hero--dokument">
-        <div className="hero__pojemnik lx-pojemnik lx-pojemnik--szeroki">
-          <div className="hero__tresc">
-            <p className="hero__nad">Produkt · repozytorium</p>
-            <h1 className="hero__tytul">
-              Całe prawo<br />w <em>jednym miejscu</em>
-            </h1>
-            <p className="hero__lead">
-              Akty prawne, orzecznictwo, komentarze i linie orzecznicze bez przeskakiwania
+      <HeroPodstrony
+        nadtytul="Produkt · repozytorium"
+        tytul="Całe prawo"
+        wyrozniony="w jednym miejscu"
+        lead={<>Akty prawne, orzecznictwo, komentarze i linie orzecznicze bez przeskakiwania
               między portalami. Każdy rekord z metryką: skąd pochodzi, od kiedy obowiązuje
-              i co się z nim wiąże.
-            </p>
-            <div className="hero__cta">
-              <Link href="/przepisy" className="btn-hero btn-hero--glowny">
-                Wejdź w przepisy &rarr;
-              </Link>
-              <Link href="/o-bazie" className="btn-hero btn-hero--obrys">
-                Pełny skład bazy
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+              i co się z nim wiąże.</>}
+        dzialania={[
+          { href: "/przepisy", nazwa: <>Wejdź w przepisy &rarr;</>, glowne: true },
+          { href: "/o-bazie", nazwa: <>Pełny skład bazy</>, glowne: false },
+        ]}
+      />
 
       <section className="sekcja lx-pojemnik">
         <p className="sekcja__nad">Zbiory</p>
@@ -109,7 +99,7 @@ export default function Strona() {
         <p className="sekcja__lead">
           Liczby ze stanu bazy na {STAN_BAZY.data}. To pomiar, nie zapowiedź.
         </p>
-        <div className="siatka siatka--3" style={{ marginTop: "2rem" }}>
+        <div className="siatka siatka--3 siatka--gora">
           {ZBIORY_REPO.map((z) => (
             <div key={z.nazwa} className="lx-karta repo__karta">
               <z.ikona size={20} strokeWidth={1.75} aria-hidden="true" className="repo__ikona" />
@@ -133,7 +123,7 @@ export default function Strona() {
             dotyczą — stąd pytanie, na które trudno odpowiedzieć ręcznie:
             <strong> co sądy mówiły o tym artykule</strong>.
           </p>
-          <div className="siatka siatka--3" style={{ marginTop: "1.75rem" }}>
+          <div className="siatka siatka--3 siatka--gora">
             <div className="lx-karta repo__karta">
               <Link2 size={20} strokeWidth={1.75} aria-hidden="true" className="repo__ikona" />
               <h3 className="repo__nazwa">Orzeczenie &rarr; przepis</h3>
@@ -166,7 +156,7 @@ export default function Strona() {
         <p className="sekcja__nad">Dostęp</p>
         <h2 className="sekcja__tytul">Jak wejść do repozytorium</h2>
         <p className="sekcja__lead">{DOSTEP.probny} {DOSTEP.poProbnym}</p>
-        <div className="hero__cta" style={{ marginTop: "1.5rem" }}>
+        <div className="hero__cta sekcja__cta">
           <Link href="/cennik" className="btn-hero btn-hero--glowny">Zobacz cennik &rarr;</Link>
           <Link href="/wyszukiwarka" className="btn-hero btn-hero--obrys">
             Drugi produkt: wyszukiwarka
