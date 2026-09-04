@@ -146,7 +146,7 @@ export default function Strona() {
       </p>
       <ul>
         <li>
-          <strong>Wszystkie frazy podobne do siebie</strong> — wyszukiwarka utknął w jednym ujęciu.
+          <strong>Wszystkie frazy podobne do siebie</strong> — wyszukiwarka utknąła w jednym ujęciu.
           Zadaj pytanie innymi słowami albo z innego punktu widzenia.
         </li>
         <li>

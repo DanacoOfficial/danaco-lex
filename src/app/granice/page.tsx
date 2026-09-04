@@ -71,7 +71,7 @@ export default function Strona() {
       <p>
         Konstrukcja serwisu ogranicza szkodę, ale jej nie usuwa: wyszukiwarka nie ma prawa podać
         sygnatury ani przepisu spoza wyniku narzędzia, a zdanie bez wskazania źródła jest
-        odrzucane przez widok. Mimo to <strong>streszczenie tezy zawsze sprawdzaj
+        pomijane. Mimo to <strong>streszczenie tezy zawsze sprawdzaj
         w oryginale</strong> — od tego jest pełny tekst orzeczenia.
       </p>
 

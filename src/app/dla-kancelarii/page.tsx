@@ -35,7 +35,7 @@ export default function Strona() {
         {
           tytul: "Każde zdanie ma sygnaturę albo przepis",
           tresc:
-            "Zdanie bez wskazania źródła jest odrzucane przez widok. Nie dostaniesz zgrabnego akapitu, pod którym nic nie stoi.",
+            "Zdanie bez wskazania źródła nie trafia na ekran. Nie dostaniesz zgrabnego akapitu, pod którym nic nie stoi.",
         },
         {
           tytul: "Kontrola wierności cytatu",
