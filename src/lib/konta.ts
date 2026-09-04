@@ -73,7 +73,7 @@ export const KOMUNIKAT_KONT: Record<string, string> = {
   link_wygasl: "Ten link wygasł. Poproś o nowy.",
   brak_sesji: "Sesja wygasła. Zaloguj się ponownie.",
   wygasly: "Okres bezpłatny dobiegł końca. Dalszy dostęp wymaga pakietu Pro.",
-  brak_kredytow: "Wyczerpany limit wyszukiwań w tym okresie. Repozytorium działa bez ograniczeń.",
+  brak_kredytow: "Wyczerpany limit pytań w tym okresie. Biblioteka działa bez ograniczeń.",
   aktywna_subskrypcja: "Najpierw wyłącz subskrypcję, potem usuń konto.",
   blad_uslugi: "Usługa kont napotkała błąd. Spróbuj ponownie.",
 };

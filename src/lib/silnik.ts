@@ -52,12 +52,12 @@ const LIMIT_MS = Number(process.env.LEX_SILNIK_LIMIT_MS || 240_000);
 /** Komunikaty dla użytkownika — bez surowych kodów i bez treści od silnika. */
 export const KOMUNIKAT_BLEDU: Record<string, string> = {
   limit_konta:
-    "Wszystkie konta wyszukiwarki wyczerpały tygodniowy limit. Spróbuj później — " +
+    "Wyszukiwarka jest chwilowo przeciążona. Spróbuj później — " +
     "przeglądanie przepisów i orzecznictwa działa normalnie.",
   przekroczony_czas:
     "Wyszukiwanie trwało zbyt długo i zostało przerwane. Zawęź pytanie albo spróbuj ponownie.",
-  brak_json: "Silnik zwrócił odpowiedź w nieoczekiwanej postaci. Spróbuj ponownie.",
-  zla_koperta: "Silnik zwrócił odpowiedź w nieoczekiwanej postaci. Spróbuj ponownie.",
+  brak_json: "Wyszukiwarka zwróciła odpowiedź w nieoczekiwanej postaci. Spróbuj ponownie.",
+  zla_koperta: "Wyszukiwarka zwróciła odpowiedź w nieoczekiwanej postaci. Spróbuj ponownie.",
   brak_autoryzacji: "Wyszukiwarka jest chwilowo niedostępna. Trwa odnowienie dostępu.",
   blad_cli: "Wyszukiwarka napotkała błąd. Spróbuj ponownie za chwilę.",
   blad_silnika: "Wyszukiwarka napotkała błąd. Spróbuj ponownie za chwilę.",
