@@ -34,5 +34,7 @@ export async function GET(zadanie: Request) {
     path: "/",
     maxAge: odp.sesja_dni * 24 * 3600,
   });
+  // Znacznik bez tokenu, czytelny dla skryptu nagłówka: anonimowe wejścia nie pytają usługi kont.
+  wynik.cookies.set({ name: "lex_z", value: "1", secure: true, sameSite: "lax", path: "/", maxAge: odp.sesja_dni * 24 * 3600 });
   return wynik;
 }

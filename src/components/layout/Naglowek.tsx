@@ -20,6 +20,7 @@ export default function Naglowek() {
   const [zalogowany, ustawZalogowany] = useState(false);
   useEffect(() => {
     let zywy = true;
+    if (!document.cookie.split(";").some((c) => c.trim() === "lex_z=1")) { ustawZalogowany(false); return; }
     fetch("/api/konto/sesja", { cache: "no-store" })
       .then((o) => (o.ok ? o.json() : { zalogowany: false }))
       .then((d) => { if (zywy) ustawZalogowany(!!d.zalogowany); })
