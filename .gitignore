@@ -59,3 +59,16 @@ dane/
 releases/
 dziennik/
 *.log
+
+# --- P-2 (07.09.2026, wada W-14) --------------------------------------------
+.env-*
+*.env-*
+konfiguracja.env
+konfiguracja.env.*
+*.bak-*
+*.przed-*
+*.pyc
+__pycache__/
+praca/
+wyniki/
+
