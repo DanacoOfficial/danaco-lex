@@ -1,0 +1,38 @@
+# środowiska i zależności
+.venv/
+.danaco-venv/
+node_modules/
+__pycache__/
+*.pyc
+.next/
+dist/
+build/
+
+# sekrety — nigdy do repozytorium
+.env
+.env.*
+!.env.wzor
+*.haslo
+*.klucz
+*.key
+*.pem
+*.crt
+.sekrety/
+oauth-token
+*-token
+konfiguracja.env
+
+# dane, kopie, rusztowanie
+_*/
+*.db
+*.db-*
+*.sqlite*
+*.zst
+*.tar.gz
+*.zip
+dane/
+releases/
+kopie/
+dziennik/
+logi/
+*.log

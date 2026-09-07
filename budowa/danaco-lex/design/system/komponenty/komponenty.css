@@ -1,0 +1,279 @@
+/* ============================================================
+   Danaco LEX — warstwa komponentów
+   Wszystkie wartości pochodzą z tokenów (wyjscie/tokeny.css).
+   Literał barwy w tym pliku jest błędem wykrywanym przez
+   narzedzia/kontrola.py. Warstwa wspólna oznaczona [W],
+   warstwa własna Danaco LEX oznaczona [L].
+   ============================================================ */
+
+/* ---------- podstawa [W] ---------- */
+.lx-body{
+  margin:0;
+  background:var(--color-bg-page);
+  color:var(--color-text-primary);
+  font-family:var(--font-ui);
+  font-size:15px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.lx-pojemnik{max-width:var(--container-max);margin:0 auto;padding:0 24px}
+.lx-pojemnik--szeroki{max-width:var(--container-wide)}
+.lx-pojemnik--waski{max-width:var(--container-narrow)}
+
+/* ---------- typografia [W] ---------- */
+.lx-tytul{font-family:var(--font-display);font-weight:700;line-height:1.02;
+  font-size:clamp(34px,5vw,64px);letter-spacing:-.015em;margin:0;text-wrap:balance}
+.lx-naglowek{font-family:var(--font-display);font-weight:700;font-size:clamp(24px,3vw,34px);
+  line-height:1.08;margin:0;text-wrap:balance}
+.lx-naglowek--odpowiedz{font-size:24px;line-height:1.2;max-width:var(--measure-odpowiedz)}
+.lx-etykieta{font-size:10.5px;font-weight:700;letter-spacing:.19em;text-transform:uppercase;
+  color:var(--color-brand-gold-darker);margin:0}
+.lx-etykieta--kontra{color:var(--color-brand-gold-hover)}
+.lx-tresc{font-size:15px;line-height:1.7;color:var(--color-text-secondary);max-width:var(--measure-odpowiedz)}
+.lx-dane{font-family:var(--font-legal);font-size:11.5px;color:var(--color-text-muted);
+  font-variant-numeric:tabular-nums}
+
+/* ---------- przycisk [W] ---------- */
+.lx-btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;text-decoration:none;
+  font-family:var(--font-ui);font-weight:600;font-size:15px;line-height:1.2;padding:12px 24px;
+  border-radius:var(--radius-button);
+  transition:background-color var(--duration-normal) var(--easing-default),
+             color var(--duration-normal) var(--easing-default)}
+.lx-btn:focus-visible{outline:none;box-shadow:var(--shadow-focus)}
+/* Odmiany odpowiadaja makiecie odniesienia jeden do jednego:
+   glowny = btn-primary (zloto), zielony = btn-neutral, obrys = btn-secondary,
+   cichy = btn-ghost. Nazwy sa polskie, znaczenie identyczne. */
+.lx-btn--glowny{background:var(--color-brand-gold-dark);color:var(--color-text-on-gold)}
+.lx-btn--glowny:hover{background:var(--color-brand-gold-hover)}
+.lx-btn--zielony{background:var(--color-brand-primary);color:var(--color-text-on-brand)}
+.lx-btn--zielony:hover{background:var(--color-brand-primary-hover)}
+.lx-btn--obrys{background:transparent;border:2px solid var(--color-brand-gold);
+  color:var(--color-brand-gold-darker);padding:10px 22px}
+.lx-btn--obrys:hover{background:var(--color-brand-gold-muted)}
+.lx-btn--cichy{background:transparent;color:var(--color-text-secondary)}
+.lx-btn--cichy:hover{background:var(--color-bg-surface-2)}
+
+/* ---------- karta [W] ---------- */
+.lx-karta{background:var(--color-bg-surface);border:1px solid var(--color-border-subtle);
+  border-radius:var(--radius-card);padding:20px}
+.lx-karta--uniesiona{box-shadow:var(--shadow-md);border-color:transparent}
+.lx-karta--wskazana{border-color:var(--color-brand-gold);box-shadow:var(--shadow-sm)}
+
+/* ---------- pole formularza [W] ---------- */
+.lx-pole{display:grid;gap:6px}
+.lx-pole__etykieta{font-size:12.5px;font-weight:600;color:var(--color-text-primary)}
+.lx-pole__wejscie{font-family:var(--font-legal);font-size:13px;padding:10px 12px;
+  border:1px solid var(--color-border-default);border-radius:var(--radius-input);
+  background:var(--color-bg-surface);color:var(--color-text-primary)}
+.lx-pole__wejscie:focus{outline:none;border-color:var(--color-border-focus);box-shadow:var(--shadow-focus)}
+.lx-pole__wejscie[aria-invalid="true"]{border-color:var(--color-error);box-shadow:var(--shadow-focus-error)}
+.lx-pole__podpowiedz{font-size:11.5px;color:var(--color-text-muted)}
+.lx-pole__blad{font-size:11.5px;color:var(--color-error)}
+
+/* ---------- żeton stanu prawnego [L] ---------- */
+.lx-stan{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;
+  letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:999px;
+  background:var(--color-stan-obowiazujacy-bg);color:var(--color-stan-obowiazujacy)}
+.lx-stan::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.lx-stan__data{font-family:var(--font-legal);font-weight:500;letter-spacing:0;
+  text-transform:none}
+.lx-stan__data::before{content:"· "}
+.lx-stan--uchylony{background:var(--color-stan-uchylony-bg);color:var(--color-stan-uchylony)}
+.lx-stan--przyszly{background:var(--color-stan-przyszly-bg);color:var(--color-stan-przyszly)}
+.lx-stan--archiwalny{background:var(--color-stan-archiwalny-bg);color:var(--color-stan-archiwalny)}
+.lx-stan--maly{font-size:9px;padding:3px 8px}
+
+/* ---------- kotwica źródła [L] ---------- */
+.lx-kotwica{font-family:var(--font-legal);font-size:10.5px;color:var(--color-kotwica);
+  background:var(--color-kotwica-bg);border-radius:4px;padding:1px 5px;margin-left:3px;
+  vertical-align:super;text-decoration:none;line-height:1}
+.lx-kotwica:hover{background:var(--color-kotwica);color:var(--color-text-on-brand)}
+.lx-kotwica:focus-visible{outline:none;box-shadow:var(--shadow-focus)}
+
+/* ---------- wyróżnienie trafienia [L] ---------- */
+.lx-trafienie{background:var(--color-trafienie-bg);border-bottom:2px solid var(--color-trafienie-line);
+  color:inherit;padding:0 1px}
+
+/* ---------- jednostka redakcyjna [L] ---------- */
+.lx-jednostka{max-width:var(--measure-akt);padding-left:14px;
+  border-left:2px solid transparent;margin-bottom:18px}
+.lx-jednostka__oznaczenie{font-family:var(--font-legal);font-size:11.5px;
+  color:var(--color-text-muted);display:block;margin-bottom:4px}
+.lx-jednostka__tresc{font-size:16px;line-height:1.7;color:var(--color-text-primary)}
+.lx-jednostka--wskazana{border-left-color:var(--color-brand-gold);
+  background:var(--color-jednostka-wskazana-bg)}
+.lx-jednostka--wskazana .lx-jednostka__oznaczenie{color:var(--color-brand-gold-darker)}
+.lx-jednostka--uchylona .lx-jednostka__tresc{text-decoration:line-through;color:var(--color-text-muted)}
+
+/* ---------- lista źródeł [L] ---------- */
+.lx-zrodla{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:9px;
+  max-width:var(--measure-odpowiedz)}
+.lx-zrodla__pozycja{display:grid;grid-template-columns:24px 1fr;gap:10px;
+  background:var(--color-bg-surface);border:1px solid var(--color-border-subtle);
+  border-radius:var(--radius-input);padding:12px 14px}
+.lx-zrodla__pozycja--aktywna{border-color:var(--color-brand-gold);box-shadow:var(--shadow-sm)}
+.lx-zrodla__numer{font-family:var(--font-legal);font-size:11px;color:var(--color-kotwica)}
+.lx-zrodla__tytul{font-size:13px;font-weight:700;display:block}
+.lx-zrodla__sygnatura{font-family:var(--font-legal);font-size:11px;
+  color:var(--color-text-muted);display:block;margin:2px 0 5px}
+.lx-zrodla__fragment{font-size:12.5px;color:var(--color-text-secondary);margin:0}
+
+/* ---------- wskaźnik pokrycia [L] ---------- */
+.lx-pokrycie{display:flex;align-items:center;gap:11px;font-size:12px;color:var(--color-text-muted)}
+.lx-pokrycie__slupki{display:flex;gap:4px}
+.lx-pokrycie__slupek{width:22px;height:7px;border-radius:2px;background:var(--color-border-subtle)}
+.lx-pokrycie__slupek--pelny{background:var(--color-brand-primary)}
+/* Wariant ostrzegawczy wystepuje wylacznie w stanie „brak podstawy" (DESIGN-VIEW rozdz. 12),
+   gdzie pokazuje twierdzenia bez kotwicy. W zlozonej odpowiedzi komplet jest zawsze pelny. */
+.lx-pokrycie__slupek--ostrzegawczy{background:var(--color-warning)}
+
+/* ---------- zestawienie o sterowanej gęstości [L] ---------- */
+.lx-lista{border:1px solid var(--color-border-subtle);border-radius:var(--radius-card);
+  overflow:hidden;background:var(--color-bg-surface)}
+.lx-lista__wiersz{display:grid;grid-template-columns:minmax(0,140px) minmax(0,1fr) minmax(0,112px);
+  gap:14px;align-items:center;min-height:var(--gestosc-wiersz);
+  padding:var(--gestosc-padding-y) var(--gestosc-padding-x);
+  border-bottom:1px solid var(--color-border-subtle)}
+.lx-lista__wiersz:last-child{border-bottom:0}
+.lx-lista__wiersz:hover{background:var(--color-bg-surface-2)}
+.lx-lista__sygnatura{font-family:var(--font-legal);font-size:11.5px;color:var(--color-brand-primary)}
+.lx-lista__teza{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  color:var(--color-text-primary)}
+.lx-lista__meta{font-family:var(--font-legal);font-size:11px;color:var(--color-text-muted);text-align:right}
+
+/* ---------- oś wersji i porównanie [L] ---------- */
+.lx-os{display:grid;gap:7px}
+.lx-os__wiersz{display:grid;grid-template-columns:98px 1fr;gap:10px;align-items:center;
+  font-size:11.5px;color:var(--color-text-muted)}
+.lx-os__belka{height:7px;border-radius:4px;background:var(--color-border-subtle)}
+.lx-os__wiersz--biezaca{color:var(--color-text-primary);font-weight:600}
+.lx-os__wiersz--biezaca .lx-os__belka{background:var(--color-brand-primary)}
+.lx-porownanie{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.lx-porownanie ins{background:var(--color-success-bg);text-decoration:underline;
+  text-decoration-color:var(--color-success);color:inherit}
+.lx-porownanie del{background:var(--color-error-bg);color:var(--color-text-muted)}
+
+/* ---------- powłoka aplikacji [L] ---------- */
+.lx-powloka{border:1px solid var(--color-border-default);border-radius:var(--radius-card);
+  overflow:hidden;background:var(--color-bg-surface);box-shadow:var(--shadow-md)}
+.lx-pasek{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 16px;
+  background:var(--color-bg-hero);color:var(--color-text-light)}
+.lx-pasek__znak{font-family:var(--font-display);font-weight:700;font-size:16px;white-space:nowrap}
+.lx-pasek__znak-a{color:var(--color-brand-400)}
+.lx-pasek__znak-b{color:var(--color-brand-gold)}
+.lx-omniboks{flex:1;min-width:200px;display:flex;align-items:center;gap:10px;
+  background:var(--color-bg-brand-subtle);border:1px solid var(--color-border-light);
+  border-radius:var(--radius-input);padding:9px 13px;font-size:14px;color:var(--color-text-light-secondary)}
+.lx-zeton-daty{font-family:var(--font-legal);font-size:10.5px;border-radius:999px;padding:4px 11px;
+  background:var(--color-gold-alpha-20);color:var(--color-brand-gold-hover);white-space:nowrap}
+.lx-trzy{display:grid;grid-template-columns:minmax(0,236px) minmax(0,1fr) minmax(0,300px)}
+.lx-naw{background:var(--color-bg-surface-2);border-right:1px solid var(--color-border-subtle);padding:14px 12px}
+.lx-naw__grupa{font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--color-text-muted);margin:0 0 8px 6px}
+.lx-naw__pozycja{display:block;padding:7px 9px;border-radius:8px;text-decoration:none;
+  color:var(--color-text-primary);font-size:13px}
+.lx-naw__pozycja--biezaca{background:var(--color-kotwica-bg);color:var(--color-brand-primary);font-weight:600}
+.lx-naw__pozycja--biezaca .lx-dane{color:var(--color-brand-primary)}
+.lx-glowna{padding:22px 24px;border-right:1px solid var(--color-border-subtle)}
+.lx-kontekst{background:var(--color-bg-surface-2);padding:16px 18px}
+.lx-stopka-robocza{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:8px 15px;border-top:1px solid var(--color-border-subtle);
+  background:var(--color-bg-surface);font-family:var(--font-legal);font-size:10.5px;
+  color:var(--color-text-muted)}
+
+/* ---------- zastrzeżenie [L] ---------- */
+.lx-zastrzezenie{border-left:3px solid var(--color-brand-gold);padding:2px 0 2px 14px;
+  max-width:var(--measure-odpowiedz);font-size:13px;line-height:1.65;color:var(--color-text-secondary)}
+.lx-zastrzezenie strong{color:var(--color-text-primary);font-weight:700}
+
+/* ---------- stany [W] ---------- */
+.lx-szkielet{display:grid;gap:8px}
+.lx-szkielet__linia{height:12px;border-radius:4px;
+  background:linear-gradient(90deg,var(--color-border-subtle),var(--color-bg-surface-2),var(--color-border-subtle));
+  background-size:200% 100%;animation:lx-fala 1.4s linear infinite}
+.lx-szkielet__linia:nth-child(2){width:88%}
+.lx-szkielet__linia:nth-child(3){width:62%}
+@keyframes lx-fala{0%{background-position:100% 0}100%{background-position:-100% 0}}
+@media (prefers-reduced-motion:reduce){.lx-szkielet__linia{animation:none}}
+
+/* ---------- łamanie [W] ----------
+   Szerokości poniżej są jedynym miejscem w systemie, gdzie wartość tokenu
+   występuje jako literał: CSS nie przyjmuje var() w zapytaniu medialnym.
+   Źródłem pozostaje uklad/przelom-* w tokeny.json, a zgodności pilnuje
+   narzedzia/kontrola-przelomow.py. Zmiana liczby tutaj bez zmiany tokenu
+   zatrzymuje bramkę. */
+
+/* 1200 px — przełom czytnika: kolumna kontekstu (stan prawny, oś wersji)
+   schodzi pod treść. Miara wiersza aktu ma pierwszeństwo przed obecnością
+   panelu bocznego: poniżej tej szerokości trzy kolumny zwężają środkową
+   poniżej 62 znaków, co łamie czytelność odpowiedzi. */
+@media (max-width:1200px){
+  .lx-trzy{grid-template-columns:minmax(0,236px) minmax(0,1fr)}
+  .lx-kontekst{grid-column:1 / -1;border-top:1px solid var(--color-border-subtle)}
+}
+
+/* 900 px — przełom układu: jedna kolumna. Nawigacja i kontekst przestają być
+   kolumnami; w produkcie wchodzą jako szuflada i arkusz wysuwany od dołu. */
+@media (max-width:900px){
+  .lx-trzy{grid-template-columns:1fr}
+  .lx-naw,.lx-glowna{border-right:0;border-bottom:1px solid var(--color-border-subtle)}
+}
+
+/* 600 px — przełom telefonu: gęstsze marginesy treści, pasek na niższą wysokość. */
+@media (max-width:600px){
+  .lx-glowna{padding:16px 14px}
+  .lx-kontekst{padding:14px}
+  .lx-naw{padding:12px 10px}
+}
+
+/* ---------- znak marki [R] ----------
+   Wariant podstawowy: rama z monogramem, bez kafla. Barwa ramy i pierwszej
+   litery zalezy od podloza i jest ustawiana przez pojemnik, nie przez znak.
+   Pozostale litery dziedzicza barwe tekstu (currentColor). */
+.lx-znak{display:inline-flex;align-items:center;gap:10px;
+  --lx-rama:var(--color-znak-rama-na-jasnym);
+  color:var(--color-brand-700)}
+.lx-znak--na-ciemnym{--lx-rama:var(--color-znak-rama-na-ciemnym);color:var(--color-text-light)}
+.lx-znak__sygnet{flex:none;display:block;color:inherit}
+.lx-znak__rama{fill:none;stroke:var(--lx-rama);stroke-width:2.2;stroke-linejoin:round}
+.lx-znak__inicjal{fill:var(--lx-rama)}
+.lx-znak__reszta{fill:currentColor}
+.lx-znak__napis{font-family:var(--font-display);font-weight:700;font-size:19px;white-space:nowrap}
+.lx-znak__spolka{color:var(--color-brand-700)}
+.lx-znak--na-ciemnym .lx-znak__spolka{color:var(--color-brand-400)}
+.lx-znak__produkt{color:var(--lx-rama)}
+/* Kafel wylacznie tam, gdzie nosnik maskuje narozniki (ikona, awatar). */
+.lx-znak--kafel .lx-znak__sygnet{background:var(--color-brand-900);border-radius:21.9%;
+  color:var(--color-text-light);--lx-rama:var(--color-znak-rama-na-ciemnym)}
+
+/* ---------- naglowek aktu [L] ---------- */
+.lx-akt-naglowek{display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+  padding-bottom:10px;border-bottom:1px solid var(--color-border-subtle);margin-bottom:14px}
+.lx-akt-naglowek__tytul{font-family:var(--font-display);font-weight:700;font-size:18px}
+.lx-akt-naglowek__sygnatura{font-family:var(--font-legal);font-size:11px;color:var(--color-text-muted)}
+
+/* ---------- przelacznik zakresu [L] ----------
+   Wzorzec uzywa selektora typu (.przelacznik button); tutaj opcja ma klase,
+   zgodnie ze standardem DL-CSS-01 pkt 4. Wyglad pozostaje identyczny. */
+.lx-przelacznik{display:inline-flex;border:1px solid var(--color-border-default);
+  border-radius:999px;overflow:hidden;background:var(--color-bg-surface)}
+.lx-przelacznik__opcja{border:0;background:transparent;font-family:var(--font-ui);
+  font-size:12px;font-weight:600;padding:6px 14px;cursor:pointer;color:var(--color-text-muted)}
+.lx-przelacznik__opcja[aria-pressed="true"]{background:var(--color-brand-primary);
+  color:var(--color-text-on-brand)}
+.lx-przelacznik__opcja:focus-visible{outline:none;
+  box-shadow:inset 0 0 0 2px var(--color-brand-primary)}
+
+/* ---------- wiersz pytania i pasek dzialan [L] ---------- */
+.lx-pytanie{font-size:12.5px;color:var(--color-text-muted);margin:0 0 6px}
+.lx-pytanie strong{color:var(--color-text-primary);font-weight:600}
+.lx-dzialania{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+
+/* ---------- ikona [R] ----------
+   Zestaw jest arkuszem symboli (znak/ikony/sprite.svg).
+   Ikona dziedziczy barwe tekstu i nigdy nie zastepuje etykiety. */
+.lx-ikona{width:var(--lx-ikona-bok,24px);height:var(--lx-ikona-bok,24px);flex:none;
+  fill:none;stroke:currentColor;stroke-width:var(--lx-ikona-kreska,1.6);
+  stroke-linecap:round;stroke-linejoin:round}
+.lx-ikona--mala{--lx-ikona-bok:18px}
+.lx-ikona--duza{--lx-ikona-bok:32px}

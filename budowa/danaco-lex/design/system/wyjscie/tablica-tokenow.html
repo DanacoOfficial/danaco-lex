@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tablica tokenów Danaco LEX</title>
+<link rel="stylesheet" href="tokeny.css">
+<style>
+body{margin:0;background:var(--color-bg-page);color:var(--color-text-primary);
+  font-family:var(--font-ui);font-size:14px;line-height:1.6}
+main{max-width:1080px;margin:0 auto;padding:48px 24px 80px}
+h1{font-family:var(--font-display);font-weight:700;font-size:38px;margin:0 0 6px}
+h2{font-family:var(--font-display);font-weight:700;font-size:24px;margin:40px 0 12px}
+p.meta{font-family:var(--font-legal);font-size:12px;color:var(--color-text-muted);margin:0}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--color-border-subtle);vertical-align:middle}
+th{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-muted)}
+code{font-family:var(--font-legal);font-size:11.5px}
+.num{font-variant-numeric:tabular-nums;font-family:var(--font-legal);font-size:12px}
+.ok{color:var(--color-success);font-weight:600}
+.zle{color:var(--color-error);font-weight:700}
+.probka{display:inline-block;padding:4px 12px;border-radius:6px;font-family:var(--font-display);font-weight:700}
+.przewin{overflow-x:auto}
+</style></head><body><main>
+<h1>Tablica tokenów Danaco LEX</h1>
+<p class="meta">Plik wygenerowany z zrodlo/tokeny.json przez narzedzia/generuj.py. Nie edytowac recznie. · wersja 2.0.0 · 151 tokenów</p>
+<h2>Kontrast dopuszczonych par</h2>
+<div class="przewin"><table>
+<tr><th>Treść</th><th>Tło</th><th>Próbka</th><th>Kontrast</th><th>Próg</th><th>Werdykt</th></tr>
+<tr><td><code>text-light</code></td><td><code>brand-900</code></td><td><span class="probka" style="background:#0C1F14;color:#f3f1eb">Aa</span></td><td class="num">15.22 : 1</td><td class="num">4.5</td><td class="ok">spełnia</td></tr>
+<tr><td><code>brand-700</code></td><td><code>bg-surface</code></td><td><span class="probka" style="background:#FFFFFF;color:#1A4D2E">Aa</span></td><td class="num">9.79 : 1</td><td class="num">4.5</td><td class="ok">spełnia</td></tr>
+<tr><td><code>brand-700</code></td><td><code>bg-page</code></td><td><span class="probka" style="background:#F3F1EB;color:#1A4D2E">Aa</span></td><td class="num">8.67 : 1</td><td class="num">4.5</td><td class="ok">spełnia</td></tr>
+<tr><td><code>brand-400</code></td><td><code>brand-900</code></td><td><span class="probka" style="background:#0C1F14;color:#4FA87D">Aa</span></td><td class="num">5.92 : 1</td><td class="num">4.5</td><td class="ok">spełnia</td></tr>
+<tr><td><code>brand-gold</code></td><td><code>brand-900</code></td><td><span class="probka" style="background:#0C1F14;color:#AE8A38">Aa</span></td><td class="num">5.31 : 1</td><td class="num">3.0</td><td class="ok">spełnia</td></tr>
+<tr><td><code>brand-gold</code></td><td><code>bg-surface</code></td><td><span class="probka" style="background:#FFFFFF;color:#AE8A38">Aa</span></td><td class="num">3.23 : 1</td><td class="num">3.0</td><td class="ok">spełnia</td></tr>
+<tr><td><code>brand-gold</code></td><td><code>bg-page</code></td><td><span class="probka" style="background:#F3F1EB;color:#AE8A38">Aa</span></td><td class="num">2.86 : 1</td><td class="num">3.0</td><td class="zle">ZABRONIONE</td></tr>
+<tr><td><code>text-primary</code></td><td><code>bg-page</code></td><td><span class="probka" style="background:#F3F1EB;color:#0C1F14">Aa</span></td><td class="num">15.22 : 1</td><td class="num">4.5</td><td class="ok">spełnia</td></tr>
+<tr><td><code>text-secondary</code></td><td><code>bg-page</code></td><td><span class="probka" style="background:#F3F1EB;color:#4A5C52">Aa</span></td><td class="num">6.32 : 1</td><td class="num">4.5</td><td class="ok">spełnia</td></tr>
+<tr><td><code>text-muted</code></td><td><code>bg-surface</code></td><td><span class="probka" style="background:#FFFFFF;color:#5F7168">Aa</span></td><td class="num">5.19 : 1</td><td class="num">4.5</td><td class="ok">spełnia</td></tr>
+<tr><td><code>stan-uchylony</code></td><td><code>bg-surface</code></td><td><span class="probka" style="background:#FFFFFF;color:#A82F22">Aa</span></td><td class="num">6.79 : 1</td><td class="num">4.5</td><td class="ok">spełnia</td></tr>
+<tr><td><code>stan-przyszly</code></td><td><code>bg-page</code></td><td><span class="probka" style="background:#F3F1EB;color:#6E5724">Aa</span></td><td class="num">6.09 : 1</td><td class="num">4.5</td><td class="ok">spełnia</td></tr>
+<tr><td><code>znak-rama-na-jasnym</code></td><td><code>bg-page</code></td><td><span class="probka" style="background:#F3F1EB;color:#8C6F2D">Aa</span></td><td class="num">4.20 : 1</td><td class="num">3.0</td><td class="ok">spełnia</td></tr>
+<tr><td><code>znak-rama-na-jasnym</code></td><td><code>bg-surface</code></td><td><span class="probka" style="background:#FFFFFF;color:#8C6F2D">Aa</span></td><td class="num">4.74 : 1</td><td class="num">3.0</td><td class="ok">spełnia</td></tr>
+<tr><td><code>znak-rama-na-ciemnym</code></td><td><code>brand-900</code></td><td><span class="probka" style="background:#0C1F14;color:#AE8A38">Aa</span></td><td class="num">5.31 : 1</td><td class="num">3.0</td><td class="ok">spełnia</td></tr>
+</table></div>
+<h2>Kontrast na tłach półprzezroczystych</h2>
+<p class="meta">Plakietka wygląda tak samo na bieli i na kremie — kontrast jest inny. Wartość tła to barwa po złożeniu.</p>
+<div class="przewin"><table>
+<tr><th>Treść</th><th>Tło złożone</th><th>Próbka</th><th>Kontrast</th><th>Próg</th><th>Werdykt</th></tr>
+<tr><td><code>kotwica</code></td><td><code>kotwica-bg na bg-surface</code></td><td><span class="probka" style="background:#EAF0ED;color:#2D6B48">Aa</span></td><td class="num">5.50 : 1</td><td class="num">4.5</td><td class="ok">spełnia</td></tr>
+<tr><td><code>kotwica</code></td><td><code>kotwica-bg na bg-page</code></td><td><span class="probka" style="background:#DFE4DB;color:#2D6B48">Aa</span></td><td class="num">4.91 : 1</td><td class="num">4.5</td><td class="ok">spełnia</td></tr>
+<tr><td><code>stan-obowiazujacy</code></td><td><code>stan-obowiazujacy-bg na bg-surface</code></td><td><span class="probka" style="background:#EAF0ED;color:#2D6B48">Aa</span></td><td class="num">5.50 : 1</td><td class="num">4.5</td><td class="ok">spełnia</td></tr>
+<tr><td><code>stan-obowiazujacy</code></td><td><code>stan-obowiazujacy-bg na bg-page</code></td><td><span class="probka" style="background:#DFE4DB;color:#2D6B48">Aa</span></td><td class="num">4.91 : 1</td><td class="num">4.5</td><td class="ok">spełnia</td></tr>
+<tr><td><code>stan-uchylony</code></td><td><code>stan-uchylony-bg na bg-surface</code></td><td><span class="probka" style="background:#F9EBEA;color:#A82F22">Aa</span></td><td class="num">5.85 : 1</td><td class="num">4.5</td><td class="ok">spełnia</td></tr>
+<tr><td><code>stan-uchylony</code></td><td><code>stan-uchylony-bg na bg-page</code></td><td><span class="probka" style="background:#EEDFD8;color:#A82F22">Aa</span></td><td class="num">5.23 : 1</td><td class="num">4.5</td><td class="ok">spełnia</td></tr>
+<tr><td><code>stan-przyszly</code></td><td><code>stan-przyszly-bg na bg-surface</code></td><td><span class="probka" style="background:#F4EFE3;color:#6E5724">Aa</span></td><td class="num">6.00 : 1</td><td class="num">4.5</td><td class="ok">spełnia</td></tr>
+<tr><td><code>stan-przyszly</code></td><td><code>stan-przyszly-bg na bg-page</code></td><td><span class="probka" style="background:#E9E3D2;color:#6E5724">Aa</span></td><td class="num">5.37 : 1</td><td class="num">4.5</td><td class="ok">spełnia</td></tr>
+<tr><td><code>stan-archiwalny</code></td><td><code>stan-archiwalny-bg na bg-surface</code></td><td><span class="probka" style="background:#EFF1F0;color:#4A5C52">Aa</span></td><td class="num">6.29 : 1</td><td class="num">4.5</td><td class="ok">spełnia</td></tr>
+<tr><td><code>stan-archiwalny</code></td><td><code>stan-archiwalny-bg na bg-page</code></td><td><span class="probka" style="background:#E4E4DE;color:#4A5C52">Aa</span></td><td class="num">5.59 : 1</td><td class="num">4.5</td><td class="ok">spełnia</td></tr>
+</table></div>
+<h2>Kontrast w trybie ciemnym</h2>
+<div class="przewin"><table>
+<tr><th>Treść</th><th>Tło</th><th>Próbka</th><th>Kontrast</th><th>Próg</th><th>Werdykt</th></tr>
+<tr><td><code>text-primary</code></td><td><code>bg-page</code></td><td><span class="probka" style="background:#0C1F14;color:#F3F1EB">Aa</span></td><td class="num">15.22 : 1</td><td class="num">4.5</td><td class="ok">spełnia</td></tr>
+<tr><td><code>text-secondary</code></td><td><code>bg-page</code></td><td><span class="probka" style="background:#0C1F14;color:rgba(243, 241, 235, 0.78)">Aa</span></td><td class="num">9.64 : 1</td><td class="num">4.5</td><td class="ok">spełnia</td></tr>
+<tr><td><code>text-muted</code></td><td><code>bg-surface</code></td><td><span class="probka" style="background:#133A22;color:rgba(243, 241, 235, 0.62)">Aa</span></td><td class="num">5.30 : 1</td><td class="num">4.5</td><td class="ok">spełnia</td></tr>
+<tr><td><code>brand-primary</code></td><td><code>bg-page</code></td><td><span class="probka" style="background:#0C1F14;color:#4FA87D">Aa</span></td><td class="num">5.92 : 1</td><td class="num">3.0</td><td class="ok">spełnia</td></tr>
+<tr><td><code>brand-gold</code></td><td><code>bg-page</code></td><td><span class="probka" style="background:#0C1F14;color:#C49E4A">Aa</span></td><td class="num">6.82 : 1</td><td class="num">3.0</td><td class="ok">spełnia</td></tr>
+<tr><td><code>stan-uchylony</code></td><td><code>bg-page</code></td><td><span class="probka" style="background:#0C1F14;color:#E88C80">Aa</span></td><td class="num">6.95 : 1</td><td class="num">4.5</td><td class="ok">spełnia</td></tr>
+<tr><td><code>stan-obowiazujacy</code></td><td><code>bg-page</code></td><td><span class="probka" style="background:#0C1F14;color:#7CC29A">Aa</span></td><td class="num">8.22 : 1</td><td class="num">4.5</td><td class="ok">spełnia</td></tr>
+<tr><td><code>kotwica</code></td><td><code>bg-surface</code></td><td><span class="probka" style="background:#133A22;color:#7CC29A">Aa</span></td><td class="num">6.06 : 1</td><td class="num">4.5</td><td class="ok">spełnia</td></tr>
+</table></div>
+<h2>Wykaz tokenów</h2>
+<div class="przewin"><table>
+<tr><th>Zmienna CSS</th><th>Wartość</th><th>Typ</th><th>Warstwa</th></tr>
+<tr><td><code>--color-brand-primary</code></td><td><code>#2D6B48</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-brand-primary-hover</code></td><td><code>#3D8B66</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-brand-dark</code></td><td><code>#1A4D2E</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-brand-accent</code></td><td><code>#3D8B66</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-brand-gold</code></td><td><code>#AE8A38</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-brand-gold-hover</code></td><td><code>#C49E4A</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-brand-gold-dark</code></td><td><code>#8C6F2D</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-brand-gold-darker</code></td><td><code>#6E5724</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-brand-gold-muted</code></td><td><code>rgba(174, 138, 56, 0.15)</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-brand-50</code></td><td><code>#F0F7F3</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-brand-100</code></td><td><code>#D9EDDF</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-brand-200</code></td><td><code>#B3DBBF</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-brand-300</code></td><td><code>#7CC29A</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-brand-400</code></td><td><code>#4FA87D</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-brand-500</code></td><td><code>#3D8B66</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-brand-600</code></td><td><code>#2D6B48</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-brand-700</code></td><td><code>#1A4D2E</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-brand-800</code></td><td><code>#133A22</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-brand-900</code></td><td><code>#0C1F14</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-bg-page</code></td><td><code>#F3F1EB</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-bg-surface</code></td><td><code>#FFFFFF</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-bg-surface-2</code></td><td><code>#F8F7F3</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-bg-surface-elevated</code></td><td><code>#FFFFFF</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-bg-brand-subtle</code></td><td><code>rgba(45, 107, 72, 0.06)</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-bg-hero</code></td><td><code>#0C1F14</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-bg-hero-surface</code></td><td><code>#1a1a1a</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-text-primary</code></td><td><code>#0C1F14</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-text-secondary</code></td><td><code>#4A5C52</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-text-muted</code></td><td><code>#5F7168</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-text-on-brand</code></td><td><code>#FFFFFF</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-text-on-gold</code></td><td><code>#FFFFFF</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-text-link</code></td><td><code>#2D6B48</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-text-link-hover</code></td><td><code>#3D8B66</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-text-light</code></td><td><code>#f3f1eb</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-text-light-secondary</code></td><td><code>rgba(243, 241, 235, 0.85)</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-text-light-muted</code></td><td><code>rgba(243, 241, 235, 0.5)</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-border-default</code></td><td><code>#D9D6CC</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-border-subtle</code></td><td><code>#E8E5DD</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-border-strong</code></td><td><code>#B5B0A5</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-border-brand</code></td><td><code>#2D6B48</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-border-focus</code></td><td><code>#3D8B66</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-border-light</code></td><td><code>rgba(243, 241, 235, 0.1)</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-success</code></td><td><code>#2D6B48</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-success-bg</code></td><td><code>rgba(45, 107, 72, 0.08)</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-error</code></td><td><code>#C4392A</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-error-bg</code></td><td><code>rgba(196, 57, 42, 0.08)</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-warning</code></td><td><code>#AE8A38</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-warning-bg</code></td><td><code>rgba(174, 138, 56, 0.08)</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-info</code></td><td><code>#3D8B66</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-info-bg</code></td><td><code>rgba(61, 139, 102, 0.08)</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-overlay</code></td><td><code>rgba(12, 31, 20, 0.7)</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-btn</code></td><td><code>#AE8A38</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-btn-hover</code></td><td><code>#C49E4A</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-logo</code></td><td><code>#AE8A38</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-logo-secondary</code></td><td><code>#FFFFFF</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-green-alpha-15</code></td><td><code>rgba(61, 139, 102, 0.15)</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-green-alpha-20</code></td><td><code>rgba(61, 139, 102, 0.2)</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-gold-alpha-20</code></td><td><code>rgba(174, 138, 56, 0.2)</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-gold-alpha-35</code></td><td><code>rgba(174, 138, 56, 0.35)</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-stan-obowiazujacy</code></td><td><code>#2D6B48</code></td><td>color</td><td>wlasna</td></tr>
+<tr><td><code>--color-stan-obowiazujacy-bg</code></td><td><code>rgba(45, 107, 72, 0.10)</code></td><td>color</td><td>wlasna</td></tr>
+<tr><td><code>--color-stan-uchylony</code></td><td><code>#A82F22</code></td><td>color</td><td>wlasna</td></tr>
+<tr><td><code>--color-stan-uchylony-bg</code></td><td><code>rgba(196, 57, 42, 0.10)</code></td><td>color</td><td>wlasna</td></tr>
+<tr><td><code>--color-stan-przyszly</code></td><td><code>#6E5724</code></td><td>color</td><td>wlasna</td></tr>
+<tr><td><code>--color-stan-przyszly-bg</code></td><td><code>rgba(174, 138, 56, 0.14)</code></td><td>color</td><td>wlasna</td></tr>
+<tr><td><code>--color-stan-archiwalny</code></td><td><code>#4A5C52</code></td><td>color</td><td>wlasna</td></tr>
+<tr><td><code>--color-stan-archiwalny-bg</code></td><td><code>rgba(95, 113, 104, 0.10)</code></td><td>color</td><td>wlasna</td></tr>
+<tr><td><code>--color-kotwica</code></td><td><code>#2D6B48</code></td><td>color</td><td>wlasna</td></tr>
+<tr><td><code>--color-kotwica-bg</code></td><td><code>rgba(45, 107, 72, 0.10)</code></td><td>color</td><td>wlasna</td></tr>
+<tr><td><code>--color-kotwica-hover</code></td><td><code>#1A4D2E</code></td><td>color</td><td>wlasna</td></tr>
+<tr><td><code>--color-trafienie-bg</code></td><td><code>rgba(174, 138, 56, 0.22)</code></td><td>color</td><td>wlasna</td></tr>
+<tr><td><code>--color-trafienie-line</code></td><td><code>#AE8A38</code></td><td>color</td><td>wlasna</td></tr>
+<tr><td><code>--color-znak-rama-na-jasnym</code></td><td><code>#8C6F2D</code></td><td>color</td><td>rodzinna</td></tr>
+<tr><td><code>--color-znak-rama-na-ciemnym</code></td><td><code>#AE8A38</code></td><td>color</td><td>rodzinna</td></tr>
+<tr><td><code>--color-jednostka-wskazana-bg</code></td><td><code>rgba(174, 138, 56, 0.05)</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--font-ui</code></td><td><code>"Plus Jakarta Sans", system-ui, -apple-system, sans-serif</code></td><td>fontFamily</td><td>wspolna</td></tr>
+<tr><td><code>--font-display</code></td><td><code>"Cormorant Garamond", Georgia, serif</code></td><td>fontFamily</td><td>wspolna</td></tr>
+<tr><td><code>--font-legal</code></td><td><code>"IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace</code></td><td>fontFamily</td><td>wspolna</td></tr>
+<tr><td><code>--radius-button</code></td><td><code>0.75rem</code></td><td>dimension</td><td>wspolna</td></tr>
+<tr><td><code>--radius-card</code></td><td><code>1rem</code></td><td>dimension</td><td>wspolna</td></tr>
+<tr><td><code>--radius-input</code></td><td><code>0.5rem</code></td><td>dimension</td><td>wspolna</td></tr>
+<tr><td><code>--radius-modal</code></td><td><code>1.5rem</code></td><td>dimension</td><td>wspolna</td></tr>
+<tr><td><code>--shadow-xs</code></td><td><code>0 1px 2px rgba(12, 31, 20, 0.04)</code></td><td>shadow</td><td>wspolna</td></tr>
+<tr><td><code>--shadow-sm</code></td><td><code>0 1px 3px rgba(12, 31, 20, 0.06), 0 1px 2px rgba(12, 31, 20, 0.04)</code></td><td>shadow</td><td>wspolna</td></tr>
+<tr><td><code>--shadow-md</code></td><td><code>0 4px 6px -1px rgba(12, 31, 20, 0.06), 0 2px 4px -2px rgba(12, 31, 20, 0.04)</code></td><td>shadow</td><td>wspolna</td></tr>
+<tr><td><code>--shadow-lg</code></td><td><code>0 10px 15px -3px rgba(12, 31, 20, 0.06), 0 4px 6px -4px rgba(12, 31, 20, 0.04)</code></td><td>shadow</td><td>wspolna</td></tr>
+<tr><td><code>--shadow-xl</code></td><td><code>0 20px 25px -5px rgba(12, 31, 20, 0.08), 0 8px 10px -6px rgba(12, 31, 20, 0.04)</code></td><td>shadow</td><td>wspolna</td></tr>
+<tr><td><code>--shadow-modal</code></td><td><code>0 25px 50px rgba(0, 0, 0, 0.5)</code></td><td>shadow</td><td>wspolna</td></tr>
+<tr><td><code>--shadow-focus</code></td><td><code>0 0 0 3px rgba(61, 139, 102, 0.35)</code></td><td>shadow</td><td>wspolna</td></tr>
+<tr><td><code>--shadow-focus-error</code></td><td><code>0 0 0 3px rgba(196, 57, 42, 0.35)</code></td><td>shadow</td><td>wspolna</td></tr>
+<tr><td><code>--duration-fast</code></td><td><code>100ms</code></td><td>duration</td><td>wspolna</td></tr>
+<tr><td><code>--duration-normal</code></td><td><code>200ms</code></td><td>duration</td><td>wspolna</td></tr>
+<tr><td><code>--duration-slow</code></td><td><code>300ms</code></td><td>duration</td><td>wspolna</td></tr>
+<tr><td><code>--duration-slower</code></td><td><code>500ms</code></td><td>duration</td><td>wspolna</td></tr>
+<tr><td><code>--easing-default</code></td><td><code>cubic-bezier(0.4, 0, 0.2, 1)</code></td><td>cubicBezier</td><td>wspolna</td></tr>
+<tr><td><code>--easing-spring</code></td><td><code>cubic-bezier(0.34, 1.56, 0.64, 1)</code></td><td>cubicBezier</td><td>wspolna</td></tr>
+<tr><td><code>--z-dropdown</code></td><td><code>10</code></td><td>number</td><td>wspolna</td></tr>
+<tr><td><code>--z-sticky</code></td><td><code>20</code></td><td>number</td><td>wspolna</td></tr>
+<tr><td><code>--z-overlay</code></td><td><code>30</code></td><td>number</td><td>wspolna</td></tr>
+<tr><td><code>--z-modal</code></td><td><code>40</code></td><td>number</td><td>wspolna</td></tr>
+<tr><td><code>--z-popover</code></td><td><code>50</code></td><td>number</td><td>wspolna</td></tr>
+<tr><td><code>--z-toast</code></td><td><code>60</code></td><td>number</td><td>wspolna</td></tr>
+<tr><td><code>--z-tooltip</code></td><td><code>70</code></td><td>number</td><td>wspolna</td></tr>
+<tr><td><code>--navbar-h</code></td><td><code>72px</code></td><td>dimension</td><td>wspolna</td></tr>
+<tr><td><code>--navbar-h-mobile</code></td><td><code>64px</code></td><td>dimension</td><td>wspolna</td></tr>
+<tr><td><code>--przelom-czytnik</code></td><td><code>1200px</code></td><td>dimension</td><td>wspolna</td></tr>
+<tr><td><code>--przelom-uklad</code></td><td><code>900px</code></td><td>dimension</td><td>wspolna</td></tr>
+<tr><td><code>--przelom-telefon</code></td><td><code>600px</code></td><td>dimension</td><td>wspolna</td></tr>
+<tr><td><code>--space-section-y</code></td><td><code>6rem</code></td><td>dimension</td><td>wspolna</td></tr>
+<tr><td><code>--space-section-y-mobile</code></td><td><code>4rem</code></td><td>dimension</td><td>wspolna</td></tr>
+<tr><td><code>--container-max</code></td><td><code>1400px</code></td><td>dimension</td><td>wspolna</td></tr>
+<tr><td><code>--container-narrow</code></td><td><code>800px</code></td><td>dimension</td><td>wspolna</td></tr>
+<tr><td><code>--container-wide</code></td><td><code>1600px</code></td><td>dimension</td><td>wspolna</td></tr>
+<tr><td><code>--measure-akt</code></td><td><code>68ch</code></td><td>dimension</td><td>wlasna</td></tr>
+<tr><td><code>--measure-odpowiedz</code></td><td><code>62ch</code></td><td>dimension</td><td>wlasna</td></tr>
+<tr><td><code>--gestosc-wiersz</code></td><td><code>40px</code></td><td>dimension</td><td>wlasna</td></tr>
+<tr><td><code>--gestosc-padding-y</code></td><td><code>12px</code></td><td>dimension</td><td>wlasna</td></tr>
+<tr><td><code>--gestosc-padding-x</code></td><td><code>16px</code></td><td>dimension</td><td>wlasna</td></tr>
+<tr><td><code>--color-bg-page</code></td><td><code>#0C1F14</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-bg-surface</code></td><td><code>#133A22</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-bg-surface-2</code></td><td><code>#102E1B</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-bg-surface-elevated</code></td><td><code>#17452A</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-bg-brand-subtle</code></td><td><code>rgba(79, 168, 125, 0.10)</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-text-primary</code></td><td><code>#F3F1EB</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-text-secondary</code></td><td><code>rgba(243, 241, 235, 0.78)</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-text-muted</code></td><td><code>rgba(243, 241, 235, 0.62)</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-text-link</code></td><td><code>#7CC29A</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-text-link-hover</code></td><td><code>#B3DBBF</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-border-default</code></td><td><code>rgba(243, 241, 235, 0.16)</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-border-subtle</code></td><td><code>rgba(243, 241, 235, 0.10)</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-border-strong</code></td><td><code>rgba(243, 241, 235, 0.28)</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-border-focus</code></td><td><code>#7CC29A</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-brand-primary</code></td><td><code>#4FA87D</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-brand-primary-hover</code></td><td><code>#7CC29A</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-brand-gold</code></td><td><code>#C49E4A</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-brand-gold-hover</code></td><td><code>#E4CB8C</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-brand-gold-darker</code></td><td><code>#F0DCA8</code></td><td>color</td><td>wspolna</td></tr>
+<tr><td><code>--color-stan-obowiazujacy</code></td><td><code>#7CC29A</code></td><td>color</td><td>wlasna</td></tr>
+<tr><td><code>--color-stan-obowiazujacy-bg</code></td><td><code>rgba(79, 168, 125, 0.18)</code></td><td>color</td><td>wlasna</td></tr>
+<tr><td><code>--color-stan-uchylony</code></td><td><code>#E88C80</code></td><td>color</td><td>wlasna</td></tr>
+<tr><td><code>--color-stan-uchylony-bg</code></td><td><code>rgba(196, 57, 42, 0.22)</code></td><td>color</td><td>wlasna</td></tr>
+<tr><td><code>--color-stan-przyszly</code></td><td><code>#F0DCA8</code></td><td>color</td><td>wlasna</td></tr>
+<tr><td><code>--color-stan-przyszly-bg</code></td><td><code>rgba(174, 138, 56, 0.24)</code></td><td>color</td><td>wlasna</td></tr>
+<tr><td><code>--color-stan-archiwalny</code></td><td><code>rgba(243, 241, 235, 0.62)</code></td><td>color</td><td>wlasna</td></tr>
+<tr><td><code>--color-stan-archiwalny-bg</code></td><td><code>rgba(243, 241, 235, 0.08)</code></td><td>color</td><td>wlasna</td></tr>
+<tr><td><code>--color-kotwica</code></td><td><code>#7CC29A</code></td><td>color</td><td>wlasna</td></tr>
+<tr><td><code>--color-kotwica-bg</code></td><td><code>rgba(79, 168, 125, 0.16)</code></td><td>color</td><td>wlasna</td></tr>
+<tr><td><code>--color-kotwica-hover</code></td><td><code>#B3DBBF</code></td><td>color</td><td>wlasna</td></tr>
+<tr><td><code>--color-trafienie-bg</code></td><td><code>rgba(174, 138, 56, 0.32)</code></td><td>color</td><td>wlasna</td></tr>
+<tr><td><code>--color-trafienie-line</code></td><td><code>#C49E4A</code></td><td>color</td><td>wlasna</td></tr>
+<tr><td><code>--color-znak-rama-na-jasnym</code></td><td><code>#C49E4A</code></td><td>color</td><td>rodzinna</td></tr>
+</table></div>
+</main></body></html>

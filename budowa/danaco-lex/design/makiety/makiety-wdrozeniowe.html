@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makiety wdrożeniowe Danaco LEX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../system/wyjscie/tokeny.css">
+<link rel="stylesheet" href="../system/komponenty/komponenty.css">
+<style>
+/* Arkusz wystawowy makiet — nie wchodzi do wdrożenia. */
+body{margin:0;background:#EDEAE2}
+@media (prefers-color-scheme:dark){body{background:#0A1710}}
+.wystawa{max-width:1280px;margin:0 auto;background:var(--color-bg-page);
+  box-shadow:0 0 0 1px rgba(12,31,20,.08),0 40px 120px -40px rgba(12,31,20,.45)}
+.wystawa__naglowek{background:var(--color-bg-hero);color:var(--color-text-light);
+  padding:clamp(40px,5vw,80px) clamp(22px,4vw,60px)}
+.wystawa__naglowek h1{font-family:var(--font-display);font-weight:700;
+  font-size:clamp(34px,6vw,72px);line-height:.96;margin:10px 0 0}
+.wystawa__naglowek p{max-width:62ch;color:var(--color-text-light-secondary);margin:14px 0 0}
+.wystawa__tresc{padding:0 clamp(22px,4vw,60px) clamp(40px,5vw,80px)}
+.ekran{padding:clamp(30px,3.6vw,52px) 0;border-top:1px solid var(--color-border-subtle)}
+.ekran__glowka{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.ekran__sygnatura{font-family:var(--font-legal);font-size:11.5px;font-weight:600;
+  color:var(--color-text-on-brand);background:var(--color-brand-primary);border-radius:5px;padding:3px 8px}
+.ekran h2{font-family:var(--font-display);font-weight:700;font-size:clamp(22px,2.6vw,30px);margin:0}
+.ekran__opis{max-width:70ch;color:var(--color-text-secondary);font-size:14px;margin:6px 0 20px}
+.ramka{border:1px solid var(--color-border-default);border-radius:var(--radius-card);
+  overflow:hidden;background:var(--color-bg-surface);box-shadow:var(--shadow-lg)}
+.przewin{overflow-x:auto}
+.podpis{font-family:var(--font-legal);font-size:10.5px;color:var(--color-text-secondary);margin:10px 0 0}
+.dwa{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.tlo-ciemne{background:var(--color-bg-hero);color:var(--color-text-light)}
+.znak-mini{display:inline-flex;align-items:center;gap:8px}
+.hero{position:relative;border-radius:var(--radius-card);overflow:hidden;background:var(--color-bg-hero);isolation:isolate}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.5;z-index:0}
+.hero__swiatlo{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(78% 92% at 84% -6%,rgba(79,168,125,.26),transparent 62%),
+             radial-gradient(70% 80% at 6% 108%,rgba(174,138,56,.16),transparent 64%),
+             linear-gradient(180deg,rgba(12,31,20,.18),rgba(12,31,20,.90))}
+.hero__tresc{position:relative;z-index:2}
+.pole-otwarcia{display:flex;align-items:center;gap:12px;padding-bottom:13px;
+  border-bottom:1.5px solid var(--color-gold-alpha-35)}
+.kursor{width:1.5px;height:19px;background:var(--color-brand-gold);align-self:center}
+.mono-rzad{display:flex;gap:22px;flex-wrap:wrap;font-family:var(--font-legal);font-size:11.5px;
+  color:var(--color-text-light-muted);font-variant-numeric:tabular-nums;margin:0}
+.mono-rzad span{white-space:nowrap}
+.dziedziny{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.telefon{width:212px;border:9px solid var(--color-bg-hero);border-radius:28px;overflow:hidden;
+  background:var(--color-bg-surface);box-shadow:var(--shadow-lg)}
+
+
+/* D-12: powloka osadzona w trzech szerokosciach. Ramka dostaje wlasny widok
+   o szerokosci --bok, a potem jest zmniejszana do miejsca, jakie ma na stronie —
+   dzieki temu zapytania medialne widza szerokosc docelowa, a nie szerokosc kolumny. */
+.przelomy{display:grid;gap:26px;grid-template-columns:1fr}
+.przelom{margin:0;display:grid;gap:9px}
+.przelom__ramka{width:min(100%,var(--bok));overflow:hidden;border:1px solid var(--color-border-default);
+  border-radius:var(--radius-card);background:var(--color-bg-surface)}
+.przelom__ramka iframe{display:block;border:0;width:var(--bok);height:820px;
+  transform:scale(var(--skala,1));transform-origin:0 0}
+</style>
+</head>
+<body class="lx-body" style="background:#EDEAE2">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <!-- Zestaw ikon Danaco LEX. Uzycie:
+       <svg class="lx-ikona" width="24" height="24"><use href="#lx-ikona-akt"/></svg>
+       Ikony dziedzicza barwe tekstu; grubosc linii ustawia klasa .lx-ikona. -->
+  <symbol id="lx-ikona-akt" viewBox="0 0 24 24"><title>akt prawny</title><path d="M6 3h9l4 4v14H6z M15 3v4h4 M9 12h7 M9 16h5"/></symbol>
+  <symbol id="lx-ikona-akt-uchylony" viewBox="0 0 24 24"><title>akt uchylony</title><path d="M6 3h9l4 4v14H6z M15 3v4h4 M9 11l6 6 M15 11l-6 6"/></symbol>
+  <symbol id="lx-ikona-akt-przyszly" viewBox="0 0 24 24"><title>akt wchodzący w życie</title><path d="M6 3h9l4 4v14H6z M15 3v4h4 M12 11v3l2 1"/></symbol>
+  <symbol id="lx-ikona-jednostka" viewBox="0 0 24 24"><title>jednostka redakcyjna</title><path d="M4 6h16 M4 12h10 M4 18h13 M17 12h.01 M19 10a2 2 0 110 4 2 2 0 010-4"/></symbol>
+  <symbol id="lx-ikona-ustep" viewBox="0 0 24 24"><title>ustęp</title><path d="M5 5h14 M5 10h14 M5 15h9 M5 20h6"/></symbol>
+  <symbol id="lx-ikona-paragraf" viewBox="0 0 24 24"><title>paragraf</title><path d="M15 7a3 3 0 00-6 0c0 3.4 6 3 6 6.4a3 3 0 01-6 0 M15 10.6a3 3 0 00-6 0c0 3.4 6 3 6 6.4a3 3 0 01-6 0"/></symbol>
+  <symbol id="lx-ikona-zalacznik" viewBox="0 0 24 24"><title>załącznik</title><path d="M17 8.5V16a5 5 0 01-10 0V7a3.5 3.5 0 017 0v8.5a1.75 1.75 0 01-3.5 0V8.5"/></symbol>
+  <symbol id="lx-ikona-dziennik" viewBox="0 0 24 24"><title>pozycja dziennika</title><path d="M4 5h16v14H4z M4 9h16 M8 5v14"/></symbol>
+  <symbol id="lx-ikona-wersja" viewBox="0 0 24 24"><title>wersja czasowa</title><path d="M12 4a8 8 0 108 8 M12 7v5l3 2 M20 4v4h-4"/></symbol>
+  <symbol id="lx-ikona-os-wersji" viewBox="0 0 24 24"><title>oś wersji</title><path d="M4 12h16 M8 9v6 M14 9v6 M19 9v6"/></symbol>
+  <symbol id="lx-ikona-porownanie" viewBox="0 0 24 24"><title>porównanie brzmień</title><path d="M4 5h7v14H4z M13 5h7v14h-7z M6 9h3 M15 9h3 M6 13h3 M15 13h3"/></symbol>
+  <symbol id="lx-ikona-data-odniesienia" viewBox="0 0 24 24"><title>data odniesienia</title><path d="M5 6h14v14H5z M5 10h14 M9 4v4 M15 4v4 M12 14h.01"/></symbol>
+  <symbol id="lx-ikona-historia" viewBox="0 0 24 24"><title>historia zmian</title><path d="M4 12a8 8 0 108-8 M4 8v4h4 M12 8v4l3 2"/></symbol>
+  <symbol id="lx-ikona-archiwum" viewBox="0 0 24 24"><title>wersja archiwalna</title><path d="M3 6h18v4H3z M5 10v10h14V10 M10 14h4"/></symbol>
+  <symbol id="lx-ikona-obowiazuje" viewBox="0 0 24 24"><title>obowiązujący</title><path d="M12 3l8 4v6c0 4-3.4 7-8 8-4.6-1-8-4-8-8V7z M9 12l2 2 4-4"/></symbol>
+  <symbol id="lx-ikona-uchylony" viewBox="0 0 24 24"><title>uchylony</title><path d="M12 3l8 4v6c0 4-3.4 7-8 8-4.6-1-8-4-8-8V7z M9 9l6 6 M15 9l-6 6"/></symbol>
+  <symbol id="lx-ikona-wejdzie-w-zycie" viewBox="0 0 24 24"><title>wejdzie w życie</title><path d="M12 3l8 4v6c0 4-3.4 7-8 8-4.6-1-8-4-8-8V7z M12 8v4l3 2"/></symbol>
+  <symbol id="lx-ikona-zmieniony" viewBox="0 0 24 24"><title>zmieniony</title><path d="M12 3l8 4v6c0 4-3.4 7-8 8-4.6-1-8-4-8-8V7z M9 13l3-3 3 3"/></symbol>
+  <symbol id="lx-ikona-orzeczenie" viewBox="0 0 24 24"><title>orzeczenie</title><path d="M12 4v16 M5 9h14 M7 9l-2.4 5a3 3 0 004.8 0z M17 9l-2.4 5a3 3 0 004.8 0z M9 20h6"/></symbol>
+  <symbol id="lx-ikona-teza" viewBox="0 0 24 24"><title>teza orzeczenia</title><path d="M5 5h14v11H9l-4 4z M9 9h6 M9 12h4"/></symbol>
+  <symbol id="lx-ikona-sad" viewBox="0 0 24 24"><title>sąd</title><path d="M4 20h16 M6 20V10 M10 20V10 M14 20V10 M18 20V10 M3 10h18L12 4z"/></symbol>
+  <symbol id="lx-ikona-sygnatura" viewBox="0 0 24 24"><title>sygnatura</title><path d="M4 5h16v14H4z M7 9h4 M7 12h10 M7 15h7 M14 9h3"/></symbol>
+  <symbol id="lx-ikona-glosa" viewBox="0 0 24 24"><title>glosa i komentarz</title><path d="M4 5h16v10H12l-4 4v-4H4z M8 9h8 M8 12h5"/></symbol>
+  <symbol id="lx-ikona-uchwala" viewBox="0 0 24 24"><title>uchwała</title><path d="M6 4h12v16H6z M9 9h6 M9 13h6 M9 17h3"/></symbol>
+  <symbol id="lx-ikona-szukaj" viewBox="0 0 24 24"><title>wyszukiwanie</title><path d="M11 4.5a6.5 6.5 0 110 13 6.5 6.5 0 010-13 M15.6 15.6l4.4 4.4"/></symbol>
+  <symbol id="lx-ikona-pytanie" viewBox="0 0 24 24"><title>pytanie w języku naturalnym</title><path d="M4 4h16v12H11l-4.5 4v-4H4z M10 8.4a2.2 2.2 0 013.6 1.7c0 1.5-1.6 1.6-1.6 2.7 M12 14.4h.01"/></symbol>
+  <symbol id="lx-ikona-kotwica" viewBox="0 0 24 24"><title>kotwica źródła</title><path d="M10 13a4 4 0 006 .5l2-2a4 4 0 10-5.7-5.7L11 7 M14 11a4 4 0 00-6-.5l-2 2A4 4 0 109.7 18l1.3-1.3"/></symbol>
+  <symbol id="lx-ikona-pokrycie" viewBox="0 0 24 24"><title>pokrycie źródłami</title><path d="M4 15h3v4H4z M9 11h3v8H9z M14 8h3v11h-3z M19 5h1v14h-1z"/></symbol>
+  <symbol id="lx-ikona-fasety" viewBox="0 0 24 24"><title>fasety</title><path d="M4 6h16 M7 12h10 M10 18h4"/></symbol>
+  <symbol id="lx-ikona-zakres" viewBox="0 0 24 24"><title>zakres wyszukiwania</title><path d="M5 4h14v5H5z M5 12h14v8H5z M8 16h8"/></symbol>
+  <symbol id="lx-ikona-trafienie" viewBox="0 0 24 24"><title>trafienie w treści</title><path d="M4 7h16 M4 12h7 M13 12h7 M4 17h16 M11 10v4"/></symbol>
+  <symbol id="lx-ikona-brak-podstawy" viewBox="0 0 24 24"><title>brak podstawy</title><path d="M4 15h3v4H4z M9 11h3v8H9z M15 6l6 6 M21 6l-6 6"/></symbol>
+  <symbol id="lx-ikona-cytat" viewBox="0 0 24 24"><title>cytowanie</title><path d="M8 7c-2 0-3 1.4-3 3.2S6.2 13 7.6 13c-.2 2-1.4 3-2.6 3.4 M17 7c-2 0-3 1.4-3 3.2s1.2 2.8 2.6 2.8c-.2 2-1.4 3-2.6 3.4"/></symbol>
+  <symbol id="lx-ikona-kopiuj" viewBox="0 0 24 24"><title>kopiuj</title><path d="M8 8h11v11H8z M5 16V5h11"/></symbol>
+  <symbol id="lx-ikona-pobierz" viewBox="0 0 24 24"><title>pobierz plik</title><path d="M12 4v10 M8 11l4 4 4-4 M5 19h14"/></symbol>
+  <symbol id="lx-ikona-pdf" viewBox="0 0 24 24"><title>eksport PDF</title><path d="M6 3h9l4 4v14H6z M15 3v4h4 M9 15h1.6a1.4 1.4 0 000-2.8H9V18"/></symbol>
+  <symbol id="lx-ikona-drukuj" viewBox="0 0 24 24"><title>drukuj</title><path d="M7 8V4h10v4 M5 8h14v7h-3v5H8v-5H5z M9 16h6"/></symbol>
+  <symbol id="lx-ikona-adres-trwaly" viewBox="0 0 24 24"><title>adres trwały wersji</title><path d="M8 7H6a4 4 0 000 8h2 M16 7h2a4 4 0 010 8h-2 M9.5 11h5 M12 17.5v3 M10 20.5h4"/></symbol>
+  <symbol id="lx-ikona-gestosc" viewBox="0 0 24 24"><title>gęstość widoku</title><path d="M4 6h16 M4 10h16 M4 14h16 M4 18h16"/></symbol>
+  <symbol id="lx-ikona-zaznacz" viewBox="0 0 24 24"><title>zaznaczenie fragmentu</title><path d="M4 18l3-9 3 9 M5 15h4 M13 7h7 M13 12h7 M13 17h4"/></symbol>
+  <symbol id="lx-ikona-panel-kontekstu" viewBox="0 0 24 24"><title>panel kontekstu</title><path d="M4 5h16v14H4z M15 5v14"/></symbol>
+  <symbol id="lx-ikona-nawigacja" viewBox="0 0 24 24"><title>nawigacja aktu</title><path d="M4 5h16v14H4z M9 5v14 M6 9h1.5 M6 12h1.5"/></symbol>
+  <symbol id="lx-ikona-rozwin" viewBox="0 0 24 24"><title>rozwinięcie</title><path d="M8 10l4 4 4-4"/></symbol>
+  <symbol id="lx-ikona-zwin" viewBox="0 0 24 24"><title>zwinięcie</title><path d="M8 14l4-4 4 4"/></symbol>
+  <symbol id="lx-ikona-zamknij" viewBox="0 0 24 24"><title>zamknięcie</title><path d="M6 6l12 12 M18 6L6 18"/></symbol>
+  <symbol id="lx-ikona-klawiatura" viewBox="0 0 24 24"><title>skróty klawiaturowe</title><path d="M3 7h18v10H3z M6 10h.01 M9 10h.01 M12 10h.01 M15 10h.01 M18 10h.01 M8 14h8"/></symbol>
+  <symbol id="lx-ikona-zgloszenie" viewBox="0 0 24 24"><title>zgłoszenie błędu</title><path d="M12 4l9 16H3z M12 10v4 M12 17h.01"/></symbol>
+  <symbol id="lx-ikona-zastrzezenie" viewBox="0 0 24 24"><title>granice systemu</title><path d="M12 4a8 8 0 100 16 8 8 0 000-16 M12 8v5 M12 16h.01"/></symbol>
+</svg>
+
+<div class="wystawa">
+<header class="wystawa__naglowek">
+  <p class="lx-etykieta lx-etykieta--kontra">Danaco LEX · DL-MW-01 · makiety wdrożeniowe</p>
+  <h1>Design view<br>w kodzie docelowym</h1>
+  <p>Ekrany złożone wyłącznie z klas warstwy komponentów (<code>komponenty.css</code>) opartych na tokenach
+    wygenerowanych ze źródła. Żadna wartość barwy, promienia ani cienia nie jest tu wpisana wprost —
+    plik przechodzi kontrolę <code>narzedzia/kontrola.py</code>. Ekran wdrożony, który wygląda inaczej niż tutaj,
+    jest ekranem do poprawy.</p>
+</header>
+<div class="wystawa__tresc">
+
+<section id="ekran-b-02" class="ekran" style="border-top:0">
+  <div class="ekran__glowka"><span class="ekran__sygnatura">B-02</span><h2>Znak w kodzie</h2></div>
+  <p class="ekran__opis">Wariant podstawowy: rama z monogramem, bez kafla. Barwa ramy i pierwszej litery
+    pochodzi z tokenu ustawianego przez pojemnik — znak nie nosi barwy wpisanej wprost. Pozostałe litery
+    dziedziczą barwę tekstu otoczenia.</p>
+  <div class="dwa">
+    <div class="ramka" style="padding:26px;display:grid;place-items:center;gap:16px">
+      <span class="lx-znak">
+        <svg class="lx-znak__sygnet" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+          <path class="lx-znak__rama" d="M 11 8 H 53 A 3 3 0 0 1 56 11 V 53 A 3 3 0 0 1 53 56 H 11 A 3 3 0 0 1 8 53 V 11 A 3 3 0 0 1 11 8 Z"/>
+          <text y="41.98" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="28"><tspan x="17.414" class="lx-znak__inicjal">l</tspan><tspan x="23.074" class="lx-znak__reszta">e</tspan><tspan x="33.862" class="lx-znak__reszta">x</tspan></text>
+        </svg>
+        <span class="lx-znak__napis"><span class="lx-znak__spolka">Danaco</span> <span class="lx-znak__produkt">LEX</span></span>
+      </span>
+      <p class="podpis" style="margin:0">podłoże jasne · rama 4,20 : 1 na kremie</p>
+    </div>
+    <div class="ramka tlo-ciemne" style="padding:26px;display:grid;place-items:center;gap:16px">
+      <span class="lx-znak lx-znak--na-ciemnym">
+        <svg class="lx-znak__sygnet" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+          <path class="lx-znak__rama" d="M 11 8 H 53 A 3 3 0 0 1 56 11 V 53 A 3 3 0 0 1 53 56 H 11 A 3 3 0 0 1 8 53 V 11 A 3 3 0 0 1 11 8 Z"/>
+          <text y="41.98" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="28"><tspan x="17.414" class="lx-znak__inicjal">l</tspan><tspan x="23.074" class="lx-znak__reszta">e</tspan><tspan x="33.862" class="lx-znak__reszta">x</tspan></text>
+        </svg>
+        <span class="lx-znak__napis"><span class="lx-znak__spolka">Danaco</span> <span class="lx-znak__produkt">LEX</span></span>
+      </span>
+      <p class="podpis" style="margin:0;color:var(--color-text-light-muted)">podłoże ciemne · rama 5,31 : 1</p>
+    </div>
+  </div>
+  <p class="podpis">Ten sam kod komponentu w obu pojemnikach — różni się wyłącznie klasa modyfikująca.</p>
+</section>
+
+<section id="ekran-b-03" class="ekran">
+  <div class="ekran__glowka"><span class="ekran__sygnatura">C-07</span><h2>Stan prawny — zbiór zamknięty czterech wariantów</h2></div>
+  <p class="ekran__opis">DESIGN-SYSTEM.md, rozdz. 6.5 i 6.6 — kolor nigdy nie jest jedynym nośnikiem stanu.
+    Każdy wariant niesie słowo i datę; wersja archiwalna niesie zakres.</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px">
+    <span class="lx-stan">obowiązujący <span class="lx-stan__data">od 1965-01-01</span></span>
+    <span class="lx-stan lx-stan--uchylony">uchylony <span class="lx-stan__data">2026-01-01</span></span>
+    <span class="lx-stan lx-stan--przyszly">wejdzie w życie <span class="lx-stan__data">2027-01-01</span></span>
+    <span class="lx-stan lx-stan--archiwalny">wersja archiwalna <span class="lx-stan__data">2018-07-09 – 2025-12-31</span></span>
+  </div>
+  <div class="lx-karta">
+    <h3 style="font-size:14px;font-weight:600;margin:0 0 12px">Jednostka redakcyjna — stany</h3>
+    <div class="lx-jednostka">
+      <span class="lx-jednostka__oznaczenie">art. 118</span>
+      <p class="lx-jednostka__tresc" style="margin:0">Jeżeli przepis szczególny nie stanowi inaczej, termin przedawnienia
+        wynosi sześć lat, a dla roszczeń o świadczenia okresowe oraz roszczeń związanych z prowadzeniem
+        działalności gospodarczej — trzy lata.</p>
+    </div>
+    <div class="lx-jednostka lx-jednostka--wskazana">
+      <span class="lx-jednostka__oznaczenie">art. 646 · wskazana kotwicą</span>
+      <p class="lx-jednostka__tresc" style="margin:0">Roszczenia wynikające z umowy o dzieło
+        <mark class="lx-trafienie">przedawniają się</mark> z upływem lat dwóch od dnia oddania dzieła.</p>
+    </div>
+    <div class="lx-jednostka lx-jednostka--uchylona" style="margin-bottom:0">
+      <span class="lx-jednostka__oznaczenie">art. 000 · uchylony</span>
+      <p class="lx-jednostka__tresc" style="margin:0">Treść przepisu uchylonego pozostaje dostępna, lecz jest
+        przekreślona i opatrzona znacznikiem stanu.</p>
+    </div>
+  </div>
+  <p class="podpis">Odpowiada sekcji „Stan prawny" makiety odniesienia.</p>
+</section>
+
+<section id="ekran-d-01" class="ekran">
+  <div class="ekran__glowka"><span class="ekran__sygnatura">D-01</span><h2>Ekran otwarcia</h2></div>
+  <p class="ekran__opis">Jedno pole framowane, jedna linia liczb, reszta oddana obrazowi. Pole zapytania jest
+    widoczne od pierwszej klatki, bez przewijania.</p>
+  <div class="hero">
+    <canvas id="hero-gilosz" aria-hidden="true"></canvas>
+    <div class="hero__swiatlo"></div>
+    <div class="hero__tresc">
+      <div style="display:flex;align-items:center;gap:26px;flex-wrap:wrap;padding:20px 30px 0">
+        <span class="lx-znak lx-znak--na-ciemnym">
+          <svg class="lx-znak__sygnet" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
+            <path class="lx-znak__rama" d="M 11 8 H 53 A 3 3 0 0 1 56 11 V 53 A 3 3 0 0 1 53 56 H 11 A 3 3 0 0 1 8 53 V 11 A 3 3 0 0 1 11 8 Z"/>
+            <text y="41.98" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="28"><tspan x="17.414" class="lx-znak__inicjal">l</tspan><tspan x="23.074" class="lx-znak__reszta">e</tspan><tspan x="33.862" class="lx-znak__reszta">x</tspan></text>
+          </svg>
+          <span class="lx-znak__napis" style="font-size:17px"><span class="lx-znak__spolka">Danaco</span> <span class="lx-znak__produkt">LEX</span></span>
+        </span>
+        <span style="display:flex;gap:22px;font-size:12.5px;color:var(--color-text-light-muted);flex-wrap:wrap">
+          <span>Akty prawne</span><span>Orzecznictwo</span><span>Komentarze</span><span>Jak to działa</span></span>
+      </div>
+      <div style="padding:clamp(40px,6vw,72px) 30px clamp(34px,4vw,54px);max-width:660px">
+        <h2 class="lx-tytul" style="font-size:clamp(30px,4.8vw,52px);color:var(--color-text-light)">Cały polski porządek prawny.</h2>
+        <p style="font-family:var(--font-display);font-style:italic;font-weight:600;font-size:clamp(24px,3.6vw,38px);line-height:1.12;margin:6px 0 0;color:var(--color-brand-gold-hover)">Pytaj własnymi słowami.</p>
+        <div class="pole-otwarcia" style="margin-top:clamp(28px,3.4vw,40px)">
+          <svg class="lx-ikona" viewBox="0 0 24 24" aria-hidden="true" style="--lx-ikona-bok:19px;color:var(--color-brand-gold)"><use href="#lx-ikona-szukaj"/></svg>
+          <span style="font-size:15px;color:var(--color-text-light-secondary)">Kiedy przedawnia się roszczenie z faktury wobec przedsiębiorcy?</span>
+          <span class="kursor"></span>
+        </div>
+        <p style="font-size:13px;color:var(--color-text-light-muted);margin:14px 0 0;max-width:46ch">Odpowiedź składana ze źródeł — każde zdanie z odsyłaczem do jednostki redakcyjnej.</p>
+      </div>
+      <p class="mono-rzad" style="padding:0 30px 26px">
+        <span>31&nbsp;480 aktów</span><span>stan na 03.09.2026</span><span>bez konta i bez opłat</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="ekran-d-08" class="ekran">
+  <div class="ekran__glowka"><span class="ekran__sygnatura">D-08</span><h2>Dziedziny prawa</h2></div>
+  <p class="ekran__opis">Wejście dla osoby, która nie wie, jak nazwać to, czego szuka. Kafel niesie liczbę jednostek,
+    akty wiodące i trzy najczęstsze pytania.</p>
+  <div class="dziedziny">
+    <article class="lx-karta">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <span class="lx-dane" style="color:var(--color-brand-gold-darker)">04</span>
+        <svg class="lx-ikona" viewBox="0 0 24 24" aria-hidden="true" style="--lx-ikona-bok:22px;color:var(--color-brand-primary)"><use href="#lx-ikona-akt"/></svg>
+      </div>
+      <h3 style="font-family:var(--font-display);font-weight:700;font-size:19px;margin:8px 0 4px">Prawo cywilne</h3>
+      <p class="lx-dane" style="margin:0 0 10px">Kodeks cywilny · KPC · ustawa o kosztach sądowych</p>
+      <p style="font-size:12.5px;color:var(--color-text-secondary);margin:0">Kiedy roszczenie się przedawnia? · Jak liczy się termin na sprzeciw? · Co to jest legitymacja czynna?</p>
+      <p class="lx-dane" style="margin:12px 0 0;color:var(--color-brand-primary)">2 148 jednostek redakcyjnych →</p>
+    </article>
+    <article class="lx-karta">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <span class="lx-dane" style="color:var(--color-brand-gold-darker)">09</span>
+        <svg class="lx-ikona" viewBox="0 0 24 24" aria-hidden="true" style="--lx-ikona-bok:22px;color:var(--color-brand-primary)"><use href="#lx-ikona-archiwum"/></svg>
+      </div>
+      <h3 style="font-family:var(--font-display);font-weight:700;font-size:19px;margin:8px 0 4px">Prawo pracy</h3>
+      <p class="lx-dane" style="margin:0 0 10px">Kodeks pracy · ustawa o minimalnym wynagrodzeniu</p>
+      <p style="font-size:12.5px;color:var(--color-text-secondary);margin:0">Ile wynosi okres wypowiedzenia? · Czym jest mobbing w rozumieniu kodeksu? · Kiedy przysługuje odprawa?</p>
+      <p class="lx-dane" style="margin:12px 0 0;color:var(--color-brand-primary)">1 037 jednostek redakcyjnych →</p>
+    </article>
+  </div>
+  <p class="podpis">Dwa z dwunastu kafli. Liczby przykładowe — pole na dane rzeczywiste z indeksu.</p>
+</section>
+
+<section id="ekran-d-10" class="ekran">
+  <div class="ekran__glowka"><span class="ekran__sygnatura">D-10</span><h2>Widok mobilny</h2></div>
+  <p class="ekran__opis">Trzy kolumny składają się w jedną, kontekst przechodzi do arkusza wysuwanego od dołu,
+    a pole zapytania przykleja się do dolnej krawędzi w zasięgu kciuka.</p>
+  <div style="display:flex;gap:18px;justify-content:center;flex-wrap:wrap">
+    <div class="telefon">
+      <div style="background:var(--color-bg-hero);padding:9px 11px;display:flex;align-items:center;gap:7px">
+        <span class="lx-znak lx-znak--na-ciemnym">
+          <svg class="lx-znak__sygnet" viewBox="0 0 64 64" width="18" height="18" aria-hidden="true">
+            <path class="lx-znak__rama" d="M 11 8 H 53 A 3 3 0 0 1 56 11 V 53 A 3 3 0 0 1 53 56 H 11 A 3 3 0 0 1 8 53 V 11 A 3 3 0 0 1 11 8 Z"/>
+            <text y="41.98" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="28"><tspan x="17.414" class="lx-znak__inicjal">l</tspan><tspan x="23.074" class="lx-znak__reszta">e</tspan><tspan x="33.862" class="lx-znak__reszta">x</tspan></text></svg>
+          <span class="lx-znak__napis" style="font-size:12px"><span class="lx-znak__spolka">Danaco</span> <span class="lx-znak__produkt">LEX</span></span></span>
+      </div>
+      <div style="padding:11px">
+        <span class="lx-stan lx-stan--maly">obowiązujący</span>
+        <p style="font-family:var(--font-display);font-weight:700;font-size:15px;margin:9px 0 6px">Art. 118 KC</p>
+        <p style="font-size:11.5px;line-height:1.65;margin:0;color:var(--color-text-secondary)">Jeżeli przepis szczególny nie stanowi inaczej, termin <mark class="lx-trafienie">przedawnienia</mark> wynosi sześć lat…</p>
+      </div>
+      <div style="border-top:1px solid var(--color-border-subtle);padding:9px 11px;display:flex;align-items:center;gap:7px;background:var(--color-bg-surface-2)">
+        <svg class="lx-ikona" viewBox="0 0 24 24" aria-hidden="true" style="--lx-ikona-bok:13px;--lx-ikona-kreska:1.8;color:var(--color-brand-gold)"><use href="#lx-ikona-szukaj"/></svg>
+        <span style="font-size:10.5px;color:var(--color-text-muted)">Zadaj pytanie</span></div>
+    </div>
+    <div class="telefon" style="position:relative">
+      <div style="background:var(--color-bg-hero);padding:9px 11px">
+        <span class="lx-znak lx-znak--na-ciemnym"><span class="lx-znak__napis" style="font-size:12px"><span class="lx-znak__spolka">Danaco</span> <span class="lx-znak__produkt">LEX</span></span></span></div>
+      <div style="padding:11px"><p style="font-size:11.5px;margin:0;color:var(--color-text-muted)">Treść aktu pod arkuszem kontekstu…</p></div>
+      <div style="position:absolute;left:0;right:0;bottom:0;background:var(--color-bg-surface);border-top:1px solid var(--color-border-default);border-radius:16px 16px 0 0;box-shadow:var(--shadow-lg);padding:12px">
+        <span style="display:block;width:34px;height:3px;border-radius:2px;background:var(--color-border-default);margin:0 auto 9px"></span>
+        <p class="lx-naw__grupa" style="margin:0 0 6px">Kontekst</p>
+        <span class="lx-stan lx-stan--maly">obowiązujący <span class="lx-stan__data">od 2018-07-09</span></span>
+        <p class="lx-dane" style="color:var(--color-brand-primary);margin:9px 0 0">art. 117 · art. 119 · art. 123</p>
+      </div>
+    </div>
+  </div>
+  <p class="podpis">Dwa stany widoku mobilnego: lektura i otwarty arkusz kontekstu.</p>
+</section>
+
+<section id="ekran-d-03" class="ekran">
+  <div class="ekran__glowka"><span class="ekran__sygnatura">D-03</span><h2>Widok odpowiedzi</h2></div>
+  <p class="ekran__opis">Układ i kolejność jak w makiecie odniesienia: lewa kolumna wymienia akty, z których
+    złożono odpowiedź, i akty powiązane; prawa niesie stan, cytowaną jednostkę i oś wersji.
+    Stopka robocza podaje stan prawny, zakres i gęstość.</p>
+  <div class="lx-powloka">
+    <div class="lx-pasek">
+      <span class="lx-pasek__znak"><span class="lx-pasek__znak-a">Danaco</span> <span class="lx-pasek__znak-b">LEX</span></span>
+      <span class="lx-omniboks">
+        <svg class="lx-ikona" viewBox="0 0 24 24" aria-hidden="true" style="--lx-ikona-bok:16px;--lx-ikona-kreska:1.7"><use href="#lx-ikona-szukaj"/></svg>
+        przedawnienie roszczenia z umowy o dzieło</span>
+      <span class="lx-zeton-daty">stan na dziś</span>
+      <span class="lx-zeton-daty" style="background:transparent;border:1px solid var(--color-border-light);color:var(--color-text-light-secondary)">ustawy</span>
+      <span class="lx-zeton-daty" style="background:transparent;border:1px solid var(--color-border-light);color:var(--color-text-light-secondary)">orzecznictwo</span>
+    </div>
+    <div class="lx-trzy">
+      <nav class="lx-naw" aria-label="Akty w odpowiedzi i powiązane">
+        <p class="lx-naw__grupa">Akty w odpowiedzi</p>
+        <a class="lx-naw__pozycja lx-naw__pozycja--biezaca" href="#">Kodeks cywilny<br><span class="lx-dane">art. 646</span></a>
+        <a class="lx-naw__pozycja" href="#">Kodeks cywilny<br><span class="lx-dane">art. 118</span></a>
+        <a class="lx-naw__pozycja" href="#">Kodeks cywilny<br><span class="lx-dane">art. 120 § 1</span></a>
+        <p class="lx-naw__grupa" style="margin-top:14px">Powiązane</p>
+        <a class="lx-naw__pozycja" href="#">Umowa o dzieło<br><span class="lx-dane">art. 627–646</span></a>
+        <a class="lx-naw__pozycja" href="#">Przedawnienie<br><span class="lx-dane">art. 117–125</span></a>
+      </nav>
+      <div class="lx-glowna">
+        <p class="lx-pytanie">Zapytanie · <strong>przedawnienie roszczenia z umowy o dzieło</strong></p>
+        <h3 class="lx-naglowek lx-naglowek--odpowiedz">Dwa lata od oddania dzieła — termin szczególny wobec zasady ogólnej</h3>
+        <div class="lx-tresc" style="margin-top:10px;color:var(--color-text-primary)">
+          <p style="margin:0 0 12px">Roszczenia wynikające z umowy o dzieło przedawniają się z upływem dwóch lat
+            od dnia oddania dzieła, a jeżeli dzieło nie zostało oddane — od dnia, w którym zgodnie z umową
+            miało być oddane.<a class="lx-kotwica" href="#zr-1">1</a></p>
+          <p style="margin:0">Termin ten wyprzedza zasadę ogólną sześciu lat, a trzech lat dla roszczeń związanych
+            z działalnością gospodarczą.<a class="lx-kotwica" href="#zr-2">2</a> Bieg przedawnienia rozpoczyna się
+            od dnia wymagalności roszczenia.<a class="lx-kotwica" href="#zr-3">3</a></p>
+        </div>
+        <ul class="lx-zrodla">
+          <li class="lx-zrodla__pozycja lx-zrodla__pozycja--aktywna" id="zr-1">
+            <span class="lx-zrodla__numer">1</span>
+            <span><b class="lx-zrodla__tytul">Kodeks cywilny — art. 646</b>
+              <span class="lx-zrodla__sygnatura">Dz.U. 1964 nr 16 poz. 93 · art. 646</span>
+              <span class="lx-zrodla__fragment">Roszczenia wynikające z umowy o dzieło przedawniają się z upływem lat dwóch od dnia oddania dzieła…</span></span></li>
+          <li class="lx-zrodla__pozycja" id="zr-2">
+            <span class="lx-zrodla__numer">2</span>
+            <span><b class="lx-zrodla__tytul">Kodeks cywilny — art. 118</b>
+              <span class="lx-zrodla__sygnatura">Dz.U. 1964 nr 16 poz. 93 · art. 118</span>
+              <span class="lx-zrodla__fragment">Jeżeli przepis szczególny nie stanowi inaczej, termin przedawnienia wynosi sześć lat…</span></span></li>
+          <li class="lx-zrodla__pozycja" id="zr-3">
+            <span class="lx-zrodla__numer">3</span>
+            <span><b class="lx-zrodla__tytul">Kodeks cywilny — art. 120 § 1</b>
+              <span class="lx-zrodla__sygnatura">Dz.U. 1964 nr 16 poz. 93 · art. 120 § 1</span>
+              <span class="lx-zrodla__fragment">Bieg przedawnienia rozpoczyna się od dnia, w którym roszczenie stało się wymagalne…</span></span></li>
+        </ul>
+        <div class="lx-pokrycie" style="margin-top:16px">
+          <span>Pokrycie źródłami</span>
+          <span class="lx-pokrycie__slupki" role="img" aria-label="3 z 3 twierdzeń zakotwiczone">
+            <i class="lx-pokrycie__slupek lx-pokrycie__slupek--pelny"></i>
+            <i class="lx-pokrycie__slupek lx-pokrycie__slupek--pelny"></i>
+            <i class="lx-pokrycie__slupek lx-pokrycie__slupek--pelny"></i></span>
+          <span>3 z 3 twierdzeń zakotwiczone</span></div>
+        <p class="lx-zastrzezenie" style="margin-top:16px"><strong>Odpowiedź złożono wyłącznie z powołanych wyżej jednostek redakcyjnych.</strong>
+          Serwis nie ocenia Twojej sprawy i nie udziela porady prawnej. Przed użyciem sprawdź treść źródeł.</p>
+        <div class="lx-dzialania" style="flex-direction:column;align-items:flex-start">
+          <button class="lx-btn lx-btn--glowny" type="button">Zapisz do zbioru</button>
+          <button class="lx-btn lx-btn--obrys" type="button">Kopiuj z przypisami</button>
+          <button class="lx-btn lx-btn--cichy" type="button">Zgłoś błąd</button>
+        </div>
+      </div>
+      <aside class="lx-kontekst">
+        <span class="lx-stan">obowiązujący <span class="lx-stan__data">od 1965-01-01</span></span>
+        <div class="lx-akt-naglowek" style="margin-top:12px">
+          <span class="lx-akt-naglowek__tytul">Art. 646</span>
+          <span class="lx-akt-naglowek__sygnatura">Dz.U. 1964 nr 16 poz. 93</span>
+        </div>
+        <div class="lx-jednostka lx-jednostka--wskazana" style="margin-bottom:0">
+          <span class="lx-jednostka__oznaczenie">art. 646</span>
+          <p class="lx-jednostka__tresc" style="font-size:13.5px;margin:0">Roszczenia wynikające z umowy o dzieło
+            <mark class="lx-trafienie">przedawniają się</mark> z upływem lat dwóch od dnia oddania dzieła,
+            a jeżeli dzieło nie zostało oddane — od dnia, w którym zgodnie z treścią umowy miało być oddane.</p>
+        </div>
+        <p class="lx-naw__grupa" style="margin:16px 0 8px 0">Oś wersji</p>
+        <div class="lx-os">
+          <div class="lx-os__wiersz"><span class="lx-dane">1965-01-01</span><span class="lx-os__belka"></span></div>
+          <div class="lx-os__wiersz lx-os__wiersz--biezaca"><span class="lx-dane">stan na dziś</span><span class="lx-os__belka"></span></div>
+          <div class="lx-os__wiersz"><span class="lx-dane">brak zmian</span><span class="lx-os__belka"></span></div>
+        </div>
+      </aside>
+    </div>
+    <div class="lx-stopka-robocza">
+      <span>stan prawny: 2026-09-03 · zakres: ustawy + akty wykonawcze</span>
+      <span>gęstość: przestronna</span>
+    </div>
+  </div>
+  <p class="podpis">Odpowiada sekcji „Powłoka" makiety odniesienia — DESIGN-VIEW.md, rozdz. 4 i 5.
+    Treść oparta na brzmieniu art. 646, art. 118 i art. 120 § 1 Kodeksu cywilnego.</p>
+</section>
+
+<section id="ekran-d-04" class="ekran">
+  <div class="ekran__glowka"><span class="ekran__sygnatura">D-04</span><h2>Czytnik aktu</h2></div>
+  <p class="ekran__opis">Jednostka redakcyjna jako obiekt: własny adres, własny stan, własne wyróżnienie trafienia.
+    Brzmienie uchylone pokazywane przekreśleniem, nie ukrywane.</p>
+  <div class="ramka" style="padding:24px">
+    <div class="lx-akt-naglowek">
+      <span class="lx-akt-naglowek__tytul">Kodeks cywilny</span>
+      <span class="lx-akt-naglowek__sygnatura">Dz.U. 1964 nr 16 poz. 93</span>
+      <span class="lx-stan" style="margin-left:auto">obowiązujący <span class="lx-stan__data">od 2018-07-09</span></span>
+    </div>
+    <div class="lx-jednostka lx-jednostka--wskazana">
+      <span class="lx-jednostka__oznaczenie">Art. 118</span>
+      <p class="lx-jednostka__tresc" style="margin:0">Jeżeli przepis szczególny nie stanowi inaczej, termin
+        <mark class="lx-trafienie">przedawnienia</mark> wynosi sześć lat, a dla roszczeń o świadczenia okresowe
+        oraz roszczeń związanych z prowadzeniem działalności gospodarczej — <mark class="lx-trafienie">trzy lata</mark>.</p>
+    </div>
+    <div class="lx-jednostka">
+      <span class="lx-jednostka__oznaczenie">Art. 119</span>
+      <p class="lx-jednostka__tresc" style="margin:0">Terminy przedawnienia nie mogą być skracane ani przedłużane przez czynność prawną.</p>
+    </div>
+    <div class="lx-jednostka">
+      <span class="lx-jednostka__oznaczenie">Art. 120 § 1</span>
+      <p class="lx-jednostka__tresc" style="margin:0">Bieg przedawnienia rozpoczyna się od dnia, w którym roszczenie
+        stało się <mark class="lx-trafienie">wymagalne</mark>.</p>
+    </div>
+    <div class="lx-jednostka lx-jednostka--uchylona">
+      <span class="lx-jednostka__oznaczenie">Art. 118¹ · brzmienie uchylone</span>
+      <p class="lx-jednostka__tresc" style="margin:0 0 8px">Treść jednostki redakcyjnej uchylonej — pokazywana
+        z przekreśleniem i żetonem stanu, nigdy usuwana z widoku.</p>
+      <span class="lx-stan lx-stan--uchylony">uchylony <span class="lx-stan__data">2018-07-09</span></span>
+    </div>
+  </div>
+</section>
+
+<section id="ekran-d-05" class="ekran">
+  <div class="ekran__glowka"><span class="ekran__sygnatura">D-05</span><h2>Oś wersji i porównanie brzmień</h2></div>
+  <p class="ekran__opis">Wybranie dwóch punktów osi otwiera porównanie różnicowe: dodane podkreślone na zielono,
+    usunięte na czerwonym tle.</p>
+  <div class="ramka" style="padding:24px">
+    <div style="display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:14px">
+      <span class="lx-dane">art. 118 k.c. · 2 różnice</span>
+      <span class="lx-stan lx-stan--archiwalny">wersja archiwalna</span>
+      <span style="color:var(--color-text-muted)">→</span>
+      <span class="lx-stan">obowiązujący</span>
+    </div>
+    <div class="lx-os" style="margin-bottom:18px">
+      <div class="lx-os__wiersz lx-os__wiersz--biezaca"><span class="lx-dane">2018-07-09 →</span><span class="lx-os__belka"></span></div>
+      <div class="lx-os__wiersz"><span class="lx-dane">2014-09-25</span><span class="lx-os__belka"></span></div>
+      <div class="lx-os__wiersz"><span class="lx-dane">1990-10-01</span><span class="lx-os__belka"></span></div>
+    </div>
+    <div class="lx-porownanie">
+      <div class="lx-karta">
+        <p class="lx-dane" style="margin:0 0 8px">brzmienie do 2018-07-08</p>
+        <p style="font-size:14px;line-height:1.65;margin:0">Termin przedawnienia wynosi
+          <del>dziesięć lat</del>, a dla roszczeń o świadczenia okresowe — trzy lata.</p>
+      </div>
+      <div class="lx-karta">
+        <p class="lx-dane" style="margin:0 0 8px">brzmienie od 2018-07-09</p>
+        <p style="font-size:14px;line-height:1.65;margin:0">Termin przedawnienia wynosi
+          <ins>sześć lat</ins>, a dla roszczeń o świadczenia okresowe — trzy lata<ins>; koniec terminu
+          przypada na ostatni dzień roku kalendarzowego</ins>.</p>
+      </div>
+    </div>
+  </div>
+  <p class="podpis">Przykład oparty na nowelizacji art. 118 Kodeksu cywilnego z 13 kwietnia 2018 r.</p>
+</section>
+
+<section id="ekran-d-06" class="ekran">
+  <div class="ekran__glowka"><span class="ekran__sygnatura">D-06</span><h2>Zestawienie orzecznictwa w trzech gęstościach</h2></div>
+  <p class="ekran__opis">Ten sam kod komponentu; różnica wyłącznie w wartościach trzech tokenów gęstości
+    sterowanych atrybutem <code>data-gestosc</code>.</p>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px">
+    <span class="lx-przelacznik">
+      <button class="lx-przelacznik__opcja" type="button" aria-pressed="true">Sąd Najwyższy</button>
+      <button class="lx-przelacznik__opcja" type="button" aria-pressed="false">Sądy powszechne</button>
+      <button class="lx-przelacznik__opcja" type="button" aria-pressed="false">TK</button>
+      <button class="lx-przelacznik__opcja" type="button" aria-pressed="false">TSUE</button>
+    </span>
+    <span class="podpis" style="margin:0 0 0 auto">przełącznik zakresu · komponent własny</span>
+  </div>
+  <div class="dwa">
+    <div>
+      <p class="podpis" style="margin:0 0 8px">zwarta · 32 px</p>
+      <div class="lx-lista" data-gestosc="zwarta">
+        <div class="lx-lista__wiersz"><span class="lx-lista__sygnatura">III CZP 45/19</span><span class="lx-lista__teza">Uchwała w przedmiocie biegu terminu przedawnienia</span><span class="lx-lista__meta">29.10.2019</span></div>
+        <div class="lx-lista__wiersz"><span class="lx-lista__sygnatura">V ACa 1043/21</span><span class="lx-lista__teza">Legitymacja czynna nabywcy wierzytelności</span><span class="lx-lista__meta">14.09.2023</span></div>
+        <div class="lx-lista__wiersz"><span class="lx-lista__sygnatura">II Ca 456/24</span><span class="lx-lista__teza">Skutki braku uzupełnienia pozwu po przekazaniu sprawy</span><span class="lx-lista__meta">12.03.2025</span></div>
+      </div>
+    </div>
+    <div>
+      <p class="podpis" style="margin:0 0 8px">przestronna · 48 px</p>
+      <div class="lx-lista" data-gestosc="przestronna">
+        <div class="lx-lista__wiersz"><span class="lx-lista__sygnatura">III CZP 45/19</span><span class="lx-lista__teza">Uchwała w przedmiocie biegu terminu przedawnienia</span><span class="lx-lista__meta">29.10.2019</span></div>
+        <div class="lx-lista__wiersz"><span class="lx-lista__sygnatura">V ACa 1043/21</span><span class="lx-lista__teza">Legitymacja czynna nabywcy wierzytelności</span><span class="lx-lista__meta">14.09.2023</span></div>
+        <div class="lx-lista__wiersz"><span class="lx-lista__sygnatura">II Ca 456/24</span><span class="lx-lista__teza">Skutki braku uzupełnienia pozwu po przekazaniu sprawy</span><span class="lx-lista__meta">12.03.2025</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="podpis">Sygnatury przykładowe — przedmiotem makiety jest budowa wiersza, nie treść.</p>
+</section>
+
+<section id="ekran-d-09" class="ekran">
+  <div class="ekran__glowka"><span class="ekran__sygnatura">D-09</span><h2>Komplet pięciu stanów widoku</h2></div>
+  <p class="ekran__opis">DESIGN-VIEW.md, rozdz. 12. Makieta odniesienia pokazuje cztery karty, a w opisie
+    mówi o komplecie pięciu — brakującym jest stan spoczynkowy, od którego liczy się każdy inny.
+    Poniżej komplet.</p>
+  <div class="dwa">
+    <div class="lx-karta">
+      <p class="podpis" style="margin:0 0 8px">Spoczynkowy</p>
+      <p style="font-size:13px;margin:0 0 10px;color:var(--color-text-secondary)">Wynik gotowy — treść docelowa. Stan, od którego liczy się każdy inny.</p>
+      <span class="lx-stan">obowiązujący <span class="lx-stan__data">od 1965-01-01</span></span>
+      <p style="font-size:13px;line-height:1.65;margin:10px 0 0">Roszczenia wynikające z umowy o dzieło
+        <mark class="lx-trafienie">przedawniają się</mark> z upływem lat dwóch od dnia oddania dzieła.</p>
+    </div>
+
+    <div class="lx-karta">
+      <p class="podpis" style="margin:0 0 8px">Ładowanie</p>
+      <p style="font-size:13px;margin:0 0 12px;color:var(--color-text-secondary)">Szkielet o wymiarach treści docelowej — nigdy wskaźnik obrotowy w miejscu tekstu.</p>
+      <div class="lx-szkielet"><span class="lx-szkielet__linia"></span><span class="lx-szkielet__linia"></span><span class="lx-szkielet__linia"></span></div>
+    </div>
+
+    <div class="lx-karta">
+      <p class="podpis" style="margin:0 0 8px">Brak podstawy</p>
+      <p style="font-size:13px;margin:0 0 10px;color:var(--color-text-secondary)">System nie znalazł przepisu w wybranym zakresie. Treść generowana bez kotwic nie pojawia się.</p>
+      <p class="lx-dane" style="margin:0 0 12px">sprawdzono: ustawy · akty wykonawcze · stan na 2026-09-03</p>
+      <div class="lx-dzialania" style="margin-top:0">
+        <button class="lx-btn lx-btn--zielony" type="button" style="font-size:13px;padding:8px 16px">Rozszerz o orzecznictwo</button>
+        <button class="lx-btn lx-btn--cichy" type="button" style="font-size:13px;padding:8px 16px">Zmień datę</button>
+      </div>
+    </div>
+
+    <div class="lx-karta">
+      <p class="podpis" style="margin:0 0 8px">Pusty</p>
+      <p style="font-size:13px;margin:0 0 12px;color:var(--color-text-secondary)">Zbiór użytkownika bez pozycji — jedno zdanie i jedno działanie.</p>
+      <div style="display:flex;gap:12px;align-items:center">
+        <svg viewBox="0 0 64 64" width="34" height="34" style="opacity:.4;flex:none" aria-hidden="true">
+          <path d="M 11 8 H 53 A 3 3 0 0 1 56 11 V 53 A 3 3 0 0 1 53 56 H 11 A 3 3 0 0 1 8 53 V 11 A 3 3 0 0 1 11 8 Z" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+        <span style="font-size:13px;color:var(--color-text-secondary)">Zapisz przepis lub orzeczenie, aby wrócić do niego później.</span>
+      </div>
+      <div class="lx-dzialania" style="margin-top:12px">
+        <button class="lx-btn lx-btn--obrys" type="button" style="font-size:13px;padding:7px 15px">Przeglądaj akty</button>
+      </div>
+    </div>
+
+    <div class="lx-karta">
+      <p class="podpis" style="margin:0 0 8px">Błąd</p>
+      <p style="font-size:13px;margin:0 0 12px;color:var(--color-text-secondary)">Co się stało i co można zrobić; zapytanie i filtry zachowane.</p>
+      <p style="border-left:3px solid var(--color-error);background:var(--color-error-bg);padding:10px 12px;border-radius:6px;font-size:13px;color:var(--color-text-secondary);margin:0">
+        Nie udało się pobrać treści aktu. Spróbuj ponownie za chwilę; jeżeli błąd się powtórzy, napisz na support@danaco-group.pl.</p>
+    </div>
+  </div>
+  <p class="podpis">Kopia komunikatów za makietą odniesienia. Stan spoczynkowy dopisany zgodnie z DESIGN-VIEW.md, rozdz. 12.</p>
+</section>
+
+<section id="ekran-d-02" class="ekran">
+  <div class="ekran__glowka"><span class="ekran__sygnatura">D-02</span><h2>Formularze i przyciski</h2></div>
+  <p class="ekran__opis">Komplet stanów pola i cztery odmiany przycisku. Etykieta jest zawsze widoczna;
+    etykieta wyłącznie w miejscu wpisu jest w systemie zabroniona.</p>
+  <div class="ramka" style="padding:24px">
+    <div style="display:grid;gap:16px;max-width:440px">
+      <label class="lx-pole"><span class="lx-pole__etykieta">Sygnatura orzeczenia</span>
+        <input class="lx-pole__wejscie" type="text" value="III CZP 45/19"></label>
+      <label class="lx-pole"><span class="lx-pole__etykieta">Data odniesienia</span>
+        <input class="lx-pole__wejscie" type="text" value="2026-09-03">
+        <span class="lx-pole__podpowiedz">Ustawienie daty przestawia stan prawny na całym ekranie.</span></label>
+      <label class="lx-pole"><span class="lx-pole__etykieta">Numer pozycji dziennika</span>
+        <input class="lx-pole__wejscie" type="text" value="Dz.U. 1964/16/93x" aria-invalid="true">
+        <span class="lx-pole__blad">Numer pozycji zawiera literę. Wpisz sam numer, np. 93.</span></label>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+      <button class="lx-btn lx-btn--glowny" type="button">Zapisz do zbioru</button>
+      <button class="lx-btn lx-btn--zielony" type="button">Zadaj pytanie</button>
+      <button class="lx-btn lx-btn--obrys" type="button">Przeglądaj akty</button>
+      <button class="lx-btn lx-btn--cichy" type="button">Anuluj</button>
+    </div>
+  </div>
+</section>
+
+<section id="ekran-d-13" class="ekran">
+  <div class="ekran__glowka"><span class="ekran__sygnatura">D-13</span><h2>Trzy przełomy w rzeczywistym renderowaniu</h2></div>
+  <p class="ekran__opis">Ta sama powłoka (<code>powloka.html</code>) osadzona w trzech szerokościach.
+    Każda ramka ma własny widok, więc zapytania medialne z <code>komponenty.css</code> działają naprawdę —
+    to nie jest rysunek zachowania, tylko jego wykonanie. Wyprowadzenie szerokości:
+    <code>DESIGN-SYSTEM.md</code>, rozdz. 11.</p>
+  <div class="przelomy">
+    <figure class="przelom">
+      <div class="przelom__ramka" style="--bok:1240px"><iframe src="powloka.html" title="Powłoka przy 1240 px"></iframe></div>
+      <figcaption><b>1240 px</b> — trzy kolumny. Powyżej przełomu czytnika; kontekst stoi z prawej.</figcaption>
+    </figure>
+    <figure class="przelom">
+      <div class="przelom__ramka" style="--bok:1000px"><iframe src="powloka.html" title="Powłoka przy 1000 px"></iframe></div>
+      <figcaption><b>1000 px</b> — poniżej 1200. Kontekst schodzi pod treść, nawigacja zostaje kolumną.</figcaption>
+    </figure>
+    <figure class="przelom">
+      <div class="przelom__ramka" style="--bok:560px"><iframe src="powloka.html" title="Powłoka przy 560 px"></iframe></div>
+      <figcaption><b>560 px</b> — poniżej 900 i 600. Jedna kolumna, ciaśniejsze marginesy treści.</figcaption>
+    </figure>
+  </div>
+  <p class="podpis">Znacznik stanu prawnego i data odniesienia zostają widoczne na każdej z trzech szerokości —
+    reguła nienegocjowalna z <code>DESIGN-VIEW.md</code>, rozdz. 3.</p>
+</section>
+
+<section id="ekran-d-11" class="ekran">
+  <div class="ekran__glowka"><span class="ekran__sygnatura">D-11</span><h2>Stopka serwisu</h2></div>
+  <p class="ekran__opis">Miejsce zaufania: zakres zbioru, źródło danych, zasady korzystania, przejście do marki
+    siostrzanej i stałe zastrzeżenie prawne.</p>
+  <div class="ramka tlo-ciemne" style="padding:26px;border-top:2px solid var(--color-brand-gold)">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:18px">
+      <div><p style="margin:0 0 6px;font-size:12.5px;font-weight:600;color:var(--color-text-light)">Zbiór</p>
+        <p class="lx-dane" style="margin:0;line-height:1.95;color:var(--color-text-light-muted)">Akty powszechnie obowiązujące<br>Orzecznictwo<br>Komentarze redakcyjne</p></div>
+      <div><p style="margin:0 0 6px;font-size:12.5px;font-weight:600;color:var(--color-text-light)">Dane</p>
+        <p class="lx-dane" style="margin:0;line-height:1.95;color:var(--color-text-light-muted)">Źródła urzędowe<br>Aktualizacja dobowa<br>Historia wersji od 1990</p></div>
+      <div><p style="margin:0 0 6px;font-size:12.5px;font-weight:600;color:var(--color-text-light)">Korzystanie</p>
+        <p class="lx-dane" style="margin:0;line-height:1.95;color:var(--color-text-light-muted)">Bezpłatnie, bez konta<br>Zasady cytowania<br>Zgłoszenie błędu</p></div>
+      <div><p style="margin:0 0 6px;font-size:12.5px;font-weight:600;color:var(--color-text-light)">Rodzina Danaco</p>
+        <p class="lx-dane" style="margin:0;line-height:1.95;color:var(--color-text-light-muted)">e-kancelaria.app<br>analiza sprawy i pisma</p></div>
+    </div>
+    <p style="margin:18px 0 0;padding-top:14px;border-top:1px solid var(--color-border-light);font-size:11.5px;color:var(--color-text-light-muted);max-width:78ch">
+      Danaco LEX udostępnia teksty aktów prawnych i orzeczeń oraz odpowiedzi składane na ich podstawie.
+      Serwis nie świadczy pomocy prawnej i nie udziela porad prawnych w rozumieniu przepisów o zawodach prawniczych.</p>
+  </div>
+</section>
+
+</div>
+</div>
+<script>
+(function(){
+  "use strict";
+  function gilosz(cv,o){
+    if(!cv) return;
+    var dpr=Math.min(window.devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;
+    if(!w||!h) return;
+    cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+    var g=cv.getContext("2d"); if(!g) return;
+    g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,w,h);
+    var cx=w*o.cx, cy=h*o.cy, R=Math.max(w,h)*o.skala;
+    g.lineWidth=.6;
+    for(var i=0;i<o.warstwy;i++){
+      var t=i/o.warstwy, r=R*(1-t*0.55);
+      g.strokeStyle="rgba(174,138,56,"+(0.10+0.22*(1-t)).toFixed(3)+")";
+      g.beginPath();
+      for(var a=0;a<=Math.PI*2+0.01;a+=0.012){
+        var m=r*(1+o.mimosrod*Math.cos(o.ramiona*a+t*Math.PI*2));
+        var x=cx+m*Math.cos(a+t*0.22), y=cy+m*Math.sin(a+t*0.22)*o.splaszczenie;
+        if(a===0) g.moveTo(x,y); else g.lineTo(x,y);
+      }
+      g.closePath(); g.stroke();
+    }
+  }
+  function rysuj(){
+    gilosz(document.getElementById("hero-gilosz"),
+      {ramiona:9,mimosrod:.26,warstwy:22,skala:.72,splaszczenie:.46,cx:.78,cy:.30});
+  }
+  rysuj();
+  var t; window.addEventListener("resize",function(){clearTimeout(t);t=setTimeout(rysuj,180);});
+})();
+</script>
+</body>
+</html>
+
+<script>
+// Ramka renderuje powloke w szerokosci docelowej, a potem skaluje ja do miejsca,
+// ktore ma na stronie. Bez tego przy 1240 px pojawilby sie poziomy pasek przewijania
+// calego dokumentu — a strona nigdy nie przewija sie w poziomie (standard DL-CSS-01).
+//
+// Wysokosc podaje sama powloka przez postMessage. Odczyt z zewnatrz nie dziala:
+// przegladarka traktuje kazdy plik file:// jako osobne zrodlo. Stala wysokosc tez
+// nie wystarcza — przy wezszym ukladzie powloka rosnie (905 px przy trzech kolumnach,
+// 1195 przy dwoch, 1487 przy jednej), wiec obcinala sie bez zadnego widocznego sladu.
+(function(){
+  var wysokosci = new WeakMap();
+  function skaluj(r){
+    var bok = parseFloat(getComputedStyle(r).getPropertyValue('--bok'));
+    var f = r.querySelector('iframe');
+    var s = Math.min(1, r.clientWidth / bok);
+    var wys = wysokosci.get(f) || 820;
+    f.style.height = wys + 'px';
+    f.style.setProperty('--skala', s);
+    r.style.height = Math.round(wys * s) + 'px';
+  }
+  function wszystkie(){ document.querySelectorAll('.przelom__ramka').forEach(skaluj); }
+  addEventListener('message', function(e){
+    var d = e.data;
+    if (!d || !d.lxPowloka) return;
+    document.querySelectorAll('.przelom__ramka iframe').forEach(function(f){
+      if (f.contentWindow === e.source) {
+        wysokosci.set(f, d.wysokosc);
+        skaluj(f.parentElement);
+      }
+    });
+  });
+  addEventListener('load', wszystkie);
+  addEventListener('resize', wszystkie);
+  wszystkie();
+})();
+</script>
+
+</body>
+</html>

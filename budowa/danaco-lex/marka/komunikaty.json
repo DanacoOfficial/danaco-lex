@@ -1,0 +1,378 @@
+{
+  "dokument": "DL-TG-01",
+  "wersja": "1.0.1",
+  "uwaga": "Zrodlo: TON-GLOSU.md. Plik generowany — nie edytowac recznie.",
+  "zabronione": [
+    "porada prawna",
+    "doradzamy",
+    "masz szansę",
+    "wygrasz",
+    "na pewno",
+    "gwarantujemy",
+    "to oznacza, że w Twojej sprawie",
+    "powinieneś złożyć",
+    "nie musisz płacić",
+    "sprawa jest prosta",
+    "sąd na pewno uzna"
+  ],
+  "komunikaty": [
+    {
+      "id": "kom-01",
+      "grupa": "wyszukiwanie",
+      "sytuacja": "Odpowiedź złożona",
+      "tresc": "Odpowiedź złożono wyłącznie z powołanych niżej jednostek redakcyjnych.",
+      "skrocony": "Złożono ze źródeł poniżej.",
+      "pola": []
+    },
+    {
+      "id": "kom-02",
+      "grupa": "wyszukiwanie",
+      "sytuacja": "Brak podstawy",
+      "tresc": "Nie znaleziono przepisu w wybranym zakresie. Treść generowana bez kotwic nie pojawia się.",
+      "skrocony": "Brak podstawy w tym zakresie.",
+      "pola": []
+    },
+    {
+      "id": "kom-03",
+      "grupa": "wyszukiwanie",
+      "sytuacja": "Wykaz sprawdzonego",
+      "tresc": "sprawdzono: {zakres} · stan na {data}",
+      "skrocony": "{zakres} · {data}",
+      "pola": [
+        "data",
+        "zakres"
+      ]
+    },
+    {
+      "id": "kom-04",
+      "grupa": "wyszukiwanie",
+      "sytuacja": "Brak trafień dosłownych",
+      "tresc": "Brak trafień dla tego zapisu. Spróbuj nazwy instytucji prawnej zamiast opisu sytuacji.",
+      "skrocony": "Brak trafień. Spróbuj nazwy instytucji.",
+      "pola": []
+    },
+    {
+      "id": "kom-05",
+      "grupa": "wyszukiwanie",
+      "sytuacja": "Rozpoznano sygnaturę",
+      "tresc": "Rozpoznano sygnaturę orzeczenia.",
+      "skrocony": "sygnatura",
+      "pola": []
+    },
+    {
+      "id": "kom-06",
+      "grupa": "wyszukiwanie",
+      "sytuacja": "Rozpoznano jednostkę",
+      "tresc": "Rozpoznano oznaczenie jednostki redakcyjnej.",
+      "skrocony": "jednostka",
+      "pola": []
+    },
+    {
+      "id": "kom-07",
+      "grupa": "wyszukiwanie",
+      "sytuacja": "Rozpoznano pozycję dziennika",
+      "tresc": "Rozpoznano pozycję dziennika urzędowego.",
+      "skrocony": "pozycja dziennika",
+      "pola": []
+    },
+    {
+      "id": "kom-08",
+      "grupa": "wyszukiwanie",
+      "sytuacja": "Pytanie w języku naturalnym",
+      "tresc": "Pytanie w języku naturalnym.",
+      "skrocony": "pytanie",
+      "pola": []
+    },
+    {
+      "id": "kom-09",
+      "grupa": "wyszukiwanie",
+      "sytuacja": "Wyszukiwanie w toku",
+      "tresc": "Przeszukiwanie zbioru…",
+      "skrocony": null,
+      "pola": []
+    },
+    {
+      "id": "kom-10",
+      "grupa": "wyszukiwanie",
+      "sytuacja": "Długie wyszukiwanie",
+      "tresc": "Przeszukiwanie trwa dłużej niż zwykle. Wynik pojawi się tutaj.",
+      "skrocony": "Trwa dłużej niż zwykle.",
+      "pola": []
+    },
+    {
+      "id": "kom-11",
+      "grupa": "wyszukiwanie",
+      "sytuacja": "Metryka zapytania",
+      "tresc": "przeszukano {liczba} jednostek redakcyjnych · {czas}",
+      "skrocony": "{liczba} jednostek · {czas}",
+      "pola": [
+        "czas",
+        "liczba"
+      ]
+    },
+    {
+      "id": "kom-12",
+      "grupa": "wyszukiwanie",
+      "sytuacja": "Pokrycie",
+      "tresc": "{n} z {n} twierdzeń zakotwiczone",
+      "skrocony": "{n}/{n} zakotwiczone",
+      "pola": [
+        "n"
+      ]
+    },
+    {
+      "id": "kom-13",
+      "grupa": "wyszukiwanie",
+      "sytuacja": "Propozycja rozszerzenia",
+      "tresc": "Rozszerz zakres o orzecznictwo, aby zobaczyć wykładnię przepisu.",
+      "skrocony": "Rozszerz o orzecznictwo",
+      "pola": []
+    },
+    {
+      "id": "kom-14",
+      "grupa": "wyszukiwanie",
+      "sytuacja": "Propozycja zmiany daty",
+      "tresc": "Zmień datę odniesienia, jeżeli interesuje Cię stan z innego dnia.",
+      "skrocony": "Zmień datę",
+      "pola": []
+    },
+    {
+      "id": "kom-15",
+      "grupa": "stan-prawny",
+      "sytuacja": "Obowiązujący",
+      "tresc": "obowiązujący · od {data}",
+      "skrocony": "obowiązujący",
+      "pola": [
+        "data"
+      ]
+    },
+    {
+      "id": "kom-16",
+      "grupa": "stan-prawny",
+      "sytuacja": "Uchylony",
+      "tresc": "uchylony · {data}",
+      "skrocony": "uchylony",
+      "pola": [
+        "data"
+      ]
+    },
+    {
+      "id": "kom-17",
+      "grupa": "stan-prawny",
+      "sytuacja": "Wejdzie w życie",
+      "tresc": "wejdzie w życie · {data}",
+      "skrocony": "wejdzie w życie",
+      "pola": [
+        "data"
+      ]
+    },
+    {
+      "id": "kom-18",
+      "grupa": "stan-prawny",
+      "sytuacja": "Wersja archiwalna",
+      "tresc": "wersja archiwalna · {od} – {do}",
+      "skrocony": "archiwalna",
+      "pola": [
+        "do",
+        "od"
+      ]
+    },
+    {
+      "id": "kom-19",
+      "grupa": "stan-prawny",
+      "sytuacja": "Ostrzeżenie o trybie historycznym",
+      "tresc": "Oglądasz stan prawny na {data}. Nie jest to stan obowiązujący.",
+      "skrocony": "Stan na {data}",
+      "pola": [
+        "data"
+      ]
+    },
+    {
+      "id": "kom-20",
+      "grupa": "stan-prawny",
+      "sytuacja": "Uchylenie w treści",
+      "tresc": "Ten przepis został uchylony {data}. Pokazujemy wersję archiwalną.",
+      "skrocony": "Uchylony {data}.",
+      "pola": [
+        "data"
+      ]
+    },
+    {
+      "id": "kom-21",
+      "grupa": "stan-prawny",
+      "sytuacja": "Wejście w życie w przyszłości",
+      "tresc": "Ten przepis wejdzie w życie {data}. Nie stosuje się go dzisiaj.",
+      "skrocony": "Wejdzie w życie {data}.",
+      "pola": [
+        "data"
+      ]
+    },
+    {
+      "id": "kom-22",
+      "grupa": "stan-prawny",
+      "sytuacja": "Liczba różnic",
+      "tresc": "{liczba} różnic między wersjami",
+      "skrocony": "{liczba} różnic",
+      "pola": [
+        "liczba"
+      ]
+    },
+    {
+      "id": "kom-23",
+      "grupa": "stan-prawny",
+      "sytuacja": "Brak zmian",
+      "tresc": "Brzmienie nie zmieniło się od {data}.",
+      "skrocony": "Bez zmian od {data}.",
+      "pola": [
+        "data"
+      ]
+    },
+    {
+      "id": "kom-24",
+      "grupa": "stan-prawny",
+      "sytuacja": "Ostatnia zmiana",
+      "tresc": "Ostatnia zmiana brzmienia: nowelizacja z {data} ({pozycja}).",
+      "skrocony": "Zmiana: {data}",
+      "pola": [
+        "data",
+        "pozycja"
+      ]
+    },
+    {
+      "id": "kom-25",
+      "grupa": "zbior-i-cytowanie",
+      "sytuacja": "Zbiór pusty",
+      "tresc": "Zapisz przepis lub orzeczenie, aby wrócić do niego później.",
+      "skrocony": "Zbiór bez pozycji.",
+      "pola": []
+    },
+    {
+      "id": "kom-26",
+      "grupa": "zbior-i-cytowanie",
+      "sytuacja": "Zapisano",
+      "tresc": "Zapisano w zbiorze.",
+      "skrocony": "Zapisano.",
+      "pola": []
+    },
+    {
+      "id": "kom-27",
+      "grupa": "zbior-i-cytowanie",
+      "sytuacja": "Usunięto ze zbioru",
+      "tresc": "Usunięto ze zbioru.",
+      "skrocony": "Usunięto.",
+      "pola": []
+    },
+    {
+      "id": "kom-28",
+      "grupa": "zbior-i-cytowanie",
+      "sytuacja": "Skopiowano cytat",
+      "tresc": "Skopiowano cytat z metryką stanu prawnego.",
+      "skrocony": "Skopiowano.",
+      "pola": []
+    },
+    {
+      "id": "kom-29",
+      "grupa": "zbior-i-cytowanie",
+      "sytuacja": "Adres trwały",
+      "tresc": "Adres prowadzi do tej wersji jednostki, nie do wersji bieżącej.",
+      "skrocony": "Adres wersji.",
+      "pola": []
+    },
+    {
+      "id": "kom-30",
+      "grupa": "zbior-i-cytowanie",
+      "sytuacja": "Eksport PDF",
+      "tresc": "Plik zawiera metrykę: datę pobrania, stan prawny i adres wersji.",
+      "skrocony": "PDF z metryką",
+      "pola": []
+    },
+    {
+      "id": "kom-31",
+      "grupa": "zbior-i-cytowanie",
+      "sytuacja": "Eksport zestawienia",
+      "tresc": "Zestawienie zawiera {liczba} pozycji w wybranym zakresie.",
+      "skrocony": "{liczba} pozycji",
+      "pola": [
+        "liczba"
+      ]
+    },
+    {
+      "id": "kom-32",
+      "grupa": "zgloszenia-i-bledy",
+      "sytuacja": "Zaproszenie do zgłoszenia",
+      "tresc": "Widzisz niezgodność z tekstem urzędowym? Zgłoś ją — poprawiamy w kolejce redakcyjnej.",
+      "skrocony": "Zgłoś błąd w treści",
+      "pola": []
+    },
+    {
+      "id": "kom-33",
+      "grupa": "zgloszenia-i-bledy",
+      "sytuacja": "Zgłoszenie przyjęte",
+      "tresc": "Zgłoszenie przyjęte. Dołączyliśmy adres tej wersji jednostki.",
+      "skrocony": "Przyjęto zgłoszenie.",
+      "pola": []
+    },
+    {
+      "id": "kom-34",
+      "grupa": "zgloszenia-i-bledy",
+      "sytuacja": "Licznik zgłoszeń",
+      "tresc": "Obsłużono {liczba} zgłoszeń · średni czas reakcji {czas}",
+      "skrocony": "{liczba} zgłoszeń",
+      "pola": [
+        "czas",
+        "liczba"
+      ]
+    },
+    {
+      "id": "kom-35",
+      "grupa": "zgloszenia-i-bledy",
+      "sytuacja": "Błąd pobrania treści",
+      "tresc": "Nie udało się pobrać treści aktu. Spróbuj ponownie za chwilę; jeżeli błąd się powtórzy, napisz na support@danaco-group.pl.",
+      "skrocony": "Nie udało się pobrać treści.",
+      "pola": []
+    },
+    {
+      "id": "kom-36",
+      "grupa": "zgloszenia-i-bledy",
+      "sytuacja": "Błąd wyszukiwania",
+      "tresc": "Wyszukiwanie nie doszło do skutku. Zapytanie i filtry są zachowane — spróbuj ponownie.",
+      "skrocony": "Spróbuj ponownie.",
+      "pola": []
+    },
+    {
+      "id": "kom-37",
+      "grupa": "zgloszenia-i-bledy",
+      "sytuacja": "Akt w trakcie aktualizacji",
+      "tresc": "Akt jest w trakcie aktualizacji. Wróć za kilka minut.",
+      "skrocony": "W trakcie aktualizacji.",
+      "pola": []
+    },
+    {
+      "id": "kom-38",
+      "grupa": "zgloszenia-i-bledy",
+      "sytuacja": "Błąd pola",
+      "tresc": "{opis niezgodności}. {co wpisać zamiast}.",
+      "skrocony": null,
+      "pola": [
+        "co wpisać zamiast",
+        "opis niezgodności"
+      ]
+    },
+    {
+      "id": "kom-39",
+      "grupa": "granice-systemu",
+      "sytuacja": "Zastrzeżenie kontekstowe",
+      "tresc": "Serwis nie ocenia Twojej sprawy i nie udziela porady prawnej. Przed użyciem sprawdź treść źródeł.",
+      "skrocony": "Nie jest to porada prawna.",
+      "pola": []
+    },
+    {
+      "id": "kom-40",
+      "grupa": "granice-systemu",
+      "sytuacja": "Zastrzeżenie w stopce",
+      "tresc": "Danaco LEX udostępnia teksty aktów prawnych i orzeczeń oraz odpowiedzi składane na ich podstawie. Serwis nie świadczy pomocy prawnej i nie udziela porad prawnych w rozumieniu przepisów o zawodach prawniczych.",
+      "skrocony": null,
+      "pola": []
+    }
+  ]
+}

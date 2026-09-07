@@ -1,0 +1,372 @@
+<title>Makieta odniesienia Danaco LEX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* ============ tokeny: warstwa wspólna z e-kancelaria.app ============ */
+:root{
+  --color-brand-primary:#2D6B48; --color-brand-primary-hover:#3D8B66; --color-brand-dark:#1A4D2E;
+  --color-brand-gold:#AE8A38; --color-brand-gold-hover:#C49E4A; --color-brand-gold-dark:#8C6F2D; --color-brand-gold-darker:#6E5724;
+  --color-brand-400:#4FA87D; --color-brand-700:#1A4D2E; --color-brand-900:#0C1F14;
+  --color-bg-page:#F3F1EB; --color-bg-surface:#FFFFFF; --color-bg-surface-2:#F8F7F3; --color-bg-hero:#0C1F14;
+  --color-text-primary:#0C1F14; --color-text-secondary:#4A5C52; --color-text-muted:#5F7168;
+  --color-text-light:#F3F1EB; --color-text-light-secondary:rgba(243,241,235,.85); --color-text-light-muted:rgba(243,241,235,.5);
+  --color-border-default:#D9D6CC; --color-border-subtle:#E8E5DD; --color-border-strong:#B5B0A5; --color-border-light:rgba(243,241,235,.1);
+  --color-success:#2D6B48; --color-error:#C4392A; --color-warning:#AE8A38;
+  --shadow-sm:0 1px 3px rgba(12,31,20,.06),0 1px 2px rgba(12,31,20,.04);
+  --shadow-md:0 4px 6px -1px rgba(12,31,20,.06),0 2px 4px -2px rgba(12,31,20,.04);
+  --shadow-lg:0 10px 15px -3px rgba(12,31,20,.06),0 4px 6px -4px rgba(12,31,20,.04);
+  --radius-button:.75rem; --radius-card:1rem; --radius-input:.5rem;
+  --duration-normal:200ms; --easing-default:cubic-bezier(.4,0,.2,1);
+  --navbar-h:72px; --container-wide:1600px;
+  /* warstwa własna Danaco LEX */
+  --font-ui:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+  --font-display:"Cormorant Garamond",Georgia,serif;
+  --font-legal:"IBM Plex Mono",ui-monospace,monospace;
+  --measure-akt:68ch; --measure-odpowiedz:62ch;
+  --color-stan-obowiazujacy:#2D6B48; --color-stan-obowiazujacy-bg:rgba(45,107,72,.10);
+  --color-stan-uchylony:#C4392A; --color-stan-uchylony-bg:rgba(196,57,42,.10);
+  --color-stan-przyszly:#6E5724; --color-stan-przyszly-bg:rgba(174,138,56,.14);
+  --color-stan-archiwalny:#5F7168; --color-stan-archiwalny-bg:rgba(95,113,104,.10);
+  --color-kotwica:#2D6B48; --color-kotwica-bg:rgba(45,107,72,.10); --color-kotwica-hover:#1A4D2E;
+  --color-trafienie-bg:rgba(174,138,56,.22); --color-trafienie-line:#AE8A38;
+  --gestosc-wiersz:40px; --gestosc-padding-y:12px; --gestosc-padding-x:16px;
+}
+[data-gestosc="zwarta"]{--gestosc-wiersz:32px;--gestosc-padding-y:8px;--gestosc-padding-x:12px}
+[data-gestosc="przestronna"]{--gestosc-wiersz:48px;--gestosc-padding-y:16px;--gestosc-padding-x:20px}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg-page);color:var(--color-text-primary);font-family:var(--font-ui);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.ark{max-width:1180px;margin:0 auto;padding:64px 28px 96px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--color-brand-gold-darker);margin:0}
+h1{font-family:var(--font-display);font-weight:700;font-size:clamp(36px,5vw,54px);line-height:1.03;margin:8px 0 14px;text-wrap:balance}
+h2{font-family:var(--font-display);font-weight:700;font-size:26px;margin:0 0 6px}
+h3{font-size:14px;font-weight:600;margin:0 0 10px;letter-spacing:.01em}
+p{margin:0 0 14px;max-width:68ch;color:var(--color-text-secondary)}
+p.lead{font-size:17px;color:var(--color-text-primary);max-width:62ch}
+header.top{padding-bottom:28px;border-bottom:2px solid var(--color-text-primary);display:flex;gap:24px;align-items:flex-start}
+header.top .sygnet{flex:none}
+section{display:grid;grid-template-columns:180px 1fr;gap:36px;padding:44px 0;border-bottom:1px solid var(--color-border-subtle)}
+section:last-of-type{border-bottom:none}
+.rail p{font-size:13px;color:var(--color-text-muted);margin:0}
+.blok{margin-bottom:26px}
+.blok:last-child{margin-bottom:0}
+.podpis{font-size:12px;color:var(--color-text-muted);margin:8px 0 0;font-family:var(--font-legal)}
+code{font-family:var(--font-legal);font-size:12px;color:var(--color-text-muted)}
+
+/* --- komponenty rodzinne --- */
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:var(--radius-button);font-weight:600;font-size:15px;
+  padding:12px 24px;border:0;cursor:pointer;text-decoration:none;transition:background-color var(--duration-normal) var(--easing-default),color var(--duration-normal) var(--easing-default)}
+.btn-primary{background:var(--color-brand-gold-dark);color:#fff}
+.btn-primary:hover{background:var(--color-brand-gold-hover)}
+.btn-secondary{background:transparent;border:2px solid var(--color-brand-gold);color:var(--color-brand-gold-darker);padding:10px 22px}
+.btn-secondary:hover{background:rgba(174,138,56,.10)}
+.btn-neutral{background:var(--color-brand-primary);color:#fff}
+.btn-neutral:hover{background:var(--color-brand-primary-hover)}
+.btn-ghost{background:transparent;color:var(--color-text-secondary)}
+.btn-ghost:hover{background:var(--color-bg-surface-2)}
+.btn:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--color-brand-primary)}
+.karta{background:var(--color-bg-surface);border:1px solid var(--color-border-subtle);border-radius:var(--radius-card);padding:24px}
+
+/* --- stan prawny --- */
+.stan{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  padding:4px 10px;border-radius:999px;background:var(--color-stan-obowiazujacy-bg);color:var(--color-stan-obowiazujacy)}
+.stan::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.stan .data{font-family:var(--font-legal);font-weight:500;letter-spacing:0;text-transform:none;opacity:.85}
+.stan.uchylony{background:var(--color-stan-uchylony-bg);color:var(--color-stan-uchylony)}
+.stan.przyszly{background:var(--color-stan-przyszly-bg);color:var(--color-stan-przyszly)}
+.stan.archiwalny{background:var(--color-stan-archiwalny-bg);color:var(--color-stan-archiwalny)}
+
+/* --- powłoka aplikacji --- */
+.app{border:1px solid var(--color-border-default);border-radius:var(--radius-card);overflow:hidden;background:var(--color-bg-surface);box-shadow:var(--shadow-md)}
+.app .pasek{display:flex;align-items:center;gap:14px;padding:12px 16px;background:var(--color-bg-hero);color:var(--color-text-light)}
+.app .znak{font-family:var(--font-display);font-weight:700;font-size:17px;white-space:nowrap}
+.app .znak .a{color:var(--color-brand-400)} .app .znak .b{color:var(--color-brand-gold)}
+.pole{flex:1;display:flex;align-items:center;gap:10px;background:rgba(243,241,235,.07);border:1px solid var(--color-border-light);
+  border-radius:var(--radius-input);padding:9px 13px;font-size:14px;color:var(--color-text-light)}
+.pole svg{flex:none;opacity:.65}
+.pole .kursor{width:1px;height:16px;background:var(--color-brand-gold);animation:mig 1.1s steps(2) infinite}
+@keyframes mig{0%,50%{opacity:1}51%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.pole .kursor{animation:none}}
+.zeton{font-size:11px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--color-border-light);color:var(--color-text-light-secondary);white-space:nowrap}
+.zeton.on{background:rgba(174,138,56,.22);border-color:transparent;color:#F0DCA8}
+.app .trzy{display:grid;grid-template-columns:236px 1fr 300px}
+.app .naw{border-right:1px solid var(--color-border-subtle);background:var(--color-bg-surface-2);padding:14px 12px}
+.app .naw .grupa{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-muted);margin:0 0 8px 6px}
+.app .naw a{display:block;padding:7px 9px;border-radius:8px;text-decoration:none;color:var(--color-text-primary);font-size:13px}
+.app .naw a small{display:block;font-family:var(--font-legal);font-size:10.5px;color:var(--color-text-muted)}
+.app .naw a.biezaca{background:var(--color-kotwica-bg);color:var(--color-brand-primary);font-weight:600}
+.app .naw a.biezaca small{color:var(--color-brand-primary);opacity:.8}
+.app .glowna{padding:22px 24px;border-right:1px solid var(--color-border-subtle)}
+.app .kontekst{padding:16px 18px;background:var(--color-bg-surface-2)}
+.app .stopka{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:9px 16px;border-top:1px solid var(--color-border-subtle);
+  background:var(--color-bg-surface);font-size:11.5px;color:var(--color-text-muted);font-family:var(--font-legal)}
+
+/* --- odpowiedź --- */
+.pytanie{font-size:12.5px;color:var(--color-text-muted);margin:0 0 6px}
+.pytanie b{color:var(--color-text-primary);font-weight:600}
+.odp-naglowek{font-family:var(--font-display);font-weight:700;font-size:24px;line-height:1.2;margin:0 0 14px;max-width:var(--measure-odpowiedz)}
+.odp-tresc{max-width:var(--measure-odpowiedz);font-size:15px;line-height:1.7}
+.odp-tresc p{color:var(--color-text-primary);max-width:none;margin:0 0 12px}
+a.kotwica{font-family:var(--font-legal);font-size:10.5px;color:var(--color-kotwica);background:var(--color-kotwica-bg);
+  border-radius:4px;padding:1px 5px;margin-left:3px;vertical-align:super;text-decoration:none;line-height:1}
+a.kotwica:hover{background:var(--color-kotwica);color:#fff}
+a.kotwica:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--color-brand-primary)}
+.zrodla{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;max-width:var(--measure-odpowiedz)}
+.zrodla li{display:grid;grid-template-columns:24px 1fr;gap:10px;background:var(--color-bg-surface);border:1px solid var(--color-border-subtle);
+  border-radius:var(--radius-input);padding:12px 14px}
+.zrodla li.aktywna{border-color:var(--color-brand-gold);box-shadow:var(--shadow-sm)}
+.zrodla .nr{font-family:var(--font-legal);font-size:11px;color:var(--color-kotwica)}
+.zrodla b{font-size:13.5px;display:block}
+.zrodla .sygn{font-family:var(--font-legal);font-size:11px;color:var(--color-text-muted);display:block;margin:2px 0 6px}
+.zrodla .frag{font-size:12.5px;color:var(--color-text-secondary);margin:0}
+.pokrycie{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:12px;color:var(--color-text-muted)}
+.slupki{display:flex;gap:3px}
+.slupki i{width:18px;height:6px;border-radius:2px;background:var(--color-border-subtle)}
+.slupki i.on{background:var(--color-brand-primary)}
+.dzialania{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+
+/* --- jednostka redakcyjna --- */
+.akt-naglowek{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--color-border-subtle);margin-bottom:14px}
+.akt-naglowek .tyt{font-family:var(--font-display);font-weight:700;font-size:18px}
+.akt-naglowek .sygn{font-family:var(--font-legal);font-size:11px;color:var(--color-text-muted)}
+.jedn{max-width:var(--measure-akt);padding-left:14px;border-left:2px solid transparent;margin-bottom:16px}
+.jedn .ozn{font-family:var(--font-legal);font-size:11.5px;color:var(--color-text-muted);display:block;margin-bottom:4px}
+.jedn .tresc{font-size:16px;line-height:1.7}
+.jedn.wskazana{border-left-color:var(--color-brand-gold);background:rgba(174,138,56,.05)}
+.jedn.uchylona .tresc{text-decoration:line-through;color:var(--color-text-muted)}
+mark.traf{background:var(--color-trafienie-bg);border-bottom:2px solid var(--color-trafienie-line);color:inherit;padding:0 1px}
+
+/* --- oś wersji --- */
+.os{display:grid;gap:8px;margin-top:10px}
+.os .w{display:grid;grid-template-columns:88px 1fr;gap:10px;align-items:center;font-size:11.5px;color:var(--color-text-muted)}
+.os .data{font-family:var(--font-legal);font-size:10.5px}
+.os .belka{height:6px;border-radius:3px;background:var(--color-border-subtle)}
+.os .w.teraz{color:var(--color-text-primary);font-weight:600}
+.os .w.teraz .belka{background:var(--color-brand-primary)}
+
+/* --- zestawienie --- */
+.lista{border:1px solid var(--color-border-subtle);border-radius:var(--radius-card);overflow:hidden;background:var(--color-bg-surface)}
+.lista .wiersz{display:grid;grid-template-columns:140px 1fr 118px;gap:14px;align-items:center;
+  padding:var(--gestosc-padding-y) var(--gestosc-padding-x);border-bottom:1px solid var(--color-border-subtle);min-height:var(--gestosc-wiersz)}
+.lista .wiersz:last-child{border-bottom:none}
+.lista .wiersz:hover{background:var(--color-bg-surface-2)}
+.lista .sygn{font-family:var(--font-legal);font-size:12px;color:var(--color-brand-primary)}
+.lista .teza{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--color-text-primary)}
+.lista .meta{font-family:var(--font-legal);font-size:11px;color:var(--color-text-muted);text-align:right}
+.przelacznik{display:inline-flex;border:1px solid var(--color-border-default);border-radius:999px;overflow:hidden;background:var(--color-bg-surface)}
+.przelacznik button{border:0;background:transparent;font-family:var(--font-ui);font-size:12px;font-weight:600;padding:6px 14px;cursor:pointer;color:var(--color-text-muted)}
+.przelacznik button[aria-pressed="true"]{background:var(--color-brand-primary);color:#fff}
+.przelacznik button:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--color-brand-primary)}
+
+/* --- porównanie --- */
+.porownanie{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.porownanie .kol{background:var(--color-bg-surface);border:1px solid var(--color-border-subtle);border-radius:var(--radius-input);padding:14px 16px}
+.porownanie h4{margin:0 0 8px;font-size:12px;font-family:var(--font-legal);color:var(--color-text-muted);font-weight:500}
+.porownanie .tresc{font-size:14px;line-height:1.65}
+ins{background:rgba(45,107,72,.12);text-decoration:underline;text-decoration-color:var(--color-success);color:inherit}
+del{background:rgba(196,57,42,.10);color:var(--color-text-muted)}
+
+/* --- stany --- */
+.stany{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.stan-karta{background:var(--color-bg-surface);border:1px solid var(--color-border-subtle);border-radius:var(--radius-card);padding:20px}
+.stan-karta h4{margin:0 0 6px;font-size:14px}
+.stan-karta p{font-size:13px;margin:0 0 12px}
+.szkielet{display:grid;gap:8px}
+.szkielet i{display:block;height:11px;border-radius:4px;background:linear-gradient(90deg,var(--color-border-subtle),var(--color-bg-surface-2),var(--color-border-subtle));background-size:200% 100%;animation:fala 1.4s linear infinite}
+.szkielet i:nth-child(2){width:88%} .szkielet i:nth-child(3){width:62%}
+@keyframes fala{0%{background-position:100% 0}100%{background-position:-100% 0}}
+@media (prefers-reduced-motion:reduce){.szkielet i{animation:none}}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--color-border-subtle);vertical-align:top}
+th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-text-muted);font-weight:600}
+.przewin{overflow-x:auto}
+footer{padding-top:30px;font-size:13px;color:var(--color-text-muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:900px){
+  section{grid-template-columns:1fr;gap:16px}.ark{padding:40px 18px 64px}
+  .app .trzy{grid-template-columns:1fr}.app .naw,.app .glowna{border-right:0;border-bottom:1px solid var(--color-border-subtle)}
+  .stany,.porownanie{grid-template-columns:1fr}
+}
+</style>
+
+<div class="ark">
+<header class="top">
+  <span class="sygnet"><svg viewBox="0 0 64 64" width="76" height="76" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#0C1F14"/><path d="M 11 8 H 53 A 3 3 0 0 1 56 11 V 53 A 3 3 0 0 1 53 56 H 11 A 3 3 0 0 1 8 53 V 11 A 3 3 0 0 1 11 8 Z" fill="none" stroke="#AE8A38" stroke-width="2.2" stroke-linejoin="round"/><text x="32" y="41" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="26" text-anchor="middle"><tspan fill="#AE8A38">l</tspan><tspan fill="#F3F1EB">ex</tspan></text></svg></span>
+  <div>
+    <p class="eyebrow">Makieta odniesienia · system projektowy</p>
+    <h1>Danaco LEX</h1>
+    <p class="lead">Komplet komponentów w skórze rodzinnej e-kancelaria.app — te same żetony, te same kroje,
+    ten sam wygląd witryny. Różnica to znak i komponenty właściwe bazie aktów prawnych.
+    Strona służy do porównania przy odbiorze pracy: jeżeli wdrożony ekran wygląda inaczej niż tutaj, to ekran jest do poprawy.</p>
+  </div>
+</header>
+
+<section>
+  <div class="rail"><h2>Powłoka</h2><p>Widok zapytania i odpowiedzi w układzie trójkolumnowym</p></div>
+  <div>
+    <div class="przewin">
+    <div class="app" style="min-width:840px">
+      <div class="pasek">
+        <span class="znak"><span class="a">Danaco</span> <span class="b">LEX</span></span>
+        <div class="pole"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>przedawnienie roszczenia z umowy o dzieło<span class="kursor"></span></div>
+        <span class="zeton on">stan na dziś</span><span class="zeton">ustawy</span><span class="zeton">orzecznictwo</span>
+      </div>
+      <div class="trzy">
+        <nav class="naw" aria-label="Akty w odpowiedzi">
+          <p class="grupa">Akty w odpowiedzi</p>
+          <a class="biezaca" href="#">Kodeks cywilny<small>art. 646</small></a>
+          <a href="#">Kodeks cywilny<small>art. 118</small></a>
+          <a href="#">Kodeks cywilny<small>art. 120 § 1</small></a>
+          <p class="grupa" style="margin-top:16px">Powiązane</p>
+          <a href="#">Umowa o dzieło<small>art. 627–646</small></a>
+          <a href="#">Przedawnienie<small>art. 117–125</small></a>
+        </nav>
+        <main class="glowna">
+          <p class="pytanie">Zapytanie · <b>przedawnienie roszczenia z umowy o dzieło</b></p>
+          <h3 class="odp-naglowek">Dwa lata od oddania dzieła — termin szczególny wobec zasady ogólnej</h3>
+          <div class="odp-tresc">
+            <p>Roszczenia wynikające z umowy o dzieło przedawniają się z upływem dwóch lat od dnia oddania dzieła,
+            a jeżeli dzieło nie zostało oddane — od dnia, w którym zgodnie z umową miało być oddane.<a class="kotwica" href="#zrodlo-1">1</a></p>
+            <p>Termin ten wyprzedza zasadę ogólną sześciu lat, a trzech lat dla roszczeń związanych z działalnością
+            gospodarczą.<a class="kotwica" href="#zrodlo-2">2</a> Bieg przedawnienia rozpoczyna się od dnia wymagalności
+            roszczenia.<a class="kotwica" href="#zrodlo-3">3</a></p>
+          </div>
+          <ul class="zrodla">
+            <li id="zrodlo-1" class="aktywna"><span class="nr">1</span><div><b>Kodeks cywilny — art. 646</b>
+              <span class="sygn">Dz.U. 1964 nr 16 poz. 93 · art. 646</span>
+              <p class="frag">Roszczenia wynikające z umowy o dzieło przedawniają się z upływem lat dwóch od dnia oddania dzieła…</p></div></li>
+            <li id="zrodlo-2"><span class="nr">2</span><div><b>Kodeks cywilny — art. 118</b>
+              <span class="sygn">Dz.U. 1964 nr 16 poz. 93 · art. 118</span>
+              <p class="frag">Jeżeli przepis szczególny nie stanowi inaczej, termin przedawnienia wynosi sześć lat…</p></div></li>
+            <li id="zrodlo-3"><span class="nr">3</span><div><b>Kodeks cywilny — art. 120 § 1</b>
+              <span class="sygn">Dz.U. 1964 nr 16 poz. 93 · art. 120 § 1</span>
+              <p class="frag">Bieg przedawnienia rozpoczyna się od dnia, w którym roszczenie stało się wymagalne…</p></div></li>
+          </ul>
+          <div class="pokrycie"><span>Pokrycie źródłami</span>
+            <span class="slupki" role="img" aria-label="3 z 3 twierdzeń zakotwiczone"><i class="on"></i><i class="on"></i><i class="on"></i></span>
+            <span>3 z 3 twierdzeń zakotwiczone</span></div>
+          <div class="dzialania">
+            <button class="btn btn-primary">Zapisz do zbioru</button>
+            <button class="btn btn-secondary">Kopiuj z przypisami</button>
+            <button class="btn btn-ghost">Zgłoś błąd</button>
+          </div>
+        </main>
+        <aside class="kontekst" aria-label="Panel jednostki">
+          <span class="stan">obowiązujący <span class="data">· od 1965-01-01</span></span>
+          <div class="akt-naglowek" style="margin-top:12px">
+            <span class="tyt">Art. 646</span><span class="sygn">Dz.U. 1964 nr 16 poz. 93</span>
+          </div>
+          <div class="jedn wskazana" style="margin-bottom:12px">
+            <span class="ozn">art. 646</span>
+            <p class="tresc" style="font-size:14px;margin:0">Roszczenia wynikające z umowy o dzieło <mark class="traf">przedawniają się</mark> z upływem lat dwóch od dnia oddania dzieła, a jeżeli dzieło nie zostało oddane — od dnia, w którym zgodnie z treścią umowy miało być oddane.</p>
+          </div>
+          <p class="eyebrow" style="color:var(--color-text-muted);margin:0 0 4px">Oś wersji</p>
+          <div class="os">
+            <div class="w"><span class="data">1965-01-01</span><span class="belka"></span></div>
+            <div class="w teraz"><span class="data">stan na dziś</span><span class="belka"></span></div>
+            <div class="w"><span class="data">brak zmian</span><span class="belka" style="opacity:.45"></span></div>
+          </div>
+        </aside>
+      </div>
+      <div class="stopka"><span>stan prawny: 2026-09-02 · zakres: ustawy + akty wykonawcze</span><span>gęstość: przestronna</span></div>
+    </div>
+    </div>
+    <p class="podpis">DESIGN-VIEW.md, rozdz. 4 i 5 · komponenty: PoleZapytania, OdpowiedzZrodlowa, Kotwica, KartaZrodla, PokrycieZrodlami, ZnacznikStanuPrawnego, OsWersji</p>
+  </div>
+</section>
+
+<section>
+  <div class="rail"><h2>Stan prawny</h2><p>Zbiór zamknięty czterech wariantów</p></div>
+  <div>
+    <div class="blok" style="display:flex;gap:12px;flex-wrap:wrap">
+      <span class="stan">obowiązujący <span class="data">· od 1965-01-01</span></span>
+      <span class="stan uchylony">uchylony <span class="data">· 2026-01-01</span></span>
+      <span class="stan przyszly">wejdzie w życie <span class="data">· 2027-01-01</span></span>
+      <span class="stan archiwalny">wersja archiwalna <span class="data">· 2018-07-09 – 2025-12-31</span></span>
+    </div>
+    <div class="blok karta">
+      <h3>Jednostka redakcyjna — stany</h3>
+      <div class="jedn"><span class="ozn">art. 118</span><p class="tresc">Jeżeli przepis szczególny nie stanowi inaczej, termin przedawnienia wynosi sześć lat, a dla roszczeń o świadczenia okresowe oraz roszczeń związanych z prowadzeniem działalności gospodarczej — trzy lata.</p></div>
+      <div class="jedn wskazana"><span class="ozn">art. 646 · wskazana kotwicą</span><p class="tresc">Roszczenia wynikające z umowy o dzieło <mark class="traf">przedawniają się</mark> z upływem lat dwóch od dnia oddania dzieła.</p></div>
+      <div class="jedn uchylona"><span class="ozn">art. 000 · uchylony</span><p class="tresc">Treść przepisu uchylonego pozostaje dostępna, lecz jest przekreślona i opatrzona znacznikiem stanu.</p></div>
+    </div>
+    <p class="podpis">DESIGN-SYSTEM.md, rozdz. 6.5 i 6.6 · kolor nigdy nie jest jedynym nośnikiem stanu</p>
+  </div>
+</section>
+
+<section>
+  <div class="rail"><h2>Zestawienie</h2><p>Orzecznictwo i wyniki pełnotekstowe · gęstość zwarta</p></div>
+  <div>
+    <div class="blok" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <span style="font-size:13px;color:var(--color-text-muted)">Gęstość:</span>
+      <span class="przelacznik"><button aria-pressed="true">zwarta</button><button aria-pressed="false">przestronna</button></span>
+      <span style="font-size:13px;color:var(--color-text-muted);margin-left:auto">Znaleziono <b style="color:var(--color-text-primary)">3</b> pozycje · sortowanie: trafność</span>
+    </div>
+    <div class="lista" data-gestosc="zwarta">
+      <div class="wiersz"><span class="sygn">III CZP 45/19</span><span class="teza">Charakter terminu z art. 646 k.c. i skutki jego upływu dla roszczeń wzajemnych</span><span class="meta">SN · 2019-10-29</span></div>
+      <div class="wiersz"><span class="sygn">V ACa 1043/21</span><span class="teza">Oddanie dzieła a wymagalność roszczenia o zapłatę wynagrodzenia</span><span class="meta">SA Warszawa · 2023-09-14</span></div>
+      <div class="wiersz"><span class="sygn">II Ca 456/24</span><span class="teza">Zarzut przedawnienia podniesiony po raz pierwszy w postępowaniu apelacyjnym</span><span class="meta">SO Kraków · 2025-03-12</span></div>
+    </div>
+    <p class="podpis">DESIGN-VIEW.md, rozdz. 8 · sygnatury i daty krojem --font-legal · przykładowe pozycje</p>
+  </div>
+</section>
+
+<section>
+  <div class="rail"><h2>Porównanie wersji</h2><p>Chronologicznie od lewej do prawej</p></div>
+  <div>
+    <div class="blok" style="display:flex;gap:14px;align-items:baseline;flex-wrap:wrap">
+      <span style="font-family:var(--font-legal);font-size:12px;color:var(--color-text-muted)">art. 118 k.c. · 2 różnice</span>
+      <span class="stan archiwalny">wersja archiwalna</span><span style="color:var(--color-text-muted)">→</span><span class="stan">obowiązujący</span>
+    </div>
+    <div class="porownanie">
+      <div class="kol"><h4>do 2018-07-08</h4><p class="tresc">Termin przedawnienia wynosi <del>dziesięć lat</del>, a dla roszczeń o świadczenia okresowe oraz roszczeń związanych z prowadzeniem działalności gospodarczej — trzy lata.</p></div>
+      <div class="kol"><h4>od 2018-07-09</h4><p class="tresc">Termin przedawnienia wynosi <ins>sześć lat</ins>, a dla roszczeń o świadczenia okresowe oraz roszczeń związanych z prowadzeniem działalności gospodarczej — trzy lata<ins>; koniec terminu przypada na ostatni dzień roku kalendarzowego</ins>.</p></div>
+    </div>
+    <p class="podpis">DESIGN-VIEW.md, rozdz. 7 · różnica oznaczona barwą i krojem jednocześnie (podkreślenie / przekreślenie)</p>
+  </div>
+</section>
+
+<section>
+  <div class="rail"><h2>Stany widoku</h2><p>Każdy widok ma komplet pięciu</p></div>
+  <div>
+    <div class="stany">
+      <div class="stan-karta"><h4>Ładowanie</h4><p>Szkielet o wymiarach treści docelowej — nigdy wskaźnik obrotowy w miejscu tekstu.</p>
+        <div class="szkielet"><i></i><i></i><i></i></div></div>
+      <div class="stan-karta"><h4>Brak podstawy</h4><p>System nie znalazł przepisu w wybranym zakresie. Treść generowana bez kotwic nie pojawia się.</p>
+        <div style="font-family:var(--font-legal);font-size:11.5px;color:var(--color-text-muted);margin-bottom:12px">sprawdzono: ustawy · akty wykonawcze · stan na 2026-09-02</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-neutral" style="font-size:13px;padding:8px 16px">Rozszerz o orzecznictwo</button><button class="btn btn-ghost" style="font-size:13px;padding:8px 16px">Zmień datę</button></div></div>
+      <div class="stan-karta"><h4>Pusty</h4><p>Zbiór użytkownika bez pozycji — jedno zdanie i jedno działanie.</p>
+        <div style="display:flex;gap:12px;align-items:center"><svg viewBox="0 0 64 64" width="34" height="34" xmlns="http://www.w3.org/2000/svg" style="opacity:.35"><rect width="64" height="64" rx="14" fill="#5F7168"/><path d="M 11 8 H 53 A 3 3 0 0 1 56 11 V 53 A 3 3 0 0 1 53 56 H 11 A 3 3 0 0 1 8 53 V 11 A 3 3 0 0 1 11 8 Z" fill="none" stroke="#F3F1EB" stroke-width="2.2"/></svg>
+        <span style="font-size:13px;color:var(--color-text-secondary)">Zapisz przepis lub orzeczenie, aby wrócić do niego później.</span></div></div>
+      <div class="stan-karta"><h4>Błąd</h4><p>Co się stało i co można zrobić; zapytanie i filtry zachowane.</p>
+        <div style="border-left:3px solid var(--color-error);background:rgba(196,57,42,.06);padding:10px 12px;border-radius:6px;font-size:13px;color:var(--color-text-secondary)">
+          Nie udało się pobrać treści aktu. Spróbuj ponownie za chwilę; jeżeli błąd się powtórzy, napisz na support@danaco-group.pl.</div></div>
+    </div>
+    <p class="podpis">DESIGN-VIEW.md, rozdz. 12</p>
+  </div>
+</section>
+
+<section>
+  <div class="rail"><h2>Komponenty rodzinne</h2><p>Bez zmian wobec e-kancelaria.app</p></div>
+  <div>
+    <div class="blok" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+      <button class="btn btn-primary">Pobierz akt</button>
+      <button class="btn btn-secondary">Porównaj wersje</button>
+      <button class="btn btn-neutral">Pokaż w akcie</button>
+      <button class="btn btn-ghost">Anuluj</button>
+    </div>
+    <div class="przewin"><table>
+      <tr><th>Element</th><th>Wartość</th><th>Token</th></tr>
+      <tr><td>Krój nagłówków i treści aktu</td><td>Cormorant Garamond 700 / Plus Jakarta Sans 400</td><td><code>--font-display</code>, <code>--font-ui</code></td></tr>
+      <tr><td>Krój danych prawnych</td><td>IBM Plex Mono 400/500</td><td><code>--font-legal</code></td></tr>
+      <tr><td>Tło strony · powierzchnia</td><td>#F3F1EB · #FFFFFF</td><td><code>--color-bg-page</code>, <code>--color-bg-surface</code></td></tr>
+      <tr><td>Działanie główne</td><td>#8C6F2D, biały tekst (4,74 : 1)</td><td><code>--color-brand-gold-dark</code></td></tr>
+      <tr><td>Odnośnik i kotwica</td><td>#2D6B48 (5,50 : 1 na tle plakietki)</td><td><code>--color-kotwica</code></td></tr>
+      <tr><td>Promień przycisku · karty</td><td>0,75 rem · 1 rem</td><td><code>--radius-button</code>, <code>--radius-card</code></td></tr>
+    </table></div>
+    <p class="podpis">Pełny wykaz: design/tokeny.css · KSIEGA-PROJEKTOWA.md, rozdz. 5</p>
+  </div>
+</section>
+
+<footer><span>Makieta odniesienia uzupełnia DESIGN-SYSTEM.md i DESIGN-VIEW.md, które pozostają źródłem zasad.</span><span>Danaco LEX</span></footer>
+</div>

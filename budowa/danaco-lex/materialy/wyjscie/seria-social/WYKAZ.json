@@ -1,0 +1,156 @@
+{
+  "seria": "jeden przepis dziennie",
+  "uwaga": "Materiał redakcyjny do serii społecznościowej. Treści są skrótami redakcyjnymi, nie cytatami urzędowymi. Przed publikacją redakcja podstawia zweryfikowane brzmienie jednostki redakcyjnej z bazy.",
+  "pozycje": [
+    {
+      "nr": 1,
+      "oznaczenie": "art. 118 KC",
+      "klucz": "01-art-118-kc"
+    },
+    {
+      "nr": 2,
+      "oznaczenie": "art. 119 KC",
+      "klucz": "02-art-119-kc"
+    },
+    {
+      "nr": 3,
+      "oznaczenie": "art. 120 § 1 KC",
+      "klucz": "03-art-120-par-1-kc"
+    },
+    {
+      "nr": 4,
+      "oznaczenie": "art. 117 § 2 KC",
+      "klucz": "04-art-117-par-2-kc"
+    },
+    {
+      "nr": 5,
+      "oznaczenie": "art. 123 KC",
+      "klucz": "05-art-123-kc"
+    },
+    {
+      "nr": 6,
+      "oznaczenie": "art. 30 § 1 KP",
+      "klucz": "06-art-30-par-1-kp"
+    },
+    {
+      "nr": 7,
+      "oznaczenie": "art. 36 § 1 KP",
+      "klucz": "07-art-36-par-1-kp"
+    },
+    {
+      "nr": 8,
+      "oznaczenie": "art. 94³ § 2 KP",
+      "klucz": "08-art-94idx3-par-2-kp"
+    },
+    {
+      "nr": 9,
+      "oznaczenie": "art. 22 § 1 KP",
+      "klucz": "09-art-22-par-1-kp"
+    },
+    {
+      "nr": 10,
+      "oznaczenie": "art. 415 KC",
+      "klucz": "10-art-415-kc"
+    },
+    {
+      "nr": 11,
+      "oznaczenie": "art. 471 KC",
+      "klucz": "11-art-471-kc"
+    },
+    {
+      "nr": 12,
+      "oznaczenie": "art. 5 KC",
+      "klucz": "12-art-5-kc"
+    },
+    {
+      "nr": 13,
+      "oznaczenie": "art. 353¹ KC",
+      "klucz": "13-art-353idx1-kc"
+    },
+    {
+      "nr": 14,
+      "oznaczenie": "art. 385¹ § 1 KC",
+      "klucz": "14-art-385idx1-par-1-kc"
+    },
+    {
+      "nr": 15,
+      "oznaczenie": "art. 509 § 1 KC",
+      "klucz": "15-art-509-par-1-kc"
+    },
+    {
+      "nr": 16,
+      "oznaczenie": "art. 512 KC",
+      "klucz": "16-art-512-kc"
+    },
+    {
+      "nr": 17,
+      "oznaczenie": "art. 560 § 1 KC",
+      "klucz": "17-art-560-par-1-kc"
+    },
+    {
+      "nr": 18,
+      "oznaczenie": "art. 568 § 1 KC",
+      "klucz": "18-art-568-par-1-kc"
+    },
+    {
+      "nr": 19,
+      "oznaczenie": "art. 682 KC",
+      "klucz": "19-art-682-kc"
+    },
+    {
+      "nr": 20,
+      "oznaczenie": "art. 991 § 1 KC",
+      "klucz": "20-art-991-par-1-kc"
+    },
+    {
+      "nr": 21,
+      "oznaczenie": "art. 1015 § 1 KC",
+      "klucz": "21-art-1015-par-1-kc"
+    },
+    {
+      "nr": 22,
+      "oznaczenie": "art. 27 KRO",
+      "klucz": "22-art-27-kro"
+    },
+    {
+      "nr": 23,
+      "oznaczenie": "art. 133 § 1 KRO",
+      "klucz": "23-art-133-par-1-kro"
+    },
+    {
+      "nr": 24,
+      "oznaczenie": "art. 58 § 1 KRO",
+      "klucz": "24-art-58-par-1-kro"
+    },
+    {
+      "nr": 25,
+      "oznaczenie": "art. 187 § 1 KPC",
+      "klucz": "25-art-187-par-1-kpc"
+    },
+    {
+      "nr": 26,
+      "oznaczenie": "art. 505³⁷ § 1 KPC",
+      "klucz": "26-art-505idx37-par-1-kpc"
+    },
+    {
+      "nr": 27,
+      "oznaczenie": "art. 6 KC",
+      "klucz": "27-art-6-kc"
+    },
+    {
+      "nr": 28,
+      "oznaczenie": "art. 60 KC",
+      "klucz": "28-art-60-kc"
+    },
+    {
+      "nr": 29,
+      "oznaczenie": "art. 65 § 2 KC",
+      "klucz": "29-art-65-par-2-kc"
+    },
+    {
+      "nr": 30,
+      "oznaczenie": "art. 405 KC",
+      "klucz": "30-art-405-kc"
+    }
+  ]
+}
