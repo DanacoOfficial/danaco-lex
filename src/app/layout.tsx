@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: "%s | Danaco LEX",
   },
   description:
-    "Baza polskiego prawa online: 3,17 mln orzeczeń, 870 tys. przepisów, 37 tys. ustaw. " +
+    "Baza polskiego prawa online: 3,17 mln orzeczeń, 912 tys. przepisów, 38 tys. ustaw. " +
     "Zadajesz pytanie własnymi słowami, a wyszukiwarka szuka za Ciebie i przy każdym zdaniu odpowiedzi wskazuje przepis albo wyrok.",
   keywords: [
     "baza orzeczeń",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Danaco LEX — baza polskiego prawa z wyszukiwarką, która szuka za Ciebie",
     description:
-      "3,17 mln orzeczeń i 870 tys. przepisów. Zadajesz pytanie własnymi słowami — wyszukiwarka robi resztę.",
+      "3,17 mln orzeczeń i 912 tys. przepisów. Zadajesz pytanie własnymi słowami — wyszukiwarka robi resztę.",
     url: "https://danaco-lex.pl",
     siteName: "Danaco LEX",
     locale: "pl_PL",

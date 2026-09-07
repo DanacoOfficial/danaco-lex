@@ -11,6 +11,15 @@ export const metadata: Metadata = {
     `Pakiet Pro — ${PRO.cena} miesięcznie: biblioteka polskiego prawa bez ograniczeń ` +
     `i inteligentne wyszukiwanie z limitem pytań. Pierwsze ${OKRES_PROBNY_DNI} dni bezpłatnie.`,
   alternates: { canonical: "https://danaco-lex.pl/cennik" },
+  openGraph: {
+    title: "Cennik",
+    description: `Pakiet Pro — ${PRO.cena} miesięcznie: biblioteka polskiego prawa bez ograniczeń ` +
+    `i inteligentne wyszukiwanie z limitem pytań. Pierwsze ${OKRES_PROBNY_DNI} dni bezpłatnie.`,
+    url: "https://danaco-lex.pl/cennik",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 const CO_JEST_OTWARTE = [

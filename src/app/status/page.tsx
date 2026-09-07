@@ -8,6 +8,14 @@ export const metadata: Metadata = {
   title: "Stan usługi",
   description: "Bieżący stan witryny, silnika wyszukiwania i połączenia z bazą Danaco LEX.",
   alternates: { canonical: "https://danaco-lex.pl/status" },
+  openGraph: {
+    title: "Stan usługi",
+    description: "Bieżący stan witryny, silnika wyszukiwania i połączenia z bazą Danaco LEX.",
+    url: "https://danaco-lex.pl/status",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
   robots: { index: false, follow: true },
 };
 

@@ -9,6 +9,15 @@ export const metadata: Metadata = {
     "Serwis nie świadczy pomocy prawnej. Zastrzeżenia dotyczące charakteru treści, " +
     "odpowiedzialności i obowiązku weryfikacji w publikatorze urzędowym.",
   alternates: { canonical: "https://danaco-lex.pl/zastrzezenia" },
+  openGraph: {
+    title: "Zastrzeżenia prawne",
+    description: "Serwis nie świadczy pomocy prawnej. Zastrzeżenia dotyczące charakteru treści, " +
+    "odpowiedzialności i obowiązku weryfikacji w publikatorze urzędowym.",
+    url: "https://danaco-lex.pl/zastrzezenia",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 export default function Strona() {

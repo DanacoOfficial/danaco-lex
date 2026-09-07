@@ -18,7 +18,7 @@ export default async function Strona({ params }: { params: Promise<{ id: string 
   const pozaBaza = d.orzeczenia.filter((o) => !o.id);
   return (
     <section className="sekcja lx-pojemnik">
-      <NaglowekRepo sciezka={[{ href: "/repo/linie", nazwa: "Linie orzecznicze" }, { nazwa: l.tytul.slice(0, 40) }]} tytul={l.tytul}>
+      <NaglowekRepo sciezka={[{ href: "/repo/linie", nazwa: "Linie orzecznicze" }, { nazwa: l.tytul }]} tytul={l.tytul}>
         <dl className="repo-metryka">
           {l.autor && <div><dt>Autor</dt><dd>{l.autor}</dd></div>}
           {l.dziedzina && <div><dt>Dziedzina</dt><dd>{l.dziedzina}</dd></div>}

@@ -9,7 +9,7 @@ import DokumentPrzyklad from "@/components/glowna/DokumentPrzyklad";
 import Powitanie from "@/components/glowna/Powitanie";
 import PRZYKLADY from "@/data/przyklady.json";
 import type { WynikSzukania } from "@/lib/silnik";
-import { STAN_BAZY, liczba } from "@/data/baza";
+import { STAN_BAZY, ZBIORY_SADOW, liczba } from "@/data/baza";
 import { ZAGADNIENIA } from "@/data/zagadnienia";
 import { FAQ } from "@/data/faq";
 import { PRO, OKRES_PROBNY_DNI } from "@/data/cennik";
@@ -31,7 +31,7 @@ const KROKI = [
 const PUNKTY = [
   { ikona: Link2, mocne: "Źródło przy każdym zdaniu", reszta: "numer artykułu albo sygnatura wyroku, z których to zdanie wynika." },
   { ikona: Eye, mocne: "Widzisz, czego szukaliśmy", reszta: "lista wykonanych zapytań z liczbą trafień — wiesz też, czego nie sprawdzono." },
-  { ikona: ScrollText, mocne: "Pełne brzmienie, nie streszczenie", reszta: "przepis w aktualnym brzmieniu, orzeczenie z tezą i datą wydania." },
+  { ikona: ScrollText, mocne: "Pełne brzmienie, nie streszczenie", reszta: "przepis w pełnym brzmieniu, z oznaczonym stanem obowiązywania, orzeczenie z tezą i datą wydania." },
 ];
 
 const DLA_KOGO = [
@@ -56,17 +56,9 @@ const WIARYGODNOSC = [
   { ikona: Clock, tytul: "Baza na bieżąco", tresc: "Nowe orzeczenia trafiają do bazy od razu po publikacji w zbiorach sądów. Datę stanu bazy widzisz na każdej stronie." },
 ];
 
-const SADY: { kod: string; nazwa: string; n: string }[] = [
-  { kod: "sn", nazwa: "Sąd Najwyższy", n: "201 732" },
-  { kod: "sa", nazwa: "Sądy apelacyjne", n: "89 424" },
-  { kod: "so", nazwa: "Sądy okręgowe", n: "158 629" },
-  { kod: "sr", nazwa: "Sądy rejonowe", n: "30 645" },
-  { kod: "nsa", nazwa: "NSA", n: "445 957" },
-  { kod: "wsa", nazwa: "Wojewódzkie sądy administracyjne", n: "1 802 482" },
-  { kod: "tk", nazwa: "Trybunał Konstytucyjny", n: "13 377" },
-  { kod: "kio", nazwa: "Krajowa Izba Odwoławcza", n: "22 094" },
-  { kod: "interpretacje", nazwa: "Interpretacje podatkowe", n: "198 254" },
-];
+// Liczby i nazwy zbiorów pochodzą z `data/baza.ts` — pomiaru `GROUP BY sad_typ`
+// na tabeli orzeczeń, nie z literałów wpisanych w stronę.
+const SADY = Object.entries(ZBIORY_SADOW).map(([kod, z]) => ({ kod, nazwa: z.nazwa, n: liczba(z.n) }));
 
 type Bieg = { pytanie: string; wynik: WynikSzukania; czas_ms?: number };
 const BIEGI = (PRZYKLADY as unknown as Bieg[]).slice(0, 3);
@@ -168,9 +160,9 @@ export default function Strona() {
       {/* CIEMNY PAS Z WYSZUKIWARKA */}
       <section className="g-pas">
         <div className="g-pas__tresc">
-          <span className="g-pas__nad"><Database size={15} aria-hidden="true" /> Baza prawa Danaco LEX</span>
+          <span className="g-pas__nad"><Database size={15} aria-hidden="true" /> Danaco LEX</span>
           <h2 className="g-pas__tytul">Zadaj pytanie bazie</h2>
-          <p className="g-pas__lead">Ponad trzy miliony orzeczeń i wszystkie polskie przepisy. Opisz problem własnymi słowami — wyszukiwarka rozumie sens, nie tylko słowa. Po zalogowaniu przejdziesz prosto do odpowiedzi.</p>
+          <p className="g-pas__lead">{liczba(STAN_BAZY.orzeczenia)} orzeczeń i {liczba(STAN_BAZY.artykuly)} przepisów w brzmieniach obowiązujących i historycznych. Opisz problem własnymi słowami — wyszukiwarka rozumie sens, nie tylko słowa. Po zalogowaniu przejdziesz prosto do odpowiedzi.</p>
           <PoleNaStronieGlownej />
         </div>
       </section>

@@ -7,6 +7,14 @@ export const metadata: Metadata = {
   title: "Regulamin",
   description: "Regulamin korzystania z serwisu danaco-lex.pl.",
   alternates: { canonical: "https://danaco-lex.pl/regulamin" },
+  openGraph: {
+    title: "Regulamin",
+    description: "Regulamin korzystania z serwisu danaco-lex.pl.",
+    url: "https://danaco-lex.pl/regulamin",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 export default function Strona() {

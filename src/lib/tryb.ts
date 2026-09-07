@@ -23,7 +23,7 @@ export const WYJASNIENIE_TRYBU: Record<Tryb, string> = {
 };
 
 // Sygnatura: rzymski numer wydziału, litery izby, numer/rok — np. "III CZP 29/16",
-// "II CSK 412/20", "I ACa 1043/21".
+// "I ACa 1016/22", "II Ca 1583/17" (przykłady sprawdzone w bazie 05.09.2026).
 const SYGNATURA = /^[IVX]{1,4}\s+[A-ZŁŚŻĆŃÓĘĄa-z]{1,6}\s*\d+\/\d{2,4}$/;
 
 // Jednostka redakcyjna: "art. 118 KC", "art 385(1) k.c.", "§ 2 KPC".

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogStrony } from "@/lib/meta";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Dokument from "@/components/layout/Dokument";
@@ -17,11 +18,8 @@ export async function generateMetadata({
   const { slug } = await params;
   const z = ZAGADNIENIA.find((x) => x.slug === slug);
   if (!z) return { title: "Nie znaleziono" };
-  return {
-    title: z.tytul,
-    description: `${z.skrot} Od czego zacząć, na co uważać i jakie pytania zadać bazie Danaco LEX.`,
-    alternates: { canonical: `https://danaco-lex.pl/zagadnienia/${z.slug}` },
-  };
+  const opis = `${z.skrot} Od czego zacząć, na co uważać i jakie pytania zadać bazie Danaco LEX.`;
+  return { title: z.tytul, description: opis, ...ogStrony(z.tytul, opis, `/zagadnienia/${z.slug}`) };
 }
 
 export default async function Strona({ params }: { params: Promise<{ slug: string }> }) {

@@ -9,6 +9,15 @@ export const metadata: Metadata = {
     "Zgłoszenie błędu w treści, wniosek o klucz API, sprawy licencyjne i kontakt " +
     "w sprawie danych osobowych.",
   alternates: { canonical: "https://danaco-lex.pl/kontakt" },
+  openGraph: {
+    title: "Kontakt",
+    description: "Zgłoszenie błędu w treści, wniosek o klucz API, sprawy licencyjne i kontakt " +
+    "w sprawie danych osobowych.",
+    url: "https://danaco-lex.pl/kontakt",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 const SPRAWY = [

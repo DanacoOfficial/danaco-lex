@@ -10,6 +10,14 @@ export const metadata: Metadata = {
   description: "Logowanie do Danaco LEX jednorazowym linkiem wysyłanym na adres poczty. Bez hasła.",
   robots: { index: false, follow: true },
   alternates: { canonical: "https://danaco-lex.pl/zaloguj" },
+  openGraph: {
+    title: "Logowanie",
+    description: "Logowanie do Danaco LEX jednorazowym linkiem wysyłanym na adres poczty. Bez hasła.",
+    url: "https://danaco-lex.pl/zaloguj",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 export default async function Strona({ searchParams }: { searchParams: Promise<{ powrot?: string; blad?: string }> }) {

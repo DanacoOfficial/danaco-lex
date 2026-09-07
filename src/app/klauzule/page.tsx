@@ -6,6 +6,14 @@ export const metadata: Metadata = {
   title: "Klauzule niedozwolone — rejestr z wyszukiwarką",
   description: "7 463 klauzule niedozwolone z rejestru UOKiK: treść, sygnatura SOKiK, branża i data wpisu. Szukaj po słowach z klauzuli albo przeglądaj po branży.",
   alternates: { canonical: "https://danaco-lex.pl/klauzule" },
+  openGraph: {
+    title: "Klauzule niedozwolone — rejestr z wyszukiwarką",
+    description: "7 463 klauzule niedozwolone z rejestru UOKiK: treść, sygnatura SOKiK, branża i data wpisu. Szukaj po słowach z klauzuli albo przeglądaj po branży.",
+    url: "https://danaco-lex.pl/klauzule",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 const BRANZE = [["HANDEL ELEKTRONICZNY", 1853], ["INNE USŁUGI", 1317], ["TURYSTYKA", 1126], ["NIERUCHOMOŚCI", 609], ["USŁUGI BANKOWE", 457], ["SPRZEDAŻ KONSUMENCKA", 456], ["SYSTEM ARGENTYŃSKI", 330], ["USŁUGI INTERNETOWE", 300]] as const;

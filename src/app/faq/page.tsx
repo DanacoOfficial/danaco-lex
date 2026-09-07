@@ -10,6 +10,15 @@ export const metadata: Metadata = {
     "Ile to kosztuje, skąd wiadomo, że odpowiedź nie jest zmyślona, jak aktualne są dane " +
     "i czy wyniku można użyć w piśmie procesowym.",
   alternates: { canonical: "https://danaco-lex.pl/faq" },
+  openGraph: {
+    title: "Pytania i odpowiedzi",
+    description: "Ile to kosztuje, skąd wiadomo, że odpowiedź nie jest zmyślona, jak aktualne są dane " +
+    "i czy wyniku można użyć w piśmie procesowym.",
+    url: "https://danaco-lex.pl/faq",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 export default function Strona() {

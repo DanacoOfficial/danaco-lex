@@ -75,7 +75,7 @@ export default function DokumentPrzyklad() {
         <div className="g-dok__blok">
           <p className="g-dok__etykieta">Powołane źródła</p>
           <div className="g-dok__zrodla">
-            {przepisy.map((p, i) => <p key={"p" + i}>{p.jednostka} {p.akt} — {p.tytul}</p>)}
+            {przepisy.map((p, i) => <p key={"p" + i}>{p.cytat || `${p.jednostka} ${p.akt}`} — {p.tytul}</p>)}
             {orzeczenia.map((o, i) => <p key={"o" + i}>{o.sad}{o.data ? `, ${o.data}` : ""}, {o.sygnatura}</p>)}
           </div>
         </div>

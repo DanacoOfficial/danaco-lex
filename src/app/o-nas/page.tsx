@@ -9,6 +9,15 @@ export const metadata: Metadata = {
     "Kto stoi za Danaco LEX, po co powstał dostęp do bazy polskiego prawa z wyszukiwarką " +
     "i jakimi zasadami kieruje się ten serwis.",
   alternates: { canonical: "https://danaco-lex.pl/o-nas" },
+  openGraph: {
+    title: "O projekcie",
+    description: "Kto stoi za Danaco LEX, po co powstał dostęp do bazy polskiego prawa z wyszukiwarką " +
+    "i jakimi zasadami kieruje się ten serwis.",
+    url: "https://danaco-lex.pl/o-nas",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 export default function Strona() {

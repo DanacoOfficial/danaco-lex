@@ -9,6 +9,15 @@ export const metadata: Metadata = {
     "Serwis danaco-lex.pl nie używa ciasteczek śledzących ani analitycznych. " +
     "Wyjaśnienie, co to oznacza w praktyce.",
   alternates: { canonical: "https://danaco-lex.pl/polityka-cookies" },
+  openGraph: {
+    title: "Polityka cookies",
+    description: "Serwis danaco-lex.pl nie używa ciasteczek śledzących ani analitycznych. " +
+    "Wyjaśnienie, co to oznacza w praktyce.",
+    url: "https://danaco-lex.pl/polityka-cookies",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 export default function Strona() {

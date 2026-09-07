@@ -11,6 +11,15 @@ export const metadata: Metadata = {
     "Źródło przy zdaniu, lista sprawdzonych zapytań, autoteza, linia orzecznicza, metryka aktu — pojęcia potrzebne, " +
     "żeby zrozumieć wynik wyszukiwania w Danaco LEX.",
   alternates: { canonical: "https://danaco-lex.pl/slownik" },
+  openGraph: {
+    title: "Słownik pojęć",
+    description: "Źródło przy zdaniu, lista sprawdzonych zapytań, autoteza, linia orzecznicza, metryka aktu — pojęcia potrzebne, " +
+    "żeby zrozumieć wynik wyszukiwania w Danaco LEX.",
+    url: "https://danaco-lex.pl/slownik",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 export default function Strona() {

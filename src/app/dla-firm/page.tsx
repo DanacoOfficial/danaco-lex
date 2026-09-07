@@ -8,6 +8,15 @@ export const metadata: Metadata = {
     "Sprawdź stan prawny zanim zapłacisz za godzinę doradztwa. Danaco LEX dla działów " +
     "prawnych, compliance i osób prowadzących działalność.",
   alternates: { canonical: "https://danaco-lex.pl/dla-firm" },
+  openGraph: {
+    title: "Dla firm",
+    description: "Sprawdź stan prawny zanim zapłacisz za godzinę doradztwa. Danaco LEX dla działów " +
+    "prawnych, compliance i osób prowadzących działalność.",
+    url: "https://danaco-lex.pl/dla-firm",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 export default function Strona() {

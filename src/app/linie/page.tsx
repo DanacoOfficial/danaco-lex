@@ -7,6 +7,14 @@ export const metadata: Metadata = {
   title: "Linie orzecznicze",
   description: `${liczba(STAN_BAZY.linie)} linii orzeczniczych: ustalone kierunki wykładni z listą orzeczeń, które je tworzą, razem z rozbieżnościami.`,
   alternates: { canonical: "https://danaco-lex.pl/linie" },
+  openGraph: {
+    title: "Linie orzecznicze",
+    description: `${liczba(STAN_BAZY.linie)} linii orzeczniczych: ustalone kierunki wykładni z listą orzeczeń, które je tworzą, razem z rozbieżnościami.`,
+    url: "https://danaco-lex.pl/linie",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 const DZIEDZINY = [["cywilne", "Prawo cywilne i postępowanie"], ["administracyjne", "Prawo i postępowanie administracyjne"], ["karne", "Prawo karne"], ["pracy-i-ubezpieczen", "Prawo pracy i ubezpieczeń"], ["gospodarcze", "Prawo gospodarcze"]];

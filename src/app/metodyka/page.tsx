@@ -9,6 +9,15 @@ export const metadata: Metadata = {
     "Warstwa pełnotekstowa, warstwa znaczeniowa i scalanie rankingów. Jak Danaco LEX " +
     "znajduje orzeczenia, których nie da się znaleźć po słowie kluczowym.",
   alternates: { canonical: "https://danaco-lex.pl/metodyka" },
+  openGraph: {
+    title: "Metodyka wyszukiwania",
+    description: "Warstwa pełnotekstowa, warstwa znaczeniowa i scalanie rankingów. Jak Danaco LEX " +
+    "znajduje orzeczenia, których nie da się znaleźć po słowie kluczowym.",
+    url: "https://danaco-lex.pl/metodyka",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 export default function Strona() {

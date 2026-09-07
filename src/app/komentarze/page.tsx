@@ -9,6 +9,15 @@ export const metadata: Metadata = {
     "Komentarze do przepisów powiązane z artykułem. Kiedy sięgnąć po komentarz, " +
     "a kiedy wystarczy orzecznictwo.",
   alternates: { canonical: "https://danaco-lex.pl/komentarze" },
+  openGraph: {
+    title: "Komentarze",
+    description: "Komentarze do przepisów powiązane z artykułem. Kiedy sięgnąć po komentarz, " +
+    "a kiedy wystarczy orzecznictwo.",
+    url: "https://danaco-lex.pl/komentarze",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 export default function Strona() {

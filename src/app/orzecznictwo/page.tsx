@@ -10,6 +10,15 @@ export const metadata: Metadata = {
     "3,17 mln orzeczeń SN, sądów apelacyjnych, okręgowych, rejonowych, administracyjnych " +
     "i Trybunału Konstytucyjnego. Przeszukiwane po znaczeniu, nie tylko po słowach.",
   alternates: { canonical: "https://danaco-lex.pl/orzecznictwo" },
+  openGraph: {
+    title: "Orzecznictwo",
+    description: "3,17 mln orzeczeń SN, sądów apelacyjnych, okręgowych, rejonowych, administracyjnych " +
+    "i Trybunału Konstytucyjnego. Przeszukiwane po znaczeniu, nie tylko po słowach.",
+    url: "https://danaco-lex.pl/orzecznictwo",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 export default function Strona() {

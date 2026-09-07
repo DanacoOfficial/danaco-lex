@@ -8,6 +8,14 @@ export const metadata: Metadata = {
   title: "Dla mediów",
   description: "Materiały prasowe Danaco LEX: czym jest serwis, liczby bazy, zasada źródła, znak i kontakt.",
   alternates: { canonical: "https://danaco-lex.pl/dla-mediow" },
+  openGraph: {
+    title: "Dla mediów",
+    description: "Materiały prasowe Danaco LEX: czym jest serwis, liczby bazy, zasada źródła, znak i kontakt.",
+    url: "https://danaco-lex.pl/dla-mediow",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 const LICZBY = [

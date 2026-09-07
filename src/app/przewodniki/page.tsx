@@ -9,6 +9,15 @@ export const metadata: Metadata = {
     "Praktyczny przewodnik po zadawaniu pytań wyszukiwarce Danaco LEX: co daje dobry wynik, " +
     "co go psuje i jak czytać lista sprawdzonych zapytań.",
   alternates: { canonical: "https://danaco-lex.pl/przewodniki" },
+  openGraph: {
+    title: "Jak pytać, żeby znaleźć",
+    description: "Praktyczny przewodnik po zadawaniu pytań wyszukiwarce Danaco LEX: co daje dobry wynik, " +
+    "co go psuje i jak czytać lista sprawdzonych zapytań.",
+    url: "https://danaco-lex.pl/przewodniki",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 const PARY = [

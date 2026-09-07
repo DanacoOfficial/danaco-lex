@@ -119,7 +119,7 @@ export default async function Strona({ params }: { params: Promise<{ id: string 
           {d.klauzule.length > 0 && (
             <>
               <h2 className="karta__tytul">Klauzule niedozwolone</h2>
-              <ul className="lista-czysta repo-lista-bok">{d.klauzule.map((k) => <li key={k.id}><Link href={`/repo/klauzule/${k.id}`}>nr {k.numer}</Link><span className="repo__opis"> — {k.tresc.slice(0, 90)}…</span></li>)}</ul>
+              <ul className="lista-czysta repo-lista-bok">{d.klauzule.map((k) => <li key={k.id}><Link href={`/repo/klauzule/${k.id}`}>nr {k.numer}</Link><span className="repo__opis"> — {k.tresc}</span></li>)}</ul>
             </>
           )}
           <p className="konto__drobne">Źródło: {o.zrodlo || "baza Danaco LEX"}. Przed powołaniem w piśmie sprawdź treść w publikatorze.</p>

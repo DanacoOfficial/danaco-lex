@@ -9,6 +9,14 @@ export const metadata: Metadata = {
   title: "Danaco LEX a ręczne szukanie",
   description: "Porównanie: ISAP, portale orzeczeń SN, sądów powszechnych, NSA i KIO wobec jednej bazy z wyszukiwarką, która układa zapytania za Ciebie.",
   alternates: { canonical: "https://danaco-lex.pl/porownanie" },
+  openGraph: {
+    title: "Danaco LEX a ręczne szukanie",
+    description: "Porównanie: ISAP, portale orzeczeń SN, sądów powszechnych, NSA i KIO wobec jednej bazy z wyszukiwarką, która układa zapytania za Ciebie.",
+    url: "https://danaco-lex.pl/porownanie",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 const WIERSZE: { cecha: string; reczne: string | boolean; lex: string | boolean }[] = [

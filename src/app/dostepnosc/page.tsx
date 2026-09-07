@@ -8,6 +8,15 @@ export const metadata: Metadata = {
     "Deklaracja dostępności serwisu danaco-lex.pl: zgodność z WCAG 2.2 AA, rozwiązania " +
     "zastosowane w interfejsie i znane ograniczenia.",
   alternates: { canonical: "https://danaco-lex.pl/dostepnosc" },
+  openGraph: {
+    title: "Deklaracja dostępności",
+    description: "Deklaracja dostępności serwisu danaco-lex.pl: zgodność z WCAG 2.2 AA, rozwiązania " +
+    "zastosowane w interfejsie i znane ograniczenia.",
+    url: "https://danaco-lex.pl/dostepnosc",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 export default function Strona() {

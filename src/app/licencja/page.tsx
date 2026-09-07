@@ -9,6 +9,15 @@ export const metadata: Metadata = {
     "Skąd pochodzą dane w bazie Danaco LEX, co można z nimi zrobić i na jakich warunkach " +
     "korzystać z opracowań własnych serwisu.",
   alternates: { canonical: "https://danaco-lex.pl/licencja" },
+  openGraph: {
+    title: "Licencja i źródła",
+    description: "Skąd pochodzą dane w bazie Danaco LEX, co można z nimi zrobić i na jakich warunkach " +
+    "korzystać z opracowań własnych serwisu.",
+    url: "https://danaco-lex.pl/licencja",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 export default function Strona() {

@@ -12,6 +12,9 @@ export type Kotwica = { zdanie: string; kotwica: string };
 export type Przepis = {
   akt: string;
   jednostka: string;
+  /** Pełna forma cytowania z bazy („art. 118 Kodeksu cywilnego”) — bez skrótu aktu. */
+  cytat?: string;
+  publikator?: string;
   tytul: string;
   fragment: string;
   dlaczego?: string;

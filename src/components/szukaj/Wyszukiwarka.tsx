@@ -139,8 +139,21 @@ export default function Wyszukiwarka({
     new Set((wynik?.przepisy || []).map((p) => p.akt).filter(Boolean)),
   );
 
+  // Komunikat dla czytnika ekranu. Obszar żywy MUSI istnieć w drzewie od
+  // początku — region wstawiony dopiero razem z wynikami bywa pomijany.
+  const komunikat = pracuje
+    ? ETAPY[etap]
+    : blad
+      ? blad
+      : wynik
+        ? `Gotowe. Przepisów: ${(wynik.przepisy || []).length}, orzeczeń: ${(wynik.orzeczenia || []).length}.`
+        : "";
+
   return (
     <div className="lx-pojemnik" style={{ paddingBlock: "2rem 4rem" }}>
+      <p className="przeskocz-etykieta" role="status" aria-live="polite" aria-atomic="true">
+        {komunikat}
+      </p>
       {/* Każda strona musi mieć nagłówek pierwszego stopnia — czytnik ekranu
           zaczyna od niego, a bez niego widok wyszukiwarki był bezimienny. */}
       <p className="sekcja__nad" style={{ marginBottom: ".5rem" }}>Wyszukiwarka</p>
@@ -305,18 +318,26 @@ export default function Wyszukiwarka({
             {(wynik.przepisy || []).length > 0 && (
               <section style={{ display: "grid", gap: "1rem" }}>
                 <h2 style={{ fontSize: "1.25rem" }}>Przepisy</h2>
-                {wynik.przepisy.map((p, i) => (
-                  <KartaPrzepisu key={i} przepis={p} id={`zrodlo-${i}`} />
-                ))}
+                <ul className="lista-czysta" style={{ display: "grid", gap: "1rem" }}>
+                  {wynik.przepisy.map((p, i) => (
+                    <li key={i}>
+                      <KartaPrzepisu przepis={p} id={`zrodlo-${i}`} />
+                    </li>
+                  ))}
+                </ul>
               </section>
             )}
 
             {(wynik.orzeczenia || []).length > 0 && (
               <section style={{ display: "grid", gap: "1rem" }}>
                 <h2 style={{ fontSize: "1.25rem" }}>Orzecznictwo</h2>
-                {wynik.orzeczenia.map((o, i) => (
-                  <KartaOrzeczenia key={i} orzeczenie={o} id={`orzeczenie-${i}`} />
-                ))}
+                <ul className="lista-czysta" style={{ display: "grid", gap: "1rem" }}>
+                  {wynik.orzeczenia.map((o, i) => (
+                    <li key={i}>
+                      <KartaOrzeczenia orzeczenie={o} id={`orzeczenie-${i}`} />
+                    </li>
+                  ))}
+                </ul>
               </section>
             )}
 

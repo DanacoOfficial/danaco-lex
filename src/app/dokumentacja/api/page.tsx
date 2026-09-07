@@ -9,6 +9,15 @@ export const metadata: Metadata = {
     "Dostęp maszynowy do bazy Danaco LEX: uwierzytelnianie kluczem, czynności, limity " +
     "dzienne i kontrakt odpowiedzi. Dla kancelarii, wydawców i uczelni.",
   alternates: { canonical: "https://danaco-lex.pl/dokumentacja/api" },
+  openGraph: {
+    title: "API dla instytucji",
+    description: "Dostęp maszynowy do bazy Danaco LEX: uwierzytelnianie kluczem, czynności, limity " +
+    "dzienne i kontrakt odpowiedzi. Dla kancelarii, wydawców i uczelni.",
+    url: "https://danaco-lex.pl/dokumentacja/api",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 const CZYNNOSCI = [
@@ -96,8 +105,9 @@ export default function Strona() {
 
       <h2 id="limity">Limity</h2>
       <p>
-        Limit dzienny jest przypisany do klucza i liczony od północy UTC. Domyślnie
-        20 000 zapytań na dobę; po przekroczeniu czynności zwracają odmowę do końca doby.
+        Limit dzienny jest przypisany do klucza i liczony od północy UTC. Wysokość
+        limitu ustalamy przy wydaniu klucza — nie ma jednej wartości domyślnej.
+        Po przekroczeniu czynności zwracają odmowę do końca doby.
       </p>
       <p>
         Zapytania pełnotekstowe na całym zbiorze są kosztowne — jeśli planujesz masowe

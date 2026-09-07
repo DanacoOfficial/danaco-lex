@@ -10,6 +10,15 @@ export const metadata: Metadata = {
     "Punkty wejścia dla osób, które znają swój problem, ale nie znają jego nazwy prawnej. " +
     "Przedawnienie, nakaz zapłaty, wypowiedzenie, alimenty, rozwód, egzekucja i inne.",
   alternates: { canonical: "https://danaco-lex.pl/zagadnienia" },
+  openGraph: {
+    title: "Zagadnienia",
+    description: "Punkty wejścia dla osób, które znają swój problem, ale nie znają jego nazwy prawnej. " +
+    "Przedawnienie, nakaz zapłaty, wypowiedzenie, alimenty, rozwód, egzekucja i inne.",
+    url: "https://danaco-lex.pl/zagadnienia",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 export default function Strona() {

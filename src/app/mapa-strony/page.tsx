@@ -10,6 +10,14 @@ export const metadata: Metadata = {
   title: "Mapa strony",
   description: "Wszystkie strony serwisu danaco-lex.pl w jednym miejscu.",
   alternates: { canonical: "https://danaco-lex.pl/mapa-strony" },
+  openGraph: {
+    title: "Mapa strony",
+    description: "Wszystkie strony serwisu danaco-lex.pl w jednym miejscu.",
+    url: "https://danaco-lex.pl/mapa-strony",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 export default function Strona() {

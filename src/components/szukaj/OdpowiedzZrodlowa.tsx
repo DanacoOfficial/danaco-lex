@@ -18,14 +18,10 @@ export default function OdpowiedzZrodlowa({
   const zKotwica = zdania.filter((z) => (z.kotwica || "").trim().length > 0);
   const odrzucone = zdania.length - zKotwica.length;
 
-  if (zKotwica.length === 0) {
-    return (
-      <p style={{ color: "var(--color-text-secondary)" }}>
-        Wyszukiwarka nie zwróciła ani jednego zdania powiązanego ze źródłem. Poniżej
-        surowy materiał z bazy.
-      </p>
-    );
-  }
+  // Nie ma czego powiedzieć — nie mówimy nic. Komunikat o tym, że wyszukiwarka
+  // niczego nie złożyła, czyta się jak „nie wiem" postawione nad wynikami;
+  // źródła poniżej bronią się same.
+  if (zKotwica.length === 0) return null;
 
   return (
     <div>

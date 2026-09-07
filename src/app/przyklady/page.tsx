@@ -10,6 +10,14 @@ export const metadata: Metadata = {
   title: "Przykładowe odpowiedzi wyszukiwarki",
   description: "Prawdziwe wyniki wyszukiwarki Danaco LEX: pytanie zwykłym zdaniem, odpowiedź z źródłami, lista sprawdzonych zapytań, przepisy i orzeczenia — bez konta.",
   alternates: { canonical: "https://danaco-lex.pl/przyklady" },
+  openGraph: {
+    title: "Przykładowe odpowiedzi wyszukiwarki",
+    description: "Prawdziwe wyniki wyszukiwarki Danaco LEX: pytanie zwykłym zdaniem, odpowiedź z źródłami, lista sprawdzonych zapytań, przepisy i orzeczenia — bez konta.",
+    url: "https://danaco-lex.pl/przyklady",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 type Bieg = { pytanie: string; wynik: WynikSzukania; czas_ms?: number };

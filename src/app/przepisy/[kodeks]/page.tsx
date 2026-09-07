@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogStrony } from "@/lib/meta";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Dokument from "@/components/layout/Dokument";
@@ -17,13 +18,11 @@ export async function generateMetadata({
   const { kodeks } = await params;
   const k = KODEKSY_STRONY.find((x) => x.slug === kodeks);
   if (!k) return { title: "Nie znaleziono" };
-  return {
-    title: `${k.nazwa} (${k.skrot})`,
-    description:
-      `${k.nazwa} w bazie Danaco LEX: struktura, kluczowe przepisy i orzecznictwo. ` +
-      `Opisz zagadnienie zwykłym zdaniem — wyszukiwarka ułoży zapytania za Ciebie.`,
-    alternates: { canonical: `https://danaco-lex.pl/przepisy/${k.slug}` },
-  };
+  const tytul = `${k.nazwa} (${k.skrot})`;
+  const opis =
+    `${k.nazwa} w bazie Danaco LEX: struktura, kluczowe przepisy i orzecznictwo. ` +
+    `Opisz zagadnienie zwykłym zdaniem — wyszukiwarka ułoży zapytania za Ciebie.`;
+  return { title: tytul, description: opis, ...ogStrony(tytul, opis, `/przepisy/${k.slug}`) };
 }
 
 export default async function Strona({ params }: { params: Promise<{ kodeks: string }> }) {

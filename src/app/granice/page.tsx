@@ -9,6 +9,15 @@ export const metadata: Metadata = {
     "Czego Danaco LEX nie robi i czego nie wie. Pełne wyliczenie ograniczeń serwisu, " +
     "spisane wprost zamiast ukrywania ich w regulaminie.",
   alternates: { canonical: "https://danaco-lex.pl/granice" },
+  openGraph: {
+    title: "Czego nie robimy",
+    description: "Czego Danaco LEX nie robi i czego nie wie. Pełne wyliczenie ograniczeń serwisu, " +
+    "spisane wprost zamiast ukrywania ich w regulaminie.",
+    url: "https://danaco-lex.pl/granice",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 export default function Strona() {

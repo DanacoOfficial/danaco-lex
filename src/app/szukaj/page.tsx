@@ -12,8 +12,17 @@ export const metadata: Metadata = {
   title: "Wyszukiwarka bazy prawa",
   description:
     "Napisz zwykłym zdaniem, czego szukasz. Wyszukiwarka Danaco LEX ułoży zapytania, " +
-    "wykona je w bazie 3,17 mln orzeczeń i 870 tys. przepisów, i pokaże źródła.",
+    "wykona je w bazie 3,17 mln orzeczeń i 912 tys. przepisów, i pokaże źródła.",
   alternates: { canonical: "https://danaco-lex.pl/szukaj" },
+  openGraph: {
+    title: "Wyszukiwarka bazy prawa",
+    description: "Napisz zwykłym zdaniem, czego szukasz. Wyszukiwarka Danaco LEX ułoży zapytania, " +
+    "wykona je w bazie 3,17 mln orzeczeń i 912 tys. przepisów, i pokaże źródła.",
+    url: "https://danaco-lex.pl/szukaj",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 export default async function Strona({

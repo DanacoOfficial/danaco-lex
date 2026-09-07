@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogStrony } from "@/lib/meta";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Dokument from "@/components/layout/Dokument";
@@ -15,7 +16,9 @@ export async function generateStaticParams() { return SLOWNIK.map((h) => ({ poje
 export async function generateMetadata({ params }: { params: Promise<{ pojecie: string }> }): Promise<Metadata> {
   const { pojecie } = await params; const h = SLOWNIK.find((x) => slugHasla(x) === pojecie);
   if (!h) return {};
-  return { title: `${h.termin} — słownik Danaco LEX`, description: h.opis.slice(0, 155), alternates: { canonical: `https://danaco-lex.pl/slownik/${pojecie}` } };
+  const tytul = `${h.termin} — słownik Danaco LEX`;
+  const opis = h.opis.slice(0, 155);
+  return { title: tytul, description: opis, ...ogStrony(tytul, opis, `/slownik/${pojecie}`) };
 }
 
 export default async function Strona({ params }: { params: Promise<{ pojecie: string }> }) {

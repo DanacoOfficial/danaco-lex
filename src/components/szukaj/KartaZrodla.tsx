@@ -30,7 +30,7 @@ export function KartaPrzepisu({ przepis, id }: { przepis: Przepis; id?: string }
             margin: 0,
           }}
         >
-          {przepis.jednostka} {przepis.akt}
+          {przepis.cytat || `${przepis.jednostka} ${przepis.akt}`}
         </h3>
         <span className="stan stan-obowiazujacy">obowiązujący</span>
       </div>

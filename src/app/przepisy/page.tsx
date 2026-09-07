@@ -7,9 +7,18 @@ import { STAN_BAZY, liczba } from "@/data/baza";
 export const metadata: Metadata = {
   title: "Przepisy",
   description:
-    "870 tys. jednostek redakcyjnych z 37 tys. aktów prawnych. Kodeksy podstawowe " +
+    "912 tys. jednostek redakcyjnych z 38 tys. aktów prawnych. Kodeksy podstawowe " +
     "i punkty wejścia do wyszukiwania przepisów w bazie Danaco LEX.",
   alternates: { canonical: "https://danaco-lex.pl/przepisy" },
+  openGraph: {
+    title: "Przepisy",
+    description: "912 tys. jednostek redakcyjnych z 38 tys. aktów prawnych. Kodeksy podstawowe " +
+    "i punkty wejścia do wyszukiwania przepisów w bazie Danaco LEX.",
+    url: "https://danaco-lex.pl/przepisy",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 export default function Strona() {

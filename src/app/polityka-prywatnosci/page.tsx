@@ -9,6 +9,15 @@ export const metadata: Metadata = {
     "Jakie dane serwis danaco-lex.pl przetwarza, jak długo i komu je powierza. " +
     "Serwis nie prowadzi kont i nie wymaga podawania danych.",
   alternates: { canonical: "https://danaco-lex.pl/polityka-prywatnosci" },
+  openGraph: {
+    title: "Polityka prywatności",
+    description: "Jakie dane serwis danaco-lex.pl przetwarza, jak długo i komu je powierza. " +
+    "Serwis nie prowadzi kont i nie wymaga podawania danych.",
+    url: "https://danaco-lex.pl/polityka-prywatnosci",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 export default function Strona() {

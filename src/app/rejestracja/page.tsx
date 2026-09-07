@@ -11,6 +11,14 @@ export const metadata: Metadata = {
   description: `Załóż konto w Danaco LEX: ${OKRES_PROBNY_DNI} dni bezpłatnego dostępu do repozytorium prawa i inteligentnej wyszukiwarki. Bez hasła, bez karty.`,
   robots: { index: true, follow: true },
   alternates: { canonical: "https://danaco-lex.pl/rejestracja" },
+  openGraph: {
+    title: "Rejestracja",
+    description: `Załóż konto w Danaco LEX: ${OKRES_PROBNY_DNI} dni bezpłatnego dostępu do repozytorium prawa i inteligentnej wyszukiwarki. Bez hasła, bez karty.`,
+    url: "https://danaco-lex.pl/rejestracja",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 export default async function Strona({ searchParams }: { searchParams: Promise<{ powrot?: string }> }) {

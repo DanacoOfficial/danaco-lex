@@ -9,6 +9,15 @@ export const metadata: Metadata = {
     "Dokumentacja Danaco LEX: architektura, metodyka wyszukiwania, kontrakt odpowiedzi, " +
     "API dla instytucji, granice systemu i stan usługi.",
   alternates: { canonical: "https://danaco-lex.pl/dokumentacja" },
+  openGraph: {
+    title: "Dokumentacja",
+    description: "Dokumentacja Danaco LEX: architektura, metodyka wyszukiwania, kontrakt odpowiedzi, " +
+    "API dla instytucji, granice systemu i stan usługi.",
+    url: "https://danaco-lex.pl/dokumentacja",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 const DZIALY = [

@@ -9,6 +9,15 @@ export const metadata: Metadata = {
     "Jak często baza jest odświeżana, co oznacza data odniesienia przy wyniku i jak " +
     "sprawdzić, czy przepis obowiązuje w Twojej dacie.",
   alternates: { canonical: "https://danaco-lex.pl/aktualnosc" },
+  openGraph: {
+    title: "Aktualność danych",
+    description: "Jak często baza jest odświeżana, co oznacza data odniesienia przy wyniku i jak " +
+    "sprawdzić, czy przepis obowiązuje w Twojej dacie.",
+    url: "https://danaco-lex.pl/aktualnosc",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 export default function Strona() {

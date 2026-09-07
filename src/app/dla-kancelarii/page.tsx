@@ -8,6 +8,15 @@ export const metadata: Metadata = {
     "Rozpoznanie zagadnienia w minutę zamiast w kwadrans. Danaco LEX dla adwokatów, " +
     "radców prawnych i aplikantów — z jawnym śladem wykonanych zapytań.",
   alternates: { canonical: "https://danaco-lex.pl/dla-kancelarii" },
+  openGraph: {
+    title: "Dla kancelarii",
+    description: "Rozpoznanie zagadnienia w minutę zamiast w kwadrans. Danaco LEX dla adwokatów, " +
+    "radców prawnych i aplikantów — z jawnym śladem wykonanych zapytań.",
+    url: "https://danaco-lex.pl/dla-kancelarii",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 export default function Strona() {

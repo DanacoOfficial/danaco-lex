@@ -12,6 +12,16 @@ export const metadata: Metadata = {
     `w jednym miejscu: ${liczba(STAN_BAZY.orzeczenia)} orzeczeń i ${liczba(STAN_BAZY.artykuly)} ` +
     "artykułów z metryką aktu i stanem obowiązywania.",
   alternates: { canonical: "https://danaco-lex.pl/repozytorium" },
+  openGraph: {
+    title: "Biblioteka prawa polskiego",
+    description: `Akty prawne, orzecznictwo, komentarze, linie orzecznicze i klauzule niedozwolone ` +
+    `w jednym miejscu: ${liczba(STAN_BAZY.orzeczenia)} orzeczeń i ${liczba(STAN_BAZY.artykuly)} ` +
+    "artykułów z metryką aktu i stanem obowiązywania.",
+    url: "https://danaco-lex.pl/repozytorium",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 const ZBIORY_REPO = [

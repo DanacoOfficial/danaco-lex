@@ -12,6 +12,16 @@ export const metadata: Metadata = {
     "zapytania w bazie i wraca z przepisami i orzecznictwem — każde zdanie odpowiedzi " +
     "ze wskazaniem artykułu albo sygnatury.",
   alternates: { canonical: "https://danaco-lex.pl/wyszukiwarka" },
+  openGraph: {
+    title: "Inteligentna wyszukiwarka prawa",
+    description: "Napisz zwykłym zdaniem, czego potrzebujesz. Wyszukiwarka dobiera frazy, wykonuje " +
+    "zapytania w bazie i wraca z przepisami i orzecznictwem — każde zdanie odpowiedzi " +
+    "ze wskazaniem artykułu albo sygnatury.",
+    url: "https://danaco-lex.pl/wyszukiwarka",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 const KROKI = [

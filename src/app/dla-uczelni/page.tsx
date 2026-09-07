@@ -8,6 +8,15 @@ export const metadata: Metadata = {
     "Dostęp do 3,17 mln orzeczeń dla studentów, doktorantów i badaczy. " +
     "Danaco LEX z jawnym śladem zapytań — nadaje się do opisania w metodologii.",
   alternates: { canonical: "https://danaco-lex.pl/dla-uczelni" },
+  openGraph: {
+    title: "Dla uczelni",
+    description: "Dostęp do 3,17 mln orzeczeń dla studentów, doktorantów i badaczy. " +
+    "Danaco LEX z jawnym śladem zapytań — nadaje się do opisania w metodologii.",
+    url: "https://danaco-lex.pl/dla-uczelni",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 export default function Strona() {

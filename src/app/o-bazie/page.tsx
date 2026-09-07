@@ -6,9 +6,18 @@ import { ZBIORY, STAN_BAZY, liczba } from "@/data/baza";
 export const metadata: Metadata = {
   title: "Co jest w bazie",
   description:
-    "3,17 mln orzeczeń, 870 tys. przepisów, 37 tys. aktów, 84 tys. autotez, komentarze " +
+    "3,17 mln orzeczeń, 912 tys. przepisów, 38 tys. aktów, 84 tys. autotez, komentarze " +
     "i linie orzecznicze. Skład bazy Danaco LEX z liczbami zmierzonymi, nie szacowanymi.",
   alternates: { canonical: "https://danaco-lex.pl/o-bazie" },
+  openGraph: {
+    title: "Co jest w bazie",
+    description: "3,17 mln orzeczeń, 912 tys. przepisów, 38 tys. aktów, 84 tys. autotez, komentarze " +
+    "i linie orzecznicze. Skład bazy Danaco LEX z liczbami zmierzonymi, nie szacowanymi.",
+    url: "https://danaco-lex.pl/o-bazie",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 export default function Strona() {

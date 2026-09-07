@@ -9,6 +9,15 @@ export const metadata: Metadata = {
     "Piszesz zwykłym zdaniem, wyszukiwarka układa i wykonuje zapytania w bazie prawa, a wynik " +
     "wraca ze wskazaniem źródła przy każdym zdaniu. Opis drogi zapytania od pola do bazy.",
   alternates: { canonical: "https://danaco-lex.pl/jak-to-dziala" },
+  openGraph: {
+    title: "Jak działa wyszukiwarka",
+    description: "Piszesz zwykłym zdaniem, wyszukiwarka układa i wykonuje zapytania w bazie prawa, a wynik " +
+    "wraca ze wskazaniem źródła przy każdym zdaniu. Opis drogi zapytania od pola do bazy.",
+    url: "https://danaco-lex.pl/jak-to-dziala",
+    siteName: "Danaco LEX",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 export default function Strona() {
