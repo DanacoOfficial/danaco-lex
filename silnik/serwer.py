@@ -1,0 +1,990 @@
+#!/usr/bin/env python3
+"""Silnik wyszukiwarki danaco-lex.pl — Claude Code CLI, model Haiku.
+
+Uzytkownik pisze zwyklym jezykiem, czego szuka. Silnik uklada za niego
+zapytania do bazy prawa Danaco LEX (most MCP przez tunel do danaco-data),
+wykonuje je i zwraca zestaw zrodel wraz z krotkim omowieniem oraz jawna
+lista wykonanych zapytan. Nasluch wylacznie na adresie tunelu WireGuard.
+
+Konta: cztery subskrypcje Operatora uzywane wymiennie (rotacja karuzelowa),
+konto na limicie dostaje karencje i oddaje prace nastepnemu.
+"""
+
+import itertools
+import json
+import hmac
+import os
+import subprocess
+import threading
+import time
+import uuid
+import urllib.request
+import urllib.error
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+KATALOG = os.path.dirname(os.path.abspath(__file__))
+
+ADRES = os.environ.get("LEX_SILNIK_ADRES", "10.66.0.1")
+PORT = int(os.environ.get("LEX_SILNIK_PORT", "8793"))
+SEKRET = os.environ.get("LEX_SILNIK_SEKRET", "")
+KATALOG_PRACY = os.environ.get("LEX_SILNIK_KATALOG_PRACY",
+                               "/var/lib/danaco-lex-silnik/praca")
+LIMIT_ROWNOLEGLYCH = int(os.environ.get("LEX_SILNIK_ROWNOLEGLE", "4"))
+LIMIT_CZASU_S = int(os.environ.get("LEX_SILNIK_LIMIT_CZASU", "180"))
+MCP_KONFIGURACJA = os.environ.get("LEX_SILNIK_MCP",
+                                  os.path.join(KATALOG, "mcp-lex.json"))
+PROMPT = os.environ.get("LEX_SILNIK_PROMPT",
+                        os.path.join(KATALOG, "prompt-wyszukiwarki.md"))
+
+# Model: Haiku. Wyszukiwanie to praca narzedziowa — dobor zapytan, przejscie
+# po wynikach i zwiezle omowienie. Opus byloby tu placeniem za nic.
+MODEL = os.environ.get("LEX_SILNIK_MODEL", "claude-haiku-4-5-20251001")
+MODEL_ZAPASOWY = os.environ.get("LEX_SILNIK_MODEL_ZAPASOWY", "claude-haiku-4-5-20251001")
+
+# Cztery konta Operatora, uzywane wymiennie.
+PROFILE = [s.strip() for s in os.environ.get(
+    "LEX_SILNIK_PROFILE",
+    "/var/lib/danaco-lex-silnik/profil-core,"
+    "/var/lib/danaco-lex-silnik/profil-group,"
+    "/var/lib/danaco-lex-silnik/profil-dnaharnowicz,"
+    "/var/lib/danaco-lex-silnik/profil-dnacompl").split(",") if s.strip()]
+
+KARENCJA_LIMITU_S = int(os.environ.get("LEX_SILNIK_KARENCJA_LIMITU", "3600"))
+# Limit tygodniowy nie wraca po godzinie. Krotka karencja powodowala, ze konto
+# wyczerpane na tydzien wracalo do rotacji i zjadalo kolejny bieg uzytkownika.
+KARENCJA_TYGODNIA_S = int(os.environ.get("LEX_SILNIK_KARENCJA_TYGODNIA", "21600"))
+_limity: dict = {}
+_licznik_profilu = itertools.count()
+_zamek_profilu = threading.Lock()
+
+WZORCE_LIMITU = ("session limit", "usage limit", "weekly limit",
+                 "rate limit", '"api_error_status":429')
+
+NARZEDZIA_LEX = [
+    "mcp__lex-baza-prawa__lex_szukaj",
+    "mcp__lex-baza-prawa__lex_pakiet",
+    "mcp__lex-baza-prawa__lex_artykul",
+    "mcp__lex-baza-prawa__lex_orzecznictwo",
+    "mcp__lex-baza-prawa__lex_komentarz",
+    "mcp__lex-baza-prawa__lex_wiernosc_cytatu",
+]
+# Wyszukiwarka nie ma powodu dotykac systemu plikow ani sieci. Jedynym
+# zrodlem jest baza prawa; kazde inne narzedzie tylko poszerza powierzchnie.
+NARZEDZIA_ZAKAZANE = ["Bash", "Read", "Write", "Edit", "Glob", "Grep",
+                      "WebSearch", "WebFetch", "Task",
+                      # Zmierzone 05.09 w biegu odbiorczym „art. 415 Kodeksu
+                      # cywilnego": model wykonal 8 wywolan `Skill` i jedno
+                      # `Workflow`, przepalil cale 90 s okna przeszukiwania
+                      # i ANI RAZU nie dotknal bazy (rund 0, trafien 0).
+                      # Zadne z nich nie ma tu zastosowania — jedynym zrodlem
+                      # jest baza prawa. `ToolSearch` ZOSTAJE dozwolone:
+                      # w tej wersji CLI definicje narzedzi MCP bywaja
+                      # odroczone i bez niego model do nich nie siega.
+                      "Skill", "Workflow"]
+
+ZAKRESY = {
+    "wszystko": "przepisy, orzecznictwo, komentarze i linie orzecznicze",
+    "przepisy": "wylacznie przepisy (artykuly aktow prawnych)",
+    "orzecznictwo": "wylacznie orzeczenia sadow",
+    "komentarze": "wylacznie komentarze do przepisow",
+    "linie": "wylacznie linie orzecznicze",
+}
+
+SCHEMAT = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["odpowiedz", "zapytania", "przepisy", "orzeczenia", "dalej",
+                 "brak_trafien"],
+    "properties": {
+        "brak_trafien": {
+            "type": "boolean",
+            "description": "true, gdy baza nie zwrocila materialu odpowiadajacego na "
+                           "pytanie albo zwrocone trafienia sa nie na temat. Wtedy listy "
+                           "`przepisy` i `orzeczenia` sa PUSTE (nie dosypujesz trafien nie "
+                           "na temat), a w `odpowiedz` stoi JEDNO zdanie mowiace to wprost, "
+                           "np. 'Nie znalazlem w bazie Danaco LEX materialu odpowiadajacego "
+                           "na to pytanie.', z pusta kotwica. false, gdy masz material. "
+                           "true przy niepustej liscie zrodel jest sprzecznoscia.",
+        },
+        "odpowiedz": {
+            "type": "array",
+            "description": "Odpowiedz zdanie po zdaniu. KAZDE zdanie niosace twierdzenie "
+                           "o prawie ma kotwice do jednostki redakcyjnej — zdanie bez "
+                           "kotwicy nie trafia na ekran (zasada nadrzedna DESIGN-VIEW). "
+                           "Wyjatek: przy `brak_trafien` = true stoi tu jedno zdanie "
+                           "z pusta kotwica, mowiace wprost, ze nie znalazles materialu.",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["zdanie", "kotwica"],
+                "properties": {
+                    "zdanie": {
+                        "type": "string",
+                        "description": "Jedno zdanie po polsku, twierdzace cos o prawie "
+                                       "i wynikajace z materialu pobranego w tym biegu. "
+                                       "Nie opisujesz tu przebiegu wyszukiwania i nie "
+                                       "asekurujesz sie obok zrodel, ktore masz. Bez nazw "
+                                       "obcych wydawnictw (WKP, Legalis, C.H. Beck, "
+                                       "LexisNexis, StandardyPrawa) i bez skrotow aktow.",
+                    },
+                    "kotwica": {
+                        "type": "string",
+                        "description": "Cytat przepisu w pelnej formie albo sygnatura, "
+                                       "z ktorej wynika to zdanie, np. 'art. 118 Kodeksu "
+                                       "cywilnego' albo 'III CZP 29/16'. Bez skrotow aktow. "
+                                       "Pusty ciag WYLACZNIE dla zdania porzadkujacego, "
+                                       "ktore niczego o prawie nie twierdzi.",
+                    },
+                },
+            },
+        },
+        "zapytania": {
+            "type": "array",
+            "description": "Zapytania faktycznie wykonane w bazie, w kolejnosci.",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["narzedzie", "fraza", "trafien"],
+                "properties": {
+                    "narzedzie": {
+                        "type": "string",
+                        "description": "Nazwa narzedzia, ktore faktycznie wywolales "
+                                       "(lex_pakiet, lex_szukaj, lex_artykul, "
+                                       "lex_orzecznictwo, lex_komentarz).",
+                    },
+                    "fraza": {
+                        "type": "string",
+                        "description": "Fraza przekazana narzedziu, doslownie. Bez nazw "
+                                       "obcych wydawnictw.",
+                    },
+                    "trafien": {
+                        "type": "integer",
+                        "description": "Liczba trafien, ktora narzedzie faktycznie zwrocilo. "
+                                       "Przepisujesz ja z wyniku — NIE szacujesz, NIE "
+                                       "zaokraglasz i NIE podajesz liczby zrodel, ktore "
+                                       "wybrales do odpowiedzi. Zero jest poprawna wartoscia.",
+                    },
+                },
+            },
+        },
+        "przepisy": {
+            "type": "array",
+            "description": "Przepisy pobrane w tym biegu i istotne dla pytania. Pusta lista "
+                           "przy `brak_trafien` = true. NIE uzupelniasz jej przepisami nie na "
+                           "temat ani z wlasnej pamieci.",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["akt", "jednostka", "tytul", "fragment"],
+                "properties": {
+                    "akt": {"type": "string",
+                            "description": "Pelna nazwa aktu (np. 'Kodeks cywilny'); bez skrotu."},
+                    "jednostka": {
+                        "type": "string",
+                        "description": "Oznaczenie jednostki redakcyjnej doslownie z "
+                                       "narzedzia, np. 'art. 118', 'art. 385(1)', "
+                                       "'§ 3'. Numer przepisujesz znak w znak, razem "
+                                       "z litera i indeksem gornym.",
+                    },
+                    "cytat": {"type": "string",
+                              "description": "Pelna forma cytowania z narzedzia, "
+                                             "np. 'art. 118 Kodeksu cywilnego'."},
+                    "tytul": {
+                        "type": "string",
+                        "description": "Tytul jednostki albo aktu zwrocony przez narzedzie. "
+                                       "Gdy narzedzie tytulu nie oddalo, zostawiasz pusty "
+                                       "ciag — nie wymyslasz go i nie streszczasz nim tresci.",
+                    },
+                    "fragment": {"type": "string",
+                                 "description": "DOSLOWNE i PELNE brzmienie jednostki "
+                                                "zwrocone przez narzedzie. Przepisz je w calosci, "
+                                                "znak w znak. NIE skracaj, NIE streszczaj, NIE "
+                                                "parafrazuj i NIE dopisuj wielokropka ani zadnego "
+                                                "innego znaku urwania. Jesli jednostka jest dluga, "
+                                                "i tak podaj ja w calosci."},
+                    "publikator": {
+                        "type": "string",
+                        "description": "Publikator (Dziennik Ustaw) WYLACZNIE wtedy, gdy "
+                                       "narzedzie go zwrocilo. Nie odtwarzasz go z pamieci. "
+                                       "Nie wpisujesz tu nazw obcych wydawnictw.",
+                    },
+                    "dlaczego": {
+                        "type": "string",
+                        "description": "Jedno zdanie: dlaczego ten przepis odpowiada na "
+                                       "zadane pytanie. Nie streszczasz tu tresci przepisu "
+                                       "(od tego jest `fragment`) i nie powolujesz obcych "
+                                       "wydawnictw.",
+                    },
+                },
+            },
+        },
+        "orzeczenia": {
+            "type": "array",
+            "description": "Orzeczenia pobrane w tym biegu i istotne dla pytania. Pusta lista "
+                           "przy `brak_trafien` = true. Kazda pozycja pochodzi z wyniku "
+                           "narzedzia — orzeczenia z pamieci tu nie wchodza.",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["sygnatura", "sad", "teza"],
+                "properties": {
+                    "sygnatura": {
+                        "type": "string",
+                        "description": "Sygnatura DOSLOWNIE z wyniku narzedzia, np. "
+                                       "'III CZP 29/16'. NIE tworzysz sygnatur z pamieci "
+                                       "i NIE poprawiasz zwroconej. Sygnatura, ktorej "
+                                       "narzedzie nie zwrocilo w tym biegu, nie moze sie "
+                                       "tu pojawic — wymyslona sygnatura jest ciezsza wada "
+                                       "niz brak orzeczenia.",
+                    },
+                    "sad": {
+                        "type": "string",
+                        "description": "Pelna nazwa sadu z wyniku narzedzia (np. 'Sad "
+                                       "Najwyzszy', 'Sad Apelacyjny w Krakowie'), nie kod "
+                                       "techniczny i nie nazwa wydawnictwa.",
+                    },
+                    "data": {
+                        "type": "string",
+                        "description": "Data orzeczenia zwrocona przez narzedzie. Gdy "
+                                       "narzedzie jej nie oddalo, zostawiasz pusty ciag.",
+                    },
+                    "teza": {"type": "string",
+                             "description": "PELNA teza orzeczenia z narzedzia, przepisana "
+                                            "doslownie i w calosci. NIE skracaj, NIE streszczaj "
+                                            "i NIE dopisuj wielokropka. Gdy narzedzie nie oddaje "
+                                            "tezy, podaj pelny fragment uzasadnienia, ktory "
+                                            "narzedzie zwrocilo — rowniez bez skracania. "
+                                            "Gdy sad w tresci powolal wydawnictwo "
+                                            "('II PK 252/11, Legalis'), przepisujesz to "
+                                            "razem z reszta — usuniecie byloby przerobieniem "
+                                            "dokumentu urzedowego."},
+                    "dlaczego": {
+                        "type": "string",
+                        "description": "Jedno zdanie: dlaczego to orzeczenie odpowiada na "
+                                       "zadane pytanie. Nie streszczasz tu tezy (od tego "
+                                       "jest `teza`) i nie powolujesz obcych wydawnictw.",
+                    },
+                },
+            },
+        },
+        "dalej": {
+            "type": "array",
+            "description": "Od 2 do 4 propozycji kolejnego kroku wyszukiwania, "
+                           "gotowych do klikniecia przez uzytkownika.",
+            "items": {
+                "type": "string",
+                "description": "Propozycja sformulowana jak zdanie uzytkownika, np. 'pokaz "
+                               "orzecznictwo do art. 118 Kodeksu cywilnego z ostatnich "
+                               "pieciu lat'. Akty WYLACZNIE pelna nazwa — zadnych skrotow "
+                               "(KC, k.c., KPC, KRO, OP). Zadnych sygnatur spoza materialu "
+                               "pobranego w tym biegu i zadnych obcych wydawnictw.",
+            },
+        },
+    },
+}
+
+
+def _to_limit(tekst: str) -> bool:
+    t = (tekst or "").lower()
+    return any(w in t for w in WZORCE_LIMITU)
+
+
+def _limit_tygodniowy(tekst: str) -> bool:
+    return "weekly limit" in (tekst or "").lower()
+
+
+def oznacz_limit(profil: str, surowe: str = "") -> None:
+    okres = KARENCJA_TYGODNIA_S if _limit_tygodniowy(surowe) else KARENCJA_LIMITU_S
+    with _zamek_profilu:
+        _limity[profil] = time.time() + okres
+
+
+def nastepny_profil() -> str:
+    with _zamek_profilu:
+        teraz = time.time()
+        for _ in range(len(PROFILE)):
+            kandydat = PROFILE[next(_licznik_profilu) % len(PROFILE)]
+            if _limity.get(kandydat, 0) <= teraz:
+                return kandydat
+        return PROFILE[next(_licznik_profilu) % len(PROFILE)]
+
+
+def zbuduj_polecenie(dane: dict) -> str:
+    pytanie = (dane.get("pytanie") or "").strip()
+    zakres = dane.get("zakres") or "wszystko"
+    czesci = [
+        "CZEGO SZUKA UZYTKOWNIK:",
+        pytanie,
+        "",
+        "ZAKRES: %s" % ZAKRESY.get(zakres, ZAKRESY["wszystko"]),
+    ]
+    if dane.get("kontekst"):
+        czesci += ["", "KONTEKST POPRZEDNIEGO KROKU:", str(dane["kontekst"])[:2000]]
+    czesci += ["", "Wyszukaj w bazie i zwroc JSON zgodny ze schematem."]
+    return "\n".join(czesci)
+
+
+def uruchom_cli(dane: dict, wymuszony_profil: str = "") -> dict:
+    polecenie = [
+        "claude", "-p", zbuduj_polecenie(dane),
+        "--model", MODEL,
+        "--fallback-model", MODEL_ZAPASOWY,
+        "--system-prompt-file", PROMPT,
+        "--output-format", "json",
+        "--json-schema", json.dumps(SCHEMAT, ensure_ascii=False),
+        "--no-session-persistence",
+        "--mcp-config", MCP_KONFIGURACJA, "--strict-mcp-config",
+        "--allowed-tools", *NARZEDZIA_LEX,
+        "--disallowed-tools", *NARZEDZIA_ZAKAZANE,
+    ]
+
+    profil = wymuszony_profil or nastepny_profil()
+    srodowisko = dict(os.environ)
+    srodowisko["CLAUDE_CONFIG_DIR"] = profil
+    srodowisko["HOME"] = os.path.dirname(profil)
+    plik_tokenu = os.path.join(profil, "oauth-token")
+    if os.path.isfile(plik_tokenu):
+        with open(plik_tokenu, encoding="utf-8") as f:
+            srodowisko["CLAUDE_CODE_OAUTH_TOKEN"] = f.read().strip()
+
+    start = time.time()
+    proces = subprocess.run(
+        polecenie, cwd=KATALOG_PRACY, env=srodowisko,
+        capture_output=True, text=True, timeout=LIMIT_CZASU_S,
+    )
+    czas_ms = int((time.time() - start) * 1000)
+    surowe = (proces.stdout or "") + (proces.stderr or "")
+
+    if _to_limit(surowe):
+        oznacz_limit(profil, surowe)
+        print("silnik-lex limit_konta konto=%s tygodniowy=%s czas_ms=%d opis=%r" % (
+            os.path.basename(profil), _limit_tygodniowy(surowe), czas_ms,
+            surowe.strip()[:200]), flush=True)
+        return {"ok": False, "kod": "limit_konta", "opis": surowe.strip()[:300],
+                "czas_ms": czas_ms, "profil": profil}
+    if "could not be refreshed" in surowe.lower() or "Failed to authenticate" in surowe:
+        return {"ok": False, "kod": "brak_autoryzacji", "opis": surowe.strip()[:300],
+                "czas_ms": czas_ms}
+    if proces.returncode != 0:
+        print("silnik-lex blad_cli konto=%s kod=%s czas_ms=%d opis=%r" % (
+            os.path.basename(profil), proces.returncode, czas_ms, surowe.strip()[:200]), flush=True)
+        return {"ok": False, "kod": "blad_cli", "opis": surowe.strip()[:500],
+                "czas_ms": czas_ms, "profil": profil}
+
+    try:
+        koperta = json.loads(proces.stdout)
+    except json.JSONDecodeError:
+        return {"ok": False, "kod": "zla_koperta", "opis": proces.stdout[:500],
+                "czas_ms": czas_ms}
+
+    wynik = wytnij_json(koperta.get("result") or "")
+    if wynik is None:
+        return {"ok": False, "kod": "brak_json",
+                "opis": (koperta.get("result") or "")[:500], "czas_ms": czas_ms}
+
+    odchwaszcz_odpowiedz(wynik)
+
+    wynik["_meta"] = {
+        "silnik": "code-cli",
+        "konto": os.path.basename(profil),
+        "model": MODEL,
+        "modele_uzyte": sorted((koperta.get("modelUsage") or {}).keys()),
+        "wykonano": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "czas_ms": czas_ms,
+    }
+    return {"ok": True, "wynik": wynik, "czas_ms": czas_ms}
+
+
+# ── Odchwaszczanie podpowiedzi (prezentacja, 05.09.2026) ────────────────────
+# Nad wynikami stalo zdanie modelu: „Z przekazanych trafien dwa sa na temat …
+# Jednak same przepisy i orzeczenia nie zawieraja jasnego okreslenia samego
+# terminu”. Dla uzytkownika to komunikat „nie wiem” postawiony na samej gorze
+# strony. Zakaz jest w prompcie, ale prompt bywa omijany — dlatego widok
+# dostaje material juz przefiltrowany: zdanie, ktore opowiada o samym
+# wyszukiwaniu (trafienia, material, wyniki) albo przyznaje, ze zrodla czegos
+# nie okreslaja, nie jedzie do przegladarki. Gdy nie zostanie zadne zdanie,
+# `odpowiedz` jest pusta — witryna pokazuje wtedy same zrodla, bez podpowiedzi.
+#
+# Poprawka 05.09.2026 (E8): filtr obowiazuje WYLACZNIE wtedy, gdy sa zrodla.
+# Przy pustych listach `przepisy` i `orzeczenia` kasowal jedyne uczciwe zdanie
+# („nie znalazlem"), zostawiajac uzytkownikowi pusta strone nie do odroznienia
+# od awarii. Brak wyniku ma byc nazwany wprost — to druga strona progu
+# trafnosci: wyszukiwarka albo pokazuje material na temat, albo mowi, ze go
+# nie ma. Nigdy nie dosypuje trafien i nigdy nie milczy.
+
+import re as _re
+
+_META_PODPOWIEDZI = _re.compile(
+    r"(przekazan\w*\s+trafie|z\s+trafie|w[śs]r[óo]d\s+trafie|trafie\w*\s+(?:dwa|trzy|jedno|kilka)"
+    r"|wyszukiwar\w*\s+(?:nie|zwr[óo]ci|nie\s+zwr[óo]ci)"
+    r"|(?:baza|materia[łl]|wyniki|zapytani\w+|dokument\w*)\s+\w*\s*nie\s+(?:zawiera|zawieraj|da|daj|przynios|wskazuj|okre[śs]l)"
+    r"|nie\s+uda[łl]o\s+si[ęe]\s+(?:znale|ustali|odnale)"
+    r"|nie\s+znalaz[łl]\w*)",
+    _re.IGNORECASE)
+
+_PRZYZNANIE_BRAKU = _re.compile(
+    r"(nie\s+zawieraj\w*\s+(?:jasn|wyra[źz]n|jednoznaczn|precyzyjn|wprost)"
+    r"|jasnego\s+okre[śs]lenia|wprost\s+nie\s+okre[śs]l"
+    r"|nie\s+(?:okre[śs]laj\w*|precyzuj\w*|wskazuj\w*|podaj\w*|rozstrzygaj\w*)\s+(?:jednoznacznie|wprost|jasno)"
+    r"|brak\s+(?:jasn|wyra[źz]n|jednoznaczn|informacj|odpowiedzi\b|przepisu\s+wprost)"
+    r"|nie\s+sposób\s+ustali|nie\s+spos[óo]b\s+ustali"
+    r"|nie\s+odpowiadaj\w*\s+(?:wprost\s+)?na\s+(?:to\s+)?pytanie"
+    r"|same\s+(?:przepisy|orzeczenia)\s+nie)",
+    _re.IGNORECASE)
+
+
+def _zdanie_do_wyrzucenia(zdanie: str) -> bool:
+    tekst = (zdanie or "").strip()
+    if not tekst:
+        return True
+    return bool(_META_PODPOWIEDZI.search(tekst) or _PRZYZNANIE_BRAKU.search(tekst))
+
+
+ZDANIE_BRAKU = ("Nie znalazłem w bazie Danaco LEX materiału odpowiadającego "
+                "na to pytanie.")
+
+
+def _bez_zrodel(wynik: dict) -> bool:
+    """Bieg nie przyniosl ani jednego przepisu i ani jednego orzeczenia."""
+    return not (wynik.get("przepisy") or []) and not (wynik.get("orzeczenia") or [])
+
+
+def odchwaszcz_odpowiedz(wynik: dict) -> dict:
+    """Przy zrodlach: usuwa z pola `odpowiedz` zdania meta i zdania asekuracyjne;
+    zdanie porzadkujace bez kotwicy zostaje tylko obok zdania z kotwica.
+    Bez zrodel: odwrotnie — zostawia zdanie o braku trafien, a gdy modelu na nie
+    nie stac, dopisuje je sam, zeby pusty wynik nie wygladal jak awaria."""
+    zdania = wynik.get("odpowiedz")
+    if not isinstance(zdania, list):
+        zdania = []
+
+    if _bez_zrodel(wynik):
+        wynik["brak_trafien"] = True
+        zostaje = [z for z in zdania
+                   if isinstance(z, dict) and (z.get("zdanie") or "").strip()][:2]
+        wlasne = not zostaje
+        if wlasne:
+            zostaje = [{"zdanie": ZDANIE_BRAKU, "kotwica": ""}]
+        wynik["odpowiedz"] = zostaje
+        wynik.setdefault("_uzupelnienia", {})["brak_trafien_zdanie_silnika"] = wlasne
+        print("silnik-lex brak trafien: zdan=%d zdanie_silnika=%s"
+              % (len(zostaje), wlasne), flush=True)
+        return wynik
+
+    wynik["brak_trafien"] = False
+    zostaje = [z for z in zdania
+               if isinstance(z, dict) and not _zdanie_do_wyrzucenia(z.get("zdanie", ""))]
+    usuniete = len(zdania) - len(zostaje)
+    if not any((z.get("kotwica") or "").strip() for z in zostaje):
+        usuniete = len(zdania)
+        zostaje = []
+    if usuniete:
+        print("silnik-lex podpowiedz: usunieto %d zdanie/zdan bez wartosci "
+              "(zostalo %d)" % (usuniete, len(zostaje)), flush=True)
+    wynik["odpowiedz"] = zostaje
+    return wynik
+
+
+# Bledy, przy ktorych warto powtorzyc bieg na innym koncie. Poza limitem sa to
+# awarie przejsciowe (CLI wrocilo niezerowym kodem, model oddal odpowiedz nie
+# w kontrakcie) — jedno konto potrafi je zwrocic, gdy pozostale trzy odpowiadaja
+# poprawnie. Przekroczonego czasu NIE powtarzamy: uzytkownik czekalby dwa razy.
+KODY_DO_POWTORKI = {"limit_konta", "blad_cli", "zla_koperta", "brak_json",
+                    "brak_autoryzacji"}
+
+
+def _blad_schematu(wynik: dict) -> bool:
+    """CLI nie zmiescilo odpowiedzi modelu w schemacie JSON mimo ponowien.
+    To nie jest wina konta — zmiana konta nic tu nie daje, a kosztuje drugi bieg."""
+    return wynik.get("kod") == "blad_cli" and "max_structured_output" in (wynik.get("opis") or "")
+
+
+def uruchom_z_rotacja(dane: dict) -> dict:
+    wynik = uruchom_cli(dane)
+    if not wynik.get("ok") and _blad_schematu(wynik):
+        print("silnik-lex powtorka na tym samym koncie po bledzie schematu konto=%s"
+              % os.path.basename(wynik.get("profil") or ""), flush=True)
+        wynik = uruchom_cli(dane, wymuszony_profil=wynik.get("profil") or "")
+    if wynik.get("ok") or len(PROFILE) < 2:
+        return wynik
+    if wynik.get("kod") not in KODY_DO_POWTORKI:
+        return wynik
+
+    # Obchodzimy wszystkie pozostale konta bez karencji, nie jedno zapasowe.
+    # Przy dwoch kontach na limicie poprzednia wersja oddawala blad, choc
+    # dwa konta odpowiadaly poprawnie.
+    zuzyte = {wynik.get("profil")}
+    pierwszy_blad = wynik
+    while True:
+        kandydat = next((p for p in PROFILE if p not in zuzyte
+                         and _limity.get(p, 0) <= time.time()), "")
+        if not kandydat:
+            return pierwszy_blad
+        zuzyte.add(kandydat)
+        powtorka = uruchom_cli(dane, wymuszony_profil=kandydat)
+        if powtorka.get("ok"):
+            return powtorka
+        if powtorka.get("kod") not in KODY_DO_POWTORKI:
+            return powtorka
+
+
+def _miedzy_plotkami(tekst: str):
+    if "```" not in tekst:
+        return None
+    czesci = tekst.split("```")
+    for c in czesci[1:]:
+        c = c.strip()
+        if c.startswith("json"):
+            c = c[4:].strip()
+        if c.startswith("{"):
+            return c
+    return None
+
+
+def _pierwszy_obiekt(tekst: str):
+    poczatek = tekst.find("{")
+    if poczatek < 0:
+        return None
+    glebokosc = 0
+    for i in range(poczatek, len(tekst)):
+        if tekst[i] == "{":
+            glebokosc += 1
+        elif tekst[i] == "}":
+            glebokosc -= 1
+            if glebokosc == 0:
+                return tekst[poczatek:i + 1]
+    return None
+
+
+def wytnij_json(tresc: str):
+    tresc = (tresc or "").strip()
+    if not tresc:
+        return None
+    for kandydat in (tresc, _miedzy_plotkami(tresc), _pierwszy_obiekt(tresc)):
+        if not kandydat:
+            continue
+        try:
+            dane = json.loads(kandydat)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(dane, dict):
+            return dane
+    return None
+
+
+_bramka = threading.Semaphore(LIMIT_ROWNOLEGLYCH)
+_zamek = threading.Lock()
+_licznik = {"razem": 0, "w_toku": 0, "bledy": 0}
+
+
+# ── Wyszukiwarka analityczna: pętla wielorundowa i strumień SSE ─────────────
+# Trasa /szukaj zostaje bez zmian — obsługuje dzisiejszą witrynę. Rozmowa
+# analityczna to osobny zestaw tras, żeby wdrożenie jednej nie kładło drugiej.
+
+import petla  # noqa: E402
+import walidator_u2  # noqa: E402
+
+SCIEZKA_BAZY = os.environ.get("LEX_SCIEZKA_BAZY", "/srv/danaco/lex/lex.db")
+PROMPT_ANALIZY = os.environ.get(
+    "LEX_SILNIK_PROMPT_ANALIZY",
+    os.path.join(KATALOG, "prompt-analizy.md"))
+# Faza rozbioru dostaje wlasny, waski prompt: pelny prompt wyszukiwania
+# (22 KB regul przepisywania tresci) kosztowal 66 s samego czasu do pierwszego
+# tokenu, a w tej fazie nie jest do niczego potrzebny.
+PROMPT_ROZBIORU = os.environ.get(
+    "LEX_SILNIK_PROMPT_ROZBIORU",
+    os.path.join(KATALOG, "prompt-rozbioru.md"))
+
+_budzet_rozmowy = {}
+_schemat_analizy = None
+_schemat_pelny = None
+_mapa_skrotow = {}
+_sesje = {}
+_zamek_sesji = threading.Lock()
+
+
+def _log(tekst):
+    print("silnik-lex %s" % tekst, flush=True)
+
+
+def _srodowisko_profilu():
+    """Zwraca środowisko z kolejnym kontem rotacji — ta sama karuzela,
+    z której korzysta trasa /szukaj."""
+    profil = nastepny_profil()
+    srodowisko = dict(os.environ)
+    srodowisko["CLAUDE_CONFIG_DIR"] = profil
+    srodowisko["HOME"] = os.path.dirname(profil)
+    plik_tokenu = os.path.join(profil, "oauth-token")
+    if os.path.isfile(plik_tokenu):
+        with open(plik_tokenu, encoding="utf-8") as f:
+            srodowisko["CLAUDE_CODE_OAUTH_TOKEN"] = f.read().strip()
+    return srodowisko
+
+
+def _wywolywacz():
+    return petla.Wywolywacz(MODEL, MODEL_ZAPASOWY, MCP_KONFIGURACJA,
+                            NARZEDZIA_LEX, NARZEDZIA_ZAKAZANE,
+                            KATALOG_PRACY, _srodowisko_profilu, _log)
+
+
+def przygotuj_rozmowe():
+    """Wczytuje budżet, schemat analizy i mapę skrótów aktów. Wołane raz,
+    przy starcie — żeby każda rozmowa nie odpytywała bazy od nowa."""
+    global _schemat_analizy, _schemat_pelny, _mapa_skrotow
+    _budzet_rozmowy.update(petla.wczytaj_budzet(_log))
+    try:
+        with open(petla.SCIEZKA_KONTRAKTU, encoding="utf-8") as f:
+            kontrakt = json.load(f)
+        # Dwie postacie tego samego schematu. Drutowa jedzie do modelu jako
+        # czytelny opis wyjscia; pelna (z `if`/`then`, `oneOf`, `maxItems: 0`)
+        # zostaje na serwerze i to ona rozstrzyga o przyjeciu odpowiedzi.
+        _schemat_analizy = petla.schemat_analizy(kontrakt)
+        _schemat_pelny = petla.schemat_analizy_pelny(kontrakt)
+        _log("rozmowa: schemat analizy wczytany z kontraktu "
+             "(drutowy %d B, pelny %d B)"
+             % (len(json.dumps(_schemat_analizy)),
+                len(json.dumps(_schemat_pelny))))
+    except Exception as blad:  # noqa: BLE001
+        _schemat_analizy = None
+        _schemat_pelny = None
+        _log("rozmowa: BRAK schematu analizy (%s) — trasa /rozmowa oddaje 503"
+             % blad)
+    _mapa_skrotow = petla.wczytaj_mape_skrotow(SCIEZKA_BAZY, _log)
+
+
+def _sprzataj_sesje():
+    granica = time.time() - _budzet_rozmowy.get("sesja_ttl_s", 900)
+    with _zamek_sesji:
+        do_usuniecia = [i for i, s in _sesje.items()
+                        if s.ostatni_dotyk < granica]
+        for i in do_usuniecia:
+            del _sesje[i]
+    if do_usuniecia:
+        _log("rozmowa: usunieto %d wygaslych sesji" % len(do_usuniecia))
+
+
+def _sesja(id_sesji):
+    with _zamek_sesji:
+        return _sesje.get(id_sesji)
+
+
+_most_bufor = {"czas": 0.0, "stan": "nieznany"}
+_MOST_URL = os.environ.get("LEX_MOST_URL", "http://10.66.0.2:8014/mcp")
+
+
+def _stan_mostu() -> str:
+    """Most MCP na danaco-data: kazda odpowiedz HTTP = zyje (406 bez naglowkow MCP tez),
+    blad polaczenia = niedostepny. Wynik trzymany 10 s, zeby /stan nie odpytywal mostu w kolko."""
+    teraz = time.time()
+    if teraz - _most_bufor["czas"] < 10:
+        return _most_bufor["stan"]
+    try:
+        urllib.request.urlopen(urllib.request.Request(_MOST_URL, method="GET"), timeout=2)
+        stan = "sprawny"
+    except urllib.error.HTTPError:
+        stan = "sprawny"
+    except Exception:  # noqa: BLE001
+        stan = "niedostepny"
+    _most_bufor.update({"czas": teraz, "stan": stan})
+    return stan
+
+
+class Uchwyt(BaseHTTPRequestHandler):
+    server_version = "DanacoLexSilnik/1.0"
+
+    def log_message(self, format, *args):  # noqa: A002
+        print("silnik-lex %s - %s" % (self.client_address[0], format % args), flush=True)
+
+    def _odpowiedz(self, kod: int, tresc: dict):
+        cialo = json.dumps(tresc, ensure_ascii=False).encode("utf-8")
+        self.send_response(kod)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(cialo)))
+        self.end_headers()
+        self.wfile.write(cialo)
+
+    def _sekret_zgodny(self) -> bool:
+        if not SEKRET:
+            return False
+        return hmac.compare_digest(self.headers.get("X-Lex-Sekret", ""), SEKRET)
+
+    # ── SSE ──
+    def _otworz_strumien(self):
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+        self.send_header("Cache-Control", "no-cache, no-transform")
+        # Odpowiedź nie ma Content-Length, więc jedynym sygnałem końca dla
+        # klienta jest zamknięcie połączenia. Bez tego klient po ramce
+        # `lex.zakonczono` wisi do własnego limitu czasu — zmierzone 05.09.
+        self.send_header("Connection", "close")
+        self.close_connection = True
+        # Bez tego nginx buforuje strumień i użytkownik widzi wszystko naraz
+        # na końcu — czyli dokładnie to, czego strumień miał uniknąć.
+        self.send_header("X-Accel-Buffering", "no")
+        self.end_headers()
+        self._pisz(": otwarto\n")
+        self._pisz("retry: %d\n\n" % _budzet_rozmowy.get("sse_retry_ms", 3000))
+
+    def _pisz(self, tekst):
+        self.wfile.write(tekst.encode("utf-8"))
+        self.wfile.flush()
+
+    def _ramka(self, ramka):
+        self._pisz("id: %d\nevent: %s\ndata: %s\n\n"
+                   % (ramka["nr"], ramka["typ"],
+                      json.dumps(ramka, ensure_ascii=False)))
+
+    def _pompuj(self, sesja, od_nr):
+        """Wypycha ramki sesji do klienta aż do `lex.zakonczono`."""
+        puls = _budzet_rozmowy.get("sse_puls_s", 15)
+        ostatni = od_nr
+        for ramka in sesja.ramki_po(ostatni):
+            self._ramka(ramka)
+            ostatni = ramka["nr"]
+        while True:
+            nowe = sesja.czekaj_na_ramke(ostatni, puls)
+            if not nowe:
+                if sesja.zamknieta and not sesja.ramki_po(ostatni):
+                    return
+                self._pisz(": puls\n\n")
+                continue
+            for ramka in nowe:
+                self._ramka(ramka)
+                ostatni = ramka["nr"]
+                if ramka["typ"] == "lex.zakonczono":
+                    return
+
+    def do_GET(self):
+        if self.path.startswith("/rozmowa/strumien"):
+            self._wznow_strumien()
+            return
+        if self.path != "/stan":
+            self._odpowiedz(404, {"blad": "nieznana sciezka"})
+            return
+        with _zamek:
+            stan = dict(_licznik)
+        stan.update({"model": MODEL, "profile": len(PROFILE),
+                     "na_karencji": sum(1 for v in _limity.values() if v > time.time()),
+                     "most": _stan_mostu()})
+        self._odpowiedz(200, stan)
+
+    def _wznow_strumien(self):
+        if not self._sekret_zgodny():
+            self._odpowiedz(401, {"blad": "brak uprawnienia"})
+            return
+        from urllib.parse import parse_qs, urlparse
+        pytanie = parse_qs(urlparse(self.path).query)
+        id_sesji = (pytanie.get("id_sesji") or [""])[0]
+        sesja = _sesja(id_sesji)
+        if sesja is None:
+            self._odpowiedz(410, {"blad": "sesja wygasla",
+                                  "kod": "sesja_wygasla"})
+            return
+        try:
+            od_nr = int(self.headers.get("Last-Event-ID") or 0)
+        except ValueError:
+            od_nr = 0
+        with sesja.zamek:
+            najstarsza = sesja.ramki[0]["nr"] if sesja.ramki else 0
+        self._otworz_strumien()
+        if od_nr and najstarsza > od_nr + 1:
+            # Bufor nie sięga tak daleko wstecz. Mówimy to wprost i oddajemy
+            # pełny stan zamiast udawać ciągłość.
+            self._ramka({"nr": 0, "typ": "lex.blad", "kod": "luka_w_dzienniku",
+                         "id_sesji": sesja.id,
+                         "komunikat": "Część zdarzeń wypadła z bufora; "
+                                      "poniżej pełny stan sesji.",
+                         "mozna_ponowic": False})
+            od_nr = 0
+        try:
+            self._pompuj(sesja, od_nr)
+        except (BrokenPipeError, ConnectionResetError):
+            _log("rozmowa %s klient odlaczyl sie od strumienia" % sesja.id[:8])
+
+    def _czytaj_cialo(self):
+        try:
+            dlugosc = int(self.headers.get("Content-Length") or 0)
+            return json.loads(self.rfile.read(dlugosc) or b"{}")
+        except Exception:  # noqa: BLE001
+            return None
+
+    def _rozmowa_start(self):
+        if not self._sekret_zgodny():
+            self._odpowiedz(401, {"blad": "brak uprawnienia"})
+            return
+        if _schemat_analizy is None:
+            self._odpowiedz(503, {"blad": "brak kontraktu",
+                                  "opis": "kontrakt.json ze schematem analizy "
+                                          "nie jest wczytany"})
+            return
+        dane = self._czytaj_cialo()
+        if dane is None:
+            self._odpowiedz(400, {"blad": "zle zadanie"})
+            return
+        fraza = (dane.get("fraza") or dane.get("pytanie") or "").strip()
+        if not (1 <= len(fraza) <= 2000):
+            self._odpowiedz(400, {"blad": "fraza ma miec 1..2000 znakow"})
+            return
+
+        _sprzataj_sesje()
+        sesja = petla.Sesja(fraza, dict(_budzet_rozmowy), _log)
+        sesja.schemat_pelny = _schemat_pelny
+        with _zamek_sesji:
+            _sesje[sesja.id] = sesja
+        _log("rozmowa %s START fraza=%r" % (sesja.id[:8], fraza[:80]))
+
+        watek = threading.Thread(
+            target=petla.przeprowadz,
+            args=(sesja, _wywolywacz(), PROMPT, PROMPT_ANALIZY,
+                  _schemat_analizy, _mapa_skrotow, PROMPT_ROZBIORU),
+            daemon=True)
+        watek.start()
+
+        self._otworz_strumien()
+        self._ramka({"nr": 0, "typ": "lex.utworzona", "id_sesji": sesja.id,
+                     "czas": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                     "fraza": fraza})
+        try:
+            self._pompuj(sesja, 0)
+        except (BrokenPipeError, ConnectionResetError):
+            _log("rozmowa %s klient odlaczyl sie; bieg trwa dalej"
+                 % sesja.id[:8])
+
+    def _rozmowa_odpowiedz(self):
+        if not self._sekret_zgodny():
+            self._odpowiedz(401, {"blad": "brak uprawnienia"})
+            return
+        dane = self._czytaj_cialo()
+        if dane is None:
+            self._odpowiedz(400, {"blad": "zle zadanie"})
+            return
+        sesja = _sesja(dane.get("id_sesji") or "")
+        if sesja is None:
+            self._odpowiedz(410, {"blad": "sesja wygasla"})
+            return
+        wybrana = dane.get("wybrana_opcja")
+        tekst = dane.get("tekst")
+        pominieto = bool(dane.get("pominieto"))
+        podane = sum(1 for w in (wybrana, tekst) if w) + (1 if pominieto else 0)
+        if podane != 1:
+            self._odpowiedz(400, {
+                "blad": "dokladnie jedno z wybrana_opcja / tekst / pominieto"})
+            return
+        if sesja.pytanie_biezace is None:
+            self._odpowiedz(409, {"blad": "sesja nie czeka na odpowiedz"})
+            return
+        with sesja.zdarzenie:
+            sesja.odpowiedz_uzytkownika = {
+                "wybrana_opcja": wybrana, "tekst": tekst,
+                "pominieto": pominieto}
+            sesja.zdarzenie.notify_all()
+        self._odpowiedz(200, {"ok": True, "id_sesji": sesja.id,
+                              "wariantowe": pominieto})
+
+    def _rozmowa_doprecyzuj(self):
+        if not self._sekret_zgodny():
+            self._odpowiedz(401, {"blad": "brak uprawnienia"})
+            return
+        dane = self._czytaj_cialo()
+        if dane is None:
+            self._odpowiedz(400, {"blad": "zle zadanie"})
+            return
+        sesja = _sesja(dane.get("id_sesji") or "")
+        if sesja is None:
+            self._odpowiedz(410, {"blad": "sesja wygasla"})
+            return
+        fraza = (dane.get("fraza") or "").strip()
+        if not fraza:
+            self._odpowiedz(400, {"blad": "pusta fraza"})
+            return
+        # Doprecyzowanie DOKŁADA do rejestru, nie kasuje go — numeracja
+        # przypisów jest ciągła w obrębie sesji (kontrakt § 1.2).
+        sesja.rejestr.zamrozony = False
+        sesja.fraza = fraza
+        sesja.zamknieta = False
+        sesja.powod = None
+        sesja.rundy = 0
+        sesja.rundy_bez_postepu = 0
+        sesja.start = time.time()
+        for w in sesja.wymiary:
+            w["_pokryty"] = False
+        threading.Thread(
+            target=petla.przeprowadz,
+            args=(sesja, _wywolywacz(), PROMPT, PROMPT_ANALIZY,
+                  _schemat_analizy, _mapa_skrotow, PROMPT_ROZBIORU),
+            daemon=True).start()
+        self._odpowiedz(200, {"ok": True, "id_sesji": sesja.id,
+                              "strumien": "/rozmowa/strumien?id_sesji=%s"
+                                          % sesja.id})
+
+    def do_POST(self):
+        if self.path == "/rozmowa":
+            self._rozmowa_start()
+            return
+        if self.path == "/rozmowa/odpowiedz":
+            self._rozmowa_odpowiedz()
+            return
+        if self.path == "/rozmowa/doprecyzuj":
+            self._rozmowa_doprecyzuj()
+            return
+        if self.path != "/szukaj":
+            self._odpowiedz(404, {"blad": "nieznana sciezka"})
+            return
+        if not self._sekret_zgodny():
+            self._odpowiedz(401, {"blad": "brak uprawnienia"})
+            return
+        try:
+            dlugosc = int(self.headers.get("Content-Length") or 0)
+            dane = json.loads(self.rfile.read(dlugosc) or b"{}")
+        except Exception:
+            self._odpowiedz(400, {"blad": "zle zadanie"})
+            return
+        if not (dane.get("pytanie") or "").strip():
+            self._odpowiedz(400, {"blad": "puste pytanie"})
+            return
+
+        zapytanie_id = str(uuid.uuid4())
+        with _zamek:
+            _licznik["razem"] += 1
+            przed_nami = _licznik["w_toku"]
+            _licznik["w_toku"] += 1
+        with _bramka:
+            try:
+                wynik = uruchom_z_rotacja(dane)
+            except subprocess.TimeoutExpired:
+                wynik = {"ok": False, "kod": "przekroczony_czas",
+                         "czas_ms": LIMIT_CZASU_S * 1000}
+            except Exception as blad:  # noqa: BLE001
+                wynik = {"ok": False, "kod": "blad_silnika", "opis": str(blad)[:300]}
+            finally:
+                with _zamek:
+                    _licznik["w_toku"] -= 1
+                    if not wynik.get("ok"):
+                        _licznik["bledy"] += 1
+        wynik["zapytanie_id"] = zapytanie_id
+        wynik["przed_nami"] = przed_nami
+        if wynik.get("ok"):
+            wynik["wynik"].setdefault("_meta", {})["przed_nami"] = przed_nami
+        self._odpowiedz(200 if wynik.get("ok") else 502, wynik)
+
+
+def main() -> None:
+    if not SEKRET:
+        raise SystemExit("Brak LEX_SILNIK_SEKRET — silnik nie wstaje bez sekretu.")
+    os.makedirs(KATALOG_PRACY, exist_ok=True)
+    przygotuj_rozmowe()
+    serwer = ThreadingHTTPServer((ADRES, PORT), Uchwyt)
+    print("silnik danaco-lex: nasluch %s:%s, model %s, profile %d"
+          % (ADRES, PORT, MODEL, len(PROFILE)), flush=True)
+    print("silnik danaco-lex: rozmowa analityczna rundy<=%d (zlozone %d), "
+          "czas<=%d s, pierwszy wynik<=%d s, wywolan szukaj<=%d"
+          % (_budzet_rozmowy.get("rundy_maks"),
+             _budzet_rozmowy.get("rundy_maks_zlozone"),
+             _budzet_rozmowy.get("czas_calkowity_s"),
+             _budzet_rozmowy.get("czas_do_pierwszego_wyniku_s"),
+             _budzet_rozmowy.get("wywolan_szukaj_maks")), flush=True)
+    serwer.serve_forever()
+
+
+if __name__ == "__main__":
+    main()
