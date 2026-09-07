@@ -36,3 +36,16 @@ kopie/
 dziennik/
 logi/
 *.log
+
+# --- P-2 (07.09.2026, wada W-14) --------------------------------------------
+.env-*
+*.env-*
+konfiguracja.env
+konfiguracja.env.*
+*.bak-*
+*.przed-*
+serwis/statystyki/
+serwis/dzienniki/
+budowa/witryna/
+budowa/e-kancelaria/
+
