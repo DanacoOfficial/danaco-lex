@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Library, Scale, BookOpen, GitBranch, FileWarning, Search } from "lucide-react";
+import { Library, Scale, BookOpen, GitBranch, FileWarning, Search, FolderTree, Gavel } from "lucide-react";
 import { bramkaRepozytorium } from "@/lib/repo-bramka";
 import { repo } from "@/lib/repo";
 import { NaglowekRepo, Niedostepne } from "@/components/repo/Repo";
@@ -16,6 +16,8 @@ export default async function Strona() {
   const s = await repo<Slowniki>("/slowniki");
   if (!s.ok) return <Niedostepne kod={s.kod} />;
   const ZBIORY = [
+    { ikona: FolderTree, nazwa: "Drzewo aktów", liczba: liczba(STAN_BAZY.akty), href: "/repo/drzewo", opis: "Cała baza w układzie katalogowym: publikator, rocznik, akt, a w akcie księgi i rozdziały." },
+    { ikona: Gavel, nazwa: "Orzecznictwo według dziedzin", liczba: liczba(STAN_BAZY.orzeczenia), href: "/repo/orzecznictwo", opis: "Podział dziedzina prawa → rodzaj sądu → sąd, z przejściem do wykazu z filtrami." },
     { ikona: Library, nazwa: "Akty prawne", liczba: liczba(STAN_BAZY.akty), href: "/repo/akty", opis: "Ustawy, rozporządzenia, akty wykonawcze — z metryką, publikatorem i stanem obowiązywania." },
     { ikona: Scale, nazwa: "Orzecznictwo", liczba: liczba(STAN_BAZY.orzeczenia), href: "/repo/orzeczenia", opis: "SN, sądy powszechne, NSA i WSA, TK, KIO, interpretacje. Filtry po sądzie, dacie, treści i sygnaturze." },
     { ikona: BookOpen, nazwa: "Komentarze", liczba: liczba(STAN_BAZY.komentarze), href: "/repo/komentarze", opis: "Opracowania przypisane do artykułów kodeksów." },

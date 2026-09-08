@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { dataPl, SADY_NAZWY, type OrzeczenieSkrot } from "@/lib/repo";
+import { dataPl, naZdaniu, numerPozycji, tezaWykazu, SADY_NAZWY, type OrzeczenieSkrot } from "@/lib/repo";
 
 /** Nagłówek strony repozytorium: ścieżka, tytuł, lead, po prawej narzędzia. */
 export function NaglowekRepo({ sciezka, tytul, lead, children, narzedzia }: {
@@ -39,19 +39,54 @@ export function Stronicowanie({ razem, strona, naStrone, baza, przyblizone }: { 
   );
 }
 
+/**
+ * Wykaz orzeczeń wg § 7: sama teza (a gdy jej brak — tytuł), bez ucinania
+ * wielokropkiem. Dłuższa teza kończy się na zdaniu, reszta stoi za „Pokaż
+ * więcej”; pełne uzasadnienie otwiera dokument orzeczenia. Nad wierszem
+ * numer pozycji `DanacoLex<numer>`.
+ */
 export function ListaOrzeczen({ orzeczenia, pusta }: { orzeczenia: OrzeczenieSkrot[]; pusta?: string }) {
   if (orzeczenia.length === 0) return <p className="repo__opis">{pusta || "Brak orzeczeń spełniających warunki."}</p>;
   return (
-    <div className="lx-lista">
-      {orzeczenia.map((o) => (
-        <Link key={o.id} href={`/repo/orzeczenia/${o.id}`} className="lx-lista__wiersz repo-wiersz">
-          <span className="lx-lista__sygnatura">{o.sygnatura}</span>
-          <span className="lx-lista__teza" title={o.teza || ""}>
-            {o.teza || "(bez tezy)"}{o.teza_pochodna ? <em className="repo-wiersz__pochodna"> · teza pochodna</em> : null}
-          </span>
-          <span className="lx-lista__meta">{SADY_NAZWY[o.sad_typ] ? o.sad_typ : o.sad}{o.data_wyroku ? ` · ${dataPl(o.data_wyroku)}` : ""}</span>
-        </Link>
-      ))}
+    <div className="repo-orzeczenia">
+      {orzeczenia.map((o) => {
+        const teza = tezaWykazu(o);
+        const [widoczna, reszta] = naZdaniu(teza);
+        const numer = numerPozycji(o);
+        return (
+          <article key={o.id} className="repo-orz">
+            <div className="repo-orz__gora">
+              <Link href={`/repo/orzeczenia/${o.id}`} className="repo-orz__sygnatura">{o.sygnatura}</Link>
+              {numer && <span className="repo-orz__numer">{numer}</span>}
+              <span className="repo-orz__meta">
+                {SADY_NAZWY[o.sad_typ] || o.sad}
+                {o.data_wyroku ? ` · ${dataPl(o.data_wyroku)}` : ""}
+                {o.teza_pochodna ? " · teza pochodna" : ""}
+              </span>
+            </div>
+            {teza ? (
+              <div className="repo-orz__teza">
+                <p>{widoczna}</p>
+                {reszta && (
+                  <details className="repo-orz__wiecej">
+                    <summary>Pokaż więcej</summary>
+                    <p>{reszta}</p>
+                  </details>
+                )}
+              </div>
+            ) : (
+              <p className="repo-orz__teza repo-orz__teza--brak">Baza nie ma tezy tego orzeczenia; pełny tekst jest w dokumencie.</p>
+            )}
+            <p className="repo-orz__stopka">
+              <Link href={`/repo/orzeczenia/${o.id}`}>Pełne uzasadnienie</Link>
+              {" · "}
+              <Link href={`/repo/orzeczenia/${o.id}/pdf`}>PDF</Link>
+              {" · "}
+              <Link href="/repo/orzecznictwo">Drzewo orzecznictwa</Link>
+            </p>
+          </article>
+        );
+      })}
     </div>
   );
 }

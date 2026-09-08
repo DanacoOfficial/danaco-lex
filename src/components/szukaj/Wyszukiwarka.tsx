@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { WynikSzukania } from "@/lib/silnik";
 import PoleZapytania from "./PoleZapytania";
-import OdpowiedzZrodlowa from "./OdpowiedzZrodlowa";
+import BanerModelu from "./BanerModelu";
+import DopytanieZakresu, { zbytOgolne } from "./DopytanieZakresu";
 import PokrycieZrodlami from "./PokrycieZrodlami";
 import SladZapytan from "./SladZapytan";
 import { KartaPrzepisu, KartaOrzeczenia } from "./KartaZrodla";
@@ -45,6 +46,12 @@ export default function Wyszukiwarka({
   const [blad, ustawBlad] = useState("");
   const [etap, ustawEtap] = useState(0);
   const [wskazana, ustawWskazana] = useState("");
+  // Opis zbyt ogólny zatrzymuje się tutaj, zanim pójdzie do bazy (§ 5.4.2).
+  // Stan startowy obejmuje też wejście z adresu, żeby pytanie z odsyłacza
+  // nie omijało dopytania; dzięki temu karta stoi już w pierwszym renderze.
+  const [doPrecyzowania, ustawDoPrecyzowania] = useState(
+    pytanieStartowe.trim() && !wynikStartowy && zbytOgolne(pytanieStartowe.trim()) ? pytanieStartowe.trim() : "",
+  );
   // Ścieżka wyszukiwania w tej sesji. Kolejny krok dostaje streszczenie
   // poprzedniego, żeby model nie zaczynał od zera — bez tego „Co dalej"
   // gubi wątek i potrafi wrócić do punktu wyjścia.
@@ -130,7 +137,8 @@ export default function Wyszukiwarka({
   );
 
   useEffect(() => {
-    if (pytanieStartowe.trim() && !wynikStartowy) void wykonaj(pytanieStartowe.trim(), "wszystko");
+    const start = pytanieStartowe.trim();
+    if (start && !wynikStartowy && !zbytOgolne(start)) void wykonaj(start, "wszystko");
     // Bieg wyłącznie na wejściu z parametru adresu.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -173,6 +181,11 @@ export default function Wyszukiwarka({
             // Wpis z klawiatury zaczyna nowy wątek; ścieżka poprzedniego
             // wyszukiwania nie ma wtedy związku z pytaniem.
             ustawSciezke([]);
+            if (zbytOgolne(pytanie)) {
+              ustawZakres(wybranyZakres);
+              ustawDoPrecyzowania(pytanie);
+              return;
+            }
             void wykonaj(pytanie, wybranyZakres);
           }}
           zakres={zakres}
@@ -182,6 +195,23 @@ export default function Wyszukiwarka({
           autoFocus
         />
       </div>
+
+      {doPrecyzowania && !pracuje && (
+        <DopytanieZakresu
+          pytanie={doPrecyzowania}
+          naOdpowiedz={(doprecyzowanie) => {
+            const pelne = `${doPrecyzowania} — ${doprecyzowanie}`;
+            ustawWpis(pelne);
+            ustawDoPrecyzowania("");
+            void wykonaj(pelne, zakres);
+          }}
+          naPominiecie={() => {
+            const pytanie = doPrecyzowania;
+            ustawDoPrecyzowania("");
+            void wykonaj(pytanie, zakres);
+          }}
+        />
+      )}
 
       {pracuje && (
         <div className="lx-karta" style={{ padding: "2rem", textAlign: "center" }}>
@@ -311,7 +341,21 @@ export default function Wyszukiwarka({
               Zapytanie: <span style={{ color: "var(--color-text-primary)" }}>{pytanieWyniku}</span>
             </p>
 
-            <OdpowiedzZrodlowa wynik={wynik} naKotwice={ustawWskazana} />
+            <BanerModelu
+              wynik={wynik}
+              naKotwice={ustawWskazana}
+              naPytanie={(pytanie) => {
+                ustawWpis(pytanie);
+                void wykonaj(
+                  pytanie,
+                  zakres,
+                  `Poprzednie pytanie: ${pytanieWyniku}\nŹródła, które już podano: ${
+                    (wynik.odpowiedz || []).map((z) => z.kotwica).filter(Boolean).join(", ") || "brak"
+                  }\nNie powtarzaj tego samego materiału — pogłęb wątek.`,
+                );
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+            />
 
             <SladZapytan zapytania={wynik.zapytania || []} />
 
@@ -341,45 +385,6 @@ export default function Wyszukiwarka({
               </section>
             )}
 
-            {(wynik.dalej || []).length > 0 && (
-              <section style={{ display: "grid", gap: "0.75rem" }}>
-                <h2 style={{ fontSize: "1.25rem" }}>Co dalej</h2>
-                <div style={{ display: "grid", gap: "0.5rem" }}>
-                  {wynik.dalej.map((d, i) => (
-                    <button
-                      key={i}
-                      type="button"
-                      onClick={() => {
-                        ustawWpis(d);
-                        void wykonaj(
-                          d,
-                          zakres,
-                          `Poprzednie pytanie: ${pytanieWyniku}\nŹródła, które już podano: ${
-                            (wynik.odpowiedz || [])
-                              .map((z) => z.kotwica)
-                              .filter(Boolean)
-                              .join(", ") || "brak"
-                          }\nNie powtarzaj tego samego materiału — pogłęb wątek.`,
-                        );
-                        window.scrollTo({ top: 0, behavior: "smooth" });
-                      }}
-                      className="lx-karta"
-                      style={{
-                        textAlign: "left",
-                        padding: "0.75rem 1rem",
-                        fontSize: "0.9375rem",
-                        color: "var(--color-text-primary)",
-                        cursor: "pointer",
-                        fontFamily: "var(--font-ui)",
-                        width: "100%",
-                      }}
-                    >
-                      {d}
-                    </button>
-                  ))}
-                </div>
-              </section>
-            )}
           </div>
 
           <aside className="kolumna-prawa" style={{ display: "grid", gap: "1rem" }}>

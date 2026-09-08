@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FileDown } from "lucide-react";
 import { bramkaRepozytorium } from "@/lib/repo-bramka";
-import { repo, adresAktu, dataPl, SADY_NAZWY } from "@/lib/repo";
+import { repo, adresAktu, dataPl, naZdaniu, numerPozycji, SADY_NAZWY } from "@/lib/repo";
 import { NaglowekRepo, Niedostepne } from "@/components/repo/Repo";
 import Zapisz from "@/components/repo/Zapisz";
 import { liczba } from "@/data/baza";
@@ -43,7 +43,7 @@ export default async function Strona({ params }: { params: Promise<{ id: string 
           {o.data_wyroku && <div><dt>Data</dt><dd>{dataPl(o.data_wyroku)}</dd></div>}
           <div><dt>Sąd</dt><dd>{SADY_NAZWY[o.sad_typ] || o.sad_typ}</dd></div>
           {o.dziedzina && <div><dt>Dziedzina</dt><dd>{o.dziedzina}</dd></div>}
-          {o.lex_nr && <div><dt>Nr</dt><dd className="tabela__data">{o.lex_nr}</dd></div>}
+          <div><dt>Numer pozycji</dt><dd className="tabela__data">{numerPozycji(o) || "—"}</dd></div>
           {d.ranking > 0 && <div><dt>Cytowań w bazie</dt><dd>{liczba(d.ranking)}</dd></div>}
           {o.tekst_znakow ? <div><dt>Objętość</dt><dd>{liczba(o.tekst_znakow)} znaków</dd></div> : null}
         </dl>
@@ -54,7 +54,13 @@ export default async function Strona({ params }: { params: Promise<{ id: string 
           {o.teza && (
             <article className="lx-karta repo-teza">
               <p className="lx-etykieta">{o.teza_pochodna ? "Teza pochodna (z uzasadnienia)" : "Teza"}</p>
-              <p className="repo-teza__tresc">{o.teza}</p>
+              <p className="repo-teza__tresc">{naZdaniu(o.teza, 900)[0]}</p>
+              {naZdaniu(o.teza, 900)[1] && (
+                <details className="repo-orz__wiecej">
+                  <summary>Pokaż więcej</summary>
+                  <p className="repo-teza__tresc">{naZdaniu(o.teza, 900)[1]}</p>
+                </details>
+              )}
             </article>
           )}
           {d.autotezy.length > 0 && (
@@ -122,6 +128,9 @@ export default async function Strona({ params }: { params: Promise<{ id: string 
               <ul className="lista-czysta repo-lista-bok">{d.klauzule.map((k) => <li key={k.id}><Link href={`/repo/klauzule/${k.id}`}>nr {k.numer}</Link><span className="repo__opis"> — {k.tresc}</span></li>)}</ul>
             </>
           )}
+          <p className="repo-orz__stopka">
+            <Link href="/repo/orzeczenia">Wykaz orzeczeń</Link> · <Link href="/repo/orzecznictwo">Drzewo orzecznictwa</Link> · <Link href="/repo">Repozytorium</Link>
+          </p>
           <p className="konto__drobne">Źródło: {o.zrodlo || "baza Danaco LEX"}. Przed powołaniem w piśmie sprawdź treść w publikatorze.</p>
         </aside>
       </div>

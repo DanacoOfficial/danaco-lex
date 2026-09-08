@@ -12,9 +12,24 @@ export type Akt = {
   skrot: string; nazwa: string; publikator: string | null; data_aktu: string | null; wejscie_w_zycie: string | null;
   wersja_od: string | null; wersja_do: string | null; status: string | null; status_grupa: string; dziedzina?: string | null; jednostek?: number;
 };
-export type Jednostka = { numer: string; oznaczenie: string; tytul: string | null; pozycja: number; uchylony: boolean };
+export type Jednostka = {
+  numer: string; oznaczenie: string; tytul: string | null; pozycja: number; uchylony: boolean | number;
+  /** Nagłówek bez skrótu aktu (§ 7). Postać z indeksem górnym siedzi w `numer_druk`. */
+  oznaczenie_czyste?: string | null; numer_druk?: string | null; numer_kanon?: string | null; struktura_id?: number | null;
+};
+
+/** Gałąź drzewa katalogowego: publikator, rocznik, dziedzina, rodzaj sądu albo sąd. */
+export type Galaz = { nazwa: string; aktow?: number; orzeczen?: number };
+
+/** Węzeł wewnętrznej hierarchii aktu: księga, tytuł, dział, rozdział, oddział. */
+export type WezelStruktury = {
+  id: number; poziom: string; numer: string | null; tytul: string | null; pozycja: number;
+  rodzic_id: number | null; sciezka_tekst: string; jednostki: Jednostka[];
+};
 export type OrzeczenieSkrot = {
   id: number; sygnatura: string; sad: string; sad_typ: string; rodzaj: string | null; data_wyroku: string | null; teza: string | null; teza_pochodna: number;
+  /** Numer pozycji w postaci `DanacoLex<numer>` (§ 7) oraz tytuł na wypadek pustej tezy. */
+  danaco_id?: number | null; danaco_sygnatura?: string | null; tytul?: string | null; tekst_znakow?: number | null;
 };
 export type Komentarz = {
   id: number; kodeks: string; numer_artykulu: string; tytul_artykulu: string | null; autor: string | null; publikacja: string | null;
@@ -73,6 +88,40 @@ export function dataPl(iso: string | null | undefined): string {
   if (!iso) return "";
   const [r, m, d] = iso.slice(0, 10).split("-");
   return d && m && r ? `${d}.${m}.${r}` : iso;
+}
+
+/**
+ * Nagłówek jednostki wg § 7: bez skrótu aktu, z indeksem górnym.
+ * `oznaczenie_czyste` z usługi repozytorium niesie już postać drukarską
+ * („Art. 44¹”), więc pierwszeństwo ma ono, a nie płaskie `oznaczenie`.
+ */
+export function naglowekJednostki(j: { oznaczenie_czyste?: string | null; numer_druk?: string | null; oznaczenie?: string | null; numer: string }): string {
+  return (j.oznaczenie_czyste || "").trim() || (j.oznaczenie || "").trim() || `Art. ${(j.numer_druk || "").trim() || j.numer}`;
+}
+
+/** Numer pozycji orzeczenia w postaci `DanacoLex<numer>` (§ 7). */
+export function numerPozycji(o: { danaco_sygnatura?: string | null; danaco_id?: number | null }): string {
+  return (o.danaco_sygnatura || "").trim() || (o.danaco_id ? `DanacoLex${o.danaco_id}` : "");
+}
+
+/** Wiersz wykazu orzeczeń: sama teza, a gdy jej nie ma — tytuł (COALESCE po stronie widoku). */
+export function tezaWykazu(o: { teza?: string | null; tytul?: string | null }): string {
+  return (o.teza || "").trim() || (o.tytul || "").trim() || "";
+}
+
+/**
+ * Podział tekstu na część widoczną i resztę za „Pokaż więcej” (§ 7).
+ * Cięcie wypada na końcu zdania, nigdy w połowie słowa, i nie dokłada
+ * wielokropka — reszta zostaje w całości, nic nie znika.
+ */
+export function naZdaniu(tekst: string, limit = 600): [string, string] {
+  const calosc = (tekst || "").trim();
+  if (calosc.length <= limit) return [calosc, ""];
+  const okno = calosc.slice(0, limit);
+  const koniec = Math.max(okno.lastIndexOf(". "), okno.lastIndexOf("! "), okno.lastIndexOf("? "));
+  const ciecie = koniec > limit / 3 ? koniec + 1 : okno.lastIndexOf(" ");
+  if (ciecie <= 0) return [calosc, ""];
+  return [calosc.slice(0, ciecie).trim(), calosc.slice(ciecie).trim()];
 }
 
 /** Skrót aktu w adresie: kropki i ukośniki znikają, żeby nie łamać trasy. */

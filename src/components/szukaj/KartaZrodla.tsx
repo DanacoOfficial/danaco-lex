@@ -1,4 +1,18 @@
+import Link from "next/link";
 import type { Przepis, Orzeczenie } from "@/lib/silnik";
+
+/**
+ * Wyjścia z karty wyniku (§ 6): żaden wynik nie kończy się ślepo. Silnik
+ * oddaje nazwę aktu i oznaczenie jednostki, nie skrót w adresie, więc trop
+ * prowadzi przez wykaz repozytorium, który po tej nazwie odnajduje akt.
+ */
+function Wyjscia({ szukaj, etykieta }: { szukaj: string; etykieta: string }) {
+  return (
+    <p style={{ margin: "0.75rem 0 0", fontSize: "0.8125rem", color: "var(--color-text-muted)" }}>
+      <Link href={szukaj}>{etykieta}</Link> · <Link href="/repo">Repozytorium</Link>
+    </p>
+  );
+}
 
 function Etykieta({ tekst }: { tekst: string }) {
   return (
@@ -64,6 +78,8 @@ export function KartaPrzepisu({ przepis, id }: { przepis: Przepis; id?: string }
           {przepis.dlaczego}
         </p>
       )}
+
+      <Wyjscia szukaj={`/repo/akty?q=${encodeURIComponent(przepis.akt || "")}`} etykieta="Pełny akt i artykuły sąsiednie" />
     </article>
   );
 }
@@ -121,6 +137,8 @@ export function KartaOrzeczenia({ orzeczenie, id }: { orzeczenie: Orzeczenie; id
           {orzeczenie.dlaczego}
         </p>
       )}
+
+      <Wyjscia szukaj={`/repo/orzeczenia?q=${encodeURIComponent(orzeczenie.sygnatura || "")}`} etykieta="Pełne uzasadnienie w repozytorium" />
     </article>
   );
 }
