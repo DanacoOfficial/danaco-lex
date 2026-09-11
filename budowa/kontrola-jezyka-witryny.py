@@ -16,8 +16,8 @@ import os
 import re
 import sys
 
-PAKIET = "/srv/danaco/budowa-danaco-lex/danaco-lex"
-ZRODLA = "/srv/danaco/budowa-danaco-lex/witryna/src"
+PAKIET = "/srv/danaco/danaco-lex-pl/budowa/danaco-lex"
+ZRODLA = "/srv/danaco/danaco-lex-pl/budowa/witryna/src"
 
 # Zaprzeczenie albo pytanie w tej samej linii — wtedy fraza nie jest twierdzeniem.
 ZAPRZECZENIE = re.compile(
