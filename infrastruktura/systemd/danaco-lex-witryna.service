@@ -1,0 +1,35 @@
+[Unit]
+Description=danaco-lex.pl — witryna (Next.js standalone) · Danaco Core CRS
+After=network-online.target wg-quick@wg0.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=danaco-lex
+Group=danaco-lex
+WorkingDirectory=/srv/danaco/danaco-lex-pl/serwis/current
+EnvironmentFile=/srv/danaco/danaco-lex-pl/serwis/.env.production
+ExecStart=/usr/bin/node /srv/danaco/danaco-lex-pl/serwis/current/server.js
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+ProtectProc=invisible
+RestrictSUIDSGID=true
+RestrictRealtime=true
+RestrictNamespaces=true
+LockPersonality=true
+SystemCallArchitectures=native
+UMask=0077
+ReadOnlyPaths=/srv/danaco/danaco-lex-pl/serwis
+
+[Install]
+WantedBy=multi-user.target
