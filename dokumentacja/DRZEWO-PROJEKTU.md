@@ -58,7 +58,21 @@ zrodla/
   instytucje/             instytucje.db · wykazy · dane-zrodlowe
   autotezy-gpu/           13 160 orzeczeń — surowiec do bramki pokrycia cytatem
   autotezy/               tezy z biegów wcześniejszych
+  baza-lex/               lex.db 106 GiB — baza produkcyjna jako materiał wyjściowy
 ```
+
+## `zrodla/baza-lex/` — baza produkcyjna jako materiał
+
+Migawka `lex.db` z `danaco-data`, pobrana 14.09.2026: **114 168 696 832 B**, rozmiar
+zgodny ze źródłem co do bajta. Plik źródłowy nie był zapisywany od 02:33 tego dnia —
+rygiel przebudowy zatrzymał pisarzy — więc migawka jest spójna. Kontrola liczb wobec
+produkcji: 43 004 akty, 982 284 artykuły, 3 181 383 orzeczenia, 3 378 komentarzy,
+1 115 linii orzeczniczych — wszystkie zgodne. Struktura: 101 tabel i widoków, 67 indeksów.
+
+Baza jest tu **materiałem wyjściowym, nie podstawą nowej bazy**. Dwa katalogi wypisów
+(`standardyprawa-z-bazy`, `bez-pliku-zrodlowego` — razem 2,07 mln plików) powstały
+wcześniej właśnie z niej i odtwarzamy je u siebie zamiast ciągnąć przez wolumen sieciowy,
+który oddaje 48 MB/s wobec 754 MB/s dysku, na którym leży baza.
 
 ## Czego tu nie ma
 
