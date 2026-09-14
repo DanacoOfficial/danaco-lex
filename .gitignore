@@ -1,9 +1,6 @@
 # Materiał źródłowy — 64 GB, 2,3 mln plików. Nigdy do repozytorium.
 /zrodla/
 
-# Lustra repozytoriów przeniesione z danaco-data — postać bare, nie treść projektu.
-/lustra-git/
-
 # Wytwory: pliki baz, indeksy, wektory, bufory pobierania.
 /bazy/**/*.db
 /bazy/**/*.db-shm

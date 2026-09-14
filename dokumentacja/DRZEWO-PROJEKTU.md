@@ -24,7 +24,6 @@ danych — do `/danaco/programy` albo tutaj, do katalogu projektu.
 |---|---|---|
 | `dokumentacja/` | opracowania, metryki, decyzje projektowe | tak |
 | `zrodla/` | materiał źródłowy: akty, orzeczenia, komentarze, tezy, linie, wzory, instytucje | **nie** — 64 GB, 2,3 mln plików |
-| `lustra-git/` | lustra repozytoriów przeniesione z `danaco-data`, postać bare | **nie** |
 | `pozyskiwanie/` | pobieracze źródeł, jeden katalog na źródło | tak |
 | `katalogowanie/` | taksonomia, przypisanie gałęzi prawa, rozstrzyganie tożsamości | tak |
 | `weryfikacja/` | kontrola treści, dat, sygnatur i kompletności | tak |
@@ -58,7 +57,15 @@ zrodla/
   wzory-pism/
   instytucje/             instytucje.db · wykazy · dane-zrodlowe
   autotezy-gpu/           13 160 orzeczeń — surowiec do bramki pokrycia cytatem
+  autotezy/               tezy z biegów wcześniejszych
 ```
+
+## Czego tu nie ma
+
+Ze starego drzewa `danaco-data` **nie przenosimy kodu**: ani modułów, ani skryptów,
+ani luster repozytoriów, ani kryteriów odbioru. Przenoszony jest wyłącznie materiał
+źródłowy — treść aktów, orzeczeń, komentarzy, tez i wykazów instytucji. Stary kod
+niesie stary model danych i wady, które ta przebudowa ma usunąć.
 
 ## Zasady zapisu
 
