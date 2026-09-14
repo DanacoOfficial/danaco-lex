@@ -82,6 +82,41 @@ MAPA_KODOW = [
 ]
 
 
+# Kody, które mówią tylko tyle, że sprawę prowadził jakiś sąd powszechny, bez wskazania
+# instancji. Traktujemy je jako przesłankę rodzinową, słabszą od kodu wyłącznego —
+# inaczej „V Kz 777/19" z treścią sądu okręgowego liczyłoby się jako spór, choć sąd
+# okręgowy jest sądem powszechnym i żadnej sprzeczności tu nie ma.
+RODZINY = {
+    "powszechny": {"SR", "SO", "SA", "powszechny"},
+}
+
+
+def w_tej_samej_rodzinie(a, b):
+    """Czy dwa rozpoznania da się pogodzić: identyczne albo jedno jest rodziną drugiego."""
+    if a == b:
+        return True
+    return b in RODZINY.get(a, ()) or a in RODZINY.get(b, ())
+
+
+def uszczegolow(a, b):
+    """Z dwóch zgodnych rozpoznań zwraca węższe — sąd okręgowy jest dokładniejszą
+    odpowiedzią niż „sąd powszechny"."""
+    if a == "powszechny":
+        return b
+    return a
+
+
+# Sygnatura sprawy przed Trybunałem Sprawiedliwości ma własny kształt: litera sprawy,
+# łącznik, numer, rok („C-430/13", „T-125/03 P"). Kod „C" z tej sygnatury jest tym samym
+# znakiem co repertorium cywilne sądu rejonowego, więc bez rozpoznania kształtu całości
+# każde orzeczenie TSUE lądowałoby wśród spraw cywilnych sądu powszechnego.
+WZORZEC_SYGN_TSUE = re.compile(r"^\s*[CTF]\s*-\s*\d{1,4}\s*/\s*\d{2,4}\b")
+
+
+def czy_sygnatura_tsue(sygnatura):
+    return bool(sygnatura and WZORZEC_SYGN_TSUE.match(str(sygnatura)))
+
+
 def organ_z_kodu(kod):
     """Organ wywiedziony z samego kodu repertorium albo None, gdy kod jest wieloznaczny.
 
@@ -109,7 +144,14 @@ def organ_z_kodu(kod):
 
 WZORCE_ORGANU = [
     ("KIO", re.compile(r"Krajow[ay][a-ząćęłńóśźż]*\s+Izb[ayę]\s+Odwoławcz", re.I)),
-    ("TSUE", re.compile(r"TRYBUNA[ŁL]\s+(SPRAWIEDLIWOŚCI|SPRAWIEDLIWOSCI)|Trybunał\s+Sprawiedliwości", re.I)),
+    # Orzeczenie TSUE w polskiej wersji zaczyna się od „WYROK TRYBUNAŁU (druga izba)"
+    # albo „POSTANOWIENIE TRYBUNAŁU" — bez słowa „Sprawiedliwości". Zaraz potem stoi
+    # nazwa sądu odsyłającego, więc wzorzec trybunalski musi być sprawdzany pierwszy,
+    # inaczej każde odesłanie prejudycjalne zostałoby przypisane sądowi krajowemu.
+    ("TSUE", re.compile(r"(WYROK|POSTANOWIENIE|OPINIA)\s+(TRYBUNA[ŁL]U|S[ĄA]DU\s+\(|S[ĄA]DU\s+PIERWSZEJ)"
+                        r"|Trybuna[łl]\s+Sprawiedliwo[śs]ci|TRYBUNA[ŁL]\s+SPRAWIEDLIWO"
+                        r"|regulaminu\s+post[ęe]powania\s+przed\s+Trybuna[łl]em"
+                        r"|Odes[łl]anie\s+prejudycjalne", re.I)),
     ("TK", re.compile(r"Trybuna[łl]\s+Konstytucyjn", re.I)),
     ("NSA", re.compile(r"Naczeln[ye]\w*\s+S[ąa]d\w*\s+Administracyjn", re.I)),
     ("WSA", re.compile(r"Wojew[óo]dzki\w*\s+S[ąa]d\w*\s+Administracyjn", re.I)),
@@ -171,7 +213,11 @@ def czy_interpretacja(rek, tekst, kod, okno=2000):
         fragment = tekst[:okno]
         if WZORZEC_INTERPRETACJA.search(fragment):
             return True, "naglowek-tresci"
-        if WZORZEC_PODSTAWA_INTERPRETACJI.search(fragment):
+        # Powołanie art. 14b Ordynacji podatkowej przesądza tylko wtedy, gdy stoi na
+        # samym początku dokumentu i sygnatura nie jest sądowa. Sąd administracyjny
+        # i Trybunał też cytują ten przepis, kontrolując interpretację — bez tego
+        # zastrzeżenia każdy taki wyrok zostałby uznany za interpretację.
+        if kod is None and WZORZEC_PODSTAWA_INTERPRETACJI.search(fragment[:600]):
             return True, "podstawa-art-14b"
     sad = (rek.get("sad") or "") + " " + (rek.get("sad_norm") or "")
     if re.search(r"Dyrektor\s+(Krajowej\s+Informacji\s+Skarbowej|Izby\s+Skarbowej)"

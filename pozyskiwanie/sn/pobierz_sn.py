@@ -49,8 +49,24 @@ ZE_SZCZEGOLAMI = os.environ.get("SN_SZCZEGOLY", "1") == "1"
 ROK_OD = int(os.environ.get("SN_ROK_OD", "2024"))
 # Odstep po odmowie limitu; serwer milczy dluzej, niz sugeruje HTTP 429.
 KARENCJA = float(os.environ.get("SN_KARENCJA", "20"))
+# Najmniejszy odstep miedzy zadaniami w calym biegu. Limiter sn.pl jest
+# kubelkowy: znosi rowne tempo, a karze serie. Zero wylacza tempowanie.
+ODSTEP = float(os.environ.get("SN_ODSTEP", "0"))
 
 _lokalne = threading.local()
+_zamek_tempa = threading.Lock()
+_ostatnie = [0.0]
+
+
+def _przepustnica():
+    """Rozsuwa zadania w czasie niezaleznie od liczby watkow."""
+    if ODSTEP <= 0:
+        return
+    with _zamek_tempa:
+        czekaj = _ostatnie[0] + ODSTEP - time.monotonic()
+        if czekaj > 0:
+            time.sleep(czekaj)
+        _ostatnie[0] = time.monotonic()
 _ctx = ssl.create_default_context()
 licznik = {"pobrane": 0, "bledy": 0, "zadlawienia": 0}
 zamek = threading.Lock()
@@ -79,6 +95,7 @@ def zapytaj(parametry, prob=6, odstep=None):
     adres = SCIEZKA + "?" + urllib.parse.urlencode(zapytanie)
     for i in range(prob):
         try:
+            _przepustnica()
             c = _polaczenie()
             c.request("GET", adres, headers={
                 "User-Agent": UA,
@@ -146,17 +163,23 @@ def wykaz_miesiaca(od, do):
     """
     pozycje, strona = [], 1
     while True:
-        d = rozpakuj(zapytaj({"task": "searchOrzeczenia", "strona": strona,
-                              "rozmiar_strony": 100,
-                              "data_wydania_od": od, "data_wydania_do": do}))
+        odp = zapytaj({"task": "searchOrzeczenia", "strona": strona,
+                       "rozmiar_strony": 100,
+                       "data_wydania_od": od, "data_wydania_do": do})
+        if odp is None:
+            # Proby wyczerpane na limicie. Pusty wynik bylby tu klamstwem.
+            raise Zadlawienie("wykaz %s nierozstrzygniety" % od)
+        d = rozpakuj(odp)
         if not d and strona == 1:
             for _ in range(2):
                 _zerwij()
-                time.sleep(2)
-                d = rozpakuj(zapytaj({"task": "searchOrzeczenia", "strona": 1,
-                                      "rozmiar_strony": 100,
-                                      "data_wydania_od": od,
-                                      "data_wydania_do": do}))
+                time.sleep(3)
+                odp = zapytaj({"task": "searchOrzeczenia", "strona": 1,
+                               "rozmiar_strony": 100,
+                               "data_wydania_od": od, "data_wydania_do": do})
+                if odp is None:
+                    raise Zadlawienie("wykaz %s nierozstrzygniety" % od)
+                d = rozpakuj(odp)
                 if d:
                     break
         if not d:
@@ -222,6 +245,24 @@ def wczytaj(plik):
     return obecne
 
 
+def znacznik(etykieta):
+    return os.path.join(CEL, "." + etykieta + ".gotowe")
+
+
+def domkniety(etykieta, biezace):
+    """Czy miesiac wolno pominac bez pobierania wykazu.
+
+    Wykaz kosztuje zadania, a limiter sn.pl liczy zadania, nie dokumenty.
+    Przy wznowieniu nie ma po co odpytywac miesiecy juz domknietych. Dwa
+    najswiezsze miesiace sa wyjatkiem: moga jeszcze dostac nowe orzeczenia.
+    """
+    if os.environ.get("SN_ODSWIEZ") == "1":
+        return False
+    if etykieta >= biezace:
+        return False
+    return os.path.exists(znacznik(etykieta))
+
+
 def okna_wstecz():
     dzis = time.gmtime()
     okna = []
@@ -246,13 +287,32 @@ def okna_wstecz():
 def main():
     os.makedirs(CEL, exist_ok=True)
     okna = okna_wstecz()
-    print("okien miesiecznych (od najnowszego): %d, P=%d, szczegoly=%s"
-          % (len(okna), ROWNOLEGLE, ZE_SZCZEGOLAMI), flush=True)
+    print("okien miesiecznych (od najnowszego): %d, P=%d, szczegoly=%s, "
+          "odstep=%.2fs" % (len(okna), ROWNOLEGLE, ZE_SZCZEGOLAMI, ODSTEP),
+          flush=True)
     t0 = time.time()
     razem = 0
+    nierozstrzygniete = []
+    dzis = time.gmtime()
+    # Biezacy i poprzedni miesiac zawsze sprawdzamy na nowo.
+    granica_swiezosci = "%04d-%02d" % ((dzis.tm_year, dzis.tm_mon - 1)
+                                       if dzis.tm_mon > 1
+                                       else (dzis.tm_year - 1, 12))
     for i, (od, do, etykieta) in enumerate(okna, 1):
         plik = os.path.join(CEL, etykieta + ".jsonl")
-        poz = wykaz_miesiaca(od, do)
+        if domkniety(etykieta, granica_swiezosci):
+            print("  [%d/%d] %s  domkniety wczesniej — pomijam bez wykazu"
+                  % (i, len(okna), etykieta), flush=True)
+            continue
+        try:
+            poz = wykaz_miesiaca(od, do)
+        except Zadlawienie:
+            # Limit nie jest dowodem na brak orzeczen: miesiac czeka na wznowienie.
+            nierozstrzygniete.append(etykieta)
+            print("  [%d/%d] %s  LIMIT — miesiac nierozstrzygniety, do wznowienia"
+                  % (i, len(okna), etykieta), flush=True)
+            time.sleep(KARENCJA * 3)
+            continue
         if not poz:
             print("  [%d/%d] %s  brak orzeczen" % (i, len(okna), etykieta),
                   flush=True)
@@ -261,6 +321,9 @@ def main():
         kompletne = {oid: r for oid, r in obecne.items() if r.get("tresc")}
         brakujace = [p for p in poz if p.get("id") not in kompletne]
         if not brakujace:
+            with open(znacznik(etykieta), "w", encoding="utf-8") as f:
+                json.dump({"rekordow": len(kompletne),
+                           "domkniety": time.strftime("%Y-%m-%dT%H:%M:%S")}, f)
             print("  [%d/%d] %s  komplet (%d) — pomijam"
                   % (i, len(okna), etykieta, len(kompletne)), flush=True)
             razem += len(kompletne)
@@ -287,6 +350,10 @@ def main():
     print("\nrekordow lacznie: %d  czas: %.0fs  bez tresci: %d  zadlawien: %d"
           % (razem, time.time() - t0, licznik["bledy"],
              licznik["zadlawienia"]), flush=True)
+    if nierozstrzygniete:
+        print("miesiace nierozstrzygniete przez limit (%d): %s"
+              % (len(nierozstrzygniete), ", ".join(nierozstrzygniete)), flush=True)
+        print("wznow bieg — zostana podjete od nowa.", flush=True)
 
 
 if __name__ == "__main__":

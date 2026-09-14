@@ -33,8 +33,11 @@ from wspolne import (  # noqa: E402
 from organy_wyzsze import (  # noqa: E402
     czy_interpretacja,
     czy_nieorzeczenie,
+    czy_sygnatura_tsue,
     organ_z_kodu,
     organ_z_tresci,
+    uszczegolow,
+    w_tej_samej_rodzinie,
 )
 
 KATALOG_ZRODLA = "/danaco/projekty/danaco-lex/zrodla/wyciag/orzeczenia"
@@ -92,24 +95,33 @@ def organ_z_pola(sad):
 
 
 def rozstrzygnij_organ(z_kodu, z_pola, z_tresci):
-    """Zwraca (organ, podstawa, czy_zgodne). Zgoda dwóch niezależnych torów wystarcza.
-    Gdy mówi tylko jeden tor, bierzemy go, ale znakujemy podstawę jako pojedynczą —
-    Operator ma widzieć różnicę między przypisaniem potwierdzonym a domniemanym.
-    Gdy tory się kłócą, pierwszeństwo ma treść, bo komparycja pochodzi z dokumentu,
-    a kod i pole `sad` z indeksu dostawcy; rozbieżność zostaje odnotowana.
+    """Zwraca (organ, podstawa, czy_zgodne).
+
+    Tory nie są równorzędne w dokładności: kod repertorium sądu powszechnego mówi tylko
+    „jakiś sąd powszechny", a treść mówi wprost „Sąd Okręgowy w Piotrkowie". Zgodą jest
+    więc nie tylko identyczność, ale i zawieranie się w rodzinie, a wynikiem najwęższe
+    z rozpoznań. Sporem jest dopiero rozpoznanie wzajemnie wykluczające się, na przykład
+    kod wyłączny Sądu Najwyższego przy treści wojewódzkiego sądu administracyjnego —
+    i taka pozycja nie zostaje po cichu przypisana, tylko oznaczona.
     """
     glosy = [g for g in (z_kodu, z_pola, z_tresci) if g]
     if not glosy:
         return None, "brak-przeslanek", False
-    zgodne = len(set(glosy)) == 1
-    if zgodne:
-        podstawa = {1: "jeden-tor", 2: "dwa-tory", 3: "trzy-tory"}[len(glosy)]
-        return glosy[0], podstawa, True
-    if z_tresci:
-        return z_tresci, "tresc-wbrew-metryce", False
-    if z_kodu:
-        return z_kodu, "kod-wbrew-polu", False
-    return z_pola, "pole-sad", False
+    for i, a in enumerate(glosy):
+        for b in glosy[i + 1:]:
+            if not w_tej_samej_rodzinie(a, b):
+                # Treść pochodzi z dokumentu, metryka z indeksu dostawcy — przy
+                # sprzeczności wierzymy dokumentowi, ale spór odnotowujemy.
+                if z_tresci:
+                    return z_tresci, "tresc-wbrew-metryce", False
+                if z_kodu:
+                    return z_kodu, "kod-wbrew-polu", False
+                return z_pola, "pole-sad", False
+    wynik = glosy[0]
+    for g in glosy[1:]:
+        wynik = uszczegolow(wynik, g)
+    podstawa = {1: "jeden-tor", 2: "dwa-tory", 3: "trzy-tory"}[len(glosy)]
+    return wynik, podstawa, True
 
 
 def przetworz_plik(sciezka):
@@ -206,6 +218,10 @@ def obsluz_wiersz(surowy, organ_katalogu, wy, licznik):
         wady.append("brak-sygnatury")
 
     kod = odczytaj_kod_repertorium(syg_meta_norm)
+    # Sygnatura trybunalska „C-430/13" daje kod „C", identyczny z repertorium cywilnym
+    # sądu rejonowego. Rozpoznanie kształtu całej sygnatury musi więc poprzedzić
+    # odczyt z tablicy kodów.
+    syg_tsue = czy_sygnatura_tsue(rek.get("sygnatura")) or czy_sygnatura_tsue(syg_meta_norm)
 
     # --- charakter pozycji ---
     jest_interp, powod_interp = czy_interpretacja(rek, tekst, kod)
@@ -218,7 +234,7 @@ def obsluz_wiersz(surowy, organ_katalogu, wy, licznik):
     if RE_SAD_TO_SEDZIOWIE.match(pole_sad):
         licznik["sad_to_sedziowie"] += 1
         wady.append("pole-sad-zawiera-sklad-orzekajacy")
-    z_kodu = organ_z_kodu(kod)
+    z_kodu = "TSUE" if syg_tsue else organ_z_kodu(kod)
     z_pola = organ_z_pola(pole_sad) or organ_z_pola(rek.get("sad_norm") or "")
     z_tresci, dowod_tresci = organ_z_tresci(tekst)
     if organ_katalogu in ORGANY_GALEZI:

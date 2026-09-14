@@ -32,7 +32,10 @@ from reguly import (  # noqa: E402
 )
 
 _NAZWA_DU = re.compile(r"^(DU|MP)_(\d+)_(\d+)")
-_NAZWA_JEDNOSTKI = re.compile(r"^(DU|MP)(\d+)\.(\d+)\.jsonl$")
+# Katalog jednostek ze starej bazy używa trzech konwencji nazw naraz:
+# "DU_1918_17.jsonl", "DU2026.100.jsonl" oraz skrótu własnego ("KC.jsonl").
+# Dwie pierwsze rozbieramy wyrażeniem, trzecią mapujemy przez akty_zrodlo.
+_NAZWA_JEDNOSTKI = re.compile(r"^(DU|MP)[_]?(\d{4})[_.](\d+)\.jsonl$")
 _NAZWA_WERSJI = re.compile(r"^(DU|MP)_(\d+)_(\d+)-([A-Z])\.txt\.zst$")
 
 
@@ -137,15 +140,44 @@ def przejdz_wersje_tekstow(zapisz):
             zapisz(wpis)
 
 
+def mapa_skrotow_na_eli():
+    """Skrót własny starej bazy -> identyfikator ELI.
+
+    Stara baza nazywa część aktów skrótem ("KC", "EKPC"), a nie adresem
+    publikacyjnym. Bez tej mapy 552 pliki jednostek — w tym wszystkie kodeksy —
+    wypadłyby z wykazu, a to są akty najczęściej używane."""
+    mapa = {}
+    sciezka = os.path.join(KATALOG_WYCIAGU, "akty", "akty_zrodlo.0001.jsonl.zst")
+    if not os.path.exists(sciezka):
+        return mapa
+    wynik = subprocess.run(["zstd", "-dc", sciezka], capture_output=True)
+    for wiersz in wynik.stdout.decode("utf-8", "replace").splitlines():
+        if not wiersz.strip():
+            continue
+        rekord = json.loads(wiersz)
+        skrot, eli = rekord.get("skrot"), rekord.get("eli")
+        if skrot and eli:
+            mapa[skrot] = eli
+    return mapa
+
+
 def przejdz_jednostki(zapisz):
     katalog = os.path.join(KATALOG_WYCIAGU, "akty-segregacja", "jednostki")
     if not os.path.isdir(katalog):
         return
+    mapa = mapa_skrotow_na_eli()
     for nazwa in sorted(os.listdir(katalog)):
-        dopasowanie = _NAZWA_JEDNOSTKI.match(nazwa)
-        if not dopasowanie:
+        if not nazwa.endswith(".jsonl"):
             continue
-        publikator, rok, pozycja = dopasowanie.groups()
+        dopasowanie = _NAZWA_JEDNOSTKI.match(nazwa)
+        if dopasowanie:
+            publikator, rok, pozycja = dopasowanie.groups()
+            eli = f"{publikator}/{int(rok)}/{int(pozycja)}"
+            sposob = "nazwa-pliku"
+        else:
+            skrot = nazwa[:-6]
+            eli = mapa.get(skrot)
+            sposob = "skrot-przez-akty-zrodlo"
         sciezka = os.path.join(katalog, nazwa)
         jednostek = 0
         znakow = 0
@@ -158,12 +190,14 @@ def przejdz_jednostki(zapisz):
             {
                 "korpus": "stara-baza-jednostki",
                 "sciezka": sciezka,
-                "eli": [f"{publikator}/{int(rok)}/{int(pozycja)}"],
+                "eli": [eli] if eli else [],
+                "sposob_dopasowania": sposob,
                 "jednostek": jednostek,
                 "znakow": znakow,
                 "rozmiar": os.path.getsize(sciezka),
                 "sha256": suma_kontrolna(sciezka),
-                "wady": [] if jednostek else ["brak-tresci"],
+                "wady": ([] if jednostek else ["brak-tresci"])
+                + ([] if eli else ["plik-bez-pozycji-w-rejestrze"]),
             }
         )
 

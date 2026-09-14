@@ -65,6 +65,9 @@ wrócić do pytania, dlaczego zdecydowano tak, a nie inaczej.
 | 21 | Konta pracują na **wspólnej grupie** — `danaco-root` i `danaco-user` na tych samych plikach. | 14.09.2026 |
 | 22 | **Silnik bazy wybierany po zaprojektowaniu modelu danych**, nie przed. | 14.09.2026 |
 | 23 | **Ze starego drzewa nie przenosimy kodu**: ani modułów, ani skryptów, ani luster repozytoriów, ani kryteriów odbioru. Wyłącznie materiał źródłowy. | 14.09.2026 |
+| 24 | **Orzeczenie nie traci ważności.** Nie ma odpowiednika uchylenia przepisu — wyrok sprzed lat jest tak samo dobrą podstawą argumentacji jak nowy. Baza nie oznacza starszych orzeczeń jako nieaktualnych. Korekta mojego wcześniejszego sformułowania, które mieszało ważność orzeczenia z kompletnością zbioru. | 14.09.2026 |
+| 25 | To, co zapisujemy, to **horyzont kompletności każdego źródła** — jedna data przy gałęzi, nie znacznik przy orzeczeniach. Powód: użytkownik szukający najnowszego wyroku WSA musi wiedzieć, do kiedy zbiór sięga, żeby nie wyciągnąć fałszywego wniosku, że nic nowszego nie ma. | 14.09.2026 |
+| 26 | **Materiał ze standardyprawa traktujemy jak źródło własne.** Rozstrzygnięcie Operatora: był już w bazie, więc sprawa pochodzenia jest załatwiona. Dotyczy 2 248 466 orzeczeń NSA i WSA oraz części pozostałego korpusu. | 14.09.2026 |
 
 ## Rozstrzygnięcia otwarte
 
@@ -72,7 +75,8 @@ wrócić do pytania, dlaczego zdecydowano tak, a nie inaczej.
 |---|---|
 | Dostęp do CBOSA (NSA, WSA) | wniosek do Prezesa NSA nieprzygotowany; zbiór zamrożony na 2 248 466 orzeczeniach, które mamy |
 | Pochodzenie 905 tysięcy tez | do kontroli losowej |
-| Data odcięcia orzecznictwa administracyjnego | do zapisania w metryce bazy, żeby użytkownik wiedział, że ta gałąź nie jest bieżąca |
+| Horyzont kompletności gałęzi | do zapisania w metryce bazy przy każdym źródle |
+| **Sygnał aktualności wykładni** | do rozważenia: przy orzeczeniu wskazanie, czy przepis, który wykłada, nadal obowiązuje w tym brzmieniu. Da się policzyć z 17,4 mln powiązań orzeczenie–przepis i osi czasu przepisów. Żaden sprawdzony system publiczny tego nie podaje |
 | Ostateczny kształt wektorów | czeka na komplet źródeł |
 | Silnik bazy | czeka na projekt modelu danych |
 

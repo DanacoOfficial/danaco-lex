@@ -169,58 +169,90 @@ def _jest_cytatem(tekst, poczatek):
     return bool(RE_NIE_DATA_ORZECZENIA.search(tekst[max(0, poczatek - ZASIEG_WSTECZ):poczatek]))
 
 
-def odczytaj_date_z_naglowka(tekst, okno=6000):
-    """Zwraca (data ISO albo None, sposób odczytu, czy dowód niezależny).
+# Początek narracji sentencji. Wszystko, co stoi za tym zwrotem, opisuje przebieg sprawy
+# i cytuje orzeczenia niższych instancji — sygnatury i daty stamtąd są cudze. Własna
+# sygnatura sprawy stoi zawsze PRZED tym miejscem, w nagłówku pisma.
+RE_POCZATEK_SENTENCJI = re.compile(
+    r"(Sentencja\b|w\s+sk[łl]adzie\b|po\s+rozpoznaniu\b|w\s+sprawie\s+ze\s+skargi\b|"
+    r"UZASADNIENIE\b|Uzasadnienie\b)"
+)
 
-    Drabina dowodów, od najmocniejszego. Kolejność wynika z tego, gdzie w dokumencie
-    stoi data wydania orzeczenia, a gdzie stoją daty cudze:
 
-    1. `kotwica-sentencji` — nazwa rodzaju orzeczenia wersalikami, a zaraz po niej data.
-       To jest nagłówek sentencji i jedyne miejsce, gdzie sąd zapisuje datę wydania.
-    2. `wiersz-zrzutu` — pierwszy wiersz zrzutu z serwisu orzeczeń. Pochodzi z tytułu
-       strony źródłowej, nie z kolumn bazy, więc jest dowodem niezależnym.
-    3. `rozpoznanie` — „po rozpoznaniu w dniu X". Dowód słabszy: dla wyroku po rozprawie
-       bywa wcześniejszy od daty wydania, dlatego liczony osobno.
+def odczytaj_odczyty_daty(tekst, okno=6000):
+    """Zwraca słownik niezależnych odczytów daty wydania orzeczenia z jego własnej treści.
 
-    Pierwsza data słowna w tekście NIE jest dobrą regułą: w uzasadnieniach orzeczeń
-    kasacyjnych pierwsza data słowna to z reguły data orzeczenia zaskarżonego.
+    Zamiast jednej „daty z nagłówka" zbieramy wszystkie, jakie da się wyłuskać, bo
+    dopiero ich zgodność albo rozbieżność rozstrzyga, czy metryka jest wiarygodna.
+    Jeden odczyt zgodny z metryką niczego nie dowodzi, gdy pochodzi z tego samego
+    zrzutu, z którego metrykę wzięto; dwa odczyty zgodne ze sobą, a niezgodne z metryką,
+    dowodzą już wprost, że metryka jest błędna.
+
+    Odczyty:
+    - `kotwica` — nazwa rodzaju orzeczenia wersalikami, a zaraz po niej „Dnia X".
+      To nagłówek sentencji i jedyne miejsce, gdzie sąd zapisuje datę wydania.
+    - `zrzut` — pierwszy wiersz zrzutu z serwisu orzeczeń. Pochodzi z tytułu strony
+      źródłowej, nie z kolumn bazy zastanej — widać to po tym, że bywa z nimi sprzeczny.
+    - `rozpoznanie` — „po rozpoznaniu w dniu X". Dla postanowień wydawanych na
+      posiedzeniu niejawnym pokrywa się z datą wydania, dla wyroków po rozprawie bywa
+      wcześniejsza, więc sam w sobie nie przesądza o błędzie metryki.
     """
+    odczyty = {}
     if not tekst:
-        return None, "brak-tresci", False
+        return odczyty
     fragment = tekst[:okno]
 
     for mk in RE_KOTWICA_ORZECZENIA.finditer(fragment):
         po_kotwicy = fragment[mk.end():mk.end() + ZASIEG_PO_KOTWICY]
+        znaleziona = None
         for m in RE_DATA_SLOWNA.finditer(po_kotwicy):
             if _jest_cytatem(po_kotwicy, m.start()):
                 continue
-            data = _data_z_dopasowania(m)
-            if data:
-                return data, "kotwica-sentencji", True
+            znaleziona = _data_z_dopasowania(m)
+            if znaleziona:
+                break
+        if znaleziona:
+            odczyty["kotwica"] = znaleziona
+            break
 
     pierwszy_wiersz = fragment.split("\n", 1)[0]
     m = RE_WIERSZ_ZRZUTU.search(pierwszy_wiersz)
     if m:
         mies, dzien = int(m.group(2)), int(m.group(3))
         if 1 <= mies <= 12 and 1 <= dzien <= 31:
-            return f"{m.group(1)}-{m.group(2)}-{m.group(3)}", "wiersz-zrzutu", True
+            odczyty["zrzut"] = f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
 
     m = RE_DATA_ROZPOZNANIA.search(fragment)
     if m:
         data = _data_z_dopasowania(m)
         if data:
-            return data, "rozpoznanie", True
+            odczyty["rozpoznanie"] = data
 
-    return None, "nie-znaleziono", False
+    return odczyty
+
+
+# Kolejność wiarygodności odczytów daty: nagłówek sentencji jest zapisem sądu, wiersz
+# zrzutu tytułem strony źródłowej, data rozpoznania tylko poszlaką.
+KOLEJNOSC_ODCZYTOW_DATY = ("kotwica", "zrzut", "rozpoznanie")
+
+
+def odczytaj_date_z_naglowka(tekst, okno=6000):
+    """Jeden najlepszy odczyt daty: (data albo None, sposób, czy dowód niezależny)."""
+    odczyty = odczytaj_odczyty_daty(tekst, okno)
+    for sposob in KOLEJNOSC_ODCZYTOW_DATY:
+        if sposob in odczyty:
+            return odczyty[sposob], sposob, True
+    return None, ("brak-tresci" if not tekst else "nie-znaleziono"), False
 
 
 def odczytaj_sygnature_z_naglowka(tekst, okno=6000):
     """Zwraca (sygnatura surowa albo None, sposób odczytu, czy dowód niezależny).
 
-    Ta sama pułapka co przy dacie: w uzasadnieniu cytowane są sygnatury orzeczeń
-    powołanych i orzeczenia zaskarżonego, a przy sprawach kasacyjnych stoją one gęściej
-    niż sygnatura własna. Dlatego „Sygn. akt" czytamy tylko z początku dokumentu i tylko
-    wtedy, gdy nie poprzedza go słowo wskazujące na cytat.
+    Ta sama pułapka co przy dacie, tylko ostrzejsza: przy zażaleniach i skargach
+    kasacyjnych sentencja zaczyna się od przytoczenia sygnatury orzeczenia zaskarżonego
+    („zażalenia na postanowienie Wojewódzkiego Sądu Administracyjnego z dnia ...,
+    sygn. akt IV SA/Wa 1749/13"), która stoi bliżej początku niż sygnatura własna.
+    Dlatego „Sygn. akt" czytamy wyłącznie z części pisma PRZED początkiem narracji
+    sentencji — nie z okna o zgadywanej długości, bo długość nagłówka jest różna.
     """
     if not tekst:
         return None, "brak-tresci", False
@@ -235,8 +267,11 @@ def odczytaj_sygnature_z_naglowka(tekst, okno=6000):
     if m:
         return _RE_WIELOSPACJA.sub(" ", m.group(1)).strip(), "wiersz-tytulowy", True
 
-    for m in RE_SYG_NAGLOWEK.finditer(fragment[:1500]):
-        if _jest_cytatem(fragment, m.start()):
+    ciecie = RE_POCZATEK_SENTENCJI.search(fragment)
+    naglowek = fragment[:ciecie.start()] if ciecie else fragment[:1500]
+
+    for m in RE_SYG_NAGLOWEK.finditer(naglowek):
+        if _jest_cytatem(naglowek, m.start()):
             continue
         return _RE_WIELOSPACJA.sub(" ", m.group(1)).strip(), "sygn-akt", True
 
@@ -244,7 +279,7 @@ def odczytaj_sygnature_z_naglowka(tekst, okno=6000):
     if m:
         return f"{m.group(1)}-{m.group(2)}/{m.group(3)}", "tsue", True
 
-    for wiersz in fragment[:800].split("\n")[:6]:
+    for wiersz in naglowek.split("\n")[:6]:
         m = RE_SYG_TYTUL.search(wiersz)
         if m:
             return _RE_WIELOSPACJA.sub(" ", m.group(1)).strip(), "wiersz-tytulowy", True
