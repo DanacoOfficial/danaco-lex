@@ -20,7 +20,11 @@ import sys
 from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from organy_wyzsze import charakter_z_rodzaju, organ_z_numeru_wydzialu  # noqa: E402
+from organy_wyzsze import (  # noqa: E402
+    charakter_z_rodzaju,
+    organ_z_numeru_wydzialu,
+    rozstrzygnij_organ,
+)
 from wspolne import normalizuj_sygnature  # noqa: E402
 
 KATALOG_WEJSCIA = sys.argv[1] if len(sys.argv) > 1 else \
@@ -175,8 +179,23 @@ def main():
         else:
             metryka["tresc"]["pelna"] += 1
 
-        organ = rek.get("organ_ustalony")
-        podstawa = rek.get("podstawa_organu")
+        # Rozstrzygnięcie organu liczymy tu na nowo z trzech torów zapisanych przez
+        # etap 1, zamiast przepisywać jego wynik. Reguła większości powstała po obejrzeniu
+        # sporów w pełnym materiale, a trzy tory są w pomiarze zachowane — nie ma więc
+        # powodu, żeby dla zmiany reguły przechodzić 7 GB treści drugi raz.
+        if rek.get("jest_interpretacja"):
+            organ, podstawa = rek.get("organ_ustalony"), rek.get("podstawa_organu")
+            zgodne = True
+        else:
+            organ, podstawa, zgodne = rozstrzygnij_organ(
+                rek.get("organ_z_kodu"), rek.get("organ_z_pola"), rek.get("organ_z_tresci"))
+            if organ is None:
+                if "organ-nieustalony" not in wady:
+                    wady.append("organ-nieustalony")
+            elif not zgodne and "organ-sporny" not in wady:
+                wady.append("organ-sporny")
+            if zgodne and "organ-sporny" in wady:
+                wady.remove("organ-sporny")
         if organ is None:
             # Ostatnia przesłanka, sięgana dopiero gdy kod i treść zawiodły: numer
             # wydziału w sygnaturze. Rozstrzyga kody dzielone przez Trybunał i sądy
@@ -185,6 +204,11 @@ def main():
                                             or rek.get("sygnatura"))
             if organ:
                 podstawa = "numer-wydzialu-w-sygnaturze"
+                # Etap 1 oznaczył tę pozycję jako bez organu, bo nie znał jeszcze reguły
+                # numeru wydziału. Skoro organ jest ustalony, znacznik musi zniknąć —
+                # inaczej wykaz zgłaszałby wadę, której już nie ma.
+                if "organ-nieustalony" in wady:
+                    wady.remove("organ-nieustalony")
         rok = (rek.get("data_wyroku") or rek.get("data_z_naglowka") or "")[:4] or "brak-daty"
 
         # Pole `rodzaj` z metryki nazywa niektóre pozycje wprost: wiążąca informacja

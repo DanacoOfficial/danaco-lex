@@ -345,9 +345,12 @@ def rozstrzygnij_organ(z_kodu, z_pola, z_tresci):
     cytującej ustawę o NSA, nie w komparycji. Sam prymat treści przypisałby 342 takie
     orzeczenia Sądu Najwyższego niewłaściwemu organowi.
 
-    Przy remisie pierwszeństwo ma treść, bo komparycja pochodzi z dokumentu, a kod
-    i pole `sad` z indeksu dostawcy. Każda sprzeczność, niezależnie od rozstrzygnięcia,
-    zostaje odnotowana jako spór — Operator ma ją zobaczyć, nie odgadnąć.
+    Przy remisie pierwszeństwo ma kod wskazujący konkretny organ, bo repertorium jest
+    faktem rejestracyjnym: sprawy „II SA/Wa 123/15" nie prowadzi Naczelny Sąd
+    Administracyjny, choćby indeks dostawcy tak twierdził. Kod rodzinny „powszechny"
+    tego pierwszeństwa nie ma — mówi za mało — i wtedy rozstrzyga treść. Każda
+    sprzeczność, niezależnie od rozstrzygnięcia, zostaje odnotowana jako spór:
+    Operator ma ją zobaczyć, nie odgadnąć.
     """
     glosy = [g for g in (z_kodu, z_pola, z_tresci) if g]
     if not glosy:
@@ -368,6 +371,8 @@ def rozstrzygnij_organ(z_kodu, z_pola, z_tresci):
     przewazajace = [g for g, n in liczba.items() if n == najwyzsza]
     if len(przewazajace) == 1:
         return przewazajace[0], "wiekszosc-torow", False
+    if z_kodu in przewazajace and z_kodu != "powszechny":
+        return z_kodu, "kod-wbrew-polu", False
     if z_tresci in przewazajace:
         return z_tresci, "tresc-wbrew-metryce", False
     if z_kodu in przewazajace:
