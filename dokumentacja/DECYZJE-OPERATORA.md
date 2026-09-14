@@ -69,6 +69,8 @@ wrócić do pytania, dlaczego zdecydowano tak, a nie inaczej.
 | 25 | To, co zapisujemy, to **horyzont kompletności każdego źródła** — jedna data przy gałęzi, nie znacznik przy orzeczeniach. Powód: użytkownik szukający najnowszego wyroku WSA musi wiedzieć, do kiedy zbiór sięga, żeby nie wyciągnąć fałszywego wniosku, że nic nowszego nie ma. | 14.09.2026 |
 | 26 | **Materiał ze standardyprawa traktujemy jak źródło własne.** Rozstrzygnięcie Operatora: był już w bazie, więc sprawa pochodzenia jest załatwiona. Dotyczy 2 248 466 orzeczeń NSA i WSA oraz części pozostałego korpusu. | 14.09.2026 |
 
+| 27 | **Bramka pokrycia cytatem zdjęta.** Rozstrzygnięcie Operatora: teza ma uogólniać, nie cytować, a próg pokrycia słownego premiuje przepisywanie uzasadnienia zamiast syntezy — czyli produkuje wadę, której miał zapobiegać. Pomiar potwierdził: z 33 840 odrzuconych tez **33 354 były prawdziwymi tezami**, a rzeczywistych śmieci 486. Odrzucone przywrócone. | 14.09.2026 |
+
 ## Rozstrzygnięcia otwarte
 
 | Zagadnienie | Stan |

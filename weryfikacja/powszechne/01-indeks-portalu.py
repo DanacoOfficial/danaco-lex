@@ -124,8 +124,13 @@ def main():
     for kod, licz in nazwy_sadu.items():
         nazwa, ile = licz.most_common(1)[0]
         szczebel, apelacja, okreg = reguly.szczebel_z_kodu_portalu(kod)
+        # Zapisujemy nie sama nazwe wiekszosciowa, ale osiem najczestszych wariantow.
+        # Wariant najczestszy bywa uciety (anonimizacja skraca "w Warszawie" do "w W."),
+        # a wariant rzadszy niesie nazwe pelna, ktora laczy sie z taksonomia. Wybor
+        # miedzy wariantami nalezy do etapu 3, ktory zna taksonomie.
         sady[kod] = {
             "nazwa_z_wyciagow": nazwa,
+            "warianty": licz.most_common(8),
             "glosow": ile,
             "glosow_razem": sum(licz.values()),
             "wariantow": len(licz),

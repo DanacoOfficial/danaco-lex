@@ -163,7 +163,15 @@ RE_NIE_DATA_ORZECZENIA = re.compile(
     r"(rozpozna|rozpraw|posiedzen|wplyn|wnie[sś]|zlozon|z[łl]o[żz]on|zaskarzon|zaskar[żz]on"
     r"|otrzyman|doreczon|dor[ęe]czon|zawart|urodzon|zg[łl]oszen|zgloszen|wydan"
     r"|sporzadzon|sporz[ąa]dzon|obowiazuj|obowi[ąa]zuj|umow|aktualny na|stan prawny"
-    r"|og[łl]oszon|ogloszon|decyzj|apelacj|za[łl]acznik|zalacznik|od wyroku|od postanowienia"
+    r"|og[łl]oszon|ogloszon|decyzj|apelacj|za[łl]acznik|zalacznik"
+    # Orzeczenie zaskarzone. W sentencji postanowienia drugiej instancji stoi ono
+    # PRZED data wlasna ("na skutek zazalenia na postanowienie Sadu Rejonowego
+    # w X z dnia 8 marca 2011 r."), wiec bez tych zwrotow data pierwszej instancji
+    # zostaje odczytana jako data tego orzeczenia. Pomiar przed dodaniem tych
+    # zwrotow: 38 786 przypadkow, w ktorych glos tresci byl odosobniony wobec
+    # zgodnych glosow kolumny i Portalu.
+    r"|postanowieni[ae]\s+S|wyroku\s+S|wyrok\s+S|zazalen|za[żz]alen|skutek|skarg"
+    r"|orzeczeni[ae]\s+S|nakazu|zarzadzeni|zarz[ąa]dzeni"
     r"|okres od|za okres|nabycia|smierci|[śs]mierci)",
     re.IGNORECASE,
 )
@@ -219,7 +227,7 @@ def data_z_tresci(tekst, okno=6000):
         # rozprawie dostalby date rozprawy i rozbieznosc bylaby pozorna.
         for wzor in (RE_DATA_SLOWNA, RE_DATA_SLOWNA_BEZ_DNIA):
             for m in wzor.finditer(ogon):
-                if RE_NIE_DATA_ORZECZENIA.search(ogon[max(0, m.start() - 70):m.start()]):
+                if RE_NIE_DATA_ORZECZENIA.search(ogon[max(0, m.start() - 110):m.start()]):
                     continue
                 r, mm, d = int(m.group("r")), MIESIACE[m.group("m").lower()], int(m.group("d"))
                 if _poprawna(r, mm, d):
@@ -227,7 +235,7 @@ def data_z_tresci(tekst, okno=6000):
 
     for wzor, sposob in ((RE_DATA_SLOWNA, "slowna"), (RE_DATA_SLOWNA_BEZ_DNIA, "slowna-bez-dnia")):
         for m in wzor.finditer(fragment[:2500]):
-            poprzedza = fragment[max(0, m.start() - 70):m.start()]
+            poprzedza = fragment[max(0, m.start() - 110):m.start()]
             if RE_NIE_DATA_ORZECZENIA.search(poprzedza):
                 continue
             r, mm, d = int(m.group("r")), MIESIACE[m.group("m").lower()], int(m.group("d"))
@@ -237,7 +245,7 @@ def data_z_tresci(tekst, okno=6000):
         # gdy mocniejszy nic nie znalazl w calym oknie.
 
     for m in RE_DATA_KROPKI.finditer(fragment[:1500]):
-        poprzedza = fragment[max(0, m.start() - 70):m.start()]
+        poprzedza = fragment[max(0, m.start() - 110):m.start()]
         if RE_NIE_DATA_ORZECZENIA.search(poprzedza):
             continue
         d, mm, r = int(m.group(1)), int(m.group(2)), int(m.group(3))
@@ -280,7 +288,7 @@ NAZWY_RODZAJOWE = {
 RE_SAD_W_TRESCI = re.compile(
     r"S\s?[ąa]\s?d\s+(?P<szczebel>Apelacyjn\w+|Okr[ęe]gow\w+|Rejonow\w+|Wojew[óo]dzk\w+)"
     r"\s+(?P<gdzie>(?:w|we|dla)\s+[^,\n]{2,55}?)"
-    r"(?=\s+(?:[IVXLC]{1,6}\s+)?(?:Wydzia|W\s?y\s?d\s?z|w\s+sk[łl]ad|w\s+nast|w\s+os|,|-\s*S[ąa]d|–|$))",
+    r"(?=\s+(?:[IVXLC]{1,6}\s+)?(?:Wydzia|W\s?y\s?d\s?z|w\s+sk[łl]ad|w\s+nast|w\s+os|,|[-–]\s*S[ąa]d|$))",
     re.IGNORECASE,
 )
 
@@ -298,9 +306,17 @@ def oczysc_miejsce_sadu(gdzie):
         s = _OGON_NAZWY_SADU.sub("", s).strip()
     return s
 
+# Nazwa wydzialu. Drugi czlon nazwy bierzemy z zamknietej listy, a nie jako dowolne
+# slowo z wielkiej litery — inaczej "Wydzial Cywilny Sad Okregowy" wciagnalby nazwe
+# sadu do nazwy wydzialu. Czlon "Odwolawczy" musi byc odczytany, bo to on odroznia
+# wydzial pierwszej instancji od odwolawczego przy tej samej wlasciwosci rzeczowej.
+_CZLON_WYDZIALU = (r"(?:Odwo[łl]awczy|Zamiejscowy|Gospodarczy|Rodzinny|Wykonawczy|"
+                   r"Penitencjarny|Egzekucyjny|Upad[łl]o[śs]ciowy|Restrukturyzacyjny|"
+                   r"Karny|Cywilny|Handlowy)")
 RE_WYDZIAL_W_TRESCI = re.compile(
     r"Wydzia[łl]\s+(?P<numer>[IVXLC]{1,6})?\s*(?P<nazwa>[A-ZŁŚŻŹĆŃÓĘĄ][a-ząćęłńóśżź]{3,30}"
-    r"(?:\s+(?:i|oraz|do\s+spraw|ds\.)\s+[A-Za-ząćęłńóśżźĄĆĘŁŃÓŚŻŹ][a-ząćęłńóśżź]{3,30})*)",
+    r"(?:\s+(?:i|oraz|do\s+spraw|ds\.)\s+[A-Za-ząćęłńóśżźĄĆĘŁŃÓŚŻŹ][a-ząćęłńóśżź]{3,30})*"
+    r"(?:\s+" + _CZLON_WYDZIALU + r")?)",
 )
 
 # Numer wydzialu bywa tez podany cyfra rzymska przed nazwa: "I Wydzial Cywilny".
@@ -324,10 +340,16 @@ def klucz_sadu(nazwa):
     if not nazwa:
         return ""
     s = bez_ogonkow(nazwa).lower()
-    s = s.replace("m. st.", "m st").replace("m.st.", "m st")
+    s = s.replace("–", "-").replace("—", "-")
     s = re.sub(r"[^a-z0-9 \-]+", " ", s)
     s = s.replace(" we ", " w ")
+    # Myslnik w nazwie zlozonej ("Warszawy-Srodmiescia") bywa pisany ze spacjami,
+    # bez spacji albo polpauza. Sprowadzamy do jednej postaci, inaczej ta sama
+    # jednostka daje trzy rozne klucze.
+    s = re.sub(r"\s*-\s*", "-", s)
     s = _WIELOSPACJA.sub(" ", s).strip()
+    # Skrot urzedowy stolicy. Taksonomia pisze go slowami, Portal skrotem.
+    s = re.sub(r"\bm\s*st\b", "miasta stolecznego", s)
     return s
 
 

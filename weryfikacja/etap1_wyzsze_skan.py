@@ -133,7 +133,7 @@ def przetworz_plik(sciezka):
         "rekordow": 0, "uszkodzonych_json": 0, "pustych_tresci": 0, "kadlubkow": 0,
         "mojibake": 0, "data_naglowek_jest": 0, "data_zgodna": 0, "data_rozna": 0,
         "data_brak_w_metryce": 0, "syg_naglowek_jest": 0, "syg_zgodna": 0,
-        "syg_rozna": 0, "brak_sygnatury": 0, "interpretacje": 0, "nieorzeczenia": 0,
+        "syg_rozna": 0, "syg_meta_w_naglowku": 0, "brak_sygnatury": 0, "interpretacje": 0, "nieorzeczenia": 0,
         "organ_potwierdzony": 0, "organ_domniemany": 0, "organ_sporny": 0,
         "organ_nieustalony": 0, "sad_to_sedziowie": 0,
     }
@@ -203,12 +203,33 @@ def obsluz_wiersz(surowy, organ_katalogu, wy, licznik):
             wady.append("data-rozna-od-naglowka")
 
     # --- sygnatura ---
-    syg_meta_norm = rek.get("sygnatura_norm") or normalizuj_sygnature(rek.get("sygnatura"))
+    # Pole `sygnatura_norm` z bazy zastanej bywa tylko przepisaną sygnaturą, bez
+    # ujednolicenia wielkości liter („I Gz 86/15"), a treść zapisuje ją wersalikami
+    # („I GZ 86/15"). Bez przepuszczenia obu stron przez tę samą normalizację
+    # porównanie mierzyłoby różnicę zapisu, nie różnicę danych.
+    syg_meta_norm = normalizuj_sygnature(rek.get("sygnatura_norm") or rek.get("sygnatura"))
     syg_nag, sposob_syg, syg_niezalezna = _rozpakuj_odczyt(odczytaj_sygnature_z_naglowka(tekst))
     syg_nag_norm = normalizuj_sygnature(syg_nag) if syg_nag else None
+    # Orzeczenie drugiej instancji przepisuje w komparycji sygnaturę sprawy zaskarżonej,
+    # i bywa, że stoi ona przed sygnaturą własną. Sam odczyt pierwszej sygnatury z
+    # nagłówka dawałby wtedy fałszywą rozbieżność — w roczniku NSA 2015 dotyczyło to
+    # 23 431 z 33 568 pozycji. Dlatego obok porównania sprawdzamy słabszy, ale odporny
+    # warunek: czy sygnatura z metryki w ogóle występuje w nagłówku dokumentu.
+    # Okno jest dwustopniowe, bo normalizacja jest droga, a dosłowne porównanie tanie.
+    # Najpierw szukamy sygnatury dosłownie w 20 000 znaków — w orzeczeniach TSUE numer
+    # sprawy stoi dopiero za blokiem haseł, a w orzeczeniach NSA za tezą. Dopiero gdy
+    # to zawiedzie, normalizujemy pierwsze 4 000 znaków i szukamy postaci ujednoliconej.
+    syg_surowa = (rek.get("sygnatura") or "").strip()
+    syg_meta_w_naglowku = bool(syg_surowa) and syg_surowa in tekst[:20000]
+    if not syg_meta_w_naglowku and syg_meta_norm and tekst:
+        syg_meta_w_naglowku = syg_meta_norm in normalizuj_sygnature(tekst[:4000])
+    if syg_meta_w_naglowku:
+        licznik["syg_meta_w_naglowku"] += 1
     if syg_nag_norm:
         licznik["syg_naglowek_jest"] += 1
-        if syg_meta_norm and syg_nag_norm == normalizuj_sygnature(syg_meta_norm):
+        if syg_meta_norm and syg_nag_norm == syg_meta_norm:
+            licznik["syg_zgodna"] += 1
+        elif syg_meta_w_naglowku:
             licznik["syg_zgodna"] += 1
         else:
             licznik["syg_rozna"] += 1
@@ -223,13 +244,9 @@ def obsluz_wiersz(surowy, organ_katalogu, wy, licznik):
     # odczyt z tablicy kodów.
     syg_tsue = czy_sygnatura_tsue(rek.get("sygnatura")) or czy_sygnatura_tsue(syg_meta_norm)
 
-    # --- charakter pozycji ---
-    jest_interp, powod_interp = czy_interpretacja(rek, tekst, kod)
-    jest_nieorz, rodzaj_nieorz = (False, "")
-    if not jest_interp:
-        jest_nieorz, rodzaj_nieorz = czy_nieorzeczenie(tekst)
-
     # --- organ ---
+    # Organ ustalamy przed rozstrzygnięciem charakteru pozycji, bo rozpoznanie sądu
+    # w komparycji jest zarazem dowodem, że dokument nie jest interpretacją podatkową.
     pole_sad = rek.get("sad") or ""
     if RE_SAD_TO_SEDZIOWIE.match(pole_sad):
         licznik["sad_to_sedziowie"] += 1
@@ -242,6 +259,14 @@ def obsluz_wiersz(surowy, organ_katalogu, wy, licznik):
         # Traktujemy go jak pole metryki, nie jak prawdę, bo właśnie jego wiarygodność
         # sprawdzamy; gdy treść mówi co innego, rozbieżność musi wyjść na jaw.
         z_pola = z_pola or organ_katalogu
+
+    organ_sadowy = z_tresci if z_tresci != "interpretacja" else None
+
+    # --- charakter pozycji ---
+    jest_interp, powod_interp = czy_interpretacja(rek, tekst, kod, organ_sadowy)
+    jest_nieorz, rodzaj_nieorz = (False, "")
+    if not jest_interp:
+        jest_nieorz, rodzaj_nieorz = czy_nieorzeczenie(tekst)
 
     if jest_interp:
         organ_ust, podstawa, zgodne = "interpretacja", powod_interp, True
@@ -273,6 +298,7 @@ def obsluz_wiersz(surowy, organ_katalogu, wy, licznik):
     wynik["sygnatura_z_naglowka_norm"] = syg_nag_norm
     wynik["sposob_odczytu_sygnatury"] = sposob_syg
     wynik["dowod_sygnatury_niezalezny"] = syg_niezalezna
+    wynik["sygnatura_meta_w_naglowku"] = syg_meta_w_naglowku
     wynik["organ_z_kodu"] = z_kodu
     wynik["organ_z_pola"] = z_pola
     wynik["organ_z_tresci"] = z_tresci

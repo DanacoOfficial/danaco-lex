@@ -23,24 +23,33 @@ import re
 # Sąd Najwyższy. ARN, AZP, RN, PRN to dawne repertoria rewizji nadzwyczajnych i uchwał
 # składu siedmiu sędziów Izby Administracyjnej, Pracy i Ubezpieczeń Społecznych —
 # nie istnieją w żadnym innym sądzie, więc sam kod wystarcza do przypisania.
+# Zbiór spisany z rzeczywistego rozkładu kodów w 203 454 pozycjach katalogu SN, nie
+# z pamięci. Kody, które Sąd Najwyższy dzieli z sądami powszechnymi (Cz, Co, Ko, Kz),
+# są tu wpisane celowo: skoro stoją także w zbiorze powszechnym, funkcja odczytu zwróci
+# dla nich brak rozstrzygnięcia i przesądzi dopiero treść.
 KODY_SN = {
     "ARN", "AZP", "ARZ", "RN", "PRN", "PZP", "CZP", "KZP", "UZP", "BSA",
     "CSK", "CSKP", "CKN", "CNP", "CK", "CSP", "CBP", "CBU",
-    "PK", "PKN", "PZ", "PPK", "UK", "UKN", "USKP", "UZ",
-    "KK", "KKN", "KZS", "KSP", "KRS", "SNO", "ID", "DI",
+    "PK", "PKN", "PZ", "PPK", "PSK", "PSKP", "PS", "UK", "UKN", "USK", "USKP", "UZ",
+    "KK", "KKN", "KZS", "KSP", "KRS", "KS", "KB", "SNO", "ID", "DI",
     "WA", "WK", "WZ", "WO", "WD", "WSP", "WPK",
     "NSNC", "NSNU", "NSNK", "NSNP", "NSNZ", "NSNL",
+    "NSW", "NSWR", "NSP", "NWW", "NO", "ZO",
+    "CO", "CZ", "KO", "KZ",
 }
 
 # Trybunał Konstytucyjny. Ts i Tw to wstępne rozpoznanie skargi i wniosku — pozycje
 # formalnie trybunalskie, choć nie są rozstrzygnięciem sprawy co do istoty.
-KODY_TK = {"TS", "TW", "SK", "KP", "KPT", "KW", "UW", "PP", "T"}
+# Kody K, P, U, W i S są w Trybunale kompletnymi sygnaturami spraw („K 18/10"), ale
+# tych samych liter używają repertoria sądów powszechnych. Wpisane są w obu zbiorach,
+# więc odczyt z kodu ich nie rozstrzyga i decyduje komparycja.
+KODY_TK = {"TS", "TW", "SK", "KP", "KPT", "KW", "UW", "PP", "T", "K", "P", "U", "W", "S"}
 
 # Naczelny Sąd Administracyjny — repertoria kasacyjne i zażaleniowe drugiej instancji.
 KODY_NSA = {"OSK", "FSK", "GSK", "OZ", "FZ", "GZ", "OW", "FW", "GW", "OPS", "FPS", "GPS", "II OSK"}
 
 # Krajowa Izba Odwoławcza — jedyny organ używający kodu KIO, a wcześniej UZP/ZO.
-KODY_KIO = {"KIO", "KIOUZP"}
+KODY_KIO = {"KIO", "KIOUZP", "KIO/UZP", "KIO/UZO", "KIO/UPZ", "UZP/ZO"}
 
 # Sąd Apelacyjny — repertoria z wiodącą literą A, poza kodami SOKiK poniżej.
 KODY_SA = {
@@ -200,7 +209,7 @@ def organ_z_tresci(tekst, okno=3000):
     return None, "nie-znaleziono"
 
 
-def czy_interpretacja(rek, tekst, kod, okno=2000):
+def czy_interpretacja(rek, tekst, kod, organ_sadowy=None, okno=2000):
     """Zwraca (czy interpretacja, powód). Dwa niezależne znaki: kształt sygnatury
     i nagłówek treści. Wystarczy jeden, bo część pozycji ma pustą treść, a część
     ma sygnaturę przepisaną niedbale — ale gdy oba milczą, a organ w metryce jest
@@ -209,6 +218,13 @@ def czy_interpretacja(rek, tekst, kod, okno=2000):
     syg = (rek.get("sygnatura") or "").strip()
     if syg and WZORZEC_SYGN_INTERPRETACJI.match(syg):
         return True, "sygnatura-wnioskowa"
+    if organ_sadowy:
+        # Sąd administracyjny kontrolujący interpretację przepisuje jej nagłówek i nazwę
+        # organu skarbowego w pierwszych zdaniach uzasadnienia. Gdy komparycja wskazała
+        # sąd, dalsze znaki interpretacji są cytatem z akt, nie charakterem dokumentu —
+        # bez tego zastrzeżenia 2 146 wyroków NSA z jednego rocznika zostałoby uznanych
+        # za interpretacje podatkowe.
+        return False, ""
     if tekst:
         fragment = tekst[:okno]
         if WZORZEC_INTERPRETACJA.search(fragment):
@@ -243,3 +259,73 @@ def czy_nieorzeczenie(tekst, okno=400):
     if m:
         return True, m.group(1).upper()
     return False, ""
+
+
+# ---------------------------------------------------------------------------
+# Pozycje rozpoznawane po polu `rodzaj` z metryki.
+#
+# Poza interpretacjami podatkowymi w zbiorze orzeczeń siedzą jeszcze akty, które
+# orzeczeniem sądu nie są i orzeczeniem nigdy nie były: wiążące informacje stawkowe
+# i akcyzowe, informacje o opiniach zabezpieczających, odpowiedzi na interpelacje
+# poselskie i wyjaśnienia resortu. Rozpoznajemy je po nazwie rodzaju, bo ich treść
+# bywa nieodróżnialna od uzasadnienia — cytują te same przepisy i tę samą sprawę.
+# ---------------------------------------------------------------------------
+
+# Akty organów skarbowych — idą do wykazu interpretacji, bo to ten sam rodzaj materiału.
+RODZAJE_SKARBOWE = {
+    "interpretacja indywidualna", "interpretacja ogólna", "interpretacja ogolna",
+    "wiążąca informacja stawkowa", "wiazaca informacja stawkowa",
+    "wiążąca informacja akcyzowa", "wiazaca informacja akcyzowa",
+    "wiążąca informacja o pochodzeniu", "opinia zabezpieczająca",
+}
+
+# Pisma i informacje urzędowe — nie są ani orzeczeniem, ani interpretacją.
+PRZEDROSTKI_NIEORZECZNICZE = (
+    "odpowiedź na interpelację", "odpowiedz na interpelacje", "odpowiedź dla senator",
+    "informacja o wydaniu opinii", "informacja o odmowie wydania opinii",
+    "wytyczne/wyjaśnienia", "wytyczne/wyjasnienia", "broszura", "komunikat",
+)
+
+# Czynności sądu, które nie rozstrzygają sprawy co do istoty: zarządzenie
+# przewodniczącego i wyciąg z protokołu rozprawy. Zostają w wykazie, bo pochodzą od
+# tego organu i dotyczą tej sprawy, ale dostają własny znacznik, żeby dało się je
+# odjąć przy liczeniu orzeczeń merytorycznych. Decyzję o ich losie podejmuje Operator —
+# tu zostają wyłącznie oznaczone.
+RODZAJE_NIEMERYTORYCZNE = {
+    "zarządzenie", "zarzadzenie", "wyciąg z protokołu", "wyciag z protokolu",
+    "orzeczenia sądów", "orzeczenia sadow",
+}
+
+
+def charakter_z_rodzaju(rodzaj):
+    """Zwraca „skarbowy", „nieorzeczenie", „niemerytoryczne" albo None."""
+    if not rodzaj:
+        return None
+    r = str(rodzaj).strip().lower()
+    if r in RODZAJE_SKARBOWE:
+        return "skarbowy"
+    if r in RODZAJE_NIEMERYTORYCZNE:
+        return "niemerytoryczne"
+    for przedrostek in PRZEDROSTKI_NIEORZECZNICZE:
+        if r.startswith(przedrostek):
+            return "nieorzeczenie"
+    return None
+
+
+# Numer wydziału zapisany cyfrą rzymską przed kodem repertorium. Trybunał Konstytucyjny
+# nie dzieli się na wydziały i nigdy takiego numeru nie nadaje, a sąd powszechny nadaje
+# go zawsze. Sprawdzone na materiale: wśród 15 500 pozycji o kodach K, P, U, W i S
+# wszystkie 1 980 pozycji trybunalskich jest bez numeru wydziału, a wszystkie 13 766
+# rozpoznanych z treści jako sądy powszechne ten numer mają. Reguła rozstrzyga więc te
+# kody tam, gdzie treść milczy — bez niej 1 441 pozycji zostałoby bez przypisania.
+WZORZEC_WYDZIALU = re.compile(r"^[IVXLC]{1,5}\s")
+
+KODY_TK_LUB_POWSZECHNE = {"K", "P", "U", "W", "S"}
+
+
+def organ_z_numeru_wydzialu(kod, sygnatura_norm):
+    """Organ dla kodów dzielonych przez Trybunał i sądy powszechne, rozstrzygnięty
+    obecnością numeru wydziału. Zwraca None dla pozostałych kodów."""
+    if not kod or kod.upper() not in KODY_TK_LUB_POWSZECHNE or not sygnatura_norm:
+        return None
+    return "powszechny" if WZORZEC_WYDZIALU.match(sygnatura_norm) else "TK"

@@ -82,6 +82,15 @@ KLUCZ_NOWELIZACJE_PO_TJ = "Nowelizacje po tekście jednolitym"
 _DATA_Z_TYTULU = re.compile(
     r"z\s+dnia\s+(\d{1,2})\s+([a-ząćęłńóśźż]+)\s+((?:1[89]|20)\d{2})", re.IGNORECASE
 )
+
+# Własna data aktu stoi w tytule zaraz po nazwie rodzaju aktu i nazwie organu,
+# a nazwa organu pisana jest wielkimi literami: „Rozporządzenie Ministra
+# Finansów z dnia...". Jeżeli przed „z dnia" pojawia się wyraz małą literą,
+# data należy już do aktu przywołanego — „Dekret w sprawie zmiany dekretu
+# z dnia 30 grudnia 1918 r.", „Instrukcja do ordynacji wyborczej do Sejmu
+# Ustawodawczego z dnia 28 listopada 1918 r.". Bez tego warunku co dziesiąty
+# tytuł zmieniający dawał fałszywą niezgodność daty.
+_WYRAZ_TYTULU = re.compile(r"[^\W\d_]+", re.UNICODE)
 MIESIACE = {
     "stycznia": 1, "lutego": 2, "marca": 3, "kwietnia": 4, "maja": 5,
     "czerwca": 6, "lipca": 7, "sierpnia": 8, "września": 9,
@@ -94,6 +103,11 @@ def data_z_tytulu(tytul):
         return None
     dopasowanie = _DATA_Z_TYTULU.search(tytul)
     if not dopasowanie:
+        return None
+    poprzedza = tytul[: dopasowanie.start()]
+    wyrazy = _WYRAZ_TYTULU.findall(poprzedza)
+    if not wyrazy or any(not wyraz[0].isupper() for wyraz in wyrazy):
+        # Data dotyczy aktu przywołanego w tytule, nie tego aktu.
         return None
     dzien, miesiac, rok = dopasowanie.groups()
     numer = MIESIACE.get(miesiac.lower())
@@ -189,18 +203,30 @@ def wczytaj_stara_baze():
     return wynik
 
 
-def data_ostatniej_nowelizacji(pozycja):
-    """Najpóźniejsza data wejścia w życie nowelizacji tego aktu.
+def data_ostatniej_nowelizacji(pozycja, dzis):
+    """Daty nowelizacji aktu, z rozdzieleniem zmian już obowiązujących od
+    ogłoszonych z odroczonym terminem.
 
-    Rejestr podaje przy każdym akcie zmieniającym datę, z którą zmiana weszła
-    w życie. Bierzemy maksimum, bo to ono rozstrzyga, czy tekst sprzed tej daty
-    jest już nieaktualny."""
+    Rozdzielenie jest konieczne, bo rejestr zna zmiany wchodzące w życie za
+    kilka lat (Kodeks cywilny ma wpis z datą 2028-11-01). Zmiana, która jeszcze
+    nie weszła w życie, nie czyni dzisiejszego tekstu nieaktualnym — liczenie
+    jej do aktualności oznaczałoby setki fałszywych ostrzeżeń przy aktach,
+    których tekst jest w tej chwili poprawny."""
     zmieniajace = (pozycja.get("references") or {}).get(KLUCZ_ZMIENIAJACE) or []
     daty = [w.get("date") for w in zmieniajace if w.get("date")]
-    return (max(daty) if daty else None), len(zmieniajace), len(daty)
+    obowiazujace = [d for d in daty if d <= dzis]
+    przyszle = [d for d in daty if d > dzis]
+    return {
+        "ostatnia_obowiazujaca": max(obowiazujace) if obowiazujace else None,
+        "najblizsza_przyszla": min(przyszle) if przyszle else None,
+        "zmieniajacych": len(zmieniajace),
+        "zmian_z_data": len(daty),
+    }
 
 
-def oceń_kandydata(wpis, eli_pliku, eli_najnowszy, data_odciecia, nowelizacja_po):
+def oceń_kandydata(
+    wpis, eli_pliku, eli_najnowszy, data_odciecia, nowelizacja_po, kolejnosc
+):
     """Ocena pojedynczego pliku jako kandydata na najlepszy tekst aktu."""
     korpus = wpis["korpus"]
     wady = set(wpis.get("wady") or [])
@@ -248,7 +274,32 @@ def oceń_kandydata(wpis, eli_pliku, eli_najnowszy, data_odciecia, nowelizacja_p
         "_powod": powod,
         "_wadliwy": wadliwy,
         "_czytelnosc": 0 if wadliwy else CZYTELNOSC.get(korpus, 0),
+        # Miejsce pozycji w łańcuchu. Akt bywa objęty kilkunastoma tekstami
+        # jednolitymi i każdy ma własny plik ujednolicony; przy równym stopniu
+        # aktualności bierzemy ten z najpóźniejszego obwieszczenia.
+        "_kolejnosc": kolejnosc,
     }
+
+
+def sprawdz_nienaruszalnosc():
+    """Ścieżki plików, których rozmiar zmienił się po zaindeksowaniu.
+
+    Katalog eli-T był w chwili skanu zasilany przez inne pobieranie. Porównanie
+    rozmiaru jest tu lepsze od czasu zapisu, bo cały korpus pobrano tego samego
+    dnia i czas zapisu nie odróżnia pliku gotowego od dopisywanego."""
+    zmienione = set()
+    sciezka = os.path.join(KATALOG_WYNIKU, "indeks-plikow.jsonl")
+    with open(sciezka, encoding="utf-8") as plik:
+        for wiersz in plik:
+            wpis = json.loads(wiersz)
+            if wpis.get("rozmiar") is None:
+                continue
+            try:
+                if os.path.getsize(wpis["sciezka"]) != wpis["rozmiar"]:
+                    zmienione.add(wpis["sciezka"])
+            except OSError:
+                zmienione.add(wpis["sciezka"])
+    return zmienione
 
 
 def main():
@@ -274,9 +325,9 @@ def main():
     stara = wczytaj_stara_baze()
     print(f"stara baza: {len(stara)} pozycji", flush=True)
 
-    # Czas skanu: pliki młodsze od niego w katalogu, do którego trwało
-    # pobieranie, mogły zostać przechwycone w połowie zapisu.
-    czas_skanu = os.path.getmtime(os.path.join(KATALOG_WYNIKU, "indeks-plikow.jsonl"))
+    dzis = time.strftime("%Y-%m-%d")
+    zmienione_po_skanie = sprawdz_nienaruszalnosc()
+    print(f"plików zmienionych po zaindeksowaniu: {len(zmienione_po_skanie)}", flush=True)
 
     licznik = collections.Counter()
     with open(PLIK_WYKAZU, "w", encoding="utf-8") as wyjscie:
@@ -293,8 +344,11 @@ def main():
             eli_najnowszy = wszystkie[-1]
 
             wady = []
-            data_zmiany, zmieniajacych, zmian_z_data = data_ostatniej_nowelizacji(pozycja)
+            nowelizacje = data_ostatniej_nowelizacji(pozycja, dzis)
+            data_zmiany = nowelizacje["ostatnia_obowiazujaca"]
+            zmieniajacych = nowelizacje["zmieniajacych"]
             czy_nowelizowany = zmieniajacych > 0
+            kolejnosc = {eli: numer for numer, eli in enumerate(wszystkie)}
 
             # Czy po najnowszej pozycji łańcucha weszła w życie nowelizacja.
             # Najpierw pytamy rejestr wprost, bo przy tekstach jednolitych sam
@@ -307,9 +361,13 @@ def main():
                 nowelizacja_po = True
             elif not czy_nowelizowany:
                 nowelizacja_po = False
-            elif data_zmiany is None:
+            elif nowelizacje["zmian_z_data"] == 0:
                 nowelizacja_po = None
                 wady.append("nowelizacje-bez-daty-wejscia-w-zycie")
+            elif data_zmiany is None:
+                # Wszystkie znane nowelizacje mają odroczony termin wejścia
+                # w życie, więc dzisiejszy tekst jest jeszcze poprawny.
+                nowelizacja_po = False
             else:
                 data_pozycji = (
                     rekord_najnowszy.get("announcementDate")
@@ -326,12 +384,18 @@ def main():
                 for wpis in pliki.get(eli, []):
                     kandydaci.append(
                         oceń_kandydata(
-                            wpis, eli, eli_najnowszy, data_zmiany, nowelizacja_po
+                            wpis,
+                            eli,
+                            eli_najnowszy,
+                            data_zmiany,
+                            nowelizacja_po,
+                            kolejnosc.get(eli, 0),
                         )
                     )
             kandydaci.sort(
                 key=lambda k: (
                     -k["_stopien"],
+                    -k["_kolejnosc"],
                     k["_wadliwy"],
                     -k["_czytelnosc"],
                     -(k["znakow"] or 0),
@@ -372,17 +436,25 @@ def main():
                 wady.append("brak-pliku-tresci")
 
             # Rejestr deklaruje postacie tekstu; sprawdzamy, czy każda ma
-            # odpowiednik na dysku. Typ I pomijamy, bo jest bajtowym
-            # duplikatem typu O we wszystkich 164 294 przypadkach.
+            # odpowiednik na dysku. Brak pobrania nie jest wadą materiału,
+            # tylko luką pokrycia — trzymamy to w osobnym polu, bo inaczej
+            # 140 tysięcy niepobranych skanów przykryłoby wady rzeczywiste.
             obecne_postacie = {k["postac"] for k in kandydaci}
+            braki_pokrycia = []
+            postacie_w_rejestrze = set()
             for eli in wszystkie:
                 rekord = rejestr.get(eli) or {}
                 for tekst in rekord.get("texts") or []:
                     typ = tekst.get("type")
+                    # Typ I pomijamy: jest bajtowym duplikatem typu O we
+                    # wszystkich 164 294 przypadkach, więc liczony osobno
+                    # podwajałby zarówno pokrycie, jak i braki.
                     if typ in (None, "I"):
                         continue
+                    postacie_w_rejestrze.add(typ)
                     if typ not in obecne_postacie:
-                        wady.append(f"rejestr-deklaruje-tekst-bez-pliku:{typ}")
+                        braki_pokrycia.append(f"nie-pobrano-postaci-tekstu:{typ}")
+            braki_pokrycia = sorted(set(braki_pokrycia))
             wady = sorted(set(wady))
 
             if korzen in cykle:
@@ -422,15 +494,12 @@ def main():
                 if status_hf in ("repealed", "expired") and w_mocy is True:
                     wady.append("status-niezgodny-z-korpusem-hf")
 
-            # Plik przechwycony w trakcie pobierania: katalog eli-T był w chwili
-            # skanu zasilany przez inny proces, więc świeżo zapisany plik mógł
-            # zostać odczytany w połowie. Nie nazywamy tego uszkodzeniem.
-            if najlepszy and najlepszy["korpus"] == "eli-T":
-                try:
-                    if os.path.getmtime(najlepszy["sciezka"]) > czas_skanu - 3600:
-                        wady.append("plik-mogl-byc-w-trakcie-pobierania")
-                except OSError:
-                    pass
+            # Plik zmieniony po zaindeksowaniu. Katalog eli-T był zasilany
+            # przez inny proces, więc sprawdzamy nie czas zapisu (cały korpus
+            # pobrano tego samego dnia, więc czas nic nie rozstrzyga), tylko
+            # czy rozmiar pliku zgadza się z zapisanym w indeksie.
+            if najlepszy and najlepszy["sciezka"] in zmienione_po_skanie:
+                wady.append("plik-zmieniony-po-zaindeksowaniu")
 
             zrodla = [
                 {
@@ -483,6 +552,7 @@ def main():
                 "czy_nowelizowany": czy_nowelizowany,
                 "aktow_zmieniajacych": zmieniajacych,
                 "data_ostatniej_nowelizacji": data_zmiany,
+                "najblizsza_nowelizacja_przyszla": nowelizacje["najblizsza_przyszla"],
                 "pozycje_lancucha": [
                     {
                         "eli": eli,
@@ -502,6 +572,8 @@ def main():
                 "tekst_odpowiada_stanowi_biezacemu": odpowiada,
                 "powod_oceny_stanu": powod_stanu,
                 "wady": sorted(set(wady)),
+                "postacie_w_rejestrze": sorted(postacie_w_rejestrze),
+                "braki_pokrycia": braki_pokrycia,
                 "zrodla": zrodla,
             }
             wyjscie.write(json.dumps(wiersz, ensure_ascii=False) + "\n")

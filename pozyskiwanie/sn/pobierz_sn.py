@@ -27,6 +27,7 @@ ponownym starcie rekord bez tresci trafia do powtorki na rowni z rekordem
 w ogole nieobecnym. Bieg mozna przerwac i wznowic bez utraty i bez duplikatow.
 """
 import base64
+import calendar
 import http.client
 import json
 import os
@@ -270,9 +271,13 @@ def okna_wstecz():
         for m in range(1, 13):
             if rok == dzis.tm_year and m > dzis.tm_mon:
                 break
-            nast = (rok + 1, 1) if m == 12 else (rok, m + 1)
+            # Gorna granica jest domknieta: podanie 1. dnia nastepnego
+            # miesiaca wciaga orzeczenia z tego dnia i dubluje je miedzy
+            # plikami. Domykamy wiec na ostatnim dniu miesiaca.
+            ostatni = calendar.monthrange(rok, m)[1]
             okna.append(("%04d-%02d-01" % (rok, m),
-                         "%04d-%02d-01" % nast, "%04d-%02d" % (rok, m)))
+                         "%04d-%02d-%02d" % (rok, m, ostatni),
+                         "%04d-%02d" % (rok, m)))
     okna = list(reversed(okna))
     # Zakres pozwala rozdzielic miesiace miedzy rownolegle biegi bez kolizji plikow.
     dolny = os.environ.get("SN_MIESIAC_OD")

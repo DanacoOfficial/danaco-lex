@@ -80,15 +80,21 @@ PROG_PDF_BEZ_TEKSTU = 200
 # wyszukiwania pełnotekstowego, dlatego to jest granica wady.
 PROG_BELKOTU_OCR = 0.12
 
-# Zła diakrytyka z czcionki Univers-PL. Znaki są jednoznaczne, więc wystarczy
-# ich obecność, ale żądamy co najmniej 5 wystąpień i udziału ponad 0,02 %,
-# żeby pojedynczy symbol matematyczny w tabeli nie fałszował wyniku.
+# Zła diakrytyka z czcionki Univers-PL. Żądamy co najmniej 5 wystąpień
+# i udziału ponad 0,02 %, żeby pojedynczy symbol w tabeli nie fałszował wyniku.
 MIN_ZNAKOW_UNIVERS_PL = 5
 PROG_UDZIALU_UNIVERS_PL = 0.0002
 
 # Znaki charakterystyczne dla błędnego odczytu czcionki Univers-PL:
 # ∏ zamiast ł, à zamiast ą, ´ zamiast ę, ˝ zamiast ż, Ê zamiast Ę, Í zamiast ń.
-ZNAKI_UNIVERS_PL = "∏àÊÍ˝´ˆÙÛ¸"
+ZNAKI_UNIVERS_PL = "∏àÊÍ˝´¸"
+
+# Same te znaki nie wystarczą do rozpoznania wady, bo „à" jest zwykłą literą
+# francuską, a Dziennik Ustaw drukuje umowy międzynarodowe dwujęzycznie —
+# ręcznie przepisane traktaty z lat dwudziestych dostawały przez to fałszywą
+# wadę. Wymagamy obecności znaku, który w żadnym języku obcym Dziennika nie
+# występuje: ∏ albo Ê.
+ZNAKI_ROZSTRZYGAJACE_UNIVERS_PL = "∏Ê"
 
 # Strony zapory aplikacyjnej zwracane z kodem HTTP 200. Serwer ISAP oddawał
 # stronę JavaScript z identyfikatorem zgłoszenia zamiast treści aktu.
@@ -162,9 +168,14 @@ def ocen_tekst(tekst: str) -> dict:
     belkot = udzial_belkotu(tekst)
     univers = licznik_univers_pl(tekst)
     udzial_univers = univers / znakow if znakow else 0.0
+    rozstrzygajacy = any(z in tekst for z in ZNAKI_ROZSTRZYGAJACE_UNIVERS_PL)
     if belkot >= PROG_BELKOTU_OCR:
         wady.append("belkot-ocr")
-    if univers >= MIN_ZNAKOW_UNIVERS_PL and udzial_univers >= PROG_UDZIALU_UNIVERS_PL:
+    if (
+        rozstrzygajacy
+        and univers >= MIN_ZNAKOW_UNIVERS_PL
+        and udzial_univers >= PROG_UDZIALU_UNIVERS_PL
+    ):
         wady.append("zla-diakrytyka-univers-pl")
     return {
         "znakow": znakow,

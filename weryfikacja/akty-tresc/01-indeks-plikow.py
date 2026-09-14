@@ -6,6 +6,7 @@ jakości. Wady zapisuje jako listę kodów. Niczego nie usuwa ani nie przenosi.
 Wynik: weryfikacja/akty-tresc/wynik/indeks-plikow.jsonl — wiersz na plik.
 """
 
+import hashlib
 import json
 import os
 import re
@@ -39,6 +40,21 @@ STRON_DO_EKSTRAKCJI = 25
 LIMIT_CZASU_PDFTOTEXT = 90
 
 PLIK_WYNIKU = os.path.join(KATALOG_WYNIKU, "indeks-plikow.jsonl")
+# Pamięć podręczna kroku 1b: treść plików biurowych przerobiona na tekst.
+KATALOG_KONWERSJI = os.path.join(KATALOG_WYNIKU, "konwersja-biurowa")
+
+
+def _tekst_z_konwersji(sciezka):
+    """Tekst z pamięci podręcznej kroku 1b albo None, gdy konwersji nie było."""
+    nazwa = hashlib.sha1(sciezka.encode("utf-8")).hexdigest() + ".txt"
+    plik = os.path.join(KATALOG_KONWERSJI, nazwa)
+    if not os.path.exists(plik):
+        return None
+    try:
+        with open(plik, encoding="utf-8", errors="replace") as uchwyt:
+            return uchwyt.read()
+    except OSError:
+        return None
 
 _RE_SEJM_PDF = re.compile(r"^(DU|MP)_(\d{4})_(\d+)(\.tekst)?\.(pdf|json|txt)$")
 _RE_PRZEPISANE = re.compile(r"^(DU|MP)_(\d{4})_(\d+)\.json$")
@@ -121,6 +137,10 @@ def _przepisany_na_tekst(sciezka):
             dane = json.load(plik)
     except (OSError, ValueError) as blad:
         return "", None, f"json-nieczytelny:{type(blad).__name__}"
+    if not isinstance(dane, dict):
+        # W katalogu leżą też pliki robocze planu wymiany bazy — lista, nie akt.
+        # Nie mają treści aktu, więc oznaczamy je, zamiast wywracać przebieg.
+        return "", None, "plik-nie-jest-aktem"
     czesci = [str(dane.get("preambula") or "")]
     for jednostka in dane.get("jednostki") or []:
         if isinstance(jednostka, dict):
@@ -208,6 +228,24 @@ def _eli_dla_pliku(korpus, sciezka, nazwa):
 
 
 def przetworz(zadanie):
+    """Osłona przebiegu: pojedynczy plik o nieoczekiwanej budowie ma zostać
+    oznaczony jako wadliwy, a nie wywrócić skan stu osiemdziesięciu tysięcy
+    plików w połowie."""
+    try:
+        return _przetworz(zadanie)
+    except Exception as wyjatek:  # noqa: BLE001 - awaria pliku nie kończy przebiegu
+        return {
+            "korpus": zadanie[0],
+            "sciezka": zadanie[1],
+            "nazwa": zadanie[2],
+            "eli": None,
+            "wady": ["skan-pliku-wywrocil-sie"],
+            "blad": f"{type(wyjatek).__name__}: {wyjatek}",
+            "znakow": 0,
+        }
+
+
+def _przetworz(zadanie):
     korpus, sciezka, nazwa = zadanie
     try:
         bajty = os.path.getsize(sciezka)
@@ -256,8 +294,17 @@ def przetworz(zadanie):
         if surowy and czy_zapora(surowy):
             wiersz["wady"].append("strona-zapory")
         tekst = tekst_z_html(surowy)
-        if "patrz oryginał" in surowy and len(tekst) < 2000:
-            wiersz["wady"].append("zaslepka-patrz-oryginal")
+        if "patrz oryginał" in surowy:
+            if len(tekst) < 2000:
+                wiersz["wady"].append("zaslepka-patrz-oryginal")
+            else:
+                # Korpus aktu jest, ale załączniki (tabele, wzory formularzy,
+                # mapy) zostały w HTML zastąpione odsyłaczem do obrazu ogłoszenia.
+                # To nie dyskwalifikuje pliku — dyskwalifikacja odrzuciłaby dobry
+                # tekst ustawy budżetowej z powodu braku tabel w załącznikach —
+                # ale musi być widoczne, bo treść aktu jest niepełna.
+                wiersz["wady"].append("zalaczniki-tylko-w-oryginale")
+                wiersz["zalacznikow_poza_html"] = surowy.count("patrz oryginał")
         if bajty < PROG_ZASLEPKI_BAJTY or len(tekst) < PROG_ZASLEPKI_ZNAKI:
             if "zaslepka-patrz-oryginal" not in wiersz["wady"]:
                 wiersz["wady"].append("zaslepka-html")
@@ -268,12 +315,32 @@ def przetworz(zadanie):
         obok = sciezka[:-4] + ".tekst.txt" if sciezka.endswith(".pdf") else None
         if obok and os.path.exists(obok):
             return None  # plik .tekst.txt zostanie zindeksowany osobno jako O-tekst
-        tekst, stron, blad = _pdf_na_tekst(sciezka)
-        if not blad:
-            na_strone = len(tekst) / max(stron, 1)
-            if na_strone < PROG_ZNAKOW_NA_STRONE:
-                wiersz["wady"].append("pdf-bez-warstwy-tekstowej")
-        wiersz["stron_zbadanych"] = stron
+        # Rozszerzenie .pdf nie jest dowodem na format. W korpusie eli-T leżą
+        # dokumenty Worda zapisane pod nazwą .pdf; pdftotext odrzuca je z kodem 1,
+        # więc sprawdzamy sygnaturę i sięgamy po konwersję z kroku 1b.
+        try:
+            with open(sciezka, "rb") as uchwyt:
+                sygnatura = uchwyt.read(4)
+        except OSError:
+            sygnatura = b""
+        if sciezka.lower().endswith(".pdf") and sygnatura != b"%PDF":
+            wiersz["wady"].append("plik-nie-jest-pdf-mimo-rozszerzenia")
+        if not sciezka.lower().endswith(".pdf") and sygnatura == b"%PDF":
+            wiersz["wady"].append("plik-jest-pdf-mimo-rozszerzenia")
+        if sygnatura != b"%PDF":
+            tekst = _tekst_z_konwersji(sciezka)
+            if tekst is None:
+                tekst = ""
+                blad = "brak-konwersji-formatu-biurowego"
+            else:
+                wiersz["zrodlo_tekstu"] = "konwersja-libreoffice"
+        else:
+            tekst, stron, blad = _pdf_na_tekst(sciezka)
+            if not blad:
+                na_strone = len(tekst) / max(stron, 1)
+                if na_strone < PROG_ZNAKOW_NA_STRONE:
+                    wiersz["wady"].append("pdf-bez-warstwy-tekstowej")
+            wiersz["stron_zbadanych"] = stron
 
     elif korpus == "eli-sejm-pdf" and postac == "O-tekst":
         try:
@@ -293,19 +360,35 @@ def przetworz(zadanie):
         except OSError:
             bajty_pdf = 0
         wiersz["bajty_pdf"] = bajty_pdf
-        if bajty_pdf >= 100000 and len(tekst) < 1500:
+        # Próg na samej liczbie znaków pomyliłby skan z krótkim rozporządzeniem
+        # zmieniającym: takie akty z 2026 r. mają po tysiąc znaków przy PDF ważącym
+        # 150 kB, bo ISAP osadza w nich pełne kroje pisma. Brak warstwy tekstowej
+        # poznajemy po tym, że z pliku nie wychodzi nawet nagłówek aktu.
+        if bajty_pdf >= 20000 and len(tekst) < 300:
             wiersz["wady"].append("pdf-bez-warstwy-tekstowej")
 
     elif korpus == "eli-W":
-        if nazwa.lower().endswith(".docx"):
+        try:
+            with open(sciezka, "rb") as uchwyt:
+                sygnatura = uchwyt.read(4)
+        except OSError:
+            sygnatura = b""
+        if sygnatura == b"%PDF":
+            # Zdarza się plik PDF pod nazwą .doc — o formacie rozstrzyga sygnatura.
+            wiersz["wady"].append("plik-jest-pdf-mimo-rozszerzenia")
+            tekst, stron, blad = _pdf_na_tekst(sciezka)
+            wiersz["stron_zbadanych"] = stron
+        elif nazwa.lower().endswith(".docx"):
             tekst, blad = _docx_na_tekst(sciezka)
         else:
-            # .doc i .rtf zostawiamy bez ekstrakcji: 278 plików .doc i 261 .rtf
-            # wymagałoby konwertera, którego w środowisku nie ma, a rozstrzygnięcie
-            # o akcie i tak opiera się na postaciach wyżej w pierwszeństwie.
-            wiersz["znakow"] = 0
-            wiersz["ocena_pominieta"] = "format-bez-ekstraktora"
-            return wiersz
+            # .doc i .rtf idą przez konwersję LibreOffice z kroku 1b; bez niej
+            # zostałyby oznaczone jako format bez ekstraktora, a nie jako brak treści.
+            tekst = _tekst_z_konwersji(sciezka)
+            if tekst is None:
+                wiersz["znakow"] = 0
+                wiersz["ocena_pominieta"] = "format-bez-ekstraktora"
+                return wiersz
+            wiersz["zrodlo_tekstu"] = "konwersja-libreoffice"
 
     elif korpus == "nalegalu":
         try:

@@ -43,19 +43,35 @@ RE_ODNOSNIK_ZMIANY = re.compile(
 RE_ODNOSNIK_OBECNIE = re.compile(r"^(?:Obecnie|Na podstawie|Zgodnie z)", re.IGNORECASE)
 
 RE_START_ODNOSNIKA = re.compile(r"^\s{0,10}(\d{1,3})\)\s*(.*)$")
+
+# Siła dopasowania definicji odnośnika; wyższa wygrywa z zapisaną wcześniej.
+RANGA_ODNOSNIKA = {None: 0, "cytujacy akt": 1, "objasniajacy": 2,
+                   "odnosnik z data wejscia": 3, "nowelizacyjny": 4}
 RE_DATA_WEJSCIA = re.compile(
     r"w\s+życie\s+z\s+dniem\s+(\d{1,2})\s+(" + _NAZWY + r")\s+((?:19|20)\d{2})", re.IGNORECASE)
 RE_PUBLIKATOR = re.compile(
     r"\(\s*Dz\.\s*U\.\s*(?:z\s+(?P<rok>(?:19|20)\d{2})\s*r\.\s*)?(?:Nr\s+\d+,\s*)?poz\.\s*(?P<poz>\d+)")
 RE_ROK_USTAWY = re.compile(r"z\s+dnia\s+\d{1,2}\s+(?:" + _NAZWY + r")\s+((?:19|20)\d{2})\s*r\.")
-RE_ODESLANIE = re.compile(r"o\s+kt[óo]r[ey][jm]\s+mowa\s+w\s+odno[śs]niku\s+(\d{1,3})", re.IGNORECASE)
-RE_JEDNOSTKA_ZMIENIANA = re.compile(r"przez\s+(art\.\s*\d+[a-z]*(?:\s*(?:ust\.|pkt|lit\.|§)\s*[^\s,;]+)*)", re.IGNORECASE)
+# Odesłanie bywa zapisane inaczej niż „o której mowa w odnośniku 10": spotyka się
+# „w zdaniu pierwszym odnośnika 17" i „odnośnika nr 1". Kotwicą jest samo słowo
+# „odnośnik" z numerem, bo tylko ono jest w każdej z tych postaci.
+RE_ODESLANIE = re.compile(r"odno[śs]nik[au]?\s+(?:nr\s+)?(\d{1,3})", re.IGNORECASE)
+# Część odnośników sama nazywa zmienianą jednostkę („Dodany ust. 1aa w art. 20 wejdzie
+# w życie…"). To wskazanie jest pewniejsze od kotwiczenia po indeksie górnym, bo nie
+# zależy od tego, jak pdftotext ułożył indeks w wierszu — bierzemy je w pierwszej kolejności.
+RE_JEDNOSTKA_Z_ODNOSNIKA = re.compile(
+    r"^.{0,90}?\bart\.\s*(\d+[a-z]*)\b", re.IGNORECASE)
+RE_USTEP_Z_ODNOSNIKA = re.compile(r"^.{0,60}?\b(?:ust\.|§)\s*(\d+[a-z]*)\b", re.IGNORECASE)
 
-RE_ARTYKUL = re.compile(r"^\s{0,12}Art\.\s*(\d+[a-z]*)\s*\.")
-RE_PARAGRAF_JAKO_ARTYKUL = re.compile(r"^\s{0,12}§\s*(\d+[a-z]*)\s*\.")
+RE_ARTYKUL = re.compile(r"^\s*Art\.\s*(\d+[a-z]*)\s*\.")
+RE_PARAGRAF_JAKO_ARTYKUL = re.compile(r"^\s*§\s*(\d+[a-z]*)\s*\.")
 RE_PARAGRAF_W_WIERSZU = re.compile(r"§\s*(\d+[a-z]*)\s*\.")
-RE_USTEP = re.compile(r"^\s{0,12}(\d{1,3}[a-z]*)\s*\.(?:\d{1,3}\))?\s")
+RE_USTEP = re.compile(r"^\s*(\d{1,3}[a-z]*)\s*\.(?:\d{1,3}\))?\s")
 RE_MARKER = re.compile(r"(?<=[^\s\d])(\d{1,3})\)")
+# W części plików pdftotext wyrzuca indeks górny do osobnego wiersza („      14)"),
+# bo w PDF stoi wyżej niż linia bazowa. Taki wiersz jest kotwicą tak samo jak indeks
+# sklejony ze słowem; wiersze zajęte przez definicje odnośników są już odsiane wcześniej.
+RE_MARKER_SAMOTNY = re.compile(r"^\s*(\d{1,3})\)\s*$")
 
 # Śmieci strony: nagłówek wydawcy, numer strony, data wydruku. Nie wolno ich czytać ani
 # jako treści przepisu, ani jako odnośnika, bo rozrywają ciągłość numeracji artykułów.
@@ -120,9 +136,10 @@ def zbierz_odnosniki(wiersze):
         czesci = [m.group(2).strip()]
         indeksy = [i]
         j = i + 1
-        while j < len(wiersze):
+        while j < len(wiersze) and len(czesci) < 7:
             nast = wiersze[j]
-            if RE_START_ODNOSNIKA.match(nast) or RE_ARTYKUL.match(nast):
+            if (RE_START_ODNOSNIKA.match(nast) or RE_ARTYKUL.match(nast)
+                    or RE_PARAGRAF_JAKO_ARTYKUL.match(nast)):
                 break
             if RE_SMIECI.match(nast):
                 indeksy.append(j)
@@ -146,9 +163,21 @@ def zbierz_odnosniki(wiersze):
             rodzaj = "nowelizacyjny"
         elif RE_ODNOSNIK_OBECNIE.match(tekst):
             rodzaj = "objasniajacy"
+        elif RE_PUBLIKATOR.search(tekst) and RE_DATA_WEJSCIA.search(tekst):
+            # Publikator i słowna data wejścia w życie w jednym zdaniu to podpis
+            # odnośnika, a nie wyliczenie w przepisie — wyliczenie cytuje publikator,
+            # ale nigdy nie podaje dnia wejścia w życie cytowanego aktu.
+            rodzaj = "odnosnik z data wejscia"
+        elif RE_PUBLIKATOR.search(tekst) or RE_DATA_WEJSCIA.search(tekst):
+            rodzaj = "cytujacy akt"
         else:
             rodzaj = None
-        if rodzaj and numer not in odnosniki:
+        # O tym, który wiersz jest definicją odnośnika nr N, rozstrzyga siła dopasowania,
+        # nie kolejność. Wzorzec „N) …" trafia też w numerację wyliczeń wewnątrz przepisu
+        # i w cytowane wykazy dat wejścia w życie, a te bywają w akcie wcześniej niż sam
+        # odnośnik — pierwszeństwo kolejności podstawiałoby wtedy wyliczenie pod odnośnik.
+        if rodzaj and RANGA_ODNOSNIKA[rodzaj] > RANGA_ODNOSNIKA.get(
+                (odnosniki.get(numer) or {}).get("rodzaj"), 0):
             odnosniki[numer] = {"tekst": tekst, "rodzaj": rodzaj}
             zajete.update(indeksy)
             i = j
@@ -198,13 +227,15 @@ def kotwice(wiersze, zajete, odnosniki):
         mpw = RE_PARAGRAF_W_WIERSZU.search(w)
         if mpw and artykul is not None:
             paragraf = "§ " + mpw.group(1)
-        for m in RE_MARKER.finditer(w):
-            numer = int(m.group(1))
+        samotny = RE_MARKER_SAMOTNY.match(w)
+        znalezione = [(int(samotny.group(1)), w.strip())] if samotny else [
+            (int(m.group(1)), w[max(0, m.start() - 60):m.end() + 20].strip())
+            for m in RE_MARKER.finditer(w)]
+        for numer, wycinek in znalezione:
             if numer not in odnosniki:
                 continue
             czesci = [c for c in (artykul, paragraf, ustep) if c]
             jednostka = " ".join(czesci) if czesci else None
-            wycinek = w[max(0, m.start() - 60):m.end() + 20].strip()
             wynik.append((numer, jednostka, wycinek))
     return wynik
 
@@ -221,6 +252,7 @@ def przetworz_plik(sciezka, eli):
             continue
         bez_kotwicy.discard(numer)
         akt, data, jakosc = rozwiaz_odnosnik(numer, odnosniki)
+        jednostka = jednostka_z_odnosnika(nowelizacyjne[numer]["tekst"]) or jednostka
         rekordy.append({
             "eli_aktu": eli,
             "odnosnik_nr": numer,
@@ -233,12 +265,51 @@ def przetworz_plik(sciezka, eli):
             "tresc_odnosnika": nowelizacyjne[numer]["tekst"][:400],
             "kotwica_wycinek": wycinek,
         })
+    for numer in sorted(bez_kotwicy):
+        jednostka = jednostka_z_odnosnika(nowelizacyjne[numer]["tekst"])
+        if not jednostka:
+            continue
+        akt, data, jakosc = rozwiaz_odnosnik(numer, odnosniki)
+        rekordy.append({
+            "eli_aktu": eli,
+            "odnosnik_nr": numer,
+            "jednostka": jednostka,
+            "data_zmiany": data,
+            "akt_zmieniajacy": akt,
+            "rodzaj_zmiany": rodzaj_zmiany(nowelizacyjne[numer]["tekst"]),
+            "zrodlo_daty": "eli-U:odnośnik (jednostka z treści odnośnika, bez kotwicy w tekście)",
+            "jakosc_publikatora": jakosc,
+            "tresc_odnosnika": nowelizacyjne[numer]["tekst"][:400],
+            "kotwica_wycinek": None,
+        })
+
     return rekordy, {
         "odnosnikow_nowelizacyjnych": len(nowelizacyjne),
         "odnosnikow_objasniajacych": sum(1 for o in odnosniki.values() if o["rodzaj"] == "objasniajacy"),
         "odnosnikow_bez_kotwicy": len(bez_kotwicy),
         "rekordow": len(rekordy),
     }
+
+
+def jednostka_z_odnosnika(tekst):
+    """Jednostka nazwana w treści odnośnika — ale wyłącznie z części sprzed słowa „przez".
+
+    Za słowem „przez" stoi jednostka aktu ZMIENIAJĄCEGO („przez art. 4 pkt 1 ustawy…"),
+    nie jednostka zmieniana. Czytanie całego zdania podstawiałoby artykuł nowelizacji
+    pod artykuł nowelizowany i cicho przepisywało daty na niewłaściwe przepisy.
+    """
+    przed = tekst.split("przez")[0][:120]
+    if not re.search(r"\bart\.", przed, re.IGNORECASE):
+        return None
+    tekst = przed
+    m = RE_JEDNOSTKA_Z_ODNOSNIKA.match(tekst)
+    if not m:
+        return None
+    czesci = ["art. " + m.group(1)]
+    mu = RE_USTEP_Z_ODNOSNIKA.match(tekst)
+    if mu:
+        czesci.append("ust. " + mu.group(1))
+    return " ".join(czesci)
 
 
 def rodzaj_zmiany(tekst):

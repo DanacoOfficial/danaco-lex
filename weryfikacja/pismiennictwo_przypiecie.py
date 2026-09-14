@@ -51,12 +51,35 @@ ROBOCZY = Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/danaco-przebieg")
 ODMIANY_SKROTOW = {
     "kc": "KC", "kpc": "KPC", "kk": "KK", "kpk": "KPK", "kpa": "KPA",
     "ksh": "KSH", "kro": "KRO", "kp": "KP", "kks": "KKS", "kkw": "KKW",
-    "kw": "KW", "kpw": "KPSW", "kpsw": "KPSW", "kscu": "UKSC",
+    "kw": "KW", "kpw": "KPSW", "kpsw": "KPSW",
+    # skroty legalisowe: w tabeli aktow ten sam akt nosi inny skrot, wiec
+    # odwzorowanie jest recznym ustaleniem po nazwie i publikatorze
+    "postadmu": "PPSA", "ppsa": "PPSA",
+    "ordpu": "OP", "op": "OP",
+    "prupad": "PrUpadł", "prupadl": "PrUpadł",
+    "vatu": "USTAWA-O-PODATKU-OD-TOWAROW-I-USLUG",
+    "pdofizu": "UPDOF", "pdopru": "UPDOP",
+    "przampubl": "PZP", "zampublu": "PZP", "pzp": "PZP",
     "kwu": "UKWH", "ukwh": "UKWH",
-    # ponizsze skroty legalisowe nie wystepuja w tabeli aktow pod ta postacia
-    "ordpu": None, "postadmu": None, "kh": None, "kz": None,
-    "prupad": None, "vatu": None, "pdofizu": None, "pdopru": None,
+    "kscu": "UKSC", "uksc": "UKSC", "ukscu": "UKSC",
+    "ugn": "UGN", "gospnieru": "UGN",
+    "konstytucjarp": "Konst. RP", "konstrp": "Konst. RP",
+    # aktow ponizej nie ma w tabeli aktow i nie da sie ich przypiac; wartosc
+    # None znaczy "rozpoznany skrot, akt poza wykazem", a nie "nie wiem co to"
+    "kh": None,      # Kodeks handlowy z 1934 r., uchylony w 2001 r.
+    "kz": None,      # Kodeks zobowiazan z 1933 r., uchylony w 1965 r.
+    "ekpcz": None,   # Europejska Konwencja Praw Czlowieka — umowa, nie ustawa
 }
+
+# Powolania opisowe, gdzie po numerze stoi nazwa aktu, a nie skrot. Bez tego
+# przepada 300 powolan Ordynacji podatkowej i 181 Konstytucji, ktore w tekscie
+# nigdy nie wystepuja jako skrot.
+WZORY_OPISOWE = [
+    (re.compile(r"art\.\s*(\d+[a-z]?)\s*(?:§\s*\d+[a-z]?\s*)?(?:ust\.\s*\d+\s*)?"
+                r"(?:pkt\.?\s*\d+\s*)?Ordynacji\s+podatkow", re.IGNORECASE), "OP"),
+    (re.compile(r"art\.\s*(\d+[a-z]?)\s*(?:ust\.\s*\d+\s*)?(?:pkt\.?\s*\d+\s*)?"
+                r"Konstytucji", re.IGNORECASE), "Konst. RP"),
+]
 
 WZOR_POWOLANIA = re.compile(
     r"art\.\s*(\d+[a-z]?)\s*(?:§\s*\d+[a-z]?\s*)?(?:ust\.\s*\d+\s*)?"
@@ -64,6 +87,64 @@ WZOR_POWOLANIA = re.compile(
     re.IGNORECASE,
 )
 WZOR_NUMERU = re.compile(r"art\.?\s*(\d+[a-z]?)", re.IGNORECASE)
+
+# Trzecia postac powolania: autor nie podaje skrotu, tylko nazwe aktu
+# ("art. 3 ustawy o ksiegach wieczystych i hipotece"). W liniach jest takich
+# powolan 1 650 i bez nich przepada cwierc zbioru.
+WZOR_NAZWOWY = re.compile(
+    r"art\.\s*(\d+[a-z]?)\s*(?:§\s*\d+[a-z]?\s*)?(?:ust\.\s*\d+\s*)?"
+    r"(?:pkt\.?\s*\d+\s*)?(?:lit\.\s*\w\)?\s*)?"
+    r"ustaw[yie]\s+(?:z dnia \d+ \w+ \d{4} ?r\.?\s*)?(o [^,.;:(]{5,90})",
+    re.IGNORECASE,
+)
+
+
+def klucz_nazwy(nazwa: str) -> str:
+    """Nazwa aktu sprowadzona do postaci porownywalnej.
+
+    W tabeli aktow ten sam akt wystepuje raz jako "Ustawa z dnia 6 lipca 1982 r.
+    o ksiegach wieczystych i hipotece", raz jako "Ustawa o ksiegach wieczystych
+    i hipotece". W tekscie linii autor pisze trzecia postac. Odcinamy wiec
+    formule datowana i nawias z publikatorem, zeby porownywac same nazwy.
+    """
+    n = " ".join((nazwa or "").lower().split())
+    n = re.sub(r"^ustawa z dnia \d+ \w+ \d{4} ?r\.?\s*", "", n)
+    n = re.sub(r"^ustawa\s+", "", n)
+    n = n.split(" (")[0]
+    return n.strip(" .-–")
+
+
+def powolania(tekst: str, akty: dict, aliasy: dict, nazwy: dict | None = None):
+    """Powolania przepisow w tekscie linii orzeczniczej.
+
+    Zwraca licznik par (skrot aktu, numer jednostki) oraz licznik skrotow,
+    ktore rozpoznalismy jako skrot aktu, ale ktorych aktu nie mamy w wykazie.
+    """
+    trafione: Counter = Counter()
+    poza_wykazem: Counter = Counter()
+    for numer, skrot_surowy in WZOR_POWOLANIA.findall(tekst):
+        klucz = skrot_surowy.lower().replace(".", "").strip()
+        if klucz in ODMIANY_SKROTOW:
+            skrot = ODMIANY_SKROTOW[klucz]
+            if skrot is None:
+                poza_wykazem[skrot_surowy.rstrip(".")] += 1
+                continue
+        else:
+            kandydat = skrot_surowy.rstrip(".")
+            skrot = aliasy.get(kandydat, kandydat if kandydat in akty else None)
+        if skrot:
+            trafione[(skrot, numer)] += 1
+    for wzor, skrot in WZORY_OPISOWE:
+        for numer in wzor.findall(tekst):
+            trafione[(skrot, numer)] += 1
+    if nazwy is not None:
+        for numer, nazwa in WZOR_NAZWOWY.findall(tekst):
+            skrot = nazwy.get(klucz_nazwy(nazwa))
+            if skrot:
+                trafione[(skrot, numer)] += 1
+            else:
+                poza_wykazem["ustawa " + klucz_nazwy(nazwa)[:60]] += 1
+    return trafione, poza_wykazem
 
 
 def czytaj_zst(sciezka: Path):
@@ -77,15 +158,25 @@ def czytaj_zst(sciezka: Path):
     proc.wait()
 
 
-def wczytaj_akty() -> tuple[dict, dict]:
-    akty = {}
+def wczytaj_akty() -> tuple[dict, dict, dict]:
+    akty, nazwy = {}, {}
     for d in czytaj_zst(AKTY / "akty.0001.jsonl.zst"):
         akty[d["skrot"]] = {"id": d["id"], "nazwa": d.get("nazwa"),
                             "dziedzina": d.get("dziedzina")}
+        klucz = klucz_nazwy(d.get("nazwa") or "")
+        if not klucz:
+            continue
+        # ta sama nazwa wraca kilka razy: raz jako akt pierwotny z publikatorem
+        # z 1982 r., raz jako reprezentant tekstu jednolitego. Powolanie w tekscie
+        # dotyczy stanu dzisiejszego, wiec bierzemy reprezentanta obowiazujacego
+        ocena = ((d.get("rola_tj") == "reprezentant tekstu jednolitego") * 2
+                 + (d.get("status") == "obowiązujący"))
+        if klucz not in nazwy or ocena > nazwy[klucz][1]:
+            nazwy[klucz] = (d["skrot"], ocena)
     aliasy = {}
     for d in czytaj_zst(AKTY / "akty_aliasy.0001.jsonl.zst"):
         aliasy[d["alias"]] = d["skrot"]
-    return akty, aliasy
+    return akty, aliasy, {k: v[0] for k, v in nazwy.items()}
 
 
 def wczytaj_jednostki(potrzebne: set[str]) -> dict:
@@ -220,24 +311,12 @@ def dopasuj_orzeczenie(kur, lex_nr, sygnatura):
         f"w zbiorze 3 181 383 orzeczen")
 
 
-def przypnij_linie(akty, aliasy, jednostki, wyjscie, licznik, kur):
+def przypnij_linie(akty, aliasy, nazwy, jednostki, wyjscie, licznik, kur):
     powiazania = indeks_powiazan()
     stat_pow = Counter()
     for d in czytaj_zst(PISM / "linie.0001.jsonl.zst"):
         tekst = (d.get("tytul") or "") + "\n" + (d.get("tresc") or "")
-        znalezione, nieznane = {}, Counter()
-        for numer, skrot_surowy in WZOR_POWOLANIA.findall(tekst):
-            klucz = skrot_surowy.lower().replace(".", "").strip()
-            skrot = ODMIANY_SKROTOW.get(klucz)
-            if skrot is None:
-                kandydat = skrot_surowy.rstrip(".")
-                skrot = aliasy.get(kandydat, kandydat if kandydat in akty else None)
-            if not skrot:
-                if klucz in ODMIANY_SKROTOW:
-                    nieznane[skrot_surowy.rstrip(".")] += 1
-                continue
-            znalezione.setdefault((skrot, numer), 0)
-            znalezione[(skrot, numer)] += 1
+        znalezione, nieznane = powolania(tekst, akty, aliasy, nazwy)
 
         przepisy = []
         nietrafione = []
@@ -331,8 +410,8 @@ def przypnij_linie(akty, aliasy, jednostki, wyjscie, licznik, kur):
 
 def main() -> None:
     NAPRAWA.mkdir(parents=True, exist_ok=True)
-    akty, aliasy = wczytaj_akty()
-    print(f"aktow {len(akty)}, aliasow {len(aliasy)}", flush=True)
+    akty, aliasy, nazwy = wczytaj_akty()
+    print(f"aktow {len(akty)}, aliasow {len(aliasy)}, nazw {len(nazwy)}", flush=True)
 
     # zbior aktow, ktore w ogole moga byc potrzebne: skroty komentarzy plus
     # skroty rozpoznane w powolaniach linii
@@ -342,14 +421,9 @@ def main() -> None:
         potrzebne.add(aliasy.get(s, s))
     for d in czytaj_zst(PISM / "linie.0001.jsonl.zst"):
         tekst = (d.get("tytul") or "") + "\n" + (d.get("tresc") or "")
-        for _, skrot_surowy in WZOR_POWOLANIA.findall(tekst):
-            klucz = skrot_surowy.lower().replace(".", "").strip()
-            s = ODMIANY_SKROTOW.get(klucz)
-            if s is None:
-                kandydat = skrot_surowy.rstrip(".")
-                s = aliasy.get(kandydat, kandydat if kandydat in akty else None)
-            if s:
-                potrzebne.add(s)
+        trafione, _ = powolania(tekst, akty, aliasy, nazwy)
+        for skrot, _numer in trafione:
+            potrzebne.add(skrot)
     potrzebne.discard(None)
     print(f"aktow do zaindeksowania: {len(potrzebne)}", flush=True)
 
@@ -363,7 +437,7 @@ def main() -> None:
     licznik = Counter()
     with open(NAPRAWA / "pismiennictwo.jsonl", "w", encoding="utf-8") as w:
         przypnij_komentarze(akty, aliasy, jednostki, w, licznik)
-        stat_pow = przypnij_linie(akty, aliasy, jednostki, w, licznik, kur)
+        stat_pow = przypnij_linie(akty, aliasy, nazwy, jednostki, w, licznik, kur)
 
     wynik = {"komentarze": {}, "linie": {}, "powiazania_linia_orzeczenie": dict(stat_pow)}
     for (rodzaj, status), ile in licznik.items():

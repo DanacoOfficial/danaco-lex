@@ -222,7 +222,9 @@ def normalizuj_eli(wartosc):
     m = _RE_ELI.match(s)
     if m:
         return f"{m.group(1)}/{int(m.group(2))}/{int(m.group(3))}"
-    m = re.match(r"^(DU|MP)(\d{4})\.(\d+)$", s)
+    # Postacie zastępcze identyfikatora spotykane w nazwach plików wyciągu:
+    # „DU2026.100" w segregacji po roczniku i „DU_1918_17" w plikach jednostek.
+    m = re.match(r"^(DU|MP)[_.]?(\d{4})[_.](\d+)$", s)
     if m:
         return f"{m.group(1)}/{int(m.group(2))}/{int(m.group(3))}"
     return eli_z_adresu(s)
