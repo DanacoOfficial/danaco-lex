@@ -1,0 +1,40 @@
+# Materiał źródłowy — 64 GB, 2,3 mln plików. Nigdy do repozytorium.
+/zrodla/
+
+# Lustra repozytoriów przeniesione z danaco-data — postać bare, nie treść projektu.
+/lustra-git/
+
+# Wytwory: pliki baz, indeksy, wektory, bufory pobierania.
+/bazy/**/*.db
+/bazy/**/*.db-shm
+/bazy/**/*.db-wal
+/bazy/**/*.sql
+/bazy/**/*.sql.zst
+/bazy/**/*.npz
+/bazy/**/*.faiss
+/bazy/**/*.parquet
+/pobrane/
+/tmp/
+
+# Sekrety — do ~/.sekrety, nigdy do projektu.
+*.env
+.env
+*.pem
+*.key
+id_ed25519*
+*-api.conf
+
+# Środowiska i bufory języków.
+.venv/
+__pycache__/
+*.py[cod]
+node_modules/
+/target/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Dzienniki i blokady.
+*.log
+*.lock
+*.pid
