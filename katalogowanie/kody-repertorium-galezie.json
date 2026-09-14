@@ -1,0 +1,57 @@
+{
+  "opis": "Odwzorowanie kodu repertorium z sygnatury na galaz prawa. Kod nadaje sad przy wpisie sprawy, wiec jest zrodlem urzedowym, nie nasza interpretacja. Klucz to kod wydobyty z sygnatury; przy kodach sadow administracyjnych czlon po ukosniku oznacza miasto siedziby i nie wplywa na galaz.",
+  "wersja": "1.0.0",
+  "data": "2026-09-14",
+  "galezie": {
+    "administracyjne": {
+      "kody": ["SA", "SAB", "OSK", "OZ", "OW", "II SA", "SO"],
+      "przedrostki": ["SA/", "SAB/", "SAn/"],
+      "uwaga": "Czlon po ukosniku to miasto: Wa Warszawa, Gl Gliwice, Kr Krakow, Wr Wroclaw, Po Poznan, Gd Gdansk, Ld i Łd Lodz, Lu Lublin, Sz Szczecin, Bd Bydgoszcz, Rz Rzeszow, Bk Bialystok, Ol Olsztyn, Go Gorzow, Ke Kielce, Op Opole."
+    },
+    "finansowe-podatkowe": {
+      "kody": ["FSK", "FZ", "FPS", "FW", "FSW"],
+      "przedrostki": []
+    },
+    "cywilne": {
+      "kody": ["C", "Ca", "Cz", "CZ", "CO", "Co", "CSK", "CSKP", "CZP", "CNP", "CK", "ACa", "ACz", "Ns", "Nc", "Nsm", "CPS", "CO", "CBP"],
+      "przedrostki": []
+    },
+    "rodzinne": {
+      "kody": ["RC", "RNs", "RCa", "RCo", "Nsm", "Opm", "Now", "Nkd"],
+      "przedrostki": []
+    },
+    "karne": {
+      "kody": ["K", "Ka", "KK", "KO", "KZP", "AKa", "AKz", "W", "Ko", "Kow", "Kzw", "KZS", "Kp", "Kop", "KSK", "WK", "WA", "WZ"],
+      "przedrostki": []
+    },
+    "pracy-ubezpieczen": {
+      "kody": ["P", "Pa", "PK", "PZP", "U", "Ua", "UK", "USK", "AUa", "AUz", "Uz", "PO", "PP"],
+      "przedrostki": []
+    },
+    "gospodarcze": {
+      "kody": ["GC", "Ga", "Gz", "GZ", "GSK", "GW", "GSP", "KIO", "GNc", "GCo", "Gzd", "Ns-Rej"],
+      "przedrostki": ["KIO/"]
+    },
+    "konstytucyjne": {
+      "kody": ["Ts", "SK", "Kpt", "Kd", "Uw", "Pp"],
+      "przedrostki": [],
+      "uwaga": "Kody TK sa wieloznaczne wobec kodow sadow powszechnych: K i P w Trybunale znacza co innego niz w sadzie rejonowym. Rozstrzyga organ, nie sam kod."
+    },
+    "zawodowe-dyscyplinarne": {
+      "kody": ["SNO", "D", "DI", "ASD", "WD"],
+      "przedrostki": []
+    },
+    "miedzynarodowe-europejskie": {
+      "kody": [],
+      "przedrostki": ["C-", "T-", "F-"],
+      "uwaga": "Sygnatury TSUE: C- sprawy Trybunalu, T- sprawy Sadu, F- dawny Sad do spraw Sluzby Publicznej."
+    }
+  },
+  "poza-orzecznictwem": {
+    "interpretacje-podatkowe": {
+      "kody": [],
+      "przedrostki": ["IPPB", "IBPP", "ILPB", "IPPP", "ILPP", "IPPP", "ITPB", "IPTP", "IBPB", "ILPP", "IPTB", "0111-KDIB", "0112-KDIL", "0113-KDIPT", "0114-KDIP", "0115-KDIT"],
+      "uwaga": "Interpretacje indywidualne Dyrektora Krajowej Informacji Skarbowej i dawnych izb skarbowych. Nie sa orzeczeniami sadowymi i w nowej bazie stanowia osobny zbior."
+    }
+  }
+}
