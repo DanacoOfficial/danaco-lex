@@ -16,7 +16,7 @@ import subprocess
 import sys
 import time
 
-BAZA = "/danaco/projekty/danaco-lex/zrodla/baza-lex/lex.db"
+BAZA = "/danaco/projekty/danaco-lex/stara-baza/baza-lex-migawka-20260914/lex.db"
 CEL = "/danaco/projekty/danaco-lex/zrodla/wyciag"
 ILE_NA_CZESC = 200_000
 

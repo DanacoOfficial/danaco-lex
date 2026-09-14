@@ -20,7 +20,7 @@ import sqlite3
 import subprocess
 import sys
 
-BAZA = "/danaco/projekty/danaco-lex/zrodla/baza-lex/lex.db"
+BAZA = "/danaco/projekty/danaco-lex/stara-baza/baza-lex-migawka-20260914/lex.db"
 MAPA = "/danaco/projekty/danaco-lex/katalogowanie/kody-repertorium-galezie.json"
 CEL = "/danaco/projekty/danaco-lex/zrodla/wyciag"
 

@@ -1,5 +1,8 @@
-# Materiał źródłowy — 64 GB, 2,3 mln plików. Nigdy do repozytorium.
+# Materiał źródłowy. Nigdy do repozytorium.
 /zrodla/
+
+# Migawka bazy zastanej i paczki przenosin — materiał odniesienia, odłożony na bok.
+/stara-baza/
 
 # Wytwory: pliki baz, indeksy, wektory, bufory pobierania.
 /bazy/**/*.db
