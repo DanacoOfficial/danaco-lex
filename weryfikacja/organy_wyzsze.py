@@ -329,3 +329,47 @@ def organ_z_numeru_wydzialu(kod, sygnatura_norm):
     if not kod or kod.upper() not in KODY_TK_LUB_POWSZECHNE or not sygnatura_norm:
         return None
     return "powszechny" if WZORZEC_WYDZIALU.match(sygnatura_norm) else "TK"
+
+
+def rozstrzygnij_organ(z_kodu, z_pola, z_tresci):
+    """Zwraca (organ, podstawa, czy_zgodne) z trzech torów rozpoznania.
+
+    Tory nie są równorzędne w dokładności: kod repertorium sądu powszechnego mówi tylko
+    „jakiś sąd powszechny", a treść mówi wprost „Sąd Okręgowy w Piotrkowie". Zgodą jest
+    więc nie tylko identyczność, ale i zawieranie się w rodzinie, a wynikiem najwęższe
+    z rozpoznań.
+
+    Przy sprzeczności decyduje większość, a nie sam dokument. Powód jest konkretny:
+    „III ARN 49/88" ma kod wyłączny Sądu Najwyższego i pole `sad` wskazujące ten sąd,
+    a pierwsza nazwa sądu w treści to Naczelny Sąd Administracyjny — ale pada w tezie
+    cytującej ustawę o NSA, nie w komparycji. Sam prymat treści przypisałby 342 takie
+    orzeczenia Sądu Najwyższego niewłaściwemu organowi.
+
+    Przy remisie pierwszeństwo ma treść, bo komparycja pochodzi z dokumentu, a kod
+    i pole `sad` z indeksu dostawcy. Każda sprzeczność, niezależnie od rozstrzygnięcia,
+    zostaje odnotowana jako spór — Operator ma ją zobaczyć, nie odgadnąć.
+    """
+    glosy = [g for g in (z_kodu, z_pola, z_tresci) if g]
+    if not glosy:
+        return None, "brak-przeslanek", False
+
+    sprzecznosc = any(not w_tej_samej_rodzinie(a, b)
+                      for i, a in enumerate(glosy) for b in glosy[i + 1:])
+    if not sprzecznosc:
+        wynik = glosy[0]
+        for g in glosy[1:]:
+            wynik = uszczegolow(wynik, g)
+        return wynik, {1: "jeden-tor", 2: "dwa-tory", 3: "trzy-tory"}[len(glosy)], True
+
+    liczba = {}
+    for g in glosy:
+        liczba[g] = liczba.get(g, 0) + 1
+    najwyzsza = max(liczba.values())
+    przewazajace = [g for g, n in liczba.items() if n == najwyzsza]
+    if len(przewazajace) == 1:
+        return przewazajace[0], "wiekszosc-torow", False
+    if z_tresci in przewazajace:
+        return z_tresci, "tresc-wbrew-metryce", False
+    if z_kodu in przewazajace:
+        return z_kodu, "kod-wbrew-polu", False
+    return przewazajace[0], "pole-sad", False

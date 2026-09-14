@@ -99,7 +99,7 @@ def main():
         "także wtedy, gdy sprawa zakończyła się bez orzeczenia podlegającego publikacji.",
         "Liczby części wspólnej z kanałami TSUE i SN odnoszą się do stanu katalogów "
         "z chwili zapisanej w polu `znacznik_odczytu`; oba pobierania trwają.",
-        "Rozbiór kategorii „inny" wskazuje właściwy organ, ale pozycji sądów powszechnych "
+        "Rozbiór kategorii inny wskazuje właściwy organ, ale pozycji sądów powszechnych "
         "nie przenosi — należą do gałęzi sądów powszechnych i decyzję podejmuje Operator.",
     ]
     with open(METRYKA, "w", encoding="utf-8") as f:
