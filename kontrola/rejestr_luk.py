@@ -125,9 +125,20 @@ POZYCJE = [
         "orzeczenie-bez-tresci",
         "tresc-orzeczen",
         KRYTYCZNA,
-        "Orzeczenia bez treści — korpus opiera się wyłącznie na tezach",
+        "Orzeczenia bez treści w bazie — wyszukiwarka nie sięga do uzasadnienia",
         "select count(*) from orzecznictwo.orzeczenie where coalesce(znakow_tresci, 0) = 0",
-        None,
+        0,
+    ),
+    (
+        "orzeczenie-bez-tresci-z-kluczem",
+        "tresc-orzeczen",
+        KRYTYCZNA,
+        "Orzeczenia bez treści, które mają sygnaturę i datę — dopasowalne do plików "
+        "źródłowych (pomiar: kontrola/pokrycie_tresci_orzeczen.py)",
+        """select count(*) from orzecznictwo.orzeczenie
+           where coalesce(znakow_tresci, 0) = 0
+             and sygnatura_norm is not null and data_orzeczenia is not null""",
+        0,
     ),
     (
         "orzeczenie-tresc-do-pobrania",
@@ -199,6 +210,30 @@ POZYCJE = [
         """select count(*) from pismiennictwo.norma_tezy_jednostka
            where jednostka_id is null""",
         None,
+    ),
+    (
+        "teza-bez-wektora",
+        "wektory",
+        KRYTYCZNA,
+        "Tezy poza wyszukiwaniem po znaczeniu — kolekcji `lex_tezy` nie ma",
+        "select count(*) from pismiennictwo.teza",
+        0,
+    ),
+    (
+        "orzeczenie-bez-wektora",
+        "wektory",
+        KRYTYCZNA,
+        "Orzeczenia poza wyszukiwaniem po znaczeniu — kolekcji `lex_orzeczenia` nie ma",
+        "select count(*) from orzecznictwo.orzeczenie",
+        0,
+    ),
+    (
+        "jednostka-bez-wektora",
+        "wektory",
+        WYSOKA,
+        "Jednostki bez wektora — kolekcja `lex_przepisy` ma 90 043 punkty",
+        "select count(*) - 90043 from akty.jednostka",
+        0,
     ),
     (
         "kolekcja-testowa-qdrant",

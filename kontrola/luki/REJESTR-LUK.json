@@ -1,5 +1,5 @@
 {
- "pomiar": "2026-09-15T15:01:05+00:00",
+ "pomiar": "2026-09-15T15:13:37+00:00",
  "dsn": "host=127.0.0.1 port=5432 dbname=lex user=lex_budowa",
  "pozycje": [
   {
@@ -61,7 +61,7 @@
    "obszar": "tresc-aktow",
    "waga": "wysoka",
    "opis": "Poziom ustępu nieobecny w hierarchii jednostek",
-   "zmierzone": 0,
+   "zmierzone": 106578,
    "granica": null,
    "stan": "w-toku"
   },
@@ -78,10 +78,19 @@
    "klucz": "orzeczenie-bez-tresci",
    "obszar": "tresc-orzeczen",
    "waga": "krytyczna",
-   "opis": "Orzeczenia bez treści — korpus opiera się wyłącznie na tezach",
+   "opis": "Orzeczenia bez treści w bazie — wyszukiwarka nie sięga do uzasadnienia",
    "zmierzone": 2871304,
-   "granica": null,
-   "stan": "w-toku"
+   "granica": 0,
+   "stan": "otwarte"
+  },
+  {
+   "klucz": "orzeczenie-bez-tresci-z-kluczem",
+   "obszar": "tresc-orzeczen",
+   "waga": "krytyczna",
+   "opis": "Orzeczenia bez treści, które mają sygnaturę i datę — dopasowalne do plików źródłowych (pomiar: kontrola/pokrycie_tresci_orzeczen.py)",
+   "zmierzone": 2855295,
+   "granica": 0,
+   "stan": "otwarte"
   },
   {
    "klucz": "orzeczenie-tresc-do-pobrania",
@@ -154,6 +163,33 @@
    "zmierzone": 0,
    "granica": null,
    "stan": "w-toku"
+  },
+  {
+   "klucz": "teza-bez-wektora",
+   "obszar": "wektory",
+   "waga": "krytyczna",
+   "opis": "Tezy poza wyszukiwaniem po znaczeniu — kolekcji `lex_tezy` nie ma",
+   "zmierzone": 908464,
+   "granica": 0,
+   "stan": "otwarte"
+  },
+  {
+   "klucz": "orzeczenie-bez-wektora",
+   "obszar": "wektory",
+   "waga": "krytyczna",
+   "opis": "Orzeczenia poza wyszukiwaniem po znaczeniu — kolekcji `lex_orzeczenia` nie ma",
+   "zmierzone": 2871304,
+   "granica": 0,
+   "stan": "otwarte"
+  },
+  {
+   "klucz": "jednostka-bez-wektora",
+   "obszar": "wektory",
+   "waga": "wysoka",
+   "opis": "Jednostki bez wektora — kolekcja `lex_przepisy` ma 90 043 punkty",
+   "zmierzone": 550278,
+   "granica": 0,
+   "stan": "otwarte"
   },
   {
    "klucz": "kolekcja-testowa-qdrant",

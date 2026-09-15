@@ -86,7 +86,47 @@ def etykieta_jednostki(x: dict) -> str:
     if len(nazwa) > 120:
         nazwa = nazwa[:120].rsplit(" ", 1)[0]
     tytul = " ".join((x.get("tytul") or "").split())[:150]
-    return " · ".join(c for c in (f"{przedrostek} {x['numer_kanon']}", nazwa, tytul) if c)
+    return " · ".join(c for c in (f"{przedrostek} {adres_jednostki(x['numer_kanon'])}",
+                                  nazwa, tytul) if c)
+
+
+def adres_jednostki(numer_kanon: str) -> str:
+    """Numer kanoniczny → adres, jak pisze go prawnik.
+
+    Podjednostki niosą numer złożony (`59_ust4`, `6_ust1_pkt2`), bo tak wygląda
+    klucz w składzie. W etykiecie ma stać „59 ust. 4", a nie klucz bazy.
+    """
+    czlony = (numer_kanon or "").split("_")
+    wynik = czlony[:1]
+    for czlon in czlony[1:]:
+        for przyrostek in ("ust", "pkt", "lit"):
+            if czlon.startswith(przyrostek):
+                wynik.append(f"{przyrostek}. {czlon[len(przyrostek):]}")
+                break
+        else:
+            wynik.append(czlon)
+    return " ".join(wynik)
+
+
+def _numery_adresu(r) -> list[str]:
+    """Numery kanoniczne adresu od najgłębszego do artykułu.
+
+    „art. 6 ust. 2 pkt 3" → `['6_ust2_pkt3', '6_ust2', '6']`. Kolejność jest
+    kolejnością szczegółowości; pierwszy obecny w składzie rozstrzyga.
+    """
+    podstawa = r.jednostka
+    if not podstawa:
+        return []
+    kolejne = []
+    if r.ustep and r.punkt:
+        kolejne.append(f"{podstawa}_ust{r.ustep}_pkt{r.punkt}")
+    if r.ustep:
+        kolejne.append(f"{podstawa}_ust{r.ustep}")
+    if r.punkt:
+        # Punkt bywa podpięty wprost pod artykuł, gdy ustępów w nim nie ma.
+        kolejne.append(f"{podstawa}_pkt{r.punkt}")
+    kolejne.append(podstawa)
+    return kolejne
 
 
 @dataclass
@@ -220,6 +260,11 @@ class TorDoslowny:
                     # ELI jest tożsamością; skrót już nie filtruje, bo akt
                     # wskazany poprawką v3 skrótu w kolumnie `skrot` nie nosi.
                     eli, skrot = rozwiazany.eli, None
+            # Adres bywa głębszy niż artykuł: „art. 6 ust. 2 pkt 3". Pytamy o
+            # wszystkie stopnie naraz, od najgłębszego, i zwracamy ten
+            # najgłębszy, który w składzie jest — artykuł zostaje odpowiedzią
+            # zapasową, a nie odpowiedzią pierwszą.
+            numery = _numery_adresu(r)
             wiersze = pg.pytaj(
                 f"""SELECT j.id, j.nr, j.numer_kanon, j.tytul, j.poziom, a.eli, a.skrot,
                            a.tytul AS tytul_aktu, a.typ AS typ_aktu
@@ -227,9 +272,10 @@ class TorDoslowny:
                     JOIN {w('akty')}.akt a ON a.id = j.akt_id
                     WHERE (%(eli)s::text IS NULL OR a.eli = %(eli)s)
                       AND (%(skrot)s::text IS NULL OR a.skrot = %(skrot)s)
-                      AND j.numer_kanon = %(numer)s
+                      AND j.numer_kanon = ANY(%(numery)s)
+                    ORDER BY array_position(%(numery)s::text[], j.numer_kanon)
                     LIMIT %(ile)s""",
-                {"eli": eli, "skrot": skrot, "numer": r.jednostka, "ile": ile},
+                {"eli": eli, "skrot": skrot, "numery": numery, "ile": ile},
             )
             return [
                 Trafienie(x["id"], etykieta_jednostki(x),

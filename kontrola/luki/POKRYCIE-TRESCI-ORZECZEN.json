@@ -1,0 +1,33 @@
+{
+ "pomiar": "2026-09-15T15:13:04+0000",
+ "orzeczen_bez_tresci_z_kluczem": 2555612,
+ "tory": {
+  "standardyprawa-z-bazy": {
+   "plikow_czytanych": 4000,
+   "z_trescia": 4000,
+   "dopasowanych_do_bazy": 3981,
+   "pelny": false
+  },
+  "bez-pliku-zrodlowego": {
+   "plikow_czytanych": 4000,
+   "z_trescia": 4000,
+   "dopasowanych_do_bazy": 423,
+   "pelny": false
+  },
+  "standardyprawa": {
+   "plikow_czytanych": 8,
+   "wierszy": 4000,
+   "z_trescia": 4000,
+   "dopasowanych_do_bazy": 3747,
+   "pelny": false
+  },
+  "portal-ms-tresc": {
+   "plikow_czytanych": 8,
+   "wierszy": 8925,
+   "z_trescia": 8757,
+   "dopasowanych_do_bazy": 7179,
+   "pelny": false
+  }
+ },
+ "sekund": 4.3
+}

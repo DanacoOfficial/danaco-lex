@@ -244,18 +244,22 @@ class Slownik:
                 return
             po_skrocie: dict[str, str] = {}       # skrót kodowy → ELI
             nazwy: list[tuple[str, str]] = []     # nazwa potoczna → skrót kodowy
+            bez_skrotu: list[tuple[str, str]] = []  # nazwa potoczna → ELI, akt bez skrótu
             zrodla: dict[str, int] = {}
 
             if wspolne.tryb() == "postgresql":
                 w = wspolne.schemat
                 for x in wspolne.postgres().pytaj(
                     f"SELECT skrot, eli, nazwa_potoczna, w_mocy FROM {w('akty')}.akt "
-                    f"WHERE skrot IS NOT NULL"
+                    f"WHERE skrot IS NOT NULL OR nazwa_potoczna IS NOT NULL"
                 ):
-                    po_skrocie[x["skrot"]] = x["eli"]
                     self._w_mocy[x["eli"]] = bool(x["w_mocy"])
-                    if x["nazwa_potoczna"]:
-                        nazwy.append((x["nazwa_potoczna"], x["skrot"]))
+                    if x["skrot"]:
+                        po_skrocie[x["skrot"]] = x["eli"]
+                        if x["nazwa_potoczna"]:
+                            nazwy.append((x["nazwa_potoczna"], x["skrot"]))
+                    elif x["nazwa_potoczna"]:
+                        bez_skrotu.append((x["nazwa_potoczna"], x["eli"]))
                 zrodla["akty.akt"] = len(po_skrocie)
 
             # Wykaz skrócony dokłada aliasy i wersalikowe postaci pełnych nazw.
@@ -302,6 +306,33 @@ class Slownik:
                     z_nazw += 1
             zrodla["nazwa-potoczna"] = z_nazw
 
+            # Skrót nosi 995 aktów ze 155 039. Pozostałe prawnik powołuje nazwą
+            # („ustawa o świadczeniach rodzinnych"), a tor dosłowny ich nie znał:
+            # w aktach w mocy bez skrótu leży 343 647 jednostek. Nazwa potoczna
+            # aktu bez skrótu wchodzi więc do słownika, ale na najniższym
+            # pierwszeństwie i tylko wtedy, gdy wskazuje jeden akt — spór
+            # rozstrzyga moc obowiązująca, a spór nierozstrzygnięty odpada.
+            kandydaci: dict[str, set[str]] = {}
+            for nazwa, eli in bez_skrotu:
+                k = klucz(nazwa)
+                if k and k not in self._po_kluczu:
+                    kandydaci.setdefault(k, set()).add(eli)
+            z_nazw_bez_skrotu = 0
+            for k, elie in kandydaci.items():
+                if len(elie) > 1:
+                    elie = {e for e in elie if self._w_mocy.get(e)}
+                if len(elie) != 1:
+                    continue
+                self._po_kluczu[k] = (next(iter(elie)), None)
+                z_nazw_bez_skrotu += 1
+            zrodla["nazwa-bez-skrotu"] = z_nazw_bez_skrotu
+
+            frazy_bez_skrotu = [
+                (nazwa, (eli, None)) for nazwa, eli in bez_skrotu
+                if klucz(nazwa) in self._po_kluczu
+                and self._po_kluczu[klucz(nazwa)][0] == eli
+            ]
+
             # Indeks rdzeniowy powstaje z gotowego `_po_kluczu`, więc dziedziczy
             # jego pierwszeństwo źródeł. Klucz rdzeniowy wskazujący na dwa różne
             # akty jest odrzucany: lepiej nie rozwiązać, niż rozwiązać na chybił
@@ -315,6 +346,7 @@ class Slownik:
                 for nazwa, kod in nazwy
                 if kod in po_skrocie
             ]
+            frazy += frazy_bez_skrotu
             for fraza, wpis in frazy:
                 for r in warianty(fraza)[1:]:
                     if r in self._po_kluczu or r in sporne:
