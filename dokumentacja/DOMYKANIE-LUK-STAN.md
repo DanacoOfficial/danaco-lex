@@ -79,7 +79,17 @@ uprzątnięcia: agent ae43792cc → dokumentacja/MANIFEST-BAZY.md.
 - `buduj_baze.py --policz`: 6/6 komponentów zgodnych z manifestem (po doprecyzowaniu komponentu 2:
   982 284 jednostek; oś czasu 195 948 wierszy jako część).
 - Paczka korekcyjna dla 1 229 tez z błędem gałęzi: 2 paczki gotowe w
-  `katalogowanie/autotezy/paczka-korekcyjna-galezi/paczki/` — uruchomienie wymaga uchylenia decyzji 33.
+  `katalogowanie/autotezy/paczka-korekcyjna-galezi/paczki/`. **Decyzja 35 (15.09): NIE regenerować** —
+  brak godziny na pod. Tezy zostają w komplecie z flagą `blad-galezi:*` + `do_ponownej_ekstrakcji`
+  naniesioną na rekordy `komplet-autotez.jsonl` (kopia `.przed-flaga-galezi`). Nie odrzucone.
+  **Rozwiązanie w budowie:** `buduj_baze.py` — reguła: rekord z `do_ponownej_ekstrakcji` NIE wchodzi do
+  publikacji (orzeczenie zostaje, teza wstrzymana); widok liczy publikowane 45 738 / wstrzymane 1 229.
+  Komplet skopiowany do `zrodla/wyciag/naprawa/autotezy-komplet-20260915.jsonl` (część komponentu 4).
+- **33 840 tez odrzuconych przez bramkę cytatu PRZYWRÓCONE** do `tezy-zebrane.jsonl` (reguła 30: kontrole
+  tylko oznaczają; bramka zdjęta b970389) z flagą `bramka-cytatu:nie-przeszla`, pewność niska. Tezy razem:
+  **1 107 478**. Kopia `.przed-przywroceniem-bramki`. `--policz` 6/6.
+- Interpretacje (Eureka 130 749, podatkowe): poza 6 komponentami decyzją Operatora — zostają w `zrodla/`
+  jako źródło, nie wchodzą do budowy (reguła w `buduj_baze.py`).
 
 ## Zasady utrzymane
 - Blokady IP (TK, Eureka) NIE obchodzone z innych serwerów — pętle czekające.

@@ -69,3 +69,7 @@ node_modules/
 /katalogowanie/korekty-dat-proweniencja/**/*.json
 /katalogowanie/ocr-akty/**/wyniki.tsv
 *.pkl
+
+# Kopie zapasowe hardlink przed poprawkami (dane, nie kod).
+/katalogowanie/autotezy/komplet-do-odbioru/*.jsonl.*
+*.przed-*

@@ -109,23 +109,58 @@ def sprawdz_istnienie(manifest: dict) -> dict[int, list[Path]]:
     return pliki
 
 
+AUTOTEZY_PODY = "zrodla/wyciag/naprawa/autotezy-komplet-20260915.jsonl"
+ID_TEZ = 4
+
+# Reguły budowy — poprawiane w budowie, nie w źródłach (decyzje Operatora 30, 34, 35; kontrole S3–S5).
+REGULY_BUDOWY = [
+    "tezy: tezy z flagą bramka-cytatu:nie-przeszla ZOSTAJĄ (reguła 30 — kontrole tylko oznaczają), pewność niska",
+    "autotezy z podów: rekord z do_ponownej_ekstrakcji=true (błąd gałęzi k.k./k.c., decyzja 35) "
+    "NIE wchodzi do publikacji — orzeczenie zostaje, teza wstrzymana do regeneracji",
+    "S3: klucze obce w powiązaniach i grafie to stare id → złączać przez zrodla/wyciag/mapa-id-danaco.tsv",
+    "S5: klauzula_orzeczenia błędne w 100 % → wykluczone z budowy",
+    "S4: eli-T zawiera 1 121 orzeczeń TK i 380 plików starej konwencji → filtr przy komponencie aktów",
+    "interpretacje Eureka i interpretacje-podatkowe: poza 6 komponentami — nie wchodzą do wykazu orzeczeń",
+]
+
+
+def wstrzymane_autotezy() -> dict:
+    """Liczy autotezy z podów i te wstrzymane (do_ponownej_ekstrakcji) — bez wczytywania całości do pamięci."""
+    p = KORZEN / AUTOTEZY_PODY
+    if not p.exists():
+        return {"plik": AUTOTEZY_PODY, "brak_pliku": True}
+    razem = wstrzymane = 0
+    with p.open(encoding="utf-8") as f:
+        for linia in f:
+            if not linia.strip():
+                continue
+            razem += 1
+            if json.loads(linia).get("do_ponownej_ekstrakcji") is True:
+                wstrzymane += 1
+    return {"plik": AUTOTEZY_PODY, "rekordow": razem, "wstrzymane_do_ponownej_ekstrakcji": wstrzymane,
+            "publikowane": razem - wstrzymane}
+
+
 def zbuduj_widok(manifest: dict) -> dict:
-    komponenty = [
-        {
+    komponenty = []
+    for skl in manifest["komponenty"]:
+        wpis = {
             "id": skl["id"],
             "nazwa": skl["nazwa"],
             "kanoniczny_plik": skl["kanoniczny_plik"],
             "rekordow_manifest": skl["liczba_rekordow"],
             "stan": skl["stan"],
         }
-        for skl in manifest["komponenty"]
-    ]
+        if skl["id"] == ID_TEZ:
+            wpis["autotezy_pody"] = wstrzymane_autotezy()
+        komponenty.append(wpis)
     return {
         "widok": "Danaco LEX — kanoniczny widok źródeł",
         "uwaga": "Nie jest to baza wyszukiwawcza — brak indeksacji i wektorów.",
         "zrodlo_liczb": "manifest",
         "komponentow": len(komponenty),
         "komponenty": komponenty,
+        "reguly_budowy": REGULY_BUDOWY,
     }
 
 
