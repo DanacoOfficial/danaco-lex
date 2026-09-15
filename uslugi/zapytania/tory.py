@@ -367,6 +367,13 @@ class TorPelnotekstowy:
     # artykuł-worek (słowniczek, delegacja z dwudziestoma punktami) albo cały akt
     # nowelizujący w jednym „art. 1" — trafia każde słowo, a o niczym nie mówi.
     MAKS_ZNAKOW = 10000
+    # Ten sam próg liczony na rozmiarze składowanym (po kompresji TOAST, ~2:1
+    # dla polskiego tekstu) — da się go sprawdzić bez rozpakowania tekstu.
+    MAKS_BAJTOW = 6000
+    # Ilu najlepszych kandydatów po samym rankingu przechodzi do złączenia z aktem.
+    # Premie aktu (skrót ×2, w mocy ×1,5) mnożą najwyżej ×3, więc jednostka spoza
+    # pięciuset najlepszych surowych nie wchodzi do pierwszej dziesiątki.
+    TOP_RANKINGU = 500
     # Słowo, którego wszystkie formy mają mniej liter, nie wybiera kandydatów:
     # „o", „po", „bez" pasują do setek tysięcy brzmień i zamieniały skan indeksu
     # w skan całej tabeli (1,5 s na zapytanie).
@@ -442,15 +449,28 @@ class TorPelnotekstowy:
             f"""WITH zap AS (
                    SELECT %(kand)s::tsquery AS kand, %(wszystkie)s::tsquery AS wszystkie
                  ),
-                 kandydaci AS (
-                   SELECT b.jednostka_id,
+                 -- Etap 1, tani: indeks częściowy nad brzmieniami obowiązującymi,
+                 -- ranking na samym tsvector, rozmiar tekstu z nagłówka TOAST
+                 -- (`pg_column_size` nie rozpakowuje tekstu, `length` tak — to było
+                 -- 800 ms z 880). Zostaje TOP_RANKINGU najlepszych.
+                 ranking AS (
+                   SELECT b.id, b.jednostka_id,
                           ts_rank_cd(b.tsv, zap.kand, 2|32)
                             * CASE WHEN b.tsv @@ zap.wszystkie THEN 4 ELSE 1 END AS miara
                      FROM {w('akty')}.brzmienie b CROSS JOIN zap
                     WHERE b.tsv @@ zap.kand
                       AND upper_inf(b.obowiazuje)
-                      AND length(b.tekst) < %(maks)s
-                      AND b.tekst !~* '^[[:space:]]*(art[.]|§)[[:space:]]*[^[:space:]]+[[:space:]]*[(](uchylony|pominięty)[)]'
+                      AND pg_column_size(b.tekst) < %(maks_bajtow)s
+                    ORDER BY miara DESC
+                    LIMIT %(top)s
+                 ),
+                 -- Etap 2, drogi, już tylko na kilkuset wierszach: odsiew jednostek
+                 -- „(uchylony)" / „(pominięty)" po początku tekstu.
+                 kandydaci AS (
+                   SELECT r.jednostka_id, r.miara
+                     FROM ranking r
+                     JOIN {w('akty')}.brzmienie b ON b.id = r.id
+                    WHERE left(b.tekst, 80) !~* '^[[:space:]]*(art[.]|§)[[:space:]]*[^[:space:]]+[[:space:]]*[(](uchylony|pominięty)[)]'
                  )
                  SELECT j.id, j.nr, j.numer_kanon, j.tytul, j.poziom, a.eli, a.skrot,
                         a.tytul AS tytul_aktu, a.typ AS typ_aktu,
@@ -468,7 +488,7 @@ class TorPelnotekstowy:
                   ORDER BY miara DESC, j.id
                   LIMIT %(ile)s""",
             {"kand": kandydaci_q, "wszystkie": wszystkie_q, "ile": ile,
-             "maks": self.MAKS_ZNAKOW},
+             "maks_bajtow": self.MAKS_BAJTOW, "top": self.TOP_RANKINGU},
         )
         return [
             Trafienie(x["id"], etykieta_jednostki(x),
