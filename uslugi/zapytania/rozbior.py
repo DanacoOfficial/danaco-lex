@@ -25,18 +25,52 @@ RX_PRZEPIS = re.compile(
     r"(?:\s+(?P<akt>[^,;]+?))?\s*$",
     re.IGNORECASE,
 )
-# Sygnatura wg `sygnatura_norm`: rzymski wydział, człon literowy repertorium,
-# numer i rocznik. Obejmuje też postać KIO („KIO 12/20", „KIO/UZP 2/07")
-# i TSUE („C-345/19").
-RX_SYGNATURA = re.compile(
-    r"^\s*(?:"
-    r"(?P<rzym>[IVXL]{1,5})\s+(?P<rep>[A-ZĄĆĘŁŃÓŚŹŻ][A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]{0,6})\s*"
-    r"(?P<nr>\d+)\s*/\s*(?P<rok>\d{2,4})"
-    r"|KIO(?:/UZP)?\s+(?P<kio_nr>\d+)\s*/\s*(?P<kio_rok>\d{2,4})"
-    r"|(?P<tsue>[CTF]-\d+/\d{2,4})"
-    r"|(?P<tk>[KPUSKp]{1,2}\s+\d+/\d{2,4})"
-    r")\s*(?:\(.*\))?\s*$"
-)
+# Sygnatura orzeczenia. Formaty zmierzone na `orzecznictwo.orzeczenie`
+# (2 871 304 wiersze, 15.09.2026; udział według `sygnatura_norm`):
+#
+#   wydział + repertorium + miejsce  „II SA/Kr 291/10", „II SAB/Sz 103/13",
+#                                    „KIO/UZP 1405/07"                       51,0 %
+#   wydział + repertorium            „III CZP 34/20", „I ACa 249/09",
+#                                    „VIII Kop 254/09", „IV P-Pm 100/12"      45,6 %
+#   samo repertorium                 „K 43/05", „FSK 1952/04", „KIO 12/20"     2,3 %
+#   TSUE                             „C-123/20", „C-16/06 P", „T-12/19"        0,6 %
+#   ETPCz — numer skargi             „442/08"                                  0,3 %
+#
+# Razem 99,87 % orzeczeń rozpoznanych po surowej `sygnatura`; reszta to śmieci
+# ekstrakcji („I C 206/12apelację", „IV SA/Wr 17/04 2") i puste sygnatury.
+#
+# Człon repertorium to wersaliki z co najwyżej trzema małymi literami
+# („Ca", „AUa", „Nc-e", „AKzw", „AmE"). Ograniczenie jest celowe: słowo
+# z opisu („Ustawa 12/20", „Uchwała 3/19") ma dłuższy ogon małych liter
+# i nie zostanie wzięte za repertorium. Łączone sprawy („KIO 1/19|KIO 2/19",
+# „C-101/11 i C-102/11") są listą takich członów.
+# Wydział rzymski, czasem z numerem sekcji („XI 1Ca 527/13", „I 1 C 1547/15").
+_WYDZIAL = r"(?:[IVXL]{1,6}(?:\s*\d{1,2}\s*|\s+))"
+_REPERTORIUM = r"[A-Z]{1,7}(?:[a-z]{1,3}[A-Z]?)?(?:-[A-Za-z]{1,2})?"
+# Miejsce po ukośniku („SA/Kr") albo drugi krótki człon po spacji („A Ca",
+# „SO LD" — tak zapisane bywają starsze sygnatury sądów apelacyjnych i WSA).
+_MIEJSCE = r"(?:(?:\s*/\s*|\s+)[A-ZĄĆĘŁŃÓŚŹŻ][A-Za-ząćęłńóśźżĄĆĘŁŃÓŚŹŻ]{0,3})"
+_NUMER_ROK = r"\d{1,6}(?:\s*-\s*\d{1,6})?\s*/\s*\d{2}(?:\d{2})?(?:/[A-Za-z0-9]{1,3})?"
+_TSUE = r"[CTF]-\d{1,4}/\d{2}(?:\s+(?:P|PPU|R|DEP|AJ|OP|SA|REC|INT|TO))?"
+_ETPCZ = r"\d{1,6}/\d{2}(?:\d{2})?"
+_LACZNIK = r"(?:\s*[|,;]\s*|\s+[iI]\s+)"
+
+
+def _wzor_sygnatury(wydzial: str) -> re.Pattern:
+    czlon = (f"(?:{wydzial}{_REPERTORIUM}{_MIEJSCE}?\\s+{_NUMER_ROK}"
+             f"|{_TSUE}|{_ETPCZ})")
+    return re.compile(
+        # Sygnatura przeklejona ze zdania bywa w nawiasie albo z kropką na końcu.
+        rf"^[\s(„\"]*(?P<rdzen>{czlon}(?:{_LACZNIK}{czlon})*)\s*(?:\([^()]*\))?[\s.,:;)”\"]*$"
+    )
+
+
+RX_SYGNATURA = _wzor_sygnatury(_WYDZIAL + "?")
+# Zapytanie wpisane w całości małymi literami („iii czp 34/20", „kio 12/20",
+# „c-123/20") rozbieramy po podniesieniu do wersalików, ale tylko z wydziałem
+# rzymskim albo „KIO" na czele: bez tego „ustawa 12/20" po podniesieniu
+# wyglądałaby jak repertorium „USTAWA".
+RX_SYGNATURA_Z_WYDZIALEM = _wzor_sygnatury(rf"(?:{_WYDZIAL}|(?=KIO[\s/]))")
 # Zapytanie o akt jako całość — idzie do kolekcji `lex_akty`.
 RX_AKT = re.compile(
     r"^\s*(ustaw[ay]|rozporz[ąa]dzeni[ae]|dekret|obwieszczeni[ae]|uchwa[łl][ay]|"
@@ -120,10 +154,73 @@ def norm_akt(surowy: str | None) -> str | None:
 
 
 def norm_sygnatura(surowy: str) -> str:
-    """Postać `sygnatura_norm`: pojedyncze spacje, ukośnik bez otoczenia spacjami."""
+    """Postać wyświetlana: pojedyncze spacje, ukośnik bez otoczenia spacjami."""
     s = " ".join((surowy or "").split())
     s = re.sub(r"\s*/\s*", "/", s)
     return s.strip()
+
+
+_BEZ_OGONKOW = str.maketrans("ĄĆĘŁŃÓŚŹŻąćęłńóśźż", "ACELNOSZZacelnoszz")
+
+
+def klucz_sygnatury(surowy: str) -> str:
+    """Postać kolumny `orzecznictwo.orzeczenie.sygnatura_norm`.
+
+    Baza trzyma sygnaturę wersalikami, bez polskich znaków („II SA/Łd" →
+    „II SA/LD"), z kropkami i przecinkami zamienionymi na spację, pojedynczymi
+    spacjami i ukośnikiem bez spacji. Porównanie idzie równością, żeby planista
+    wziął indeks `orzeczenie_sygnatura_norm_idx`.
+    """
+    s = (surowy or "").translate(_BEZ_OGONKOW).upper()
+    s = re.sub(r"[.,;:\"]", " ", s)
+    s = " ".join(s.split())
+    s = re.sub(r"(?<=\d) ?- ?(?=\d)", "-", s)  # zakres numerów „491 - 502/04"
+    return re.sub(r"\s*/\s*", "/", s).strip()
+
+
+def dopasuj_sygnature(tekst: str) -> re.Match | None:
+    """Dopasowanie RX_SYGNATURA; zapytanie pisane małymi literami — po podniesieniu."""
+    goly = " ".join((tekst or "").split())
+    m = RX_SYGNATURA.match(goly)
+    if m is None and goly and goly == goly.lower():
+        m = RX_SYGNATURA_Z_WYDZIALEM.match(goly.upper())
+    return m
+
+
+def klucze_sygnatury(tekst: str) -> list[str]:
+    """Klucze do porównania z `sygnatura_norm`, najpewniejszy pierwszy.
+
+    Pierwszy klucz to całe zapytanie bez dopisku w nawiasie, drugi — sam rdzeń
+    sygnatury bez przyrostka po numerze: baza pisze „C-16/06 P" jako „C-16/06",
+    ale „C-204/21 R" zostawia z przyrostkiem, więc pytamy o obie postacie.
+    """
+    m = dopasuj_sygnature(tekst)
+    if m is None:
+        klucz = klucz_sygnatury(tekst)
+        return [klucz] if klucz else []
+    klucze = [klucz_sygnatury(m.group("rdzen"))]
+    bez_przyrostka = re.sub(r"\s+(?:P|PPU|R|DEP|AJ|OP|SA|REC|INT|TO)$", "", klucze[0])
+    if bez_przyrostka != klucze[0]:
+        klucze.append(bez_przyrostka)
+    return klucze
+
+
+_PODZIAL_LISTY = re.compile(r"\s*[|,;]\s*|\s+i\s+|\s+I\s+(?=[CTF]-\d)")
+
+
+def czlony_sygnatury(tekst: str, najwiecej: int = 20) -> list[str]:
+    """Klucze pojedynczych spraw z listy sygnatur („II FSK 828/07, II FSK 916/07").
+
+    Pusta lista, gdy zapytanie nie jest listą. Baza zapisuje sprawy łączone
+    raz całą listą („KIO 1/19|KIO 2/19"), raz tylko pierwszą sygnaturą
+    („SK 19/10") — tor dosłowny pyta o człony, gdy cała lista nie trafiła.
+    """
+    m = dopasuj_sygnature(tekst)
+    if m is None:
+        return []
+    czlony = [klucz_sygnatury(c) for c in _PODZIAL_LISTY.split(m.group("rdzen"))]
+    czlony = list(dict.fromkeys(c for c in czlony if c))
+    return czlony[:najwiecej] if len(czlony) > 1 else []
 
 
 def rozbierz(tekst: str) -> Rozbior:
@@ -137,7 +234,7 @@ def rozbierz(tekst: str) -> Rozbior:
 
     # 2. Sygnatura orzeczenia — sprawdzana przed przepisem, bo „I ACa 249/09"
     #    nie zawiera „art." i nie ma z czym się pomylić.
-    m = RX_SYGNATURA.match(goly)
+    m = dopasuj_sygnature(goly)
     if m:
         return Rozbior(goly, "sygnatura", True, sygnatura=norm_sygnatura(goly))
 
@@ -187,6 +284,7 @@ if __name__ == "__main__":
 
     for zapytanie in sys.argv[1:] or [
         "art. 415 kc", "[DanacoLex nr 0000922791]", "III CZP 34/20",
+        "II SA/Kr 291/10", "FSK 1952/04", "C-16/06 P", "iii czp 34/20",
         "ELI DU/1964/93", "ustawa o ochronie danych osobowych",
         "przedawnienie roszczeń majątkowych", "art. 178a § 4 kk",
     ]:

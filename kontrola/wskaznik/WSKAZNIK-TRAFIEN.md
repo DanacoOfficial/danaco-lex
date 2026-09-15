@@ -12,6 +12,7 @@ szczegóły zapytań w `szczegoly-*.jsonl`.
 | A1 adres przepisu, kodeksy („art. 415 kc”) | 300 | **100 %** | 100 % | 100 % | 2 ms |
 | A2 adres przepisu, inne ustawy („art. 12 UGN”) | 200 | **100 %** | 100 % | 100 % | 2 ms |
 | A3 sygnatura orzeczenia („III CZP 34/20”) | 300 | **30 %** | 30 % | 30 % | 51 ms |
+| A3 po naprawie rozbioru sygnatur (`WSKAZNIK-20260915T122325Z.json`) | 300 | **99 %** | 100 % | 100 % | 1 ms |
 | C tytuł jednostki wpisany dosłownie | 300 | **74 %** | 93 % | 96 % | 372 ms |
 | D fraza prawnika bliska zagadnieniu | 149 | **50 %** | 75 % | 80 % | 428 ms |
 | D opis sytuacji własnymi słowami | 149 | **24 %** | 42 % | 48 % | 169 ms |
@@ -57,6 +58,10 @@ w 60 z 300 zapytań. Na 15 rzetelnych przypadkach wyszukiwarka trafiła 2.
    * `sygnatura_norm` w bazie jest wersalikami („II CA 74/13”), a rozbiór zachowuje wielkość liter
      („II Ca 74/13”) — 47 rozpoznanych sygnatur nie znalazło orzeczenia.
    Po obu poprawkach ta sama próbka daje 295 z 300 (sprawdzone zapytaniem do bazy).
+   **Usunięte 15.09** (`uslugi/zapytania/rozbior.py`, `tory.py`): przez usługę A3 @1 99,3 %, @5 100 %
+   — dwa zapytania mają na pozycji 1 tę samą sprawę zapisaną „SA/Łd” zamiast „SA/Ld”. Sprawdzian
+   `kontrola/sprawdzian_sygnatur.py` na 5 000 innych orzeczeń: 99,8 %; zmian rodzaju rozbioru
+   w A1, A2, C i D — zero.
 2. **Przepisy ustawy o Policji pod ustawą o podatkach i opłatach lokalnych.** Skrót `UPOL` rozwiązano do
    `DU/1991/31`; z 399 jednostek tego aktu około 305 ma treść ustawy o Policji. W zestawie D 7 ze 150
    przepisów miało treść niepasującą do aktu — agenci zgłosili to sami.

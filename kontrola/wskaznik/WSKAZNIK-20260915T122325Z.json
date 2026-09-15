@@ -1,0 +1,57 @@
+{
+ "stempel": "20260915T122325Z",
+ "usluga": "http://127.0.0.1:8713/zapytanie",
+ "zestawy": [
+  {
+   "zestaw": "A1",
+   "zapytan": 300,
+   "trafienie@1": 1.0,
+   "trafienie@5": 1.0,
+   "trafienie@10": 1.0,
+   "mediana_ms": 5.5,
+   "p90_ms": 7.8,
+   "lagodnie": {
+    "trafienie@1": 1.0,
+    "trafienie@5": 1.0,
+    "trafienie@10": 1.0
+   },
+   "trafienia_wg_torow": {
+    "dosłowny": 300
+   }
+  },
+  {
+   "zestaw": "A2",
+   "zapytan": 200,
+   "trafienie@1": 1.0,
+   "trafienie@5": 1.0,
+   "trafienie@10": 1.0,
+   "mediana_ms": 3.8,
+   "p90_ms": 5.3,
+   "lagodnie": {
+    "trafienie@1": 1.0,
+    "trafienie@5": 1.0,
+    "trafienie@10": 1.0
+   },
+   "trafienia_wg_torow": {
+    "dosłowny": 200
+   }
+  },
+  {
+   "zestaw": "A3",
+   "zapytan": 300,
+   "trafienie@1": 0.993,
+   "trafienie@5": 1.0,
+   "trafienie@10": 1.0,
+   "mediana_ms": 0.7,
+   "p90_ms": 1.4,
+   "lagodnie": {
+    "trafienie@1": 0.993,
+    "trafienie@5": 1.0,
+    "trafienie@10": 1.0
+   },
+   "trafienia_wg_torow": {
+    "dosłowny": 300
+   }
+  }
+ ]
+}

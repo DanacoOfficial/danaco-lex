@@ -31,6 +31,11 @@ from uslugi import wspolne
 from uslugi.zapytania import rozbior as rz
 
 
+# Sprawy łączone w jednej sygnaturze: KIO rozdziela je kreską, TSUE spójnikiem
+# „i" (w `sygnatura_norm` „I") albo samą spacją przed kolejnym „C-".
+RX_SYGNATURA_LACZONA = re.compile(r"^(?:KIO(?:/[A-Z]{1,3})? |[CTF]-)\d")
+RX_CZLONY_SPRAW_LACZONYCH = re.compile(r"\s*\|\s*|\s+I\s+(?=[CTF]-\d)|\s+(?=[CTF]-\d)")
+
 RE_OZNACZENIE_NUMER = re.compile(r"^\s*(?:art\.?|§)\s*([0-9]+[a-z]*[⁰¹²³⁴⁵⁶⁷⁸⁹]*)", re.IGNORECASE)
 # `akty.jednostka.numer_kanon` przechowuje indeks górny spłaszczony („art. 393³" → „3933"),
 # więc etykieta „Art. 685¹" musi dać „6851", inaczej zleje się z art. 685.
@@ -210,12 +215,43 @@ class TorDoslowny:
                 for x in wiersze
             ]
         if r.rodzaj == "sygnatura":
+            # `sygnatura_norm` jest w bazie pisana wersalikami bez polskich znaków
+            # („III AUA 943/18", „I SA/LD 917/01"), a zapytanie przychodzi tak,
+            # jak je wpisano („III AUa 943/18"). Klucz sprowadzamy do postaci
+            # z bazy i porównujemy równością — `lower()` albo ILIKE na 2,87 mln
+            # wierszy nie wezmą indeksu `orzeczenie_sygnatura_norm_idx`.
+            klucze = rz.klucze_sygnatury(r.sygnatura or r.tekst)
+            if not klucze:
+                return []
+            # Najwyżej dwa klucze (całość i rdzeń bez przyrostka) — jako dwa
+            # parametry skalarne, bo droga przez psql nie przenosi tablic.
             wiersze = pg.pytaj(
                 f"""SELECT o.nr, o.sygnatura, o.organ, o.data_orzeczenia
                     FROM {w('orzecznictwo')}.orzeczenie o
-                    WHERE o.sygnatura_norm = %(sygnatura)s LIMIT %(ile)s""",
-                {"sygnatura": r.sygnatura, "ile": ile},
+                    WHERE o.sygnatura_norm IN (%(klucz)s, %(rdzen)s)
+                    ORDER BY o.sygnatura_norm <> %(klucz)s,
+                             o.duplikat_do IS NOT NULL,
+                             o.data_orzeczenia DESC NULLS LAST, o.nr
+                    LIMIT %(ile)s""",
+                {"klucz": klucze[0], "rdzen": klucze[-1], "ile": ile},
             )
+            if not wiersze and RX_SYGNATURA_LACZONA.match(klucze[0]):
+                wiersze = self._sygnatura_w_sprawach_laczonych(pg, w, klucze[0], ile)
+            czlony = rz.czlony_sygnatury(r.sygnatura or r.tekst)
+            if not wiersze and czlony:
+                # Lista sygnatur wklejona z uzasadnienia: pytamy o każdą sprawę.
+                parametry = {f"c{i}": c for i, c in enumerate(czlony)}
+                lista = ", ".join(f"%({n})s" for n in parametry)
+                wiersze = pg.pytaj(
+                    f"""SELECT o.nr, o.sygnatura, o.organ, o.data_orzeczenia
+                        FROM {w('orzecznictwo')}.orzeczenie o
+                        WHERE o.sygnatura_norm IN ({lista})
+                        ORDER BY array_position(ARRAY[{lista}]::text[], o.sygnatura_norm),
+                                 o.duplikat_do IS NOT NULL,
+                                 o.data_orzeczenia DESC NULLS LAST, o.nr
+                        LIMIT %(ile)s""",
+                    {**parametry, "ile": ile},
+                )
             return [
                 Trafienie(None, f"{x['sygnatura']} · {x['organ']} · {x['data_orzeczenia']}",
                           "dosłowny", 1.0, rodzaj="orzeczenie", nr=x["nr"])
@@ -234,6 +270,27 @@ class TorDoslowny:
             ]
         return []
 
+    @staticmethod
+    def _sygnatura_w_sprawach_laczonych(pg, w, klucz: str, ile: int) -> list[dict]:
+        """Jedna sygnatura z postanowienia wydanego w sprawach łączonych.
+
+        KIO i TSUE zapisują sprawy łączone jedną sygnaturą („KIO 2991/26|KIO
+        3021/26", „C-621/10 I C-129/11"), więc „KIO 3021/26" nie trafia
+        równością. Indeks trigramowy zawęża kandydatów (kilka ms), a o trafieniu
+        rozstrzyga dopiero równość z całym członem listy — „KIO 302/26" nie
+        może trafić w „KIO 3021/26".
+        """
+        wiersze = pg.pytaj(
+            f"""SELECT o.nr, o.sygnatura, o.sygnatura_norm, o.organ, o.data_orzeczenia
+                FROM {w('orzecznictwo')}.orzeczenie o
+                WHERE o.sygnatura_norm LIKE %(wzor)s
+                ORDER BY o.duplikat_do IS NOT NULL, o.data_orzeczenia DESC NULLS LAST, o.nr
+                LIMIT 200""",
+            {"wzor": "%" + klucz.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"},
+        )
+        return [x for x in wiersze
+                if klucz in RX_CZLONY_SPRAW_LACZONYCH.split(x["sygnatura_norm"] or "")][:ile]
+
     # — pliki —
 
     def _szukaj_pliki(self, r: rz.Rozbior, ile: int) -> list[Trafienie]:
@@ -248,12 +305,19 @@ class TorDoslowny:
             return []
 
         if r.rodzaj == "sygnatura":
-            klucz = rz.norm_sygnatura(r.sygnatura or "").lower()
-            return [
-                Trafienie(None, t["etykieta"], "dosłowny", 1.0,
-                          rodzaj="orzeczenie", nr=t.get("nr"))
-                for t in self._sygnatury.get(f"syg:{klucz}", [])[:ile]
-            ]
+            # Klucze indeksu plikowego są pisane małymi literami; ta sama
+            # normalizacja co w PostgreSQL, a na końcu dawna postać klucza.
+            klucze = [k.lower() for k in rz.klucze_sygnatury(r.sygnatura or r.tekst)]
+            klucze.append(rz.norm_sygnatura(r.sygnatura or "").lower())
+            for klucz in dict.fromkeys(klucze):
+                wpisy = self._sygnatury.get(f"syg:{klucz}", [])
+                if wpisy:
+                    return [
+                        Trafienie(None, t["etykieta"], "dosłowny", 1.0,
+                                  rodzaj="orzeczenie", nr=t.get("nr"))
+                        for t in wpisy[:ile]
+                    ]
+            return []
 
         if r.rodzaj == "eli":
             assert self._eli_skrot is not None
