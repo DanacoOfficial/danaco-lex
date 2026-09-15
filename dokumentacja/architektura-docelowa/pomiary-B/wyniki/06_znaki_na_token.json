@@ -1,0 +1,28 @@
+{
+ "SN": {
+  "orzeczen": 355,
+  "znakow_na_token_mediana": 3.722,
+  "tokenow_mediana": 6027
+ },
+ "SO": {
+  "orzeczen": 400,
+  "znakow_na_token_mediana": 3.839,
+  "tokenow_mediana": 4179.5
+ },
+ "SA": {
+  "orzeczen": 400,
+  "znakow_na_token_mediana": 3.897,
+  "tokenow_mediana": 7865.0
+ },
+ "WSA": {
+  "orzeczen": 367,
+  "znakow_na_token_mediana": 3.746,
+  "tokenow_mediana": 1352
+ },
+ "SR": {
+  "orzeczen": 395,
+  "znakow_na_token_mediana": 3.744,
+  "tokenow_mediana": 4836
+ },
+ "razem_znakow_na_token": 3.826
+}

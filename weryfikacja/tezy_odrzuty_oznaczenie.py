@@ -11,6 +11,8 @@ tezy przyjetej, wiec to nie jest przypadek brzegowy.
 Takich pozycji nie usuwamy i nie przepuszczamy — oznaczamy je osobnym powodem,
 zeby Operator widzial, ze to wada miary, a nie wynik pomiaru.
 """
+from __future__ import annotations
+
 # BRAMKA POKRYCIA CYTATEM ZDJETA 14.09.2026 decyzja Operatora.
 # Powod: prog pokrycia slownego nagradzal przepisywanie uzasadnienia zamiast
 # syntezy. Teza ma uogolniac, a nie cytowac — wiec kryterium premiowalo wlasnie
@@ -18,15 +20,13 @@ zeby Operator widzial, ze to wada miary, a nie wynik pomiaru.
 # prawdziwymi tezami, a smieci bylo 486.
 BRAMKA_CYTATU_ZDJETA = True
 
-from __future__ import annotations
-
 import json
 import sys
 from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from tezy_zebranie import MIN_WSPOLNYCH, rdzenie  # noqa: E402
+from tezy_zebranie import MIN_WSPOLNYCH, rdzenie
 
 NAPRAWA = Path("/danaco/projekty/danaco-lex/zrodla/wyciag/naprawa")
 

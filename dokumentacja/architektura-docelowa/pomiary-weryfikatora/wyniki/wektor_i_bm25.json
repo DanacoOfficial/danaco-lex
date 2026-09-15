@@ -1,0 +1,66 @@
+{
+ "model": "BGE-M3",
+ "watki": 6,
+ "zestaw_A_artykulow": 7842,
+ "przeciek_naglowka_do_tresci": {
+  "tytul_zawarty_w_tekscie": 0.2036,
+  "naglowek_usuniety_z_poczatku": 0.1641
+ },
+ "bm25_metoda_A_zestaw_A_wszystkie_tytuly": {
+  "tekst_z_naglowkiem_jak_w_m2": {
+   "zapytan": 7842,
+   "hit@1": 0.4976,
+   "hit@10": 0.8114
+  },
+  "tekst_bez_naglowka": {
+   "zapytan": 7842,
+   "hit@1": 0.4556,
+   "hit@10": 0.7867
+  }
+ },
+ "zestaw_B_artykulow": 5740,
+ "bm25_metoda_A_zestaw_B_800": {
+  "tekst_z_naglowkiem": {
+   "zapytan": 800,
+   "hit@1": 0.5475,
+   "hit@10": 0.845
+  },
+  "tekst_bez_naglowka": {
+   "zapytan": 800,
+   "hit@1": 0.52,
+   "hit@10": 0.8325
+  }
+ },
+ "przepustowosc_kodowania_tekstow_na_s": {
+  "wariant_urzedowy_ELI": 22.2,
+  "wariant_przedmiotowy_DzU": 31.0
+ },
+ "wektor_zestaw_B_800_zapytan": {
+  "wariant_B_ELI_tytul_urzedowy": {
+   "zapytan": 800,
+   "hit@1": 0.0,
+   "hit@10": 0.0037,
+   "akt@1": 0.3563,
+   "losowo@10": 0.0017
+  },
+  "wariant_A_DzU_tytul_przedmiotowy": {
+   "zapytan": 800,
+   "hit@1": 0.0,
+   "hit@10": 0.0013,
+   "akt@1": 0.295,
+   "losowo@10": 0.0017
+  }
+ },
+ "wektor_zestaw_A_800_zapytan_wariant_przedmiotowy": {
+  "zapytan": 800,
+  "hit@1": 0.0,
+  "hit@10": 0.0025,
+  "akt@1": 0.3387,
+  "losowo@10": 0.0013
+ },
+ "wektor_zapytania_ms": {
+  "mediana": 78.3,
+  "p90": 85.8
+ },
+ "czas_s": 738.9
+}

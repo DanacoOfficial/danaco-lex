@@ -1,0 +1,89 @@
+{
+ "pliki_tresci": 409,
+ "rekordow_w_plikach_tresci": 3181383,
+ "max_id_w_plikach_tresci": 3182142,
+ "wykaz": {
+  "wierszy": 3027565,
+  "duplikatow": 300733,
+  "plik_zmienil_sie_w_trakcie": false,
+  "mtime": "2026-09-14 16:18:48"
+ },
+ "populacja_unikalnych_z_trescia": 2682396,
+ "jednostki_wyciagu": {
+  "jednostek": 982284,
+  "kluczy_akt_numer": 976340
+ },
+ "klucze_w_calych_powiazaniach": {
+  "powiazan": 17413384,
+  "kluczy_z_aktem_i_numerem": 45205,
+  "kluczy_lacznie_z_pustym_aktem_lub_numerem": 46970
+ },
+ "klucze_w_populacji": {
+  "kluczy_lacznie_jak_B": 45987,
+  "kluczy_z_aktem_i_numerem": 44226,
+  "kluczy_bez_numeru_albo_bez_aktu": 1761,
+  "kluczy_z_numerem_obecnych_w_jednostkach_wyciagu": 25312
+ },
+ "orzeczenia_bez_wektora": {
+  "populacja": 2682396,
+  "z_dowolnym_powiazaniem": 2122929,
+  "bez_powiazania": 559467,
+  "bez_powiazania_udzial": 0.2086,
+  "z_powiazaniem_z_numerem_artykulu": 2121087,
+  "bez_tekstu_wejsciowego_zgodnego_z_pkt6": 561309,
+  "bez_tekstu_wejsciowego_udzial": 0.2093
+ },
+ "powiazania_populacji_wobec_jednostek": {
+  "powiazan_w_populacji": 15074870,
+  "z_aktem_i_numerem": 15001531,
+  "klucz_obecny_w_jednostkach_wyciagu": 14788864,
+  "udzial_obecnych": 0.9858
+ },
+ "krawedzie": {
+  "wszystkich": 6400764,
+  "z_cel_id": 4928528,
+  "bez_cel_id": 1472236
+ },
+ "zgodnosc_sygnatury_celu": {
+  "cel_id_jako_id_pliku_tresci": {
+   "sprawdzone": 4928528,
+   "zgodne": 4906294,
+   "udzial_zgodnych": 0.9955
+  },
+  "cel_id_jako_danaco_id": {
+   "sprawdzone": 4869113,
+   "zgodne": 15,
+   "udzial_zgodnych": 0.0
+  }
+ },
+ "sygnatura_celu_wieloznaczna": {
+  "celow_roznych": 534453,
+  "celow_z_sygnatura": 534453,
+  "celow_sygnatura_w_co_najmniej_2_rekordach_wszystkie": 127210,
+  "udzial_celow_wszystkie": 0.238,
+  "celow_sygnatura_w_co_najmniej_2_rekordach_bez_duplikatow": 71906,
+  "udzial_celow_bez_duplikatow": 0.1345,
+  "krawedzi_do_celu_wieloznacznego_wszystkie": 1528563,
+  "udzial_krawedzi": 0.3101
+ },
+ "duplikaty_w_grafie": {
+  "celow_duplikatow": 29511,
+  "udzial_celow": 0.0552,
+  "krawedzi_do_duplikatu": 526062,
+  "udzial_krawedzi_do_duplikatu": 0.1067,
+  "krawedzi_z_duplikatu": 516742,
+  "udzial_krawedzi_z_duplikatu": 0.1048
+ },
+ "zasieg_grafu": {
+  "max_id_w_grafie": 3173080,
+  "rekordow_tresci_o_id_wiekszym": 9062,
+  "w_tym_organy": {
+   "SN": 28,
+   "SO": 2475,
+   "SA": 4267,
+   "SR": 2286,
+   "inny": 6
+  }
+ },
+ "czas_s": 36.8
+}

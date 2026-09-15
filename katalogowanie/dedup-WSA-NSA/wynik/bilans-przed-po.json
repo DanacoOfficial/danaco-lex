@@ -1,0 +1,1364 @@
+{
+ "zgodnosc": {
+  "tresc_pliki_niedomkniete": [],
+  "wykaz_organy_domkniete": true,
+  "wykaz_pliki_domkniete": true,
+  "wykaz_lata_domkniete": true,
+  "usuniete_nieobecne_po": true,
+  "ocalale_obecne_po": true,
+  "wykaz_przed_minus_usuniete_rowne_po": true,
+  "kosz_zawiera_wszystkie_usuniete": true,
+  "rekordow_po_tresc_rowne_wykaz": true
+ },
+ "tresc_per_plik": {
+  "NSA-1988": {
+   "przed": 432,
+   "po": 432,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA-1989": {
+   "przed": 393,
+   "po": 393,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA-1990": {
+   "przed": 316,
+   "po": 316,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA-1991": {
+   "przed": 520,
+   "po": 520,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA-1992": {
+   "przed": 728,
+   "po": 728,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA-1993": {
+   "przed": 957,
+   "po": 957,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA-1994": {
+   "przed": 1334,
+   "po": 1334,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA-1995": {
+   "przed": 1351,
+   "po": 1351,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA-1996": {
+   "przed": 1346,
+   "po": 1346,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA-1997": {
+   "przed": 1503,
+   "po": 1503,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA-1998": {
+   "przed": 1796,
+   "po": 1796,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA-1999": {
+   "przed": 1511,
+   "po": 1511,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA-2000": {
+   "przed": 1550,
+   "po": 1550,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA-2001": {
+   "przed": 1664,
+   "po": 1664,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA-2002": {
+   "przed": 1444,
+   "po": 1444,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA-2003": {
+   "przed": 1061,
+   "po": 1056,
+   "usuniete": 5,
+   "domyka": true
+  },
+  "NSA-2004": {
+   "przed": 8199,
+   "po": 5418,
+   "usuniete": 2781,
+   "domyka": true
+  },
+  "NSA-2005": {
+   "przed": 17693,
+   "po": 10745,
+   "usuniete": 6948,
+   "domyka": true
+  },
+  "NSA-2006": {
+   "przed": 19879,
+   "po": 10703,
+   "usuniete": 9176,
+   "domyka": true
+  },
+  "NSA-2007": {
+   "przed": 20591,
+   "po": 11012,
+   "usuniete": 9579,
+   "domyka": true
+  },
+  "NSA-2008": {
+   "przed": 26979,
+   "po": 14749,
+   "usuniete": 12230,
+   "domyka": true
+  },
+  "NSA-2009": {
+   "przed": 27852,
+   "po": 15154,
+   "usuniete": 12698,
+   "domyka": true
+  },
+  "NSA-2010": {
+   "przed": 29945,
+   "po": 17055,
+   "usuniete": 12890,
+   "domyka": true
+  },
+  "NSA-2011": {
+   "przed": 32405,
+   "po": 17934,
+   "usuniete": 14471,
+   "domyka": true
+  },
+  "NSA-2012": {
+   "przed": 32881,
+   "po": 20547,
+   "usuniete": 12334,
+   "domyka": true
+  },
+  "NSA-2013": {
+   "przed": 36438,
+   "po": 23060,
+   "usuniete": 13378,
+   "domyka": true
+  },
+  "NSA-2014": {
+   "przed": 39207,
+   "po": 20709,
+   "usuniete": 18498,
+   "domyka": true
+  },
+  "NSA-2015": {
+   "przed": 33985,
+   "po": 20629,
+   "usuniete": 13356,
+   "domyka": true
+  },
+  "NSA-2016": {
+   "przed": 25844,
+   "po": 25844,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA-2017": {
+   "przed": 27687,
+   "po": 27687,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA-2018": {
+   "przed": 22298,
+   "po": 22297,
+   "usuniete": 1,
+   "domyka": true
+  },
+  "NSA-2019": {
+   "przed": 17831,
+   "po": 17831,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA-2020": {
+   "przed": 7599,
+   "po": 7598,
+   "usuniete": 1,
+   "domyka": true
+  },
+  "NSA-2021": {
+   "przed": 103,
+   "po": 102,
+   "usuniete": 1,
+   "domyka": true
+  },
+  "NSA-2022": {
+   "przed": 117,
+   "po": 115,
+   "usuniete": 2,
+   "domyka": true
+  },
+  "NSA-2023": {
+   "przed": 203,
+   "po": 202,
+   "usuniete": 1,
+   "domyka": true
+  },
+  "NSA-2024": {
+   "przed": 211,
+   "po": 210,
+   "usuniete": 1,
+   "domyka": true
+  },
+  "NSA-2025": {
+   "przed": 111,
+   "po": 111,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA-2026": {
+   "przed": 4,
+   "po": 4,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "WSA-1995": {
+   "przed": 3,
+   "po": 3,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "WSA-1997": {
+   "przed": 1,
+   "po": 1,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "WSA-1998": {
+   "przed": 1,
+   "po": 1,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "WSA-2000": {
+   "przed": 27,
+   "po": 27,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "WSA-2001": {
+   "przed": 119,
+   "po": 119,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "WSA-2002": {
+   "przed": 515,
+   "po": 515,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "WSA-2003": {
+   "przed": 534,
+   "po": 534,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "WSA-2004": {
+   "przed": 59219,
+   "po": 56949,
+   "usuniete": 2270,
+   "domyka": true
+  },
+  "WSA-2005": {
+   "przed": 63315,
+   "po": 60057,
+   "usuniete": 3258,
+   "domyka": true
+  },
+  "WSA-2006": {
+   "przed": 60386,
+   "po": 57420,
+   "usuniete": 2966,
+   "domyka": true
+  },
+  "WSA-2007": {
+   "przed": 72853,
+   "po": 65524,
+   "usuniete": 7329,
+   "domyka": true
+  },
+  "WSA-2008": {
+   "przed": 106723,
+   "po": 81948,
+   "usuniete": 24775,
+   "domyka": true
+  },
+  "WSA-2009": {
+   "przed": 110807,
+   "po": 83499,
+   "usuniete": 27308,
+   "domyka": true
+  },
+  "WSA-2010": {
+   "przed": 119355,
+   "po": 91860,
+   "usuniete": 27495,
+   "domyka": true
+  },
+  "WSA-2011": {
+   "przed": 127875,
+   "po": 97833,
+   "usuniete": 30042,
+   "domyka": true
+  },
+  "WSA-2012": {
+   "przed": 134193,
+   "po": 100226,
+   "usuniete": 33967,
+   "domyka": true
+  },
+  "WSA-2013": {
+   "przed": 168388,
+   "po": 117100,
+   "usuniete": 51288,
+   "domyka": true
+  },
+  "WSA-2014": {
+   "przed": 191833,
+   "po": 122091,
+   "usuniete": 69742,
+   "domyka": true
+  },
+  "WSA-2015": {
+   "przed": 168778,
+   "po": 114883,
+   "usuniete": 53895,
+   "domyka": true
+  },
+  "WSA-2016": {
+   "przed": 125298,
+   "po": 125282,
+   "usuniete": 16,
+   "domyka": true
+  },
+  "WSA-2017": {
+   "przed": 115577,
+   "po": 115571,
+   "usuniete": 6,
+   "domyka": true
+  },
+  "WSA-2018": {
+   "przed": 89869,
+   "po": 89864,
+   "usuniete": 5,
+   "domyka": true
+  },
+  "WSA-2019": {
+   "przed": 57992,
+   "po": 57988,
+   "usuniete": 4,
+   "domyka": true
+  },
+  "WSA-2020": {
+   "przed": 27876,
+   "po": 27876,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "WSA-2021": {
+   "przed": 139,
+   "po": 139,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "WSA-2022": {
+   "przed": 146,
+   "po": 146,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "WSA-2023": {
+   "przed": 240,
+   "po": 240,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "WSA-2024": {
+   "przed": 261,
+   "po": 260,
+   "usuniete": 1,
+   "domyka": true
+  },
+  "WSA-2025": {
+   "przed": 168,
+   "po": 168,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "WSA-2026": {
+   "przed": 7,
+   "po": 7,
+   "usuniete": 0,
+   "domyka": true
+  }
+ },
+ "tresc_WSA": {
+  "przed": 1802498,
+  "po": 1468131,
+  "usuniete": 334367,
+  "domyka": true
+ },
+ "tresc_NSA": {
+  "przed": 445968,
+  "po": 307617,
+  "usuniete": 138351,
+  "domyka": true
+ },
+ "wykaz_per_organ": {
+  "NSA": {
+   "przed": 445968,
+   "po": 307617,
+   "usuniete": 138351,
+   "domyka": true
+  },
+  "WSA": {
+   "przed": 1802498,
+   "po": 1468131,
+   "usuniete": 334367,
+   "domyka": true
+  }
+ },
+ "wykaz_per_plik": {
+  "NSA|NSA/1988.jsonl.zst": {
+   "przed": 432,
+   "po": 432,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA|NSA/1989.jsonl.zst": {
+   "przed": 393,
+   "po": 393,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA|NSA/1990.jsonl.zst": {
+   "przed": 316,
+   "po": 316,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA|NSA/1991.jsonl.zst": {
+   "przed": 520,
+   "po": 520,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA|NSA/1992.jsonl.zst": {
+   "przed": 728,
+   "po": 728,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA|NSA/1993.jsonl.zst": {
+   "przed": 957,
+   "po": 957,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA|NSA/1994.jsonl.zst": {
+   "przed": 1334,
+   "po": 1334,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA|NSA/1995.jsonl.zst": {
+   "przed": 1351,
+   "po": 1351,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA|NSA/1996.jsonl.zst": {
+   "przed": 1346,
+   "po": 1346,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA|NSA/1997.jsonl.zst": {
+   "przed": 1503,
+   "po": 1503,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA|NSA/1998.jsonl.zst": {
+   "przed": 1796,
+   "po": 1796,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA|NSA/1999.jsonl.zst": {
+   "przed": 1511,
+   "po": 1511,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA|NSA/2000.jsonl.zst": {
+   "przed": 1550,
+   "po": 1550,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA|NSA/2001.jsonl.zst": {
+   "przed": 1664,
+   "po": 1664,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA|NSA/2002.jsonl.zst": {
+   "przed": 1444,
+   "po": 1444,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA|NSA/2003.jsonl.zst": {
+   "przed": 1061,
+   "po": 1056,
+   "usuniete": 5,
+   "domyka": true
+  },
+  "NSA|NSA/2004.jsonl.zst": {
+   "przed": 8199,
+   "po": 5418,
+   "usuniete": 2781,
+   "domyka": true
+  },
+  "NSA|NSA/2005.jsonl.zst": {
+   "przed": 17693,
+   "po": 10745,
+   "usuniete": 6948,
+   "domyka": true
+  },
+  "NSA|NSA/2006.jsonl.zst": {
+   "przed": 19879,
+   "po": 10703,
+   "usuniete": 9176,
+   "domyka": true
+  },
+  "NSA|NSA/2007.jsonl.zst": {
+   "przed": 20591,
+   "po": 11012,
+   "usuniete": 9579,
+   "domyka": true
+  },
+  "NSA|NSA/2008.jsonl.zst": {
+   "przed": 26979,
+   "po": 14749,
+   "usuniete": 12230,
+   "domyka": true
+  },
+  "NSA|NSA/2009.jsonl.zst": {
+   "przed": 27852,
+   "po": 15154,
+   "usuniete": 12698,
+   "domyka": true
+  },
+  "NSA|NSA/2010.jsonl.zst": {
+   "przed": 29945,
+   "po": 17055,
+   "usuniete": 12890,
+   "domyka": true
+  },
+  "NSA|NSA/2011.jsonl.zst": {
+   "przed": 32405,
+   "po": 17934,
+   "usuniete": 14471,
+   "domyka": true
+  },
+  "NSA|NSA/2012.jsonl.zst": {
+   "przed": 32881,
+   "po": 20547,
+   "usuniete": 12334,
+   "domyka": true
+  },
+  "NSA|NSA/2013.jsonl.zst": {
+   "przed": 36438,
+   "po": 23060,
+   "usuniete": 13378,
+   "domyka": true
+  },
+  "NSA|NSA/2014.jsonl.zst": {
+   "przed": 39207,
+   "po": 20709,
+   "usuniete": 18498,
+   "domyka": true
+  },
+  "NSA|NSA/2015.jsonl.zst": {
+   "przed": 33985,
+   "po": 20629,
+   "usuniete": 13356,
+   "domyka": true
+  },
+  "NSA|NSA/2016.jsonl.zst": {
+   "przed": 25844,
+   "po": 25844,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA|NSA/2017.jsonl.zst": {
+   "przed": 27687,
+   "po": 27687,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA|NSA/2018.jsonl.zst": {
+   "przed": 22298,
+   "po": 22297,
+   "usuniete": 1,
+   "domyka": true
+  },
+  "NSA|NSA/2019.jsonl.zst": {
+   "przed": 17831,
+   "po": 17831,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA|NSA/2020.jsonl.zst": {
+   "przed": 7599,
+   "po": 7598,
+   "usuniete": 1,
+   "domyka": true
+  },
+  "NSA|NSA/2021.jsonl.zst": {
+   "przed": 103,
+   "po": 102,
+   "usuniete": 1,
+   "domyka": true
+  },
+  "NSA|NSA/2022.jsonl.zst": {
+   "przed": 117,
+   "po": 115,
+   "usuniete": 2,
+   "domyka": true
+  },
+  "NSA|NSA/2023.jsonl.zst": {
+   "przed": 203,
+   "po": 202,
+   "usuniete": 1,
+   "domyka": true
+  },
+  "NSA|NSA/2024.jsonl.zst": {
+   "przed": 211,
+   "po": 210,
+   "usuniete": 1,
+   "domyka": true
+  },
+  "NSA|NSA/2025.jsonl.zst": {
+   "przed": 111,
+   "po": 111,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "NSA|NSA/2026.jsonl.zst": {
+   "przed": 4,
+   "po": 4,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "WSA|WSA/1995.jsonl.zst": {
+   "przed": 3,
+   "po": 3,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "WSA|WSA/1997.jsonl.zst": {
+   "przed": 1,
+   "po": 1,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "WSA|WSA/1998.jsonl.zst": {
+   "przed": 1,
+   "po": 1,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "WSA|WSA/2000.jsonl.zst": {
+   "przed": 27,
+   "po": 27,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "WSA|WSA/2001.jsonl.zst": {
+   "przed": 119,
+   "po": 119,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "WSA|WSA/2002.jsonl.zst": {
+   "przed": 515,
+   "po": 515,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "WSA|WSA/2003.jsonl.zst": {
+   "przed": 534,
+   "po": 534,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "WSA|WSA/2004.jsonl.zst": {
+   "przed": 59219,
+   "po": 56949,
+   "usuniete": 2270,
+   "domyka": true
+  },
+  "WSA|WSA/2005.jsonl.zst": {
+   "przed": 63315,
+   "po": 60057,
+   "usuniete": 3258,
+   "domyka": true
+  },
+  "WSA|WSA/2006.jsonl.zst": {
+   "przed": 60386,
+   "po": 57420,
+   "usuniete": 2966,
+   "domyka": true
+  },
+  "WSA|WSA/2007.jsonl.zst": {
+   "przed": 72853,
+   "po": 65524,
+   "usuniete": 7329,
+   "domyka": true
+  },
+  "WSA|WSA/2008.jsonl.zst": {
+   "przed": 106723,
+   "po": 81948,
+   "usuniete": 24775,
+   "domyka": true
+  },
+  "WSA|WSA/2009.jsonl.zst": {
+   "przed": 110807,
+   "po": 83499,
+   "usuniete": 27308,
+   "domyka": true
+  },
+  "WSA|WSA/2010.jsonl.zst": {
+   "przed": 119355,
+   "po": 91860,
+   "usuniete": 27495,
+   "domyka": true
+  },
+  "WSA|WSA/2011.jsonl.zst": {
+   "przed": 127875,
+   "po": 97833,
+   "usuniete": 30042,
+   "domyka": true
+  },
+  "WSA|WSA/2012.jsonl.zst": {
+   "przed": 134193,
+   "po": 100226,
+   "usuniete": 33967,
+   "domyka": true
+  },
+  "WSA|WSA/2013.jsonl.zst": {
+   "przed": 168388,
+   "po": 117100,
+   "usuniete": 51288,
+   "domyka": true
+  },
+  "WSA|WSA/2014.jsonl.zst": {
+   "przed": 191833,
+   "po": 122091,
+   "usuniete": 69742,
+   "domyka": true
+  },
+  "WSA|WSA/2015.jsonl.zst": {
+   "przed": 168778,
+   "po": 114883,
+   "usuniete": 53895,
+   "domyka": true
+  },
+  "WSA|WSA/2016.jsonl.zst": {
+   "przed": 125298,
+   "po": 125282,
+   "usuniete": 16,
+   "domyka": true
+  },
+  "WSA|WSA/2017.jsonl.zst": {
+   "przed": 115577,
+   "po": 115571,
+   "usuniete": 6,
+   "domyka": true
+  },
+  "WSA|WSA/2018.jsonl.zst": {
+   "przed": 89869,
+   "po": 89864,
+   "usuniete": 5,
+   "domyka": true
+  },
+  "WSA|WSA/2019.jsonl.zst": {
+   "przed": 57992,
+   "po": 57988,
+   "usuniete": 4,
+   "domyka": true
+  },
+  "WSA|WSA/2020.jsonl.zst": {
+   "przed": 27876,
+   "po": 27876,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "WSA|WSA/2021.jsonl.zst": {
+   "przed": 139,
+   "po": 139,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "WSA|WSA/2022.jsonl.zst": {
+   "przed": 146,
+   "po": 146,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "WSA|WSA/2023.jsonl.zst": {
+   "przed": 240,
+   "po": 240,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "WSA|WSA/2024.jsonl.zst": {
+   "przed": 261,
+   "po": 260,
+   "usuniete": 1,
+   "domyka": true
+  },
+  "WSA|WSA/2025.jsonl.zst": {
+   "przed": 168,
+   "po": 168,
+   "usuniete": 0,
+   "domyka": true
+  },
+  "WSA|WSA/2026.jsonl.zst": {
+   "przed": 7,
+   "po": 7,
+   "usuniete": 0,
+   "domyka": true
+  }
+ },
+ "wykaz_per_rok_daty": {
+  "NSA|1988": {
+   "przed": 432,
+   "po": 432,
+   "usuniete": 0,
+   "zmiana_daty_przy_scaleniu": 0,
+   "domyka": true
+  },
+  "NSA|1989": {
+   "przed": 393,
+   "po": 393,
+   "usuniete": 0,
+   "zmiana_daty_przy_scaleniu": 0,
+   "domyka": true
+  },
+  "NSA|1990": {
+   "przed": 316,
+   "po": 316,
+   "usuniete": 0,
+   "zmiana_daty_przy_scaleniu": 0,
+   "domyka": true
+  },
+  "NSA|1991": {
+   "przed": 520,
+   "po": 520,
+   "usuniete": 0,
+   "zmiana_daty_przy_scaleniu": 0,
+   "domyka": true
+  },
+  "NSA|1992": {
+   "przed": 728,
+   "po": 728,
+   "usuniete": 0,
+   "zmiana_daty_przy_scaleniu": 0,
+   "domyka": true
+  },
+  "NSA|1993": {
+   "przed": 957,
+   "po": 957,
+   "usuniete": 0,
+   "zmiana_daty_przy_scaleniu": 0,
+   "domyka": true
+  },
+  "NSA|1994": {
+   "przed": 1334,
+   "po": 1334,
+   "usuniete": 0,
+   "zmiana_daty_przy_scaleniu": 0,
+   "domyka": true
+  },
+  "NSA|1995": {
+   "przed": 1351,
+   "po": 1351,
+   "usuniete": 0,
+   "zmiana_daty_przy_scaleniu": 0,
+   "domyka": true
+  },
+  "NSA|1996": {
+   "przed": 1346,
+   "po": 1346,
+   "usuniete": 0,
+   "zmiana_daty_przy_scaleniu": 0,
+   "domyka": true
+  },
+  "NSA|1997": {
+   "przed": 1503,
+   "po": 1503,
+   "usuniete": 0,
+   "zmiana_daty_przy_scaleniu": 0,
+   "domyka": true
+  },
+  "NSA|1998": {
+   "przed": 1796,
+   "po": 1796,
+   "usuniete": 0,
+   "zmiana_daty_przy_scaleniu": 0,
+   "domyka": true
+  },
+  "NSA|1999": {
+   "przed": 1511,
+   "po": 1511,
+   "usuniete": 0,
+   "zmiana_daty_przy_scaleniu": 0,
+   "domyka": true
+  },
+  "NSA|2000": {
+   "przed": 1550,
+   "po": 1550,
+   "usuniete": 0,
+   "zmiana_daty_przy_scaleniu": 0,
+   "domyka": true
+  },
+  "NSA|2001": {
+   "przed": 1664,
+   "po": 1664,
+   "usuniete": 0,
+   "zmiana_daty_przy_scaleniu": 0,
+   "domyka": true
+  },
+  "NSA|2002": {
+   "przed": 1444,
+   "po": 1444,
+   "usuniete": 0,
+   "zmiana_daty_przy_scaleniu": 0,
+   "domyka": true
+  },
+  "NSA|2003": {
+   "przed": 1061,
+   "po": 1056,
+   "usuniete": 5,
+   "zmiana_daty_przy_scaleniu": 0,
+   "domyka": true
+  },
+  "NSA|2004": {
+   "przed": 8199,
+   "po": 3488,
+   "usuniete": 2781,
+   "zmiana_daty_przy_scaleniu": -1930,
+   "domyka": true
+  },
+  "NSA|2005": {
+   "przed": 17693,
+   "po": 8397,
+   "usuniete": 6948,
+   "zmiana_daty_przy_scaleniu": -2348,
+   "domyka": true
+  },
+  "NSA|2006": {
+   "przed": 19879,
+   "po": 10348,
+   "usuniete": 9176,
+   "zmiana_daty_przy_scaleniu": -355,
+   "domyka": true
+  },
+  "NSA|2007": {
+   "przed": 20591,
+   "po": 10987,
+   "usuniete": 9579,
+   "zmiana_daty_przy_scaleniu": -25,
+   "domyka": true
+  },
+  "NSA|2008": {
+   "przed": 26979,
+   "po": 14613,
+   "usuniete": 12230,
+   "zmiana_daty_przy_scaleniu": -136,
+   "domyka": true
+  },
+  "NSA|2009": {
+   "przed": 27852,
+   "po": 14826,
+   "usuniete": 12698,
+   "zmiana_daty_przy_scaleniu": -328,
+   "domyka": true
+  },
+  "NSA|2010": {
+   "przed": 29945,
+   "po": 16937,
+   "usuniete": 12890,
+   "zmiana_daty_przy_scaleniu": -118,
+   "domyka": true
+  },
+  "NSA|2011": {
+   "przed": 32405,
+   "po": 17849,
+   "usuniete": 14471,
+   "zmiana_daty_przy_scaleniu": -85,
+   "domyka": true
+  },
+  "NSA|2012": {
+   "przed": 32881,
+   "po": 19432,
+   "usuniete": 12334,
+   "zmiana_daty_przy_scaleniu": -1115,
+   "domyka": true
+  },
+  "NSA|2013": {
+   "przed": 36438,
+   "po": 21557,
+   "usuniete": 13378,
+   "zmiana_daty_przy_scaleniu": -1503,
+   "domyka": true
+  },
+  "NSA|2014": {
+   "przed": 39207,
+   "po": 24662,
+   "usuniete": 18498,
+   "zmiana_daty_przy_scaleniu": 3953,
+   "domyka": true
+  },
+  "NSA|2015": {
+   "przed": 33985,
+   "po": 24619,
+   "usuniete": 13356,
+   "zmiana_daty_przy_scaleniu": 3990,
+   "domyka": true
+  },
+  "NSA|2016": {
+   "przed": 25844,
+   "po": 25844,
+   "usuniete": 0,
+   "zmiana_daty_przy_scaleniu": 0,
+   "domyka": true
+  },
+  "NSA|2017": {
+   "przed": 27687,
+   "po": 27687,
+   "usuniete": 0,
+   "zmiana_daty_przy_scaleniu": 0,
+   "domyka": true
+  },
+  "NSA|2018": {
+   "przed": 22298,
+   "po": 22297,
+   "usuniete": 1,
+   "zmiana_daty_przy_scaleniu": 0,
+   "domyka": true
+  },
+  "NSA|2019": {
+   "przed": 17831,
+   "po": 17831,
+   "usuniete": 0,
+   "zmiana_daty_przy_scaleniu": 0,
+   "domyka": true
+  },
+  "NSA|2020": {
+   "przed": 7599,
+   "po": 7598,
+   "usuniete": 1,
+   "zmiana_daty_przy_scaleniu": 0,
+   "domyka": true
+  },
+  "NSA|2021": {
+   "przed": 103,
+   "po": 102,
+   "usuniete": 1,
+   "zmiana_daty_przy_scaleniu": 0,
+   "domyka": true
+  },
+  "NSA|2022": {
+   "przed": 117,
+   "po": 115,
+   "usuniete": 2,
+   "zmiana_daty_przy_scaleniu": 0,
+   "domyka": true
+  },
+  "NSA|2023": {
+   "przed": 203,
+   "po": 202,
+   "usuniete": 1,
+   "zmiana_daty_przy_scaleniu": 0,
+   "domyka": true
+  },
+  "NSA|2024": {
+   "przed": 211,
+   "po": 210,
+   "usuniete": 1,
+   "zmiana_daty_przy_scaleniu": 0,
+   "domyka": true
+  },
+  "NSA|2025": {
+   "przed": 111,
+   "po": 111,
+   "usuniete": 0,
+   "zmiana_daty_przy_scaleniu": 0,
+   "domyka": true
+  },
+  "NSA|2026": {
+   "przed": 4,
+   "po": 4,
+   "usuniete": 0,
+   "zmiana_daty_przy_scaleniu": 0,
+   "domyka": true
+  },
+  "WSA|1995": {
+   "przed": 3,
+   "po": 2,
+   "usuniete": 0,
+   "zmiana_daty_przy_scaleniu": -1,
+   "domyka": true
+  },
+  "WSA|1997": {
+   "przed": 1,
+   "po": 0,
+   "usuniete": 0,
+   "zmiana_daty_przy_scaleniu": -1,
+   "domyka": true
+  },
+  "WSA|1998": {
+   "przed": 1,
+   "po": 0,
+   "usuniete": 0,
+   "zmiana_daty_przy_scaleniu": -1,
+   "domyka": true
+  },
+  "WSA|2000": {
+   "przed": 27,
+   "po": 0,
+   "usuniete": 0,
+   "zmiana_daty_przy_scaleniu": -27,
+   "domyka": true
+  },
+  "WSA|2001": {
+   "przed": 119,
+   "po": 14,
+   "usuniete": 0,
+   "zmiana_daty_przy_scaleniu": -105,
+   "domyka": true
+  },
+  "WSA|2002": {
+   "przed": 515,
+   "po": 30,
+   "usuniete": 0,
+   "zmiana_daty_przy_scaleniu": -485,
+   "domyka": true
+  },
+  "WSA|2003": {
+   "przed": 534,
+   "po": 35,
+   "usuniete": 0,
+   "zmiana_daty_przy_scaleniu": -499,
+   "domyka": true
+  },
+  "WSA|2004": {
+   "przed": 59219,
+   "po": 56711,
+   "usuniete": 2270,
+   "zmiana_daty_przy_scaleniu": -238,
+   "domyka": true
+  },
+  "WSA|2005": {
+   "przed": 63315,
+   "po": 60218,
+   "usuniete": 3258,
+   "zmiana_daty_przy_scaleniu": 161,
+   "domyka": true
+  },
+  "WSA|2006": {
+   "przed": 60386,
+   "po": 56966,
+   "usuniete": 2966,
+   "zmiana_daty_przy_scaleniu": -454,
+   "domyka": true
+  },
+  "WSA|2007": {
+   "przed": 72853,
+   "po": 61795,
+   "usuniete": 7329,
+   "zmiana_daty_przy_scaleniu": -3729,
+   "domyka": true
+  },
+  "WSA|2008": {
+   "przed": 106723,
+   "po": 81290,
+   "usuniete": 24775,
+   "zmiana_daty_przy_scaleniu": -658,
+   "domyka": true
+  },
+  "WSA|2009": {
+   "przed": 110807,
+   "po": 83983,
+   "usuniete": 27308,
+   "zmiana_daty_przy_scaleniu": 484,
+   "domyka": true
+  },
+  "WSA|2010": {
+   "przed": 119355,
+   "po": 91113,
+   "usuniete": 27495,
+   "zmiana_daty_przy_scaleniu": -747,
+   "domyka": true
+  },
+  "WSA|2011": {
+   "przed": 127875,
+   "po": 98078,
+   "usuniete": 30042,
+   "zmiana_daty_przy_scaleniu": 245,
+   "domyka": true
+  },
+  "WSA|2012": {
+   "przed": 134193,
+   "po": 101591,
+   "usuniete": 33967,
+   "zmiana_daty_przy_scaleniu": 1365,
+   "domyka": true
+  },
+  "WSA|2013": {
+   "przed": 168388,
+   "po": 112298,
+   "usuniete": 51288,
+   "zmiana_daty_przy_scaleniu": -4802,
+   "domyka": true
+  },
+  "WSA|2014": {
+   "przed": 191833,
+   "po": 122270,
+   "usuniete": 69742,
+   "zmiana_daty_przy_scaleniu": 179,
+   "domyka": true
+  },
+  "WSA|2015": {
+   "przed": 168778,
+   "po": 124239,
+   "usuniete": 53895,
+   "zmiana_daty_przy_scaleniu": 9356,
+   "domyka": true
+  },
+  "WSA|2016": {
+   "przed": 125298,
+   "po": 125265,
+   "usuniete": 16,
+   "zmiana_daty_przy_scaleniu": -17,
+   "domyka": true
+  },
+  "WSA|2017": {
+   "przed": 115577,
+   "po": 115563,
+   "usuniete": 6,
+   "zmiana_daty_przy_scaleniu": -8,
+   "domyka": true
+  },
+  "WSA|2018": {
+   "przed": 89869,
+   "po": 89863,
+   "usuniete": 5,
+   "zmiana_daty_przy_scaleniu": -1,
+   "domyka": true
+  },
+  "WSA|2019": {
+   "przed": 57992,
+   "po": 57987,
+   "usuniete": 4,
+   "zmiana_daty_przy_scaleniu": -1,
+   "domyka": true
+  },
+  "WSA|2020": {
+   "przed": 27876,
+   "po": 27868,
+   "usuniete": 0,
+   "zmiana_daty_przy_scaleniu": -8,
+   "domyka": true
+  },
+  "WSA|2021": {
+   "przed": 139,
+   "po": 138,
+   "usuniete": 0,
+   "zmiana_daty_przy_scaleniu": -1,
+   "domyka": true
+  },
+  "WSA|2022": {
+   "przed": 146,
+   "po": 142,
+   "usuniete": 0,
+   "zmiana_daty_przy_scaleniu": -4,
+   "domyka": true
+  },
+  "WSA|2023": {
+   "przed": 240,
+   "po": 239,
+   "usuniete": 0,
+   "zmiana_daty_przy_scaleniu": -1,
+   "domyka": true
+  },
+  "WSA|2024": {
+   "przed": 261,
+   "po": 259,
+   "usuniete": 1,
+   "zmiana_daty_przy_scaleniu": -1,
+   "domyka": true
+  },
+  "WSA|2025": {
+   "przed": 168,
+   "po": 167,
+   "usuniete": 0,
+   "zmiana_daty_przy_scaleniu": -1,
+   "domyka": true
+  },
+  "WSA|2026": {
+   "przed": 7,
+   "po": 7,
+   "usuniete": 0,
+   "zmiana_daty_przy_scaleniu": 0,
+   "domyka": true
+  }
+ },
+ "kosz": {
+  "sciezka": "/danaco/kosz/danaco-lex/duplikaty-WSA-NSA-20260914.jsonl.zst",
+  "typy": {
+   "rekord_tresci": 472718,
+   "wiersz_wykazu": 472718
+  },
+  "rozmiar_bajtow": 1326067073
+ }
+}

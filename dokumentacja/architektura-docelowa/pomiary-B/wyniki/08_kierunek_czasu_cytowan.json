@@ -1,0 +1,34 @@
+{
+ "orzeczen_z_data": 3172060,
+ "rozklad_rangi": {
+  "3": 89930,
+  "0": 203427,
+  "4": 1963298,
+  "1": 445968,
+  "5": 54533,
+  "6": 144503,
+  "2": 14299,
+  "7": 58109,
+  "8": 198254
+ },
+ "krawedzi_sprawdzonych": 4927967,
+ "cel_pozniejszy_niz_zrodlo": 92872,
+ "udzial_cel_pozniejszy": 0.0188,
+ "cel_z_ta_sama_data": 101625,
+ "krawedzi_bez_daty": 561,
+ "cytowanie_samego_siebie": 0,
+ "roznica_lat_przy_celu_pozniejszym": {
+  "0": 51642,
+  "1": 31764,
+  "2": 6234,
+  "3": 1710,
+  "4": 705,
+  "5": 343,
+  "6": 146,
+  "7": 141,
+  "8": 59,
+  "9": 27,
+  "10": 101
+ },
+ "czas_s": 13.3
+}

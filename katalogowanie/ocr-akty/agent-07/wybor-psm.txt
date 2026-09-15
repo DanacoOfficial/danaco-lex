@@ -1,0 +1,1 @@
+psm: test na 3 stronach (1957/300 s1, 1954/240 s1, 1961/24 s1): psm1 i psm3 daja identyczny tekst (udzial 0.932/0.876/0.904); wybrano psm 1

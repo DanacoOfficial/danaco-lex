@@ -41,7 +41,9 @@ from concurrent.futures import ThreadPoolExecutor
 HOST = "www.sn.pl"
 SCIEZKA = "/pl/wyszukiwarka-orzeczen"
 STALE = {"option": "com_ajax", "plugin": "snproxy", "format": "json"}
-CEL = "/danaco/projekty/danaco-lex/zrodla/orzeczenia/sn"
+# Katalog wynikow przestawialny, bo limiter sn.pl liczy zadania na adres:
+# ten sam skrypt pracuje na kilku maszynach, kazda na swoim zakresie miesiecy.
+CEL = os.environ.get("SN_CEL", "/danaco/projekty/danaco-lex/zrodla/orzeczenia/sn")
 UA = ("Mozilla/5.0 (X11; Linux x86_64) DanacoLEX/2.0 "
       "(kontakt: dnaharnowicz@danaco-group.pl)")
 

@@ -1,0 +1,1 @@
+porownanie na D19190214.pdf (3 strony): psm1=0.885 psm3=0.885 -> wybrano psm 1

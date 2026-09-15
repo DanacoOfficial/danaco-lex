@@ -47,3 +47,25 @@ node_modules/
 *.log
 *.lock
 *.pid
+*.out
+/.narzedzia/
+
+# Dane robocze w katalogowanie/ — wyniki biegów, nie kod (kanoniczne dane leżą w zrodla/).
+/katalogowanie/autotezy/wyniki/
+/katalogowanie/autotezy/wyniki-poprawione/
+/katalogowanie/autotezy/komplet-do-odbioru/*.jsonl
+/katalogowanie/dedup-WSA-NSA/wynik/*.jsonl
+/katalogowanie/korekty-dat-proweniencja/**/*.jsonl
+/katalogowanie/ocr-akty/**/slowa.txt
+/katalogowanie/ocr-akty/**/strony-do-ocr.tsv
+/katalogowanie/ocr-akty/**/formy.pkl
+/katalogowanie/pobieranie-*/**/*.jsonl
+/katalogowanie/pobieranie-*/**/*.tsv
+/katalogowanie/**/pobrane/
+/katalogowanie/**/venv/
+/pozyskiwanie/tk/ids-do-pobrania.txt
+/katalogowanie/autotezy/paczka-korekcyjna-galezi/paczki/
+/katalogowanie/autotezy/paczka-korekcyjna-galezi/wykaz-1229.*
+/katalogowanie/korekty-dat-proweniencja/**/*.json
+/katalogowanie/ocr-akty/**/wyniki.tsv
+*.pkl

@@ -240,7 +240,40 @@ def kotwice(wiersze, zajete, odnosniki):
     return wynik
 
 
+_MAPA_LANCUCHOW = {}
+
+
+def tozsamosc_aktu(eli):
+    """Zwraca (eli aktu macierzystego, powód podejrzenia albo None) dla ELI z nazwy pliku.
+
+    Plik eli-U bywa nazwany ELI obwieszczenia z tekstem jednolitym; bez zwinięcia do aktu
+    macierzystego ten sam akt występował pod dwiema tożsamościami (538 rekordów). Ta sama
+    reguła co w przepisy_daty_z_wersji.py, żeby obie gałęzie orzekały jednakowo.
+    ELI, które nie jest obwieszczeniem, a wskazuje ustawę zmieniającą bez tekstu
+    jednolitego, jest podejrzane (DU/1992/85 zamiast UPDOP DU/1992/86): nazwa pliku
+    nie gwarantuje zgodności z treścią PDF.
+    """
+    if not _MAPA_LANCUCHOW:
+        rejestr = reg.wczytaj_rejestr()
+        _MAPA_LANCUCHOW["mapa"] = reg.zbuduj_mape_lancuchow(rejestr)[0]
+        _MAPA_LANCUCHOW["rejestr"] = rejestr
+    mapa, rejestr = _MAPA_LANCUCHOW["mapa"], _MAPA_LANCUCHOW["rejestr"]
+    if not eli:
+        return eli, None
+    if eli in mapa:
+        return mapa[eli], None
+    wpis = rejestr.get(eli) or {}
+    krawedzie = wpis.get("references") or {}
+    if not wpis:
+        return eli, "ELI z nazwy pliku nieznane rejestrowi"
+    if reg.KRAWEDZ_INF_O_TJ not in krawedzie and re.search(r"\bo zmianie\b", wpis.get("title") or "", re.IGNORECASE):
+        return eli, "ELI z nazwy pliku wskazuje akt zmieniajacy bez tekstu jednolitego; tresc PDF niesprawdzona"
+    return eli, None
+
+
 def przetworz_plik(sciezka, eli):
+    eli_z_nazwy = eli
+    eli, eli_podejrzane = tozsamosc_aktu(eli)
     wiersze = tekst_pdf(sciezka)
     odnosniki, zajete = zbierz_odnosniki(wiersze)
     nowelizacyjne = {n: o for n, o in odnosniki.items() if o["rodzaj"] == "nowelizacyjny"}
@@ -261,6 +294,8 @@ def przetworz_plik(sciezka, eli):
             "akt_zmieniajacy": akt,
             "rodzaj_zmiany": rodzaj_zmiany(nowelizacyjne[numer]["tekst"]),
             "zrodlo_daty": "eli-U:odnośnik",
+            "eli_z_nazwy_pliku": eli_z_nazwy,
+            "eli_podejrzane": eli_podejrzane,
             "jakosc_publikatora": jakosc,
             "tresc_odnosnika": nowelizacyjne[numer]["tekst"][:400],
             "kotwica_wycinek": wycinek,
@@ -278,6 +313,8 @@ def przetworz_plik(sciezka, eli):
             "akt_zmieniajacy": akt,
             "rodzaj_zmiany": rodzaj_zmiany(nowelizacyjne[numer]["tekst"]),
             "zrodlo_daty": "eli-U:odnośnik (jednostka z treści odnośnika, bez kotwicy w tekście)",
+            "eli_z_nazwy_pliku": eli_z_nazwy,
+            "eli_podejrzane": eli_podejrzane,
             "jakosc_publikatora": jakosc,
             "tresc_odnosnika": nowelizacyjne[numer]["tekst"][:400],
             "kotwica_wycinek": None,

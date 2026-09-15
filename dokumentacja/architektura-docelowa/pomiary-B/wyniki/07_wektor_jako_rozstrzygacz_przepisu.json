@@ -1,0 +1,26 @@
+{
+ "artykulow_w_indeksie": 5740,
+ "proba": 800,
+ "skrot_kropkowy": {
+  "hit@1": 0.4612,
+  "hit@5": 0.8838,
+  "blad_inny_akt": 424,
+  "blad_inny_numer_tego_aktu": 7,
+  "rozbior_regulowy_hit@1": 1.0
+ },
+ "nazwa_w_dopelniaczu": {
+  "hit@1": 0.7662,
+  "hit@5": 0.9862,
+  "blad_inny_akt": 182,
+  "blad_inny_numer_tego_aktu": 5,
+  "rozbior_regulowy_hit@1": 1.0
+ },
+ "zapis_minimalny": {
+  "hit@1": 0.6062,
+  "hit@5": 0.905,
+  "blad_inny_akt": 295,
+  "blad_inny_numer_tego_aktu": 20,
+  "rozbior_regulowy_hit@1": 1.0
+ },
+ "czas_s": 171.0
+}

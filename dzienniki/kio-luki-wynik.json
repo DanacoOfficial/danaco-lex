@@ -1,0 +1,910 @@
+{
+ "podsumowanie": {
+  "poza-zakresem": 18,
+  "pdf-niedostepny": 8,
+  "nie-istnieje": 144,
+  "pobrany": 1
+ },
+ "wyniki": [
+  {
+   "id": 10233,
+   "stan": "poza-zakresem",
+   "rok": 2018,
+   "sygnatura": "KIO 2495/18",
+   "data": "14-12-2018"
+  },
+  {
+   "id": 10234,
+   "stan": "poza-zakresem",
+   "rok": 2018,
+   "sygnatura": "KIO 2498/18",
+   "data": "17-12-2018"
+  },
+  {
+   "id": 10235,
+   "stan": "poza-zakresem",
+   "rok": 2018,
+   "sygnatura": "KIO 2499/18",
+   "data": "14-12-2018"
+  },
+  {
+   "id": 10236,
+   "stan": "poza-zakresem",
+   "rok": 2018,
+   "sygnatura": "KIO 2501/18 / uwzględnione KIO 2502/18 / uwzględnione KIO 2504/18",
+   "data": "20-12-2018"
+  },
+  {
+   "id": 10237,
+   "stan": "poza-zakresem",
+   "rok": 2018,
+   "sygnatura": "KIO 2503/18",
+   "data": "17-12-2018"
+  },
+  {
+   "id": 10238,
+   "stan": "poza-zakresem",
+   "rok": 2018,
+   "sygnatura": "KIO 2506/18",
+   "data": "21-12-2018"
+  },
+  {
+   "id": 10239,
+   "stan": "poza-zakresem",
+   "rok": 2018,
+   "sygnatura": "KIO 2509/18",
+   "data": "18-12-2018"
+  },
+  {
+   "id": 10240,
+   "stan": "poza-zakresem",
+   "rok": 2018,
+   "sygnatura": "KIO 2520/18",
+   "data": "17-12-2018"
+  },
+  {
+   "id": 10241,
+   "stan": "poza-zakresem",
+   "rok": 2018,
+   "sygnatura": "KIO 2525/18",
+   "data": "19-12-2018"
+  },
+  {
+   "id": 10242,
+   "stan": "poza-zakresem",
+   "rok": 2018,
+   "sygnatura": "KIO 2526/18",
+   "data": "19-12-2018"
+  },
+  {
+   "id": 10243,
+   "stan": "poza-zakresem",
+   "rok": 2018,
+   "sygnatura": "KIO 2553/18",
+   "data": "27-12-2018"
+  },
+  {
+   "id": 10244,
+   "stan": "poza-zakresem",
+   "rok": 2018,
+   "sygnatura": "KIO 2534/18",
+   "data": "21-12-2018"
+  },
+  {
+   "id": 10245,
+   "stan": "poza-zakresem",
+   "rok": 2018,
+   "sygnatura": "KIO 2535/18",
+   "data": "21-12-2018"
+  },
+  {
+   "id": 10246,
+   "stan": "poza-zakresem",
+   "rok": 2018,
+   "sygnatura": "KIO 2538/18",
+   "data": "27-12-2018"
+  },
+  {
+   "id": 10247,
+   "stan": "poza-zakresem",
+   "rok": 2018,
+   "sygnatura": "KIO 2552/18",
+   "data": "28-12-2018"
+  },
+  {
+   "id": 10250,
+   "stan": "poza-zakresem",
+   "rok": 2018,
+   "sygnatura": "KIO 2567/18",
+   "data": "27-12-2018"
+  },
+  {
+   "id": 10253,
+   "stan": "poza-zakresem",
+   "rok": 2018,
+   "sygnatura": "KIO 2577/18",
+   "data": "27-12-2018"
+  },
+  {
+   "id": 10270,
+   "stan": "poza-zakresem",
+   "rok": 2018,
+   "sygnatura": "KIO 2641/18",
+   "data": "14-01-2018"
+  },
+  {
+   "id": 10738,
+   "stan": "pdf-niedostepny",
+   "kod": 200,
+   "sygnatura": "KIO 579/19"
+  },
+  {
+   "id": 11705,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 11715,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 13481,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 13483,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 15056,
+   "stan": "pdf-niedostepny",
+   "kod": 200,
+   "sygnatura": "KIO 242/21"
+  },
+  {
+   "id": 15610,
+   "stan": "pdf-niedostepny",
+   "kod": 200,
+   "sygnatura": "KIO 2130/21"
+  },
+  {
+   "id": 21096,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 21147,
+   "stan": "pdf-niedostepny",
+   "kod": 200,
+   "sygnatura": "KIO 4146/24"
+  },
+  {
+   "id": 22087,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 22088,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 22107,
+   "stan": "pdf-niedostepny",
+   "kod": 200,
+   "sygnatura": "KIO 1946/24"
+  },
+  {
+   "id": 23232,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 23321,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24016,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24380,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24382,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24385,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24386,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24387,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24408,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24814,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24815,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24816,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24817,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24818,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24819,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24820,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24821,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24822,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24823,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24824,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24825,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24826,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24827,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24828,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24829,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24830,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24831,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24832,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24833,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24834,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24835,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24836,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24837,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24838,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24839,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24840,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24841,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24842,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24843,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24844,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24845,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24846,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24847,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24848,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24849,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24850,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24851,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24852,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24853,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24854,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24855,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24856,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24857,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24858,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24859,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24860,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24861,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24862,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24863,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24864,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24865,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24866,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24867,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24868,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24869,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24870,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24871,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24872,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24873,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24874,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24875,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24876,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24877,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24878,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24879,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24880,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24881,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24882,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24883,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24884,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24885,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 24986,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 25105,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 25106,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 25107,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 25111,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 25112,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 25113,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 25114,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 25301,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 25352,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 25519,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 25658,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 25677,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 26036,
+   "stan": "pdf-niedostepny",
+   "kod": 200,
+   "sygnatura": "KIO 3335/23"
+  },
+  {
+   "id": 26392,
+   "stan": "pdf-niedostepny",
+   "kod": 200,
+   "sygnatura": "KIO 2297/23"
+  },
+  {
+   "id": 26866,
+   "stan": "pdf-niedostepny",
+   "kod": 200,
+   "sygnatura": "KIO 1248/23"
+  },
+  {
+   "id": 26953,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 27024,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 27025,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 27028,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 27052,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 27066,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 27067,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 27068,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 27069,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 27294,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 27737,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 28171,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 28520,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 29052,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 29096,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 29119,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 29227,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 29278,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 29293,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 29344,
+   "stan": "pobrany",
+   "plik": "2025/KIO_1056_25_umorzenie_post_powania_KIO_1088_25_umorzenie_post_powania_KIO_1087_2__id29344.pdf",
+   "sygnatura": "KIO 1056/25 / umorzenie postępowania KIO 1088/25 / umorzenie postępowania KIO 1087/25 / umorzenie postępowania KIO 1086/25 / umorzenie postępowania KIO 1085/25 / umorzenie postępowania KIO 1083/25 / umorzenie postępowania KIO 1082/25 / umorzenie postępowania KIO 1081/25 / umorzenie postępowania KIO 1080/25 / umorzenie postępowania KIO 1078/25 / umorzenie postępowania KIO 1077/25 / umorzenie postępowania KIO 1076/25 / umorzenie postępowania KIO 1075/25 / umorzenie postępowania KIO 1061/25 / umorzenie postępowania KIO 1060/25 / umorzenie postępowania KIO 1059/25 / umorzenie postępowania KIO 1058/25 / umorzenie postępowania KIO 1057/25 / umorzenie postępowania KIO 1089/25 / umorzenie postępowania KIO 1090/25"
+  },
+  {
+   "id": 29421,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 29497,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 29537,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 29554,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 29555,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 29565,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 29606,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 29809,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 29941,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 29961,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 30046,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 31191,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 31225,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 31226,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 31227,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 31228,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 31229,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 31230,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 31231,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 31294,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 31393,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 31394,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 32470,
+   "stan": "nie-istnieje",
+   "kod": 404
+  },
+  {
+   "id": 32992,
+   "stan": "nie-istnieje",
+   "kod": 404
+  }
+ ]
+}

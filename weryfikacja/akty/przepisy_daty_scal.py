@@ -10,6 +10,10 @@ co dokładnie trzyma w ręku.
 import json
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import przypisy_ujednoliconych as prz
 
 KATALOG = "/danaco/projekty/danaco-lex/zrodla/wyciag/naprawa"
 CZESCI = [
@@ -25,7 +29,10 @@ def main():
                "bez_daty": 0, "z_jednostka": 0, "bez_jednostki": 0,
                "z_aktem_zmieniajacym": 0, "aktow": 0, "powody": {}}
     akty = set()
-    with open(PLIK_WYNIK, "w", encoding="utf-8") as wy:
+    licznik["rekordow_eli_u_zwinietych_do_aktu"] = 0
+    licznik["rekordow_eli_u_podejrzanych"] = 0
+    licznik["wg_rodzaju_rekordu"] = {}
+    with open(PLIK_WYNIK + ".nowy", "w", encoding="utf-8") as wy:
         for zrodlo, sciezka in CZESCI:
             if not os.path.exists(sciezka):
                 continue
@@ -34,9 +41,23 @@ def main():
                     if not b.strip():
                         continue
                     o = json.loads(b)
+                    eli_aktu = o.get("eli_aktu")
+                    if zrodlo.startswith("eli-U"):
+                        # Część odnośników powstała przed zwinięciem obwieszczeń; reguła
+                        # jest idempotentna, więc stosujemy ją ponownie przy scaleniu.
+                        eli_z_nazwy = o.get("eli_z_nazwy_pliku") or eli_aktu
+                        eli_aktu, podejrzane = prz.tozsamosc_aktu(eli_z_nazwy)
+                        if eli_aktu != eli_z_nazwy:
+                            licznik["rekordow_eli_u_zwinietych_do_aktu"] += 1
+                        if podejrzane:
+                            licznik["rekordow_eli_u_podejrzanych"] += 1
                     wiersz = {
+                        # Zdarzenie z odnośnika ma otwarty koniec i nie jest zakresem
+                        # obowiązywania; pole oddziela je od brzmień, które trafiają do
+                        # tabeli z ograniczeniem EXCLUDE.
+                        "rodzaj_rekordu": "zdarzenie" if zrodlo.startswith("eli-U") else o.get("rodzaj_rekordu"),
                         "zrodlo": zrodlo,
-                        "eli_aktu": o.get("eli_aktu"),
+                        "eli_aktu": eli_aktu,
                         "skrot": o.get("skrot"),
                         "jednostka": o.get("jednostka"),
                         "obowiazuje_od": o.get("data_zmiany") if zrodlo.startswith("eli-U") else o.get("obowiazuje_od"),
@@ -50,6 +71,15 @@ def main():
                         "odnosnik_nr": o.get("odnosnik_nr"),
                         "tresc_odnosnika": o.get("tresc_odnosnika"),
                     }
+                    for pole in ("luka_materialu", "wersje_z_dwoma_brzmieniami", "skrot_budujacy_os", "mozliwe_rozszczepienie_z"):
+                        if o.get(pole):
+                            wiersz[pole] = o[pole]
+                    if zrodlo.startswith("eli-U"):
+                        wiersz["eli_z_nazwy_pliku"] = eli_z_nazwy
+                        if podejrzane:
+                            wiersz["eli_podejrzane"] = podejrzane
+                    r = wiersz["rodzaj_rekordu"]
+                    licznik["wg_rodzaju_rekordu"][r] = licznik["wg_rodzaju_rekordu"].get(r, 0) + 1
                     if o.get("powod"):
                         wiersz["powod"] = o["powod"]
                     elif wiersz["obowiazuje_od"] is None:
@@ -78,13 +108,20 @@ def main():
                     if wiersz["eli_aktu"]:
                         akty.add(wiersz["eli_aktu"])
                     wy.write(json.dumps(wiersz, ensure_ascii=False) + "\n")
+    import przepisy_daty_z_wersji as wersje_mod
+    kontrola = wersje_mod.sprawdz_os(PLIK_WYNIK + ".nowy")
+    licznik["kontrola_osi"] = kontrola
+    if kontrola["wierszy"] != licznik["wierszy"] or kontrola["par_z_nakladka"] or kontrola["okresow_pustych_lub_ujemnych"] or kontrola["luk"]:
+        raise SystemExit("os niespojna, plik zostaje jako %s.nowy: %s" % (PLIK_WYNIK, kontrola))
+    os.replace(PLIK_WYNIK + ".nowy", PLIK_WYNIK)
     licznik["aktow"] = len(akty)
     for nazwa in ("METRYKA-przepisy-daty-odnosniki.json", "METRYKA-przepisy-daty-wersje.json"):
         sciezka = os.path.join(KATALOG, nazwa)
         if os.path.exists(sciezka):
             licznik.setdefault("metryki_czesciowe", {})[nazwa] = json.load(open(sciezka, encoding="utf-8"))
-    with open(PLIK_METRYKA, "w", encoding="utf-8") as f:
+    with open(PLIK_METRYKA + ".nowy", "w", encoding="utf-8") as f:
         json.dump(licznik, f, ensure_ascii=False, indent=1)
+    os.replace(PLIK_METRYKA + ".nowy", PLIK_METRYKA)
     print(json.dumps({k: v for k, v in licznik.items() if k != "metryki_czesciowe"}, ensure_ascii=False, indent=1))
 
 
