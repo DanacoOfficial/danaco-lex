@@ -40,3 +40,13 @@ SELECT count(*) AS bez_tytulu FROM pismiennictwo.linia WHERE tytul = '';
 SELECT tytul, cytowan, wiazan_mocnych, ugruntowana
   FROM pismiennictwo.linia WHERE pochodzenie = 'linia_z_cytowan'
  ORDER BY cytowan DESC LIMIT 8;
+
+-- Poprawka 15.09 04:40: 2 313 linii ma jednostkę, ale akt bez skrótu — tytuł wyszedł
+-- bez adresu przepisu. Dla nich adresem jest oznaczenie jednostki („art. 99 DU/2025/636”).
+UPDATE pismiennictwo.linia l
+   SET tytul = j.oznaczenie || ' — ' || l.tytul
+  FROM akty.jednostka j
+ WHERE j.id = l.jednostka_id
+   AND l.pochodzenie = 'linia_z_cytowan'
+   AND l.tytul LIKE 'linia wokół%'
+   AND j.oznaczenie IS NOT NULL;
