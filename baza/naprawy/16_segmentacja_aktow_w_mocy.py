@@ -1,0 +1,630 @@
+#!/usr/bin/env python3
+"""Poziom NAJWYŻSZY (art./§) z cięcia własnego tekstu aktu w mocy.
+
+43 120 aktów w mocy ma pobrany tekst (`akty.akt_tekst`), ale zero jednostek
+(`akty.jednostka`) — tor adresowy ich nie zna. Główny ładowacz
+`baza/ladowanie/akty_jednostki.py` konsumuje wykaz `artykuly`, w którym aktów
+z dziury nie ma. Ten skrypt dokłada JEDEN najwyższy poziom na akt, tnąc sam
+tekst z `akty.akt_tekst`. Głębsze poziomy (ust./pkt) domykają potem 15 i 13 na
+już wstawionych art./par — bez duplikacji (ON CONFLICT + NOT EXISTS dziecka).
+
+Znacznik wg typu aktu (spec badacza):
+  * Rozporządzenie / Zarządzenie / Uchwała → cięcie na „§ N." (poziom 'par').
+    Rozporządzeń NIE tniemy na „art." — „Na podstawie art. … ustawy …" w
+    preambule to cytat cudzego aktu; § pomija go z natury.
+  * Ustawa / Dekret → cięcie na „Art. N." (poziom 'art').
+
+Preambuła do pierwszego znacznika (§ 1 / Art. 1) nie jest jednostką.
+
+BRAMKI — akt przyjęty tylko, gdy WSZYSTKIE spełnione; inaczej cały akt idzie
+do `wspolne.kolejka_reczna` z jawnym powodem (nigdy „na siłę", nigdy NULL):
+  * pierwszy znacznik to numer 1;
+  * numeracja ciągła i rosnąca 1..k (k≥2), bez dziur i restartów — sygnał
+    plików obejmujących kilka pozycji Dziennika;
+  * żaden znacznik z literą (§ 2a) ani indeksem górnym (§ 12¹) — pierwszy bieg
+    ich nie obejmuje (jak 15 odrzuca „ustep-z-litera"), rozszerzyć później;
+  * w treści jednostki (po 40 znakach) nie zaczyna się inny akt: nagłówek
+    wersalikami ani „Poz. N" (RE_NOWY_AKT z 09) — ochrona przed przeciekiem
+    skanu strona-po-stronie;
+  * każdy fragment ma litery;
+  * sklejenie fragmentów odtwarza dosłownie ogon oryginału.
+
+Tani pre-filtr: akt, któremu N6 (`akty.jsonl`) nadał wadę numeracji albo powód
+„naglowki-tylko-w-cytatach", idzie do kolejki bez cięcia — bramka ciągłości i
+tak by go odrzuciła.
+
+Zapis (tryb --wczytaj): nowe wiersze do `akty.jednostka`, `wspolne.indeks`,
+`akty.brzmienie` jednym CTE, partiami po aktach (atomowo, wznawialnie — kandydat
+wymaga zera jednostek aktu). Brzmienie: obowiazuje = daterange(od, do, '[)'),
+od = coalesce(wejscie_w_zycie, data_aktu), do = data_uchylenia; zrodlo 'biezace'
+gdy tekst odpowiada stanowi bieżącemu, inaczej 'historyczne'; pewnosc
+'ciecie-aktu'. Akt z pustym zakresem (uchylenie ≤ wejście) idzie do kolejki.
+
+    /danaco/programy/srodowiska/lex/bin/python3 baza/naprawy/16_segmentacja_aktow_w_mocy.py --na-sucho [--probka N]
+    /danaco/programy/srodowiska/lex/bin/python3 baza/naprawy/16_segmentacja_aktow_w_mocy.py --wczytaj [--partia N]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import random
+import re
+import time
+from pathlib import Path
+
+import psycopg
+
+KORZEN = Path(__file__).resolve().parents[2]
+DSN = os.environ.get("LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
+DZIENNIK = KORZEN / "dzienniki"
+N6 = KORZEN / "zrodla/02-przepisy/przepisy-v2/pelny"
+PEWNOSC = "ciecie-aktu"
+
+POZIOM = {"Rozporządzenie": "par", "Zarządzenie": "par", "Uchwała": "par",
+          "Ustawa": "art", "Dekret": "art"}
+PRIORYTET = ("Rozporządzenie", "Ustawa", "Dekret")
+
+# Znacznik jednostki na początku wiersza; przed cyfrą nie stoi litera/cyfra (§
+# albo „Art." to gwarantują), po numerze kropka — postać redakcyjna „§ 1.",
+# „Art. 1.". Grupa 2 łapie ewentualną literę (2a) do odrzutu.
+RE_PAR = re.compile(r"(?:(?<=\n)|(?<=\A))[ \t]*§[ \t]*(\d{1,4})([a-z]?)\.")
+RE_ART = re.compile(r"(?:(?<=\n)|(?<=\A))[ \t]*Art\.[ \t]*(\d{1,4})([a-z]?)\.")
+# Znacznik z indeksem górnym / daszkiem — pierwszy bieg takich aktów nie tnie.
+RE_PAR_GORNY = re.compile(r"(?:(?<=\n)|(?<=\A))[ \t]*§[ \t]*\d{1,4}[⁰¹²³⁴⁵⁶⁷⁸⁹^]")
+RE_ART_GORNY = re.compile(r"(?:(?<=\n)|(?<=\A))[ \t]*Art\.[ \t]*\d{1,4}[⁰¹²³⁴⁵⁶⁷⁸⁹^]")
+# Początek kolejnego aktu w treści jednostki — przeciek skanu strona-po-stronie
+# (kalka RE_NOWY_AKT z 09_n6_jednostki_bezpieczne.py).
+RE_NOWY_AKT = re.compile(
+    r"\n\s*(?:USTAWA|ROZPORZĄDZENIE|ZARZĄDZENIE|UCHWAŁA|OBWIESZCZENIE|POSTANOWIENIE"
+    r"|KOMUNIKAT|DECYZJA|DEKRET|OKÓLNIK|INSTRUKCJA)\b"
+    r"|\n\s*Poz\.\s*\d+")
+RE_LITERY = re.compile(r"[A-Za-zĄąĆćĘꣳŃńÓóŚśŻżŹź]")
+# Początek KOLEJNEJ pozycji tego samego numeru dziennika: wiersz z samym numerem
+# pozycji, a pod nim rodzaj aktu wersalikami. Tak Dziennik otwiera każdą pozycję,
+# więc ten układ jest podpisem końca aktu bieżącego, nie cytatem w treści.
+RE_KOLEJNA_POZYCJA = re.compile(
+    r"\n[ \t]*(\d{1,4})[ \t]*\n[ \t]*"
+    r"(?:USTAWA|ROZPORZĄDZENIE|ZARZĄDZENIE|UCHWAŁA|OBWIESZCZENIE|POSTANOWIENIE"
+    r"|KOMUNIKAT|DECYZJA|DEKRET|OKÓLNIK|INSTRUKCJA)\b")
+
+
+class Odrzut(Exception):
+    def __init__(self, powod: str):
+        self.powod = powod
+
+
+def bez_wlasnego_naglowka(tekst: str, wlasna_pozycja: int | None) -> str:
+    """Usuwa żywą paginę wydawnictwa urzędowego z tekstu przed sprawdzeniem.
+
+    Dziennik Ustaw powtarza na każdej stronie nagłówek „Dziennik Ustaw Nr 196 —
+    14363 — Poz. 1299", a Monitor Polski swój odpowiednik. Dla `RE_NOWY_AKT`
+    człon „Poz. 1299" wygląda jak początek innego aktu, więc **każdy akt dłuższy
+    niż jedna strona** trafiał do odrzutu `w-tekscie-inny-akt` — 943 akty w biegu
+    z 15.09.2026. To nie przeciek cudzego tekstu, tylko własna pagina.
+
+    Usuwamy wyłącznie paginę z **własnym** numerem pozycji. Pozycja cudza
+    zostaje i nadal odrzuca akt, bo tam ochrona ma sens.
+    """
+    if wlasna_pozycja is None:
+        return tekst
+    poz = str(wlasna_pozycja)
+    rodzaje = (r"(?:USTAWA|ROZPORZĄDZENIE|ZARZĄDZENIE|UCHWAŁA|OBWIESZCZENIE"
+               r"|POSTANOWIENIE|KOMUNIKAT|DECYZJA|DEKRET)")
+    # Cały blok nagłówka własnego naraz: pagina z numerem pozycji, numer pozycji
+    # w osobnym wierszu i wiersz z rodzajem aktu wersalikami. Wydobycie tekstu
+    # z PDF-u powtarza ten blok na każdej stronie, więc w dłuższym akcie wraca
+    # w środku jednostki. Usuwanie po kawałku nie wystarcza: po zdjęciu numeru
+    # sam wiersz „ROZPORZĄDZENIE MINISTRA…" nadal pasuje do RE_NOWY_AKT.
+    #
+    # Numer musi być **własny**. Cudzy zostaje i nadal odrzuca akt, bo tam
+    # w Dzienniku naprawdę zaczyna się następna pozycja — tak wyszło przy
+    # DU/2002/1202, gdzie w środku stoi „1203 OBWIESZCZENIE PREZESA RADY MINISTRÓW".
+    tekst = re.sub(
+        r"\n[^\n]{0,80}?Poz\.\s*0*" + poz + r"[^\n]*"
+        # Zamykające `[ \t]*`, nie `\s*`: `\s` obejmuje znak nowej linii, więc
+        # greedy `\s*` zjadał go razem z numerem i trzeci człon niżej nie miał
+        # już przed sobą `\n`. Wiersz „ROZPORZĄDZENIE MINISTRA…" zostawał
+        # w tekście i nadal odrzucał akt jako `w-tekscie-inny-akt` — mimo
+        # zdjętej paginy. Wiodące `\s*` zostaje: między paginą a numerem
+        # bywają puste wiersze.
+        r"(?:\n\s*0*" + poz + r"[ \t]*)?"
+        r"(?:\n\s*" + rodzaje + r"[^\n]*)?",
+        "\n", tekst)
+    # Sam powtórzony numer z nagłówkiem, bez paginy nad nim.
+    return re.sub(
+        r"\n\s*0*" + poz + r"\s*\n\s*" + rodzaje + r"[^\n]*", "\n", tekst)
+
+
+def bez_ogona_kolejnej_pozycji(tekst: str, wlasna_pozycja: int | None) -> str:
+    """Ucina tekst tam, gdzie zaczyna się następna pozycja tego samego dziennika.
+
+    Wydobycie tekstu z PDF-u nie kończy się na akcie — leci dalej przez resztę
+    numeru dziennika, więc do `akty.akt_tekst` trafia akt własny ze sklejonym
+    ogonem aktów sąsiednich. Po własnych „§ 1..5" idzie cudze „§ 1..2", co bramka
+    ciągłości opisuje jako `numeracja-nierosnaca-lub-restart`, a gdy sąsiad nie ma
+    znaczników — jako `w-tekscie-inny-akt`.
+
+    Ucinamy WYŁĄCZNIE na jednoznacznym podpisie numerowym: wiersz z samym numerem
+    pozycji (różnym od własnego) i pod nim rodzaj aktu wersalikami. Cytat cudzego
+    aktu w treści takiego układu nie ma — nie stoi pod gołym numerem w osobnym
+    wierszu. Numer własny nie ucina: to powtórzona pagina, którą zdejmuje
+    `bez_wlasnego_naglowka`.
+    """
+    wlasny = str(wlasna_pozycja).lstrip("0") if wlasna_pozycja is not None else None
+    for m in RE_KOLEJNA_POZYCJA.finditer(tekst):
+        if wlasny is not None and m.group(1).lstrip("0") == wlasny:
+            continue
+        return tekst[:m.start()]
+    return tekst
+
+
+def potnij(poziom: str, tekst: str, wlasna_pozycja: int | None = None) -> list[tuple[int, str]]:
+    """[(numer, fragment ze znacznikiem)] albo Odrzut(powod). Cięcie całego aktu."""
+    # Wysuw strony (`\x0c`) na granicy stron zamiast znaku nowej linii — tak
+    # wychodzi 2 119 z 2 308 tekstów w tej paczce. Zarówno pagina zdejmowana
+    # niżej, jak i RE_NOWY_AKT kotwiczą się na `\n`, więc żywa pagina wpięta po
+    # `\x0c` nie była ani zdejmowana, ani wykrywana: 218 aktów niosło taką
+    # paginę, a w 6 z 84 przepuszczonych wchodziła wprost w treść brzmienia
+    # (np. MP/1994/326 § 2 z „Monitor Polski Nr 39 - 482 - Poz. 326 i 327").
+    tekst = tekst.replace("\x0c", "\n")
+    tekst = bez_wlasnego_naglowka(tekst, wlasna_pozycja)
+    # Po zdjęciu własnej paginy ucinamy sklejony ogon następnej pozycji dziennika
+    # (podpis numerowy). Kotwiczy na `\n`, więc musi iść po normalizacji `\x0c`.
+    tekst = bez_ogona_kolejnej_pozycji(tekst, wlasna_pozycja)
+    re_znak = RE_PAR if poziom == "par" else RE_ART
+    re_gorny = RE_PAR_GORNY if poziom == "par" else RE_ART_GORNY
+    if re_gorny.search(tekst):
+        raise Odrzut("znacznik-indeks-gorny")
+    kand = [(int(m.group(1)), m.group(2), m.start()) for m in re_znak.finditer(tekst)]
+    if not kand:
+        raise Odrzut("brak-znacznika")
+    # Pierwszy znacznik musi być numerem 1 bez litery; tekst przed nim to
+    # preambuła i nie jest jednostką.
+    if kand[0][0] != 1 or kand[0][1]:
+        raise Odrzut("pierwszy-znacznik-nie-jest-1")
+
+    wybrane = [kand[0]]
+    oczek = 2
+    for num, litera, start in kand[1:]:
+        if litera:
+            raise Odrzut("znacznik-z-litera")
+        if num == oczek:
+            wybrane.append((num, litera, start))
+            oczek += 1
+        elif num < oczek:
+            raise Odrzut("numeracja-nierosnaca-lub-restart")
+        else:
+            raise Odrzut("numeracja-nieciagla")
+    if len(wybrane) < 2:
+        raise Odrzut("mniej-niz-dwa-znaczniki")
+
+    fragmenty = []
+    for i, (num, _, start) in enumerate(wybrane):
+        koniec = wybrane[i + 1][2] if i + 1 < len(wybrane) else len(tekst)
+        frag = tekst[start:koniec].rstrip()
+        if not RE_LITERY.search(frag):
+            raise Odrzut("fragment-pusty")
+        if RE_NOWY_AKT.search(frag[40:]):
+            raise Odrzut("w-tekscie-inny-akt")
+        fragmenty.append((num, frag))
+
+    sklej = tekst[wybrane[0][2]:].rstrip()
+    zlozone = "".join(
+        tekst[w[2]:(wybrane[i + 1][2] if i + 1 < len(wybrane) else len(tekst))]
+        for i, w in enumerate(wybrane)).rstrip()
+    if zlozone != sklej:
+        raise Odrzut("sklejenie-niezgodne")
+    return fragmenty
+
+
+def sygnaly_n6() -> dict[str, str]:
+    """eli → powód odrzutu z N6 (`akty.jsonl`): wada numeracji albo cytaty."""
+    plik = N6 / "akty.jsonl"
+    if not plik.exists():
+        return {}
+    mapa: dict[str, str] = {}
+    for linia in plik.open(encoding="utf-8"):
+        if not linia.strip():
+            continue
+        r = json.loads(linia)
+        wady = r.get("wady") or {}
+        if wady.get("numeracja-nierosnaca") or wady.get("numeracja-nieciagla"):
+            mapa[r["eli"]] = "n6-numeracja-nieciagla"
+        elif r.get("powod_braku_jednostek") == "naglowki-tylko-w-cytatach":
+            mapa[r["eli"]] = "n6-naglowki-tylko-w-cytatach"
+    return mapa
+
+
+# Paczka pracy: `a.id %% MODUL = RESZTA`. Pięć paczek biegnie równolegle w
+# osobnych sesjach, a wszystkie piszą do `akty.jednostka`. Rozłączność po id
+# gwarantuje, że dwie paczki nie sięgną po ten sam akt.
+RESZTA: int | None = None
+MODUL = 5
+# Zdjęcie dwóch zastanych wyłączeń (`O-ocr`, `MP/` sprzed 2000) — patrz komentarz
+# w zapytaniu niżej. Domyślnie wyłączone: to decyzja, nie zmiana cicha.
+PELNY_ZAKRES = False
+PRZYROSTEK = ""
+
+
+def kandydaci(pol, probka: int = 0):
+    """Akty w mocy z tekstem non-OCR i zerem jednostek; priorytet art./§-typów."""
+    limit = f"LIMIT {int(probka)}" if probka else ""
+    paczka = "" if RESZTA is None else f"AND a.id %% {MODUL} = {RESZTA}"
+    wylaczenia = "" if PELNY_ZAKRES else (
+        "AND coalesce(t.postac, '') <> 'O-ocr'\n"
+        "               AND NOT (left(a.eli, 3) = 'MP/' AND a.rok < 2000)")
+    with pol.cursor(name="kand") as k:
+        k.itersize = 500
+        k.execute(f"""
+            SELECT a.id, a.eli, a.typ, a.pozycja,
+                   coalesce(a.wejscie_w_zycie, a.data_aktu) AS od,
+                   a.data_uchylenia AS do_,
+                   coalesce(t.odpowiada_stanowi_biezacemu, false) AS biez,
+                   t.tekst
+              FROM akty.akt a JOIN akty.akt_tekst t ON t.akt_id = a.id
+             -- Dwa wyłączenia zastane, bez zapisanego uzasadnienia. Pomiar
+             -- z 15.09.2026 mówi, ile kosztują: `O-ocr` zabiera 2 239 aktów,
+             -- z których po bramkach przeszłoby kilkadziesiąt (przewaga to
+             -- `brak-znacznika` i sygnał N6), a `MP` sprzed 2000 zabiera 6 411,
+             -- z których **przeszłyby 354**. Zdjęcie drugiego wyłączenia jest
+             -- więc realną wartością — ale dowód bramki stoi na zbiorze z prawdą
+             -- z `akty.jednostka`, a te akty jednostek nie mają, więc precyzji
+             -- dla nich nikt nie zmierzył. Do decyzji, nie do cichej zmiany.
+             WHERE a.w_mocy
+               {wylaczenia}
+               AND NOT EXISTS (SELECT 1 FROM akty.jednostka j WHERE j.akt_id = a.id)
+               AND a.typ IN ('Rozporządzenie', 'Ustawa', 'Dekret', 'Zarządzenie', 'Uchwała')
+               {paczka}
+             ORDER BY (a.typ = ANY(%s)) DESC, a.typ, a.id
+             {limit}
+        """, (list(PRIORYTET),))
+        kolumny = [c.name for c in k.description]
+        for r in k:
+            yield dict(zip(kolumny, r))
+
+
+def zbadaj(row: dict, n6: dict) -> tuple[list[tuple[int, str]] | None, str | None]:
+    """Zwraca (fragmenty, None) gdy akt przechodzi bramkę, inaczej (None, powod)."""
+    powod_n6 = n6.get(row["eli"])
+    if powod_n6:
+        return None, powod_n6
+    poziom = POZIOM[row["typ"]]
+    try:
+        frag = potnij(poziom, row["tekst"] or "", row.get("pozycja"))
+    except Odrzut as o:
+        return None, o.powod
+    od, do_ = row["od"], row["do_"]
+    if od is not None and do_ is not None and do_ <= od:
+        # Cały akt uchylony nie później, niż wszedł w życie — zakres pusty dla
+        # wszystkich jednostek. Dat nie zgadujemy (reguła z 09).
+        return None, "uchylenie-nie-pozniej-niz-wejscie"
+    return frag, None
+
+
+def analiza(pol, probka: int, n6: dict):
+    licz = {"kandydatow": 0, "przepuszczonych": 0, "jednostek": 0}
+    odrzuty: dict[str, int] = {}
+    per_poziom = {"par": 0, "art": 0}
+    per_typ: dict[str, int] = {}
+    przyklady: list[dict] = []
+    zebrane: list[dict] = []
+    for row in kandydaci(pol, probka):
+        licz["kandydatow"] += 1
+        frag, powod = zbadaj(row, n6)
+        if frag is None:
+            odrzuty[powod] = odrzuty.get(powod, 0) + 1
+            continue
+        licz["przepuszczonych"] += 1
+        licz["jednostek"] += len(frag)
+        poziom = POZIOM[row["typ"]]
+        per_poziom[poziom] += 1
+        per_typ[row["typ"]] = per_typ.get(row["typ"], 0) + 1
+        row["_frag"] = frag
+        zebrane.append(row)
+        wpis = {"eli": row["eli"], "typ": row["typ"], "poziom": poziom,
+                "jednostek": len(frag),
+                "fragmenty": [f"{n}: {t[:70]}" for n, t in frag[:5]]}
+        if len(przyklady) < 60:
+            przyklady.append(wpis)
+        elif random.random() < 60 / licz["przepuszczonych"]:
+            przyklady[random.randrange(60)] = wpis
+    return licz, odrzuty, per_poziom, per_typ, przyklady, zebrane
+
+
+def dowod_bramki(pol, n6: dict) -> dict:
+    """Miara #1: cutter+bramka na zbiorze z prawdą (`porownanie-artykuly.jsonl`).
+
+    Porównanie WPROST z autorytatywnymi jednostkami (`akty.jednostka`, poziom
+    art/par), a nie z liczbami N6 — te ostatnie liczą cięcie N6, nie to. Uwaga:
+    sam wykaz `artykuly` bywa niepełny (ma dziury w numeracji, np. DU/1999/226
+    ma 1..22, autorytatywny gubi 4,5,7,15,21,22) i niesie artefakty ('0',
+    nazwa załącznika). Mój wynik jest z konstrukcji ciągły 1..k, więc:
+      * dokładny  — zbiór mój == autorytatywny (bez '0'/nienumerycznych);
+      * pełny     — autorytatywny ⊆ mój (nic nie gubię; nadmiar wypełnia dziury
+                    niepełnego wykazu, cięcie ciągłe → poprawny);
+      * podcięty  — mój ⊂ autorytatywny (urwane, ale bez błędnej jednostki);
+      * rozjazd   — zbiory rozłączne inaczej (jedyny nośnik błędnej jednostki).
+    precyzja_aktu (dokładny + pełny) musi być ≥0,98.
+    """
+    plik = N6 / "porownanie-artykuly.jsonl"
+    if not plik.exists():
+        return {"blad": "brak porownanie-artykuly.jsonl"}
+    prawda = {}
+    for linia in plik.open(encoding="utf-8"):
+        if linia.strip():
+            r = json.loads(linia)
+            prawda[r["eli"]] = r
+    with pol.cursor() as k:
+        k.execute("CREATE TEMP TABLE dowod_eli(eli text)")
+        with k.copy("COPY dowod_eli(eli) FROM STDIN") as kopia:
+            for e in prawda:
+                kopia.write_row((e,))
+        k.execute("""
+            SELECT a.id, a.eli, a.typ, a.pozycja,
+                   coalesce(a.wejscie_w_zycie, a.data_aktu) AS od,
+                   a.data_uchylenia AS do_,
+                   coalesce(t.odpowiada_stanowi_biezacemu, false) AS biez, t.tekst
+              FROM dowod_eli d JOIN akty.akt a ON a.eli = d.eli
+              JOIN akty.akt_tekst t ON t.akt_id = a.id
+             WHERE coalesce(t.postac, '') <> 'O-ocr' AND a.typ = ANY(%s)
+        """, (list(POZIOM),))
+        kolumny = [c.name for c in k.description]
+        wiersze = [dict(zip(kolumny, r)) for r in k.fetchall()]
+        ident = [w["id"] for w in wiersze]
+        k.execute("SELECT akt_id, numer_kanon FROM akty.jednostka "
+                  "WHERE akt_id = ANY(%s) AND poziom IN ('art', 'par')", (ident,))
+        autor: dict[int, set] = {}
+        for aid, kanon in k.fetchall():
+            autor.setdefault(aid, set()).add(kanon)
+
+    ocenionych = przepuszczonych = 0
+    kat = {"dokladny": 0, "pelny": 0, "podciety": 0, "rozjazd": 0}
+    surowo_perfekcyjnych = sum(
+        1 for e in prawda if not prawda[e]["tylko_nowe"] and not prawda[e]["tylko_obecne"])
+    rozjazd_przyklady: list[dict] = []
+    for row in wiersze:
+        ocenionych += 1
+        frag, _ = zbadaj(row, n6)
+        if frag is None:
+            continue
+        przepuszczonych += 1
+        moje = {str(n) for n, _ in frag}
+        # tylko numeryczne znaczniki najwyższego poziomu; '0' i nazwy załączników
+        # to artefakty wykazu, których cutter (słusznie) nie tworzy
+        a = {x for x in autor.get(row["id"], set()) if x.isdigit() and x != "0"}
+        if moje == a:
+            kat["dokladny"] += 1
+        elif a <= moje:
+            kat["pelny"] += 1
+        elif moje < a:
+            kat["podciety"] += 1
+        else:
+            kat["rozjazd"] += 1
+            if len(rozjazd_przyklady) < 20:
+                rozjazd_przyklady.append({
+                    "eli": row["eli"], "typ": row["typ"],
+                    "moje_nadmiar": sorted(moje - a)[:6],
+                    "autor_nadmiar": sorted(a - moje)[:6]})
+    poprawnych = kat["dokladny"] + kat["pelny"]
+    return {
+        "aktow_z_prawda_ocenionych": ocenionych,
+        "przepuszczonych_przez_bramke": przepuszczonych,
+        "rozklad": kat,
+        "precyzja_aktu": round(poprawnych / przepuszczonych, 4) if przepuszczonych else None,
+        "precyzja_aktu_dokladny": round(kat["dokladny"] / przepuszczonych, 4)
+        if przepuszczonych else None,
+        "precyzja_bez_blednej_jednostki": round(
+            (przepuszczonych - kat["rozjazd"]) / przepuszczonych, 4) if przepuszczonych else None,
+        "surowa_precyzja_bez_bramki": round(surowo_perfekcyjnych / len(prawda), 4),
+        "bar": 0.98,
+        "rozjazd_przyklady": rozjazd_przyklady,
+    }
+
+
+def na_sucho(pol, probka: int, dowod: bool) -> int:
+    t0 = time.time()
+    pol.execute("SET default_transaction_read_only = on")
+    n6 = sygnaly_n6()
+    licz, odrzuty, per_poziom, per_typ, przyklady, _ = analiza(pol, probka, n6)
+    metr = {
+        "tryb": "na-sucho",
+        "paczka": "wszystkie" if RESZTA is None else f"id %% {MODUL} = {RESZTA}",
+        "pelny_zakres": PELNY_ZAKRES,
+        "probka_kandydatow": probka or "wszystkie",
+        "kandydatow_zbadanych": licz["kandydatow"],
+        "aktow_przepuszczonych": licz["przepuszczonych"],
+        "jednostek_spodziewanych": licz["jednostek"],
+        "przepuszczonych_per_poziom": per_poziom,
+        "przepuszczonych_per_typ": dict(sorted(per_typ.items(), key=lambda x: -x[1])),
+        "odrzuty_per_powod": dict(sorted(odrzuty.items(), key=lambda x: -x[1])),
+        "sygnalow_n6_wczytano": len(n6),
+        "sekund": round(time.time() - t0, 1),
+    }
+    if dowod:
+        metr["dowod_bramki"] = dowod_bramki(pol, n6)
+    metr["przyklady"] = przyklady
+    DZIENNIK.mkdir(parents=True, exist_ok=True)
+    # Nazwa z numerem paczki: pięć paczek biegnie równolegle i wspólny plik
+    # metryki nadpisywałyby sobie nawzajem.
+    (DZIENNIK / f"METRYKA-segmentacja-aktow-sucho{PRZYROSTEK}.json").write_text(
+        json.dumps(metr, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(json.dumps({k: v for k, v in metr.items() if k != "przyklady"},
+                     ensure_ascii=False, indent=1))
+    print("PRZYKŁADY:", json.dumps(przyklady[:8], ensure_ascii=False, indent=1))
+    return 0
+
+
+def przygotuj_rejestr(pol) -> None:
+    """Tabela biegu i indeks na kolumnie `bieg` — CONCURRENTLY, bez blokady."""
+    with pol.cursor() as k:
+        k.execute("CREATE SCHEMA IF NOT EXISTS naprawy")
+        k.execute("""CREATE TABLE IF NOT EXISTS naprawy.podjednostki_wstawione (
+                       id bigint, nr bigint, rodzaj text, bieg text,
+                       wstawiono timestamptz default now())""")
+    pol.commit()
+    stare = pol.autocommit
+    pol.autocommit = True
+    with pol.cursor() as k:
+        k.execute("CREATE INDEX CONCURRENTLY IF NOT EXISTS podjednostki_wstawione_bieg_idx "
+                  "ON naprawy.podjednostki_wstawione (bieg)")
+    pol.autocommit = stare
+
+
+CTE = """
+  WITH nowe AS (
+    INSERT INTO akty.jednostka
+      (akt_id, numer_kanon, oznaczenie, sciezka, uchylony, poziom, pozycja, nr)
+    SELECT akt_id, numer_kanon, oznaczenie, sciezka::ltree, uchylony, poziom, pozycja,
+           nextval('wspolne.danacolex_nr_seq')
+      FROM wsad
+     -- Ten sam warunek, co przy brzmieniu niżej. Bez niego akt o zwyrodniałym
+     -- zakresie obowiązywania (uchylony tego samego dnia, w którym wszedł w życie,
+     -- albo wcześniej) dostawał jednostki bez ani jednego brzmienia: adres
+     -- rozwiązywał się na byt, pod którym nie ma tekstu. Tak powstały 73 takie
+     -- jednostki w ośmiu aktach, wykryte 15.09.2026.
+     WHERE do_ IS NULL OR do_ > od
+    ON CONFLICT (akt_id, numer_kanon) DO NOTHING
+    RETURNING id, nr, akt_id, numer_kanon, poziom
+  ), adresy AS (
+    SELECT n.id, n.nr, w.eli, w.od, w.do_, w.tekst, w.zrodlo,
+           '/akty/' || w.eli || '/' || wspolne.adres_segment(n.poziom, n.numer_kanon) AS podstawa
+      FROM nowe n JOIN wsad w ON w.akt_id = n.akt_id AND w.numer_kanon = n.numer_kanon
+  ), ii AS (
+    INSERT INTO wspolne.indeks (nr, rodzaj, schemat, tabela, klucz, adres_trwaly)
+    SELECT a.nr, 'jednostka', 'akty', 'jednostka', a.id,
+           CASE WHEN EXISTS (SELECT 1 FROM wspolne.indeks i WHERE i.adres_trwaly = a.podstawa)
+                  OR count(*) OVER (PARTITION BY a.podstawa) > 1
+                THEN a.podstawa || '/j-' || a.id ELSE a.podstawa END
+      FROM adresy a
+    RETURNING nr
+  ), ib AS (
+    INSERT INTO akty.brzmienie (jednostka_id, obowiazuje, tekst, zrodlo, pewnosc, akt_zmieniajacy)
+    SELECT a.id, daterange(a.od, a.do_, '[)'), a.tekst, a.zrodlo, %(pewnosc)s, '{}'
+      FROM adresy a
+     WHERE a.do_ IS NULL OR a.do_ > a.od
+    RETURNING jednostka_id
+  )
+  INSERT INTO naprawy.podjednostki_wstawione (id, nr, rodzaj, bieg)
+  SELECT a.id, a.nr, 'jednostka', %(bieg)s FROM adresy a
+"""
+
+
+def wiersze_aktu(row: dict) -> list[tuple]:
+    poziom = POZIOM[row["typ"]]
+    znak = "§" if poziom == "par" else "art."
+    zrodlo = "biezace" if row["biez"] else "historyczne"
+    out = []
+    for pozycja, (num, frag) in enumerate(row["_frag"], start=1):
+        kanon = str(num)
+        out.append((row["id"], kanon, f"{znak} {num}", f"{poziom}.{kanon}",
+                    False, poziom, pozycja, row["eli"], row["od"], row["do_"],
+                    frag, zrodlo))
+    return out
+
+
+def wczytaj(pol, partia: int, maks_aktow: int = 0) -> int:
+    bieg = time.strftime("%Y%m%dT%H%M%S") + PRZYROSTEK
+    log = (DZIENNIK / f"segmentacja-aktow-wczytanie{PRZYROSTEK}-{bieg}.log").open("w", encoding="utf-8")
+
+    def wpisz(x: str) -> None:
+        log.write(x + "\n"); log.flush(); print(x, flush=True)
+
+    przygotuj_rejestr(pol)
+    n6 = sygnaly_n6()
+
+    # Kandydatów i cięcie liczymy raz do pamięci — akt trzyma wszystkie swoje
+    # jednostki razem, więc partia idzie po AKTACH (atomowo, wznawialnie:
+    # kandydat wymaga zera jednostek aktu, akt domknięty nie wróci).
+    zebrane: list[dict] = []
+    do_kolejki: list[tuple[int, str, dict]] = []
+    for row in kandydaci(pol, 0):
+        frag, powod = zbadaj(row, n6)
+        if frag is None:
+            do_kolejki.append((row["id"], powod, {"eli": row["eli"], "typ": row["typ"]}))
+        else:
+            row["_frag"] = frag
+            zebrane.append(row)
+    if maks_aktow and len(zebrane) > maks_aktow:
+        # Pierwszy bieg na małej partii, żeby sprawdzić cofnięcie na żywych
+        # wierszach. Odrzuty do kolejki też przycinamy — inaczej bieg próbny
+        # zapisałby adnotacje o całej paczce.
+        zebrane = zebrane[:maks_aktow]
+        do_kolejki = []
+        wpisz(f"OGRANICZENIE: bieg próbny na {maks_aktow} aktach, bez wpisów do kolejki")
+    wpisz(f"aktów do wstawienia: {len(zebrane)}, do kolejki: {len(do_kolejki)}")
+
+    wstawionych = 0
+    for i in range(0, len(zebrane), partia):
+        blok = zebrane[i:i + partia]
+        wiersze = [w for row in blok for w in wiersze_aktu(row)]
+        with pol.cursor() as k:
+            k.execute("""CREATE TEMP TABLE wsad (
+                           akt_id bigint, numer_kanon text, oznaczenie text,
+                           sciezka text, uchylony boolean, poziom text, pozycja int,
+                           eli text, od date, do_ date, tekst text, zrodlo text)
+                         ON COMMIT DROP""")
+            with k.copy("COPY wsad FROM STDIN") as kopia:
+                for w in wiersze:
+                    kopia.write_row(w)
+            k.execute("ANALYZE wsad")
+            k.execute("SELECT count(*) FROM naprawy.podjednostki_wstawione WHERE bieg=%s", (bieg,))
+            przed = k.fetchone()[0]
+            k.execute(CTE, {"pewnosc": PEWNOSC, "bieg": bieg})
+            k.execute("SELECT count(*) FROM naprawy.podjednostki_wstawione WHERE bieg=%s", (bieg,))
+            wstawionych = k.fetchone()[0]
+        pol.commit()
+        wpisz(f"partia {i // partia + 1}: +{wstawionych - przed}, łącznie {wstawionych}")
+
+    # Odrzuty do kolejki — jawny powód, bez duplikatów po kluczu jednostki=akt_id.
+    with pol.cursor() as k:
+        for akt_id, powod, dane in do_kolejki:
+            k.execute("""INSERT INTO wspolne.kolejka_reczna (etap, schemat, tabela, klucz, powod, dane)
+                         SELECT 'segmentacja-aktow', 'akty', 'akt', %s, %s, %s
+                          WHERE NOT EXISTS (SELECT 1 FROM wspolne.kolejka_reczna q
+                                             WHERE q.etap='segmentacja-aktow' AND q.klucz=%s
+                                               AND q.powod=%s)""",
+                      (akt_id, powod, json.dumps(dane, ensure_ascii=False), akt_id, powod))
+    pol.commit()
+
+    dane = {"bieg": bieg, "jednostek_wstawionych": wstawionych,
+            "aktow_wstawionych": len(zebrane), "aktow_do_kolejki": len(do_kolejki)}
+    (DZIENNIK / f"METRYKA-segmentacja-aktow{PRZYROSTEK}.json").write_text(
+        json.dumps(dane, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    wpisz(json.dumps(dane, ensure_ascii=False))
+    log.close()
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--na-sucho", action="store_true")
+    ap.add_argument("--wczytaj", action="store_true")
+    ap.add_argument("--probka", type=int, default=0,
+                    help="ogranicz kandydatów do N (tylko na-sucho)")
+    ap.add_argument("--partia", type=int, default=500, help="aktów na partię (wczytaj)")
+    ap.add_argument("--bez-dowodu", action="store_true",
+                    help="pomiń dowód bramki na zbiorze z prawdą")
+    ap.add_argument("--reszta", type=int, default=None,
+                    help="paczka pracy: bierz tylko akty o a.id %% modul = reszta")
+    ap.add_argument("--modul", type=int, default=5, help="dzielnik paczki (domyślnie 5)")
+    ap.add_argument("--maks-aktow", type=int, default=0,
+                    help="ogranicz bieg do N aktów (bieg próbny pod cofnięcie)")
+    ap.add_argument("--pelny-zakres", action="store_true",
+                    help="zdejmij wyłączenia 'O-ocr' i 'MP/' sprzed 2000")
+    a = ap.parse_args()
+    global RESZTA, MODUL, PELNY_ZAKRES, PRZYROSTEK
+    RESZTA, MODUL, PELNY_ZAKRES = a.reszta, a.modul, a.pelny_zakres
+    PRZYROSTEK = "" if RESZTA is None else f"-p{RESZTA}z{MODUL}"
+    if RESZTA is not None and not 0 <= RESZTA < MODUL:
+        ap.error("--reszta musi mieścić się w [0, --modul)")
+    random.seed(16)
+    pol = psycopg.connect(DSN)
+    pol.execute("SET statement_timeout = 0")
+    if a.wczytaj:
+        return wczytaj(pol, a.partia, a.maks_aktow)
+    return na_sucho(pol, a.probka, not a.bez_dowodu)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
