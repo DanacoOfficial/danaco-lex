@@ -56,3 +56,19 @@ musi czekać** na PostgreSQL.
 
 Agencie rozdz. 10–11: **zaimportuj ten plik zamiast liczyć numery od nowa**; sekwencję
 `danacolex_nr_seq` ustaw na `ostatni_nadany + 1` z metryki.
+
+- **Akty lokalne: zakres zamknięty** na 165 429 PDF (decyzja 40) — nie dobieramy reszty, nie traktujemy tego jako luki.
+- **OCR stron-obrazów: zakres zamknięty** na 18 787 stronach (decyzja 41) — reszta zostaje jako skan bez warstwy tekstowej.
+
+## ŹRÓDŁA ZAMROŻONE (decyzja 42, 15.09.2026)
+
+**Pozyskiwanie zamknięte w całości.** Żaden etap budowy nie czeka już na dopływ danych —
+budujemy na tym, co leży w `zrodla/`. Stany „dopływa" w manifeście zmienione na
+„zamknięty na stanie 15.09.2026".
+
+Horyzont kompletności każdego źródła = **15.09.2026**. To nie jest wada bazy, tylko jej
+zadeklarowany zakres (decyzja 25): użytkownik szukający najnowszego wyroku musi wiedzieć,
+do kiedy zbiór sięga.
+
+Agenci budowy: **nie czekajcie na żadne pobranie i nie zgłaszajcie braków źródeł jako blokady.**
+Braki oznaczajcie w danych (kolejka ręczna), budowę prowadźcie dalej.
