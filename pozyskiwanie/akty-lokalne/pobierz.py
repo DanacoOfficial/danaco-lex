@@ -4,7 +4,7 @@ Wznawialne: pomija istniejące pliki, nie nadpisuje. Najnowsze roczniki najpierw
 import json, os, shutil, sys, threading, time, urllib.request, ssl
 from concurrent.futures import ThreadPoolExecutor
 
-CEL = "/danaco/projekty/danaco-lex/zrodla/akty-prawne/lokalne"
+CEL = "/danaco/projekty/danaco-lex/zrodla/01-akty-prawne/lokalne"
 MIN_WOLNE = 250 * 2**30
 UA = "Mozilla/5.0 (X11; Linux x86_64) DanacoLEX/1.0"
 DOMENY = {
