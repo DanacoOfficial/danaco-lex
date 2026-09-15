@@ -83,7 +83,13 @@ uprzątnięcia: agent ae43792cc → dokumentacja/MANIFEST-BAZY.md.
   brak godziny na pod. Tezy zostają w komplecie z flagą `blad-galezi:*` + `do_ponownej_ekstrakcji`
   naniesioną na rekordy `komplet-autotez.jsonl` (kopia `.przed-flaga-galezi`). Nie odrzucone.
   **Rozwiązanie w budowie:** `buduj_baze.py` — reguła: rekord z `do_ponownej_ekstrakcji` NIE wchodzi do
-  publikacji (orzeczenie zostaje, teza wstrzymana); widok liczy publikowane 45 738 / wstrzymane 1 229.
+  publikacji (orzeczenie zostaje, teza wstrzymana).
+  **Korekta mechaniczna (00:40, zakotwiczona w tekście):** 764 × 233 k.p.c.→art. 7 k.p.k., 19 odblokowanych
+  jako gałąź mieszana → **783/1 229 rozwiązane, 446 wstrzymane**; widok: publikowane 46 521 / wstrzymane 446.
+- **Komentarze — luka realna (Operator, 00:35):** 3 378 to stara baza (`z-bazy/`, rekordy grube — całe
+  opracowania). Zakupione pełne księgi (`dostawy-lex/` 11, `import-20260914/` 20, `legalis/` 1 204,
+  `Komentarze.zip`, `inne/`; 14 epub + 110 pdf) nigdy nie posegmentowane → agent segmentuje per artykuł do
+  `pismiennictwo/komentarze-zakup-2026.jsonl.zst` (oczekiwane kilkanaście tysięcy jednostek).
   Komplet skopiowany do `zrodla/wyciag/naprawa/autotezy-komplet-20260915.jsonl` (część komponentu 4).
 - **33 840 tez odrzuconych przez bramkę cytatu PRZYWRÓCONE** do `tezy-zebrane.jsonl` (reguła 30: kontrole
   tylko oznaczają; bramka zdjęta b970389) z flagą `bramka-cytatu:nie-przeszla`, pewność niska. Tezy razem:

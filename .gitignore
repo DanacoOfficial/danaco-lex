@@ -73,3 +73,5 @@ node_modules/
 # Kopie zapasowe hardlink przed poprawkami (dane, nie kod).
 /katalogowanie/autotezy/komplet-do-odbioru/*.jsonl.*
 *.przed-*
+/katalogowanie/autotezy/korekta-galezi/teksty*
+/katalogowanie/autotezy/korekta-galezi/ids.json
