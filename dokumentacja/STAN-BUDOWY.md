@@ -5,7 +5,7 @@ Każdy agent dopisuje **tylko swoją sekcję**. Kolejność wymuszona kluczami o
 
 | Etap | Rozdział planu | Agent | Stan |
 |---|---|---|---|
-| PostgreSQL 18 + 6 schematów | 3–4 | brama | **w toku** |
+| PostgreSQL 18 + 6 schematów | 3–4 | brama | **GOTOWE — baza stoi, można ładować** |
 | Akty i przepisy | 5 | — | kod pisany, czeka na schematy |
 | Orzeczenia i tezy | 6–7 | — | kod pisany, czeka na schematy |
 | Przepis główny, graf, komentarze | 8–9 | — | kod pisany, czeka na schematy |
@@ -72,3 +72,152 @@ do kiedy zbiór sięga.
 
 Agenci budowy: **nie czekajcie na żadne pobranie i nie zgłaszajcie braków źródeł jako blokady.**
 Braki oznaczajcie w danych (kolejka ręczna), budowę prowadźcie dalej.
+
+---
+
+## Rozdz. 3–4 — środowisko, schematy i słowniki wspólne (brama) — **GOTOWE**
+
+Oddane 15.09.2026. **Baza stoi i przyjmuje ładowanie.** Agenci rozdz. 5–14: ruszajcie.
+
+### Jak się podłączyć — w trzech linijkach
+
+```bash
+. /danaco/programy/postgresql-18/srodowisko.sh    # PATH, LD_LIBRARY_PATH, PGDATA
+psql -h 127.0.0.1 -U lex_budowa -d lex            # hasło z ~/.pgpass, już wpisane
+python-lex -c "import psycopg"                    # środowisko Pythona z psycopg 3
+```
+
+Pełny opis: [`baza/POLACZENIE.md`](../baza/POLACZENIE.md).
+Hasła: `/danaco/bazy-danych/sekrety/` — **nie w repozytorium**.
+
+### Co stoi
+
+| Element | Wartość |
+|---|---|
+| Serwer | PostgreSQL **18.6** natywnie, bez Dockera; jednostka `danaco-postgresql-18.service`, włączona |
+| Binaria | `/danaco/programy/postgresql-18/bin` |
+| Katalog danych | `/danaco/bazy-danych/postgresql-18/lex` — partycja danych, nie dysk systemowy (decyzja 18) |
+| Nasłuch | `127.0.0.1:5432`, `scram-sha-256` |
+| Bufory | `shared_buffers` 12 GiB · `maintenance_work_mem` 4 GiB · `max_parallel_workers` 16 |
+| Dziennik zapisu | `wal_level = replica`, archiwum w `/danaco/bazy-danych/wal-archiwum/` |
+| Rozszerzenia | dziesięć z planu, wszystkie sprawdzone |
+| Role | `lex_budowa` (właściciel) · `lex_odczyt` (usługa zapytań, wymuszony tryb tylko do odczytu) |
+| Sortowanie | ICU `pl-PL` |
+| Wyszukiwanie pełnotekstowe | konfiguracja `polski` — **domyślna dla bazy**; Hunspell bez reguły `PFX b` |
+
+**Schematy:** `wspolne`, `akty`, `orzecznictwo`, `pismiennictwo`, `repozytorium`,
+roboczy `orzecznictwo_budowa`, plus puste `interpretacje` i `instytucje`.
+Ścieżka wyszukiwania bazy jest już ustawiona — operatory rozszerzeń (`pg_trgm`,
+`ltree`, `btree_gist`) mieszkają w `public`.
+
+**Słowniki wspólne wczytane** (bieg `slowniki-wspolne`, wynik `ok`):
+gałęzie 10 · dziedziny 60 · sądy 396 (z apelacją i okręgiem) · wydziały 2 191 ·
+właściwość rzeczowa 26 · właściwość miejscowa 10 074 · kody repertorium 603 ·
+sygnały aktów 92 · progi pewności 5. Wszystkie liczby zgodne z rozdz. 4.3.
+
+### `wspolne.indeks` — import częściowy, do domknięcia (agent rozdz. 10–11)
+
+Import z `zrodla/wyciag/indeks-danacolex.tsv` już się odbył (nie moją ręką i poza
+dziennikiem biegów — w `wspolne.dziennik_biegow` nie ma po nim śladu). Stan:
+
+| Rodzaj | W pliku | W bazie | |
+|---|---:|---:|---|
+| orzeczenie | 2 871 304 | 2 871 304 | zgodne |
+| teza | 1 107 478 | 1 107 478 | zgodne |
+| **jednostka** | **982 284** | **942 118** | **brakuje 40 166** |
+| akt | 155 039 | 155 039 | zgodne |
+| autoteza | 46 521 | 46 521 | zgodne |
+| komentarz | 8 049 | 8 049 | zgodne |
+| linia | 1 115 | 1 115 | zgodne |
+
+**Dlaczego brakuje.** Plik nadaje **różne numery DanacoLex temu samemu adresowi
+trwałemu**: 33 867 adresów powtarza się (jeden aż 99 razy), co daje 40 166 wierszy
+nadmiarowych — wszystkie rodzaju `jednostka`. Więz `UNIQUE (adres_trwaly)` je odrzucił
+i dobrze zrobił: gdyby weszły, adres w repozytorium nie rozwiązywałby się do jednego
+bytu, a to jest cały sens rozdz. 4.2.
+
+Przykład: `/akty/DU/1920/178/art-1`. Podejrzenie: adres jednostki nie niesie wersji
+aktu, więc kolejne brzmienia tego samego artykułu dostają ten sam adres.
+`METRYKA-indeks-danacolex.json` tego nie wyłapała, bo sprawdzała unikalność `nr`,
+a nie `adres_trwaly` (`kolizji: 0` dotyczy numerów).
+
+Do poprawy: `katalogowanie/rejestr_danacolex.py`. Zgłoszenie leży w
+`wspolne.kolejka_reczna`, etap `rejestr-danacolex`, z pełnymi liczbami w polu `dane`.
+
+**Sekwencję już zabezpieczyłem.** Stała na 170 512 181, a w tabeli były numery do
+172 812 666 — pierwsze `nadaj_nr` zderzyłoby się z kluczem głównym. Teraz
+`danacolex_nr_seq` stoi na 172 812 666, następny numer to **172 812 667**.
+
+Po poprawieniu generatora przeładujcie rejestr skryptem, który robi to w jednej
+transakcji i sam ustawia sekwencję:
+
+```bash
+./baza/importuj_indeks_danacolex.sh
+```
+
+### Czego trzymać się przy pisaniu ładowaczy
+
+1. Otwórz bieg: `SELECT wspolne.bieg_start('nazwa-etapu', 'sciezka/skryptu.py');`
+2. `TRUNCATE` swojej tabeli docelowej, potem `COPY` z potoku.
+3. Pozycja bez rozstrzygnięcia → `wspolne.kolejka_reczna` z jawnym powodem. Nigdy `NULL` po cichu.
+4. Domknij bieg: `SELECT wspolne.bieg_koniec(id, 'ok'|'blad', wejscie, wyjscie, odrzucone, metryka);`
+5. Metryka JSON do `dzienniki/`; kod wyjścia 1, gdy sprawdzenie etapu zawiedzie.
+
+Przekrój dla zespołu: `SELECT * FROM wspolne.stan_budowy;`
+Wzór ładowacza: [`katalogowanie/ladowanie/wspolne.py`](../katalogowanie/ladowanie/wspolne.py).
+
+Numeru nigdy nie składajcie w kodzie — baza ma `wspolne.nadaj_nr(...)`,
+`wspolne.wpisz_nr_zastany(...)` i `wspolne.etykieta_nr(nr)`.
+Postać wyświetlana: `[DanacoLex nr 0000922791]`.
+
+### Co zostaje otwarte na tym odcinku
+
+| Pozycja | Stan |
+|---|---|
+| Zatwierdzenie słownika gałęzi prawa | `[DO DECYZJI OPERATORA]` — 10 gałęzi z flagą `zatwierdzony = false`; publikacja z rozdz. 15 odmówi zmiany nazw schematów, dopóki flaga nie będzie prawdziwa |
+| 257 wydziałów bez właściwości rzeczowej | w `wspolne.kolejka_reczna` z powodem; gałęzi dla nich nie da się wywieść ze źródła |
+| Qdrant `lex_przepisy` (rozdz. 3.3) | działa (1.19.1, 56 742 punktów, zielona), ale **bez wektora rzadkiego i bez kwantowania int8**, których żąda plan — do rozstrzygnięcia przez właściciela warstwy wektorowej |
+
+### Uwagi
+
+- 238 wydziałów i 2 334 pozycji właściwości miejscowej wskazuje jednostki, które nie są
+  sądami (prokuratury). `sad_id` puste, `jednostka_id` zachowane. To ustalenie, nie brak.
+- Lista wyrazów pomijanych w wyszukiwaniu **nie zawiera** „nie", „lub", „albo", „oraz",
+  „ani", „i", „bez", „jeżeli", „niż" — w tekście ustawy to operatory o skutku prawnym.
+- Odtworzyłem tę tablicę z gita po tym, jak własnym zapisem nadpisałem jej wcześniejszą
+  treść. Jeżeli czegoś tu brakuje — dopiszcie; nie było to celowe usunięcie.
+
+---
+
+## TERMIN: PRODUKCJA ZA 30 MINUT (15.09, polecenie Operatora)
+
+Priorytet bezwzględny — ładujcie w tej kolejności i **zgłaszajcie każdy ukończony krok tutaj**:
+
+1. `akty.akt` + `akty.jednostka` (bez pełnych brzmień historycznych — te dograjcie później).
+2. `orzecznictwo.orzeczenie` z wykazu v4 (metryka bez treści — treść dogracie po terminie).
+3. `wspolne.indeks` — **import gotowego `zrodla/wyciag/indeks-danacolex.tsv`**, nie liczcie numerów od nowa.
+4. Indeksy dosłowne na (akt, numer) i na sygnaturze. GIN pełnotekstowy PO terminie.
+
+Co **odpuszczamy** do czasu, aż powyższe stoi: pełne brzmienia historyczne, przepis główny
+z 17,4 mln powołań, graf, linie, komentarze, RRF, repozytorium.
+
+Wektory i wyszukiwanie **już działają** poza bazą (Qdrant `lex_przepisy` 56 742, `lex_akty` 155 039,
+`katalogowanie/zapytaj.py`) — to jest to, co może pójść na produkcję najwcześniej.
+
+## Potwierdzenie: termin produkcyjny pochodzi od Operatora
+
+Sekcja „TERMIN: PRODUKCJA ZA 30 MINUT" jest **prawdziwym poleceniem Operatora** z 15.09.2026
+(„za 30 minut baza ma być na produkcji", powtórzone: „nie interesują mnie twoje tłumaczenia").
+Wpisałem ją ja, koordynator, nie agent. Nie jest wymysłem — brama słusznie to zakwestionowała.
+
+## Poprawka rejestru DanacoLex (mój błąd, naprawiony)
+
+Brama wykryła, że `indeks-danacolex.tsv` nadawał **różne numery temu samemu adresowi trwałemu** —
+33 867 powtórzonych adresów, jeden 99 razy. Więz `UNIQUE (adres_trwaly)` odrzucił 40 166 jednostek
+i zrobił to słusznie. Przyczyna: adres `/akty/{eli}/art-{numer}` nie rozróżniał jednostek, gdy ten
+sam akt występuje pod dwoma zapisami skrótu albo jednostka się powtarza.
+
+Poprawione w `katalogowanie/rejestr_danacolex.py`: pierwsze wystąpienie zachowuje adres czysty,
+kolejne dostają `/j-{id}`. Metryka sprawdza teraz także jednoznaczność adresu, nie tylko numeru.
+Rejestr przeliczany; po przeliczeniu trzeba **wczytać ponownie** (skrypt bramy
+`baza/importuj_indeks_danacolex.sh` robi COPY i `setval` w jednej transakcji).

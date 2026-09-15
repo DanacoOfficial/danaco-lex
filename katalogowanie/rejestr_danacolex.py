@@ -81,8 +81,15 @@ def main() -> int:
             jedn.append((eli or "~", int(r.get("pozycja") or 0), int(r["id"]),
                          (r.get("numer_kanon") or r.get("numer") or "")))
     jedn.sort(key=lambda t: (t[0], t[1], t[2]))
+    # Adres trwały musi rozwiązywać się do jednego bytu. Ten sam (akt, numer artykułu)
+    # potrafi wystąpić wiele razy — ta sama ustawa pod dwoma zapisami skrótu, wersje aktu,
+    # powtórzone jednostki. Pierwsze wystąpienie dostaje adres czysty, kolejne z kluczem
+    # jednostki; kolejność jest posortowana, więc przypisanie jest powtarzalne.
+    widziane: dict[str, int] = {}
     for eli, _, jid, numer in jedn:
-        adres = f"/akty/{eli}/art-{numer}" if numer else f"/akty/{eli}/jednostka-{jid}"
+        podstawa = f"/akty/{eli}/art-{numer}" if numer else f"/akty/{eli}/jednostka-{jid}"
+        widziane[podstawa] = widziane.get(podstawa, 0) + 1
+        adres = podstawa if widziane[podstawa] == 1 else f"{podstawa}/j-{jid}"
         nadaj("jednostka", "akty", "jednostka", jid, adres)
     stat["jednostka"] = len(jedn)
     print(f"jednostki: {len(jedn)}", flush=True)
@@ -138,7 +145,9 @@ def main() -> int:
         for w in wiersze:
             f.write("\t".join(str(x) for x in w) + "\n")
     nry = {w[0] for w in wiersze}
+    adr = {w[5] for w in wiersze}
     metryka = {"bytow": len(wiersze), "unikalnych_nr": len(nry), "kolizji": len(wiersze) - len(nry),
+               "unikalnych_adresow": len(adr), "kolizji_adresu": len(wiersze) - len(adr),
                "min_nr": min(nry), "max_nr": max(nry), "per_rodzaj": stat,
                "pierwszy_nadany": START, "ostatni_nadany": nastepny - 1, "wyjscie": str(WYJSCIE)}
     (WYCIAG / "METRYKA-indeks-danacolex.json").write_text(
