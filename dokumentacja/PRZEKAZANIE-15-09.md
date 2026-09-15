@@ -79,3 +79,60 @@ Operacyjne: **zrotować klucz API RunPoda** — przeszedł przez czat.
 - Pojedynczy strumień do HuggingFace jest dławiony; `hf download` z `hf_transfer` działa normalnie.
 - Skrypty w `katalogowanie/` używające `requests`/`numpy` uruchamiać interpreterem
   `/danaco/programy/srodowiska/wiedza/bin/python`.
+
+---
+
+## Aktualizacja (po raportach agentów)
+
+### Skończone
+
+| Agent | Wynik |
+|---|---|
+| brama (3–4) | PostgreSQL 18.6, 8 schematów, słowniki, słownik polszczyzny |
+| indeksy (10–11) | kod gotowy, 78 testów, sucha próba daje tę samą sumę SHA-256 w 3 przebiegach; **etap nie ruszy, póki nie ma tabel bytów** |
+| powiązania (8–9) | **wszystko policzone na plikach**, commit `a5460fe`; czeka na tabele |
+
+### Rejestr DanacoLex — KOMPLETNY
+
+**5 171 790 numerów** w `wspolne.indeks`, zero odrzuceń, sekwencja = max nr = 172 812 666.
+Droga do tego: pierwszy rejestr nadawał różne numery temu samemu adresowi (40 166 odrzuconych),
+poprawka adresu (`/j-{id}` dla kolejnych wystąpień), potem przeładowanie czyste z jednej wersji,
+bo w indeksie siedziały wpisy z dwóch pokoleń.
+
+### Policzone przez agenta 8–9, gotowe do wstawienia
+
+- **Przepis główny dla 2 871 304 orzeczeń**: powołanie najczęstsze 1 925 103, norma autotezy 38 427,
+  norma tezy 37 147, teza-yaml 2 331, `brak` 868 296 (30,2 %) — z czego **863 409 nie ma w źródle
+  żadnego powołania**, a tylko 5 231 (0,18 %) ma powołanie nierozwiązywalne.
+- **Powołania: 17 142 971 z 17 413 384 rozwiązanych (98,45 %)**, 0 bez odwzorowania starego `id`.
+- **Graf: 4 365 942 krawędzie**; 171 251 krawędzi o słabej przesłance odrzuconych.
+- **Linie budowane: 17 624**; komentarze **7 894 z 8 049 przypięte (98,1 %)**.
+- Dwa odkrycia, które podniosły jakość: tekst jednolity to **wersja, nie akt** (rozwinięcie łańcucha
+  zmniejszyło „artykuły bez aktu" z 613 696 do 17 511); `numer_kanon` jest wypełnione tylko
+  w 18 340 z 982 284 wierszy, więc indeksowane są obie postacie (`398^9` i `3989`).
+
+### CO BLOKUJE WSZYSTKO
+
+Nie istnieją tabele `akty.akt`, `akty.jednostka`, `orzecznictwo.orzeczenie`. Trzy gotowe etapy
+(8–9, 10, 11) mają ładowacze, które **świadomie odmawiają startu** bez nich. Agenci rozdz. 5 i 6–7
+mają kod (`baza/ladowanie/akty_*.py`, `orzeczenia_*.py`) i biegną na sucho.
+
+Kolejność po pojawieniu się tabel:
+1. `akty_*` i `orzeczenia_*` — wstawienie danych
+2. `python3 baza/ladowanie/wstaw_89.py wszystko` — przepis główny, graf, linie, komentarze
+3. `./baza/indeksy/uruchom-w-tle.sh numery` — przejęcie numerów z rejestru
+4. `python3 baza/indeksy/buduj_indeksy.py --buduj --etap btree` — tor dosłowny w minuty
+
+### Otwarte do rozstrzygnięcia przez Operatora
+
+- **Próg 60 % przy przypięciu linii źródłowej do przepisu przechodzi 9 z 1 115** — linia grupuje
+  orzeczenia wokół zagadnienia, nie wokół jednego przepisu. Próg do zmiany albo inna reguła.
+- Ocena ręczna 300 pozycji przepisu głównego (próg 90 %) — próbka gotowa,
+  `bazy/robocze/PROBKA-przepis-glowny-300.jsonl`, pole `ocena_reczna` puste.
+- Plan 9.1 mówi o 676 390 cytowaniach bez celu; zmierzono **1 472 236**.
+
+### Kolizje między agentami (rozwiązane)
+
+- `baza/ladowanie/wspolne.py` nadpisany przez agenta 6–7; agent 8–9 przeniósł swoje do `wspolne_89.py`.
+- 48 MB `bazy/robocze/akt_oznaczenie.tsv` trafiło do repozytorium — wyjęte ze śledzenia.
+- `dokumentacja/STAN-BUDOWY.md` nadpisany przez bramę i odtworzony z gita.
