@@ -1,0 +1,6 @@
+2026-09-15T00:45:31 publikacji gotowych: 0/36, jednostek: 0
+2026-09-15T00:46:01 publikacji gotowych: 36/36, jednostek: 4978
+2026-09-15T00:46:01 KONIEC potoku
+2026-09-15T00:47:47 publikacji gotowych: 0/36, jednostek: 0
+2026-09-15T00:48:17 publikacji gotowych: 36/36, jednostek: 4671
+2026-09-15T00:48:17 KONIEC potoku

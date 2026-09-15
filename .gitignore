@@ -75,3 +75,11 @@ node_modules/
 *.przed-*
 /katalogowanie/autotezy/korekta-galezi/teksty*
 /katalogowanie/autotezy/korekta-galezi/ids.json
+
+# Wektory — surowe pliki policzone na podach (odtwarzalne).
+/zrodla/wyciag/wektory/*.f32
+/zrodla/wyciag/wektory/*.pozycja
+/zrodla/wyciag/wektory/etykiety-*.jsonl
+/zrodla/wyciag/wektory/s?.jsonl
+/zrodla/wyciag/wektory/shard-*.jsonl
+/zrodla/wyciag/wektory/skrot-eli.json

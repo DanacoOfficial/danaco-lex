@@ -16,6 +16,8 @@ pomiarze wykonanym na tym sprzęcie i na tym materiale, nie na ocenie ogólnej. 
 wykonane na potrzeby tego dokumentu zebrane są w rozdziale 1.1; przy każdej tezie
 w korpusie stoi liczba albo odsyłacz do pomiaru, który ją niesie.
 
+Kolejność wykonania krok po kroku, regułę przepisu głównego, regułę etykiety wektora i pełną indeksację numerem DanacoLex ustala dokument wykonawczy [Plan budowy i pełnej indeksacji bazy](PLAN-BUDOWY-I-INDEKSACJI.md).
+
 ---
 
 ## Spis treści

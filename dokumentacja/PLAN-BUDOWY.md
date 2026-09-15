@@ -9,6 +9,8 @@ mark: do uzgadniania odcinkami
 
 # Budowa bazy Danaco LEX od nowa
 
+> Część dotycząca złożenia bazy, indeksacji i wektorów jest rozwinięta i zastąpiona przez [Plan budowy i pełnej indeksacji bazy](PLAN-BUDOWY-I-INDEKSACJI.md) z 15.09.2026; niniejszy dokument pozostaje źródłem dla kompletowania i klasyfikacji materiału.
+
 ## 1. Kontekst
 
 Obecna baza na `danaco-data` to jeden plik SQLite `lex.db` o rozmiarze **106 GiB**,

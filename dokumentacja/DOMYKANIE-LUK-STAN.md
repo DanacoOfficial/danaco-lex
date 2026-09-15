@@ -61,6 +61,12 @@ uprzątnięcia: agent ae43792cc → dokumentacja/MANIFEST-BAZY.md.
   `katalogowanie/autotezy/weryfikacja-paczki/PODSUMOWANIE-GALEZI.md`. Tezy NIE są poprawione — wymagają
   regeneracji (paczka korekcyjna przygotowana w `autotezy/paczka-korekcyjna-galezi/`, czeka na decyzję).
 
+## DELIVERABLE = DRZEWO KATALOGÓW ŹRÓDEŁ (decyzja 36, 15.09 00:45)
+Operator: żadnego spiętego pliku bazy teraz. Budowane jest pełne, posegregowane drzewo `zrodla/01-akty-prawne`,
+`02-przepisy`, `03-orzecznictwo`, `04-tezy`, `05-linie-orzecznicze`, `06-komentarze`, `90-poza-baza` + `DRZEWO.md`
+(agent af81958c; przeniesienia `mv` + dowiązania w starych ścieżkach). Komentarze przenoszone po zakończeniu
+segmentacji zakupionych ksiąg. Spięcie do bazy — po indeksowaniu i wektoryzacji.
+
 ## BLOKUJĄCE Z PRZEKAZANIA — WYKONANE (15.09 00:17–00:20)
 - **N12 odzyskany:** v3 (2 554 847) nie zawierał nowego materiału (bieg napraw 22:54 nadpisał wynik N12).
   Ponowny bieg v3 → **orzeczenia-wykaz-v4.jsonl = 2 871 304** wierszy, 33 s, 0 kolizji, 360 893 nowych
@@ -88,8 +94,12 @@ uprzątnięcia: agent ae43792cc → dokumentacja/MANIFEST-BAZY.md.
   jako gałąź mieszana → **783/1 229 rozwiązane, 446 wstrzymane**; widok: publikowane 46 521 / wstrzymane 446.
 - **Komentarze — luka realna (Operator, 00:35):** 3 378 to stara baza (`z-bazy/`, rekordy grube — całe
   opracowania). Zakupione pełne księgi (`dostawy-lex/` 11, `import-20260914/` 20, `legalis/` 1 204,
-  `Komentarze.zip`, `inne/`; 14 epub + 110 pdf) nigdy nie posegmentowane → agent segmentuje per artykuł do
-  `pismiennictwo/komentarze-zakup-2026.jsonl.zst` (oczekiwane kilkanaście tysięcy jednostek).
+  `Komentarze.zip`, `inne/`; 14 epub + 110 pdf) nigdy nie posegmentowane → **ZSEGMENTOWANE (00:48)**:
+  `pismiennictwo/komentarze-zakup-2026.jsonl.zst` = **4 671 jednostek** (komentarz do 1 artykułu/§), 4 371
+  artykułów, 19 aktów, 12 pełnych ksiąg + 24 fragmenty; **23 881 tez** wewnątrz jednostek (pole `tezy`);
+  997 pokrywa się ze starą bazą (oznaczone). Komponent 6 razem **8 049**. Wady oflagowane (indeks górny
+  spłaszczony 457, śmieci OCR 396, nagłówek bez nawiasu 666), nic nie odrzucone. Kod: `segmentuj_komentarze.py`.
+  Zgłoszenie: agent użył `pdftotext` (poppler) — spoza `/context/rejestr`, do dopisania (jak wcześniej `hunspell`).
   Komplet skopiowany do `zrodla/wyciag/naprawa/autotezy-komplet-20260915.jsonl` (część komponentu 4).
 - **33 840 tez odrzuconych przez bramkę cytatu PRZYWRÓCONE** do `tezy-zebrane.jsonl` (reguła 30: kontrole
   tylko oznaczają; bramka zdjęta b970389) z flagą `bramka-cytatu:nie-przeszla`, pewność niska. Tezy razem:
@@ -107,7 +117,20 @@ uprzątnięcia: agent ae43792cc → dokumentacja/MANIFEST-BAZY.md.
 - **S5 klauzula_orzeczenia 100% błędna** — do przebudowy od zera (dopasowanie po sygnaturze SOKiK); 77,4% sygn. spoza korpusu → pozyskać wyroki SOKiK/SA.
 - **S4 eli-T zanieczyszczone** — 1 121 orzeczeń TK i 380 starej konwencji wmieszają się z tekstami ujednoliconymi; rozdzielić.
 
-## Decyzje dla Operatora (blokują domknięcie)
-- D: dodatkowy dysk lub wybór roczników dla kompletu aktów lokalnych (~1–1,3 mln, 2–3 TB).
-- D: bieg masowy autotez 310 tys. na GPU po ocenie pilotażu.
-- D: słownik gałęzi prawa (N5, 116 tys. bez gałęzi).
+## Uzgodnienie z planem budowy
+Rozbieżności drzewa z `PLAN-BUDOWY-I-INDEKSACJI.md` (druga sesja) i co w planie poprawić:
+[UZGODNIENIA-DRZEWO-A-PLAN-BUDOWY.md](UZGODNIENIA-DRZEWO-A-PLAN-BUDOWY.md). Rozstrzygnięcia Operatora
+(15.09, tryb planu): tezy 33 840 wczytać tylko raz (są w `tezy-zebrane.jsonl`); uzgodnienia w osobnym
+dokumencie; commit wszystkiego razem.
+
+## Decyzje dla Operatora — stan po 15.09
+- Rozstrzygnięte: koniec autotez (33), środowisko do źródeł i lex.db usunięty (34), błąd gałęzi bez
+  regeneracji — 783 skorygowane, 446 wstrzymane (35), drzewo zamiast spiętej bazy (36).
+- Otwarte:
+  - RTF aktów (371) i przepisy robocze (223) z `bazy/pismiennictwo` — zafilowane jako źródła
+    (`01-akty-prawne/rtf-import-20260914/`, `02-przepisy/przepisy-robocze-import-20260914/`); potwierdzić.
+  - Interpretacje (Eureka 130 749 + podatkowe) — poza 6 komponentami; wejdą tylko jako 7. komponent.
+  - 446 autotez bez zakotwiczenia — wstrzymane do regeneracji (paczka korekcyjna gotowa, wymaga poda).
+  - Akty lokalne: 162 tys. PDF (roczniki 2023/24–2026); komplet (~1–1,3 mln, 2–3 TB) wymaga dysku.
+  - Słownik gałęzi prawa (N5, 116 tys. orzeczeń bez gałęzi).
+  - `hunspell` i `pdftotext` użyte przez agentów — do dopisania w `/context/rejestr`.
