@@ -131,11 +131,26 @@ załączników.
 
 **Ranking wymagał jednak kolumny.** Indeks wyrażeniowy odpowiada na „czy pasuje”, ale
 `ts_rank_cd` musi dostać tsvector, więc przy samym wyrażeniu PostgreSQL rozbiera tekst drugi
-raz, w czasie zapytania: pomiar dał **7,3 s** na 2 000 brzmień. Dlatego dwie tabele, po których
-wyniki się porządkuje — `akty.brzmienie` (922 MB tekstu) i `pismiennictwo.teza` (1,98 GB) —
-dostały kolumnę `tsv` GENERATED STORED i indeks nad kolumną (`baza/indeksy/11-gin-kolumny.sql`).
-Przepisanie tabeli kosztuje jedno wyłączne zajęcie tabeli na kilkanaście minut; pełne teksty
-aktów i tytuły zostają przy indeksie wyrażeniowym, bo po nich się nie porządkuje.
+raz, w czasie zapytania: pomiar dał **7,3 s** na 2 000 brzmień. Dlatego `akty.brzmienie`
+(922 MB tekstu), po którym porządkuje tor pełnotekstowy, dostaje kolumnę `tsv` z indeksem
+nad kolumną.
+
+**Pierwsze podejście zamknęło brzmienia dla usługi na 27 minut i zostało przerwane.**
+`ALTER TABLE … ADD COLUMN … GENERATED ALWAYS AS … STORED` przepisuje stertę jednym wątkiem
+pod `AccessExclusiveLock`, a potem przebudowuje wszystkie indeksy tabeli — łącznie z GIN po
+wyrażeniu, czyli drugi raz rozbiera Hunspellem każdy tekst. Przez cały ten czas żadne zapytanie
+nie mogło przeczytać brzmienia; w kolejce zamków stało osiem sesji. Po 27 minutach bez widoku na
+koniec polecenie przerwano — wycofanie jest natychmiastowe, usługa odpowiedziała od razu.
+
+**Drugie podejście bez zamykania tabeli** (`baza/indeksy/11_tsv_brzmienia_online.py`):
+zdjęcie indeksu po wyrażeniu `CONCURRENTLY`, kolumna zwykła (zmiana katalogu, ułamek sekundy),
+wyzwalacz utrzymujący ją przy zapisie, wypełnienie partiami po 5 000 wierszy w ośmiu
+połączeniach i `CREATE INDEX CONCURRENTLY`. Wypełnienie 673 751 brzmień trwa około trzech
+minut, a usługa przez cały czas odpowiada.
+
+`pismiennictwo.teza` kolumny nie dostaje: tezy dochodzą do wyniku przy orzeczeniu, nie jako
+trafienia rankingowane, a indeks po wyrażeniu `teza_tsv` wystarcza do pytania „czy pasuje”.
+Pełne teksty aktów i tytuły też zostają przy indeksach wyrażeniowych.
 
 **Tor pełnotekstowy usługi był martwy.** `TorPelnotekstowy._szukaj_pg` pytał o kolumnę
 `akty.jednostka.szukajka`, której w bazie nie ma — każde zapytanie opisowe odpadało
