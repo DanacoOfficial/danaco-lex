@@ -45,6 +45,8 @@ DZIENNIK = wspolne.DZIENNIKI / "usluga-zapytan-czasy.jsonl"
 # Progi z rozdz. 13.3 — usługa ich nie wymusza, tylko odnotowuje przekroczenie.
 PROG_ADRESOWANE_MS = 10.0
 PROG_OPISOWE_MS = 120.0
+# Złożenie RAG plan liczy osobno: „rząd 20 ms na jednostkę".
+PROG_ZLOZENIA_MS = 20.0
 
 
 class Silnik:
@@ -147,9 +149,19 @@ class Silnik:
             "wyniki": wyniki,
             "czas_ms": zegar.podsumowanie(),
         }
+        # Budżet z rozdz. 13.1 dotyczy samego wyszukania; złożenie RAG plan
+        # liczy osobno („dodaje rząd 20 ms na jednostkę"), więc jego czas jest
+        # odejmowany przed porównaniem i sprawdzany własnym progiem.
         prog = PROG_ADRESOWANE_MS if r.adresowane else PROG_OPISOWE_MS
+        czas_zlozenia = zegar.etapy.get("zlozenie", 0.0)
+        czas_szukania = round(zegar.razem_ms - czas_zlozenia, 2)
         odpowiedz["prog_ms"] = prog
-        odpowiedz["prog_dotrzymany"] = zegar.razem_ms <= prog
+        odpowiedz["czas_szukania_ms"] = czas_szukania
+        odpowiedz["prog_dotrzymany"] = czas_szukania <= prog
+        if zloz_rag and wyniki:
+            na_jednostke = czas_zlozenia / len(wyniki)
+            odpowiedz["prog_zlozenia_ms"] = PROG_ZLOZENIA_MS
+            odpowiedz["prog_zlozenia_dotrzymany"] = na_jednostke <= PROG_ZLOZENIA_MS
         self._do_dziennika(odpowiedz)
         return odpowiedz
 
@@ -177,6 +189,7 @@ class Silnik:
                     "tor": odpowiedz["tor"],
                     "wynikow": odpowiedz["wynikow"],
                     "czas_ms": odpowiedz["czas_ms"],
+                    "czas_szukania_ms": odpowiedz["czas_szukania_ms"],
                     "prog_ms": odpowiedz["prog_ms"],
                     "prog_dotrzymany": odpowiedz["prog_dotrzymany"],
                 }, ensure_ascii=False) + "\n")
