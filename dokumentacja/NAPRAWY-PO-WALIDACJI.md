@@ -1,0 +1,124 @@
+# Naprawy po walidacji rozdz. 15 — 15.09.2026
+
+Walidacja `bazy/WALIDACJA-20260915.json` z 03:43 dała **5 kontroli czerwonych** i wstrzymała
+publikację. Ten dokument spisuje, co z nich zostało naprawione i czym.
+
+## Kontrole czerwone
+
+| Kontrola | Stan | Czym naprawione |
+|---|---|---|
+| `pismiennictwo.teza` + kolejka ręczna = 1 107 478 | **naprawione** | odzysk 20 785 tez portalowych (`03_tezy_portal_odzysk.py`) + 199 014 pozycji odłożonych w kolejce (`07_kolejka_tez_odlozonych.py`); 908 464 + 199 014 = 1 107 478 |
+| autotezy wstrzymane z numerem DanacoLex | **naprawione** | `06-autotezy-bez-numeru.sql` — 446 pozycji bez numeru, rejestr rodzaju `autoteza` ma 46 521 |
+| numer DanacoLex rodzaju `autoteza` (nadmiar 446) | **naprawione** | jak wyżej |
+| graf — przesłanka krawędzi w bazie | **nieaktualne** | `orzecznictwo.cytowanie` ma dziś kolumny `przeslanka` i `do_rankingu` (63 548 krawędzi z przesłanką) |
+| gałęzie prawa niezatwierdzone | **do decyzji Operatora** | publikacja z rozdz. 15 odmawia zmiany nazw schematów, dopóki `zatwierdzony` nie jest prawdziwe dla wszystkich dziesięciu gałęzi — to nie jest decyzja budowy |
+
+## Pięć zadań ze zlecenia
+
+### 1. Linie budowane wg decyzji 44–45
+
+Ładowacz `pismiennictwo_03_linie_budowane.py` przeszedł — w bazie stoi **552 351 linii
+budowanych** i 4 842 045 wiązań, z tego 4 833 167 z miernikiem dopasowania i 4 268 363
+rankingowych; ugruntowanych linii **40 096**.
+
+Brakowało tytułu: kolumna `tytul` jest NOT NULL, a wsad miał puste pole, więc wszystkie
+552 351 wierszy miały pusty tytuł i linia nie dawała się pokazać w wynikach. `01-linie-tytuly.sql`
+składa tytuł z adresu przepisu i sygnatury orzeczenia, wokół którego linia powstała:
+
+    art. 89 UGH — linia wokół II GPS 1/16 (NSA, 2016-05-16)      8 737 cytowań, ugruntowana
+    art. 15 PPSA — linia wokół II FPS 8/09 (NSA, 2010-02-15)     8 290 cytowań, ugruntowana
+
+Przy okazji z orzeczenia wiodącego wchodzi `dziedzina`, a z jednostki redakcyjnej `zagadnienie`.
+Linii bez tytułu: **0**.
+
+### 2. Autotezy bez `postac`
+
+112 448 wierszy `pismiennictwo.teza` o pochodzeniu `autoteza-ai-baza` (89 360) i `autoteza-gpu`
+(23 088) miało `postac` pustą, bo więz `teza_postac_check` dopuszcza tylko `teza`
+i `fragment-uzasadnienia`.
+
+Rozstrzygnięcie: autoteza jest **zdaniem normatywnym wygenerowanym z uzasadnienia**, nie
+cytatem z niego — więc `postac = 'teza'`. Więzu nie rozszerzamy: proweniencję niesie kolumna
+`pochodzenie` i nie ma powodu dublować jej w `postac`. Wierszy bez postaci: **0**.
+
+### 3. 219 799 tez, które nie weszły do bazy
+
+Rozbiór odłożonych z `dzienniki/tezy-wczytanie.json`:
+
+| powód | ile | co z tym |
+|---|---:|---|
+| `pozycja-interpretacyjna-poza-wykazem-orzeczen` (Eureka) | 198 240 | interpretacja podatkowa nie jest orzeczeniem i nie wchodzi do sześciu komponentów — **zostaje poza bazą**, w kolejce ręcznej z powodem |
+| `teza-bez-orzeczenia` | 21 559 | ładowacz wiązał tezy portalu wyłącznie przez `portal_id` wykazu v4; gdy wykaz go nie niósł, teza wypadała mimo obecnego orzeczenia |
+
+Druga droga — para (sygnatura znormalizowana, data) wskazująca **dokładnie jedno** orzeczenie:
+
+    dopasowane          20 785
+    wieloznaczne           593
+    brak dopasowania       181
+
+20 785 tez wczytanych z flagą `odzysk-po-sygnaturze` i własnym numerem DanacoLex.
+Tabela tez: **908 464**. Reszta (199 014) stoi w `wspolne.kolejka_reczna` z powodem, więc
+równanie walidacji zamyka się co do sztuki.
+
+### 4. Etykiety wektorowe
+
+Materiał v2 (`buduj_etykiety_v2.py`) był policzony, ale nie zwektoryzowany. Rozwinięcie nazwy
+aktu przestało zależeć od słownika 287 skrótów: doszły `akty_zrodlo` i `akty_aliasy`
+(42 985 par) oraz mapa głów łańcucha tekstów jednolitych (164 434 klucze).
+
+| | v1 | v2 |
+|---|---:|---:|
+| etykiet przepisów | 62 358 | **90 006** |
+| różnych nazw aktu w członie 2 | 3 212 | **4 167** |
+
+Wektory liczone lokalnie na procesorze (`licz_wektory_v2.py`, BGE-M3 z
+`/danaco/programy/modele/embedder`), bieg wznawialny po liczbie gotowych wektorów.
+Zasilenie Qdranta: `zasil_qdrant.py --v2`.
+
+### 5. GIN, naprawy N5/N6/N8/N9/S4/S5, rozdz. 15
+
+**GIN.** Kolumny `tsv` w bazie nie było w ogóle. Zamiast dokładać ją jako GENERATED STORED
+(przepisanie całej tabeli jednym wątkiem i podwojenie miejsca) indeksy powstają **po wyrażeniu**
+`to_tsvector('polski', …)` — tabeli nie ruszają, budują się równolegle i same się utrzymują.
+Warunek: usługa zapytań musi składać to samo wyrażenie.
+
+**N5 — gałęzie prawa.** Wczytane `orzeczenia-galezie-v3.jsonl`: **321 211 przypisań**,
+pokrycie gałęzią **97,89 %** (bez gałęzi zostaje 60 571 — nierozpoznane kody izb SN i SOKiK
+oraz 516 orzeczeń NSA bez sygnatury).
+
+**N6 — pełna segmentacja.** Produkt plikowy, wprost oznaczony jako **nienadający się do
+wczytania** do `akty.jednostka` (pokrycie numerów 0,886 wobec `artykuly`). Nie wczytywany.
+
+**N8 — parser nowelizacji.** 27,49 % naniesionych operacji. Wąskim gardłem nie jest tekst
+bazowy, tylko lokalizacja adresata w akcie zmieniającym. Nic do wczytania.
+
+**N9 — odzyskane teksty aktów.** 1 173 akty z werdyktem „zysk” wczytane do `akty.akt_tekst`
+(`08_teksty_n9.py`).
+
+**S4 poz. 5a — 318 aktów „z wyrokiem TK”.** Zgłoszenie mówiło o podmienionym tekście.
+Sprawdzenie na danych pokazało co innego:
+
+| typ pozycji rejestru | ile |
+|---|---:|
+| Orzeczenie (wyrok TK ogłoszony w Dz.U.) | 244 |
+| Uchwała TK w sprawie wykładni | 58 |
+| Obwieszczenie Prezesa TK o utracie mocy | 16 |
+
+To pozycje Dziennika Ustaw, które **same są** rozstrzygnięciami Trybunału — tytuł zgadza się
+z treścią co do jednego. Skasowanie tekstu zabrałoby aktowi jego własną treść, więc **nic nie
+kasujemy**; pozycje dostają wadę `pozycja-orzecznicza-w-rejestrze-aktow`, żeby nie udawały
+aktów normatywnych. Jednostek redakcyjnych mają pięć.
+
+**S5 — klauzula ↔ orzeczenie.** Materiał leży w `zrodla/90-poza-baza/klauzule/` — poza sześcioma
+komponentami, w bazie nie ma i nie ma mieć tabeli klauzul. Sufit źródeł automatycznych
+wyczerpany (1 693 z 7 463 klauzul z wyrokiem); dalej tylko wniosek do SOKiK — decyzja Operatora.
+
+## Zostaje dla Operatora
+
+1. **Zatwierdzenie słownika dziesięciu gałęzi prawa** — bez tego publikacja z rozdz. 15 nie
+   zmieni nazw schematów. To jedyna czerwona kontrola, której budowa nie może zdjąć sama.
+2. **Wniosek do SOKiK** o wyroki do 4 126 klauzul niedozwolonych.
+3. **Regeneracja 446 autotez** wstrzymanych błędem gałęzi — wymaga uchylenia decyzji 33 i poda.
+4. **Klucz RunPod** wklejony na czacie — do unieważnienia.
+
+Danaco Core CRS v1.1.0 / © Danaco Holding Group

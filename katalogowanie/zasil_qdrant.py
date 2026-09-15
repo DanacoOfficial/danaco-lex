@@ -65,12 +65,18 @@ def zasil(nazwa: str, etykiety: Path, wektory: Path, wsad: int = 256) -> int:
 def main() -> int:
     p = argparse.ArgumentParser(description="Zakłada i zasila kolekcje wektorów LEX.")
     p.add_argument("--tylko", choices=["przepisy", "akty"], help="zasil jedną kolekcję")
+    # v2 = etykiety z pełnym rozwinięciem nazwy aktu (katalogowanie/buduj_etykiety_v2.py);
+    # inne pliki wejściowe, te same kolekcje — punkty nadpisują się po identyfikatorze
+    p.add_argument("--v2", action="store_true",
+                   help="bierz etykiety-*-v2.jsonl i wektory-*-v2.f32")
     a = p.parse_args()
+    przyrostek = "-v2" if a.v2 else ""
     wynik = {}
     for krotka, kolekcja in (("przepisy", "lex_przepisy"), ("akty", "lex_akty")):
         if a.tylko and a.tylko != krotka:
             continue
-        et, wek = W / f"etykiety-{krotka}.jsonl", W / f"wektory-{krotka}.f32"
+        et = W / f"etykiety-{krotka}{przyrostek}.jsonl"
+        wek = W / f"wektory-{krotka}{przyrostek}.f32"
         if not wek.exists():
             print(f"pomijam {kolekcja}: brak {wek.name} (wektory jeszcze się liczą)")
             continue
