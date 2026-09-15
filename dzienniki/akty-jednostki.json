@@ -1,0 +1,51 @@
+{
+ "etap": "akty",
+ "skrypt": "akty_jednostki.py",
+ "tryb": "wstaw",
+ "start": "2026-09-15T02:54:38+00:00",
+ "koniec": "2026-09-15T02:55:45+00:00",
+ "sekund": 67.4,
+ "wejscie": 1353248,
+ "wyjscie": 374584,
+ "odrzucone": 824,
+ "sprawdzenia": [
+  {
+   "nazwa": "każda jednostka ma co najmniej jedno brzmienie",
+   "wynik": "ok",
+   "szczegol": "374584 jednostek, 673751 brzmień, 0 bez tekstu (kolejka)"
+  },
+  {
+   "nazwa": "materiał wejściowy rozliczony",
+   "wynik": "ok",
+   "szczegol": "artykuły: 982284, historyczne: 370964"
+  }
+ ],
+ "wynik": "ok",
+ "dane": {
+  "os_czasu": {
+   "zdarzenie": 1162,
+   "bez-przypisania": 15,
+   "brzmienie": 165661,
+   "jednostka_nierozstrzygalna": 962,
+   "brzmienie_kopia_skrotu": 28163,
+   "jednostek_z_osia": 39630,
+   "jednostek_nierozstrzygalnych": 790
+  },
+  "material": {
+   "artykuly:wierszy": 982284,
+   "artykuly:zapisanych": 979948,
+   "historyczne:wierszy": 370964,
+   "historyczne:zapisanych": 370964
+  },
+  "jednostek_nierozwiazanych": 2336,
+  "wynik": {
+   "jednostek": 374584,
+   "brzmien": 673751,
+   "brzmien-wstawionych": 673751
+  },
+  "kolejka_reczna": {
+   "skrot-bez-aktu": 34,
+   "os-czasu-nierozstrzygalna": 790
+  }
+ }
+}

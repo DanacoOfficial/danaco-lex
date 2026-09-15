@@ -6,7 +6,7 @@ Każdy agent dopisuje **tylko swoją sekcję**. Kolejność wymuszona kluczami o
 | Etap | Rozdział planu | Agent | Stan |
 |---|---|---|---|
 | PostgreSQL 18 + 6 schematów | 3–4 | brama | **GOTOWE — baza stoi, można ładować** |
-| Akty i przepisy | 5 | — | kod pisany, czeka na schematy |
+| Akty i przepisy | 5 | akty | **GOTOWE — wczytane do bazy, sprawdzenie etapu zielone** |
 | Orzeczenia i tezy | 6–7 | — | kod pisany, czeka na schematy |
 | Przepis główny, graf, komentarze | 8–9 | — | **policzone poza bazą — czeka na `akty.jednostka` i `orzecznictwo.orzeczenie`** |
 | Numer DanacoLex i indeksy | 10–11 | indeksy | **kod gotowy i sprawdzony** — czeka na tabele bytów |
@@ -466,3 +466,91 @@ Miernik liczony z tego, co mamy w danych (nic nowego nie trzeba pobierac):
 
 Zapisac wynik przy wiazaniu, zeby dalo sie pokazac, dlaczego orzeczenie stoi wysoko.
 Prog ugruntowania: **6 wiazan** o wysokim mierniku (przedzial podany przez Operatora: 6-10).
+
+
+---
+
+## Rozdz. 5 — akty i przepisy w pełnym brzmieniu (akty) — **GOTOWE**
+
+Wczytane 15.09.2026. Sprawdzenie etapu 5.4 przechodzi w całości (13 warunków),
+bieg `akty_etap.py` z wynikiem `ok` w `wspolne.dziennik_biegow`.
+
+### Co stoi w bazie
+
+| Tablica | Wierszy | Uwaga |
+|---|---:|---|
+| `akty.akt` | **155 039** | cały wykaz, `eli UNIQUE` z więzem wzorca; 0 pozycji poza wzorcem |
+| `akty.akt_oznaczenie` | **329 601** | 164 439 adres ISAP · 163 674 adres rejestru · 969 skrót urzędowy · 345 tytuł wersalikami · 174 skrót potoczny; 0 kolizji |
+| `akty.akt_tekst` | **90 278** | pełne brzmienia, **1 320 376 691 znaków**; najdłuższe 6 623 009 |
+| `akty.jednostka` | **374 584** | `UNIQUE (akt_id, numer_kanon)` — tego wymaga rozdz. 11 |
+| `akty.brzmienie` | **673 751** | `EXCLUDE` bez ani jednego odrzucenia; 337 143 bieżące · 184 603 historyczne · 152 005 z osi czasu |
+
+Schemat `akty` waży 2,0 GB. Kolejka ręczna: **790** jednostek
+`os-czasu-nierozstrzygalna` i **67** pozycji `skrot-bez-aktu`.
+
+### Reguła doboru tekstu (5.2) zastosowana dosłownie
+
+| Postać | Aktów | Skąd |
+|---|---:|---|
+| `U` tekst ujednolicony | 1 949 | `eli-U`, 6 148 plików PDF na 1 949 aktów (po jednym na tekst jednolity) |
+| `T` tekst jednolity ogłoszony | 6 021 | `eli-T` po filtrze S4 |
+| `O` tekst ogłoszony z PDF | 79 368 | `eli-O-tekst/{DU,MP}` |
+| `O-ocr` OCR skanu | 2 940 | `eli-O-ocr`, `eli-O-ocr-strony`, 1 110 uzupełnień z `mapa-zastapien.jsonl` |
+| brak | 64 761 | 39 126 `tylko-skan` · 25 550 `brak-w-eli` · 85 `ocr-nieuzyteczny` |
+
+**82 388 aktów ma tekst odpowiadający stanowi bieżącemu**, 7 890 — tekst nieaktualny
+z jawnym powodem. Postaci `H` nie ma w bazie ani jednej: pole `najlepszy_tekst`
+z wykazu wskazuje `H` dla 14 954 aktów i `MD-CC0` dla 16 873, więc ładowacz go
+**nie czyta** — złączenie powstaje od nowa z korpusów.
+
+**Filtr S4 zadziałał co do sztuki:** z `eli-T` odsiane 1 501 plików — 1 121 orzeczeń
+TK i 380 starej konwencji nazw. Źródłem podziału jest produkt kontroli S4, a gdyby
+go zabrakło — te same 1 501 plików wychodzi z samych nazw (sufiks `TK`, nazwa poza
+konwencją ELI).
+
+### Rozbieżności z planem — liczby z dysku, nie z planu
+
+| Plan mówi | Dysk mówi | Dlaczego |
+|---|---|---|
+| `eli-O-tekst` = 13 946 plików; pokrycie ok. 52 900 aktów | **80 692 pliki**, pokrycie **90 278 aktów** | korpus O urósł po napisaniu planu (roczniki 2002–2026 przerobione); reguła bez zmian, wynik lepszy |
+| `akty.jednostka` = 982 284 minus kolejka | **374 584** | 982 284 wiersze `artykuly` to nie tyle jednostek: ta sama jednostka wraca w zbiorze każdego tekstu jednolitego (Kodeks rodzinny ma zbiory `KRO`, `KRIO` i osiem adresowych). 605 721 wierszy nadmiarowych to **inne brzmienia tych samych jednostek** i trafiły do `akty.brzmienie` — w `akty.jednostka` łamałyby `UNIQUE (akt_id, numer_kanon)`, którego żąda sam plan i rozdz. 11 |
+| oś czasu: 287 aktów, 47 016 jednostek | 295 aktów, **39 630 jednostek** | liczba z metryki samego produktu N7 (`kontrola_osi.jednostek_z_osia`), nie z planu |
+| 962 jednostki nierozstrzygalne | 962 rekordy N7 = **790 różnych jednostek** | ta sama jednostka bywa zgłoszona pod dwoma skrótami tego samego aktu |
+
+### Jedno rozstrzygnięcie, o którym trzeba wiedzieć
+
+Oś czasu N7 zaczyna każdą jednostkę przy **najstarszym dostępnym tekście jednolitym**
+— dla Kodeksu cywilnego w 2013 r. Gdyby brać to wprost, art. 415 k.c. nie miałby
+brzmienia na 2010-01-01, choć obowiązywał wtedy w tym samym brzmieniu, a sprawdzenie
+z 5.3 żąda dokładnie jednego wiersza. N7 sam zapisuje przy tych rekordach powód
+„data zmiany wcześniejsza lub równa”, więc najwcześniejsze brzmienie jednostki obecnej
+w najstarszym materiale aktu sięga **wejścia aktu w życie**. Jednostka dopisana
+nowelizacją tego nie dostaje — rozpoznajemy ją po tym, że nie ma jej w najstarszym
+materiale aktu. Wynik: `art. 415 k.c.` na 2010-01-01 → jeden wiersz, zakres
+`[1965-01-01, 2013-12-17)`.
+
+### Kod i powtórzenie biegu
+
+```bash
+export DANACO_LEX_DSN="host=127.0.0.1 port=5432 dbname=lex user=lex_budowa"
+P=/danaco/programy/srodowiska/lex/bin/python3
+$P baza/ladowanie/akty_tekst.py     --sucho --procesow 12   # reguła 5.2, 35 s przy ciepłej pamięci
+$P baza/ladowanie/akty_wykaz.py     --tryb wstaw            # 5.1–5.2, ok. 4 min
+$P baza/ladowanie/akty_jednostki.py --tryb wstaw            # 5.3, ok. 12 min
+$P baza/ladowanie/akty_etap.py      --tryb wstaw            # 5.4, ok. 3 min
+```
+
+Każdy ładowacz ma tryb `--sucho` (alias `--tryb na-sucho`): liczy wszystko na plikach
+źródłowych i nie dotyka bazy. Wszystkie cztery biegi są idempotentne — opróżniają
+swoje tablice i swoje wpisy kolejki, zanim cokolwiek wstawią.
+
+Pamięć podręczna pełnych tekstów i materiał brzmień leżą w `bazy/robocze/akty/`
+(3,2 GB, poza gitem, odtwarzalne biegiem). Metryki: `dzienniki/akty-{tekst,wykaz,jednostki,etap}.json`.
+
+### Dla rozdz. 8–11
+
+- `akty.jednostka` **bez powtórzeń** `(akt_id, numer_kanon)` — sprawdzone więzem.
+- Normalizacja numeru zgodna z `baza/indeksy`: `398⁹` → `398_9`, `415a` → `415a`.
+- `akty.akt_oznaczenie` rozwiązuje `akt_skrot` powołań: `KC`, `k.c.`, `kc`,
+  `WDU19640160093`, `DU/1964/296`, `USTAWA-O-PODATKU-OD-TOWAROW-I-USLUG`.
+- Kolumny `nr` ani `tsv` nie definiuję — dokłada je agent rozdz. 10–11.

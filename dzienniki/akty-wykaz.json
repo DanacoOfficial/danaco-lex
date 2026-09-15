@@ -1,0 +1,55 @@
+{
+ "etap": "akty",
+ "skrypt": "akty_wykaz.py",
+ "tryb": "wstaw",
+ "start": "2026-09-15T02:53:40+00:00",
+ "koniec": "2026-09-15T02:54:31+00:00",
+ "sekund": 51.1,
+ "wejscie": 155039,
+ "wyjscie": 155039,
+ "odrzucone": 33,
+ "sprawdzenia": [
+  {
+   "nazwa": "każdy akt ma ELI w postaci wymaganej",
+   "wynik": "ok",
+   "szczegol": "poza wzorcem: 0"
+  },
+  {
+   "nazwa": "akt ma tekst albo jawny powód braku",
+   "wynik": "ok",
+   "szczegol": "90278 + 64761 = 155039"
+  },
+  {
+   "nazwa": "skrót k.c. wskazuje Kodeks cywilny",
+   "wynik": "ok",
+   "szczegol": "k.c. → DU/1964/93"
+  },
+  {
+   "nazwa": "jeden skrót wskazuje jeden akt",
+   "wynik": "ok",
+   "szczegol": "329601 oznaczeń, 329601 kluczy"
+  }
+ ],
+ "wynik": "ok",
+ "dane": {
+  "oznaczenia": {
+   "adres-rejestru": 163674,
+   "adres-isap": 164439,
+   "skrot-urzedowy": 969,
+   "skrot-potoczny": 174,
+   "tytul-wersalikami": 345,
+   "nierozwiazane": 33
+  },
+  "powolan_przeczytanych": 17413384,
+  "postaci_w_powolaniach": 1973,
+  "postaci_w_jednostkach": 43006,
+  "oznaczen_razem": 329601,
+  "aktow_z_tekstem": 90278,
+  "aktow_bez_tekstu": 64761,
+  "nazwa_potoczna_wypelniona": 144776,
+  "kolejka_reczna": {
+   "skrot-bez-aktu": 33
+  },
+  "wstawiono_aktow": 155039
+ }
+}

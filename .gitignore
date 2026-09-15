@@ -95,3 +95,8 @@ node_modules/
 !/bazy/robocze/METRYKA-*.json
 !/bazy/robocze/KONTROLA-*.json
 !/bazy/robocze/PROBKA-*.jsonl
+
+# Wyniki pośrednie ładowania rozdz. 5 (akty) — pełne teksty i materiał brzmień.
+# To dane, nie kod: 3,2 GB odtwarzalne biegiem `baza/ladowanie/akty_tekst.py`
+# i `akty_jednostki.py`. Metryki biegów leżą w `dzienniki/`.
+/bazy/robocze/akty/
