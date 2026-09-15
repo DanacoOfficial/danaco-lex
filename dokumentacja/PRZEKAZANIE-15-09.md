@@ -136,3 +136,31 @@ Kolejność po pojawieniu się tabel:
 - `baza/ladowanie/wspolne.py` nadpisany przez agenta 6–7; agent 8–9 przeniósł swoje do `wspolne_89.py`.
 - 48 MB `bazy/robocze/akt_oznaczenie.tsv` trafiło do repozytorium — wyjęte ze śledzenia.
 - `dokumentacja/STAN-BUDOWY.md` nadpisany przez bramę i odtworzony z gita.
+
+### Usługa zapytań DZIAŁA (agent 13–14, commity `d1ef427`, `9aecb06`)
+
+`127.0.0.1:8713`, 9/9 punktów usługi. Sprawdzone na żywo:
+
+| Zapytanie | Tor | Wynik |
+|---|---|---|
+| `art. 415 kc` | dosłowny, **0,1 ms** | trafienie na pozycji 1; wektor i pełnotekst zwarte |
+| `przedawnienie roszczeń majątkowych` | pełnotekstowy + wektorowy, **233 ms** | art. 117 k.c. |
+
+Złożenie RAG 15,1 ms na jednostkę. Repozytorium: 155 128 węzłów drzewa aktów, 14 962 orzecznictwa,
+przekrój stanu tez domyka się co do sztuki (2 871 304 = suma trzech stanów).
+
+**Usługa sama przełączy się na PostgreSQL**, gdy `akty.jednostka` i `orzecznictwo.orzeczenie` będą
+zapełnione — sprawdza zapełnienie, nie samą odpowiedź serwera. Do tego czasu odpowiada z plików
+i **uczciwie to deklaruje** w każdej odpowiedzi (`zrodlo_danych: pliki`,
+`pelnia_toru_pelnotekstowego: częściowy`). Rozdz. 5–9 nie wymagają zmian w jej kodzie.
+
+Uruchomienie: `nohup $P -m uslugi.zapytania.usluga > dzienniki/usluga-zapytan.log 2>&1 &`
+(gdzie `P=/danaco/programy/srodowiska/wiedza/bin/python`).
+
+**Ważne ustalenie tego agenta**: rozpoznawanie ELI po samym `skrot-eli.json` dawało 287 skrótów;
+dołożenie pola `publikator` daje **34 240** — bez tego 397 967 jednostek nie miałoby adresu trwałego.
+To dotyczy także moich etykiet wektorowych, zbudowanych na wersji z 287 skrótami — **do przeliczenia**.
+
+Znane braki usługi: tor pełnotekstowy częściowy (czeka na konfigurację `polski`), budżet zapytania
+opisowego przekroczony (233 ms wobec 120 ms — zanurzenie na procesorze to rząd 150 ms, bez karty
+graficznej nie do obejścia).
