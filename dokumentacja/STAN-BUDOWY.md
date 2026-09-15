@@ -436,3 +436,33 @@ bo usługa potrzebuje jednocześnie modelu zanurzeń i sterownika bazy.
 | trafność opisowa | — | 5/6 | tyle samo, co sam wektor; RRF poprawia pozycje 2–5, nie pierwszą |
 
 Pełna tabela: `uslugi/zapytania/KONTROLA-ZAPYTAN.md`.
+
+## LINIA ORZECZNICZA — nowa definicja (decyzja 44, 15.09)
+
+Operator: **cytowanie jest wiązaniem**. Jeśli orzeczenie jest cytowane przez inne orzeczenie sądu,
+to już jest linia orzecznicza. Jedno cytowanie wystarczy.
+
+Co się zmienia dla agenta rozdz. 9:
+- `prog_linii_budowanej`: **3 → 1**.
+- **Wymóg wspólnego przepisu głównego znika.** Linia powstaje z grafu cytowań, nie ze zgodności przepisu.
+- Problem „próg 60 % przechodzi 9 z 1 115" **przestaje istnieć** — linie źródłowe nie są już głównym
+  nośnikiem, zostają jako materiał dodatkowy.
+- Spodziewana liczba linii: **552 351** (tyle orzeczeń jest cytowanych w grafie 4 365 942 krawędzi).
+
+## LINIA UGRUNTOWANA - miernik dopasowania (decyzja 45, 15.09)
+
+Uzupelnienie decyzji 44. Wiazania w linii nie sa rowne - maja **miernik dopasowania**, a linia
+z **6-10 mocno dopasowanymi wiazaniami** dostaje status **ugruntowanej**.
+
+Miernik liczony z tego, co mamy w danych (nic nowego nie trzeba pobierac):
+
+| Skladnik | Zrodlo | Waga wyzsza gdy |
+|---|---|---|
+| sila przeslanki krawedzi | `graf-cytowan-v3`, pole `przeslanka` | `data-pelna`, `rodzaj`, `jedyny-wyrok-lub-uchwala` (precyzja ~78 %) |
+| wspolny przepis glowny | rozdz. 8 | cytujacy i cytowany maja ten sam przepis glowny |
+| zgodnosc galezi | `galaz` w wykazie v4 | ta sama galaz prawa |
+| ranga organu cytujacego | taksonomia sadow | SN, NSA, TK wyzej niz SO, SR |
+| swiezosc cytowania | `data_wyroku` | nowsze cytowanie wyzej |
+
+Zapisac wynik przy wiazaniu, zeby dalo sie pokazac, dlaczego orzeczenie stoi wysoko.
+Prog ugruntowania: **6 wiazan** o wysokim mierniku (przedzial podany przez Operatora: 6-10).
