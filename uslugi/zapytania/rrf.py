@@ -94,6 +94,11 @@ def zloz(
                     wpis.trafienie.id = trafienie.id
                 if tor == "wektorowy" and trafienie.etykieta:
                     wpis.trafienie.etykieta = trafienie.etykieta
+            if tor in wpis.rangi:
+                # Ten sam byt drugi raz w tym samym torze — w bazie bywają dwie
+                # jednostki tego samego artykułu („424^4" i spłaszczone „4244").
+                # Liczy się tylko lepsza ranga, inaczej byt dostaje premię za dubel.
+                continue
             wpis.wynik += waga / (k + ranga)
             wpis.rangi[tor] = ranga
             if tor not in wpis.tory:
@@ -101,7 +106,15 @@ def zloz(
 
     # Byt obecny w kilku torach wygrywa z bytem obecnym w jednym — to jest cała
     # wartość RRF i dlatego kolejność liczy się wyłącznie po sumie, bez progów.
-    reszta = sorted(wyniki.values(), key=lambda z: (-z.wynik, z.trafienie.klucz))
+    # Remis (ta sama ranga w dwóch torach) rozstrzyga tor wektorowy: pyta po
+    # tytułach zagadnień, a tak prawnik formułuje zapytanie — Operator zmierzył
+    # na starej bazie ponad 90 % trafień. Wcześniej remis rozstrzygała kolejność
+    # alfabetyczna klucza i „swobodna ocena dowodów przez sąd" dawała art. 424⁴
+    # zamiast art. 233 k.p.c. Waga zamiast rozstrzygnięcia remisu nie działa:
+    # przy k = 60 już 0,9 dla toru pełnotekstowego spychała jego rangę 1 pod
+    # rangę 4 wektorowego i „kara umowna" traciła art. 484 k.c.
+    reszta = sorted(wyniki.values(),
+                    key=lambda z: (-z.wynik, "wektorowy" not in z.tory, z.trafienie.klucz))
     return (czolo + reszta)[:limit]
 
 
