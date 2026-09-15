@@ -71,8 +71,22 @@ aktu przestało zależeć od słownika 287 skrótów: doszły `akty_zrodlo` i `a
 | etykiet przepisów | 62 358 | **90 006** |
 | różnych nazw aktu w członie 2 | 3 212 | **4 167** |
 
-Wektory liczone lokalnie na procesorze (`licz_wektory_v2.py`, BGE-M3 z
-`/danaco/programy/modele/embedder`), bieg wznawialny po liczbie gotowych wektorów.
+Wektory liczone lokalnie na procesorze. Serwer nie ma karty graficznej, a pody zostały
+ubite, więc liczy się tym, co jest — z jedną zmianą silnika: **ONNX Runtime zamiast PyTorcha**.
+Pomiar przy czterech wątkach i pełnym obciążeniu maszyny: 7,1 wobec 18,6 etykiety/s, czyli
+2,6 raza. Wyjście jest to samo — cosinus wektora ONNX z wektorem PyTorcha wynosi 1,0 na próbie
+kontrolnej, bo `sentence_embedding` eksportu to ten sam CLS z normalizacją.
+
+**Okno tokenów.** Kolekcja i tor zapytań (`tory.py`, `szukaj.py`, `kontrola_wektorow.py`)
+liczą w oknie **128**. Pierwsze biegi ruszyły z oknem 192 — dokument widziałby wtedy w etykiecie
+więcej, niż zapytanie kiedykolwiek zobaczy. Biegów nie zatrzymywano; ich wyjście odstawiono jako
+`wektory-*-v2-okno192-porzucone.f32`, a poprawiony bieg liczy od nowa w oknie 128.
+
+Podział pracy z sesją sąsiednią: ta sesja liczy **akty** (155 039 etykiet, po jednym ELI,
+bez kolizji). **Przepisy** zostają sesji, która znalazła i naprawiła wadę deduplikacji etykiet
+v2 (grupowanie po treści etykiety zderzało jednostki dwóch różnych rozporządzeń o tej samej
+nazwie) i liczy własny zbiór dopełniający.
+
 Zasilenie Qdranta: `zasil_qdrant.py --v2`.
 
 ### 5. GIN, naprawy N5/N6/N8/N9/S4/S5, rozdz. 15

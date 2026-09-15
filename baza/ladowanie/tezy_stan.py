@@ -20,7 +20,12 @@ Dwie rzeczy w warunku planu wymagały przystosowania do stanu źródeł:
    wstrzymania decyzją 35.
 2. Tezy Portalu Orzeczeń (44 661, `pewnosc = 'urzedowa'`) nie mają wypełnionej
    `postac`, bo podziałowi teza/fragment poddano wyłącznie warstwę bazy
-   zastanej. Przy dosłownym czytaniu planu żadna z nich nie daje stanu
+   zastanej.
+3. Autotezy leżące w `pismiennictwo.teza` dostały 15.09 `postac = 'teza'`
+   (więz dopuszcza tylko `teza` i `fragment-uzasadnienia`). Gdyby warunek
+   `z-teza` czytał samą postać, wchłonąłby wszystkie autotezy i stan
+   `z-autoteza` przestałby znaczyć cokolwiek — dlatego pierwsza gałąź
+   wprost wyklucza pochodzenie `autoteza-ai-baza` i `autoteza-gpu`. Przy dosłownym czytaniu planu żadna z nich nie daje stanu
    `z-teza`. Liczymy oba warianty i pokazujemy różnicę — rozstrzygnięcie
    należy do Operatora.
 
@@ -47,7 +52,8 @@ SQL_STAN = """
 UPDATE orzecznictwo.orzeczenie o SET stan_tezy = CASE
   WHEN EXISTS (SELECT 1 FROM pismiennictwo.teza t
                WHERE t.orzeczenie_nr = o.nr
-                 AND t.postac = 'teza' AND t.duplikat_do IS NULL)
+                 AND t.postac = 'teza' AND t.duplikat_do IS NULL
+                 AND t.pochodzenie NOT IN ('autoteza-ai-baza','autoteza-gpu'))
     THEN 'z-teza'
   WHEN EXISTS (SELECT 1 FROM pismiennictwo.autoteza a
                WHERE a.orzeczenie_nr = o.nr AND a.do_publikacji)

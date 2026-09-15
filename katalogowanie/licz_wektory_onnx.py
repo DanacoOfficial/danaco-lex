@@ -34,6 +34,11 @@ WYMIAR = 1024
 WSAD = 32
 PARTIA = 2048
 WATKI = int(sys.argv[2]) if len(sys.argv) > 2 else 12
+# Okno tokenów kolekcji. `uslugi/zapytania/tory.py`, `katalogowanie/szukaj.py`
+# i `kontrola_wektorow.py` liczą zapytanie w oknie 128 — dokument policzony
+# w szerszym oknie widzi w etykiecie więcej, niż zapytanie kiedykolwiek zobaczy.
+OKNO = int(sys.argv[3]) if len(sys.argv) > 3 else 128
+PRZYROSTEK = "" if OKNO == 128 else f"-okno{OKNO}"
 
 
 def etykiety(zbior: str) -> list[str]:
@@ -49,7 +54,7 @@ def licz_partie(sesja, tokenizer, teksty: list[str]) -> np.ndarray:
     for poczatek in range(0, len(kolejnosc), WSAD):
         indeksy = kolejnosc[poczatek:poczatek + WSAD]
         paczka = tokenizer([teksty[i] for i in indeksy], padding=True,
-                           truncation=True, max_length=192, return_tensors="np")
+                           truncation=True, max_length=OKNO, return_tensors="np")
         wyjscie = sesja.run(["sentence_embedding"],
                             {"input_ids": paczka["input_ids"],
                              "attention_mask": paczka["attention_mask"]})[0]
@@ -61,13 +66,13 @@ def licz_partie(sesja, tokenizer, teksty: list[str]) -> np.ndarray:
 
 def main() -> int:
     zbior = sys.argv[1] if len(sys.argv) > 1 else "akty"
-    cel = W / f"wektory-{zbior}-v2.f32"
-    postep = W / f"POSTEP-wektory-{zbior}-v2.json"
+    cel = W / f"wektory-{zbior}-v2{PRZYROSTEK}.f32"
+    postep = W / f"POSTEP-wektory-{zbior}-v2{PRZYROSTEK}.json"
 
     teksty = etykiety(zbior)
     gotowe = cel.stat().st_size // (WYMIAR * 4) if cel.exists() else 0
-    print(f"{zbior}: etykiet {len(teksty)}, policzonych {gotowe}, wątków {WATKI}",
-          flush=True)
+    print(f"{zbior}: etykiet {len(teksty)}, policzonych {gotowe}, wątków {WATKI}, "
+          f"okno {OKNO}, plik {cel.name}", flush=True)
     if gotowe >= len(teksty):
         print("nic do liczenia", flush=True)
         return 0
@@ -89,6 +94,7 @@ def main() -> int:
             tempo = (zrobione - gotowe) / max(time.time() - start, 1e-9)
             stan = {"zbior": zbior, "policzone": zrobione, "wszystkich": len(teksty),
                     "na_sekunde": round(tempo, 1), "silnik": "onnxruntime",
+                    "okno": OKNO,
                     "zostalo_minut": round((len(teksty) - zrobione) / max(tempo, 1e-9) / 60, 1)}
             postep.write_text(json.dumps(stan, ensure_ascii=False) + "\n", encoding="utf-8")
             print(json.dumps(stan, ensure_ascii=False), flush=True)
