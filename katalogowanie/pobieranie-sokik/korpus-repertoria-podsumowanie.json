@@ -1,0 +1,25 @@
+{
+ "korpus_linii": 2871304,
+ "przeszlo_sito_bajtowe": 113565,
+ "sparsowanych": 113565,
+ "wierszy_z_repertorium": 113552,
+ "rozklad_repertoriow": {
+  "ACA": 89833,
+  "ACZ": 9451,
+  "AGA": 5934,
+  "AME": 3999,
+  "AMC": 1838,
+  "AMA": 1450,
+  "AMT": 925,
+  "AMK": 210,
+  "AGZ": 124
+ },
+ "rozklad_organow": {
+  "SA": 54203,
+  "powszechny": 51852,
+  "inny": 6214,
+  "SO": 1279,
+  "SN": 3,
+  "WSA": 1
+ }
+}

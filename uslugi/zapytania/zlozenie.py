@@ -139,9 +139,9 @@ class Sklad:
                 JOIN {w('wspolne')}.indeks ia ON ia.nr = a.nr
                 LEFT JOIN {w('akty')}.brzmienie b ON b.jednostka_id = j.id
                      AND b.obowiazuje @> coalesce(%(stan)s::date, current_date)
-                WHERE (%(id)s IS NULL OR j.id = %(id)s)
-                  AND (%(skrot)s IS NULL OR a.skrot = %(skrot)s)
-                  AND (%(numer)s IS NULL OR j.numer_kanon = %(numer)s)
+                WHERE (%(id)s::bigint IS NULL OR j.id = %(id)s)
+                  AND (%(skrot)s::text IS NULL OR a.skrot = %(skrot)s)
+                  AND (%(numer)s::text IS NULL OR j.numer_kanon = %(numer)s)
                 LIMIT 1""",
             {"id": klucz.id, "skrot": klucz.akt_skrot, "numer": klucz.numer_norm,
              "stan": stan_na},
@@ -270,7 +270,7 @@ class Sklad:
             f"""SELECT o.nr, {w('wspolne')}.etykieta_nr(o.nr) AS nr_etykieta,
                        o.sygnatura, o.organ, o.sad, o.data_orzeczenia::text AS data,
                        o.stan_tezy, o.cytowan
-                {warunek} AND (%(od)s IS NULL OR o.nr > %(od)s)
+                {warunek} AND (%(od)s::bigint IS NULL OR o.nr > %(od)s)
                 ORDER BY CASE o.stan_tezy WHEN 'z-teza' THEN 0 WHEN 'z-autoteza'
                          THEN 1 ELSE 2 END,
                          o.ranga_organu, o.cytowan DESC, o.data_orzeczenia DESC

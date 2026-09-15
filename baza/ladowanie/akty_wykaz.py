@@ -243,10 +243,44 @@ KOLUMNY_AKT = (
 )
 
 
+def odmow_gdy_ktos_wisi(kursor) -> None:
+    """Odmowa `TRUNCATE ... CASCADE`, gdy na aktach wisi już cudza tablica.
+
+    `akty.akt` jest dnem zależności: rozdz. 8 wiąże z nim przepis główny,
+    rozdz. 9 — komentarze. `CASCADE` skasowałby ich wiersze bez słowa, więc
+    ładowacz woli stanąć i powiedzieć, czyje dane by zniknęły.
+    """
+    kursor.execute(
+        """
+        SELECT n.nspname || '.' || c.relname
+        FROM pg_constraint co
+        JOIN pg_class c ON c.oid = co.conrelid
+        JOIN pg_namespace n ON n.oid = c.relnamespace
+        JOIN pg_class cf ON cf.oid = co.confrelid
+        JOIN pg_namespace nf ON nf.oid = cf.relnamespace
+        WHERE co.contype = 'f' AND nf.nspname = 'akty' AND n.nspname <> 'akty'
+        """
+    )
+    zalezne = [wiersz[0] for wiersz in kursor.fetchall()]
+    z_wierszami = []
+    for tabela in zalezne:
+        kursor.execute(f"SELECT EXISTS (SELECT 1 FROM {tabela} LIMIT 1)")  # noqa: S608
+        if kursor.fetchone()[0]:
+            z_wierszami.append(tabela)
+    if z_wierszami:
+        raise RuntimeError(
+            "Na schemacie `akty` wiszą cudze tablice z wierszami: "
+            + ", ".join(z_wierszami)
+            + ". Ponowne wczytanie aktów skasowałoby je kaskadą. "
+            "Uzgodnij kolejność z właścicielami tych etapów przed biegiem."
+        )
+
+
 def wstaw(polacz, lancuchy: w.Lancuchy, braki: dict, teksty: dict,
           oznaczenia: list, metryka: w.Metryka) -> None:
     with polacz.cursor() as kursor:
         kursor.execute(akty_schemat.DDL)
+        odmow_gdy_ktos_wisi(kursor)
         kursor.execute(akty_schemat.TRUNCATE)
         with kursor.copy(
             f"COPY akty.akt ({KOLUMNY_AKT}) FROM STDIN"

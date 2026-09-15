@@ -9,8 +9,11 @@ Każdy agent dopisuje **tylko swoją sekcję**. Kolejność wymuszona kluczami o
 | Akty i przepisy | 5 | akty | **GOTOWE — wczytane do bazy, sprawdzenie etapu zielone** |
 | Orzeczenia i tezy | 6–7 | — | kod pisany, czeka na schematy |
 | Przepis główny, graf, komentarze | 8–9 | — | **policzone poza bazą — czeka na `akty.jednostka` i `orzecznictwo.orzeczenie`** |
-| Numer DanacoLex i indeksy | 10–11 | indeksy | **kod gotowy i sprawdzony** — czeka na tabele bytów |
-| RAG i repozytorium | 13–14 | — | kod pisany, częściowo działa poza bazą |
+| Przepis główny, powiązania orzeczenie–przepis, graf cytowań | 8 | agent powiazania | **w toku** — `orzecznictwo.powolanie` z v2 (15 156 326 rozwiązanych), `orzecznictwo.cytowanie` (4 365 942), `orzeczenie.przepis_glowny_id` |
+| Piśmiennictwo: komentarze i linie | 9 | agent komentarze | **w toku** — ładowanie 8 049 komentarzy i 1 115 linii do `pismiennictwo` |
+| Linie orzecznicze wg decyzji 44–45 | 9.2 | agent linie | **w toku** — przeliczenie `bazy/robocze/linia*.tsv.zst`; uwaga dla etapu `pismiennictwo` w `wstaw_89.py`: pliki mają nowy układ kolumn (linia 18, linia_orzeczenie 7) |
+| Numer DanacoLex i indeksy | 10–11 | domkniecie | **W TOKU** — rejestr wczytany (5 171 790), kolumny zwrotne i indeksy zakładane |
+| RAG i repozytorium | 13–14 | domkniecie | **W TOKU** — usługa stoi na 8713, przeszła na PostgreSQL |
 
 ## Gotowe przed tą rundą (nie budować od nowa)
 
@@ -554,3 +557,32 @@ Pamięć podręczna pełnych tekstów i materiał brzmień leżą w `bazy/robocz
 - `akty.akt_oznaczenie` rozwiązuje `akt_skrot` powołań: `KC`, `k.c.`, `kc`,
   `WDU19640160093`, `DU/1964/296`, `USTAWA-O-PODATKU-OD-TOWAROW-I-USLUG`.
 - Kolumny `nr` ani `tsv` nie definiuję — dokłada je agent rozdz. 10–11.
+
+## DO ZLECENIA SASIEDNIEMU AGENTOWI (15.09, po padzie na limicie)
+
+### 1. Postac tezy - 112 448 wierszy bez klasyfikacji
+`pismiennictwo.teza` ma `postac IS NULL` dla 112 448 wierszy: `autoteza-ai-baza` 89 360 i
+`autoteza-gpu` 23 088. Wiez `teza_postac_check` dopuszcza tylko `teza` i `fragment-uzasadnienia`,
+a autotezy maja wlasna tabele `pismiennictwo.autoteza`. Do rozstrzygniecia przez agenta rozdz. 7:
+przeniesc te wiersze do `autoteza`, czy rozszerzyc wiez. Portal (23 102) juz oznaczony jako `teza`.
+Stan po mojej poprawce: `teza` 27 869, `fragment-uzasadnienia` 747 362, `(null)` 112 448.
+
+### 2. Stan tezy do przeliczenia
+`tezy_stan.py` liczy `z-teza` z `postac='teza'`, wiec przed poprawka dawal 4 767. Po uzupelnieniu
+Portalu i po rozstrzygnieciu punktu 1 - przeliczyc ponownie.
+
+### 3. Przebudowa linii wg decyzji 44-45
+Agent padl na limicie. Linia = 1 cytowanie; miernik dopasowania (sila przeslanki, wspolny przepis
+glowny, zgodnosc galezi, ranga organu, swiezosc); 6-10 wiazan o wysokim mierniku = ugruntowana.
+Kod: `baza/ladowanie/pismiennictwo_01_linie.py`, metryka `bazy/robocze/METRYKA-linie.json`.
+
+### 4. Etykiety wektorowe do przeliczenia
+Stoja na `skrot-eli.json` z 287 skrotami; rozpoznawanie po `publikator` daje 34 240. Bez tego
+397 967 jednostek nie ma adresu trwalego. Skrypt: `katalogowanie/buduj_etykiety.py`.
+
+### 5. Naprawy poza budowa
+N5 galezie (116 019 orzeczen), N6 pelna segmentacja, N8 parser nowelizacji (27,7 %),
+N9 mapa 1 110 odzyskanych tekstow, S4 rozdzielenie eli-T, S5 przebudowa klauzul.
+
+### 6. Rozdz. 15 planu
+Walidacja, publikacja, kopia zapasowa (39 GB na pokolenie, dziennik zapisu 14 dni).

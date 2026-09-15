@@ -129,8 +129,8 @@ class TorDoslowny:
                 f"""SELECT j.id, j.nr, j.numer_kanon, j.tytul, a.eli, a.skrot
                     FROM {w('akty')}.jednostka j
                     JOIN {w('akty')}.akt a ON a.id = j.akt_id
-                    WHERE (%(eli)s IS NULL OR a.eli = %(eli)s)
-                      AND (%(skrot)s IS NULL OR a.skrot = %(skrot)s)
+                    WHERE (%(eli)s::text IS NULL OR a.eli = %(eli)s)
+                      AND (%(skrot)s::text IS NULL OR a.skrot = %(skrot)s)
                       AND j.numer_kanon = %(numer)s
                     LIMIT %(ile)s""",
                 {"eli": r.eli, "skrot": r.akt_skrot, "numer": r.jednostka, "ile": ile},

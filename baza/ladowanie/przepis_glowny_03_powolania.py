@@ -20,6 +20,7 @@ import contextlib
 import datetime
 import json
 import multiprocessing as mp
+import os
 import shutil
 import sys
 from datetime import timezone as _strefa
@@ -41,10 +42,14 @@ from wspolne_89 import (
     wczytaj_oznaczenia,
 )
 
-POWOLANIA = sorted((WYCIAG / "powiazania").glob("orzeczenie_przepisy.*.jsonl.zst"))
+# Domyślnie powiązania surowe; `DANACO_POWIAZANIA` wskazuje katalog przepięty
+# (N14-v1/powiazania-v2 — 15 414 678 wierszy po deduplikacji WSA/NSA).
+_KAT_POWOLAN = Path(os.environ.get("DANACO_POWIAZANIA") or (WYCIAG / "powiazania"))
+POWOLANIA = sorted(_KAT_POWOLAN.glob("orzeczenie_przepisy.*.jsonl.zst"))
 WYCINKOW = 24
-CZESCI = ROBOCZE / "powolania-czesci"
-WYCINKI = ROBOCZE / "powolania"
+_SUFIKS = os.environ.get("DANACO_POWOLANIA_SUFIKS") or ""
+CZESCI = ROBOCZE / f"powolania-czesci{_SUFIKS}"
+WYCINKI = ROBOCZE / f"powolania{_SUFIKS}"
 
 _oznaczenia: dict[str, str] = {}
 _jednostki: dict[tuple[str, str], int] = {}
@@ -175,7 +180,8 @@ def main() -> None:
         "top_oznaczen_nierozstrzygnietych": bez_oznaczenia.most_common(60),
         "sekund": (datetime.datetime.now(_strefa.utc) - start).total_seconds(),
     }
-    metryka("METRYKA-powolania.json", dane)
+    dane["katalog_wejscia"] = str(_KAT_POWOLAN)
+    metryka(f"METRYKA-powolania{_SUFIKS}.json", dane)
     dziennik(
         "przepis-glowny.log",
         f"[03] powołania: {razem['wierszy']} wierszy, "

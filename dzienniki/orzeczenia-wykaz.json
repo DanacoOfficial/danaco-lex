@@ -1,0 +1,70 @@
+{
+ "etap": "orzecznictwo",
+ "skrypt": "orzeczenia_wykaz.py",
+ "tryb": "wstaw",
+ "start": "2026-09-15T03:19:26+00:00",
+ "koniec": "2026-09-15T03:21:23+00:00",
+ "sekund": 117.4,
+ "wejscie": 2871304,
+ "wyjscie": 2871304,
+ "odrzucone": 558465,
+ "sprawdzenia": [
+  {
+   "nazwa": "każde orzeczenie ma numer",
+   "wynik": "ok",
+   "szczegol": "nr = danaco_id, klucz główny"
+  },
+  {
+   "nazwa": "numery z zakresu 100001–9999999999",
+   "wynik": "ok",
+   "szczegol": "poza zakresem: 0"
+  },
+  {
+   "nazwa": "liczba zgodna z wykazem v4",
+   "wynik": "ok",
+   "szczegol": "2871304 wierszy"
+  },
+  {
+   "nazwa": "każdy wiersz wydany raz",
+   "wynik": "ok",
+   "szczegol": "wydanych 2871304 z 2871304"
+  },
+  {
+   "nazwa": "sądy bez dopasowania policzone do kolejki",
+   "wynik": "ok",
+   "szczegol": "506506 pozycji z sad_id IS NULL"
+  },
+  {
+   "nazwa": "wstawiono tyle, ile wejścia",
+   "wynik": "ok",
+   "szczegol": "2871304 wierszy"
+  },
+  {
+   "nazwa": "kolejka ręczna ma wiersz dla każdego sądu bez dopasowania",
+   "wynik": "ok",
+   "szczegol": "506506 sądów bez dopasowania + 51955 kolizji klucza naturalnego + 4 dat niepoprawnych kalendarzowo"
+  }
+ ],
+ "wynik": "ok",
+ "dane": {
+  "z_trescia": 0,
+  "bez_tresci": 2871304,
+  "znakow_tresci_lacznie": 0,
+  "sad_id_null": 506506,
+  "wydzial_id_null": 2858390,
+  "galaz_null": 381782,
+  "duplikat_do": 104245,
+  "liczniki": {
+   "bez-daty": 15354,
+   "bez-tresci": 2871304,
+   "data-niepoprawna-kalendarzowo": 4,
+   "sad-bez-dopasowania": 506506,
+   "sad-dopasowany-z-rejestru": 2369,
+   "wydzial-bez-dopasowania": 1982,
+   "wydzial-bez-sadu": 4122,
+   "wydzial-dopasowany": 12914
+  },
+  "kolizje_klucza_naturalnego": 51955,
+  "daty_niepoprawne_kalendarzowo": 4
+ }
+}

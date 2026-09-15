@@ -229,10 +229,13 @@ class Silnik:
         if wspolne.tryb() == "postgresql":
             w = wspolne.schemat
             wiersze = wspolne.postgres().pytaj(
-                f"""SELECT etap, wierszy, zakonczono::text AS zakonczono, uwagi
+                # Ostatni bieg każdego etapu, nie ostatni bieg w ogóle: etapy kończą się
+                # w różnym czasie, a przekrój ma pokazywać stan całej budowy.
+                f"""SELECT DISTINCT ON (etap)
+                           etap, wyjscie AS wierszy, koniec::text AS zakonczono,
+                           wynik, odrzucone, metryka AS uwagi
                     FROM {w('wspolne')}.dziennik_biegow
-                    WHERE bieg_id = (SELECT max(bieg_id) FROM {w('wspolne')}.dziennik_biegow)
-                    ORDER BY etap""", {})
+                    ORDER BY etap, id DESC""", {})
             return {"zrodlo_danych": "postgresql", "bieg": wiersze}
 
         import sqlite3

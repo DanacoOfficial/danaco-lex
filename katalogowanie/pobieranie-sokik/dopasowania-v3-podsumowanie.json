@@ -1,0 +1,30 @@
+{
+ "korpus_wierszy_z_repertorium": 113552,
+ "sygnatur_klauzul": 5194,
+ "sygnatur_bez_rozbioru_kanonicznego": 2,
+ "przyklady_bez_rozbioru": [
+  "XVII AMC",
+  "XVII AMC 24/4"
+ ],
+ "statystyka": {
+  "NOWE_luzne_bez_wydzialu": 16,
+  "nadal_brak": 4112,
+  "NOWE_scisle": 32,
+  "bylo_w_korpusie": 1034,
+  "bylo_i_nadal_scisle": 1032
+ },
+ "nowe_wg_repertorium_sygnatury": {
+  "ACA/scisle": 30,
+  "ACA/luzne-bez-wydzialu": 16,
+  "AGA/scisle": 1,
+  "AMC/scisle": 1
+ },
+ "nowe_wg_repertorium_klauzule": {
+  "ACA/scisle": 37,
+  "ACA/luzne-bez-wydzialu": 30,
+  "AGA/scisle": 1,
+  "AMC/scisle": 1
+ },
+ "nowych_sygnatur_razem": 48,
+ "nowych_klauzul_razem": 69
+}

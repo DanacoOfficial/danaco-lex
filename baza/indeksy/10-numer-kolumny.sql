@@ -19,6 +19,14 @@ BEGIN
       ('pismiennictwo', 'komentarz')
     ) AS t(schemat, tabela)
   LOOP
+    -- Tabele bytów powstają w różnych etapach i przez różnych agentów. Kolumnę
+    -- zwrotną zakładamy tam, gdzie tabela już stoi; brakującą pomijamy z ostrzeżeniem,
+    -- żeby etap 10 dało się domknąć częściowo, zamiast czekać na ostatni ładowacz.
+    IF to_regclass(format('%I.%I', cel.schemat, cel.tabela)) IS NULL THEN
+      RAISE WARNING 'pominięta kolumna zwrotna — brak tabeli %.%', cel.schemat, cel.tabela;
+      CONTINUE;
+    END IF;
+
     EXECUTE format('ALTER TABLE %I.%I ADD COLUMN IF NOT EXISTS nr bigint',
                    cel.schemat, cel.tabela);
     EXECUTE format('CREATE UNIQUE INDEX IF NOT EXISTS %I ON %I.%I (nr)',

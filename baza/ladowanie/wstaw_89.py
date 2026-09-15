@@ -134,7 +134,7 @@ def etap_przepis_glowny(katalog: Path) -> dict:
         """
         INSERT INTO wspolne.kolejka_reczna (etap, schemat, tabela, klucz, powod, dane)
         SELECT 'przepis-glowny', 'orzecznictwo', 'orzeczenie',
-               w.orzeczenie_nr::text,
+               w.orzeczenie_nr,
                CASE WHEN w.zrodlo = 'brak' THEN 'bez-przepisu-glownego'
                     ELSE 'jednostka-poza-aktem' END,
                jsonb_build_object('eli', w.eli, 'numer', w.numer, 'zrodlo', w.zrodlo)

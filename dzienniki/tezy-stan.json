@@ -1,0 +1,60 @@
+{
+ "etap": "pismiennictwo-stan-tezy",
+ "skrypt": "tezy_stan.py",
+ "tryb": "wstaw",
+ "start": "2026-09-15T03:18:27+00:00",
+ "koniec": "2026-09-15T03:19:26+00:00",
+ "sekund": 58.4,
+ "wejscie": 2871304,
+ "wyjscie": 2871304,
+ "odrzucone": 0,
+ "sprawdzenia": [
+  {
+   "nazwa": "rachunek z bazy zgodny z rachunkiem z plików",
+   "wynik": "blad",
+   "szczegol": "{'bez-tezy': 2776955, 'z-autoteza': 89582, 'z-teza': 4767}"
+  },
+  {
+   "nazwa": "trzy stany pokrywają wszystkie orzeczenia",
+   "wynik": "ok",
+   "szczegol": "2871304 z 2871304"
+  },
+  {
+   "nazwa": "fragment uzasadnienia nie zmienia stanu",
+   "wynik": "ok",
+   "szczegol": "747355 orzeczeń ma fragment uzasadnienia — liczony osobno"
+  },
+  {
+   "nazwa": "z-autoteza w rzędzie oczekiwanym planem (150 tys.)",
+   "wynik": "blad",
+   "szczegol": "89585"
+  },
+  {
+   "nazwa": "z-teza w rzędzie oczekiwanym planem (200 tys.)",
+   "wynik": "blad",
+   "szczegol": "4767 — wariant z tezami Portalu: 27283"
+  }
+ ],
+ "wynik": "blad",
+ "dane": {
+  "orzeczen": 2871304,
+  "z-teza": 4767,
+  "z-autoteza": 89585,
+  "bez-tezy": 2776952,
+  "orzeczen_z_fragmentem_uzasadnienia": 747355,
+  "wariant_z_tezami_portalu": {
+   "z-teza": 27283,
+   "z-autoteza": 89585,
+   "bez-tezy": 2754436
+  },
+  "liczniki": {
+   "autoteza-wstrzymana-decyzja-35": 446,
+   "pominieto-duplikat": 586
+  },
+  "z_bazy": {
+   "bez-tezy": 2776955,
+   "z-autoteza": 89582,
+   "z-teza": 4767
+  }
+ }
+}

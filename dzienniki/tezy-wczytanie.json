@@ -1,0 +1,71 @@
+{
+ "etap": "pismiennictwo-tezy",
+ "skrypt": "tezy_wczytanie.py",
+ "tryb": "wstaw",
+ "start": "2026-09-15T03:17:54+00:00",
+ "koniec": "2026-09-15T03:18:27+00:00",
+ "sekund": 32.7,
+ "wejscie": 1154445,
+ "wyjscie": 934646,
+ "odrzucone": 219799,
+ "sprawdzenia": [
+  {
+   "nazwa": "tezy-zebrane policzone w całości",
+   "wynik": "ok",
+   "szczegol": "887679 wczytanych + 219799 odłożonych = 1107478"
+  },
+  {
+   "nazwa": "autotezy z podów policzone w całości",
+   "wynik": "ok",
+   "szczegol": "46967 wczytanych + 0 odłożonych"
+  },
+  {
+   "nazwa": "wstrzymane decyzją 35 poza publikacją",
+   "wynik": "ok",
+   "szczegol": "446 wstrzymanych, 45755 do publikacji"
+  },
+  {
+   "nazwa": "zero naruszeń klucza obcego",
+   "wynik": "ok",
+   "szczegol": "każda wczytana teza ma orzeczenie; odłożonych 219799 ({'teza-bez-orzeczenia': 21559, 'pozycja-interpretacyjna-poza-wykazem-orzeczen': 198240})"
+  },
+  {
+   "nazwa": "duplikaty tez oznaczone, nie skasowane",
+   "wynik": "ok",
+   "szczegol": "1193 oznaczonych `duplikat_do`"
+  }
+ ],
+ "wynik": "ok",
+ "dane": {
+  "tez_wczytanych": 887679,
+  "autotez_wczytanych": 46967,
+  "autotez_do_publikacji": 45755,
+  "autotez_poza_publikacja": {
+   "blad-galezi-decyzja-35": 446,
+   "blad-formatu": 763,
+   "gotowa-bez-tresci-tezy": 3
+  },
+  "odklad_powody": {
+   "teza-bez-orzeczenia": 21559,
+   "pozycja-interpretacyjna-poza-wykazem-orzeczen": 198240
+  },
+  "odklad_autotezy": 0,
+  "duplikatow_oznaczonych": 1193,
+  "liczniki": {
+   "autotezy-gotowe-bez-tresci-tezy": 3,
+   "autotezy-status-blad-formatu": 763,
+   "autotezy-wejscie": 46967,
+   "autotezy-wstrzymane-decyzja-35": 446,
+   "autotezy-wyjscie": 46967,
+   "data-tezy-niepoprawna-kalendarzowo": 11,
+   "odklad-bez-orzeczenia": 21559,
+   "odklad-pozycja-interpretacyjna-poza-wykazem-orzeczen": 198240,
+   "portal-dowiazany-po-portal-id": 23102,
+   "wejscie-autoteza-ai-baza": 89360,
+   "wejscie-autoteza-gpu": 23088,
+   "wejscie-baza-zastana": 950369,
+   "wejscie-portal-orzeczen": 44661,
+   "wyjscie": 887679
+  }
+ }
+}

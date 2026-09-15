@@ -1,0 +1,16 @@
+{
+ "wygenerowano": "2026-09-15T03:23:33+00:00",
+ "rozdzial": "9",
+ "komentarzy_ze_zrodel": 8049,
+ "publikacji_ze_zrodel": 106,
+ "linii_ze_zrodel": 1115,
+ "powiazan_ze_zrodel": 9723,
+ "liczniki_zrodel": {
+  "stara-baza-wierszy": 3378,
+  "stara-baza-bez-numeru-artykulu": 26,
+  "tez-w-polu-tezy": 23881,
+  "zakup-2026-wierszy": 4671,
+  "zakup-2026-bez-numeru-artykulu": 36,
+  "duplikatow-starej-bazy": 997
+ }
+}
