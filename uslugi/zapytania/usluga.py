@@ -103,6 +103,14 @@ class Silnik:
             if czolo:
                 pominieto.append("wektorowy — trafienie adresowane zwarło obwód")
                 pominieto.append("pełnotekstowy — trafienie adresowane zwarło obwód")
+            elif r.rodzaj == "sygnatura":
+                # Sygnatury nie ma w bazie: tory opisowe liczą z samego tekstu
+                # i oddają przepis o tym samym numerze („II CSK 123/45" → art. 123
+                # k.p.). Bez uwagi odpowiedź wyglądałaby jak trafienie adresowane.
+                r.uwagi.append(
+                    f"sygnatury „{r.sygnatura}” nie ma w bazie orzeczeń — wynik pochodzi "
+                    "z torów opisowych i nie jest tym orzeczeniem"
+                )
 
         if not czolo:
             # Zapytanie opisowe albo adresowane bez trafienia: dwa tory równolegle.
@@ -152,7 +160,10 @@ class Silnik:
         # Budżet z rozdz. 13.1 dotyczy samego wyszukania; złożenie RAG plan
         # liczy osobno („dodaje rząd 20 ms na jednostkę"), więc jego czas jest
         # odejmowany przed porównaniem i sprawdzany własnym progiem.
-        prog = PROG_ADRESOWANE_MS if r.adresowane else PROG_OPISOWE_MS
+        # Próg adresowany (10 ms) dotyczy obwodu zwartego przez tor dosłowny.
+        # Zapytanie adresowane bez trafienia przeszło drogą opisową — liczone
+        # progiem opisowym, żeby nie zaniżać dotrzymania progu adresowanego.
+        prog = PROG_ADRESOWANE_MS if czolo else PROG_OPISOWE_MS
         czas_zlozenia = zegar.etapy.get("zlozenie", 0.0)
         czas_szukania = round(zegar.razem_ms - czas_zlozenia, 2)
         odpowiedz["prog_ms"] = prog

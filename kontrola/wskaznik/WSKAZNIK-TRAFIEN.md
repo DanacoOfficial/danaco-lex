@@ -13,6 +13,7 @@ szczegóły zapytań w `szczegoly-*.jsonl`.
 | A2 adres przepisu, inne ustawy („art. 12 UGN”) | 200 | **100 %** | 100 % | 100 % | 2 ms |
 | A3 sygnatura orzeczenia („III CZP 34/20”) | 300 | **30 %** | 30 % | 30 % | 51 ms |
 | A3 po naprawie rozbioru sygnatur (`WSKAZNIK-20260915T122325Z.json`) | 300 | **99 %** | 100 % | 100 % | 1 ms |
+| A3 po naprawie zapisów prawnika (`WSKAZNIK-20260915T132556Z.json`) | 300 | **100 %** | 100 % | 100 % | 1 ms |
 | C tytuł jednostki wpisany dosłownie | 300 | **74 %** | 93 % | 96 % | 372 ms |
 | D fraza prawnika bliska zagadnieniu | 149 | **50 %** | 75 % | 80 % | 428 ms |
 | D opis sytuacji własnymi słowami | 149 | **24 %** | 42 % | 48 % | 169 ms |
@@ -62,6 +63,45 @@ w 60 z 300 zapytań. Na 15 rzetelnych przypadkach wyszukiwarka trafiła 2.
    — dwa zapytania mają na pozycji 1 tę samą sprawę zapisaną „SA/Łd” zamiast „SA/Ld”. Sprawdzian
    `kontrola/sprawdzian_sygnatur.py` na 5 000 innych orzeczeń: 99,8 %; zmian rodzaju rozbioru
    w A1, A2, C i D — zero.
+
+   **Druga tura 15.09 — zapisy, którymi sygnaturę wpisuje prawnik.** Weryfikacja pokazała, że
+   rozpoznawana była tylko sygnatura stojąca sama: „sygn. akt X” i „sygn. X” trafiały 0 na 1 800,
+   nazwa organu przed sygnaturą i data po niej — 0, spacje wokół ukośnika w sygnaturze TSUE i numerze
+   skargi ETPCz — 0, pisownia małymi literami bez wydziału rzymskiego (całe TK) — 0. Odwrotnie,
+   128 z 314 zapisów podobnych do sygnatury (numery aktów unijnych „WE 44/2001”, zbiory „OSNC
+   2004/12/196”, skróty urzędów „ZUS 12/2020”, daty, ułamki) rozbiór brał za sygnaturę i fałszował
+   metadane odpowiedzi.
+
+   Rozbiór dopuszcza teraz ramę cytatu („wyrok SN z dnia 6 lipca 2021 r., sygn. akt III CZP 34/20,
+   OSNC 2021, nr 3, poz. 18”), a o tym, czy człon przed numerem jest repertorium, rozstrzyga wykaz
+   z bazy (`uslugi/zapytania/repertoria.py`, generuje `buduj_repertoria.py`). Data, organ i
+   miejscowość z ramy porządkują wyniki, a etykieta podaje sąd, nie kategorię organu
+   („I C 474/14 · Sąd Okręgowy w Słupsku · 2016-09-09”). Wyniki:
+
+   | Zapis | Rozbiór całej tabeli (2,87 mln, klucz zgodny) | Usługa, próbka 2 100 |
+   |---|---:|---:|
+   | sygnatura sama | 99,93 % | 99,86 % |
+   | małymi literami | 99,93 % | 99,86 % |
+   | spacje wokół ukośnika | 99,92 % | 99,86 % |
+   | „sygn. akt X”, „sygn. X” | 99,93 % | 99,90 % |
+   | cytat z datą, „sygn. akt” i zbiorem | 99,93 % | 99,90 % |
+   | data po sygnaturze | 99,93 % | 99,86 % |
+   | cudzysłów | 99,93 % | 99,86 % |
+
+   Zapisy, które sygnaturą nie są (92 zapytania weryfikatorów): 0 uznanych za sygnaturę. Zmian rodzaju
+   rozbioru w A1, A2, C, D, w 43 855 tytułach jednostek, 40 680 adresach „art. N SKRÓT” i 60 000
+   początkach tez — zero. Zmieniło się 1 474 ze 145 705 tytułów aktów: to tytuły publikowanych w Dz.U.
+   wyroków i postanowień TK („Wyrok Trybunału Konstytucyjnego z dnia … sygn. akt SK 35/01”), które
+   idą teraz torem dosłownym wprost do tego orzeczenia.
+
+   Kryterium pomiaru A3 porównuje teraz sygnaturę po postaci `sygnatura_norm`, a nie po surowym
+   tekście: „II SA/Ld 813/14” i „II SA/Łd 813/14” to ta sama sprawa pod tym samym kluczem, a dawne
+   porównanie liczyło ją jako chybienie (2 z 300). Ten sam pomiar starym kryterium daje 298 z 300.
+
+   Zostaje rozróżnienie spraw o tej samej sygnaturze: to samo orzeczenie stoi na pozycji 1 w 70 %
+   (w pierwszej dziesiątce w 99,8 %), bo „I C 474/14” nosi w bazie kilka spraw różnych sądów.
+   Bez sądu albo daty w zapytaniu nie da się wskazać właściwej — usługa dopisuje wtedy uwagę i podaje
+   sąd oraz datę przy każdym wyniku.
 2. **Przepisy ustawy o Policji pod ustawą o podatkach i opłatach lokalnych.** Skrót `UPOL` rozwiązano do
    `DU/1991/31`; z 399 jednostek tego aktu około 305 ma treść ustawy o Policji. W zestawie D 7 ze 150
    przepisów miało treść niepasującą do aktu — agenci zgłosili to sami.

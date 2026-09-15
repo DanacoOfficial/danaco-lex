@@ -39,6 +39,10 @@ from pathlib import Path
 import psycopg
 
 KORZEN = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(KORZEN))
+
+from uslugi.zapytania.rozbior import klucz_sygnatury  # noqa: E402
+
 KAT = KORZEN / "kontrola" / "wskaznik"
 USLUGA = "http://127.0.0.1:8713/zapytanie"
 DSN = "host=127.0.0.1 dbname=lex user=lex_budowa"
@@ -97,9 +101,27 @@ def pozycja_jednostki(dane: dict, eli: str, skrot: str | None, numer: str) -> tu
 
 
 def pozycja_orzeczenia(dane: dict, sygnatura: str) -> int | None:
-    cel = " ".join(sygnatura.split()).upper()
+    """Pozycja pierwszego wyniku, którego etykieta zaczyna się od tej sygnatury.
+
+    Porównanie idzie po postaci `sygnatura_norm` (wersaliki, bez polskich znaków),
+    bo „II SA/Ld 813/14" i „II SA/Łd 813/14" to ta sama sprawa pod tym samym
+    kluczem — porównanie surowego tekstu liczyło ją jako chybienie. Etykieta
+    pokazuje sygnaturę bez śmieci ekstrakcji, więc człon etykiety może być
+    początkiem surowej sygnatury z próbki („I C 474/14apelację").
+    """
+    cel = klucz_sygnatury(sygnatura)
     for i, w in enumerate(dane.get("wyniki", []), 1):
-        if (w.get("etykieta") or "").upper().startswith(cel):
+        czlon = klucz_sygnatury((w.get("etykieta") or "").split(" · ")[0])
+        if czlon and cel.startswith(czlon) and not cel[len(czlon):len(czlon) + 1].isdigit():
+            return i
+    return None
+
+
+def pozycja_nr(dane: dict, nr: int) -> int | None:
+    """Pozycja tego samego orzeczenia (numer DanacoLex) — ściślej niż po sygnaturze."""
+    for i, w in enumerate(dane.get("wyniki", []), 1):
+        numer = re.search(r"\d+", str(w.get("nr") or ""))
+        if numer and int(numer.group(0)) == nr:
             return i
     return None
 
@@ -207,12 +229,14 @@ def pomiar(tylko: str | None = None) -> None:
     wyniki, szczegoly = [], []
     for zestaw, lista in probki.items():
         pozycje, lagodne, czasy, tory = [], [], [], collections.Counter()
+        pozycje_nr: list[int | None] = []
         for p in lista:
             dane = zapytaj(p["zapytanie"])
             czasy.append(dane["_ms"])
             if zestaw == "A3":
                 poz = pozycja_orzeczenia(dane, p["sygnatura"])
                 lag = poz
+                pozycje_nr.append(pozycja_nr(dane, p["nr"]))
             else:
                 poz, lag = pozycja_jednostki(dane, p["eli"], p.get("skrot"), p["numer"])
             pozycje.append(poz)
@@ -220,6 +244,7 @@ def pomiar(tylko: str | None = None) -> None:
             if lag:
                 tory["+".join(dane["wyniki"][lag - 1].get("tory") or [])] += 1
             szczegoly.append({"zestaw": zestaw, **p, "pozycja": poz, "pozycja_lagodna": lag,
+                              **({"pozycja_nr": pozycje_nr[-1]} if zestaw == "A3" else {}),
                               "tor": dane.get("tor"), "ms": round(dane["_ms"], 1),
                               "blad": dane.get("blad"),
                               "top5": [{"etykieta": (w.get("etykieta") or "")[:140], "eli": w.get("eli"),
@@ -229,6 +254,11 @@ def pomiar(tylko: str | None = None) -> None:
         s["lagodnie"] = {k: v for k, v in podsumuj(zestaw, lagodne, czasy).items()
                          if k.startswith("trafienie")}
         s["trafienia_wg_torow"] = dict(tory)
+        if pozycje_nr:
+            # To samo orzeczenie (nr), nie tylko ta sama sygnatura — tę samą
+            # sygnaturę nosi czasem kilka spraw różnych sądów.
+            s["to_samo_orzeczenie"] = {k: v for k, v in podsumuj(zestaw, pozycje_nr, czasy).items()
+                                       if k.startswith("trafienie")}
         wyniki.append(s)
         print(json.dumps(s, ensure_ascii=False), flush=True)
     stempel = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())

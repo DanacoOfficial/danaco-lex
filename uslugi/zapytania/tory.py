@@ -144,6 +144,17 @@ class Trafienie:
 # ─────────────────────────────── tor dosłowny ───────────────────────────────
 
 
+def liczebnik(n: int, jeden: str, kilka: str, wiele: str) -> str:
+    """„1 orzeczenie", „3 orzeczenia", „12 orzeczeń" — polska forma po liczebniku."""
+    if n == 1:
+        forma = jeden
+    elif n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14):
+        forma = kilka
+    else:
+        forma = wiele
+    return f"{n} {forma}"
+
+
 class TorDoslowny:
     """Zapytania adresowane. Pomiar z `zrodla/wyciag/wektory/KONTROLA.md`: 4/4.
 
@@ -228,48 +239,7 @@ class TorDoslowny:
                 for x in wiersze
             ]
         if r.rodzaj == "sygnatura":
-            # `sygnatura_norm` jest w bazie pisana wersalikami bez polskich znaków
-            # („III AUA 943/18", „I SA/LD 917/01"), a zapytanie przychodzi tak,
-            # jak je wpisano („III AUa 943/18"). Klucz sprowadzamy do postaci
-            # z bazy i porównujemy równością — `lower()` albo ILIKE na 2,87 mln
-            # wierszy nie wezmą indeksu `orzeczenie_sygnatura_norm_idx`.
-            klucze = rz.klucze_sygnatury(r.sygnatura or r.tekst)
-            if not klucze:
-                return []
-            # Najwyżej dwa klucze (całość i rdzeń bez przyrostka) — jako dwa
-            # parametry skalarne, bo droga przez psql nie przenosi tablic.
-            wiersze = pg.pytaj(
-                f"""SELECT o.nr, o.sygnatura, o.organ, o.data_orzeczenia
-                    FROM {w('orzecznictwo')}.orzeczenie o
-                    WHERE o.sygnatura_norm IN (%(klucz)s, %(rdzen)s)
-                    ORDER BY o.sygnatura_norm <> %(klucz)s,
-                             o.duplikat_do IS NOT NULL,
-                             o.data_orzeczenia DESC NULLS LAST, o.nr
-                    LIMIT %(ile)s""",
-                {"klucz": klucze[0], "rdzen": klucze[-1], "ile": ile},
-            )
-            if not wiersze and RX_SYGNATURA_LACZONA.match(klucze[0]):
-                wiersze = self._sygnatura_w_sprawach_laczonych(pg, w, klucze[0], ile)
-            czlony = rz.czlony_sygnatury(r.sygnatura or r.tekst)
-            if not wiersze and czlony:
-                # Lista sygnatur wklejona z uzasadnienia: pytamy o każdą sprawę.
-                parametry = {f"c{i}": c for i, c in enumerate(czlony)}
-                lista = ", ".join(f"%({n})s" for n in parametry)
-                wiersze = pg.pytaj(
-                    f"""SELECT o.nr, o.sygnatura, o.organ, o.data_orzeczenia
-                        FROM {w('orzecznictwo')}.orzeczenie o
-                        WHERE o.sygnatura_norm IN ({lista})
-                        ORDER BY array_position(ARRAY[{lista}]::text[], o.sygnatura_norm),
-                                 o.duplikat_do IS NOT NULL,
-                                 o.data_orzeczenia DESC NULLS LAST, o.nr
-                        LIMIT %(ile)s""",
-                    {**parametry, "ile": ile},
-                )
-            return [
-                Trafienie(None, f"{x['sygnatura']} · {x['organ']} · {x['data_orzeczenia']}",
-                          "dosłowny", 1.0, rodzaj="orzeczenie", nr=x["nr"])
-                for x in wiersze
-            ]
+            return self._sygnatura_pg(pg, w, r, ile)
         if r.rodzaj == "eli":
             wiersze = pg.pytaj(
                 f"""SELECT a.nr, a.eli, a.tytul FROM {w('akty')}.akt a
@@ -283,6 +253,112 @@ class TorDoslowny:
             ]
         return []
 
+    # Szczebel sądu z `wspolne.sad` dla organu ze wskazówki — orzeczenia sądów
+    # powszechnych mają w bazie często organ „powszechny" albo „inny".
+    SZCZEBEL_ORGANU = {"SA": "apelacyjny", "SO": "okregowy", "SR": "rejonowy",
+                       "WSA": "wojewodzki", "SN": "najwyzszy", "NSA": "najwyzszy"}
+
+    def _sygnatura_pg(self, pg, w, r: rz.Rozbior, ile: int) -> list[Trafienie]:
+        """Orzeczenia o sygnaturze z zapytania — równość z `sygnatura_norm`.
+
+        `sygnatura_norm` jest w bazie pisana wersalikami bez polskich znaków
+        („III AUA 943/18", „I SA/LD 917/01"), a zapytanie przychodzi tak, jak je
+        wpisano („sygn. akt III AUa 943/18"). Klucze sprowadzamy do postaci
+        z bazy i porównujemy równością — `lower()` albo ILIKE na 2,87 mln
+        wierszy nie wezmą indeksu `orzeczenie_sygnatura_norm_idx`.
+
+        Tę samą sygnaturę nosi czasem kilkadziesiąt spraw różnych sądów
+        („I C 474/14", do 79 wierszy na klucz), więc pobieramy wszystkie
+        i porządkujemy według wskazówek z ramy cytatu (data, organ,
+        miejscowość), a w etykiecie pokazujemy sąd, nie kategorię organu.
+        """
+        tekst = r.tekst or r.sygnatura or ""
+        klucze = rz.klucze_sygnatury(tekst)
+        if not klucze:
+            return []
+        wiersze = self._orzeczenia_po_kluczach(pg, w, klucze)
+        if not wiersze and RX_SYGNATURA_LACZONA.match(klucze[0]):
+            wiersze = self._sygnatura_w_sprawach_laczonych(pg, w, klucze[0], ile)
+        if not wiersze:
+            # Lista sygnatur wklejona z uzasadnienia: pytamy o każdą sprawę.
+            czlony = rz.czlony_sygnatury(tekst)
+            if czlony:
+                klucze = czlony
+                wiersze = self._orzeczenia_po_kluczach(pg, w, czlony)
+        if not wiersze:
+            return []
+
+        wsk = r.wskazowki or {}
+        pozycja_klucza = {k: i for i, k in enumerate(klucze)}
+
+        def zgodnosc(x: dict) -> int:
+            punkty = 0
+            data = str(x.get("data") or "")
+            if wsk.get("data") and data == wsk["data"]:
+                punkty += 4
+            elif wsk.get("rok") and data[:4] == str(wsk["rok"]):
+                punkty += 2
+            organ = wsk.get("organ")
+            if organ and (x["organ"] == organ or (
+                    x.get("szczebel") and x["szczebel"] == self.SZCZEBEL_ORGANU.get(organ)
+                    and x["organ"] in ("powszechny", "inny"))):
+                punkty += 2
+            if wsk.get("miejsce") and wsk["miejsce"] in rz.klucz_sygnatury(x.get("sad") or ""):
+                punkty += 1
+            return punkty
+
+        # SQL oddaje oryginały przed duplikatami i od najnowszej daty; sortowanie
+        # jest stabilne, więc ten porządek zostaje wewnątrz równych ocen.
+        wiersze = sorted(wiersze, key=lambda x: (-zgodnosc(x),
+                                                  pozycja_klucza.get(x["sygnatura_norm"], len(klucze)),
+                                                  bool(x["duplikat"])))
+        orzeczen = len({x["nr"] for x in wiersze})
+        sadow = len({x.get("sad") or x["organ"] for x in wiersze})
+        if orzeczen > ile:
+            r.uwagi.append(
+                f"sygnaturę „{r.sygnatura}” nosi {liczebnik(orzeczen, 'orzeczenie', 'orzeczenia', 'orzeczeń')}"
+                f" ({liczebnik(sadow, 'sąd', 'sądy', 'sądów')}); pokazano {ile} — "
+                "dopisz do zapytania sąd albo datę orzeczenia")
+        elif sadow > 1:
+            r.uwagi.append(
+                f"sygnaturę „{r.sygnatura}” nosi {liczebnik(orzeczen, 'orzeczenie', 'orzeczenia', 'orzeczeń')}"
+                f" z {sadow} różnych sądów — sąd i data są w etykiecie")
+        pelna = (4 if wsk.get("data") else 2 if wsk.get("rok") else 0) + \
+            (2 if wsk.get("organ") else 0) + (1 if wsk.get("miejsce") else 0)
+        if pelna and zgodnosc(wiersze[0]) < pelna:
+            r.uwagi.append(
+                f"żadne orzeczenie o sygnaturze „{r.sygnatura}” nie zgadza się ze wszystkimi "
+                f"wskazówkami zapytania ({', '.join(f'{k}: {v}' for k, v in wsk.items())})")
+        return [
+            Trafienie(None, " · ".join(c for c in (
+                rz.sygnatura_do_etykiety(x["sygnatura"], x["sygnatura_norm"]),
+                x.get("sad") or x["organ"], str(x["data"]) if x.get("data") else "") if c),
+                      "dosłowny", 1.0, rodzaj="orzeczenie", nr=x["nr"])
+            for x in wiersze[:ile]
+        ]
+
+    @staticmethod
+    def _orzeczenia_po_kluczach(pg, w, klucze: list[str]) -> list[dict]:
+        """Wszystkie orzeczenia o `sygnatura_norm` z listy — z nazwą i szczeblem sądu.
+
+        Klucze idą jako parametry skalarne, bo droga przez psql nie przenosi
+        tablic. Na klucz przypada najwyżej 79 wierszy (15.09.2026), więc
+        ograniczenie 500 nie tnie żadnej sygnatury.
+        """
+        parametry = {f"k{i}": k for i, k in enumerate(klucze[:20])}
+        lista = ", ".join(f"%({n})s" for n in parametry)
+        return pg.pytaj(
+            f"""SELECT o.nr, o.sygnatura, o.sygnatura_norm, o.organ,
+                       o.data_orzeczenia::text AS data, o.duplikat_do IS NOT NULL AS duplikat,
+                       s.nazwa AS sad, s.szczebel
+                FROM {w('orzecznictwo')}.orzeczenie o
+                LEFT JOIN {w('wspolne')}.sad s ON s.id = o.sad_id
+                WHERE o.sygnatura_norm IN ({lista})
+                ORDER BY o.duplikat_do IS NOT NULL, o.data_orzeczenia DESC NULLS LAST, o.nr
+                LIMIT 500""",
+            parametry,
+        )
+
     @staticmethod
     def _sygnatura_w_sprawach_laczonych(pg, w, klucz: str, ile: int) -> list[dict]:
         """Jedna sygnatura z postanowienia wydanego w sprawach łączonych.
@@ -294,8 +370,11 @@ class TorDoslowny:
         może trafić w „KIO 3021/26".
         """
         wiersze = pg.pytaj(
-            f"""SELECT o.nr, o.sygnatura, o.sygnatura_norm, o.organ, o.data_orzeczenia
+            f"""SELECT o.nr, o.sygnatura, o.sygnatura_norm, o.organ,
+                       o.data_orzeczenia::text AS data, o.duplikat_do IS NOT NULL AS duplikat,
+                       s.nazwa AS sad, s.szczebel
                 FROM {w('orzecznictwo')}.orzeczenie o
+                LEFT JOIN {w('wspolne')}.sad s ON s.id = o.sad_id
                 WHERE o.sygnatura_norm LIKE %(wzor)s
                 ORDER BY o.duplikat_do IS NOT NULL, o.data_orzeczenia DESC NULLS LAST, o.nr
                 LIMIT 200""",
@@ -320,7 +399,7 @@ class TorDoslowny:
         if r.rodzaj == "sygnatura":
             # Klucze indeksu plikowego są pisane małymi literami; ta sama
             # normalizacja co w PostgreSQL, a na końcu dawna postać klucza.
-            klucze = [k.lower() for k in rz.klucze_sygnatury(r.sygnatura or r.tekst)]
+            klucze = [k.lower() for k in rz.klucze_sygnatury(r.tekst or r.sygnatura or "")]
             klucze.append(rz.norm_sygnatura(r.sygnatura or "").lower())
             for klucz in dict.fromkeys(klucze):
                 wpisy = self._sygnatury.get(f"syg:{klucz}", [])

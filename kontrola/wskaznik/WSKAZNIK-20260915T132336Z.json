@@ -1,0 +1,28 @@
+{
+ "stempel": "20260915T132336Z",
+ "usluga": "http://127.0.0.1:8713/zapytanie",
+ "zestawy": [
+  {
+   "zestaw": "A3",
+   "zapytan": 300,
+   "trafienie@1": 1.0,
+   "trafienie@5": 1.0,
+   "trafienie@10": 1.0,
+   "mediana_ms": 0.7,
+   "p90_ms": 1.1,
+   "lagodnie": {
+    "trafienie@1": 1.0,
+    "trafienie@5": 1.0,
+    "trafienie@10": 1.0
+   },
+   "trafienia_wg_torow": {
+    "dosłowny": 300
+   },
+   "to_samo_orzeczenie": {
+    "trafienie@1": 0.75,
+    "trafienie@5": 0.987,
+    "trafienie@10": 0.997
+   }
+  }
+ ]
+}

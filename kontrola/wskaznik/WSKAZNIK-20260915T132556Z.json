@@ -1,0 +1,62 @@
+{
+ "stempel": "20260915T132556Z",
+ "usluga": "http://127.0.0.1:8713/zapytanie",
+ "zestawy": [
+  {
+   "zestaw": "A1",
+   "zapytan": 300,
+   "trafienie@1": 1.0,
+   "trafienie@5": 1.0,
+   "trafienie@10": 1.0,
+   "mediana_ms": 4.2,
+   "p90_ms": 5.7,
+   "lagodnie": {
+    "trafienie@1": 1.0,
+    "trafienie@5": 1.0,
+    "trafienie@10": 1.0
+   },
+   "trafienia_wg_torow": {
+    "dosłowny": 300
+   }
+  },
+  {
+   "zestaw": "A2",
+   "zapytan": 200,
+   "trafienie@1": 1.0,
+   "trafienie@5": 1.0,
+   "trafienie@10": 1.0,
+   "mediana_ms": 3.2,
+   "p90_ms": 4.4,
+   "lagodnie": {
+    "trafienie@1": 1.0,
+    "trafienie@5": 1.0,
+    "trafienie@10": 1.0
+   },
+   "trafienia_wg_torow": {
+    "dosłowny": 200
+   }
+  },
+  {
+   "zestaw": "A3",
+   "zapytan": 300,
+   "trafienie@1": 1.0,
+   "trafienie@5": 1.0,
+   "trafienie@10": 1.0,
+   "mediana_ms": 1.0,
+   "p90_ms": 1.4,
+   "lagodnie": {
+    "trafienie@1": 1.0,
+    "trafienie@5": 1.0,
+    "trafienie@10": 1.0
+   },
+   "trafienia_wg_torow": {
+    "dosłowny": 300
+   },
+   "to_samo_orzeczenie": {
+    "trafienie@1": 0.75,
+    "trafienie@5": 0.987,
+    "trafienie@10": 0.997
+   }
+  }
+ ]
+}
