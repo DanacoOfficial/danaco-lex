@@ -246,8 +246,13 @@ które naprawy przepisały.
 | rozbiór zapytania | 7/7 |
 | trafienie adresowane | 4/4 (przed poprawką etykiet 0/4) |
 | trafienie opisowe | 4/6 |
-| mediana zapytania opisowego | 267 ms — **budżet planu 90–120 ms niedotrzymany** |
-| złożenie RAG na jednostkę | 2,1 ms |
+| mediana zapytania opisowego | **92,9 ms** — w budżecie planu 90–120 ms |
+| złożenie RAG na jednostkę | 4,4 ms |
+
+Budżet opisowy dotrzymany dopiero po trzech poprawkach toru pełnotekstowego, bo to on, a nie
+zanurzenie zapytania, zjadał czas (tor wektorowy ~40 ms): kandydat musi mieć dwa znaczące
+słowa zapytania, indeks GIN jest częściowy — tylko brzmienia obowiązujące — a próg długości
+czyta rozmiar składowany zamiast rozpakowywać tekst. Pojedyncze zapytanie: 880 ms → 1–365 ms.
 
 Dwa chybienia opisowe to kolejność, nie brak: „odpowiedzialność za szkodę wyrządzoną z winy
 własnej” daje art. 122 k.p., 416 k.c. i 415 k.c. z wynikami RRF różnymi o 0,0003;
@@ -270,7 +275,5 @@ własnej” daje art. 122 k.p., 416 k.c. i 415 k.c. z wynikami RRF różnymi o 0
 1. **Wniosek do SOKiK** o wyroki do 4 126 klauzul niedozwolonych.
 2. **Regeneracja 446 autotez** wstrzymanych błędem gałęzi — wymaga uchylenia decyzji 33 i poda.
 3. **Klucz RunPod** wklejony na czacie — do unieważnienia.
-4. **Budżet czasu zapytania opisowego** — 267 ms wobec 90–120 ms z planu. Połowę zjada
-   zanurzenie zapytania na procesorze; przyspieszy je ONNX Runtime albo karta graficzna.
 
 Danaco Core CRS v1.1.0 / © Danaco Holding Group
