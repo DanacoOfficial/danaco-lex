@@ -3,15 +3,18 @@
 -- Indeks po wyrażeniu (`11-gin.sql`) wystarcza do pytania „czy pasuje”, ale nie
 -- do pytania „jak dobrze pasuje”: `ts_rank_cd` musi dostać tsvector, więc przy
 -- indeksie wyrażeniowym PostgreSQL rozbiera tekst drugi raz, w czasie zapytania.
--- Pomiar: ranking 2 000 brzmień zajmował 7,3 s — tyle, co nic dla wyszukiwarki.
+-- Pomiar: ranking 2 000 brzmień zajmował 7,3 s.
 --
--- Kolumna GENERATED STORED przepisuje tabelę, i dlatego **nie** zakładamy jej
--- wszędzie: tylko na brzmieniach (922 MB tekstu) i tezach (1,98 GB), po których
--- wyniki się porządkuje. Pełne teksty aktów (1,26 GB) zostają przy indeksie
--- wyrażeniowym — tam pytamy „czy pasuje”, a porządkuje co innego.
+-- Kolumna GENERATED STORED przepisuje tabelę pod wyłącznym zamkiem. Na
+-- `akty.brzmienie` (843 MB) trwało to ~15 minut przy obciążonej maszynie
+-- i przez ten czas usługa zapytań nie mogła czytać brzmień. Dlatego:
 --
--- Treści orzeczeń w bazie nie ma (luka N6), więc największa tabela planu
--- nie jest tu ruszana.
+-- * kolumna powstaje **tylko na brzmieniach** — po nich porządkuje tor
+--   pełnotekstowy;
+-- * `pismiennictwo.teza` jej **nie dostaje**: tezy dochodzą do wyniku przy
+--   orzeczeniu (`zlozenie.tezy`), nie jako trafienia rankingowane, a przepisanie
+--   2 GB tabeli zamknęłoby tezy dla usługi na dłużej niż brzmienia;
+-- * indeks nad kolumną budujemy `CONCURRENTLY`, żeby nie blokować zapisu.
 
 \timing on
 SET maintenance_work_mem = '4GB';
@@ -22,18 +25,13 @@ ALTER TABLE akty.brzmienie
   ADD COLUMN IF NOT EXISTS tsv tsvector
   GENERATED ALWAYS AS (to_tsvector('polski', tekst)) STORED;
 
-ALTER TABLE pismiennictwo.teza
-  ADD COLUMN IF NOT EXISTS tsv tsvector
-  GENERATED ALWAYS AS (to_tsvector('polski', teza)) STORED;
+CREATE INDEX CONCURRENTLY IF NOT EXISTS brzmienie_tsv_kol
+  ON akty.brzmienie USING gin (tsv);
 
-CREATE INDEX IF NOT EXISTS brzmienie_tsv_kol ON akty.brzmienie USING gin (tsv);
-CREATE INDEX IF NOT EXISTS teza_tsv_kol ON pismiennictwo.teza USING gin (tsv);
-
-DROP INDEX IF EXISTS akty.brzmienie_tsv;
-DROP INDEX IF EXISTS pismiennictwo.teza_tsv;
+-- indeks wyrażeniowy staje się zbędny, gdy stoi indeks nad kolumną
+DROP INDEX CONCURRENTLY IF EXISTS akty.brzmienie_tsv;
 
 ANALYZE akty.brzmienie;
-ANALYZE pismiennictwo.teza;
 
 SELECT indexrelid::regclass AS indeks,
        pg_size_pretty(pg_relation_size(indexrelid)) AS rozmiar

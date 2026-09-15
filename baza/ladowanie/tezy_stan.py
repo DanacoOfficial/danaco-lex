@@ -49,21 +49,31 @@ ETAP = "pismiennictwo-stan-tezy"
 POCHODZENIE_AUTOTEZ = {"autoteza-ai-baza", "autoteza-gpu"}
 
 SQL_STAN = """
-UPDATE orzecznictwo.orzeczenie o SET stan_tezy = CASE
-  WHEN EXISTS (SELECT 1 FROM pismiennictwo.teza t
-               WHERE t.orzeczenie_nr = o.nr
-                 AND t.postac = 'teza' AND t.duplikat_do IS NULL
-                 AND t.pochodzenie NOT IN ('autoteza-ai-baza','autoteza-gpu'))
-    THEN 'z-teza'
-  WHEN EXISTS (SELECT 1 FROM pismiennictwo.autoteza a
-               WHERE a.orzeczenie_nr = o.nr AND a.do_publikacji)
-    OR EXISTS (SELECT 1 FROM pismiennictwo.teza t
-               WHERE t.orzeczenie_nr = o.nr
-                 AND t.pochodzenie IN ('autoteza-ai-baza','autoteza-gpu')
-                 AND t.duplikat_do IS NULL)
-    THEN 'z-autoteza'
-  ELSE 'bez-tezy'
-END
+-- Stan liczony raz, zapis tylko tam, gdzie się zmienia: przepisanie wszystkich
+-- 2,87 mln wierszy orzeczeń przy każdym przeliczeniu to kilka GB martwych
+-- krotek, a zmienia się zwykle kilka–kilkanaście tysięcy.
+WITH z_teza AS (
+  SELECT DISTINCT t.orzeczenie_nr AS nr FROM pismiennictwo.teza t
+   WHERE t.postac = 'teza' AND t.duplikat_do IS NULL
+     AND t.pochodzenie NOT IN ('autoteza-ai-baza','autoteza-gpu')
+), z_autoteza AS (
+  SELECT a.orzeczenie_nr AS nr FROM pismiennictwo.autoteza a WHERE a.do_publikacji
+  UNION
+  SELECT t.orzeczenie_nr FROM pismiennictwo.teza t
+   WHERE t.pochodzenie IN ('autoteza-ai-baza','autoteza-gpu')
+     AND t.duplikat_do IS NULL
+), nowy AS (
+  SELECT o.nr,
+         CASE WHEN zt.nr IS NOT NULL THEN 'z-teza'
+              WHEN za.nr IS NOT NULL THEN 'z-autoteza'
+              ELSE 'bez-tezy' END AS stan
+    FROM orzecznictwo.orzeczenie o
+    LEFT JOIN z_teza zt ON zt.nr = o.nr
+    LEFT JOIN (SELECT DISTINCT nr FROM z_autoteza) za ON za.nr = o.nr
+)
+UPDATE orzecznictwo.orzeczenie o SET stan_tezy = n.stan
+  FROM nowy n
+ WHERE o.nr = n.nr AND o.stan_tezy IS DISTINCT FROM n.stan
 """
 
 
