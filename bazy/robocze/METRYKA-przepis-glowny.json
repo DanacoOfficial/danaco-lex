@@ -1,0 +1,38 @@
+{
+ "wygenerowano": "2026-09-15T02:40:26+00:00",
+ "rozdzial": "8.1",
+ "orzeczen_w_wykazie_v4": 2871304,
+ "wierszy_wyjscia": 2871304,
+ "duplikatow_w_wykazie": 104245,
+ "wg_zrodla": {
+  "brak": 868296,
+  "powolanie-najczestsze": 1925103,
+  "norma-tezy": 37147,
+  "powolanie-teza-yaml": 2331,
+  "norma-autotezy": 38427
+ },
+ "udzial_brak": 0.3024,
+ "liczniki": {
+  "tez-z-norma": 112435,
+  "tez-norma-po-bramce": 78607,
+  "tez-norma-nierozwiazana": 13239,
+  "tez-norma-bez-artykulu": 100,
+  "tez-norma-bramka-odrzucila": 33828,
+  "autotez": 46967,
+  "autotez-uzytecznych": 45753,
+  "autotez-nie-gotowa": 763,
+  "autotez-nierozwiazanych": 884,
+  "autotez-bez-jednostki": 5,
+  "autotez-wstrzymanych": 446,
+  "autotez-bez-artykulu": 36
+ },
+ "probka_do_oceny": {
+  "plik": "/danaco/projekty/danaco-lex/bazy/robocze/PROBKA-przepis-glowny-300.jsonl",
+  "pozycji": 300
+ },
+ "wyjscie": {
+  "przepis_glowny": "/danaco/projekty/danaco-lex/bazy/robocze/przepis_glowny.tsv.zst",
+  "kolejka": "/danaco/projekty/danaco-lex/bazy/robocze/kolejka-przepis-glowny.tsv"
+ },
+ "sekund": 58.931958
+}

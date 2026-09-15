@@ -1,12 +1,14 @@
 {
- "wygenerowano": "2026-09-15T02:11:49",
+ "wygenerowano": "2026-09-15T02:19:03",
  "rozdzial": "8.2",
  "aktow_w_rejestrze": 155039,
- "oznaczen_jednoznacznych": 410236,
+ "ogniw_lancucha_tekstow_jednolitych": 9395,
+ "oznaczen_jednoznacznych": 503091,
  "wg_rodzaju": {
+  "tytul-wersalikami-skrocony": 82989,
   "tytul-wersalikami": 142957,
-  "adres-rejestru": 155039,
-  "skrot": 287,
+  "adres-rejestru": 164434,
+  "skrot": 758,
   "adres-isap": 111953
  },
  "oznaczen_wieloznacznych_odrzuconych": 2647,
@@ -183,6 +185,9 @@
   }
  ],
  "skrotow_wskazujacych_akt_spoza_rejestru": [],
+ "skrotow_potwierdzonych_jednostkami": 483,
+ "tytulow_skroconych_przyjetych": 82989,
+ "tytulow_skroconych_wieloznacznych": 4994,
  "wejscie": {
   "akty-wykaz.jsonl": "/danaco/projekty/danaco-lex/zrodla/01-akty-prawne/wykaz/akty-wykaz.jsonl",
   "skrot-eli.json": "/danaco/projekty/danaco-lex/zrodla/wyciag/wektory/skrot-eli.json"

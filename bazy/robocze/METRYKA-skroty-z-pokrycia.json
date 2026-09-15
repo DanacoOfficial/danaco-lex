@@ -1,0 +1,353 @@
+{
+ "wygenerowano": "2026-09-15T02:35:31",
+ "rozdzial": "8.2",
+ "progi": {
+  "min_artykulow": 20,
+  "min_pokrycie": 0.85,
+  "max_rozrost": 2.0,
+  "przewaga": 1.15
+ },
+ "skrotow_nierozstrzygnietych_na_wejsciu": 45,
+ "przyjetych": 2,
+ "dopisanych_do_slownika": 2,
+ "przyjete": [
+  {
+   "skrot": "KKW",
+   "eli": "DU/1997/557",
+   "numerow_w_dowodzie": 463,
+   "artykulow_w_akcie": 442,
+   "pokrycie": 0.8747,
+   "tytul": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny wykonawczy.",
+   "nastepny_kandydat": null
+  },
+  {
+   "skrot": "PrTel",
+   "eli": "DU/2004/1800",
+   "numerow_w_dowodzie": 223,
+   "artykulow_w_akcie": 358,
+   "pokrycie": 0.87,
+   "tytul": "Ustawa z dnia 16 lipca 2004 r. Prawo telekomunikacyjne",
+   "nastepny_kandydat": null
+  }
+ ],
+ "odrzucone": [
+  {
+   "skrot": "UOdp",
+   "numerow": 198,
+   "powod": "brak-aktu-pokrywajacego"
+  },
+  {
+   "skrot": "PRAWO-UPADLOSCIOWE",
+   "numerow": 153,
+   "powod": "brak-aktu-pokrywajacego"
+  },
+  {
+   "skrot": "Konst. RP",
+   "numerow": 142,
+   "powod": "kandydaci-nierozroznialni",
+   "kandydaci": [
+    {
+     "eli": "DU/2023/1707",
+     "artykulow": 180,
+     "tytul": "Rozporządzenie Ministra Klimatu i Środowiska z dnia 24 lipca 2023 r. w sprawie warunków te"
+    },
+    {
+     "eli": "DU/1926/570",
+     "artykulow": 181,
+     "tytul": "Ustawa z dnia 1 lipca 1926 r. o opłatach stemplowych."
+    },
+    {
+     "eli": "DU/1983/185",
+     "artykulow": 187,
+     "tytul": "Ustawa z dnia 20 lipca 1983 r. o systemie rad narodowych i samorządu terytorialnego."
+    }
+   ]
+  },
+  {
+   "skrot": "UFI",
+   "numerow": 114,
+   "powod": "brak-aktu-pokrywajacego"
+  },
+  {
+   "skrot": "UPCC",
+   "numerow": 112,
+   "powod": "brak-aktu-pokrywajacego"
+  },
+  {
+   "skrot": "PRAWO-O-RUCHU-DROGOWYM",
+   "numerow": 109,
+   "powod": "kandydaci-nierozroznialni",
+   "kandydaci": [
+    {
+     "eli": "DU/2022/1079",
+     "artykulow": 147,
+     "tytul": "Ustawa z dnia 28 kwietnia 2022 r. o zasadach realizacji zadań finansowanych ze środków eur"
+    },
+    {
+     "eli": "DU/2015/1994",
+     "artykulow": 157,
+     "tytul": "Ustawa z dnia 25 września 2015 r. o zawodzie fizjoterapeuty"
+    },
+    {
+     "eli": "DU/1994/96",
+     "artykulow": 159,
+     "tytul": "Ustawa z dnia 4 lutego 1994 r. - Prawo geologiczne i górnicze."
+    }
+   ]
+  },
+  {
+   "skrot": "EKPC",
+   "numerow": 97,
+   "powod": "kandydaci-nierozroznialni",
+   "kandydaci": [
+    {
+     "eli": "DU/1998/859",
+     "artykulow": 175,
+     "tytul": "Rozporządzenie Ministra Transportu i Gospodarki Morskiej z dnia 31 sierpnia 1998 r. w spra"
+    },
+    {
+     "eli": "DU/2023/1707",
+     "artykulow": 180,
+     "tytul": "Rozporządzenie Ministra Klimatu i Środowiska z dnia 24 lipca 2023 r. w sprawie warunków te"
+    },
+    {
+     "eli": "DU/1926/570",
+     "artykulow": 181,
+     "tytul": "Ustawa z dnia 1 lipca 1926 r. o opłatach stemplowych."
+    }
+   ]
+  },
+  {
+   "skrot": "KPPUE",
+   "numerow": 70,
+   "powod": "kandydaci-nierozroznialni",
+   "kandydaci": [
+    {
+     "eli": "DU/2006/1218",
+     "artykulow": 134,
+     "tytul": "Ustawa z dnia 24 sierpnia 2006 r. o służbie cywilnej"
+    },
+    {
+     "eli": "DU/2016/2260",
+     "artykulow": 134,
+     "tytul": "Ustawa z dnia 16 grudnia 2016 r. - Przepisy wprowadzające ustawę o zasadach zarządzania mi"
+    },
+    {
+     "eli": "DU/2013/1411",
+     "artykulow": 135,
+     "tytul": "Rozporządzenie Ministra Sprawiedliwości z dnia 21 listopada 2013 r. w sprawie zakładania i"
+    }
+   ]
+  },
+  {
+   "skrot": "UoOS",
+   "numerow": 64,
+   "powod": "kandydaci-nierozroznialni",
+   "kandydaci": [
+    {
+     "eli": "DU/1989/138",
+     "artykulow": 55,
+     "tytul": "Ustawa z dnia 27 kwietnia 1989 r. o przedsiębiorstwie państwowym \"Polskie Koleje Państwowe"
+    },
+    {
+     "eli": "DU/2002/1572",
+     "artykulow": 55,
+     "tytul": "Ustawa z dnia 26 września 2002 r. o administrowaniu obrotem towarami z zagranicą, o zmiani"
+    },
+    {
+     "eli": "DU/2003/1557",
+     "artykulow": 55,
+     "tytul": "Rozporządzenie Prezesa Rady Ministrów z dnia 20 sierpnia 2003 r. w sprawie udzielania wyró"
+    }
+   ]
+  },
+  {
+   "skrot": "PRAWO-OCHRONY-SRODOWISKA",
+   "numerow": 45,
+   "powod": "brak-aktu-pokrywajacego"
+  },
+  {
+   "skrot": "USTAWA-O-OCHRONIE-PRAW-LOKATOROW-MIESZKANIOWYM-ZASOBIE-GMINY-I-O-ZMIANIE-KODEKSU-CYWILNEGO",
+   "numerow": 36,
+   "powod": "kandydaci-nierozroznialni",
+   "kandydaci": [
+    {
+     "eli": "DU/1921/314",
+     "artykulow": 36,
+     "tytul": "Ustawa z dnia 3 czerwca 1921 r. o Kontroli Państwowej."
+    },
+    {
+     "eli": "DU/1921/397",
+     "artykulow": 36,
+     "tytul": "Ustawa z dnia 1 lipca 1921 r. w przedmiocie zmiany niektórych przepisów obowiązującego w b"
+    },
+    {
+     "eli": "DU/1939/346",
+     "artykulow": 36,
+     "tytul": "Ustawa z dnia 15 czerwca 1939 r. o Izbach Aptekarskich."
+    }
+   ]
+  },
+  {
+   "skrot": "UKRS",
+   "numerow": 22,
+   "powod": "brak-aktu-pokrywajacego"
+  },
+  {
+   "skrot": "USkPrzewl",
+   "numerow": 19,
+   "powod": "za-maly-dowod"
+  },
+  {
+   "skrot": "UCudz",
+   "numerow": 17,
+   "powod": "za-maly-dowod"
+  },
+  {
+   "skrot": "USTAWA-O-KOMERCJALIZACJI-I-NIEKTORYCH-UPRAWNIENIACH-PRACOWNIKOW-POPRZEDNI-TYTUL-USTAWA-O-KOMERCJALIZACJI-I-PRYWATYZACJI-PRZEDSIEBIORSTW-PANSTWOWYCH",
+   "numerow": 15,
+   "powod": "za-maly-dowod"
+  },
+  {
+   "skrot": "USTAWA-Z-DNIA-2-MARCA-2000-R-O-OCHRONIE-NIEKTORYCH-PRAW-KONSUMENTOW-ORAZ-O-ODPOWIEDZIALNOSCI-ZA-SZKODE-WYRZADZONA-PRZEZ-PRODU-A308",
+   "numerow": 15,
+   "powod": "za-maly-dowod"
+  },
+  {
+   "skrot": "PRZEPISY-WPROWADZAJACE-USTAWY-REFORMUJACE-ADMINISTRACJE-PUBLICZNA",
+   "numerow": 14,
+   "powod": "za-maly-dowod"
+  },
+  {
+   "skrot": "USTAWA-O-USLUGACH-HOTELARSKICH-ORAZ-USLUGACH-PILOTOW-WYCIECZEK-I-PRZEWODNIKOW-TURYSTYCZNYCH-POPRZEDNI-TYTUL",
+   "numerow": 12,
+   "powod": "za-maly-dowod"
+  },
+  {
+   "skrot": "ROZPORZADZENIE-MINISTRA-TRANSPORTU-I-GOSPODARKI-MORSKIEJ-W-SPRAWIE-WARUNKOW-TECHNICZNYCH-JAKIM-POWINNY-ODPOWIADAC-DROGI-PUBLICZNE-I-ICH-USYT",
+   "numerow": 12,
+   "powod": "za-maly-dowod"
+  },
+  {
+   "skrot": "ROZPORZADZENIE-MINISTRA-TRANSPORTU-I-GOSPODARKI-MORSKIEJ-W-SPRAWIE-WARUNKOW-TECHNICZNYCH-JAKIM-POWINNY-ODPOWIADAC-DROGOWE-OBIEKTY-INZYNIERSK",
+   "numerow": 10,
+   "powod": "za-maly-dowod"
+  },
+  {
+   "skrot": "USTAWA-O-GRACH-I-ZAKLADACH-WZAJEMNYCH-A335",
+   "numerow": 5,
+   "powod": "za-maly-dowod"
+  },
+  {
+   "skrot": "WDU20120360194",
+   "numerow": 4,
+   "powod": "za-maly-dowod"
+  },
+  {
+   "skrot": "ROZPORZADZENIE-MINISTRA-SPRAWIEDLIWOSCI-W-SPRAWIE-SZCZEGOLOWEGO-TRYBU-I-SPOSOBU-DORECZANIA-PISM-SADOWYCH-W-POSTEPOWANIU-CYWIL-A404",
+   "numerow": 4,
+   "powod": "za-maly-dowod"
+  },
+  {
+   "skrot": "PRAWO-BUDOWLANE",
+   "numerow": 4,
+   "powod": "za-maly-dowod"
+  },
+  {
+   "skrot": "USTAWA-O-ZMIANIE-IMIENIA-I-NAZWISKA",
+   "numerow": 3,
+   "powod": "za-maly-dowod"
+  },
+  {
+   "skrot": "ROZPORZADZENIE-MINISTRA-FINANSOW-W-SPRAWIE-SZCZEGOLOWYCH-ZASAD-UZNAWANIA-METOD-WYCENY-ZAKRESU-UJAWNIANIA-I-SPOSOBU-PREZENTACJI-INSTRUMENTOW",
+   "numerow": 3,
+   "powod": "za-maly-dowod"
+  },
+  {
+   "skrot": "ROZPORZADZENIE-MINISTRA-INFRASTRUKTURY-Z-DNIA-26-CZERWCA-2002-R-W-SPRAWIE-DZIENNIKA-BUDOWY-MONTAZU-I-ROZBIORKI-TABLICY-INFORM-A342",
+   "numerow": 3,
+   "powod": "za-maly-dowod"
+  },
+  {
+   "skrot": "USTAWA-Z-DNIA-7-MAJA-2009-R-O-BIEGLYCH-REWIDENTACH-I-ICH-SAMORZADZIE-PODMIOTACH-UPRAWNIONYCH-DO-BADANIA-SPRAWOZDAN-FINANSOWYC-A302",
+   "numerow": 3,
+   "powod": "za-maly-dowod"
+  },
+  {
+   "skrot": "ROZPORZADZENIE-MINISTRA-FINANSOW-Z-DNIA-24-GRUDNIA-2002-R-W-SPRAWIE-REJESTRU-ZASTAWOW-SKARBOWYCH-ORAZ-CENTRALNEGO-REJESTRU-ZA-A316",
+   "numerow": 3,
+   "powod": "za-maly-dowod"
+  },
+  {
+   "skrot": "USTAWA-O-NIEKTORYCH-FORMACH-POPIERANIA-BUDOWNICTWA-MIESZKANIOWEGO",
+   "numerow": 2,
+   "powod": "za-maly-dowod"
+  },
+  {
+   "skrot": "ROZPORZADZENIE-MINISTRA-INFRASTRUKTURY-Z-DNIA-2-WRZESNIA-2004-R-W-SPRAWIE-SZCZEGOLOWEGO-ZAKRESU-I-FORMY-DOKUMENTACJI-PROJEKTO-A347",
+   "numerow": 2,
+   "powod": "za-maly-dowod"
+  },
+  {
+   "skrot": "UInf",
+   "numerow": 2,
+   "powod": "za-maly-dowod"
+  },
+  {
+   "skrot": "UDorE",
+   "numerow": 1,
+   "powod": "za-maly-dowod"
+  },
+  {
+   "skrot": "USTAWA-O-AMNESTII",
+   "numerow": 1,
+   "powod": "za-maly-dowod"
+  },
+  {
+   "skrot": "ROZPORZADZENIE-MINISTRA-FINANSOW-W-SPRAWIE-TRYBU-I-WARUNKOW-POSTEPOWANIA-FIRM-INWESTYCYJNYCH-BANKOW-O-KTORYCH-MOWA-W-ART-70-U-A385",
+   "numerow": 1,
+   "powod": "za-maly-dowod"
+  },
+  {
+   "skrot": "USTAWA-O-WSPIERANIU-TERMOMODERNIZACJI-I-REMONTOW-ORAZ-O-CENTRALNEJ-EWIDENCJI-EMISYJNOSCI-BUDYNKOW-POPRZEDNI-TYTUL-O-WSPIERANIU-TERMOMODERNIZ",
+   "numerow": 1,
+   "powod": "za-maly-dowod"
+  },
+  {
+   "skrot": "USTAWA-O-NADZORZE-UZUPELNIAJACYM-NAD-INSTYTUCJAMI-KREDYTOWYMI-ZAKLADAMI-UBEZPIECZEN-ZAKLADAMI-REASEKURACJI-I-FIRMAMI-INWESTYCYJNYMI-WCHODZAC",
+   "numerow": 1,
+   "powod": "za-maly-dowod"
+  },
+  {
+   "skrot": "ROZPORZADZENIE-MINISTRA-SPRAWIEDLIWOSCI-W-SPRAWIE-PRZYZNAWANIA-POMOCY-FINANSOWEJ-NA-UZYSKANIE-LOKALU-MIESZKALNEGO-FUNKCJONARIUSZOWI-SLUZBY-W",
+   "numerow": 1,
+   "powod": "za-maly-dowod"
+  },
+  {
+   "skrot": "USTAWA-O-CENACH-A114",
+   "numerow": 1,
+   "powod": "za-maly-dowod"
+  },
+  {
+   "skrot": "ROZPORZADZENIE-MINISTRA-INFRASTRUKTURY-W-SPRAWIE-WARUNKOW-TECHNICZNYCH-JAKIM-POWINNY-ODPOWIADAC-TELEKOMUNIKACYJNE-OBIEKTY-BUDOWLANE-I-ICH-US",
+   "numerow": 1,
+   "powod": "za-maly-dowod"
+  },
+  {
+   "skrot": "WDU20200470374",
+   "numerow": 1,
+   "powod": "za-maly-dowod"
+  },
+  {
+   "skrot": "ROZPORZADZENIE-MINISTRA-SPRAWIEDLIWOSCI-Z-DNIA-20-SIERPNIA-2003-R-W-SPRAWIE-ZAKLADANIA-I-PROWADZENIA-KSIAG-WIECZYSTYCH-W-SYST-A243",
+   "numerow": 1,
+   "powod": "za-maly-dowod"
+  },
+  {
+   "skrot": "WDU20120260135",
+   "numerow": 1,
+   "powod": "za-maly-dowod"
+  }
+ ],
+ "sekund": 34.838121
+}

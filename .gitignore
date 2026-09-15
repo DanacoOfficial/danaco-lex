@@ -83,3 +83,12 @@ node_modules/
 /zrodla/wyciag/wektory/s?.jsonl
 /zrodla/wyciag/wektory/shard-*.jsonl
 /zrodla/wyciag/wektory/skrot-eli.json
+
+# Wyniki pośrednie ładowania rozdz. 8–9 — dane, nie kod. Metryki i próbki zostają.
+/bazy/robocze/*.tsv
+/bazy/robocze/*.tsv.zst
+/bazy/robocze/powolania/
+/bazy/robocze/powolania-czesci/
+!/bazy/robocze/METRYKA-*.json
+!/bazy/robocze/KONTROLA-*.json
+!/bazy/robocze/PROBKA-*.jsonl

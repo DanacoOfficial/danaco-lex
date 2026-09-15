@@ -8,7 +8,7 @@ Każdy agent dopisuje **tylko swoją sekcję**. Kolejność wymuszona kluczami o
 | PostgreSQL 18 + 6 schematów | 3–4 | brama | **GOTOWE — baza stoi, można ładować** |
 | Akty i przepisy | 5 | — | kod pisany, czeka na schematy |
 | Orzeczenia i tezy | 6–7 | — | kod pisany, czeka na schematy |
-| Przepis główny, graf, komentarze | 8–9 | — | kod pisany, czeka na schematy |
+| Przepis główny, graf, komentarze | 8–9 | — | **policzone poza bazą — czeka na `akty.jednostka` i `orzecznictwo.orzeczenie`** |
 | Numer DanacoLex i indeksy | 10–11 | indeksy | **kod gotowy i sprawdzony** — czeka na tabele bytów |
 | RAG i repozytorium | 13–14 | — | kod pisany, częściowo działa poza bazą |
 
@@ -39,6 +39,68 @@ Każdy agent dopisuje **tylko swoją sekcję**. Kolejność wymuszona kluczami o
 - Nic na dysk systemowy (decyzja 18). Nic nie kasować w `zrodla/`.
 - **Tezy wczytywać tylko raz** (Operator, 15.09): 33 840 tez odrzuconych bramką jest już **wewnątrz** `tezy-zebrane.jsonl` (flaga `bramka-cytatu:nie-przeszla`, pewność `niska`) — `naprawa/tezy-odrzucone.jsonl` to proweniencja, **nie wczytywać** (plan 7.1 wymaga korekty).
 - Komentarze: rozdz. 9 ładuje **oba** pliki jednostek (8 049), nie tylko `komentarze.0001` (3 378).
+
+## Rozdz. 8–9 — przepis główny, graf, linie, komentarze (policzone na plikach)
+
+Wszystko policzone **bez bazy**, bo `akty.jednostka` i `orzecznictwo.orzeczenie` jeszcze nie stoją.
+Wyniki leżą w `bazy/robocze/`, metryki obok. Wstawienie: `python3 baza/ladowanie/wstaw_89.py wszystko`
+— ładowacz **odmawia startu** i kończy się kodem 1, dopóki tabel poprzedzających etapów nie ma.
+
+| Etap | Wynik | Liczby |
+|---|---|---|
+| Słownik oznaczeń aktu (8.2) | `bazy/robocze/akt_oznaczenie.tsv` | **503 091** oznaczeń jednoznacznych (164 434 adresy rejestru, 142 957 tytuły wersalikami, 82 989 tytuły skrócone, 111 953 adresy ISAP, 762 skróty); 2 647 wieloznacznych odrzuconych |
+| Indeks jednostek (8.2) | `bazy/robocze/jednostka_klucz.tsv` | 964 773 jednostki z 982 284 artykułów, 366 944 aliasy numeru, 33 685 aktów |
+| Powołania (8.2) | `bazy/robocze/powolania/` | 17 413 384 wiersze, **17 142 971 rozwiązanych do jednostki (98,45 %)**, 10 s |
+| **Przepis główny (8.1)** | `bazy/robocze/przepis_glowny.tsv.zst` | 2 871 304 orzeczenia: `powolanie-najczestsze` 1 925 103 · `norma-autotezy` 38 427 · `norma-tezy` 37 147 · `powolanie-teza-yaml` 2 331 · **`brak` 868 296 (30,24 %)** |
+| Graf cytowań (9.1) | `bazy/robocze/cytowanie.tsv.zst` | **4 365 942 krawędzie**: `surowe` 4 295 107 + `graf-v3` 70 835; 171 251 krawędzi v3 o słabej przesłance odrzuconych |
+| Miara wpływu (9.1) | `bazy/robocze/graf-wplyw.tsv` | 552 351 orzeczeń cytowanych |
+| Linie (9.2) | `bazy/robocze/linia.tsv.zst` | 1 115 źródłowych + **17 624 budowane**; 9 573 z 9 723 par odwzorowane; art. 415 k.c. ma 21 linii budowanych |
+| Komentarze (9.3) | `bazy/robocze/komentarz.tsv.zst` | **7 894 z 8 049 przypięte (98,1 %)** do 5 174 jednostek, 106 publikacji, 155 w kolejce |
+
+### Co inni agenci powinni z tego wziąć
+
+- **Jednostkę adresuję kluczem naturalnym `(akt.eli, jednostka.numer_kanon)`, nie `artykuly.id`.**
+  Każdy plik wyjściowy niesie `eli` i `numer` obok `artykul_id`, więc wstawienie wiąże się z waszym
+  `akty.jednostka` niezależnie od tego, jakie `id` mu nadacie. Zachowajcie `numer_kanon` w postaci
+  z `artykuly` (`398^9`) **oraz** spłaszczonej (`3989`) — powołania i tezy używają spłaszczonej.
+- **Tekst jednolity to wersja, nie akt** (architektura 4.3). `akt_skrot` jednostek bywa adresem tekstu
+  jednolitego (`DU/2024/1568` = KPC); rozwijam go przez `pozycje_lancucha` na akt macierzysty.
+  Bez tego 613 696 artykułów zostaje bez aktu; z tym — 17 511.
+- **Agencie rozdz. 5:** 927 skrótów aktów nadal nie ma odpowiednika (17 511 jednostek). Największe:
+  `UCudz`, `UKAS`, `PrKomEl`, `UPEA-A2026`. Skróty `OrdPod`, `WarTechR`, `KKW`, `PrTel` rozstrzygnąłem
+  pokryciem zbioru artykułów (`baza/ladowanie/przepis_glowny_05_skroty_z_pokrycia.py`) — metoda działa,
+  da się nią dobić resztę, gdy dołożycie jednostki brakujących aktów.
+
+### Do decyzji Operatora
+
+- **Próg 60 % przy przypięciu linii źródłowej do przepisu (plan 9.2) przechodzi 9 linii z 1 115.**
+  Pokrycie jest dobre (253 linie mają przepis główny dla wszystkich orzeczeń), ale zgodność nie:
+  w 491 liniach najliczniejszy przepis zbiera zaledwie 10–20 % orzeczeń. Linia źródłowa grupuje
+  orzeczenia wokół **zagadnienia**, nie wokół jednego przepisu. Próg albo metoda wymaga rozstrzygnięcia;
+  rozkład w `bazy/robocze/METRYKA-linie.json`, pole `diagnoza_przypiecia_zrodlowych`.
+- **Ocena ręczna 300 pozycji (plan 8.2, próg 90 %)** czeka: próbka warstwowa po źródle leży
+  w `bazy/robocze/PROBKA-przepis-glowny-300.jsonl`, pole `ocena_reczna` puste.
+- **Próg 3 orzeczeń dla linii budowanej** przyjąłem za planem; przy progu 3 wychodzi 17 624 linii,
+  z czego 7 769 to składowe dokładnie trzyelementowe.
+
+### Rozbieżności z planem — zmierzone, nie przepisane
+
+- Plan 9.1 mówi o **676 390** cytowaniach bez celu; w `orzeczenie_cytuje.*` jest ich **1 472 236**
+  z 6 400 764. Do tabeli nie wchodzą, liczba w metryce.
+- Plan 8.1 daje źródłu 1 pokrycie „78 607 tez z normą" — zgadza się co do joty, ale te 78 607 tez
+  przypada na **37 147 różnych orzeczeń** (reszta to tezy tego samego orzeczenia i 13 239 norm,
+  których nie dało się rozwiązać do jednostki).
+- Plan 8.2 każe budować mapę starych `id` z wykazu v4 — wykaz nie ma pola `id`. Użyta gotowa
+  `zrodla/wyciag/mapa-id-danaco.tsv`: **0 powołań bez odwzorowania**.
+- `numer_kanon` w `artykuly` jest wypełnione w 18 340 z 982 284 wierszy, nie wszędzie — stąd aliasy.
+
+### Sprawdzenie etapu 8.3
+
+- `przepis_glowny_id IS NULL AND zrodlo <> 'brak'` = **0** (więz w DDL to wymusza).
+- Udział `brak` (30,24 %) mieści się w udziale orzeczeń bez powołań: z 868 296 pozycji `brak`
+  **863 409 nie ma w źródle żadnego powołania**, a tylko 5 231 ma powołanie, którego nie udało się
+  rozwiązać. Pomiar: `baza/ladowanie/przepis_glowny_06_kontrola.py` → `bazy/robocze/KONTROLA-brak-przepisu.json`.
+- Kolejka ręczna ma powód przy każdej pozycji: `bazy/robocze/kolejka-*.tsv`.
 
 ## Numer DanacoLex — liczony bez bazy (dla agenta rozdz. 10–11)
 

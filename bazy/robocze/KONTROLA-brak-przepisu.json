@@ -1,0 +1,14 @@
+{
+ "wygenerowano": "2026-09-15T02:42:58+00:00",
+ "rozdzial": "8.3",
+ "orzeczen_w_wykazie": 2871304,
+ "orzeczen_z_powolaniem_w_zrodle": 2204427,
+ "orzeczen_z_powolaniem_rozwiazanym": 2170003,
+ "orzeczen_bez_przepisu_glownego": 868296,
+ "z_brak_ktore_maja_powolanie_w_zrodle": 4887,
+ "z_brak_bez_zadnego_powolania": 863409,
+ "udzial_brak": 0.3024,
+ "warunek_planu_8_2": "udział `brak` nie większy niż udział orzeczeń bez powołań w źródle",
+ "wynik": "ok",
+ "sekund": 11.782079
+}
