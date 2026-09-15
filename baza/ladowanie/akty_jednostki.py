@@ -14,6 +14,12 @@ inne brzmienia tych samych jednostek — i tam trafiają, do `akty.brzmienie`.
 Trzymanie ich w `akty.jednostka` łamałoby `UNIQUE (akt_id, numer_kanon)`,
 którego wymaga sam plan.
 
+Akt jednostki wyznacza skrót zbioru, ale sam skrót nie zawsze wystarcza: nad
+`wczytaj_skroty()` stoi **warstwa poprawki zbiorów**
+(`katalogowanie/skroty/poprawka-zbiorow.jsonl`, `wczytaj_poprawke_zbiorow`), która
+rozstrzyga rekord po przyrostku oznaczenia i po numerze — bez niej `UPOL` wciąga
+ustawę o Policji pod ustawę o podatkach i opłatach lokalnych (wada z 15.09).
+
 Datowanie brzmień, w kolejności pierwszeństwa:
   1. oś czasu N7 (`przepisy-daty-v1.jsonl`) — 287 aktów, brzmienia z datami
   2. `akty_wersje` — zakresy wersji zbiorów nazwanych (326 skrótów)
@@ -43,9 +49,70 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import akty_schemat
 import akty_wspolne as w
 
+# Warstwa poprawki zbiorów źródłowych — patrz `wczytaj_poprawke_zbiorow`.
+POPRAWKA_ZBIOROW = w.KORZEN / "katalogowanie/skroty/poprawka-zbiorow.jsonl"
+
 SUROWE = w.ROBOCZE / "brzmienia-surowe.tsv"
 POSORTOWANE = w.ROBOCZE / "brzmienia-posortowane.tsv"
 JEDNOSTKI = w.ROBOCZE / "jednostki.jsonl"
+
+
+# ------------------------------------------------ poprawka zbiorów źródłowych
+
+
+def przyrostek_zbioru(oznaczenie: str | None) -> str:
+    """Trzeci człon oznaczenia — nazwa zbioru: „art. 100 UPol” → „UPol”.
+
+    Wielkość liter jest znacząca: `UPOL` i `UPol` to w materiale dwa różne zbiory.
+    """
+    czlony = (oznaczenie or "").split(" ")
+    return " ".join(czlony[2:]) if len(czlony) > 2 else ""
+
+
+def wczytaj_poprawke_zbiorow() -> dict[str, list[dict]]:
+    """`akt_skrot` → reguły poprawki zbioru z `katalogowanie/skroty/poprawka-zbiorow.jsonl`.
+
+    PO CO. `wczytaj_skroty()` rozwiązuje **skrót**, a nie zbiór. Jeden skrót bywa
+    dwoma zbiorami (`UPOL` to i ustawa o podatkach i opłatach lokalnych, i ustawa
+    o Policji — odróżnia je wyłącznie przyrostek oznaczenia, `UPol`), a zbiór bywa
+    mieszaniną (ogon cudzej ustawy w `UPDOP`: art. 41a–41e ustawy o drogach
+    publicznych; wstęp obwieszczenia tekstu jednolitego pocięty na artykuły;
+    cytaty nowelizacji w zbiorze aktu zmieniającego). Bez tej warstwy powtórzony
+    bieg odtwarza wadę z 15.09: 6 168 jednostek pod cudzym aktem
+    (`baza/naprawy/11_przypiecie_jednostek.py`, `dzienniki/METRYKA-przypiecie-jednostek.json`).
+
+    Reguła ma jedno z czterech znaczeń:
+      * `przyrostek` — rekordy zbioru o tym przyrostku oznaczenia idą pod inny akt;
+      * `skrot` — cały zbiór idzie pod inny akt (imiennik spoza `poprawka-skrotow`);
+      * `numery` — tylko te numery kanoniczne idą pod inny akt;
+      * `pomin` — te numery to cytat cudzego przepisu, nie jednostka tego aktu.
+
+    Źródeł w `zrodla/` nie ruszamy — warstwa leży w repozytorium.
+    """
+    mapa: dict[str, list[dict]] = defaultdict(list)
+    if not POPRAWKA_ZBIOROW.exists():
+        return mapa
+    for rekord in w.wiersze_jsonl(POPRAWKA_ZBIOROW):
+        skrot = rekord.get("akt_skrot")
+        if skrot:
+            mapa[skrot].append(rekord)
+    return mapa
+
+
+def zastosuj_poprawke(reguly: list[dict], oznaczenie: str | None,
+                      kanon: str | None) -> tuple[str | None, bool]:
+    """(ELI z poprawki albo None, czy pominąć rekord)."""
+    for r in reguly:
+        rodzaj = r.get("rodzaj")
+        if rodzaj == "przyrostek":
+            if przyrostek_zbioru(oznaczenie) == r.get("przyrostek"):
+                return r.get("eli"), False
+        elif rodzaj == "skrot":
+            return r.get("eli"), False
+        elif rodzaj in ("numery", "pomin"):
+            if kanon and kanon in (r.get("numery") or []):
+                return (None, True) if rodzaj == "pomin" else (r.get("eli"), False)
+    return None, False
 
 
 # ------------------------------------------------------------ słowniki dat
@@ -130,6 +197,7 @@ def zbierz(lancuchy: w.Lancuchy, kolejka: w.Kolejka, metryka: w.Metryka) -> Coun
     zajęłoby kilka gigabajtów, więc grupujemy sortowaniem po dysku.
     """
     skroty = w.wczytaj_skroty()
+    poprawka = wczytaj_poprawke_zbiorow()
     wersje = wersje_zbiorow()
     po_id = wersje_po_id()
     os_, nierozstrzygalne, licz_osi = os_czasu(lancuchy, skroty)
@@ -161,16 +229,25 @@ def zbierz(lancuchy: w.Lancuchy, kolejka: w.Kolejka, metryka: w.Metryka) -> Coun
         for rekord in w.wiersze_wielu(w.ARTYKULY):
             licznik["artykuly:wierszy"] += 1
             skrot = rekord.get("akt_skrot") or ""
-            eli = lancuchy.do_glowy(skroty.get(skrot) or skrot)
-            if not eli:
-                nierozwiazane[skrot] += 1
-                continue
             kanon = rekord.get("numer_kanon") or w.numer_kanon(
                 rekord.get("numer"), rekord.get("oznaczenie")
             )
+            # Warstwa poprawki zbiorów stoi przed rozwiązaniem skrótu: rozstrzyga
+            # rekord po przyrostku oznaczenia i numerze, czego sam skrót nie niesie.
+            eli_poprawki, pomin = zastosuj_poprawke(
+                poprawka.get(skrot, ()), rekord.get("oznaczenie"), kanon)
+            if pomin:
+                licznik["artykuly:cytat-cudzego-przepisu"] += 1
+                continue
+            eli = lancuchy.do_glowy(eli_poprawki or skroty.get(skrot) or skrot)
+            if not eli:
+                nierozwiazane[skrot] += 1
+                continue
             if not kanon:
                 licznik["artykuly:bez-numeru"] += 1
                 continue
+            if eli_poprawki:
+                licznik["artykuly:poprawka-zbioru"] += 1
             data, _ = data_zbioru(skrot, eli)
             wyj.write(
                 _wiersz((eli, kanon), data, "biezace", None, rekord.get("oznaczenie"),
@@ -182,16 +259,23 @@ def zbierz(lancuchy: w.Lancuchy, kolejka: w.Kolejka, metryka: w.Metryka) -> Coun
         for rekord in w.wiersze_wielu(w.HISTORYCZNE):
             licznik["historyczne:wierszy"] += 1
             skrot = rekord.get("akt_skrot") or ""
-            eli = lancuchy.do_glowy(skroty.get(skrot) or skrot)
-            if not eli:
-                nierozwiazane[skrot] += 1
-                continue
             kanon = rekord.get("numer_kanon") or w.numer_kanon(
                 rekord.get("numer"), rekord.get("oznaczenie")
             )
+            eli_poprawki, pomin = zastosuj_poprawke(
+                poprawka.get(skrot, ()), rekord.get("oznaczenie"), kanon)
+            if pomin:
+                licznik["historyczne:cytat-cudzego-przepisu"] += 1
+                continue
+            eli = lancuchy.do_glowy(eli_poprawki or skroty.get(skrot) or skrot)
+            if not eli:
+                nierozwiazane[skrot] += 1
+                continue
             if not kanon:
                 licznik["historyczne:bez-numeru"] += 1
                 continue
+            if eli_poprawki:
+                licznik["historyczne:poprawka-zbioru"] += 1
             od, _ = po_id.get(rekord.get("wersja_id"), (None, None))
             if not od:
                 licznik["historyczne:wersja-bez-daty"] += 1
@@ -210,6 +294,11 @@ def zbierz(lancuchy: w.Lancuchy, kolejka: w.Kolejka, metryka: w.Metryka) -> Coun
     metryka.dane["os_czasu"] = dict(licz_osi)
     metryka.dane["material"] = dict(licznik)
     metryka.dane["jednostek_nierozwiazanych"] = sum(nierozwiazane.values())
+    metryka.dane["poprawka_zbiorow"] = {
+        "plik": str(POPRAWKA_ZBIOROW),
+        "regul": sum(len(v) for v in poprawka.values()),
+        "skrotow": len(poprawka),
+    }
     return licznik, os_, nierozstrzygalne
 
 

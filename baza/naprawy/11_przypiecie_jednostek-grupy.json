@@ -1,0 +1,1748 @@
+[
+ {
+  "id": "UPOL-UPol",
+  "rodzina": "kolizja-skrotu",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/1991/31",
+  "eli_wlasciwe": "DU/1990/179",
+  "wybor": {
+   "przyrostek": "UPol"
+  },
+  "rozpoznanie": {
+   "jednostek": 359,
+   "kolizji": 359
+  }
+ },
+ {
+  "id": "imiennik:KONSTYTUCJA-RZECZYPOSPOLITEJ-POLSKIEJ",
+  "rodzina": "imiennik-nowy",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/1921/267",
+  "eli_wlasciwe": "DU/1997/483",
+  "wybor": {
+   "przyrostek": "KONSTYTUCJA-RZECZYPOSPOLITEJ-POLSKIEJ"
+  },
+  "rozpoznanie": {
+   "jednostek": 243,
+   "kolizji": 243
+  }
+ },
+ {
+  "id": "imiennik:KODEKS-POSTEPOWANIA-W-SPRAWACH-O-WYKROCZENIA",
+  "rodzina": "imiennik-nowy",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/1971/116",
+  "eli_wlasciwe": "DU/2001/1148",
+  "wybor": {
+   "przyrostek": "KODEKS-POSTEPOWANIA-W-SPRAWACH-O-WYKROCZENIA"
+  },
+  "rozpoznanie": {
+   "jednostek": 133,
+   "kolizji": 133
+  }
+ },
+ {
+  "id": "imiennik:TRAKTAT-O-UNII-EUROPEJSKIEJ",
+  "rodzina": "imiennik-nowy",
+  "pewnosc": "niska",
+  "eli_obecne": "DU/2008/388",
+  "eli_wlasciwe": "DU/2009/1569",
+  "wybor": {
+   "przyrostek": "TRAKTAT-O-UNII-EUROPEJSKIEJ"
+  },
+  "rozpoznanie": {
+   "jednostek": 55,
+   "kolizji": 0
+  }
+ },
+ {
+  "id": "imiennik:PrTel",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2001/1321",
+  "eli_wlasciwe": "DU/2004/1800",
+  "wybor": {
+   "przyrostek": "PrTel"
+  },
+  "rozpoznanie": {
+   "jednostek": 348,
+   "kolizji": 348
+  }
+ },
+ {
+  "id": "imiennik:RegSN",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "średnia",
+  "eli_obecne": "DU/1932/911",
+  "eli_wlasciwe": "DU/2022/1489",
+  "wybor": {
+   "przyrostek": "RegSN"
+  },
+  "rozpoznanie": {
+   "jednostek": 122,
+   "kolizji": 122
+  }
+ },
+ {
+  "id": "imiennik:ROZPORZADZENIE-MINISTRA-FINANSOW-W-SPRAWIE-ZGLOSZEN-INTRASTAT-A390",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "średnia",
+  "eli_obecne": "DU/2004/846",
+  "eli_wlasciwe": "DU/2021/2258",
+  "wybor": {
+   "przyrostek": "ROZPORZADZENIE-MINISTRA-FINANSOW-W-SPRAWIE-ZGLOSZEN-INTRASTAT-A390"
+  },
+  "rozpoznanie": {
+   "jednostek": 31,
+   "kolizji": 26
+  }
+ },
+ {
+  "id": "imiennik:ROZPORZADZENIE-MINISTRA-INFRASTRUKTURY-W-SPRAWIE-SZCZEGOLOWEGO-ZAKRESU-I-FORMY-PROJEKTU-BUDOWLANEGO-A260",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "średnia",
+  "eli_obecne": "DU/2003/1133",
+  "eli_wlasciwe": "DU/2020/1609",
+  "wybor": {
+   "przyrostek": "ROZPORZADZENIE-MINISTRA-INFRASTRUKTURY-W-SPRAWIE-SZCZEGOLOWEGO-ZAKRESU-I-FORMY-PROJEKTU-BUDOWLANEGO-A260"
+  },
+  "rozpoznanie": {
+   "jednostek": 14,
+   "kolizji": 14
+  }
+ },
+ {
+  "id": "imiennik:ROZPORZADZENIE-MINISTRA-SPRAWIEDLIWOSCI-W-SPRAWIE-CENTRALNEJ-INFORMACJI-KSIAG-WIECZYSTYCH-A209",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "średnia",
+  "eli_obecne": "DU/2003/1571",
+  "eli_wlasciwe": "DU/2026/411",
+  "wybor": {
+   "przyrostek": "ROZPORZADZENIE-MINISTRA-SPRAWIEDLIWOSCI-W-SPRAWIE-CENTRALNEJ-INFORMACJI-KSIAG-WIECZYSTYCH-A209"
+  },
+  "rozpoznanie": {
+   "jednostek": 10,
+   "kolizji": 9
+  }
+ },
+ {
+  "id": "imiennik:ROZPORZADZENIE-RADY-MINISTROW-W-SPRAWIE-PANSTWOWEGO-SYSTEMU-ODNIESIEN-PRZESTRZENNYCH-A290",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "średnia",
+  "eli_obecne": "DU/2000/821",
+  "eli_wlasciwe": "DU/2012/1247",
+  "wybor": {
+   "przyrostek": "ROZPORZADZENIE-RADY-MINISTROW-W-SPRAWIE-PANSTWOWEGO-SYSTEMU-ODNIESIEN-PRZESTRZENNYCH-A290"
+  },
+  "rozpoznanie": {
+   "jednostek": 5,
+   "kolizji": 5
+  }
+ },
+ {
+  "id": "imiennik:KKW",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/1969/98",
+  "eli_wlasciwe": "DU/1997/557",
+  "wybor": {
+   "przyrostek": "KKW"
+  },
+  "rozpoznanie": {
+   "jednostek": 443,
+   "kolizji": 442
+  }
+ },
+ {
+  "id": "imiennik:ORDYNACJA-PODATKOWA",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/1934/346",
+  "eli_wlasciwe": "DU/1997/926",
+  "wybor": {
+   "przyrostek": "ORDYNACJA-PODATKOWA"
+  },
+  "rozpoznanie": {
+   "jednostek": 846,
+   "kolizji": 846
+  }
+ },
+ {
+  "id": "imiennik:PRAWO-ATOMOWE",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/1986/70",
+  "eli_wlasciwe": "DU/2001/18",
+  "wybor": {
+   "przyrostek": "PRAWO-ATOMOWE"
+  },
+  "rozpoznanie": {
+   "jednostek": 410,
+   "kolizji": 410
+  }
+ },
+ {
+  "id": "imiennik:PRAWO-BANKOWE",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/1975/108",
+  "eli_wlasciwe": "DU/1997/939",
+  "wybor": {
+   "przyrostek": "PRAWO-BANKOWE"
+  },
+  "rozpoznanie": {
+   "jednostek": 463,
+   "kolizji": 463
+  }
+ },
+ {
+  "id": "imiennik:PRAWO-BUDOWLANE",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/1961/46",
+  "eli_wlasciwe": "DU/1994/414",
+  "wybor": {
+   "przyrostek": "PRAWO-BUDOWLANE"
+  },
+  "rozpoznanie": {
+   "jednostek": 230,
+   "kolizji": 230
+  }
+ },
+ {
+  "id": "imiennik:PRAWO-CELNE",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/1961/166",
+  "eli_wlasciwe": "DU/2004/622",
+  "wybor": {
+   "przyrostek": "PRAWO-CELNE"
+  },
+  "rozpoznanie": {
+   "jednostek": 137,
+   "kolizji": 137
+  }
+ },
+ {
+  "id": "imiennik:PRAWO-DEWIZOWE",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "średnia",
+  "eli_obecne": "DU/1983/288",
+  "eli_wlasciwe": "DU/2002/1178",
+  "wybor": {
+   "przyrostek": "PRAWO-DEWIZOWE"
+  },
+  "rozpoznanie": {
+   "jednostek": 82,
+   "kolizji": 82
+  }
+ },
+ {
+  "id": "imiennik:PRAWO-O-NOTARIACIE",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/1951/276",
+  "eli_wlasciwe": "DU/1991/91",
+  "wybor": {
+   "przyrostek": "PRAWO-O-NOTARIACIE"
+  },
+  "rozpoznanie": {
+   "jednostek": 209,
+   "kolizji": 209
+  }
+ },
+ {
+  "id": "imiennik:PRAWO-O-STOWARZYSZENIACH",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/1932/808",
+  "eli_wlasciwe": "DU/1989/104",
+  "wybor": {
+   "przyrostek": "PRAWO-O-STOWARZYSZENIACH"
+  },
+  "rozpoznanie": {
+   "jednostek": 68,
+   "kolizji": 68
+  }
+ },
+ {
+  "id": "imiennik:PRAWO-O-USTROJU-SADOW-WOJSKOWYCH",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "średnia",
+  "eli_obecne": "DU/1936/536",
+  "eli_wlasciwe": "DU/1997/753",
+  "wybor": {
+   "przyrostek": "PRAWO-O-USTROJU-SADOW-WOJSKOWYCH"
+  },
+  "rozpoznanie": {
+   "jednostek": 111,
+   "kolizji": 111
+  }
+ },
+ {
+  "id": "imiennik:PRAWO-TELEKOMUNIKACYJNE",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2000/852",
+  "eli_wlasciwe": "DU/2004/1800",
+  "wybor": {
+   "przyrostek": "PRAWO-TELEKOMUNIKACYJNE"
+  },
+  "rozpoznanie": {
+   "jednostek": 348,
+   "kolizji": 348
+  }
+ },
+ {
+  "id": "imiennik:ROZPORZADZENIE-MINISTRA-FINANSOW-W-SPRAWIE-SZCZEGOLNYCH-ZASAD-RACHUNKOWOSCI-BANKOW",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "średnia",
+  "eli_obecne": "DU/2001/1673",
+  "eli_wlasciwe": "DU/2010/1279",
+  "wybor": {
+   "przyrostek": "ROZPORZADZENIE-MINISTRA-FINANSOW-W-SPRAWIE-SZCZEGOLNYCH-ZASAD-RACHUNKOWOSCI-BANKOW"
+  },
+  "rozpoznanie": {
+   "jednostek": 52,
+   "kolizji": 52
+  }
+ },
+ {
+  "id": "imiennik:ROZPORZADZENIE-MINISTRA-GOSPODARKI-W-SPRAWIE-SZCZEGOLOWYCH-WARUNKOW-FUNKCJONOWANIA-SYSTEMU-ELEKTROENERGETYCZNEGO",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "średnia",
+  "eli_obecne": "DU/2007/623",
+  "eli_wlasciwe": "DU/2023/819",
+  "wybor": {
+   "przyrostek": "ROZPORZADZENIE-MINISTRA-GOSPODARKI-W-SPRAWIE-SZCZEGOLOWYCH-WARUNKOW-FUNKCJONOWANIA-SYSTEMU-ELEKTROENERGETYCZNEGO"
+  },
+  "rozpoznanie": {
+   "jednostek": 53,
+   "kolizji": 48
+  }
+ },
+ {
+  "id": "imiennik:ROZPORZADZENIE-MINISTRA-ROLNICTWA-I-GOSPODARKI-ZYWNOSCIOWEJ-W-SPRAWIE-WARUNKOW-TECHNICZNYCH-JAKIM-POWINNY-ODPOWIADAC-BUDOWLE-ROLNICZE-I-ICH",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "średnia",
+  "eli_obecne": "DU/1997/877",
+  "eli_wlasciwe": "DU/2023/297",
+  "wybor": {
+   "przyrostek": "ROZPORZADZENIE-MINISTRA-ROLNICTWA-I-GOSPODARKI-ZYWNOSCIOWEJ-W-SPRAWIE-WARUNKOW-TECHNICZNYCH-JAKIM-POWINNY-ODPOWIADAC-BUDOWLE-ROLNICZE-I-ICH"
+  },
+  "rozpoznanie": {
+   "jednostek": 50,
+   "kolizji": 47
+  }
+ },
+ {
+  "id": "imiennik:ROZPORZADZENIE-MINISTRA-SPRAW-WEWNETRZNYCH-I-ADMINISTRACJI-W-SPRAWIE-EGZAMINOW-DLA-OSOB-UBIEGAJACYCH-SIE-O-WYDANIE-LICENCJI-DETEKTYWA",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2002/1559",
+  "eli_wlasciwe": "DU/2011/834",
+  "wybor": {
+   "przyrostek": "ROZPORZADZENIE-MINISTRA-SPRAW-WEWNETRZNYCH-I-ADMINISTRACJI-W-SPRAWIE-EGZAMINOW-DLA-OSOB-UBIEGAJACYCH-SIE-O-WYDANIE-LICENCJI-DETEKTYWA"
+  },
+  "rozpoznanie": {
+   "jednostek": 20,
+   "kolizji": 0
+  }
+ },
+ {
+  "id": "imiennik:ROZPORZADZENIE-MINISTRA-SPRAW-WEWNETRZNYCH-I-ADMINISTRACJI-W-SPRAWIE-WZORU-I-TRYBU-WYDAWANIA-LICENCJI-DETEKTYWA",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "średnia",
+  "eli_obecne": "DU/2002/1587",
+  "eli_wlasciwe": "DU/2004/1879",
+  "wybor": {
+   "przyrostek": "ROZPORZADZENIE-MINISTRA-SPRAW-WEWNETRZNYCH-I-ADMINISTRACJI-W-SPRAWIE-WZORU-I-TRYBU-WYDAWANIA-LICENCJI-DETEKTYWA"
+  },
+  "rozpoznanie": {
+   "jednostek": 6,
+   "kolizji": 4
+  }
+ },
+ {
+  "id": "imiennik:ROZPORZADZENIE-RADY-MINISTROW-W-SPRAWIE-POWSZECHNEJ-TAKSACJI-NIERUCHOMOSCI",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "średnia",
+  "eli_obecne": "DU/2001/1514",
+  "eli_wlasciwe": "DU/2005/1092",
+  "wybor": {
+   "przyrostek": "ROZPORZADZENIE-RADY-MINISTROW-W-SPRAWIE-POWSZECHNEJ-TAKSACJI-NIERUCHOMOSCI"
+  },
+  "rozpoznanie": {
+   "jednostek": 16,
+   "kolizji": 9
+  }
+ },
+ {
+  "id": "imiennik:USTAWA-O-AMNESTII",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "średnia",
+  "eli_obecne": "DU/1947/78",
+  "eli_wlasciwe": "DU/1989/390",
+  "wybor": {
+   "przyrostek": "USTAWA-O-AMNESTII"
+  },
+  "rozpoznanie": {
+   "jednostek": 18,
+   "kolizji": 18
+  }
+ },
+ {
+  "id": "imiennik:USTAWA-O-DOCHODACH-JEDNOSTEK-SAMORZADU-TERYTORIALNEGO",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "średnia",
+  "eli_obecne": "DU/2003/1966",
+  "eli_wlasciwe": "DU/2024/1572",
+  "wybor": {
+   "przyrostek": "USTAWA-O-DOCHODACH-JEDNOSTEK-SAMORZADU-TERYTORIALNEGO"
+  },
+  "rozpoznanie": {
+   "jednostek": 46,
+   "kolizji": 45
+  }
+ },
+ {
+  "id": "imiennik:USTAWA-O-DROGACH-PUBLICZNYCH",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/1962/90",
+  "eli_wlasciwe": "DU/1985/60",
+  "wybor": {
+   "przyrostek": "USTAWA-O-DROGACH-PUBLICZNYCH"
+  },
+  "rozpoznanie": {
+   "jednostek": 193,
+   "kolizji": 188
+  }
+ },
+ {
+  "id": "imiennik:USTAWA-O-FINANSACH-PUBLICZNYCH",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/1998/1014",
+  "eli_wlasciwe": "DU/2009/1240",
+  "wybor": {
+   "przyrostek": "USTAWA-O-FINANSACH-PUBLICZNYCH"
+  },
+  "rozpoznanie": {
+   "jednostek": 198,
+   "kolizji": 198
+  }
+ },
+ {
+  "id": "imiennik:USTAWA-O-KOSZTACH-SADOWYCH-W-SPRAWACH-CYWILNYCH",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "średnia",
+  "eli_obecne": "DU/1967/110",
+  "eli_wlasciwe": "DU/2005/1398",
+  "wybor": {
+   "przyrostek": "USTAWA-O-KOSZTACH-SADOWYCH-W-SPRAWACH-CYWILNYCH"
+  },
+  "rozpoznanie": {
+   "jednostek": 142,
+   "kolizji": 142
+  }
+ },
+ {
+  "id": "imiennik:USTAWA-O-NAJWYZSZEJ-IZBIE-KONTROLI",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/1957/330",
+  "eli_wlasciwe": "DU/1995/59",
+  "wybor": {
+   "przyrostek": "USTAWA-O-NAJWYZSZEJ-IZBIE-KONTROLI"
+  },
+  "rozpoznanie": {
+   "jednostek": 160,
+   "kolizji": 160
+  }
+ },
+ {
+  "id": "imiennik:USTAWA-O-NARODOWYM-BANKU-POLSKIM",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/1958/356",
+  "eli_wlasciwe": "DU/1997/938",
+  "wybor": {
+   "przyrostek": "USTAWA-O-NARODOWYM-BANKU-POLSKIM"
+  },
+  "rozpoznanie": {
+   "jednostek": 86,
+   "kolizji": 86
+  }
+ },
+ {
+  "id": "imiennik:USTAWA-O-NORMALIZACJI",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/1961/298",
+  "eli_wlasciwe": "DU/2002/1386",
+  "wybor": {
+   "przyrostek": "USTAWA-O-NORMALIZACJI"
+  },
+  "rozpoznanie": {
+   "jednostek": 37,
+   "kolizji": 37
+  }
+ },
+ {
+  "id": "imiennik:USTAWA-O-OBYWATELSTWIE-POLSKIM",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/1951/25",
+  "eli_wlasciwe": "DU/2012/161",
+  "wybor": {
+   "przyrostek": "USTAWA-O-OBYWATELSTWIE-POLSKIM"
+  },
+  "rozpoznanie": {
+   "jednostek": 70,
+   "kolizji": 70
+  }
+ },
+ {
+  "id": "imiennik:USTAWA-O-OCHRONIE-GRUNTOW-ROLNYCH-I-LESNYCH",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/1982/79",
+  "eli_wlasciwe": "DU/1995/78",
+  "wybor": {
+   "przyrostek": "USTAWA-O-OCHRONIE-GRUNTOW-ROLNYCH-I-LESNYCH"
+  },
+  "rozpoznanie": {
+   "jednostek": 48,
+   "kolizji": 48
+  }
+ },
+ {
+  "id": "imiennik:USTAWA-O-OCHRONIE-INFORMACJI-NIEJAWNYCH",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "średnia",
+  "eli_obecne": "DU/1999/95",
+  "eli_wlasciwe": "DU/2010/1228",
+  "wybor": {
+   "przyrostek": "USTAWA-O-OCHRONIE-INFORMACJI-NIEJAWNYCH"
+  },
+  "rozpoznanie": {
+   "jednostek": 191,
+   "kolizji": 191
+  }
+ },
+ {
+  "id": "imiennik:USTAWA-O-OCHRONIE-KONKURENCJI-I-KONSUMENTOW",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2000/1319",
+  "eli_wlasciwe": "DU/2007/331",
+  "wybor": {
+   "przyrostek": "USTAWA-O-OCHRONIE-KONKURENCJI-I-KONSUMENTOW"
+  },
+  "rozpoznanie": {
+   "jednostek": 125,
+   "kolizji": 125
+  }
+ },
+ {
+  "id": "imiennik:USTAWA-O-OCHRONIE-PRZECIWPOZAROWEJ",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/1960/120",
+  "eli_wlasciwe": "DU/1991/351",
+  "wybor": {
+   "przyrostek": "USTAWA-O-OCHRONIE-PRZECIWPOZAROWEJ"
+  },
+  "rozpoznanie": {
+   "jednostek": 95,
+   "kolizji": 95
+  }
+ },
+ {
+  "id": "imiennik:USTAWA-O-OCHRONIE-ROSZCZEN-PRACOWNICZYCH-W-RAZIE-NIEWYPLACALNOSCI-PRACODAWCY",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/1994/1",
+  "eli_wlasciwe": "DU/2006/1121",
+  "wybor": {
+   "przyrostek": "USTAWA-O-OCHRONIE-ROSZCZEN-PRACOWNICZYCH-W-RAZIE-NIEWYPLACALNOSCI-PRACODAWCY"
+  },
+  "rozpoznanie": {
+   "jednostek": 41,
+   "kolizji": 41
+  }
+ },
+ {
+  "id": "imiennik:USTAWA-O-OPLACIE-SKARBOWEJ",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "średnia",
+  "eli_obecne": "DU/1958/1",
+  "eli_wlasciwe": "DU/2006/1635",
+  "wybor": {
+   "przyrostek": "USTAWA-O-OPLACIE-SKARBOWEJ"
+  },
+  "rozpoznanie": {
+   "jednostek": 23,
+   "kolizji": 23
+  }
+ },
+ {
+  "id": "imiennik:USTAWA-O-PARTIACH-POLITYCZNYCH",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "średnia",
+  "eli_obecne": "DU/1990/312",
+  "eli_wlasciwe": "DU/1997/604",
+  "wybor": {
+   "przyrostek": "USTAWA-O-PARTIACH-POLITYCZNYCH"
+  },
+  "rozpoznanie": {
+   "jednostek": 91,
+   "kolizji": 91
+  }
+ },
+ {
+  "id": "imiennik:USTAWA-O-PODATKACH-I-OPLATACH-LOKALNYCH",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/1985/50",
+  "eli_wlasciwe": "DU/1991/31",
+  "wybor": {
+   "przyrostek": "USTAWA-O-PODATKACH-I-OPLATACH-LOKALNYCH"
+  },
+  "rozpoznanie": {
+   "jednostek": 40,
+   "kolizji": 40
+  }
+ },
+ {
+  "id": "imiennik:USTAWA-O-PODATKU-AKCYZOWYM",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2004/257",
+  "eli_wlasciwe": "DU/2009/11",
+  "wybor": {
+   "przyrostek": "USTAWA-O-PODATKU-AKCYZOWYM"
+  },
+  "rozpoznanie": {
+   "jednostek": 334,
+   "kolizji": 334
+  }
+ },
+ {
+  "id": "imiennik:USTAWA-O-PODATKU-OD-SPADKOW-I-DAROWIZN",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/1975/228",
+  "eli_wlasciwe": "DU/1983/207",
+  "wybor": {
+   "przyrostek": "USTAWA-O-PODATKU-OD-SPADKOW-I-DAROWIZN"
+  },
+  "rozpoznanie": {
+   "jednostek": 27,
+   "kolizji": 27
+  }
+ },
+ {
+  "id": "imiennik:USTAWA-O-POMOCY-SPOLECZNEJ",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/1990/506",
+  "eli_wlasciwe": "DU/2004/593",
+  "wybor": {
+   "przyrostek": "USTAWA-O-POMOCY-SPOLECZNEJ"
+  },
+  "rozpoznanie": {
+   "jednostek": 189,
+   "kolizji": 189
+  }
+ },
+ {
+  "id": "imiennik:USTAWA-O-PRACOWNICZYCH-OGRODACH-DZIALKOWYCH",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "niska",
+  "eli_obecne": "DU/1949/117",
+  "eli_wlasciwe": "DU/1981/58",
+  "wybor": {
+   "przyrostek": "USTAWA-O-PRACOWNICZYCH-OGRODACH-DZIALKOWYCH"
+  },
+  "rozpoznanie": {
+   "jednostek": 37,
+   "kolizji": 37
+  }
+ },
+ {
+  "id": "imiennik:USTAWA-O-PRACOWNICZYCH-PROGRAMACH-EMERYTALNYCH",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/1997/932",
+  "eli_wlasciwe": "DU/2004/1207",
+  "wybor": {
+   "przyrostek": "USTAWA-O-PRACOWNICZYCH-PROGRAMACH-EMERYTALNYCH"
+  },
+  "rozpoznanie": {
+   "jednostek": 34,
+   "kolizji": 34
+  }
+ },
+ {
+  "id": "imiennik:USTAWA-O-PRZECIWDZIALANIU-NARKOMANII",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/1997/468",
+  "eli_wlasciwe": "DU/2005/1485",
+  "wybor": {
+   "przyrostek": "USTAWA-O-PRZECIWDZIALANIU-NARKOMANII"
+  },
+  "rozpoznanie": {
+   "jednostek": 70,
+   "kolizji": 70
+  }
+ },
+ {
+  "id": "imiennik:USTAWA-O-SCALANIU-I-WYMIANIE-GRUNTOW",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/1968/13",
+  "eli_wlasciwe": "DU/1982/80",
+  "wybor": {
+   "przyrostek": "USTAWA-O-SCALANIU-I-WYMIANIE-GRUNTOW"
+  },
+  "rozpoznanie": {
+   "jednostek": 39,
+   "kolizji": 39
+  }
+ },
+ {
+  "id": "imiennik:USTAWA-O-SLUZBIE-CYWILNEJ",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "średnia",
+  "eli_obecne": "DU/1996/402",
+  "eli_wlasciwe": "DU/2008/1505",
+  "wybor": {
+   "przyrostek": "USTAWA-O-SLUZBIE-CYWILNEJ"
+  },
+  "rozpoznanie": {
+   "jednostek": 235,
+   "kolizji": 235
+  }
+ },
+ {
+  "id": "imiennik:USTAWA-O-SPOLECZNEJ-INSPEKCJI-PRACY",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/1950/52",
+  "eli_wlasciwe": "DU/1983/163",
+  "wybor": {
+   "przyrostek": "USTAWA-O-SPOLECZNEJ-INSPEKCJI-PRACY"
+  },
+  "rozpoznanie": {
+   "jednostek": 27,
+   "kolizji": 27
+  }
+ },
+ {
+  "id": "imiennik:USTAWA-O-SWIADCZENIACH-PIENIEZNYCH-Z-UBEZPIECZENIA-SPOLECZNEGO-W-RAZIE-CHOROBY-I-MACIERZYNSTWA",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/1974/280",
+  "eli_wlasciwe": "DU/1999/636",
+  "wybor": {
+   "przyrostek": "USTAWA-O-SWIADCZENIACH-PIENIEZNYCH-Z-UBEZPIECZENIA-SPOLECZNEGO-W-RAZIE-CHOROBY-I-MACIERZYNSTWA"
+  },
+  "rozpoznanie": {
+   "jednostek": 49,
+   "kolizji": 49
+  }
+ },
+ {
+  "id": "imiennik:USTAWA-O-TRYBUNALE-STANU",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/1923/415",
+  "eli_wlasciwe": "DU/1982/84",
+  "wybor": {
+   "przyrostek": "USTAWA-O-TRYBUNALE-STANU"
+  },
+  "rozpoznanie": {
+   "jednostek": 51,
+   "kolizji": 51
+  }
+ },
+ {
+  "id": "imiennik:USTAWA-O-ZWALCZANIU-NIEUCZCIWEJ-KONKURENCJI",
+  "rodzina": "imiennik-znany",
+  "pewnosc": "średnia",
+  "eli_obecne": "DU/1926/559",
+  "eli_wlasciwe": "DU/1993/211",
+  "wybor": {
+   "przyrostek": "USTAWA-O-ZWALCZANIU-NIEUCZCIWEJ-KONKURENCJI"
+  },
+  "rozpoznanie": {
+   "jednostek": 58,
+   "kolizji": 58
+  }
+ },
+ {
+  "id": "UPDOP-41a-41e",
+  "rodzina": "ogon-innego-aktu",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/1992/86",
+  "eli_wlasciwe": "DU/1985/60",
+  "wybor": {
+   "numery": [
+    "41a",
+    "41b",
+    "41c",
+    "41d",
+    "41e"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 5,
+   "kolizji": 5
+  },
+  "qdrant_akt": [
+   "UPDOP",
+   "USTAWA-O-PODATKU-DOCHODOWYM-OD-OSOB-PRAWNYCH"
+  ]
+ },
+ {
+  "id": "PrPras-wstep-tj-2018",
+  "rodzina": "wstep-obwieszczenia-tj",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/1984/24",
+  "eli_wlasciwe": "DU/2002/1271",
+  "wybor": {
+   "numery": [
+    "97",
+    "100",
+    "101",
+    "102",
+    "103",
+    "104",
+    "105",
+    "106"
+   ],
+   "przyrostek": "DU/2018/1914"
+  },
+  "rozpoznanie": {
+   "jednostek": 8,
+   "kolizji": 8
+  }
+ },
+ {
+  "id": "cytat:DU/2025/1794>DU/2013/1650",
+  "rodzina": "cytat-nowelizacji",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2025/1794",
+  "eli_wlasciwe": "DU/2013/1650",
+  "wybor": {
+   "numery": [
+    "106",
+    "106a",
+    "106c",
+    "106d",
+    "106e",
+    "106f",
+    "106g",
+    "106h",
+    "106i",
+    "106l",
+    "203",
+    "203b",
+    "203c",
+    "203d",
+    "203e",
+    "203f",
+    "203g",
+    "203h",
+    "203i",
+    "219b",
+    "219c",
+    "219d",
+    "219e",
+    "219f",
+    "219g",
+    "219h",
+    "219i",
+    "222b",
+    "222c",
+    "222d",
+    "222e",
+    "222f",
+    "222g",
+    "225a",
+    "225b",
+    "225d",
+    "225e",
+    "225f",
+    "225g",
+    "225h",
+    "225i",
+    "281b",
+    "281c",
+    "58b"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 44,
+   "kolizji": 44
+  }
+ },
+ {
+  "id": "cytat:DU/2014/502>DU/2006/708",
+  "rodzina": "cytat-nowelizacji",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2014/502",
+  "eli_wlasciwe": "DU/2006/708",
+  "wybor": {
+   "numery": [
+    "102",
+    "102b",
+    "102c",
+    "102d",
+    "102e",
+    "102f",
+    "102g",
+    "102h",
+    "105c",
+    "105d",
+    "105e",
+    "105f",
+    "105g",
+    "105h",
+    "105i",
+    "108c",
+    "108d",
+    "108f",
+    "108g",
+    "108h",
+    "108i",
+    "125c",
+    "125d",
+    "125h",
+    "136c",
+    "136d",
+    "136e",
+    "136f",
+    "136g",
+    "136h",
+    "60d",
+    "60e",
+    "89b",
+    "96c",
+    "96d"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 35,
+   "kolizji": 35
+  }
+ },
+ {
+  "id": "cytat:DU/2025/1069>DU/2006/1119",
+  "rodzina": "cytat-nowelizacji",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2025/1069",
+  "eli_wlasciwe": "DU/2006/1119",
+  "wybor": {
+   "numery": [
+    "18za",
+    "18zb",
+    "18zc",
+    "18zd",
+    "18ze",
+    "18zf",
+    "18zg",
+    "18zh",
+    "18zi",
+    "18zj",
+    "18zk",
+    "18zl",
+    "18zm",
+    "18zn",
+    "18zo",
+    "18zp",
+    "18zq",
+    "18zr",
+    "18zs",
+    "18zt",
+    "18zu",
+    "18zv",
+    "18zw",
+    "18zx",
+    "18zy",
+    "18zz",
+    "18zza",
+    "18zzb",
+    "18zzc",
+    "3x"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 30,
+   "kolizji": 30
+  }
+ },
+ {
+  "id": "cytat:DU/2026/605>DU/1985/49",
+  "rodzina": "cytat-nowelizacji",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2026/605",
+  "eli_wlasciwe": "DU/1985/49",
+  "wybor": {
+   "numery": [
+    "37aa",
+    "37ab",
+    "37ac",
+    "37ad",
+    "37ae",
+    "37af",
+    "37ag",
+    "37ah",
+    "37aj",
+    "37ak",
+    "37al",
+    "37am",
+    "37an",
+    "37ao",
+    "37ap",
+    "37aq",
+    "37ar",
+    "37as",
+    "37at",
+    "37au",
+    "37av",
+    "37aw",
+    "37ax",
+    "37ay",
+    "37az",
+    "37aza",
+    "37azb"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 27,
+   "kolizji": 27
+  }
+ },
+ {
+  "id": "cytat:DU/2026/605>DU/2001/747",
+  "rodzina": "cytat-nowelizacji",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2026/605",
+  "eli_wlasciwe": "DU/2001/747",
+  "wybor": {
+   "numery": [
+    "13b",
+    "13c",
+    "13d",
+    "13e",
+    "13f",
+    "13g",
+    "1b",
+    "2b",
+    "4a",
+    "4b",
+    "4c",
+    "4d",
+    "4e",
+    "4f",
+    "4g",
+    "4h",
+    "4i",
+    "4j",
+    "4k",
+    "4l",
+    "4m",
+    "4n",
+    "4q",
+    "4r"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 24,
+   "kolizji": 24
+  }
+ },
+ {
+  "id": "cytat:DU/2025/1158>DU/2005/565",
+  "rodzina": "cytat-nowelizacji",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2025/1158",
+  "eli_wlasciwe": "DU/2005/565",
+  "wybor": {
+   "numery": [
+    "12ac",
+    "12ad",
+    "12ae",
+    "12k",
+    "12l",
+    "12m",
+    "12n",
+    "17b",
+    "17c",
+    "17d",
+    "17e",
+    "17f",
+    "17g",
+    "17h",
+    "17i",
+    "17j",
+    "17k",
+    "17l",
+    "17m",
+    "20gb",
+    "20gc",
+    "20gd"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 22,
+   "kolizji": 22
+  }
+ },
+ {
+  "id": "cytat:DU/2026/635>DU/2009/1240",
+  "rodzina": "cytat-nowelizacji",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2026/635",
+  "eli_wlasciwe": "DU/2009/1240",
+  "wybor": {
+   "numery": [
+    "286b",
+    "286c",
+    "286d",
+    "286e",
+    "286f",
+    "286g",
+    "286h",
+    "286i",
+    "286j",
+    "286k",
+    "286l",
+    "286m",
+    "286n",
+    "286o",
+    "286p",
+    "286q",
+    "286r",
+    "286s"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 18,
+   "kolizji": 18
+  }
+ },
+ {
+  "id": "cytat:DU/2021/2469>DU/2015/1916",
+  "rodzina": "cytat-nowelizacji",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2021/2469",
+  "eli_wlasciwe": "DU/2015/1916",
+  "wybor": {
+   "numery": [
+    "8a",
+    "8b",
+    "8c",
+    "8d",
+    "8e",
+    "8f",
+    "8g",
+    "8h",
+    "8i",
+    "8j",
+    "8k",
+    "8l",
+    "8m",
+    "8n",
+    "8o",
+    "8p",
+    "8q"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 17,
+   "kolizji": 17
+  }
+ },
+ {
+  "id": "cytat:DU/2026/203>DU/2003/1176",
+  "rodzina": "cytat-nowelizacji",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2026/203",
+  "eli_wlasciwe": "DU/2003/1176",
+  "wybor": {
+   "numery": [
+    "107",
+    "109b",
+    "110b",
+    "110c",
+    "110d",
+    "110e",
+    "110f",
+    "112b",
+    "112c",
+    "112d",
+    "112e",
+    "113b",
+    "113c",
+    "113d",
+    "113e",
+    "113f",
+    "113g"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 17,
+   "kolizji": 17
+  }
+ },
+ {
+  "id": "cytat:DU/2025/637>DU/2006/1410",
+  "rodzina": "cytat-nowelizacji",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2025/637",
+  "eli_wlasciwe": "DU/2006/1410",
+  "wybor": {
+   "numery": [
+    "16b",
+    "16c",
+    "16d",
+    "16e",
+    "16f",
+    "16g",
+    "16h",
+    "16i",
+    "16j",
+    "26e",
+    "38b",
+    "45c",
+    "45d"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 13,
+   "kolizji": 13
+  }
+ },
+ {
+  "id": "cytat:DU/2025/1171>DU/2015/1274",
+  "rodzina": "cytat-nowelizacji",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2025/1171",
+  "eli_wlasciwe": "DU/2015/1274",
+  "wybor": {
+   "numery": [
+    "48b",
+    "48c",
+    "48d",
+    "48e",
+    "48f",
+    "48g",
+    "48h",
+    "48i",
+    "48j",
+    "48k",
+    "48l",
+    "48m",
+    "48n"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 13,
+   "kolizji": 13
+  }
+ },
+ {
+  "id": "cytat:DU/2025/1792>DU/1995/439",
+  "rodzina": "cytat-nowelizacji",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2025/1792",
+  "eli_wlasciwe": "DU/1995/439",
+  "wybor": {
+   "numery": [
+    "40b",
+    "47b",
+    "47c",
+    "47d",
+    "47e",
+    "47f",
+    "47g",
+    "47h",
+    "47i",
+    "47j",
+    "47k",
+    "47l"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 12,
+   "kolizji": 12
+  }
+ },
+ {
+  "id": "cytat:DU/2026/26>DU/1998/887",
+  "rodzina": "cytat-nowelizacji",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2026/26",
+  "eli_wlasciwe": "DU/1998/887",
+  "wybor": {
+   "numery": [
+    "85a",
+    "85b",
+    "85c",
+    "85d",
+    "85e",
+    "85f",
+    "85g",
+    "85h",
+    "85i",
+    "85j"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 10,
+   "kolizji": 10
+  }
+ },
+ {
+  "id": "cytat:DU/2025/1535>DU/2015/478",
+  "rodzina": "cytat-nowelizacji",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2025/1535",
+  "eli_wlasciwe": "DU/2015/478",
+  "wybor": {
+   "numery": [
+    "160e",
+    "160f",
+    "160g",
+    "160h",
+    "160i",
+    "160j",
+    "160k",
+    "160l",
+    "160m",
+    "160n"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 10,
+   "kolizji": 10
+  }
+ },
+ {
+  "id": "cytat:DU/2025/1180>DU/2011/1203",
+  "rodzina": "cytat-nowelizacji",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2025/1180",
+  "eli_wlasciwe": "DU/2011/1203",
+  "wybor": {
+   "numery": [
+    "36a",
+    "36b",
+    "36c",
+    "36d",
+    "36e",
+    "36f",
+    "36g",
+    "36h",
+    "36j"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 9,
+   "kolizji": 9
+  }
+ },
+ {
+  "id": "cytat:DU/2025/759>DU/2019/1532",
+  "rodzina": "cytat-nowelizacji",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2025/759",
+  "eli_wlasciwe": "DU/2019/1532",
+  "wybor": {
+   "numery": [
+    "10b",
+    "31b",
+    "31c",
+    "31d",
+    "31e",
+    "31f",
+    "31g",
+    "31h"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 8,
+   "kolizji": 8
+  }
+ },
+ {
+  "id": "cytat:DU/2014/502>DU/2010/523",
+  "rodzina": "cytat-nowelizacji",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2014/502",
+  "eli_wlasciwe": "DU/2010/523",
+  "wybor": {
+   "numery": [
+    "196",
+    "198",
+    "205",
+    "60",
+    "60f",
+    "60g",
+    "60h",
+    "60i"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 8,
+   "kolizji": 8
+  }
+ },
+ {
+  "id": "cytat:DU/2025/1669>DU/2021/1177",
+  "rodzina": "cytat-nowelizacji",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2025/1669",
+  "eli_wlasciwe": "DU/2021/1177",
+  "wybor": {
+   "numery": [
+    "56a",
+    "56b",
+    "56c",
+    "56d",
+    "56e",
+    "56f",
+    "60b",
+    "60c"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 8,
+   "kolizji": 8
+  }
+ },
+ {
+  "id": "cytat:DU/2025/1863>DU/2009/1070",
+  "rodzina": "cytat-nowelizacji",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2025/1863",
+  "eli_wlasciwe": "DU/2009/1070",
+  "wybor": {
+   "numery": [
+    "54a",
+    "54b",
+    "54c",
+    "54d",
+    "54e",
+    "54f",
+    "54g",
+    "54h"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 8,
+   "kolizji": 8
+  }
+ },
+ {
+  "id": "cytat:DU/2014/502>DU/1990/462",
+  "rodzina": "cytat-nowelizacji",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2014/502",
+  "eli_wlasciwe": "DU/1990/462",
+  "wybor": {
+   "numery": [
+    "113a",
+    "125",
+    "125b",
+    "125e",
+    "125f",
+    "125g",
+    "125i"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 7,
+   "kolizji": 7
+  }
+ },
+ {
+  "id": "cytat:DU/2025/680>DU/2011/1385",
+  "rodzina": "cytat-nowelizacji",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2025/680",
+  "eli_wlasciwe": "DU/2011/1385",
+  "wybor": {
+   "numery": [
+    "24c",
+    "24d",
+    "24e",
+    "24f",
+    "24g",
+    "24h",
+    "24i"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 7,
+   "kolizji": 7
+  }
+ },
+ {
+  "id": "cytat:DU/2025/303>DU/2006/1199",
+  "rodzina": "cytat-nowelizacji",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2025/303",
+  "eli_wlasciwe": "DU/2006/1199",
+  "wybor": {
+   "numery": [
+    "21a",
+    "21b",
+    "21c",
+    "21d",
+    "28bcb",
+    "28bcc",
+    "28bcd"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 7,
+   "kolizji": 7
+  }
+ },
+ {
+  "id": "cytat:DU/2014/502>DU/1990/179",
+  "rodzina": "cytat-nowelizacji",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2014/502",
+  "eli_wlasciwe": "DU/1990/179",
+  "wybor": {
+   "numery": [
+    "110b",
+    "121b",
+    "121c",
+    "121e",
+    "121f",
+    "121h",
+    "121i"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 7,
+   "kolizji": 7
+  }
+ },
+ {
+  "id": "cytat:DU/2026/607>DU/2006/1199",
+  "rodzina": "cytat-nowelizacji",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2026/607",
+  "eli_wlasciwe": "DU/2006/1199",
+  "wybor": {
+   "numery": [
+    "28ya",
+    "28yb",
+    "28yc",
+    "28yd",
+    "28ye",
+    "28yf",
+    "30e"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 7,
+   "kolizji": 7
+  }
+ },
+ {
+  "id": "cytat:DU/2014/502>DU/2006/710",
+  "rodzina": "cytat-nowelizacji",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2014/502",
+  "eli_wlasciwe": "DU/2006/710",
+  "wybor": {
+   "numery": [
+    "44a",
+    "96",
+    "96b",
+    "96e",
+    "96f",
+    "96g",
+    "96h"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 7,
+   "kolizji": 7
+  }
+ },
+ {
+  "id": "cytat:DU/2025/854>DU/2023/1106",
+  "rodzina": "cytat-nowelizacji",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2025/854",
+  "eli_wlasciwe": "DU/2023/1106",
+  "wybor": {
+   "numery": [
+    "15a",
+    "15b",
+    "15c",
+    "17a",
+    "17b",
+    "5b"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 6,
+   "kolizji": 6
+  }
+ },
+ {
+  "id": "cytat:DU/2026/607>DU/2002/1112",
+  "rodzina": "cytat-nowelizacji",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2026/607",
+  "eli_wlasciwe": "DU/2002/1112",
+  "wybor": {
+   "numery": [
+    "66d",
+    "66e",
+    "66f",
+    "66g",
+    "66h",
+    "66i"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 6,
+   "kolizji": 6
+  }
+ },
+ {
+  "id": "cytat:DU/2026/26>DU/1999/636",
+  "rodzina": "cytat-nowelizacji",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2026/26",
+  "eli_wlasciwe": "DU/1999/636",
+  "wybor": {
+   "numery": [
+    "68b",
+    "68c",
+    "68d",
+    "68e",
+    "68f",
+    "68g"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 6,
+   "kolizji": 6
+  }
+ },
+ {
+  "id": "cytat:DU/2025/393>DU/2011/789",
+  "rodzina": "cytat-nowelizacji",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2025/393",
+  "eli_wlasciwe": "DU/2011/789",
+  "wybor": {
+   "numery": [
+    "53i",
+    "53j",
+    "53k",
+    "53l",
+    "53m",
+    "53n"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 6,
+   "kolizji": 6
+  }
+ },
+ {
+  "id": "cytat:DU/2014/502>DU/2003/1750",
+  "rodzina": "cytat-nowelizacji",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2014/502",
+  "eli_wlasciwe": "DU/2003/1750",
+  "wybor": {
+   "numery": [
+    "132",
+    "60b",
+    "60c",
+    "89a",
+    "89c"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 5,
+   "kolizji": 5
+  }
+ },
+ {
+  "id": "cytat:DU/2025/1366>DU/1990/462",
+  "rodzina": "cytat-nowelizacji",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2025/1366",
+  "eli_wlasciwe": "DU/1990/462",
+  "wybor": {
+   "numery": [
+    "106",
+    "92b",
+    "94",
+    "98b",
+    "98c"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 5,
+   "kolizji": 5
+  }
+ },
+ {
+  "id": "cytat:DU/2023/1196>DU/2017/938",
+  "rodzina": "cytat-nowelizacji",
+  "pewnosc": "średnia",
+  "eli_obecne": "DU/2023/1196",
+  "eli_wlasciwe": "DU/2017/938",
+  "wybor": {
+   "numery": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 5,
+   "kolizji": 5
+  }
+ },
+ {
+  "id": "cytat:DU/2025/794>DU/2019/2019",
+  "rodzina": "cytat-nowelizacji",
+  "pewnosc": "wysoka",
+  "eli_obecne": "DU/2025/794",
+  "eli_wlasciwe": "DU/2019/2019",
+  "wybor": {
+   "numery": [
+    "617a",
+    "617b",
+    "617c",
+    "617d",
+    "617e"
+   ]
+  },
+  "rozpoznanie": {
+   "jednostek": 5,
+   "kolizji": 5
+  }
+ }
+]
