@@ -134,3 +134,15 @@ dokumencie; commit wszystkiego razem.
   - Akty lokalne: 162 tys. PDF (roczniki 2023/24–2026); komplet (~1–1,3 mln, 2–3 TB) wymaga dysku.
   - Słownik gałęzi prawa (N5, 116 tys. orzeczeń bez gałęzi).
   - `hunspell` i `pdftotext` użyte przez agentów — do dopisania w `/context/rejestr`.
+
+## WARSTWA WEKTOROWA WYKONANA (15.09 ~02:10) — decyzja 39
+- **217 397 punktów BGE-M3** policzonych na 6 podach RunPod **L40S**: 3 126 wektorów/s, ~30 s na pod.
+  Pody skasowane po pobraniu wyników; koszt rzędu 0,2 USD.
+- **Qdrant:** `lex_przepisy` 62 358 (green), `lex_akty` 155 039 (green).
+- Etykiety wg decyzji 28/37/38; złapane i naprawione przed liczeniem: zdublowany skrót aktu oraz
+  **kolizja klucza DU/rok/pozycja** (Kodeks cywilny rozwiązywał się na uchwałę o zwołaniu sesji Sejmu).
+- Skrypty: `buduj_etykiety.py`, `zasil_qdrant.py`, `szukaj.py`, `kontrola_wektorow.py`. Commit `0e0875c`.
+- **Czego wciąż nie ma:** warstwy zapytań (RRF, tor dosłowny i pełnotekstowy), PostgreSQL, numeru
+  DanacoLex, repozytorium przeglądalnego — to rozdz. 3–11 i 13–14 planu.
+- Nauka z tej rundy: pojedynczy strumień do HuggingFace jest dławiony (760–1 400 B/s), równoległy
+  (`hf download` + `hf_transfer`) działa normalnie — pomiar `curl`em wysłał mnie na godzinę w las.
