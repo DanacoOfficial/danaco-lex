@@ -89,22 +89,23 @@ def main() -> int:
         bez_aktu = k.fetchone()[0]
         # nowy tekst wchodzi, gdy aktu jeszcze nie ma w tej postaci
         k.execute("""
-            INSERT INTO akty.akt_tekst (akt_id, postac, tekst, znakow, zrodlo_plik,
+            -- `znakow` jest kolumną generowaną — nie podajemy jej.
+            -- Klucz główny `akt_tekst` to sam `akt_id`: jeden akt ma jeden
+            -- tekst, więc wstawiamy tylko tam, gdzie nie ma żadnego.
+            INSERT INTO akty.akt_tekst (akt_id, postac, tekst, zrodlo_plik,
                                         odpowiada_stanowi_biezacemu, powod_oceny)
-            SELECT a.id, w.postac, w.tekst, w.znakow, w.plik, false, 'n9-odzysk-tekstu'
+            SELECT a.id, w.postac, w.tekst, w.plik, false, 'n9-odzysk-tekstu'
               FROM n9_wsad w JOIN akty.akt a ON a.eli = w.eli
-             WHERE NOT EXISTS (SELECT 1 FROM akty.akt_tekst t
-                                WHERE t.akt_id = a.id AND t.postac = w.postac)
+             WHERE NOT EXISTS (SELECT 1 FROM akty.akt_tekst t WHERE t.akt_id = a.id)
         """)
         wstawionych = k.rowcount
         # istniejący wiersz zastępujemy tylko tekstem dłuższym
         k.execute("""
             UPDATE akty.akt_tekst t
-               SET tekst = w.tekst, znakow = w.znakow, zrodlo_plik = w.plik,
+               SET tekst = w.tekst, postac = w.postac, zrodlo_plik = w.plik,
                    powod_oceny = 'n9-odzysk-tekstu'
               FROM n9_wsad w JOIN akty.akt a ON a.eli = w.eli
-             WHERE t.akt_id = a.id AND t.postac = w.postac
-               AND w.znakow > coalesce(t.znakow, 0)
+             WHERE t.akt_id = a.id AND w.znakow > coalesce(t.znakow, 0)
         """)
         podmienionych = k.rowcount
     polacz.commit()

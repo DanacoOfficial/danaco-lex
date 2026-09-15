@@ -77,10 +77,35 @@ Zasilenie Qdranta: `zasil_qdrant.py --v2`.
 
 ### 5. GIN, naprawy N5/N6/N8/N9/S4/S5, rozdz. 15
 
-**GIN.** Kolumny `tsv` w bazie nie było w ogóle. Zamiast dokładać ją jako GENERATED STORED
-(przepisanie całej tabeli jednym wątkiem i podwojenie miejsca) indeksy powstają **po wyrażeniu**
+**GIN.** Kolumny `tsv` w bazie nie było w ogóle. Indeksy powstają **po wyrażeniu**
 `to_tsvector('polski', …)` — tabeli nie ruszają, budują się równolegle i same się utrzymują.
-Warunek: usługa zapytań musi składać to samo wyrażenie.
+Warunek: usługa zapytań musi składać to samo wyrażenie co do znaku.
+
+| indeks | tabela | czas budowy |
+|---|---|---:|
+| `teza_tsv` | `pismiennictwo.teza` | 2:12 |
+| `brzmienie_tsv` | `akty.brzmienie` | 5:07 |
+| `autoteza_tsv` | `pismiennictwo.autoteza` | 0:13 |
+| `komentarz_tsv` | `pismiennictwo.komentarz` | 1:02 |
+| `linia_tsv` | `pismiennictwo.linia` | 0:09 |
+| `akt_tekst_tsv` | `akty.akt_tekst` | odrzucony przy pierwszym podejściu |
+
+`akt_tekst_tsv` przerwał się na dokumencie 1 285 656 B: `tsvector` nie przyjmuje dłuższego
+niż 1 048 575 B. Indeks obejmuje pierwszy milion znaków aktu — dalej są już tylko końce
+załączników.
+
+**Ranking wymagał jednak kolumny.** Indeks wyrażeniowy odpowiada na „czy pasuje”, ale
+`ts_rank_cd` musi dostać tsvector, więc przy samym wyrażeniu PostgreSQL rozbiera tekst drugi
+raz, w czasie zapytania: pomiar dał **7,3 s** na 2 000 brzmień. Dlatego dwie tabele, po których
+wyniki się porządkuje — `akty.brzmienie` (922 MB tekstu) i `pismiennictwo.teza` (1,98 GB) —
+dostały kolumnę `tsv` GENERATED STORED i indeks nad kolumną (`baza/indeksy/11-gin-kolumny.sql`).
+Przepisanie tabeli kosztuje jedno wyłączne zajęcie tabeli na kilkanaście minut; pełne teksty
+aktów i tytuły zostają przy indeksie wyrażeniowym, bo po nich się nie porządkuje.
+
+**Tor pełnotekstowy usługi był martwy.** `TorPelnotekstowy._szukaj_pg` pytał o kolumnę
+`akty.jednostka.szukajka`, której w bazie nie ma — każde zapytanie opisowe odpadało
+z `pominieto: pełnotekstowy niedostępny` i wynik składał sam tor wektorowy. Tor przepisany
+na brzmienia (ranking po kolumnie `tsv`) i tytuły jednostek (indeks wyrażeniowy).
 
 **N5 — gałęzie prawa.** Wczytane `orzeczenia-galezie-v3.jsonl`: **321 211 przypisań**,
 pokrycie gałęzią **97,89 %** (bez gałęzi zostaje 60 571 — nierozpoznane kody izb SN i SOKiK

@@ -38,8 +38,11 @@ CREATE INDEX IF NOT EXISTS linia_tsv
   USING gin (to_tsvector('polski', tytul || ' ' || coalesce(zagadnienie,'')));
 
 -- 6. Pełne teksty aktów — 90 278 aktów, 1 259 MB.
+-- `tsvector` nie przyjmuje dokumentu dłuższego niż 1 048 575 bajtów, a kilka
+-- kodeksów je przekracza (najdłuższy 1 285 656 B). Indeksujemy pierwszy milion
+-- znaków: dalej w akcie jest już tylko koniec załączników.
 CREATE INDEX IF NOT EXISTS akt_tekst_tsv
-  ON akty.akt_tekst USING gin (to_tsvector('polski', tekst));
+  ON akty.akt_tekst USING gin (to_tsvector('polski', left(tekst, 1000000)));
 
 -- 7. Tytuły aktów — krótkie, ale to po nich prawnik trafia w akt.
 CREATE INDEX IF NOT EXISTS akt_tytul_tsv

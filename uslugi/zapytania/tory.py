@@ -296,16 +296,48 @@ class TorPelnotekstowy:
         return self._szukaj_pliki(zapytanie, ile)
 
     def _szukaj_pg(self, zapytanie: str, ile: int) -> list[Trafienie]:
+        """Brzmienia przepisów i tytuły jednostek — GIN z rozdz. 11.
+
+        Ranking idzie po kolumnie `akty.brzmienie.tsv` (GENERATED STORED).
+        Przy indeksie po samym wyrażeniu `ts_rank_cd` rozbierałby tekst drugi
+        raz, w czasie zapytania: pomiar dał 7,3 s na 2 000 brzmień. Kolumna
+        kosztuje jedno przepisanie tabeli i tyle — uzasadnienie w
+        `baza/indeksy/11-gin-kolumny.sql`.
+
+        Tytuł jednostki dokłada trafienia dla nazw instytucji prawnych, których
+        w brzmieniu nie ma dosłownie; indeks nad nim jest wyrażeniowy, bo po
+        tytule się nie porządkuje.
+        """
         pg = wspolne.postgres()
         w = wspolne.schemat
         wiersze = pg.pytaj(
-            f"""SELECT j.id, j.nr, j.numer_kanon, j.tytul, a.eli, a.skrot,
-                       ts_rank_cd(j.szukajka, plainto_tsquery('polski', %(q)s)) AS miara
-                FROM {w('akty')}.jednostka j
-                JOIN {w('akty')}.akt a ON a.id = j.akt_id
-                WHERE j.szukajka @@ plainto_tsquery('polski', %(q)s)
-                ORDER BY miara DESC
-                LIMIT %(ile)s""",
+            f"""WITH zap AS (SELECT plainto_tsquery('polski', %(q)s) AS q),
+                 z_brzmienia AS (
+                   SELECT b.jednostka_id, max(ts_rank_cd(b.tsv, zap.q)) AS miara
+                     FROM {w('akty')}.brzmienie b CROSS JOIN zap
+                    WHERE b.tsv @@ zap.q
+                    GROUP BY b.jednostka_id
+                 ),
+                 z_tytulu AS (
+                   SELECT j.id AS jednostka_id,
+                          ts_rank_cd(to_tsvector('polski', coalesce(j.tytul,'')),
+                                     zap.q) AS miara
+                     FROM {w('akty')}.jednostka j CROSS JOIN zap
+                    WHERE to_tsvector('polski', coalesce(j.tytul,'')) @@ zap.q
+                 ),
+                 razem AS (
+                   SELECT jednostka_id, max(miara) AS miara
+                     FROM (SELECT * FROM z_brzmienia
+                           UNION ALL SELECT * FROM z_tytulu) x
+                    GROUP BY jednostka_id
+                 )
+                 SELECT j.id, j.nr, j.numer_kanon, j.tytul, a.eli, a.skrot,
+                        r.miara
+                   FROM razem r
+                   JOIN {w('akty')}.jednostka j ON j.id = r.jednostka_id
+                   JOIN {w('akty')}.akt a ON a.id = j.akt_id
+                  ORDER BY r.miara DESC, j.id
+                  LIMIT %(ile)s""",
             {"q": zapytanie, "ile": ile},
         )
         return [
