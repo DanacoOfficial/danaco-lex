@@ -1,0 +1,56 @@
+{
+ "D-bliskie": {
+  "pełnotekst plainto (bag)": {
+   "@1": 0.107,
+   "@5": 0.174
+  },
+  "pełnotekst phraseto (fraza)": {
+   "@1": 0.007,
+   "@5": 0.02
+  },
+  "wektor bez cudzysłowu": {
+   "@1": 0.497,
+   "@5": 0.705
+  },
+  "wektor w cudzysłowie": {
+   "@1": 0.463,
+   "@5": 0.678
+  }
+ },
+ "D-opisowe": {
+  "pełnotekst plainto (bag)": {
+   "@1": 0.0,
+   "@5": 0.007
+  },
+  "pełnotekst phraseto (fraza)": {
+   "@1": 0.0,
+   "@5": 0.0
+  },
+  "wektor bez cudzysłowu": {
+   "@1": 0.268,
+   "@5": 0.403
+  },
+  "wektor w cudzysłowie": {
+   "@1": 0.242,
+   "@5": 0.43
+  }
+ },
+ "C": {
+  "pełnotekst plainto (bag)": {
+   "@1": 0.663,
+   "@5": 0.89
+  },
+  "pełnotekst phraseto (fraza)": {
+   "@1": 0.71,
+   "@5": 0.9
+  },
+  "wektor bez cudzysłowu": {
+   "@1": 0.65,
+   "@5": 0.807
+  },
+  "wektor w cudzysłowie": {
+   "@1": 0.643,
+   "@5": 0.82
+  }
+ }
+}
