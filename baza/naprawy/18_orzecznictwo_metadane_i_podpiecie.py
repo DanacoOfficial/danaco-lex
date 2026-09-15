@@ -51,7 +51,7 @@ from pathlib import Path
 import psycopg
 
 REPO = Path(__file__).resolve().parents[2]
-ROBOCZE = REPO / "bazy" / "robocze"
+ROBOCZE = REPO / "baza" / "dane-posrednie"
 DZIENNIKI = REPO / "dzienniki"
 POSTEP = ROBOCZE / "POSTEP-18.json"
 DSN_DOMYSLNY = "host=127.0.0.1 dbname=lex user=lex_budowa"

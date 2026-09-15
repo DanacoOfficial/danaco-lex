@@ -483,7 +483,7 @@ def main() -> int:
 
     if not (500 <= a.probka <= 2000):
         sys.exit("suchy bieg: --probka w zakresie 500–2000")
-    robocze = Path(a.robocze) if a.robocze else (KORZEN / "bazy" / "robocze" / "wektory-orzeczenia-proba")
+    robocze = Path(a.robocze) if a.robocze else (KORZEN / "baza" / "dane-posrednie" / "wektory-orzeczenia-proba")
     wynik = suchy_bieg(a.probka, a.watki, robocze)
     print(json.dumps(wynik, ensure_ascii=False, indent=1))
     return 0

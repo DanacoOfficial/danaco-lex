@@ -38,9 +38,9 @@ except ImportError:  # pragma: no cover — baza bywa nieosiągalna
 ZRODLA = KORZEN / "zrodla"
 W = ZRODLA / "wyciag" / "wektory"
 ARTYKULY = str(ZRODLA / "wyciag" / "artykuly" / "artykuly.000[1-5].jsonl.zst")
-ROBOCZE = KORZEN / "bazy" / "robocze" / "skroty-v3"
+ROBOCZE = KORZEN / "baza" / "dane-posrednie" / "skroty-v3"
 DZIENNIKI = KORZEN / "dzienniki"
-METRYKA = KORZEN / "bazy" / "robocze" / "METRYKA-skroty-v3.json"
+METRYKA = KORZEN / "baza" / "dane-posrednie" / "METRYKA-skroty-v3.json"
 POPRAWKA = r3.POPRAWKA
 DECYZJE = ROBOCZE / "decyzje-skrotow.jsonl"
 JEDNOSTKI = ROBOCZE / "jednostki-per-skrot.json"

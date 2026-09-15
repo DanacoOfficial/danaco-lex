@@ -29,7 +29,7 @@ from pathlib import Path
 KORZEN = Path(__file__).resolve().parents[2]
 ZRODLA = KORZEN / "zrodla"
 DZIENNIKI = KORZEN / "dzienniki"
-ROBOCZE = KORZEN / "bazy" / "robocze" / "akty"
+ROBOCZE = KORZEN / "baza" / "dane-posrednie" / "akty"
 
 ETAP = "akty"
 

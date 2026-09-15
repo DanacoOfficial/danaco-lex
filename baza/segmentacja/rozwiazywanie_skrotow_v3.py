@@ -67,7 +67,7 @@ AKTY_ZRODLO = AKTY / "akty_zrodlo.0001.jsonl.zst"
 AKTY_ALIASY = AKTY / "akty_aliasy.0001.jsonl.zst"
 AKTY_WERSJE = AKTY / "akty_wersje.0001.jsonl.zst"
 SKROT_ELI = ZRODLA / "wyciag" / "wektory" / "skrot-eli.json"
-POPRAWKA = KORZEN / "bazy" / "robocze" / "skroty-v3" / "poprawka-skrotow.jsonl"
+POPRAWKA = KORZEN / "baza" / "dane-posrednie" / "skroty-v3" / "poprawka-skrotow.jsonl"
 
 NORM = {"Ustawa", "Rozporządzenie", "Dekret", "Kodeks"}
 

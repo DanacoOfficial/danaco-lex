@@ -43,7 +43,7 @@ AKTY_ZRODLO = ZRODLA / "01-akty-prawne" / "wykaz" / "akty" / "akty_zrodlo.0001.j
 AKTY_ALIASY = ZRODLA / "01-akty-prawne" / "wykaz" / "akty" / "akty_aliasy.0001.jsonl.zst"
 # Warstwa poprawki imienników (reguła v3: pokrycie zbioru numerów jednostek,
 # czas, pierwszeństwo aktu nieuchylonego) — `baza/segmentacja/rozwiazywanie_skrotow_v3.py`.
-POPRAWKA_SKROTOW = KORZEN / "bazy" / "robocze" / "skroty-v3" / "poprawka-skrotow.jsonl"
+POPRAWKA_SKROTOW = KORZEN / "baza" / "dane-posrednie" / "skroty-v3" / "poprawka-skrotow.jsonl"
 ARTYKULY = str(ZRODLA / "wyciag" / "artykuly" / "artykuly.000[1-5].jsonl.zst")
 
 NORM = {"Ustawa", "Rozporządzenie", "Dekret", "Kodeks"}

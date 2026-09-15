@@ -16,7 +16,7 @@ from pathlib import Path
 KORZEN = Path(__file__).resolve().parents[2]
 ZRODLA = KORZEN / "zrodla"
 WYCIAG = ZRODLA / "wyciag"
-ROBOCZE = KORZEN / "bazy" / "robocze"
+ROBOCZE = KORZEN / "baza" / "dane-posrednie"
 DZIENNIKI = KORZEN / "dzienniki"
 
 ROBOCZE.mkdir(parents=True, exist_ok=True)

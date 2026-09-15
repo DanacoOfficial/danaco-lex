@@ -29,7 +29,7 @@ Wyjście:
 
   * `dokumentacja/WALIDACJA-BAZY.md` — tabela kontrola / oczekiwane / zmierzone / werdykt
   * `baza/walidacja/wynik.json`
-  * `bazy/WALIDACJA-<data>.json` — postać wymagana planem 15
+  * `baza/walidacja/WALIDACJA-<data>.json` — postać wymagana planem 15
   * wiersz w `wspolne.dziennik_biegow` (etap `walidacja-budowy`)
 
 Uruchomienie:
@@ -54,12 +54,12 @@ from pathlib import Path
 KORZEN = Path(__file__).resolve().parents[1]
 MANIFEST = KORZEN / "zrodla" / "wyciag" / "MANIFEST-BAZY.json"
 MAPA_ID = KORZEN / "zrodla" / "03-orzecznictwo" / "mapa-id-danaco.tsv"
-METRYKA_GRAF = KORZEN / "bazy" / "robocze" / "METRYKA-graf.json"
+METRYKA_GRAF = KORZEN / "baza" / "dane-posrednie" / "METRYKA-graf.json"
 METRYKA_POWIAZANIA = KORZEN / "dzienniki" / "rozdz8-powiazania.json"
 METRYKA_KLAUZUL = KORZEN / "zrodla" / "90-poza-baza" / "klauzule" / "METRYKA-klauzula_orzeczenia-v2.json"
 WYNIK_JSON = KORZEN / "baza" / "walidacja" / "wynik.json"
 WYNIK_MD = KORZEN / "dokumentacja" / "WALIDACJA-BAZY.md"
-WYNIK_PLANU = KORZEN / "bazy" / f"WALIDACJA-{date.today():%Y%m%d}.json"
+WYNIK_PLANU = KORZEN / "baza" / "walidacja" / f"WALIDACJA-{date.today():%Y%m%d}.json"
 
 ETAP = "walidacja-budowy"
 DSN = (
@@ -1233,7 +1233,7 @@ def zapisz_md(raport: Raport, wynik: dict) -> None:
     linie.append("---")
     linie.append("")
     linie.append("Pełne liczby maszynowo: `baza/walidacja/wynik.json` "
-                 f"i `bazy/{WYNIK_PLANU.name}`. Powtórzenie biegu:")
+                 f"i `baza/walidacja/{WYNIK_PLANU.name}`. Powtórzenie biegu:")
     linie.append("")
     linie.append("```bash")
     linie.append("P=/danaco/programy/srodowiska/lex/bin/python3")

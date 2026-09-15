@@ -43,7 +43,7 @@ import normy_tez as N  # noqa: E402
 
 ZIARNO = 20260915
 PROBKA_R2 = KORZEN / "kontrola" / "orzeczenia-po-normie" / "etap1" / "probka-3000-R2.json"
-CACHE_PORTAL = KORZEN / "bazy" / "robocze" / "normy-tez" / "portal-legalbasis.jsonl"
+CACHE_PORTAL = KORZEN / "baza" / "dane-posrednie" / "normy-tez" / "portal-legalbasis.jsonl"
 
 # Bramka z zadania i baza c19e2f7 (zmierzona starym parserem na tej próbie ziarnowej).
 BRAMKA = {"autoteza-gpu": 93.5, "portal-legalBases": 90.8}

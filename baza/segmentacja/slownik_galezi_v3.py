@@ -27,7 +27,7 @@ Wyjscie (NOWE pliki, nic nie nadpisuja cudzej pracy):
   zrodla/03-orzecznictwo/pomocnicze/slownik-galezi-v3.json      — mapy + metryki + kontrola
   zrodla/03-orzecznictwo/pomocnicze/orzeczenia-galezie-v3.jsonl — wiersz na KAZDY rekord z luki
                                                                   (przypisany albo z powodem braku)
-Tylko czyta v4. Nie dotyka baza/, bazy/, uslugi/.
+Tylko czyta v4. Nie dotyka baza/, uslugi/.
 """
 import os
 import re
