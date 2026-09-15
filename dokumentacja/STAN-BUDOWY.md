@@ -39,3 +39,20 @@ Każdy agent dopisuje **tylko swoją sekcję**. Kolejność wymuszona kluczami o
 - Nic na dysk systemowy (decyzja 18). Nic nie kasować w `zrodla/`.
 - **Tezy wczytywać tylko raz** (Operator, 15.09): 33 840 tez odrzuconych bramką jest już **wewnątrz** `tezy-zebrane.jsonl` (flaga `bramka-cytatu:nie-przeszla`, pewność `niska`) — `naprawa/tezy-odrzucone.jsonl` to proweniencja, **nie wczytywać** (plan 7.1 wymaga korekty).
 - Komentarze: rozdz. 9 ładuje **oba** pliki jednostek (8 049), nie tylko `komentarze.0001` (3 378).
+
+## Numer DanacoLex — liczony bez bazy (dla agenta rozdz. 10–11)
+
+Plan w 10.2 wymaga **kolejności powtarzalnej** (akty po `eli`, jednostki po `(eli, pozycja)`,
+tezy po numerze orzeczenia, linie po `id`, komentarze po `(jednostka, publikacja)`), więc numery
+wychodzą identyczne niezależnie od tego, czy nadaje je sekwencja bazy, czy skrypt. Etap 10 **nie
+musi czekać** na PostgreSQL.
+
+- Skrypt: `katalogowanie/rejestr_danacolex.py`
+- Wynik: `zrodla/wyciag/indeks-danacolex.tsv` — kolumny `nr, rodzaj, schemat, tabela, klucz, adres_trwaly`,
+  gotowe do `COPY … FROM` do `wspolne.indeks`.
+- Metryka: `zrodla/wyciag/METRYKA-indeks-danacolex.json`
+- Orzeczenia zachowują `danaco_id` z wykazu v4; pozostałe byty od **170 512 181** wzwyż.
+- Autotezy wstrzymane (`do_ponownej_ekstrakcji: true`, 446) numeru **nie dostają** — decyzja 35.
+
+Agencie rozdz. 10–11: **zaimportuj ten plik zamiast liczyć numery od nowa**; sekwencję
+`danacolex_nr_seq` ustaw na `ostatni_nadany + 1` z metryki.

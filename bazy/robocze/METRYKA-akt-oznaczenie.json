@@ -1,0 +1,191 @@
+{
+ "wygenerowano": "2026-09-15T02:11:49",
+ "rozdzial": "8.2",
+ "aktow_w_rejestrze": 155039,
+ "oznaczen_jednoznacznych": 410236,
+ "wg_rodzaju": {
+  "tytul-wersalikami": 142957,
+  "adres-rejestru": 155039,
+  "skrot": 287,
+  "adres-isap": 111953
+ },
+ "oznaczen_wieloznacznych_odrzuconych": 2647,
+ "przyklady_wieloznacznych": [
+  {
+   "oznaczenie": "ROZPORZADZENIE-RADY-MINISTROW-W-PRZEDMIOCIE-PRZEDLUZENIA-TERMINOW-WEKSLOWYCH-W-OKREGU-SADU-APELACYJNEGO-LUBELSKIEGO",
+   "rodzaj": "tytul-wersalikami",
+   "akty": [
+    "DU/1919/327",
+    "DU/1919/522",
+    "DU/1920/321"
+   ]
+  },
+  {
+   "oznaczenie": "ROZPORZADZENIE-RADY-MINISTROW-W-PRZEDMIOCIE-PRZEDLUZENIA-TERMINOW-WEKSLOWYCH-W-OKREGU-SADU-APELACYJNEGO-WARSZAWSKIEGO",
+   "rodzaj": "tytul-wersalikami",
+   "akty": [
+    "DU/1919/328",
+    "DU/1919/523",
+    "DU/1920/322"
+   ]
+  },
+  {
+   "oznaczenie": "ROZPORZADZENIE-RADY-MINISTROW-W-PRZEDMIOCIE-UPOWAZNIENIA-MINISTRA-SPRAW-WEWNETRZNYCH-DO-WYDAWANIA-NA-CALYM-OBSZARZE-B-ZABORU-ROSYJSKIEGO-ZARZADZEN-WYJATKOWYCH",
+   "rodzaj": "tytul-wersalikami",
+   "akty": [
+    "DU/1919/367",
+    "DU/1919/462",
+    "DU/1920/208",
+    "DU/1920/54"
+   ]
+  },
+  {
+   "oznaczenie": "ROZPORZADZENIE-KIEROWNIKA-MINISTERSTWA-KOLEI-ZELAZNYCH-O-ZMIANIE-POSTANOWIENIA-81-REGULAMINU-RUCHU-NA-KOLEJACH-POLSKICH-B-ZABORU-AUSTRJACKIEGO",
+   "rodzaj": "tytul-wersalikami",
+   "akty": [
+    "DU/1919/437",
+    "DU/1919/445",
+    "DU/1919/466"
+   ]
+  },
+  {
+   "oznaczenie": "ROZPORZADZENIE-MINISTRA-SPRAW-WEWNETRZNYCH-DOTYCZACE-OGRANICZENIA-ZUZYCIA-PRADU-ELEKTRYCZNEGO",
+   "rodzaj": "tytul-wersalikami",
+   "akty": [
+    "DU/1919/503",
+    "DU/1920/655"
+   ]
+  },
+  {
+   "oznaczenie": "ROZPORZADZENIE-MINISTRA-SKARBU-W-PRZEDMIOCIE-PRZEDLUZENIA-TERMINU-OBOWIAZKOWEJ-DOSTAWY-MONET-ZLOTYCH-I-SREBRNYCH-ORAZ-ZLOTA-I-SREBRA-W-STANIE-NIEPRZEROBIONYM-NA-ZASADZIE-USTAWY-Z-DNIA-7-LISTOPADA-1919-R",
+   "rodzaj": "tytul-wersalikami",
+   "akty": [
+    "DU/1919/509",
+    "DU/1920/12"
+   ]
+  },
+  {
+   "oznaczenie": "ROZPORZADZENIE-MINISTRA-SPRAW-WEWNETRZNYCH-W-PRZEDMIOCIE-ZAPEWNIENIA-BEZPIECZENSTWA-PANSTWA-I-UTRZYMANIA-PORZADKU-PUBLICZNEGO-W-CZASIE-WOJNY",
+   "rodzaj": "tytul-wersalikami",
+   "akty": [
+    "DU/1920/121",
+    "DU/1920/124",
+    "DU/1920/141",
+    "DU/1920/64"
+   ]
+  },
+  {
+   "oznaczenie": "ROZPORZADZENIE-MINISTRA-POCZT-I-TELEGRAFOW-W-SPRAWIE-PODWYZSZENIA-OPLAT-POCZTOWYCH-TELEGRAFICZNYCH-I-TELEFONICZNYCH",
+   "rodzaj": "tytul-wersalikami",
+   "akty": [
+    "DU/1920/173",
+    "DU/1920/459"
+   ]
+  },
+  {
+   "oznaczenie": "ROZPORZADZENIE-PREZESA-GLOWNEGO-URZEDU-LIKWIDACYJNEGO-W-POROZUMIENIU-Z-MINISTRAMI-SKARBU-PRZEMYSLU-I-HANDLU-ROLNICTWA-I-DOBR-PANSTWOWYCH-ORAZ-ROBOT-PUBLICZNYCH-W-PRZEDMIOCIE-KOMISJI-SZACUNKOWEJ-GLOWNEJ-W-WARSZAWIE-I-KOMISJI-SZACUNKOWYCH-MIEJSCOWYCH-NA-TERENIE-B-ZABORU-ROSYJSKIEGO",
+   "rodzaj": "tytul-wersalikami",
+   "akty": [
+    "DU/1920/188",
+    "DU/1920/294"
+   ]
+  },
+  {
+   "oznaczenie": "ROZPORZADZENIE-MINISTRA-APROWIZACJI-W-PRZEDMIOCIE-STATYSTYKI-PRODUKCJI-I-SPOZYCIA-ZIEMIOPLODOW-W-GOSPODARSTWACH-ROLNYCH",
+   "rodzaj": "tytul-wersalikami",
+   "akty": [
+    "DU/1920/195",
+    "DU/1920/376"
+   ]
+  },
+  {
+   "oznaczenie": "ROZPORZADZENIE-MINISTRA-KOLEI-ZELAZNYCH-W-SPRAWIE-PRZEDLUZENIA-TERMINU-WAZNOSCI-POSTANOWIENIA-O-OGRANICZENIU-ODPOWIEDZIALNOSCI-KOLEI-W-BEZPOSREDNIEJ-KOMUNIKACJI-TOWAROWEJ-MIEDZY-STACJAMI-KOLEI-POLSKICH-Z-JEDNEJ-STRONY-A-CZESKO-SLOWACKICH-I-AUSTRJACKICH-Z-DRUGIEJ-STRONY",
+   "rodzaj": "tytul-wersalikami",
+   "akty": [
+    "DU/1920/205",
+    "DU/1920/52"
+   ]
+  },
+  {
+   "oznaczenie": "ROZPORZADZENIE-MINISTRA-SPRAW-WOJSKOWYCH-I-MINISTRA-SPRAW-WEWNETRZNYCH-W-PRZEDMIOCIE-ZMIANY-ROZPORZADZENIA-W-SPRAWIE-POBORU-KONI-Z-DNIA-26-LIPCA-1919-R",
+   "rodzaj": "tytul-wersalikami",
+   "akty": [
+    "DU/1920/256",
+    "DU/1920/351"
+   ]
+  },
+  {
+   "oznaczenie": "ROZPORZADZENIE-MINISTRA-KOLEI-ZELAZNYCH-W-PRZEDMIOCIE-PODWYZSZENIA-TARYFY-OGOLNEJ-NA-PRZEWOZ-TOWAROW-ZWLOK-I-ZWIERZAT-OBOWIAZUJACEJ-OD-DNIA-1-CZERWCA-1920-R",
+   "rodzaj": "tytul-wersalikami",
+   "akty": [
+    "DU/1920/268",
+    "DU/1920/722"
+   ]
+  },
+  {
+   "oznaczenie": "ROZPORZADZENIE-MINISTRA-KOLEI-ZELAZNYCH-W-SPRAWIE-PODWYZSZENIA-TARYF-NA-POLSKIEJ-CZESCI-UPRZ-KOLEI-KOSZYCKO-BOGUMINSKIEJ",
+   "rodzaj": "tytul-wersalikami",
+   "akty": [
+    "DU/1920/29",
+    "DU/1920/73"
+   ]
+  },
+  {
+   "oznaczenie": "ROZPORZADZENIE-MINISTRA-KOLEI-ZELAZNYCH-W-PRZEDMIOCIE-ZMIAN-I-UZUPELNIEN-TARYFY-OGOLNEJ-NA-PRZEWOZ-TOWAROW-ZWLOK-I-ZWIERZAT-OBOWIAZUJACEJ-OD-DNIA-1-CZERWCA-1920-R",
+   "rodzaj": "tytul-wersalikami",
+   "akty": [
+    "DU/1920/313",
+    "DU/1920/581",
+    "DU/1920/663"
+   ]
+  },
+  {
+   "oznaczenie": "ROZPORZADZENIE-KIEROWNIKA-MINISTERSTWA-SPRAW-WEWNETRZNYCH-W-PRZEDMIOCIE-ZAPEWNIENIA-BEZPIECZENSTWA-PANSTWA-I-UTRZYMANIA-PORZADKU-PUBLICZNEGO-W-CZASIE-WOJNY",
+   "rodzaj": "tytul-wersalikami",
+   "akty": [
+    "DU/1920/337",
+    "DU/1920/344",
+    "DU/1920/380"
+   ]
+  },
+  {
+   "oznaczenie": "ROZPORZADZENIE-MINISTRA-SPRAW-WOJSKOWYCH-W-POROZUMIENIU-Z-MINISTREM-SPRAW-WEWNETRZNYCH-I-MINISTREM-B-DZIELNICY-PRUSKIEJ-W-SPRAWIE-POWOLANIA-ROCZNIKOW-1890-1891-1892-1893-I-1894",
+   "rodzaj": "tytul-wersalikami",
+   "akty": [
+    "DU/1920/447",
+    "DU/1920/486"
+   ]
+  },
+  {
+   "oznaczenie": "ROZPORZADZENIE-MINISTRA-SPRAW-WEWNETRZNYCH-W-PRZEDMIOCIE-UREGULOWANIA-RUCHU-PUBLICZNEGO",
+   "rodzaj": "tytul-wersalikami",
+   "akty": [
+    "DU/1920/495",
+    "DU/1920/496",
+    "DU/1920/559"
+   ]
+  },
+  {
+   "oznaczenie": "ROZPORZADZENIE-RADY-MINISTROW-Z-DNIA-13-PAZDZIERNIKA-1920-R-W-PRZEDMIOCIE-UPOWAZNIENIA-MINISTRA-B-DZIELNICY-PRUSKIEJ-DO-WYDAWANIA-NA-CALYM-OBSZARZE-B-DZIELNICY-PRUSKIEJ-ZARZADZEN-WYJATKOWYCH",
+   "rodzaj": "tytul-wersalikami",
+   "akty": [
+    "DU/1920/646",
+    "DU/1920/684"
+   ]
+  },
+  {
+   "oznaczenie": "PROTOKUL-WYMIANY-DOKUMENTOW-RATYFIKACYJNYCH",
+   "rodzaj": "tytul-wersalikami",
+   "akty": [
+    "DU/1921/162",
+    "DU/1921/301"
+   ]
+  }
+ ],
+ "skrotow_wskazujacych_akt_spoza_rejestru": [],
+ "wejscie": {
+  "akty-wykaz.jsonl": "/danaco/projekty/danaco-lex/zrodla/01-akty-prawne/wykaz/akty-wykaz.jsonl",
+  "skrot-eli.json": "/danaco/projekty/danaco-lex/zrodla/wyciag/wektory/skrot-eli.json"
+ },
+ "wyjscie": "/danaco/projekty/danaco-lex/bazy/robocze/akt_oznaczenie.tsv"
+}
