@@ -1,0 +1,399 @@
+# Słownik jawny rozbioru norm tez (baza/ladowanie/normy_tez.py). ELI każdego wiersza sprawdzony w akty.akt 15.09.2026;
+# warstwa tytuly tylko dla aktów z jednostkami. Kolejność warstw: pierwsza → 8.2 → akty.akt_oznaczenie → skroty → tytuly.
+# Kodeks handlowy (DU/1934/502) i uSN pominięte: akt bez jednostek albo tytuł wieloznaczny (4 ustawy o SN).
+warstwa	zrodlo	rodzaj	dopasowanie	postac	eli	wymaga_roku	uwaga
+pierwsza	reczny-etap1	tytul	klucz	Konstytucja Rzeczypospolitej Polskiej	DU/1997/483		akty.akt_oznaczenie wiąże KONSTYTUCJA-RZECZYPOSPOLITEJ-POLSKIEJ z DU/1921/267; normy tez cytują Konstytucję z 2.04.1997
+pierwsza	reczny-etap1	tytul	klucz	Konstytucja RP	DU/1997/483		akty.akt_oznaczenie wiąże KONSTYTUCJA-RZECZYPOSPOLITEJ-POLSKIEJ z DU/1921/267; normy tez cytują Konstytucję z 2.04.1997
+pierwsza	reczny-etap1	tytul	klucz	Konst. RP	DU/1997/483		akty.akt_oznaczenie wiąże KONSTYTUCJA-RZECZYPOSPOLITEJ-POLSKIEJ z DU/1921/267; normy tez cytują Konstytucję z 2.04.1997
+skroty	skrot-eli	skrot	klucz	KC	DU/1964/93		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	KK	DU/1997/553		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	KP	DU/1974/141		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	KPA	DU/1960/168		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	KPC	DU/1964/296		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	KPK	DU/1997/555		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	KRO	DU/1964/59		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	KSH	DU/2000/1037		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	KW	DU/1971/114		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	OP	DU/1997/926		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	KKS	DU/1999/930		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	KM	DU/2001/1545		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	KPSW	DU/2001/1148		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	KRIO	DU/1964/59		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	KWyb	DU/2011/112		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	POS	DU/2001/627		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PPM	DU/2011/432		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PPSA	DU/2002/1270		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PSWN	DU/2018/1668		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PWP	DU/2001/508		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PZP	DU/2019/2019		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PrASC	DU/2014/1741		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PrAdw	DU/1982/124		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PrAtom	DU/2001/18		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PrAut	DU/1994/83		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PrBank	DU/1997/939		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PrBud	DU/1994/414		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PrCel	DU/2004/622		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PrCzek	DU/1936/283		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PrDew	DU/2002/1178		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PrEn	DU/1997/348		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PrFarm	DU/2001/1381		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PrGeod	DU/1989/163		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PrGeol	DU/2011/981		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PrKonsul	DU/2015/1274		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PrLot	DU/2002/1112		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PrLow	DU/1995/713		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PrMiar	DU/2001/636		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PrNot	DU/1991/91		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PrOsw	DU/2017/59		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PrPoczt	DU/2012/1529		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PrPras	DU/1984/24		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PrProb	DU/2011/529		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PrProk	DU/2016/177		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PrPrzed	DU/2018/646		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PrPrzew	DU/1984/272		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PrRD	DU/1997/602		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PrRestr	DU/2015/978		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PrSpoldz	DU/1982/210		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PrStow	DU/1989/104		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PrUpadł	DU/2003/535		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PrWeksl	DU/1936/282		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PrWod	DU/2017/1566		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PrZgrom	DU/2015/1485		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	Reg.Prok	DU/2016/508		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	Reg.USP	DU/2019/1141		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UAdmObr	DU/2006/546		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UAkc	DU/2009/11		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UBA	DU/1999/549		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UBIM	DU/2009/504		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UBZZ	DU/2006/1225		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UBadKlin	DU/2023/605		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UBatAk	DU/2009/666		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UBezpMor	DU/2011/1368		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UBibl	DU/1997/539		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UBioPal	DU/2006/1199		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UCBA	DU/2006/708		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UCzPK	DU/2004/879		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UDIP	DU/2001/1198		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UDU	DU/2015/1844		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UEkSpol	DU/2022/1812		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UEmKap	DU/2008/1507		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UFP	DU/2009/1240		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UFund	DU/1984/97		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UGH	DU/2009/1540		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UGKM	DU/2021/2133		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UGN	DU/1997/741		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UIH	DU/2001/25		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UIOS	DU/1991/335		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UKRK	DU/2000/580		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UKSC	DU/2005/1398		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UKWH	DU/1982/147		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UKierP	DU/2011/151		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UKom	DU/2018/771		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UOFFE	DU/1997/934		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UOKH	DU/2014/1585		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UOOM	DU/1997/740		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UOP	DU/2004/880		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UOPpoz	DU/1991/351		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UOZ	DU/1997/724		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UOZOZ	DU/2003/1568		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UOZP	DU/1994/535		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UOplAbon	DU/2005/728		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UOplKarn	DU/1973/152		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UOplSkarb	DU/2006/1635		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UPDOF	DU/1991/350		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UPDOP	DU/1992/86		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UPEA	DU/1966/151		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UPIP	DU/2007/589		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UPIS	DU/1985/49		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UPK	DU/2014/827		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UPN	DU/2005/1485		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UPOL	DU/1991/31		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UPP	DU/2009/417		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UPPD	DU/2005/1493		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UPPP	DU/2009/100		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UPRM	DU/2006/1410		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UPS	DU/2004/593		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UPSD	DU/1983/207		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UPSP	DU/1991/400		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UPTU	DU/2004/535		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UPUW	DU/2005/1459		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UPZP	DU/2003/717		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UPodRol	DU/1984/268		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UPracSad	DU/1998/1125		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UPracSam	DU/2008/1458		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UPracUrz	DU/1982/214		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	URP	DU/1982/145		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	URPD	DU/2000/69		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	URPO	DU/1987/123		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	URTV	DU/1993/34		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	URentSoc	DU/2003/1268		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USA	DU/2002/1269		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USG	DU/1990/95		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USGr	DU/1990/462		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USKO	DU/1994/593		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USN	DU/2018/5		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USO	DU/1991/425		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USP	DU/2001/1070		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USPN	DU/2004/1843		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USR	DU/2003/2255		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USUDE	DU/2002/1204		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USWojsk	DU/1997/753		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USamPow	DU/1998/578		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USamWoj	DU/1998/576		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USch	DU/1999/636		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USport	DU/2010/857		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UStKl	DU/2002/558		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UStWyj	DU/2002/985		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UStrGm	DU/1997/779		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UUP	DU/2011/1175		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UUslDet	DU/2002/110		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UWL	DU/1994/388		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UZNK	DU/1993/211		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UZPD	DU/1998/930		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UZTP	DU/2004/2702		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UZdrPub	DU/2015/1916		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UoEmRent	DU/1998/1118		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UoODO	DU/2018/1000		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UoSUS	DU/1998/887		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	UoZZ	DU/1991/234		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	DU/1982/19	DU/1982/19		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	DU/2012/1284	DU/2012/1284		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	DU/2014/954	DU/2014/954		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	DU/2018/1953	DU/2018/1953		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	DU/2018/2351	DU/2018/2351		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	DU/2018/413	DU/2018/413		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	DU/2018/896	DU/2018/896		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	DU/2021/2422	DU/2021/2422		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	DU/2021/2435	DU/2021/2435		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	DU/2022/191	DU/2022/191		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	DU/2022/2375	DU/2022/2375		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	DU/2023/1221	DU/2023/1221		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	DU/2023/2542	DU/2023/2542		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	DU/2023/495	DU/2023/495		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	DU/2023/626	DU/2023/626		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	DU/2024/1426	DU/2024/1426		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PRAWO-CZEKOWE	DU/1936/283		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PRAWO-ENERGETYCZNE	DU/1997/348		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PRAWO-GEODEZYJNE-I-KARTOGRAFICZNE	DU/1989/163		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PRAWO-O-ADWOKATURZE	DU/1982/124		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PRAWO-O-POSTEPOWANIU-PRZED-SADAMI-ADMINISTRACYJNYMI	DU/2002/1270		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PRAWO-O-USTROJU-SADOW-ADMINISTRACYJNYCH	DU/2002/1269		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PRAWO-O-USTROJU-SADOW-POWSZECHNYCH	DU/2001/1070		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PRAWO-PRZEWOZOWE	DU/1984/272		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PRAWO-SPOLDZIELCZE	DU/1982/210		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PRAWO-WEKSLOWE	DU/1936/282		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	PRAWO-WLASNOSCI-PRZEMYSLOWEJ	DU/2001/508		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	ROZPORZADZENIE-MINISTRA-FINANSOW-W-SPRAWIE-SZCZEGOLOWYCH-ZASAD-SPORZADZANIA-PRZEZ-JEDNOSTKI-INNE-NIZ-BANKI-ZAKLADY-UBEZPIECZEN-I-ZAKLADY-REA	DU/2009/1327		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	ROZPORZADZENIE-MINISTRA-INFRASTRUKTURY-W-SPRAWIE-WARUNKOW-TECHNICZNYCH-JAKIM-POWINNY-ODPOWIADAC-BUDYNKI-I-ICH-USYTUOWANIE	DU/2002/690		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	ROZPORZADZENIE-MINISTRA-PRACY-I-POLITYKI-SOCJALNEJ-W-SPRAWIE-OGOLNYCH-PRZEPISOW-BEZPIECZENSTWA-I-HIGIENY-PRACY	DU/1997/844		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	ROZPORZADZENIE-MINISTRA-SPRAWIEDLIWOSCI-W-SPRAWIE-MAKSYMALNYCH-STAWEK-TAKSY-NOTARIALNEJ	DU/2004/1564		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	ROZPORZADZENIE-MINISTRA-SPRAWIEDLIWOSCI-W-SPRAWIE-SZCZEGOLOWEGO-SPOSOBU-WYKONYWANIA-UPRAWNIEN-I-OBOWIAZKOW-KURATOROW-SADOWYCH	DU/2003/1064		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	ROZPORZADZENIE-RADY-MINISTROW-W-SPRAWIE-OKRESLENIA-WARUNKOW-UDZIELANIA-ZEZWOLEN-NA-ZAJECIE-PASA-DROGOWEGO	DU/2004/1481		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	ROZPORZADZENIE-RADY-MINISTROW-W-SPRAWIE-SPOSOBU-I-TRYBU-PRZEPROWADZANIA-PRZETARGOW-ORAZ-ROKOWAN-NA-ZBYCIE-NIERUCHOMOSCI	DU/2004/2108		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	ROZPORZADZENIE-RADY-MINISTROW-W-SPRAWIE-WYSOKOSCI-ORAZ-SZCZEGOLOWYCH-ZASAD-POBIERANIA-WPISU-W-POSTEPOWANIU-PRZED-SADAMI-ADMINISTRACYJNYMI	DU/2003/2193		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-AUTOSTRADACH-PLATNYCH-ORAZ-O-KRAJOWYM-FUNDUSZU-DROGOWYM	DU/1994/627		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-BRONI-I-AMUNICJI	DU/1999/549		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-CENTRALNYM-BIURZE-ANTYKORUPCYJNYM	DU/2006/708		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-DNIACH-WOLNYCH-OD-PRACY	DU/1951/28		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-DOCHODZENIU-ROSZCZEN-W-POSTEPOWANIU-GRUPOWYM	DU/2010/44		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-DODATKACH-MIESZKANIOWYCH	DU/2001/734		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-DORADZTWIE-PODATKOWYM	DU/1996/475		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-DOSTEPIE-DO-INFORMACJI-PUBLICZNEJ	DU/2001/1198		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-DZIALACH-ADMINISTRACJI-RZADOWEJ	DU/1997/943		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-DZIALALNOSCI-POZYTKU-PUBLICZNEGO-I-O-WOLONTARIACIE	DU/2003/873		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-EMERYTURACH-I-RENTACH-Z-FUNDUSZU-UBEZPIECZEN-SPOLECZNYCH	DU/1998/1118		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-EUROPEJSKIM-ZGRUPOWANIU-INTERESOW-GOSPODARCZYCH-I-SPOLCE-EUROPEJSKIEJ	DU/2005/551		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-FUNDACJACH	DU/1984/97		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-FUNDACJI-ZAKLAD-NARODOWY-IMIENIA-OSSOLINSKICH	DU/1995/121		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-FUNDUSZACH-INWESTYCYJNYCH-I-ZARZADZANIU-ALTERNATYWNYMI-FUNDUSZAMI-INWESTYCYJNYMI	DU/2004/1546		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-GIELDACH-TOWAROWYCH	DU/2000/1099		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-GOSPODARCE-KOMUNALNEJ	DU/1997/43		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-GOSPODARCE-NIERUCHOMOSCIAMI	DU/1997/741		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-GOSPODAROWANIU-NIERUCHOMOSCIAMI-ROLNYMI-SKARBU-PANSTWA	DU/1991/464		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-GRACH-HAZARDOWYCH	DU/2009/1540		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-INDYWIDUALNYCH-KONTACH-EMERYTALNYCH-ORAZ-INDYWIDUALNYCH-KONTACH-ZABEZPIECZENIA-EMERYTALNEGO	DU/2004/1205		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-INFRASTRUKTURZE-INFORMACJI-PRZESTRZENNEJ	DU/2010/489		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-KRAJOWEJ-SZKOLE-SADOWNICTWA-I-PROKURATURY	DU/2009/157		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-KRAJOWYM-REJESTRZE-KARNYM	DU/2000/580		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-KRAJOWYM-REJESTRZE-SADOWYM	DU/1997/769		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-KURATORACH-SADOWYCH	DU/2001/1071		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-LASACH	DU/1991/444		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-LISTACH-ZASTAWNYCH-I-BANKACH-HIPOTECZNYCH	DU/1997/940		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-MATERIALACH-WYBUCHOWYCH-PRZEZNACZONYCH-DO-UZYTKU-CYWILNEGO	DU/2002/1007		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-MINIMALNYM-WYNAGRODZENIU-ZA-PRACE	DU/2002/1679		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-NABYWANIU-NIERUCHOMOSCI-PRZEZ-CUDZOZIEMCOW	DU/1920/178		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-NADZORZE-NAD-RYNKIEM-KAPITALOWYM	DU/2005/1537		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-NADZORZE-UBEZPIECZENIOWYM-I-EMERYTALNYM	DU/2003/1153		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-NIEKTORYCH-ZABEZPIECZENIACH-FINANSOWYCH	DU/2004/871		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-OBROCIE-INSTRUMENTAMI-FINANSOWYMI	DU/2005/1538		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-OCHRONIE-ZABYTKOW-I-OPIECE-NAD-ZABYTKAMI	DU/2003/1568		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-OCHRONIE-ZDROWIA-PSYCHICZNEGO	DU/1994/535		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-ODPOWIEDZIALNOSCI-PODMIOTOW-ZBIOROWYCH-ZA-CZYNY-ZABRONIONE-POD-GROZBA-KARY	DU/2002/1661		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-ODPOWIEDZIALNOSCI-ZA-NARUSZENIE-DYSCYPLINY-FINANSOW-PUBLICZNYCH	DU/2005/114		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-OFERCIE-PUBLICZNEJ-I-WARUNKACH-WPROWADZANIA-INSTRUMENTOW-FINANSOWYCH-DO-ZORGANIZOWANEGO-SYSTEMU-OBROTU-ORAZ-O-SPOLKACH-PUBLICZNYCH	DU/2005/1539		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-OGLASZANIU-AKTOW-NORMATYWNYCH-I-NIEKTORYCH-INNYCH-AKTOW-PRAWNYCH	DU/2000/718		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-PLANOWANIU-I-ZAGOSPODAROWANIU-PRZESTRZENNYM	DU/2003/717		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-PODATKU-LESNYM	DU/2002/1682		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-PODATKU-OD-CZYNNOSCI-CYWILNOPRAWNYCH	DU/2000/959		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-PODATKU-OD-TOWAROW-I-USLUG	DU/2004/535		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-PODATKU-ROLNYM	DU/1984/268		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-POMOCY-PANSTWA-W-SPLACIE-NIEKTORYCH-KREDYTOW-MIESZKANIOWYCH-UDZIELANIU-PREMII-GWARANCYJNYCH-ORAZ-REFUNDACJI-BANKOM-WYPLACONYCH-PREMII-GWARANCYJNYCH	DU/1996/32		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-POMOCY-PANSTWA-W-SPLACIE-NIEKTORYCH-KREDYTOW-MIESZKANIOWYCH-UDZIELONYCH-OSOBOM-KTORE-UTRACILY-PRACE	DU/2009/964		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-PORECZENIACH-I-GWARANCJACH-UDZIELANYCH-PRZEZ-SKARB-PANSTWA-ORAZ-NIEKTORE-OSOBY-PRAWNE	DU/1997/484		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-POSTEPOWANIU-EGZEKUCYJNYM-W-ADMINISTRACJI	DU/1966/151		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-POSTEPOWANIU-W-SPRAWACH-DOTYCZACYCH-POMOCY-PUBLICZNEJ	DU/2004/1291		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-PRAWIE-POMOCY-W-POSTEPOWANIU-W-SPRAWACH-CYWILNYCH-PROWADZONYM-W-PANSTWACH-CZLONKOWSKICH-UNII-EUROPEJSKIEJ-ORAZ-O-PRAWIE-POMOCY-W-CELU-UGODOWEGO-ZALATWIENIA-SPORU-PRZED-WSZCZECIEM-TAKIEGO-POSTEPOWANIA	DU/2005/67		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-PRZECIWDZIALANIU-NIEUCZCIWYM-PRAKTYKOM-RYNKOWYM	DU/2007/1206		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-PRZECIWDZIALANIU-PRZEMOCY-W-RODZINIE	DU/2005/1493		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-PRZEDSIEBIORSTWACH-PANSTWOWYCH	DU/1981/122		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-PRZEKSZTALCENIU-PRAWA-UZYTKOWANIA-WIECZYSTEGO-W-PRAWO-WLASNOSCI-NIERUCHOMOSCI	DU/2005/1459		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-RACHUNKOWOSCI	DU/1994/591		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-RADCACH-PRAWNYCH	DU/1982/145		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-RADZIE-MINISTROW	DU/1996/492		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-REALIZACJI-PRAWA-DO-REKOMPENSATY-Z-TYTULU-POZOSTAWIENIA-NIERUCHOMOSCI-POZA-OBECNYMI-GRANICAMI-RZECZYPOSPOLITEJ-POLSKIEJ	DU/2005/1418		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-REFERENDUM-OGOLNOKRAJOWYM	DU/2003/507		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-REGIONALNYCH-IZBACH-OBRACHUNKOWYCH	DU/1992/428		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-RENTACH-STRUKTURALNYCH-W-ROLNICTWIE	DU/2001/539		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-RZECZNIKU-PRAW-DZIECKA	DU/2000/69		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-RZECZNIKU-PRAW-OBYWATELSKICH	DU/1987/123		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-SAMORZADACH-ZAWODOWYCH-ARCHITEKTOW-ORAZ-INZYNIEROW-BUDOWNICTWA	DU/2001/42		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-SAMORZADOWYCH-KOLEGIACH-ODWOLAWCZYCH	DU/1994/593		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-SAMORZADZIE-GMINNYM	DU/1990/95		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-SAMORZADZIE-POWIATOWYM	DU/1998/578		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-SAMORZADZIE-WOJEWODZTWA	DU/1998/576		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-SKARDZE-NA-NARUSZENIE-PRAWA-STRONY-DO-ROZPOZNANIA-SPRAWY-W-POSTEPOWANIU-PRZYGOTOWAWCZYM-PROWADZONYM-LUB-NADZOROWANYM-PRZEZ-PROKURATORA-I-POSTEPOWANIU-SADOWYM-BEZ-NIEUZASADNIONEJ-ZWLOKI	DU/2004/1843		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-SPOLDZIELNIACH-MIESZKANIOWYCH	DU/2001/27		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-STOSUNKU-PANSTWA-DO-KOSCIOLA-KATOLICKIEGO-W-RZECZYPOSPOLITEJ-POLSKIEJ	DU/1989/154		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-STRAZY-GRANICZNEJ	DU/1990/462		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-SWIADCZENIACH-RODZINNYCH	DU/2003/2255		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-SWIADCZENIU-PRZEZ-PRAWNIKOW-ZAGRANICZNYCH-POMOCY-PRAWNEJ-W-RZECZYPOSPOLITEJ-POLSKIEJ	DU/2002/1069		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-SYSTEMIE-OCENY-ZGODNOSCI	DU/2002/1360		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-SYSTEMIE-UBEZPIECZEN-SPOLECZNYCH	DU/1998/887		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-SZCZEGOLNYCH-ZASADACH-PRZYGOTOWANIA-I-REALIZACJI-INWESTYCJI-W-ZAKRESIE-DROG-PUBLICZNYCH	DU/2003/721		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-SZCZEGOLNYCH-ZASADACH-ROZWIAZYWANIA-Z-PRACOWNIKAMI-STOSUNKOW-PRACY-Z-PRZYCZYN-NIEDOTYCZACYCH-PRACOWNIKOW	DU/2003/844		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-UBEZPIECZENIACH-OBOWIAZKOWYCH-UBEZPIECZENIOWYM-FUNDUSZU-GWARANCYJNYM-I-POLSKIM-BIURZE-UBEZPIECZYCIELI-KOMUNIKACYJNYCH	DU/2003/1152		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-UBEZPIECZENIU-SPOLECZNYM-ROLNIKOW	DU/1991/24		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-UBEZPIECZENIU-SPOLECZNYM-Z-TYTULU-WYPADKOW-PRZY-PRACY-I-CHOROB-ZAWODOWYCH	DU/2002/1673		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-UDOSTEPNIANIU-INFORMACJI-O-SRODOWISKU-I-JEGO-OCHRONIE-UDZIALE-SPOLECZENSTWA-W-OCHRONIE-SRODOWISKA-ORAZ-O-OCENACH-ODDZIALYWANIA-NA-SRODOWISKO	DU/2008/1227		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-UDZIELANIU-CUDZOZIEMCOM-OCHRONY-NA-TERYTORIUM-RZECZYPOSPOLITEJ-POLSKIEJ	DU/2003/1176		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-UMOWACH-MIEDZYNARODOWYCH	DU/2000/443		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-URZEDOWYCH-NAZWACH-MIEJSCOWOSCI-I-OBIEKTOW-FIZJOGRAFICZNYCH	DU/2003/1612		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-USLUGACH-DETEKTYWISTYCZNYCH	DU/2002/110		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-UTRACIE-MOCY-PRAWNEJ-NIEKTORYCH-KSIAG-WIECZYSTYCH	DU/1960/67		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-WLASNOSCI-LOKALI	DU/1994/388		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-WOJEWODZIE-I-ADMINISTRACJI-RZADOWEJ-W-WOJEWODZTWIE	DU/2009/206		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-WYCHOWANIU-W-TRZEZWOSCI-I-PRZECIWDZIALANIU-ALKOHOLIZMOWI	DU/1982/230		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-WYKONYWANIU-MANDATU-POSLA-I-SENATORA	DU/1996/350		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-WYROBACH-BUDOWLANYCH	DU/2004/881		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-ZAGOSPODAROWANIU-NIERUCHOMOSCI-SKARBU-PANSTWA-PRZEJETYCH-OD-WOJSK-FEDERACJI-ROSYJSKIEJ	DU/1994/363		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-ZAGOSPODAROWANIU-WSPOLNOT-GRUNTOWYCH	DU/1963/169		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-ZAKWATEROWANIU-SIL-ZBROJNYCH-RZECZYPOSPOLITEJ-POLSKIEJ	DU/1995/433		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-ZASADACH-EWIDENCJI-I-IDENTYFIKACJI-PODATNIKOW-I-PLATNIKOW	DU/1995/702		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-ZASADACH-ZBYWANIA-MIESZKAN-BEDACYCH-WLASNOSCIA-PRZEDSIEBIORSTW-PANSTWOWYCH-NIEKTORYCH-SPOLEK-HANDLOWYCH-Z-UDZIALEM-SKARBU-PANSTWA-PANSTWOWYCH-OSOB-PRAWNYCH-ORAZ-NIEKTORYCH-MIESZKAN-BEDACYCH-WLASNOSCIA-SKARBU-PANSTWA	DU/2001/24		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-ZASTAWIE-REJESTROWYM-I-REJESTRZE-ZASTAWOW	DU/1996/703		zrodla/wyciag/wektory/skrot-eli.json
+skroty	skrot-eli	skrot	klucz	USTAWA-O-ZBIOROWYM-ZAOPATRZENIU-W-WODE-I-ZBIOROWYM-ODPROWADZANIU-SCIEKOW	DU/2001/747		zrodla/wyciag/wektory/skrot-eli.json
+skroty	poprawka-v3	skrot	klucz	PrTel	DU/2004/1800		poprawka imiennika: DU/2001/1321 → DU/2004/1800 (pokrycie-artykulow)
+skroty	poprawka-v3	skrot	klucz	RegSN	DU/2022/1489		poprawka imiennika: DU/1932/911 → DU/2022/1489 (remis-akt-w-mocy-nowszy+w-mocy+czas)
+skroty	poprawka-v3	skrot	klucz	ROZPORZADZENIE-MINISTRA-FINANSOW-W-SPRAWIE-ZGLOSZEN-INTRASTAT-A390	DU/2021/2258		poprawka imiennika: DU/2004/846 → DU/2021/2258 (remis-akt-w-mocy-nowszy+w-mocy)
+skroty	poprawka-v3	skrot	klucz	ROZPORZADZENIE-MINISTRA-FINANSOW-ZMIENIAJACE-ROZPORZADZENIE-W-SPRAWIE-STRUKTURY-LOGICZNEJ-DEKLARACJI-I-PODAN-SPOSOBU-ICH-PRZESYLANIA-ORAZ-RODZAJOW-PODPISU-ELEKTRONICZNEGO-KTORYMI-POWINNY-BYC-OPATRZONE-A152	DU/2009/1808		poprawka imiennika: DU/2006/1599 → DU/2009/1808 (pokrycie-paragrafow)
+skroty	poprawka-v3	skrot	klucz	ROZPORZADZENIE-MINISTRA-INFRASTRUKTURY-W-SPRAWIE-SZCZEGOLOWEGO-ZAKRESU-I-FORMY-PROJEKTU-BUDOWLANEGO-A260	DU/2020/1609		poprawka imiennika: DU/2003/1133 → DU/2020/1609 (remis-akt-w-mocy-nowszy+w-mocy)
+skroty	poprawka-v3	skrot	klucz	ROZPORZADZENIE-MINISTRA-SPRAWIEDLIWOSCI-W-SPRAWIE-CENTRALNEJ-INFORMACJI-KSIAG-WIECZYSTYCH-A209	DU/2026/411		poprawka imiennika: DU/2003/1571 → DU/2026/411 (remis-akt-w-mocy-nowszy+w-mocy)
+skroty	poprawka-v3	skrot	klucz	ROZPORZADZENIE-MINISTRA-SPRAWIEDLIWOSCI-W-SPRAWIE-SZCZEGOLOWEGO-TRYBU-I-SPOSOBU-DORECZANIA-PISM-SADOWYCH-W-POSTEPOWANIU-CYWIL-A404	DU/2020/819		poprawka imiennika: DU/2010/1277 → DU/2020/819 (remis-akt-w-mocy-nowszy+w-mocy)
+skroty	poprawka-v3	skrot	klucz	ROZPORZADZENIE-RADY-MINISTROW-W-SPRAWIE-PANSTWOWEGO-SYSTEMU-ODNIESIEN-PRZESTRZENNYCH-A290	DU/2012/1247		poprawka imiennika: DU/2000/821 → DU/2012/1247 (remis-akt-w-mocy-nowszy+w-mocy)
+skroty	poprawka-v3	skrot	klucz	KKW	DU/1997/557		poprawka imiennika: DU/1969/98 → DU/1997/557 (pokrycie-artykulow+w-mocy+czas)
+skroty	poprawka-v3	skrot	klucz	ORDYNACJA-PODATKOWA	DU/1997/926		poprawka imiennika: DU/1934/346 → DU/1997/926 (pokrycie-artykulow+w-mocy)
+skroty	poprawka-v3	skrot	klucz	PRAWO-ATOMOWE	DU/2001/18		poprawka imiennika: DU/1986/70 → DU/2001/18 (pokrycie-artykulow+w-mocy)
+skroty	poprawka-v3	skrot	klucz	PRAWO-BANKOWE	DU/1997/939		poprawka imiennika: DU/1975/108 → DU/1997/939 (pokrycie-artykulow+w-mocy)
+skroty	poprawka-v3	skrot	klucz	PRAWO-BUDOWLANE	DU/1994/414		poprawka imiennika: DU/1961/46 → DU/1994/414 (pokrycie-artykulow+w-mocy)
+skroty	poprawka-v3	skrot	klucz	PRAWO-CELNE	DU/2004/622		poprawka imiennika: DU/1961/166 → DU/2004/622 (pokrycie-artykulow+w-mocy+czas)
+skroty	poprawka-v3	skrot	klucz	PRAWO-DEWIZOWE	DU/2002/1178		poprawka imiennika: DU/1983/288 → DU/2002/1178 (pokrycie-artykulow+w-mocy)
+skroty	poprawka-v3	skrot	klucz	PRAWO-O-NOTARIACIE	DU/1991/91		poprawka imiennika: DU/1951/276 → DU/1991/91 (pokrycie-artykulow+w-mocy)
+skroty	poprawka-v3	skrot	klucz	PRAWO-O-STOWARZYSZENIACH	DU/1989/104		poprawka imiennika: DU/1932/808 → DU/1989/104 (pokrycie-artykulow+w-mocy)
+skroty	poprawka-v3	skrot	klucz	PRAWO-O-USTROJU-SADOW-WOJSKOWYCH	DU/1997/753		poprawka imiennika: DU/1936/536 → DU/1997/753 (pokrycie-artykulow+w-mocy)
+skroty	poprawka-v3	skrot	klucz	PRAWO-TELEKOMUNIKACYJNE	DU/2004/1800		poprawka imiennika: DU/2000/852 → DU/2004/1800 (pokrycie-artykulow)
+skroty	poprawka-v3	skrot	klucz	ROZPORZADZENIE-MINISTRA-FINANSOW-W-SPRAWIE-SZCZEGOLNYCH-ZASAD-RACHUNKOWOSCI-BANKOW	DU/2010/1279		poprawka imiennika: DU/2001/1673 → DU/2010/1279 (remis-akt-w-mocy-nowszy+w-mocy)
+skroty	poprawka-v3	skrot	klucz	ROZPORZADZENIE-MINISTRA-GOSPODARKI-W-SPRAWIE-SZCZEGOLOWYCH-WARUNKOW-FUNKCJONOWANIA-SYSTEMU-ELEKTROENERGETYCZNEGO	DU/2023/819		poprawka imiennika: DU/2007/623 → DU/2023/819 (remis-akt-w-mocy-nowszy+w-mocy)
+skroty	poprawka-v3	skrot	klucz	ROZPORZADZENIE-MINISTRA-ROLNICTWA-I-GOSPODARKI-ZYWNOSCIOWEJ-W-SPRAWIE-WARUNKOW-TECHNICZNYCH-JAKIM-POWINNY-ODPOWIADAC-BUDOWLE-ROLNICZE-I-ICH	DU/2023/297		poprawka imiennika: DU/1997/877 → DU/2023/297 (remis-akt-w-mocy-nowszy+w-mocy)
+skroty	poprawka-v3	skrot	klucz	ROZPORZADZENIE-MINISTRA-SPRAW-WEWNETRZNYCH-I-ADMINISTRACJI-W-SPRAWIE-EGZAMINOW-DLA-OSOB-UBIEGAJACYCH-SIE-O-WYDANIE-LICENCJI-DETEKTYWA	DU/2011/834		poprawka imiennika: DU/2002/1559 → DU/2011/834 (pokrycie-paragrafow)
+skroty	poprawka-v3	skrot	klucz	ROZPORZADZENIE-MINISTRA-SPRAW-WEWNETRZNYCH-I-ADMINISTRACJI-W-SPRAWIE-WZORU-I-TRYBU-WYDAWANIA-LICENCJI-DETEKTYWA	DU/2004/1879		poprawka imiennika: DU/2002/1587 → DU/2004/1879 (remis-akt-w-mocy-nowszy+w-mocy)
+skroty	poprawka-v3	skrot	klucz	ROZPORZADZENIE-RADY-MINISTROW-W-SPRAWIE-OKRESLENIA-RODZAJOW-NIERUCHOMOSCI-UZNAWANYCH-ZA-NIEZBEDNE-NA-CELE-OBRONNOSCI-I-BEZPIECZENSTWA-PANSTWA	DU/2004/2107		poprawka imiennika: DU/1998/31 → DU/2004/2107 (remis-akt-w-mocy-nowszy+w-mocy)
+skroty	poprawka-v3	skrot	klucz	ROZPORZADZENIE-RADY-MINISTROW-W-SPRAWIE-POWSZECHNEJ-TAKSACJI-NIERUCHOMOSCI	DU/2005/1092		poprawka imiennika: DU/2001/1514 → DU/2005/1092 (remis-akt-w-mocy-nowszy+w-mocy)
+skroty	poprawka-v3	skrot	klucz	USTAWA-O-AMNESTII	DU/1989/390		poprawka imiennika: DU/1947/78 → DU/1989/390 (pokrycie-artykulow)
+skroty	poprawka-v3	skrot	klucz	USTAWA-O-DOCHODACH-JEDNOSTEK-SAMORZADU-TERYTORIALNEGO	DU/2024/1572		poprawka imiennika: DU/2003/1966 → DU/2024/1572 (remis-akt-w-mocy-nowszy+w-mocy)
+skroty	poprawka-v3	skrot	klucz	USTAWA-O-DROGACH-PUBLICZNYCH	DU/1985/60		poprawka imiennika: DU/1962/90 → DU/1985/60 (pokrycie-artykulow+w-mocy)
+skroty	poprawka-v3	skrot	klucz	USTAWA-O-FINANSACH-PUBLICZNYCH	DU/2009/1240		poprawka imiennika: DU/1998/1014 → DU/2009/1240 (pokrycie-artykulow+w-mocy)
+skroty	poprawka-v3	skrot	klucz	USTAWA-O-KOSZTACH-SADOWYCH-W-SPRAWACH-CYWILNYCH	DU/2005/1398		poprawka imiennika: DU/1967/110 → DU/2005/1398 (pokrycie-artykulow+w-mocy)
+skroty	poprawka-v3	skrot	klucz	USTAWA-O-NAJWYZSZEJ-IZBIE-KONTROLI	DU/1995/59		poprawka imiennika: DU/1957/330 → DU/1995/59 (pokrycie-artykulow+w-mocy)
+skroty	poprawka-v3	skrot	klucz	USTAWA-O-NARODOWYM-BANKU-POLSKIM	DU/1997/938		poprawka imiennika: DU/1958/356 → DU/1997/938 (pokrycie-artykulow+w-mocy)
+skroty	poprawka-v3	skrot	klucz	USTAWA-O-NORMALIZACJI	DU/2002/1386		poprawka imiennika: DU/1961/298 → DU/2002/1386 (pokrycie-artykulow+w-mocy)
+skroty	poprawka-v3	skrot	klucz	USTAWA-O-OBYWATELSTWIE-POLSKIM	DU/2012/161		poprawka imiennika: DU/1951/25 → DU/2012/161 (pokrycie-artykulow+w-mocy)
+skroty	poprawka-v3	skrot	klucz	USTAWA-O-OCHRONIE-GRUNTOW-ROLNYCH-I-LESNYCH	DU/1995/78		poprawka imiennika: DU/1982/79 → DU/1995/78 (pokrycie-artykulow+w-mocy)
+skroty	poprawka-v3	skrot	klucz	USTAWA-O-OCHRONIE-INFORMACJI-NIEJAWNYCH	DU/2010/1228		poprawka imiennika: DU/1999/95 → DU/2010/1228 (remis-akt-w-mocy-nowszy+w-mocy)
+skroty	poprawka-v3	skrot	klucz	USTAWA-O-OCHRONIE-KONKURENCJI-I-KONSUMENTOW	DU/2007/331		poprawka imiennika: DU/2000/1319 → DU/2007/331 (pokrycie-artykulow+w-mocy)
+skroty	poprawka-v3	skrot	klucz	USTAWA-O-OCHRONIE-PRZECIWPOZAROWEJ	DU/1991/351		poprawka imiennika: DU/1960/120 → DU/1991/351 (pokrycie-artykulow+w-mocy)
+skroty	poprawka-v3	skrot	klucz	USTAWA-O-OCHRONIE-ROSZCZEN-PRACOWNICZYCH-W-RAZIE-NIEWYPLACALNOSCI-PRACODAWCY	DU/2006/1121		poprawka imiennika: DU/1994/1 → DU/2006/1121 (pokrycie-artykulow+w-mocy)
+skroty	poprawka-v3	skrot	klucz	USTAWA-O-OPLACIE-SKARBOWEJ	DU/2006/1635		poprawka imiennika: DU/1958/1 → DU/2006/1635 (remis-akt-w-mocy-nowszy+w-mocy)
+skroty	poprawka-v3	skrot	klucz	USTAWA-O-PARTIACH-POLITYCZNYCH	DU/1997/604		poprawka imiennika: DU/1990/312 → DU/1997/604 (pokrycie-artykulow+w-mocy)
+skroty	poprawka-v3	skrot	klucz	USTAWA-O-PODATKACH-I-OPLATACH-LOKALNYCH	DU/1991/31		poprawka imiennika: DU/1985/50 → DU/1991/31 (pokrycie-artykulow+w-mocy)
+skroty	poprawka-v3	skrot	klucz	USTAWA-O-PODATKU-AKCYZOWYM	DU/2009/11		poprawka imiennika: DU/2004/257 → DU/2009/11 (pokrycie-artykulow+w-mocy)
+skroty	poprawka-v3	skrot	klucz	USTAWA-O-PODATKU-OD-SPADKOW-I-DAROWIZN	DU/1983/207		poprawka imiennika: DU/1975/228 → DU/1983/207 (pokrycie-artykulow+w-mocy)
+skroty	poprawka-v3	skrot	klucz	USTAWA-O-POMOCY-SPOLECZNEJ	DU/2004/593		poprawka imiennika: DU/1990/506 → DU/2004/593 (pokrycie-artykulow+w-mocy)
+skroty	poprawka-v3	skrot	klucz	USTAWA-O-PRACOWNICZYCH-OGRODACH-DZIALKOWYCH	DU/1981/58		poprawka imiennika: DU/1949/117 → DU/1981/58 (remis-akt-w-mocy-nowszy+w-mocy)
+skroty	poprawka-v3	skrot	klucz	USTAWA-O-PRACOWNICZYCH-PROGRAMACH-EMERYTALNYCH	DU/2004/1207		poprawka imiennika: DU/1997/932 → DU/2004/1207 (pokrycie-artykulow+w-mocy)
+skroty	poprawka-v3	skrot	klucz	USTAWA-O-PRZECIWDZIALANIU-NARKOMANII	DU/2005/1485		poprawka imiennika: DU/1997/468 → DU/2005/1485 (pokrycie-artykulow+w-mocy)
+skroty	poprawka-v3	skrot	klucz	USTAWA-O-SCALANIU-I-WYMIANIE-GRUNTOW	DU/1982/80		poprawka imiennika: DU/1968/13 → DU/1982/80 (pokrycie-artykulow+w-mocy)
+skroty	poprawka-v3	skrot	klucz	USTAWA-O-SLUZBIE-CYWILNEJ	DU/2008/1505		poprawka imiennika: DU/1996/402 → DU/2008/1505 (pokrycie-artykulow+w-mocy)
+skroty	poprawka-v3	skrot	klucz	USTAWA-O-SPOLECZNEJ-INSPEKCJI-PRACY	DU/1983/163		poprawka imiennika: DU/1950/52 → DU/1983/163 (pokrycie-artykulow+w-mocy)
+skroty	poprawka-v3	skrot	klucz	USTAWA-O-SWIADCZENIACH-PIENIEZNYCH-Z-UBEZPIECZENIA-SPOLECZNEGO-W-RAZIE-CHOROBY-I-MACIERZYNSTWA	DU/1999/636		poprawka imiennika: DU/1974/280 → DU/1999/636 (pokrycie-artykulow+w-mocy)
+skroty	poprawka-v3	skrot	klucz	USTAWA-O-TRYBUNALE-STANU	DU/1982/84		poprawka imiennika: DU/1923/415 → DU/1982/84 (pokrycie-artykulow+w-mocy)
+skroty	poprawka-v3	skrot	klucz	USTAWA-O-ZWALCZANIU-NIEUCZCIWEJ-KONKURENCJI	DU/1993/211		poprawka imiennika: DU/1926/559 → DU/1993/211 (pokrycie-artykulow+w-mocy)
+skroty	alias-uslugi	alias	klucz	kro	DU/1964/59		uslugi/zapytania/skroty.py ALIASY: kro → KRIO
+skroty	alias-uslugi	alias	klucz	krio	DU/1964/59		uslugi/zapytania/skroty.py ALIASY: krio → KRIO
+skroty	alias-uslugi	alias	klucz	ordpod	DU/1997/926		uslugi/zapytania/skroty.py ALIASY: ordpod → OP
+skroty	alias-uslugi	alias	klucz	ordynacjapodatkowa	DU/1997/926		uslugi/zapytania/skroty.py ALIASY: ordynacjapodatkowa → OP
+skroty	alias-uslugi	alias	klucz	uodo	DU/2018/1000		uslugi/zapytania/skroty.py ALIASY: uodo → UoODO
+skroty	alias-uslugi	alias	klucz	uoodo	DU/2018/1000		uslugi/zapytania/skroty.py ALIASY: uoodo → UoODO
+skroty	alias-uslugi	alias	klucz	prupad	DU/2003/535		uslugi/zapytania/skroty.py ALIASY: prupad → PrUpadł
+skroty	alias-uslugi	alias	klucz	prupadl	DU/2003/535		uslugi/zapytania/skroty.py ALIASY: prupadl → PrUpadł
+skroty	alias-uslugi	alias	klucz	prspoldz	DU/1982/210		uslugi/zapytania/skroty.py ALIASY: prspoldz → PrSpoldz
+skroty	alias-uslugi	alias	klucz	kpw	DU/2001/1148		uslugi/zapytania/skroty.py ALIASY: kpw → KPSW
+skroty	alias-uslugi	alias	klucz	kpsw	DU/2001/1148		uslugi/zapytania/skroty.py ALIASY: kpsw → KPSW
+skroty	alias-uslugi	alias	klucz	ppsa	DU/2002/1270		uslugi/zapytania/skroty.py ALIASY: ppsa → PPSA
+skroty	alias-uslugi	alias	klucz	prbank	DU/1997/939		uslugi/zapytania/skroty.py ALIASY: prbank → PrBank
+skroty	alias-uslugi	alias	klucz	prbud	DU/1994/414		uslugi/zapytania/skroty.py ALIASY: prbud → PrBud
+skroty	alias-uslugi	alias	klucz	pzp	DU/2019/2019		uslugi/zapytania/skroty.py ALIASY: pzp → PZP
+skroty	alias-uslugi	alias	klucz	prd	DU/1997/602		uslugi/zapytania/skroty.py ALIASY: prd → PrRD
+skroty	alias-uslugi	alias	klucz	prrd	DU/1997/602		uslugi/zapytania/skroty.py ALIASY: prrd → PrRD
+skroty	alias-uslugi	alias	klucz	usp	DU/2001/1070		uslugi/zapytania/skroty.py ALIASY: usp → USP
+skroty	alias-uslugi	alias	klucz	psa	DU/2002/1269		uslugi/zapytania/skroty.py ALIASY: psa → USA
+tytuly	reczny-etap4	tytul	klucz	o emeryturach i rentach z FUS	DU/1998/1118		ustawa z 17.12.1998 o emeryturach i rentach z FUS — skrót „FUS” w tytule
+tytuly	reczny-etap4	tytul	klucz	o emeryturach i rentach	DU/1998/1118		ustawa z 17.12.1998 o emeryturach i rentach z FUS — skrót „FUS” w tytule
+tytuly	reczny-etap4	skrot	klucz	o FUS	DU/1998/1118		ustawa z 17.12.1998 o emeryturach i rentach z FUS — skrót „FUS” w tytule
+tytuly	reczny-etap4	skrot	klucz	FUS	DU/1998/1118		ustawa z 17.12.1998 o emeryturach i rentach z FUS — skrót „FUS” w tytule
+tytuly	reczny-etap4	tytul	klucz	u.e.r.f.u.s.	DU/1998/1118		ustawa z 17.12.1998 o emeryturach i rentach z FUS — skrót „FUS” w tytule
+tytuly	reczny-etap4	tytul	klucz	ustawa o FUS	DU/1998/1118		ustawa z 17.12.1998 o emeryturach i rentach z FUS — skrót „FUS” w tytule
+tytuly	reczny-etap4	tytul	prefiks	o emeryturach i rentach z Funduszu	DU/1998/1118		pełny tytuł z literówkami i ucięciem („Społecz”, „Społęcznych”)
+tytuly	reczny-etap4	tytul	klucz	emerytalnej	DU/1998/1118		nazwa potoczna „ustawa emerytalna”; tezy z lat 2013–2019 — DO WERYFIKACJI w próbie
+tytuly	reczny-etap4	tytul	klucz	emerytalna	DU/1998/1118		nazwa potoczna „ustawa emerytalna”; tezy z lat 2013–2019 — DO WERYFIKACJI w próbie
+tytuly	reczny-etap4	tytul	klucz	ustawa emerytalna	DU/1998/1118		nazwa potoczna „ustawa emerytalna”; tezy z lat 2013–2019 — DO WERYFIKACJI w próbie
+tytuly	reczny-etap4	tytul	klucz	emerytalno-rentowej	DU/1998/1118		nazwa potoczna „ustawa emerytalna”; tezy z lat 2013–2019 — DO WERYFIKACJI w próbie
+tytuly	reczny-etap4	tytul	klucz	emerytalno-rentowa	DU/1998/1118		nazwa potoczna „ustawa emerytalna”; tezy z lat 2013–2019 — DO WERYFIKACJI w próbie
+tytuly	reczny-etap4	tytul	prefiks	o skardze na naruszenie	DU/2004/1843		ustawa z 17.06.2004; stary tytuł sprzed zmiany 2009 i ucięcia („prawa str”, „p p”)
+tytuly	reczny-etap4	tytul	prefiks	o skardze na przewlekłość	DU/2004/1843		nazwa potoczna ustawy z 17.06.2004
+tytuly	reczny-etap4	tytul	prefiks	Karta Nauczyciela	DU/1982/19		ustawa z 26.01.1982 — Karta Nauczyciela (dopełniacz i zapis KARTY_NAUCZYCIELA)
+tytuly	reczny-etap4	tytul	prefiks	Karty Nauczyciela	DU/1982/19		ustawa z 26.01.1982 — Karta Nauczyciela (dopełniacz i zapis KARTY_NAUCZYCIELA)
+tytuly	reczny-etap4	tytul	prefiks	Karcie Nauczyciela	DU/1982/19		ustawa z 26.01.1982 — Karta Nauczyciela (dopełniacz i zapis KARTY_NAUCZYCIELA)
+tytuly	reczny-etap4	tytul	prefiks	o zaopatrzeniu emerytalnym funkcjonariuszy Policji	DU/1994/214		ustawa z 18.02.1994; tytuł zmieniany wielokrotnie, wspólny początek
+tytuly	reczny-etap4	tytul	klucz	o zaopatrzeniu emerytalnym funkcjonariuszy	DU/1994/214		ucięty tytuł; ustawa z 31.01.1959 dotyczy funkcjonariuszy MO i ma dłuższy tytuł
+tytuly	reczny-etap4	tytul	klucz	ustawa zaopatrzeniowa	DU/1994/214	1994	nazwa potoczna tylko z jawną datą 1994 — bez daty to może być ustawa o zaopatrzeniu żołnierzy z 1993 r.
+tytuly	reczny-etap4	tytul	klucz	zaopatrzeniowa	DU/1994/214	1994	nazwa potoczna tylko z jawną datą 1994 — bez daty to może być ustawa o zaopatrzeniu żołnierzy z 1993 r.
+tytuly	reczny-etap4	tytul	klucz	zaopatrzeniowej	DU/1994/214	1994	nazwa potoczna tylko z jawną datą 1994 — bez daty to może być ustawa o zaopatrzeniu żołnierzy z 1993 r.
+tytuly	reczny-etap4	skrot	klucz	u.o.k.k.	DU/2007/331		ustawa z 16.02.2007 o ochronie konkurencji i konsumentów; bez roku — DO POTWIERDZENIA (ustawa z 15.12.2000 ma inną numerację)
+tytuly	reczny-etap4	skrot	klucz	uokik	DU/2007/331		ustawa z 16.02.2007 o ochronie konkurencji i konsumentów; bez roku — DO POTWIERDZENIA (ustawa z 15.12.2000 ma inną numerację)
+tytuly	reczny-etap4	skrot	klucz	u.s.m.	DU/2001/27		ustawa z 15.12.2000 o spółdzielniach mieszkaniowych (jedyna ustawa o tym tytule)
+tytuly	reczny-etap4	skrot	klucz	k.k.	DU/1969/94	1969	kodeks karny z 19.04.1969 — tylko przy jawnym „z 1969 r.”
+tytuly	reczny-etap4	tytul	klucz	Kodeks karny	DU/1969/94	1969	kodeks karny z 19.04.1969 — tylko przy jawnym „z 1969 r.”
+tytuly	reczny-etap4	skrot	klucz	k.p.k.	DU/1969/96	1969	kodeks postępowania karnego z 19.04.1969 — tylko przy jawnym „z 1969 r.”
+tytuly	reczny-etap4	tytul	klucz	Kodeks postępowania karnego	DU/1969/96	1969	kodeks postępowania karnego z 19.04.1969 — tylko przy jawnym „z 1969 r.”
+tytuly	reczny-etap4	skrot	klucz	d.k.k.	DU/1969/94		„dawny kodeks karny” — jawny zapis kodeksu z 1969 r.
+tytuly	reczny-etap4	skrot	klucz	d.k.p.k.	DU/1969/96		„dawny kodeks postępowania karnego” — jawny zapis kodeksu z 1969 r.

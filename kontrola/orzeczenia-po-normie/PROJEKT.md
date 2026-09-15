@@ -171,3 +171,70 @@ Domknąć największe kategorie nierozwiązanych wyłącznie z danych. Słownik 
   Wchodzą do warstwy 1 na równi z pozostałymi, oznaczone flagą `kontrola-cytatu`, żeby dało się je
   odróżnić w wyświetleniu. Zdejmuje to wcześniejsze założenie robocze `bramka <> 'nie-przeszla'`.
 - **Zgoda na przełączenie produkcji** po przejściu weryfikacji na instancji próbnej :8714.
+
+## Etap 1 zrobiony (15.09) — produkcyjny rozbiór normy
+
+Moduł `baza/ladowanie/normy_tez.py` (zamiast roboczej nazwy `normy_tez_rozbior.py`), słownik jawny
+`baza/ladowanie/normy_tez_slownik.tsv` (395 wierszy, ELI każdego sprawdzany w `akty.akt` przy
+wczytaniu), testy `baza/ladowanie/test_normy_tez.py` (25, zielone), pomiar
+`kontrola/orzeczenia-po-normie/etap1/pomiar.py` → `etap1/raport.json`, próba tej samej treści co
+w R2: `etap1/probka-3000-R2.json`. Wyciąg `<legalBasis>` z XML Portalu przeniesiony do modułu
+(`legal_basis_portalu`) — odtwarza pomiar R2 co do wiersza (42 721 tez, 33 127 z podstawą prawną).
+
+**Odsetek norm rozwiązanych** (≥ 1 jednostka; próba 3 000 z ziarnem 20260915, te same klucze co R2):
+
+| źródło | R2 | teraz, przed słownikiem tytułów | teraz, po | pełny zbiór po |
+|---|---:|---:|---:|---:|
+| autoteza-ai-baza | 95,2 % | 95,6 % | **97,5 %** | 97,1 % (86 746 / 89 349) |
+| autoteza-gpu | 90,2 % | 90,7 % | **93,5 %** | 93,3 % (21 537 / 23 086) |
+| pismiennictwo.autoteza | 99,1 % | 99,1 % | **99,4 %** | 99,2 % (45 816 / 46 199) |
+| Portal legalBasis | 80,0 % | 86,1 % | **90,8 %** | 90,1 % (29 845 / 33 127) |
+| baza zastana teza-yaml | 98,4 % | 99,0 % | **99,1 %** | 99,1 % (3 583 / 3 616) |
+
+Żadne źródło nie spadło poniżej R2 ani przed dołożeniem słowników etapu 4, ani po. Na 15 000 norm
+próby przybyło 525 rozwiązanych, ubyło 5 (wszystkie z powodu `rok-aktu-niezgodny`, czyli tam, gdzie
+R2 przypinał akt z innego rocznika). Przypięć jednostek: +1 085, −158 — ubytki to w większości
+poprawki (R2 wiązał „art. 4 ust. 3 TUE” z ustawą o SN, „art. 31 USUS” z Ordynacją podatkową,
+„art. 116 ordynacji podatkowej” z ordynacją z 1934 r.).
+
+**Różnice wobec R2 wprowadzone świadomie** (opisane w module):
+1. **wyliczenia numerów** — „art. 822 i 361 k.c.” daje dwie jednostki (metoda `wyliczenie`);
+2. **rok aktu** — rok zapisany wprost musi się zgadzać z aktem; gdy słownik wskazał inny rocznik,
+   akt szukany jest po tytule **i** roku wprost w `akty.akt` (droga `tytul-z-rokiem`), a gdy takiego
+   aktu nie ma, norma zostaje nierozwiązana z powodem `rok-aktu-niezgodny` (167 członów w całości
+   zbiorów) zamiast cichego przypięcia do cudzego aktu;
+3. **dziedziczenie aktu tylko dla członu bez własnego oznaczenia** — R2 dziedziczył także przy
+   nierozpoznanym skrócie i dawał fałszywe trafienia („art. 31 USUS” → Ordynacja podatkowa);
+4. **litera numeru** — „art. 224 b k.k.” to art. 224b, nie art. 224; gdy numeru z literą nie ma
+   w akcie, zostaje metoda `obciecie_litery` do ręcznej oceny;
+5. **łączniki** „w zb. z”, nawiasy kwadratowe („art. 386 § 1 [kpc]”), „k. c.” z odstępem,
+   „417^1^§2kc”, „47714par. 1” — zapisy, na których R2 gubił człon.
+
+**Metody przypięcia** (całość zbiorów, 220 tys. przypięć): `dokladny` 191 658, `splaszczony_indeks`
+11 556, `dziedziczony_akt` 5 452, `slownik_tytulow` 4 681, `numer_bez_art` 3 588, `wyliczenie` 1 907,
+`obciecie_litery` 185, `tytul_z_rokiem` 96, `akt_zastepczy` 136 (plus połączenia). Do weryfikacji
+ręcznej: `kontrola/orzeczenia-po-normie/probka-przypiec.jsonl` — 1 386 przypięć, po 100 z każdej
+metody (albo wszystkie, gdy mniej), z normą, dopiskiem, tytułem aktu, początkiem obowiązującego
+brzmienia jednostki i początkiem tezy; kolumny `ocena` i `uwaga` czekają na oceniającego.
+Próg wejścia metody heurystycznej do warstwy 1 (≥ 98/100) rozstrzyga się po tej ocenie.
+
+Jednostek ze spłaszczonym `numer_kanon` w samej `akty.jednostka` (szacunek: KPC „39314”, „4241”):
+**779**; trafiają w nie 541 członów (ai-baza 172, gpu 335, autoteza 12, Portal 12, teza-yaml 10).
+
+### Założenia robocze etapu 1 (do potwierdzenia przez Operatora)
+
+Zapisane w kodzie jako `normy_tez.ZALOZENIA_DO_POTWIERDZENIA`:
+
+- warstwa 1 bierze tezy `postac='teza'` i `duplikat_do IS NULL`; **bramka nie odsiewa** (decyzja
+  Operatora z 15.09 wyżej — tezy `nie-przeszla` idą z flagą `kontrola-cytatu`); autotezy
+  z `pismiennictwo.autoteza` tylko `do_publikacji`; tezy odfiltrowane zostają w tabelach norm
+  z oznaczeniem;
+- norma z teza-yaml jest normą tezy bazy zastanej; Portal `<references>` **nie** jest normą tezy;
+- akty historyczne („k.k. z 1969 r.”, „d.k.p.k.”) tylko przy jawnym zapisie — data orzeczenia
+  aktu nie wybiera;
+- metoda heurystyczna wchodzi do warstwy 1 dopiero po ≥ 98 % trafnych przypięć w ocenie próby;
+- warstwa 2 to `przepis_glowny_id`, warstwa 3 to `orzecznictwo.powolanie` bez `zrodlo='tekst'`;
+- w warstwie 1 norma wiodąca (pierwszy człon normy) idzie przed poboczną;
+- skróty `u.o.k.k.`/`uokik` bez roku wiążemy z ustawą z 16.02.2007 (DU/2007/331); „art. 8 uokik”
+  w znaczeniu ustawy z 2000 r. da przypięcie błędne — to najsłabszy wiersz słownika etapu 4;
+- `k.h.` (Kodeks handlowy, DU/1934/502) zostaje nierozwiązany: akt jest w `akty.akt` bez jednostek.
