@@ -1,0 +1,95 @@
+{
+ "stempel": "20260915T111829Z",
+ "usluga": "http://127.0.0.1:8713/zapytanie",
+ "zestawy": [
+  {
+   "zestaw": "A1",
+   "zapytan": 300,
+   "trafienie@1": 1.0,
+   "trafienie@5": 1.0,
+   "trafienie@10": 1.0,
+   "mediana_ms": 1.8,
+   "p90_ms": 2.6,
+   "lagodnie": {
+    "trafienie@1": 1.0,
+    "trafienie@5": 1.0,
+    "trafienie@10": 1.0
+   },
+   "trafienia_wg_torow": {
+    "dosłowny": 300
+   }
+  },
+  {
+   "zestaw": "A2",
+   "zapytan": 200,
+   "trafienie@1": 1.0,
+   "trafienie@5": 1.0,
+   "trafienie@10": 1.0,
+   "mediana_ms": 1.5,
+   "p90_ms": 1.8,
+   "lagodnie": {
+    "trafienie@1": 1.0,
+    "trafienie@5": 1.0,
+    "trafienie@10": 1.0
+   },
+   "trafienia_wg_torow": {
+    "dosłowny": 200
+   }
+  },
+  {
+   "zestaw": "A3",
+   "zapytan": 300,
+   "trafienie@1": 0.303,
+   "trafienie@5": 0.303,
+   "trafienie@10": 0.303,
+   "mediana_ms": 51.0,
+   "p90_ms": 60.1,
+   "lagodnie": {
+    "trafienie@1": 0.303,
+    "trafienie@5": 0.303,
+    "trafienie@10": 0.303
+   },
+   "trafienia_wg_torow": {
+    "dosłowny": 91
+   }
+  },
+  {
+   "zestaw": "B",
+   "zapytan": 300,
+   "trafienie@1": 0.117,
+   "trafienie@5": 0.177,
+   "trafienie@10": 0.203,
+   "mediana_ms": 199.1,
+   "p90_ms": 665.6,
+   "lagodnie": {
+    "trafienie@1": 0.117,
+    "trafienie@5": 0.177,
+    "trafienie@10": 0.203
+   },
+   "trafienia_wg_torow": {
+    "wektorowy": 44,
+    "pełnotekstowy+wektorowy": 14,
+    "pełnotekstowy": 3
+   }
+  },
+  {
+   "zestaw": "C",
+   "zapytan": 300,
+   "trafienie@1": 0.74,
+   "trafienie@5": 0.93,
+   "trafienie@10": 0.96,
+   "mediana_ms": 371.5,
+   "p90_ms": 1266.0,
+   "lagodnie": {
+    "trafienie@1": 0.74,
+    "trafienie@5": 0.93,
+    "trafienie@10": 0.96
+   },
+   "trafienia_wg_torow": {
+    "pełnotekstowy+wektorowy": 249,
+    "pełnotekstowy": 28,
+    "wektorowy": 11
+   }
+  }
+ ]
+}

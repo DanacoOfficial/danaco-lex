@@ -1,0 +1,44 @@
+{
+ "stempel": "20260915T111850Z",
+ "usluga": "http://127.0.0.1:8713/zapytanie",
+ "zestawy": [
+  {
+   "zestaw": "D-bliskie",
+   "zapytan": 149,
+   "trafienie@1": 0.503,
+   "trafienie@5": 0.752,
+   "trafienie@10": 0.799,
+   "mediana_ms": 427.6,
+   "p90_ms": 1209.6,
+   "lagodnie": {
+    "trafienie@1": 0.503,
+    "trafienie@5": 0.752,
+    "trafienie@10": 0.799
+   },
+   "trafienia_wg_torow": {
+    "pełnotekstowy+wektorowy": 86,
+    "wektorowy": 23,
+    "pełnotekstowy": 10
+   }
+  },
+  {
+   "zestaw": "D-opisowe",
+   "zapytan": 149,
+   "trafienie@1": 0.235,
+   "trafienie@5": 0.423,
+   "trafienie@10": 0.483,
+   "mediana_ms": 169.1,
+   "p90_ms": 715.7,
+   "lagodnie": {
+    "trafienie@1": 0.235,
+    "trafienie@5": 0.423,
+    "trafienie@10": 0.483
+   },
+   "trafienia_wg_torow": {
+    "wektorowy": 46,
+    "pełnotekstowy+wektorowy": 21,
+    "pełnotekstowy": 5
+   }
+  }
+ ]
+}

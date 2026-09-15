@@ -1,0 +1,68 @@
+# Wskaźnik trafień usługi zapytań — 15.09.2026
+
+Pomiar na usłudze produkcyjnej :8713, 1 849 zapytań z rozstrzygniętym wzorcem.
+Narzędzie: `kontrola/wskaznik_trafien.py` (próbki losowane z ziarnem, powtarzalne).
+Surowe wyniki: `WSKAZNIK-20260915T111829Z.json` (A–C), `WSKAZNIK-20260915T111850Z.json` (D),
+szczegóły zapytań w `szczegoly-*.jsonl`.
+
+## Wynik ścisły — trafiony dokładnie przepis wzorcowy
+
+| Zestaw | Zapytań | @1 | @5 | @10 | Mediana |
+|---|---:|---:|---:|---:|---:|
+| A1 adres przepisu, kodeksy („art. 415 kc”) | 300 | **100 %** | 100 % | 100 % | 2 ms |
+| A2 adres przepisu, inne ustawy („art. 12 UGN”) | 200 | **100 %** | 100 % | 100 % | 2 ms |
+| A3 sygnatura orzeczenia („III CZP 34/20”) | 300 | **30 %** | 30 % | 30 % | 51 ms |
+| C tytuł jednostki wpisany dosłownie | 300 | **74 %** | 93 % | 96 % | 372 ms |
+| D fraza prawnika bliska zagadnieniu | 149 | **50 %** | 75 % | 80 % | 428 ms |
+| D opis sytuacji własnymi słowami | 149 | **24 %** | 42 % | 48 % | 169 ms |
+| B 12 pierwszych słów tezy → przepis główny | 300 | **12 %** | 18 % | 20 % | 199 ms |
+
+Zestaw D: 150 losowych przepisów z tytułem z aktów w mocy; zapytania napisali agenci-prawnicy
+bez dostępu do wyszukiwarki, bez numeru artykułu i bez nazwy aktu.
+
+## Trafiony właściwy akt
+
+| Zestaw | akt @1 | akt @5 |
+|---|---:|---:|
+| D fraza bliska zagadnieniu | 80 % | 95 % |
+| D opis sytuacji | 52 % | 75 % |
+| C tytuł dosłownie | 80 % | 95 % |
+| B początek tezy | 28 % | 50 % |
+
+## Wynik oceniony — czy odpowiedź jest trafna, choć nie jest wzorcem
+
+Przepis wzorcowy to jeden z możliwych dobrych wyników. Wszystkie 188 zapytań zestawu D, w których
+wzorzec nie stanął na pozycji 1, ocenili agenci-prawnicy: czy w pierwszej piątce jest przepis, który
+prawnik przyjąłby jako odpowiedź. Ocena surowa — wspólne słowo albo ten sam dział prawa nie wystarcza,
+wątpliwość rozstrzyga na nietrafny. Oceny: `OCENA-AGENTOW-20260915.json`.
+
+| Zestaw | Zapytań | trafny @1 | trafny @5 |
+|---|---:|---:|---:|
+| D fraza prawnika bliska zagadnieniu | 149 | **61 %** | **81 %** |
+| D opis sytuacji własnymi słowami | 149 | **32 %** | **52 %** |
+
+Bez przepisów czysto technicznych i bez przepisów przypiętych w bazie do złego aktu (100 zapytań):
+fraza bliska zagadnieniu 60 % / 82 %, opis sytuacji 34 % / 55 %.
+
+**Zestaw B nie nadaje się na wskaźnik.** Z 40 losowych chybień tylko 21 miało wzorzec rzeczywiście
+zgodny z tezą, a w 13 dwanaście pierwszych słów tezy nie pozwalało rozpoznać zagadnienia. Wzorcem jest
+przepis najczęściej powołany w orzeczeniu, a to zwykle przepis procesowy: art. 477 k.p.c. jest wzorcem
+w 60 z 300 zapytań. Na 15 rzetelnych przypadkach wyszukiwarka trafiła 2.
+
+## Przyczyny chybień, które da się usunąć
+
+1. **Sygnatury — 30 % zamiast ~98 %.** Dwie wady w warstwie zapytań:
+   * rozbiór nie rozpoznaje sygnatur sądów administracyjnych („VIII SA/Wa 25/15”, „OSK 1117/04”,
+     „FSK 1952/04”) — 162 z 300 zapytań poszło jako opisowe;
+   * `sygnatura_norm` w bazie jest wersalikami („II CA 74/13”), a rozbiór zachowuje wielkość liter
+     („II Ca 74/13”) — 47 rozpoznanych sygnatur nie znalazło orzeczenia.
+   Po obu poprawkach ta sama próbka daje 295 z 300 (sprawdzone zapytaniem do bazy).
+2. **Przepisy ustawy o Policji pod ustawą o podatkach i opłatach lokalnych.** Skrót `UPOL` rozwiązano do
+   `DU/1991/31`; z 399 jednostek tego aktu około 305 ma treść ustawy o Policji. W zestawie D 7 ze 150
+   przepisów miało treść niepasującą do aktu — agenci zgłosili to sami.
+3. **Tytuły jednostek, które nie są tytułami.** Część jednostek ma w `tytul` początek treści
+   („Prezes Urzędu, w drodze decyzji:”) albo tytuł powtarzany w wielu aktach („Zmiana ustawy o podatku
+   dochodowym…”). W zestawie C 22 z 78 chybień na pozycji 1 miało przed wzorcem jednostkę o identycznym
+   tytule.
+4. **Adres z indeksem górnym.** „art. 449^9 kc” nie trafia torem dosłownym; „art. 449⁹ kc” i
+   „art. 4499 kc” trafiają dopiero wektorem.
