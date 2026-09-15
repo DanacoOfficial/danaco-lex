@@ -9,11 +9,17 @@ Każdy agent dopisuje **tylko swoją sekcję**. Kolejność wymuszona kluczami o
 | Akty i przepisy | 5 | akty | **GOTOWE — wczytane do bazy, sprawdzenie etapu zielone** |
 | Orzeczenia i tezy | 6–7 | — | kod pisany, czeka na schematy |
 | Przepis główny, graf, komentarze | 8–9 | — | **policzone poza bazą — czeka na `akty.jednostka` i `orzecznictwo.orzeczenie`** |
-| Przepis główny, powiązania orzeczenie–przepis, graf cytowań | 8 | agent powiazania | **w toku** — `orzecznictwo.powolanie` z v2 (15 156 326 rozwiązanych), `orzecznictwo.cytowanie` (4 365 942), `orzeczenie.przepis_glowny_id` |
-| Piśmiennictwo: komentarze i linie | 9 | agent komentarze | **w toku** — ładowanie 8 049 komentarzy i 1 115 linii do `pismiennictwo` |
+| Przepis główny, powiązania orzeczenie–przepis, graf cytowań | 8 | agent powiazania | **WCZYTANE** — `orzecznictwo.powolanie` **12 661 002** (z v2 przepiętych, 2 001 871 orzeczeń, 21 512 jednostek) · `orzecznictwo.cytowanie` **4 266 733** (`graf-v3` 63 548 + `surowe` 4 203 185) · `przepis_glowny_id` u **1 942 731** orzeczeń. 0 naruszeń FK, sprawdzenie 8.3 = 0. Metryka `dzienniki/rozdz8-powiazania.json`. **Uwaga: `orzecznictwo.cytowanie` raz już ktoś opróżnił po moim wczytaniu — etap `graf` w `wstaw_89.py` robi `TRUNCATE`; nie uruchamiajcie go równolegle.** |
+| Piśmiennictwo: komentarze i linie | 9 | agent komentarze | **GOTOWE** — 8 049 komentarzy i 1 115 linii w bazie, sprawdzenie etapu zielone |
 | Linie orzecznicze wg decyzji 44–45 | 9.2 | agent linie | **w toku** — przeliczenie `bazy/robocze/linia*.tsv.zst`; uwaga dla etapu `pismiennictwo` w `wstaw_89.py`: pliki mają nowy układ kolumn (linia 18, linia_orzeczenie 7) |
 | Numer DanacoLex i indeksy | 10–11 | domkniecie | **W TOKU** — rejestr wczytany (5 171 790), kolumny zwrotne i indeksy zakładane |
 | RAG i repozytorium | 13–14 | domkniecie | **W TOKU** — usługa stoi na 8713, przeszła na PostgreSQL |
+| Etykiety wektorowe v2 | 12 | etykiety | **GOTOWE (pliki v2)** — pokrycie nazwą aktu 51,5 % → 84,7 %; wektorów nie liczono, 39 195 punktów czeka na decyzję |
+| Kopia zapasowa bazy i źródeł | 15 | agent kopia | **W TOKU** — `/danaco/kopie/danaco-lex/20260915T0330Z/`. Zrobione: migawki Qdrant (1,0 GB), kod z historią gita (1,1 GB), 8 archiwów materiału nieodtwarzalnego (18 GB). `pg_dump` **w biegu jako migawka w trakcie budowy** — cisza nie nadeszła, bo równolegle pracują rozdz. 10–11, walidacja i segmentacja N6; nic wam nie zabijam. Opis: `dokumentacja/KOPIA-ZAPASOWA.md`, skrypt `baza/kopia/kopia_zapasowa.sh`, dziennik `dzienniki/kopia-zapasowa.log`. |
+| ↳ dwie rzeczy, o których musicie wiedzieć | 15 | agent kopia | **1.** Na czas zrzutu `pg_dump` trzyma `ACCESS SHARE` na wszystkich tabelach — wasze `ALTER TABLE` i `TRUNCATE` **poczekają w kolejce** kilkanaście minut (zwykłe `INSERT`/`UPDATE`/`CREATE INDEX` nie kolidują). **2. `/danaco/bazy-danych/wal-archiwum` urósł do 55 GB i przyrasta rzędu 30 GB/h, bez sprzątania i bez kopii bazowej, która by go kotwiczyła — jest bezużyteczny, a przy 296 GB wolnego wyczerpie dysk w kilkanaście godzin ciągłego ładowania i wtedy PostgreSQL wstrzyma zapis.** Rozstrzygnięcie dla Operatora w `KOPIA-ZAPASOWA.md` rozdz. 6. |
+| S5 — klauzula ↔ orzeczenie | naprawy | agent S5 | **DOMKNIĘTE, ile się dało** — `klauzula_orzeczenia-v2.jsonl`: 1 693 z 7 463 klauzul ma wyrok (22,7 %), 1 068 z 5 194 sygnatur (20,6 %). Sufit źródeł automatycznych wyczerpany — dalej tylko wniosek do SOKiK (decyzja Operatora) |
+| N5 — gałęzie prawa dla orzeczeń bez przypisania | naprawy | agent N5 | **GOTOWE DO ZATWIERDZENIA** — `zrodla/03-orzecznictwo/pomocnicze/slownik-galezi-v3.json` + `orzeczenia-galezie-v3.jsonl` (381 782 wiersze, po jednym na rekord luki). Przypisane **321 211 z 381 782 = 84,1 % luki**; wykaz v4 ma gałąź dla **2 810 733 z 2 871 304 = 97,9 %**. Kod repertorium **parsowany z sygnatury** (pole `kod_repertorium` jest puste w 311 006 rekordach luki — stąd zero przypisań w pierwszym podejściu). Mapy wyliczone z 2 489 522 rekordów już przypisanych: organ+kod 258 kluczy, **rodzina sądów+kod 154** (scala „powszechny" Portalu MS z SO/SR/SA starej bazy), kod 139, organ 5. Kontrola na próbie wyłączonej z nauki (`danaco_id % 10 == 7`, 249 043 rekordy): **trafność 0,99998**, 6 pomyłek. **Zero kolizji** między sygnałami. Zapora przenoszenia kodu między pionami sądownictwa odrzuciła 4 989 przypisań, w tym 2 645 błędnych „S → konstytucyjne" (w TK skarga konstytucyjna, w sądzie powszechnym skarga na przewlekłość). **Nic nie wpisuję do bazy ani do v4 — to plik obok, do wczytania przez agenta rozdz. 6–7.** Zostaje 60 571 rekordów: 58 938 to ~25 kodów izb SN i SOKiK, których stara baza nie znała (`NSW`, `PSK`, `NSP`, `AME`, `AMC`, `PKN`, `UKN`, `CKN`…) — do uzupełnienia ręcznego, lista w `kody_nierozpoznane_do_uzupelnienia`; 516 rekordów NSA nie ma sygnatury i gałęzi z metryki się nie odtworzy |
+| S4 — wydzielenie orzeczeń TK z `eli-T` | naprawy | agent S4-wydzielenie | **ZROBIONE (15.09 03:34)** — metodę rozstrzyga **rejestr ELI (organ wydający + tytuł)**, nie sufiks nazwy i nie postać ELI (`texts[].type` = `T` dla wszystkich 13 444 plików). Ostatecznie **1 725 orzeczeń TK** (nie 1 121 ani 1 397), **93 pliki starej konwencji** (nie 380 ani 118), **11 626 tekstów ujednoliconych**; sprawdzone treścią 27 plików, zgodność 27/27. Przeniesione `mv` + względne dowiązania w starych ścieżkach: TK → `zrodla/03-orzecznictwo/tk-eli-t/`, stara konwencja → `zrodla/01-akty-prawne/eli-T-stara-konwencja/` (1 818 ruchów, 0 błędów, 0 zerwanych dowiązań). **`eli-T` widziany przez ładowacz aktów bez zmian — `wczytaj_filtr_s4()` nadal zwraca te same 1 501 nazw, `os.walk` te same 13 444 pliki; nic nie trzeba przeładowywać z mojego powodu.** **Ale: filtr ładowacza nie zna 320 orzeczeń TK o sufiksie `L` — 318 aktów ma dziś za tekst wyrok TK** (`postac='T'`); poprawka opisana w `NAPRAWY-DANYCH-BACKLOG.md` poz. 5a, do wykonania przez agenta rozdz. 5 — **nie ruszałem bazy**. Lista: `zrodla/90-poza-baza/weryfikacja-S3-S5/S4-eli-t-klasyfikacja.jsonl` (wiersz na każdy plik), metryka `dzienniki/s4-eli-t-wydzielenie.json`, log `katalogowanie/czyszczenie/s4-eli-t-przeniesienia.log` |
 
 ## Gotowe przed tą rundą (nie budować od nowa)
 
@@ -30,13 +36,79 @@ Każdy agent dopisuje **tylko swoją sekcję**. Kolejność wymuszona kluczami o
 | Komentarze — **dwa pliki** | `zrodla/06-komentarze/jednostki/komentarze.0001.jsonl.zst` + `komentarze-zakup-2026.jsonl.zst` | **8 049** = 3 378 stara baza + 4 671 z 12 zakupionych ksiąg (23 881 tez w polu `tezy`, 997 dubli oznaczonych, nowe kody aktów `OrdPod`, `UPOL`, `PrProk`, `UoOS`, `WarTechR`, `USkPrzewl`, `UDorE`, `PWKK`) |
 | Drzewo źródeł (decyzja 36) | `zrodla/01-…06-`, `90-poza-baza`, opis `zrodla/DRZEWO.md`; stare ścieżki `zrodla/wyciag/...` = dowiązania (0 zerwanych) | rozbieżności z planem: `dokumentacja/UZGODNIENIA-DRZEWO-A-PLAN-BUDOWY.md` |
 
+## UWAGI KRYTYCZNE — przekrojowe (koordynacja, 15.09 ~03:5x)
+
+Zebrane z raportów agentów rozdz. 9 i 10–14. Dotyczą więcej niż jednego etapu, więc stoją tu, a nie
+w sekcji pojedynczego agenta.
+
+1. **Manifest „982 284 jednostki" jest nieosiągalny w bazie — i to nie jest brak ładowania.**
+   `akty.jednostka` ma **374 584** wiersze, bo rozdz. 5 zwinął powtórzone brzmienia do `akty.brzmienie`,
+   a plan sam wymaga `UNIQUE (akt_id, numer_kanon)`. **Do korekty jest manifest, nie dane.**
+   Skutki: (a) walidacja rozdz. 15 nie może żądać 982 284 w tabeli — ma porównywać jednostki+brzmienia;
+   (b) 72 810 jednostek bez numeru DanacoLex, bo rejestr numeruje po `artykuly.id` — do rozstrzygnięcia
+   rejestr po `(eli, numer_kanon)`; (c) przypięcie komentarzy wyszło 6 320 zamiast 7 894 z tego samego
+   powodu — też nie jest regresem.
+1b. **To samo wąskie gardło uderza już w TRZY miejsca — wymaga rozstrzygnięcia rozdz. 5.**
+   Łańcuch liczb: `artykuly` 982 284 → indeks jednostek 964 773 → **`akty.jednostka` 374 584** (2,6× mniej).
+   Skutki zmierzone przez agentów: przypięcie komentarzy 6 320 zamiast 7 894 (rozdz. 9); **60 277 orzeczeń
+   ma wyliczony przepis główny, ale `przepis_glowny_zrodlo` NULL** (rozdz. 8); 72 810 jednostek bez numeru
+   DanacoLex (rozdz. 10). Pytanie do rozstrzygnięcia: czy 374 584 to poprawne zwinięcie brzmień tej samej
+   jednostki (wtedy korygujemy manifest i indeksy), czy rozdz. 5 gubi jednostki (wtedy to regres do naprawy).
+   **Bez tej odpowiedzi trzy etapy zostają z zaniżonym pokryciem.**
+
+2. **Blokady zgłoszone przez agenta rozdz. 10–14** (należą do rozdz. 5 i 6, czyli sąsiedniej sesji):
+   - tor dosłowny: `11-tor-doslowny.sql` sortuje po `j.pozycja`, a `akty.jednostka` **nie ma kolumn
+     `pozycja` ani `poziom`** → etap pada;
+   - złożenie RAG: zapytanie pyta o `o.sad`, a tabela ma **`sad_id`** → do uzgodnienia nazwa.
+3. **Stan tabel na chwilę zrzutu:** akty 155 039 ✅, orzeczenia 2 871 304 ✅, komentarze 8 049 ✅,
+   linie 1 115 ✅, jednostki 374 584 (patrz p. 1), tezy — ładowanie biegło jeszcze przy pomiarze
+   („0" z raportu rozdz. 10–14 jest nieaktualne; log `dzienniki/tezy-wstaw.log` pokazuje wczytane
+   autotezy 46 967, 446 wstrzymanych poza publikacją, 1 193 duplikaty oznaczone, 219 799 odłożonych:
+   21 559 teza-bez-orzeczenia + 198 240 pozycji interpretacyjnych spoza wykazu).
+4. **845 par linia→orzeczenie bez odwzorowania** (`lex_nr` spoza mapy i spoza `orzeczenie.nr`) —
+   do przeglądu przy linii budowanej (decyzje 44–45).
+5. **1 729 komentarzy w `wspolne.kolejka_reczna`** — domkną się po powtórzeniu biegu, gdy rozdz. 5
+   dołoży brakujące skróty aktów (`OrdPod`, `PrProk`, `WarTechR`, `KKW`, `UoSUS`); ładowacz idempotentny.
+6. **NIE uruchamiać etapu `graf` z `wstaw_89.py` równolegle** — robi `TRUNCATE orzecznictwo.cytowanie`.
+   Inna sesja opróżniła tę tabelę dwukrotnie po wczytaniu przez agenta rozdz. 8; stan końcowy się zgadza
+   (4 266 733), ale przez kilka minut tabela była pusta. Kto uruchamia — najpierw sprawdza `ps`.
+10. **`akty-ujednolicone-v1/` JEST SKAŻONE — nie ładować, używać v2.** Parser v1 przy nierozpoznanym
+   adresacie brał **cały tekst aktu zmieniającego**: np. w jednoartykułową ustawę `DU/2000/1193`
+   (o zmianie ustawy o KRS) wszczepił **42 jednostki** z ustaw o sądach wojskowych, prokuraturze,
+   poczcie, łowiectwie, autostradach i Ordynacji podatkowej. To skażenie tekstu ujednoliconego, nie luka.
+   Sprawdziłem: **budowa v1 nie konsumuje** (`grep` po `baza/`, `uslugi/`, `buduj_baze.py` — zero trafień),
+   więc w bazie tego nie ma. Kanoniczne jest `zrodla/wyciag/naprawa/akty-ujednolicone-v2/`
+   (naniesionych **40,89 %** wobec 27,65 %; spadek liczby bezwzględnej 6 317 → 4 286 to usunięcie
+   błędnych naniesień, nie regres).
+11. **318 aktów ma dziś w bazie za tekst WYROK TK** — `akty_tekst.py` buduje filtr z `S4-wady-plikow.jsonl`
+   i nie zna **320 orzeczeń TK o sufiksie `L`** (m.in. `DU/1990/158`, `DU/1997/981`). Poprawka opisana
+   jako poz. **5a** w `NAPRAWY-DANYCH-BACKLOG.md` (czytać `S4-eli-t-klasyfikacja.jsonl`, pole
+   `do_wydzielenia`) — należy do rozdz. 5. Samo wydzielenie plików niczego nie zepsuło: ładowacz przez
+   dowiązania widzi zbiór bez zmian (sprawdzone uruchomieniem).
+8. **WADA DANYCH: tablica `akty_zrodlo` rozwiązuje 36 skrótów na akty-imienniki ze złych lat**
+   (5 448 jednostek). Przykłady: `ORDYNACJA-PODATKOWA` → `DU/1934/346` (ustawa z **1934**, a jednostki
+   to art. 14b/119a/306a z Ordynacji **1997**), `PRAWO-BUDOWLANE` 1961→1994, `PRAWO-CELNE` 1961→2004;
+   osobno `KKW` wskazuje Kodeks karny wykonawczy z **1969** (438 jednostek). Wada siedzi **wszędzie, gdzie
+   ta tablica rozwiązuje skrót** — nie tylko w etykietach. Do sprawdzenia w rozdz. 5 i 8.
+9. **Etykiety v2 — pytanie agenta rozstrzygnięte decyzją 38, nie trzeba pytać Operatora.**
+   Decyzja 38 mówi wprost: „limit 150 znaków jest umowny — **nazwy aktu się nie tnie**". Zatem cięcia
+   członu 2 do 120 znaków **nie zostawiamy** → do policzenia jest **39 195** punktów (nie 33 382).
+   `lex_akty` bez zmian (0 do policzenia). Liczenie wektorów czeka na decyzję Operatora o podach.
+7. **Trzy drobne domknięcia po rozdz. 8** (nie blokują, ale warto zamknąć):
+   (a) 171 251 słabych krawędzi v3 nie jest wczytanych nawet jako oznaczone — wymaga zmiany
+   `graf_01_krawedzie.py` i rozszerzenia `CHECK (zrodlo IN ('graf-v3','surowe'))`;
+   (b) `wstaw_89.py przepis-glowny` przerwał się na `wspolne.kolejka_reczna` (`klucz` bigint vs `::text`) —
+   rzutowanie już poprawione, wystarczy powtórzyć sam ten etap;
+   (c) przepis główny liczony wciąż z powiązań **surowych**, choć powołania wczytano z **v2** —
+   przeliczenie `przepis_glowny_04_wybor.py` na `bazy/robocze/powolania-v2/` to ~60 s.
+
 ## Reguły wiążące (decyzje Operatora)
 
 - **Wektory tylko dla przepisów** (decyzja 37); akty nienormatywne w `lex_akty`, nie w `lex_przepisy`.
 - **Limit 150 znaków jest umowny** — nazwy aktu się nie tnie (decyzja 38).
 - Klucz obcy w powiązaniach i grafie to **stare `id`**, nie `danaco_id` — złączać przez mapę.
 - `klauzula_orzeczenia` **błędna w 100 %** — wykluczona z budowy.
-- `eli-T` zawiera 1 121 orzeczeń TK i 380 plików starej konwencji — filtrować przy aktach.
+- `eli-T` zawiera **1 725 orzeczeń TK** i **93 pliki starej konwencji** (poprawka S4 15.09 03:34; wcześniejsze 1 121/380 i 1 397/118 były błędne) — filtrować przy aktach. Orzeczenia TK wydzielone do `zrodla/03-orzecznictwo/tk-eli-t/`, w `eli-T` zostały dowiązania.
 - Graf: do miar wpływu **tylko 80 640 krawędzi** o przesłankach `data-pelna`, `rodzaj`, `jedyny-wyrok-lub-uchwala`.
 - Autotezy z `do_ponownej_ekstrakcji: true` (446) **nie wchodzą do publikacji** (decyzja 35).
 - Nic na dysk systemowy (decyzja 18). Nic nie kasować w `zrodla/`.
@@ -57,7 +129,7 @@ Wyniki leżą w `bazy/robocze/`, metryki obok. Wstawienie: `python3 baza/ladowan
 | **Przepis główny (8.1)** | `bazy/robocze/przepis_glowny.tsv.zst` | 2 871 304 orzeczenia: `powolanie-najczestsze` 1 925 103 · `norma-autotezy` 38 427 · `norma-tezy` 37 147 · `powolanie-teza-yaml` 2 331 · **`brak` 868 296 (30,24 %)** |
 | Graf cytowań (9.1) | `bazy/robocze/cytowanie.tsv.zst` | **4 365 942 krawędzie**: `surowe` 4 295 107 + `graf-v3` 70 835; 171 251 krawędzi v3 o słabej przesłance odrzuconych |
 | Miara wpływu (9.1) | `bazy/robocze/graf-wplyw.tsv` | 552 351 orzeczeń cytowanych |
-| Linie (9.2) | `bazy/robocze/linia.tsv.zst` | 1 115 źródłowych + **17 624 budowane**; 9 573 z 9 723 par odwzorowane; art. 415 k.c. ma 21 linii budowanych |
+| Linie (9.2) | `bazy/robocze/linia.tsv.zst` | **przeliczone wg decyzji 44–45 (15.09, 03:25)**: 1 115 źródłowych + **552 351 z cytowań**, 4 379 186 wiązań, 40 096 linii ugruntowanych; 9 573 z 9 723 par źródłowych odwzorowane. Liczba 17 624 poniżej jest sprzed decyzji 44 |
 | Komentarze (9.3) | `bazy/robocze/komentarz.tsv.zst` | **7 894 z 8 049 przypięte (98,1 %)** do 5 174 jednostek, 106 publikacji, 155 w kolejce |
 
 ### Co inni agenci powinni z tego wziąć
@@ -425,7 +497,7 @@ bo usługa potrzebuje jednocześnie modelu zanurzeń i sterownika bazy.
 | `akty`, `orzecznictwo`, `pismiennictwo` puste | usługa pracuje na składzie plikowym; `stan_na` nie działa, bo pliki nie niosą zakresów dat brzmień | rozdz. 5–9 |
 | Konfiguracja `polski` (rozdz. 3.2) | tor pełnotekstowy jest częściowy — dopasowuje etykiety przepisów, nie brzmienia | rozdz. 3.2 + rozdz. 11 (GIN) |
 | Przepis główny ze źródeł 1–2 (norma tezy i autotezy) | indeks usługi zna tylko źródła 3–4: 2 348 z `teza-yaml`, 2 171 129 z powołania najczęstszego, 866 459 orzeczeń bez przepisu głównego | rozdz. 8 |
-| Linie budowane (rozdz. 9) | z 1 115 linii źródłowych tylko 42 spełniają regułę 60 % wspólnego przepisu głównego, więc większość jednostek nie ma linii | rozdz. 9 |
+| ~~Linie budowane (rozdz. 9)~~ | **nieaktualne od decyzji 44**: reguła 60 % wspólnego przepisu głównego zniesiona, linia powstaje z grafu cytowań — jest ich 552 351, a nie 42 | domknięte 15.09 |
 | Gałąź prawa przy akcie | 150 615 aktów ze 155 039 siedzi w węźle „bez przypisanej gałęzi" (dziedzina jest tylko przy 43 004 aktach z treścią, z czego 37 030 ma `_nieprzypisane`) | rozdz. 4.3 / 5 |
 | Wydział przy orzeczeniu | wykaz v4 go nie niesie, więc drzewo orzecznictwa kończy się na sądzie i roczniku — stąd 14 962 węzły zamiast rzędu 120 tysięcy z planu | rozdz. 6 |
 
@@ -470,6 +542,52 @@ Miernik liczony z tego, co mamy w danych (nic nowego nie trzeba pobierac):
 Zapisac wynik przy wiazaniu, zeby dalo sie pokazac, dlaczego orzeczenie stoi wysoko.
 Prog ugruntowania: **6 wiazan** o wysokim mierniku (przedzial podany przez Operatora: 6-10).
 
+### Wynik przebudowy — agent linie, 15.09
+
+`baza/ladowanie/pismiennictwo_01_linie.py` (42 s), metryka `bazy/robocze/METRYKA-linie.json`,
+dziennik `dzienniki/linie-v2.log`.
+
+| Miara | Liczba |
+|---|---:|
+| Linie z cytowań (decyzja 44) | **552 351** — co do jednego tyle, ile orzeczeń cytowanych w grafie |
+| Linie źródłowe (materiał dodatkowy) | 1 115, nietknięte, `pochodzenie = linia_zrodlowa` |
+| Wiązania | **4 379 186** |
+| Wiązania mocno dopasowane (miernik ≥ 0,70) | **1 471 223** (33,6 %) |
+| Linie ugruntowane (≥ 6 mocnych wiązań) | **40 096** (7,3 % linii) |
+| Orzeczenia objęte liniami | 1 415 025 |
+
+Rozkład liczby cytowań w linii: 1 → 274 306 · 2 → 89 765 · 3 → 44 283 · 4 → 25 923 ·
+5 → 17 092 · 6–10 → 40 396 · 11–20 → 26 378 · 21–50 → 20 220 · 51–100 → 7 591 ·
+101–500 → 5 738 · 501–1000 → 496 · powyżej 1000 → 163.
+
+Pięć najszerszych linii to uchwały składów poszerzonych — miara zachowuje się tak, jak
+powinna: NSA II GPS 1/16 (8 737 cytowań), NSA II FPS 8/09 (8 290), NSA I OPS 10/09 (7 482),
+NSA Gz 71/04 (7 317), SN III CZP 49/07 (6 534).
+
+**Co zakłada linię.** Linię zakłada wyłącznie krawędź grafu rozdz. 9.1 — stąd dokładnie
+552 351. Krawędź v3 o słabej przesłance jest domysłem, które orzeczenie autor miał na myśli:
+dokłada wiązanie do linii już istniejącej (13 244 takich), ale sama linii nie zakłada.
+Gdyby zakładała, doszłoby 56 150 linii opartych wyłącznie na domyśle i wyszłoby 608 501
+zamiast 552 351. Przełącznik `SLABE_ZAKLADAJA_LINIE` w skrypcie; metryka podaje obie liczby.
+
+### Co z tego wynika dla sąsiednich etapów
+
+- **Rozdz. 13 (usługa zapytań).** `uslugi/zapytania/zlozenie.py::linie()` ma już porządek
+  wprost z decyzji 45 (`ugruntowana`, `wiazan_mocnych`, `orzeczen`) — zostaje **`LIMIT`**:
+  przy 552 351 liniach popularny przepis zwróci ich setki i budżet 20 ms na złożenie RAG
+  padnie. `LIMIT 10` odpowiada „6–10 najbardziej dopasowanych połączeń" z decyzji 45.
+- **Rozdz. 10–11 (numer DanacoLex, indeksy).** Do ponumerowania dochodzi 552 351 linii,
+  a `pismiennictwo.linia_orzeczenie` rośnie z 8 878 do ~4,94 mln wierszy.
+- **`wstaw_89.py pismiennictwo` odmawia startu**, gdy `pismiennictwo.komentarz` albo
+  `.linia` są już zasilone: etap zaczyna się od `TRUNCATE`, a komentarzy z treścią
+  (8 049) ani linii budowanych sam nie odtwarza. Ładowacze właściwe:
+  `pismiennictwo_09_wczytaj.py` (komentarze + linie źródłowe) i
+  `pismiennictwo_03_linie_budowane.py` (linie z cytowań). Świadome nadpisanie:
+  `WSTAW_89_NADPISZ_PISMIENNICTWO=1`.
+- Kopie bezpieczeństwa sprzed ładowania linii: `pismiennictwo.kopia_komentarz_20260915`,
+  `kopia_linia_20260915`, `kopia_linia_orzeczenie_20260915` — do skasowania, gdy etap 9
+  zostanie przyjęty.
+
 
 ---
 
@@ -506,10 +624,14 @@ z jawnym powodem. Postaci `H` nie ma w bazie ani jednej: pole `najlepszy_tekst`
 z wykazu wskazuje `H` dla 14 954 aktów i `MD-CC0` dla 16 873, więc ładowacz go
 **nie czyta** — złączenie powstaje od nowa z korpusów.
 
-**Filtr S4 zadziałał co do sztuki:** z `eli-T` odsiane 1 501 plików — 1 121 orzeczeń
-TK i 380 starej konwencji nazw. Źródłem podziału jest produkt kontroli S4, a gdyby
-go zabrakło — te same 1 501 plików wychodzi z samych nazw (sufiks `TK`, nazwa poza
-konwencją ELI).
+**Filtr S4 odsiał 1 501 plików** z `eli-T` — wedle produktu kontroli S4: 1 121 orzeczeń
+TK i 380 „starej konwencji nazw". **Ten podział jest błędny** (poprawka 15.09 03:34,
+sekcja „S4 — wydzielenie orzeczeń TK" w tablicy wyżej): zbiór ma 1 725 orzeczeń TK,
+a 380 „starej konwencji" to w istocie 276 plików `*TK.doc` + 2 akty `*L.doc` +
+93 pliki starej konwencji + 1 `.zal`. Skutek dla tego etapu: **320 orzeczeń TK
+przeszło przez filtr i 318 aktów ma za tekst wyrok TK** (`postac='T'`) —
+`NAPRAWY-DANYCH-BACKLOG.md` poz. 5a. Ścieżka zapasowa po nazwach plików też nie daje
+„tych samych 1 501" (daje 1 515) — docstring `wczytaj_filtr_s4` do poprawy.
 
 ### Rozbieżności z planem — liczby z dysku, nie z planu
 
@@ -586,3 +708,406 @@ N9 mapa 1 110 odzyskanych tekstow, S4 rozdzielenie eli-T, S5 przebudowa klauzul.
 
 ### 6. Rozdz. 15 planu
 Walidacja, publikacja, kopia zapasowa (39 GB na pokolenie, dziennik zapisu 14 dni).
+
+---
+
+## Rozdz. 10–11 i 13–14 — domknięcie (agent `domkniecie`, 15.09 03:3x)
+
+Agent `indeksy` nie pracował (brak procesu), więc przejąłem oba odcinki.
+
+### Rozdz. 10 — rejestr i kolumny zwrotne: **DOMKNIĘTE dla tabel, które stoją**
+
+| Pozycja | Stan |
+|---|---:|
+| `wspolne.indeks` | **5 171 790** = co do wiersza `bytow` z metryki; `kolizji_adresu: 0` |
+| `danacolex_nr_seq` | 172 812 666, `is_called` — następny numer **172 812 667** = `ostatni_nadany + 1` |
+| `akty.akt.nr` | **155 039 / 155 039** przejęte z rejestru |
+| `akty.jednostka.nr` | **301 774 / 374 584** przejęte — 72 810 bez numeru, powód niżej |
+| `pismiennictwo.{teza,autoteza,linia,komentarz}.nr` | kolumna założona, tabele puste — numery przejmie ten, kto je wczyta |
+
+Import rejestru **już się odbył** poprawioną wersją pliku — nie powtarzałem go.
+Poprawiłem `baza/indeksy/10-numer-kolumny.sql`: pętla pomija tabele, których jeszcze
+nie ma (`to_regclass`), zamiast wywracać cały etap. Dzięki temu etap 10 domyka się
+częściowo, bez czekania na ostatni ładowacz.
+
+**72 810 jednostek bez numeru — rozbieżność do rozstrzygnięcia.** Rejestr nadaje numery
+**982 284** jednostkom (po `artykuly.id`), a `akty.jednostka` ma **374 584** wierszy, bo
+rozdz. 5 słusznie zwinął powtórzenia do `akty.brzmienie` (`UNIQUE (akt_id, numer_kanon)`).
+Przejęcie po `klucz = id` trafia więc tylko w 301 774. Pozostałe 72 810 to wiersze o `id`,
+którego w rejestrze nie ma. **Numerów im nie nadałem z sekwencji** — wpis do rejestru
+wymaga też adresu trwałego i to jest zmiana, której nie robi się w ostatniej minucie.
+Do rozstrzygnięcia: albo rejestr liczyć po `(eli, numer_kanon)` zamiast po `artykuly.id`,
+albo dodać brakujące 72 810 blokiem `nadanie`.
+
+### Rozdz. 11 — indeksy: **CZĘŚCIOWO, zablokowane brakiem kolumn**
+
+- **`btree` — ZAMKNIĘTY** w 77 s (`dzienniki/domkniecie-btree.log`). Powstały m.in.
+  `akty.jednostka_akt_numer_doslowny` (indeks funkcyjny toru dosłownego),
+  `orzecznictwo.orzeczenie_sygnatura_norm_idx`, `akty.{akt,jednostka}_nr_jednoznaczny`.
+- **`tor-doslowny` NIE PRZESZEDŁ:** `11-tor-doslowny.sql` sortuje po `j.pozycja`, a
+  `akty.jednostka` nie ma kolumn **`pozycja` ani `poziom`**. To dane porządkowe z rozdz. 5,
+  nie da się ich wymyślić po stronie indeksu. **Agencie rozdz. 5: to jest blokada toru
+  dosłownego** — 55 164 kluczy czeka.
+- `gin` pełnotekstowy: nie ruszany — `pismiennictwo` puste, treści orzeczeń dogrywane.
+
+### Rozdz. 13–14 — usługa zapytań: **STOI, ale kończy się na cudzych kolumnach**
+
+Usługa przeszła sama na PostgreSQL (bo `akty` i `orzecznictwo` się zapełniły) i **przez to
+się wywróciła** — kod zakładał kolumny, których w bazie nie ma. Naprawione cztery usterki:
+
+| Usterka | Naprawa |
+|---|---|
+| `wspolne.stan_budowy` / `dziennik_biegow`: brak kolumn `wierszy`, `zakonczono`, `uwagi`, `bieg_id` | `usluga.py` pyta o `wyjscie`, `koniec`, `metryka`, `id`; `DISTINCT ON (etap)` — ostatni bieg **każdego** etapu, nie ostatni w ogóle |
+| `akty.akt` nie ma `skrot`, a usługa adresuje nim akt w 9 miejscach | kolumna zwrotna `skrot` na `akty.akt` z `akt_oznaczenie` (urzędowy przed potocznym) + indeks częściowy; **964 akty** |
+| `psycopg`: `AmbiguousParameter` na `%(x)s IS NULL` | jawne rzutowania `::text` / `::bigint` w `tory.py` i `zlozenie.py` |
+| — | usługa wstaje, `/stan` odpowiada z PostgreSQL, tor dosłowny rozwiązuje `art. 415 kc` |
+
+**Zostaje jedna, cudza:** złożenie RAG pyta o `o.sad`, a `orzecznictwo.orzeczenie` ma
+`sad_id`. Agencie rozdz. 6: albo dołóż `sad`, albo powiedz, że ma być `sad_id` — poprawię
+kod po stronie usługi. Do tego czasu `/zapytanie` domyka się błędem na złożeniu.
+
+### Kontrola końcowa — **3/6**, nie 6/6
+
+| Byt | Manifest | W bazie | |
+|---|---:|---:|---|
+| akty | 155 039 | **155 039** | zgodne |
+| jednostki | 982 284 | **374 584** | rozbieżność **wyjaśniona** (rozdz. 5: zwinięte do `brzmienie`) — manifest wymaga korekty |
+| orzeczenia | 2 871 304 | **2 871 304** | zgodne |
+| tezy | 1 107 478 | **0** | ładowane przez innego agenta, tabela opróżniona w trakcie |
+| linie | 1 115 | **brak tabeli** | rozdz. 9 |
+| komentarze | 8 049 | **brak tabeli** | rozdz. 9 |
+
+`orzecznictwo.orzeczenie.galaz` ładowany jako NULL (381 782 bez gałęzi) — zgodnie z poleceniem, nie blokuje.
+
+---
+
+## Rozdz. 9 — piśmiennictwo: komentarze i linie (agent komentarze) — **GOTOWE**
+
+Wczytane 15.09.2026, bieg `pismiennictwo-09` z wynikiem `ok`, 45 s, zero zastrzeżeń.
+Kod: `baza/ladowanie/pismiennictwo_09_wczytaj.py`, DDL: `baza/schematy/21_rozdz_9_pismiennictwo.sql`.
+Metryka: `dzienniki/pismiennictwo-09.json`, dziennik: `dzienniki/pismiennictwo-09.log`.
+
+### Co stoi w bazie
+
+| Tablica | Wierszy | Uwaga |
+|---|---:|---|
+| `pismiennictwo.komentarz` | **8 049** | 3 378 stara baza + 4 671 zakup 2026 — **zero utraconych rekordów** |
+| `pismiennictwo.publikacja` | 106 | klucz naturalny `(tytuł, wydawnictwo, rok)` |
+| `pismiennictwo.linia` | **1 115** | wszystkie źródłowe; linii budowanych **nie ładowałem** (patrz niżej) |
+| `pismiennictwo.linia_orzeczenie` | 8 878 | z 9 723 par; 988 linii ma co najmniej jedno orzeczenie |
+
+### Liczby kontrolne komentarzy
+
+| Miara | Wartość |
+|---|---:|
+| z treścią | **8 049 / 8 049** (76 954 902 znaki) |
+| przypiętych do `akty.jednostka` | 6 320 (78,5 %) |
+| bez przypięcia → `wspolne.kolejka_reczna` | **1 729**, każdy z jawnym powodem |
+| `duplikat_starej_bazy` | **997** — oznaczone, **nie usunięte** |
+| pozycji z `wady` | **1 385** |
+| tez w polu `tezy` | **23 881** |
+| jednostek z komentarzem | 3 621 |
+
+### Trzy odstępstwa od kształtu z `20_rozdz_8_9.sql` — z powodem
+
+1. **`komentarz.jednostka_id` jest teraz NULL-owalne.** Wymóg etapu to 8 049 wierszy
+   i zero strat, a 1 729 pozycji nie da się przypiąć: część to wstępy i wykazy skrótów
+   (bez numeru artykułu), reszta to skróty aktów bez odpowiednika w `akty.akt_oznaczenie`
+   (`OrdPod` 702, `PrProk` 390, `WarTechR` 342, `KKW` 295, `UoSUS` 222, `UoOS`, `USkPrzewl`,
+   `UDorE`, `PWKK`). Odrzucenie ich byłoby utratą treści, której nikt nie odtworzy.
+2. **Dołożone kolumny:** `tresc`, `autor`, `tytul_artykulu`, `hash`, `sciezka`,
+   `jednostka_typ`, `pozycja_w_ksiedze`, `tezy jsonb`, `wady text[]`,
+   `duplikat_starej_bazy boolean`. Bez nich flagi z zakupu 2026 przepadały.
+3. **Ładuję prosto ze źródeł, nie z `bazy/robocze/komentarz.tsv.zst`.** Półprodukt niesie
+   7 894 z 8 049 pozycji i **nie niesie treści komentarza** ani flag — nie spełnia etapu.
+
+### Dlaczego przypiętych jest 6 320, a półprodukt mówił 7 894
+
+Półprodukt liczył na `jednostka_klucz.tsv` (964 773 jednostki z `artykuly`), a w bazie
+stoi `akty.jednostka` z **374 584** wierszami — rozdz. 5 słusznie odsiał 605 721 wierszy
+jako inne brzmienia tych samych jednostek. Różnica 1 574 to komentarze do jednostek,
+których w `akty.jednostka` po prostu nie ma. To pomiar wobec bazy, nie regres.
+
+### Co zostaje
+
+- **Linie budowane (decyzje 44–45) nieładowane.** Tabela ma tylko 1 115 linii źródłowych.
+  Nowa definicja („cytowanie jest wiązaniem", próg 1) daje spodziewane **552 351** linii
+  i wymaga przeliczenia z grafu 4 365 942 krawędzi oraz miernika dopasowania — to osobny
+  bieg, nie mieścił się w terminie. `pismiennictwo.linia.rodzaj` już to przewiduje.
+- **845 par linia→orzeczenie bez odwzorowania** (8 878 z 9 723): `lex_nr` nie występuje
+  ani w `mapa-id-danaco.tsv` (3 181 383 pary wczytane), ani jako `orzeczenie.nr`.
+- **1 729 komentarzy w kolejce ręcznej**, etap `komentarz-bez-przepisu`. Domkną się same,
+  gdy rozdz. 5 dołoży brakujące skróty aktów — ładowacz jest idempotentny, wystarczy
+  powtórzyć bieg.
+- Kolumn `nr` ani `tsv` nie definiuję — dokłada je agent rozdz. 10–11.
+
+```bash
+export DANACO_LEX_DSN="host=127.0.0.1 port=5432 dbname=lex user=lex_budowa"
+/danaco/programy/srodowiska/lex/bin/python3 baza/ladowanie/pismiennictwo_09_wczytaj.py
+#   --sucho            liczy na plikach, bazy nie dotyka
+#   --bez-powiazan     pomija linia_orzeczenie (gdy orzeczenia się ładują)
+#   --tylko-powiazania dokłada same powiązania później
+```
+
+## S5 — tablica klauzula ↔ orzeczenie (agent S5, 15.09.2026)
+
+**Stara `klauzula_orzeczenia.0001.jsonl.zst` pozostaje wykluczona z budowy.** Jest błędna
+w 100 %: 2 267 z 2 318 wierszy wskazuje orzeczenie o innej sygnaturze niż klauzula.
+Nie została ruszona ani skasowana.
+
+Obowiązuje `zrodla/90-poza-baza/klauzule/klauzula_orzeczenia-v2.jsonl` — jeden wiersz na
+klauzulę, metryka obok w `METRYKA-klauzula_orzeczenia-v2.json`.
+
+| Miara | Przed tą rundą | Po |
+|---|---|---|
+| Klauzul z wyrokiem | 1 682 z 7 463 (22,5 %) | **1 693 z 7 463 (22,7 %)** |
+| Klauzul bez wyroku | 5 781 | **5 770** |
+| Sygnatur z wyrokiem | 1 059 z 5 194 (20,4 %) | **1 068 z 5 194 (20,6 %)** |
+| Sygnatur bez wyroku | 4 135 | **4 126** |
+
+Warstwy `zrodlo_dopasowania` po rundzie (sygnatury unikalne): `korpus` 1 034 ·
+`korpus-apelacja` 31 · `korpus-apelacja-luzne` 2 · `korpus-normalizacja` 1 · `brak` 4 126.
+Warstwa `pobrane-portal` zniknęła nie przez ubytek, lecz dlatego, że **wszystkie 25 sygnatur
+pobranych z Portalu leży też w korpusie** — wygrywa korpus (mamy treść u siebie), a odsyłacz
+do Portalu zachowany w polu `takze_w_portalu` przy 31 klauzulach. Regresji zero.
+
+### Co odzyskano i skąd wzięła się luka w etapie 1
+
+`01_analiza_pokrycia.py` filtrował korpus bajtowo — `if b"XVII" not in bline: continue`.
+Ten jeden warunek **wykluczał z przeszukania wszystkie sygnatury apelacyjne** (`VI ACa`,
+`VII ACa`, `VII AGa`, `XV ACa`): 65 sygnatur, 88 klauzul, wszystkie oznaczone „poza korpusem"
+bez sprawdzenia. Pełny skan korpusu bez tego filtru (`04_skan_korpusu_repertoria.py`,
+113 552 wiersze z repertorium AmC/ACa/AGa) plus rozbiór kanoniczny sygnatury na
+`(wydział, repertorium, numer, rok 4-cyfrowy)` (`05_dopasuj_normalizacja.py`) dał 48 kandydatów,
+z czego `06_zweryfikuj_dopasowania.py` przyjął **34, odrzucił 14**.
+
+Reguła przyjęcia jest maszynowa, nie ręczna: dopasowanie ścisłe przechodzi przy zgodnej dacie
+wyroku; dopasowanie bez członu wydziału tylko wtedy, gdy data zgadza się co do dnia **i** wiersz
+pochodzi z Sądu Apelacyjnego w Warszawie. Odrzucone 14 to pozorne trafienia w `I ACa` z Krakowa,
+Poznania, Łodzi, Szczecina, Katowic i Białegostoku — numeracja `ACa` biegnie od nowa w każdym
+sądzie apelacyjnym, więc sam numer i rok nic nie znaczą.
+
+### Sufit źródeł — luka 4 126 sygnatur jest nieusuwalna automatycznie
+
+Korpus (2 871 304 orzeczenia) niesie **1 339 unikalnych kanonicznych sygnatur AmC**, z czego
+**1 033 pokrywa się ze zbiorem klauzul**. Tablica ma już 1 034. **Sufit odzysku z korpusu dla
+I instancji SOKiK jest osiągnięty** — normalizacja nie odzyska więcej, bo tych wyroków
+w korpusie po prostu nie ma. Pozostała luka to 4 091 sygnatur `XVII AmC`, 26 `ACa`, 6 `AGa`
+i 3 bez repertorium.
+
+Wyroków `XVII AmC` nie ma w żadnym publicznym źródle automatycznym: Portal Orzeczeń publikuje
+z tego zakresu wyłącznie apelacje SA (sprawdzone biegiem — 4 157 zapytań, 22 trafienia,
+4 135 `brak-w-portalu`, 0 błędów), a rejestr UOKiK od 18.04.2026 jest zanonimizowany i nigdy
+nie niósł pełnych treści.
+
+**Jedyne pozostałe źródło: wniosek do SOKiK albo do archiwum sądu — decyzja Operatora.**
+Do czasu decyzji 4 126 sygnatur (5 770 klauzul) zostaje z `zrodlo_dopasowania: "brak"`;
+wykaz w `katalogowanie/pobieranie-sokik/nadal-brak.jsonl`.
+
+Kod etapu: `katalogowanie/pobieranie-sokik/` — `01`…`03` (skan korpusu, pobieranie, budowa v2,
+idempotentne) oraz nowe `04`…`06` (pełny skan repertoriów, rozbiór kanoniczny, weryfikacja).
+`03_zbuduj_v2.py` konsumuje `dopasowania-v3-zweryfikowane.jsonl`, więc dalej wystarczy go
+uruchomić ponownie. Nic w `zrodla/` nie skasowano.
+
+---
+
+## Rozdz. 12 — etykiety wektorowe v2: pełna nazwa aktu przy jednostce (etykiety)
+
+Oddane 15.09.2026. **Pliki v1 nietknięte, Qdrant nietknięty, wektorów nie liczono.**
+Pełna kontrola: [`zrodla/wyciag/wektory/KONTROLA-ETYKIETY-V2.md`](../zrodla/wyciag/wektory/KONTROLA-ETYKIETY-V2.md).
+
+### Problem i jego rozmiar
+
+`buduj_etykiety.py` rozwiązywał `akt_skrot` → ELI słownikiem `skrot-eli.json`
+(**287** pozycji) i adresem `DU/rok/poz` wprost. W `artykuly` stoi **43 006** różnych
+skrótów — rozwiązywało się **33 298**. Jednostka bez rozwiązanego aktu nie dostawała
+etykiety z samym numerem, tylko **wypadała z kolekcji**: z 121 035 jednostek z tytułem
+odpadało **43 688** na liczniku `bez_nazwy_aktu`. Drugi wyciek: `akt_skrot` będący
+adresem tekstu jednolitego trafiał na *Obwieszczenie*, więc jednostka odpadała jako
+nienormatywna.
+
+### Co zrobione
+
+Nowy `katalogowanie/buduj_etykiety_v2.py` dokłada dwa źródła rozwinięcia, oba ze `zrodla/`:
+`akty_zrodlo.0001.jsonl.zst` + `akty_aliasy` (42 985 par `skrot → eli`) oraz **mapę głów
+łańcucha** z `pozycje_lancucha` wykazu (164 434 klucze, w tym 9 395 adresów spoza rejestru)
+— konwencja ta sama, co `baza/ladowanie/akty_wspolne.py::Lancuchy`.
+
+Rozwiązywalność skrótów **33 298 → 42 972 z 43 006**.
+
+| Pomiar | v1 | v2 |
+|---|---:|---:|
+| jednostek z tytułem (mianownik) | 121 035 | 121 035 |
+| **etykiet z pełną nazwą aktu** | 62 358 | **102 536** |
+| **pokrycie nazwą** | **51,5 %** | **84,7 %** |
+| punktów po deduplikacji | 56 742 | **90 006** |
+| różnych nazw aktu w członie 2 | 3 212 | **4 167** |
+| kluczy toru dosłownego (policzone, nie zapisane) | 55 164 | **88 201** |
+
+Weszły dokładnie te akty, o które upominał się rozdz. 8: `UCudz` (1 171 jednostek),
+Ordynacja podatkowa (838), `UKAS` (486), `PrKomEl` (449), KKW (523), oraz 671 jednostek
+KPC osiągalnych wyłącznie przez tekst jednolity.
+
+Pliki (nowe, nic nie nadpisane): `zrodla/wyciag/wektory/etykiety-przepisy-v2.jsonl`,
+`etykiety-akty-v2.jsonl`, `kolejka-etykiety-v2.jsonl`, `METRYKA-etykiety-v2.json`
+(kopia `dzienniki/etykiety-v2.json`).
+
+### Dla właściciela rozdz. 5 i 8 — wada w `akty_zrodlo`, nie tylko w etykietach
+
+`akty_zrodlo` odwzorowuje **`ORDYNACJA-PODATKOWA` na `DU/1934/346`** — Ordynację
+Podatkową z 1934 r. Jednostki pod tym skrótem to art. 14b, 119a i 306a, czyli
+Ordynacja podatkowa z **1997 r.** (`DU/1997/926`). Takich imienników jest **36**
+(5 448 jednostek): `PRAWO-BUDOWLANE` 1961 → 1994, `PRAWO-CELNE` 1961 → 2004,
+`PRAWO-ATOMOWE` 1986 → 2000, `USTAWA-O-POMOCY-SPOLECZNEJ` 1990 → 2004 i inne.
+Pełny wykaz w metryce, pole `poprawki_imiennika`.
+
+W etykietach v2 prostuję to wąską regułą (akt nie w mocy + skrót jest wersalikową
+postacią nazwy + dokładnie jeden akt w mocy o tej nazwie). **Ten sam błąd siedzi
+wszędzie, gdzie `akty_zrodlo` rozwiązuje skrót** — u Was też.
+
+### Czego NIE zrobiłem i dlaczego
+
+- **Nie liczyłem wektorów.** Karty graficznej nie ma, BGE-M3 chodzi na procesorze
+  ~10 etykiet/s na proces (pomiar z `dzienniki/wektory-cpu.log` sąsiedniej sesji).
+- **Nie ruszyłem Qdranta** — ani punktów, ani ładunków.
+- **Nie nadpisałem** `etykiety-przepisy.jsonl`, `etykiety-akty.jsonl` ani
+  `indeks-doslowny.json`. Nic nie skasowane w `zrodla/`.
+
+### Do decyzji Operatora — koszt przeliczenia
+
+| Kolekcja | Dziś | Po v2 | Wektor do policzenia | Do usunięcia | Bez zmian |
+|---|---:|---:|---:|---:|---:|
+| `lex_przepisy` | 56 742 | **90 006** | **39 195** | 118 | 50 811 |
+| `lex_akty` | 155 039 | 155 039 | **0** | 0 | 155 039 |
+
+`lex_akty` zeruje się, bo etykieta aktu (pełny tytuł, decyzja 38) nie zmieniła się ani
+o znak — sprawdzone po `eli`, 0 różnic. Przybyły tylko pola ładunku.
+
+118 punktów do usunięcia to **przenumerowanie deduplikacji, nie utrata przepisu** —
+sprawdzone jeden do jednego, 0 przepisów bez odpowiednika.
+
+Z 39 195 punktów **5 813 to wyłącznie dopełnienie urwanej nazwy aktu**: v1 tnie człon 2
+do 120 znaków („…do zorganizowanego systemu obrotu oraz o”), a **decyzja 38 mówi, że
+nazwy aktu się nie tnie**. Gdyby Operator wolał zostawić cięcie — do policzenia zostaje
+**33 382** punkty (same nowe).
+
+Czas przy zmierzonych ~10 etykiet/s: 39 195 → ~65 min na jednym procesie, **~11 min na
+sześciu** (tak dzielił poprzedni bieg: `s0…s5`). Kolekcja od zera (90 006) → ~25 min na
+sześciu. Uwaga: sąsiednia sesja liczy teraz 108 698 etykiet aktów na tym samym
+procesorze, więc przy zajętych rdzeniach będzie wolniej.
+
+### Otwarte
+
+- **2 291 jednostek (34 skróty) bez aktu w rejestrze** — `kolejka-etykiety-v2.jsonl`.
+  To akty spoza Dz.U. i M.P. (Traktat o funkcjonowaniu UE 351, Regulamin Sejmu 321,
+  Regulamin KDPW 184, Karta Narodów Zjednoczonych 219 w dwóch zapisach). Granica
+  zbioru, nie luka do dobrania.
+- **8 974 etykiety (145 skrótów) wskazują akt nie w mocy** — część prawidłowo (zbiór
+  historyczny), ale `KKW` wskazuje Kodeks karny wykonawczy z **1969 r.** zamiast z 1997 r.
+  (438 jednostek). Wąska reguła tego nie łapie: `KKW` to kod, nie wersalikowa nazwa.
+  Skróty kodowe da się rozstrzygnąć pokryciem zbioru artykułów — metodą rozdz. 8.
+
+## N9 + N8 — mapa zastąpień tekstów i ponowny parser nowelizacji (agent N9/N8, 15.09 03:2x–04:0x)
+
+Nic w `baza/`, `bazy/`, `uslugi/` nie ruszane. W `zrodla/` nic nie skasowane ani nadpisane —
+powstały wyłącznie nowe katalogi `zrodla/01-akty-prawne/wykaz/akty-tekst-v3/`
+i `zrodla/wyciag/naprawa/akty-ujednolicone-v2/`. `akty-tresc.jsonl` nietknięty.
+
+### N9 — mapa zastąpień zastosowana
+
+`mapa-zastapien.jsonl` to 1 112 wierszy, ale **1 106 różnych aktów** (DU/1991/196 powtórzone
+7 razy jako akt zmieniający dla siedmiu ustaw). Odzyskany tekst ma 1 105 z nich; bez zastępnika
+został sam **DU/2008/860**.
+
+| miara | przed | po |
+|---|---|---|
+| akty z dobrym tekstem (kryterium v2: ≥500 znaków, ≥50 % liter, ≥80 wyrazów) | 0 | **1 081** |
+| akty z tekstem użytecznym dla parsera (czytelny + segmentuje się na jednostki) | 0 | **813** |
+| zaślepki HTML w populacji | 332 | **0** |
+
+Zysk wg luki: zaślepki 730, bez liter 323, akty zmieniające bez tekstu 27, obowiązujący bez
+tekstu 1. **24 zastępniki są słabe**: 2 nadal bez warstwy liter (DU/1993/284, DU/1996/87 —
+OCR nie wyszedł), 22 to krótkie akty poniżej progu 80 wyrazów, czyli próg, nie wada.
+
+Osobna pozycja do backlogu: **269 aktów ma już dobry tekst, ale segmentuje się na 0 jednostek**
+(221 z populacji zaślepek). To akty bez nagłówków `Art.`/`§` w warstwie OCR — do przeglądu.
+
+### Join tekstu przebudowany — nie tylko z mapy
+
+Sama mapa dotyka tylko **24 z 1 419** tekstów bazowych listy N8, więc nie wystarczyłaby.
+Drugie źródło poprawy: parser nowelizacji **nie umie czytać PDF** (`PIERWSZENSTWO` zna
+`.jsonl/.json/.md/.html/.txt`), a 93 akty miały jako tekst bazowy PDF — wszystkie kończyły
+się `brak-czytelnego-tekstu-bazowego`. Wyłuskane `pdftotext` do `akty-tekst-v3/tekst/`.
+
+| miara joinu N8 | v2 | v3 |
+|---|---|---|
+| teksty bazowe użyteczne dla parsera | 1 036 | **1 148** |
+| jednostek po segmentacji | 13 899 | **14 827** |
+| zmiany bez lokalnego tekstu | 33 | **0** |
+
+Źródło tekstu v3: 1 305 bez zmian, 93 `pdftotext-v3`, 21 `mapa-ocr`. Żaden akt nie stracił
+użyteczności.
+
+### N8 — dlaczego sam lepszy tekst nie wystarczył
+
+Bieg na samym tekście v3 dał **27,49 %** naniesionych operacji, czyli o 0,16 pp **mniej** niż
+27,65 % z v1 — mimo 103 aktów więcej z wynikiem. Rozbiór najgorszych aktów pokazał, że wąskim
+gardłem nie była jakość tekstu bazowego, tylko **lokalizacja adresata w akcie zmieniającym**:
+
+`sekcje_aktu` przy nierozpoznanym adresacie zwracała **cały tekst** aktu zmieniającego.
+Dla DU/2000/1193 (jednoartykułowa ustawa o zmianie ustawy o KRS) znaczyło to przepuszczenie
+przez parser 220 tys. znaków ustawy o ustroju sądów powszechnych, 272 tys. i 317 tys. znaków
+aktów-omnibusów. **v1 wszczepiła do tego jednego artykułu 42 jednostki** z ustaw o sądach
+wojskowych, prokuraturze, działalności pocztowej, łowiectwie, autostradach i Ordynacji
+podatkowej. To nie była luka pokrycia, to było skażenie tekstu ujednoliconego.
+
+Trzy poprawki w `katalogowanie/parser_nowelizacji.py` (sprawdzone pilotażem A/B po 20 aktów
+o największej liczbie zmian — 0,361 → 0,423 → 0,444):
+
+1. **Maska cytatów** (`spany_cytatow`, `w_cytacie`) — nowe brzmienie jednostki bywa samo aktem
+   zmieniającym; zwroty „dodaje się", „otrzymuje brzmienie" w cudzysłowie nie są już brane za
+   polecenia do aktu bazowego. Cudzysłów niedomknięty jest pomijany (OCR).
+2. **Nagłówek adresata** — `\(\s*Dz\.\s*U\.` zamiast `\(Dz\.\s*U\.`; format `( Dz. U. …`
+   ze spacją występuje w korpusie `akty-segregacja/jednostki` i dawał **0 nagłówków** na
+   220-tysięcznym tekście. Dopasowanie pozycji sprawdza teraz także rok (było `or True`).
+3. **Brak adresata = nie nanosimy nic.** Przy wielu adresatach i braku dopasowania oraz przy
+   tekście powyżej 15 000 znaków bez nagłówka wskazującego nasz akt — flaga
+   `adresat-nowelizacji-nierozpoznany` zamiast nanoszenia całości. Sprawdzone: wszystkie
+   wyrywkowo zbadane pominięcia to cytowania w łańcuchu „z późn. zm." albo w przepisie
+   uchylającym, nie polecenia nowelizacyjne.
+
+Parser dostał też opcję `--lista`, żeby dało się go puścić na innym wejściu niż zaszyte v2.
+
+### Wynik N8
+
+| miara | v1 | v2 etap 1 (sam tekst v3) | **v2 końcowy** |
+|---|---|---|---|
+| **udział operacji naniesionych** | 27,65 % | 27,49 % | **40,89 %** |
+| udział poleceń rozpoznanych | 92,54 % | 91,73 % | 89,62 % |
+| aktów bez wyniku | 179 | 76 | **76** |
+| operacji rozpoznanych | 22 850 | 23 968 | 10 482 |
+| operacji naniesionych | 6 317 | 6 590 | 4 286 |
+| `brak-jednostki-docelowej` | 10 838 | 11 264 | **2 452** |
+| `brak-podjednostki-docelowej` | 3 223 | 3 399 | **1 914** |
+| zmiany bez tekstu | 27 | 3 | **3** |
+
+**Przyrost: +13,24 pp.** Liczba bezwzględna naniesionych operacji spadła z 6 317 do 4 286 i to
+jest poprawa, nie regres: 12 368 z 22 850 „operacji" v1 to polecenia wyłuskane z aktów
+zmieniających, które wcale nie adresowały danego aktu.
+
+Policzone na wpisach historii jednostek (v1: 7 082, v2: 4 667): **ubyło 2 571 naniesień,
+z tego 1 726 — 67,1 % — na 438 parach akt–zmiana pominiętych z braku wskazania adresata**;
+reszta pochodzi z maski cytatów i z zawężenia tekstu do sekcji adresowanej do aktu, zamiast
+brania całości. Przybyło 156 naniesień. Z 1 419 aktów 43 zyskało wynik (wcześniej 0 naniesień),
+1 192 bez zmian, 184 straciło naniesienia błędne.
+
+Porównanie trzech biegów: `zrodla/wyciag/naprawa/akty-ujednolicone-v2/POROWNANIE-v1-v2.json`.
+Dzienniki: `dzienniki/n9-mapa-zastapien-v3.log`, `dzienniki/n8-parser-nowelizacji-v2.log`.
+
+### Co zostaje do zrobienia
+
+- **1 200 poleceń nierozpoznanych** i 907 `brak-cytowanej-tresci` — praca nad regułami, nie nad tekstem.
+- **288 + 150 zmian pominiętych** z braku wskazania adresata — do przeglądu, czy nagłówka nie
+  da się rozpoznać inaczej niż przez cytat `(Dz. U. …)`.
+- **269 aktów z dobrym tekstem, które nie segmentują się na jednostki** (N9).
+- **DU/2008/860** — jedyny akt z mapy bez odzyskanego tekstu.

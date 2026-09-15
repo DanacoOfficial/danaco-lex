@@ -1,0 +1,258 @@
+{
+ "rozwiazywacz": {
+  "skrot_eli": 287,
+  "akty_zrodlo_i_aliasy": 42985,
+  "aktow_w_rejestrze": 155039,
+  "kluczy_mapy_glow": 164434,
+  "adresow_lancucha_spoza_rejestru": 9395
+ },
+ "akty": {
+  "aktow": 155039,
+  "z_nazwa_potoczna": 130904,
+  "ogniwo_tekstu_jednolitego": 4236
+ },
+ "przepisy": {
+  "wierszy": 982284,
+  "z_tytulem_jednostki": 121035,
+  "nowelizacyjne": 10234,
+  "bez_tytulu": 861249,
+  "nienormatywne": 5974,
+  "bez_aktu": 2291,
+  "przepisy_przed_dedup": 102536,
+  "przepisy_po_dedup": 90006,
+  "usuniete_duble": 12530,
+  "drogi_nazwy": {
+   "akty-zrodlo": 52739,
+   "skrot-eli": 44349,
+   "poprawka-w-mocy": 5448
+  },
+  "roznych_nazw_aktu": 4167,
+  "skrotow_bez_aktu": 34,
+  "znakow_mediana": 120,
+  "znakow_max": 735,
+  "znakow_srednia": 130.1,
+  "_v1_wydane": 62358,
+  "_v1_roznych_nazw": 3212
+ },
+ "poprawki_imiennika": {
+  "skrotow": 36,
+  "wykaz": [
+   {
+    "akt_skrot": "ORDYNACJA-PODATKOWA",
+    "z_uchylonego": "DU/1934/346",
+    "na_w_mocy": "DU/1997/926",
+    "nazwa": "Ustawa z dnia 29 sierpnia 1997 r. - Ordynacja podatkowa."
+   },
+   {
+    "akt_skrot": "PRAWO-ATOMOWE",
+    "z_uchylonego": "DU/1986/70",
+    "na_w_mocy": "DU/2001/18",
+    "nazwa": "Ustawa z dnia 29 listopada 2000 r. Prawo atomowe."
+   },
+   {
+    "akt_skrot": "PRAWO-BUDOWLANE",
+    "z_uchylonego": "DU/1961/46",
+    "na_w_mocy": "DU/1994/414",
+    "nazwa": "Ustawa z dnia 7 lipca 1994 r. - Prawo budowlane."
+   },
+   {
+    "akt_skrot": "PRAWO-CELNE",
+    "z_uchylonego": "DU/1961/166",
+    "na_w_mocy": "DU/2004/622",
+    "nazwa": "Ustawa z dnia 19 marca 2004 r. Prawo celne"
+   },
+   {
+    "akt_skrot": "PRAWO-DEWIZOWE",
+    "z_uchylonego": "DU/1983/288",
+    "na_w_mocy": "DU/2002/1178",
+    "nazwa": "Ustawa z dnia 27 lipca 2002 r. Prawo dewizowe."
+   },
+   {
+    "akt_skrot": "PRAWO-O-NOTARIACIE",
+    "z_uchylonego": "DU/1951/276",
+    "na_w_mocy": "DU/1991/91",
+    "nazwa": "Ustawa z dnia 14 lutego 1991 r. Prawo o notariacie."
+   },
+   {
+    "akt_skrot": "PRAWO-O-STOWARZYSZENIACH",
+    "z_uchylonego": "DU/1932/808",
+    "na_w_mocy": "DU/1989/104",
+    "nazwa": "Ustawa z dnia 7 kwietnia 1989 r. Prawo o stowarzyszeniach."
+   },
+   {
+    "akt_skrot": "PRAWO-O-USTROJU-SADOW-WOJSKOWYCH",
+    "z_uchylonego": "DU/1936/536",
+    "na_w_mocy": "DU/1997/753",
+    "nazwa": "Ustawa z dnia 21 sierpnia 1997 r. - Prawo o ustroju sądów wojskowych."
+   },
+   {
+    "akt_skrot": "USTAWA-O-DOCHODACH-JEDNOSTEK-SAMORZADU-TERYTORIALNEGO",
+    "z_uchylonego": "DU/2003/1966",
+    "na_w_mocy": "DU/2024/1572",
+    "nazwa": "Ustawa z dnia 1 października 2024 r. o dochodach jednostek samorządu terytorialnego"
+   },
+   {
+    "akt_skrot": "USTAWA-O-DROGACH-PUBLICZNYCH",
+    "z_uchylonego": "DU/1962/90",
+    "na_w_mocy": "DU/1985/60",
+    "nazwa": "Ustawa z dnia 21 marca 1985 r. o drogach publicznych."
+   },
+   {
+    "akt_skrot": "USTAWA-O-FINANSACH-PUBLICZNYCH",
+    "z_uchylonego": "DU/1998/1014",
+    "na_w_mocy": "DU/2009/1240",
+    "nazwa": "Ustawa z dnia 27 sierpnia 2009 r. o finansach publicznych"
+   },
+   {
+    "akt_skrot": "USTAWA-O-KOSZTACH-SADOWYCH-W-SPRAWACH-CYWILNYCH",
+    "z_uchylonego": "DU/1967/110",
+    "na_w_mocy": "DU/2005/1398",
+    "nazwa": "Ustawa z dnia 28 lipca 2005 r. o kosztach sądowych w sprawach cywilnych"
+   },
+   {
+    "akt_skrot": "USTAWA-O-NAJWYZSZEJ-IZBIE-KONTROLI",
+    "z_uchylonego": "DU/1957/330",
+    "na_w_mocy": "DU/1995/59",
+    "nazwa": "Ustawa z dnia 23 grudnia 1994 r. o Najwyższej Izbie Kontroli."
+   },
+   {
+    "akt_skrot": "USTAWA-O-NARODOWYM-BANKU-POLSKIM",
+    "z_uchylonego": "DU/1958/356",
+    "na_w_mocy": "DU/1997/938",
+    "nazwa": "Ustawa z dnia 29 sierpnia 1997 r. o Narodowym Banku Polskim."
+   },
+   {
+    "akt_skrot": "USTAWA-O-NORMALIZACJI",
+    "z_uchylonego": "DU/1961/298",
+    "na_w_mocy": "DU/2002/1386",
+    "nazwa": "Ustawa z dnia 12 września 2002 r. o normalizacji."
+   },
+   {
+    "akt_skrot": "USTAWA-O-OBYWATELSTWIE-POLSKIM",
+    "z_uchylonego": "DU/1951/25",
+    "na_w_mocy": "DU/2012/161",
+    "nazwa": "Ustawa z dnia 2 kwietnia 2009 r. o obywatelstwie polskim"
+   },
+   {
+    "akt_skrot": "USTAWA-O-OCHRONIE-GRUNTOW-ROLNYCH-I-LESNYCH",
+    "z_uchylonego": "DU/1982/79",
+    "na_w_mocy": "DU/1995/78",
+    "nazwa": "Ustawa z dnia 3 lutego 1995 r. o ochronie gruntów rolnych i leśnych."
+   },
+   {
+    "akt_skrot": "USTAWA-O-OCHRONIE-INFORMACJI-NIEJAWNYCH",
+    "z_uchylonego": "DU/1999/95",
+    "na_w_mocy": "DU/2010/1228",
+    "nazwa": "Ustawa z dnia 5 sierpnia 2010 r. o ochronie informacji niejawnych"
+   },
+   {
+    "akt_skrot": "USTAWA-O-OCHRONIE-KONKURENCJI-I-KONSUMENTOW",
+    "z_uchylonego": "DU/2000/1319",
+    "na_w_mocy": "DU/2007/331",
+    "nazwa": "Ustawa z dnia 16 lutego 2007 r. o ochronie konkurencji i konsumentów"
+   },
+   {
+    "akt_skrot": "USTAWA-O-OCHRONIE-PRZECIWPOZAROWEJ",
+    "z_uchylonego": "DU/1960/120",
+    "na_w_mocy": "DU/1991/351",
+    "nazwa": "Ustawa z dnia 24 sierpnia 1991 r. o ochronie przeciwpożarowej."
+   },
+   {
+    "akt_skrot": "USTAWA-O-OCHRONIE-ROSZCZEN-PRACOWNICZYCH-W-RAZIE-NIEWYPLACALNOSCI-PRACODAWCY",
+    "z_uchylonego": "DU/1994/1",
+    "na_w_mocy": "DU/2006/1121",
+    "nazwa": "Ustawa z dnia 13 lipca 2006 r. o ochronie roszczeń pracowniczych w razie niewypłacalności pracodawcy"
+   },
+   {
+    "akt_skrot": "USTAWA-O-OPLACIE-SKARBOWEJ",
+    "z_uchylonego": "DU/1958/1",
+    "na_w_mocy": "DU/2006/1635",
+    "nazwa": "Ustawa z dnia 16 listopada 2006 r. o opłacie skarbowej"
+   },
+   {
+    "akt_skrot": "USTAWA-O-PARTIACH-POLITYCZNYCH",
+    "z_uchylonego": "DU/1990/312",
+    "na_w_mocy": "DU/1997/604",
+    "nazwa": "Ustawa z dnia 27 czerwca 1997 r. o partiach politycznych."
+   },
+   {
+    "akt_skrot": "USTAWA-O-PODATKACH-I-OPLATACH-LOKALNYCH",
+    "z_uchylonego": "DU/1985/50",
+    "na_w_mocy": "DU/1991/31",
+    "nazwa": "Ustawa z dnia 12 stycznia 1991 r. o podatkach i opłatach lokalnych."
+   },
+   {
+    "akt_skrot": "USTAWA-O-PODATKU-AKCYZOWYM",
+    "z_uchylonego": "DU/2004/257",
+    "na_w_mocy": "DU/2009/11",
+    "nazwa": "Ustawa z dnia 6 grudnia 2008 r. o podatku akcyzowym"
+   },
+   {
+    "akt_skrot": "USTAWA-O-PODATKU-OD-SPADKOW-I-DAROWIZN",
+    "z_uchylonego": "DU/1975/228",
+    "na_w_mocy": "DU/1983/207",
+    "nazwa": "Ustawa z dnia 28 lipca 1983 r. o podatku od spadków i darowizn."
+   },
+   {
+    "akt_skrot": "USTAWA-O-POMOCY-SPOLECZNEJ",
+    "z_uchylonego": "DU/1990/506",
+    "na_w_mocy": "DU/2004/593",
+    "nazwa": "Ustawa z dnia 12 marca 2004 r. o pomocy społecznej"
+   },
+   {
+    "akt_skrot": "USTAWA-O-PRACOWNICZYCH-OGRODACH-DZIALKOWYCH",
+    "z_uchylonego": "DU/1949/117",
+    "na_w_mocy": "DU/1981/58",
+    "nazwa": "Ustawa z dnia 6 maja 1981 r. o pracowniczych ogrodach działkowych."
+   },
+   {
+    "akt_skrot": "USTAWA-O-PRACOWNICZYCH-PROGRAMACH-EMERYTALNYCH",
+    "z_uchylonego": "DU/1997/932",
+    "na_w_mocy": "DU/2004/1207",
+    "nazwa": "Ustawa z dnia 20 kwietnia 2004 r. o pracowniczych programach emerytalnych"
+   },
+   {
+    "akt_skrot": "USTAWA-O-PRZECIWDZIALANIU-NARKOMANII",
+    "z_uchylonego": "DU/1997/468",
+    "na_w_mocy": "DU/2005/1485",
+    "nazwa": "Ustawa z dnia 29 lipca 2005 r. o przeciwdziałaniu narkomanii"
+   },
+   {
+    "akt_skrot": "USTAWA-O-SCALANIU-I-WYMIANIE-GRUNTOW",
+    "z_uchylonego": "DU/1968/13",
+    "na_w_mocy": "DU/1982/80",
+    "nazwa": "Ustawa z dnia 26 marca 1982 r. o scalaniu i wymianie gruntów."
+   },
+   {
+    "akt_skrot": "USTAWA-O-SLUZBIE-CYWILNEJ",
+    "z_uchylonego": "DU/1996/402",
+    "na_w_mocy": "DU/2008/1505",
+    "nazwa": "Ustawa z dnia 21 listopada 2008 r. o służbie cywilnej"
+   },
+   {
+    "akt_skrot": "USTAWA-O-SPOLECZNEJ-INSPEKCJI-PRACY",
+    "z_uchylonego": "DU/1950/52",
+    "na_w_mocy": "DU/1983/163",
+    "nazwa": "Ustawa z dnia 24 czerwca 1983 r. o społecznej inspekcji pracy."
+   },
+   {
+    "akt_skrot": "USTAWA-O-SWIADCZENIACH-PIENIEZNYCH-Z-UBEZPIECZENIA-SPOLECZNEGO-W-RAZIE-CHOROBY-I-MACIERZYNSTWA",
+    "z_uchylonego": "DU/1974/280",
+    "na_w_mocy": "DU/1999/636",
+    "nazwa": "Ustawa z dnia 25 czerwca 1999 r. o świadczeniach pieniężnych z ubezpieczenia społecznego w razie choroby i macierzyństwa"
+   },
+   {
+    "akt_skrot": "USTAWA-O-TRYBUNALE-STANU",
+    "z_uchylonego": "DU/1923/415",
+    "na_w_mocy": "DU/1982/84",
+    "nazwa": "Ustawa z dnia 26 marca 1982 r. o Trybunale Stanu."
+   },
+   {
+    "akt_skrot": "USTAWA-O-ZWALCZANIU-NIEUCZCIWEJ-KONKURENCJI",
+    "z_uchylonego": "DU/1926/559",
+    "na_w_mocy": "DU/1993/211",
+    "nazwa": "Ustawa z dnia 16 kwietnia 1993 r. o zwalczaniu nieuczciwej konkurencji."
+   }
+  ]
+ }
+}

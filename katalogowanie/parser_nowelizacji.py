@@ -170,25 +170,47 @@ def wytnij_cytat(tekst, od):
 
 
 R_NAGL_AKT = re.compile(
-    r"W\s+(?:ustawie|rozporządzeniu|dekrecie|obwieszczeniu)\b.{0,400}?\(Dz\.\s*U\.[^)]{0,300}\)",
+    r"W\s+(?:ustawie|rozporządzeniu|dekrecie|obwieszczeniu|uchwale|zarządzeniu)\b.{0,400}?"
+    r"\(\s*Dz\.\s*U\.[^)]{0,400}\)",
     re.I | re.S)
+R_ROK = re.compile(r"\b(1[89]\d\d|20\d\d)\b")
+PROG_DUZEGO_TEKSTU = 15000
+
+
+def adresat_pasuje(cytat, rok, poz):
+    """Czy nagłówek „W ustawie … (Dz. U. …)” wskazuje pozycję `rok/poz`."""
+    if not re.search(rf"poz\.\s*{poz}\b", cytat):
+        return False
+    lata = set(R_ROK.findall(cytat))
+    return not lata or rok in lata
 
 
 def sekcje_aktu(tekst, eli):
-    """Zostawia fragmenty nowelizacji dotyczące aktu `eli`; nowelizacja bywa wieloaktowa."""
+    """Zostawia fragmenty nowelizacji dotyczące aktu `eli`; nowelizacja bywa wieloaktowa.
+
+    Zwraca (tekst albo None, rozstrzygnięcie). None znaczy: akt zmieniający ma wielu adresatów,
+    a naszego wśród nich nie rozpoznano — wtedy nie wolno nanosić niczego. Wcześniej w takim
+    razie brano całą treść, przez co polecenia kierowane do innych ustaw (a w aktach-omnibusach
+    i w nowych ustawach cytujących nasz akt tylko w „z późn. zm.” są ich tysiące) trafiały do
+    aktu bazowego i kończyły się flagą „brak-jednostki-docelowej”.
+    """
     naglowki = list(R_NAGL_AKT.finditer(tekst))
-    if len(naglowki) < 2:
-        return tekst, "jeden-adresat"
     rok, poz = eli.split("/")[1], str(int(eli.split("/")[2]))
+    if len(naglowki) < 2:
+        # Obszerny tekst bez nagłówka wskazującego nasz akt to z reguły nowa ustawa, która
+        # cytuje go tylko w łańcuchu „z późn. zm.” albo w przepisie uchylającym. Branie jej
+        # w całości za nowelizację aktu bazowego daje tysiące poleceń bez celu.
+        if len(tekst) > PROG_DUZEGO_TEKSTU \
+                and not any(adresat_pasuje(m.group(0), rok, poz) for m in naglowki):
+            return None, "adresat-niewskazany-w-duzym-tekscie"
+        return tekst, "jeden-adresat"
     wybrane = []
     for k, m in enumerate(naglowki):
         koniec = naglowki[k + 1].start() if k + 1 < len(naglowki) else len(tekst)
-        cytat = m.group(0)
-        if re.search(rf"poz\.\s*{poz}\b", cytat) and (rok in cytat or "z późn" in cytat
-                                                       or "Nr" in cytat or True):
+        if adresat_pasuje(m.group(0), rok, poz):
             wybrane.append(tekst[m.start():koniec])
     if not wybrane:
-        return tekst, "adresat-nierozpoznany"
+        return None, "adresat-nierozpoznany"
     return "\n".join(wybrane), "adresat-dopasowany"
 
 
@@ -196,7 +218,8 @@ def bloki_polecen(tekst):
     """Dzieli tekst aktu zmieniającego na polecenia: fragmenty od jednego czasownika do następnego."""
     linie = [w for w in tekst.split("\n")]
     pelny = "\n".join(linie)
-    granice = [m.start() for m in R_POLECENIE.finditer(pelny)]
+    spany = spany_cytatow(pelny)
+    granice = [m.start() for m in R_POLECENIE.finditer(pelny) if not w_cytacie(spany, m.start())]
     bloki = []
     for k, g in enumerate(granice):
         poczatek = pelny.rfind("\n", 0, g)
@@ -213,6 +236,31 @@ def bloki_polecen(tekst):
         bloki.append((poczatek, pelny[poczatek:koniec]))
     glowa = pelny[:bloki[0][0]] if bloki else pelny
     return glowa, [b for _, b in bloki]
+
+
+def spany_cytatow(tekst):
+    """Zakresy (początek, koniec) domkniętych cudzysłowów najwyższego poziomu.
+
+    Nowe brzmienie jednostki bywa samo aktem zmieniającym i zawiera w cudzysłowie zwroty
+    „dodaje się”, „otrzymuje brzmienie”. Bez tej maski parser bierze je za polecenia kierowane
+    do aktu bazowego i produkuje operacje bez celu. Cudzysłów niedomknięty (typowe w OCR)
+    jest pomijany — maskowanie ogona tekstu byłoby gorsze od nadmiaru poleceń.
+    """
+    spany, glebokosc, start = [], 0, None
+    for i, z in enumerate(tekst):
+        if z == CUDZ_OTW:
+            if glebokosc == 0:
+                start = i
+            glebokosc += 1
+        elif z == CUDZ_ZAM and glebokosc:
+            glebokosc -= 1
+            if glebokosc == 0:
+                spany.append((start, i + 1))
+    return spany
+
+
+def w_cytacie(spany, poz):
+    return any(a < poz < b for a, b in spany)
 
 
 def bez_cytatow(s):
@@ -261,8 +309,9 @@ R_CZASOWNIK = re.compile(
 def rozpoznaj(blok, zakres):
     """Zwraca (operacje, zakres) — zakres to adres dziedziczony z poprzednich poleceń."""
     ops, kursor = [], 0
+    spany = spany_cytatow(blok)
     for mv in R_CZASOWNIK.finditer(blok):
-        if mv.start() < kursor:
+        if mv.start() < kursor or w_cytacie(spany, mv.start()):
             continue
         prefiks = blok[kursor:mv.start()]
         czasownik = mv.group(0).lower()
@@ -500,9 +549,10 @@ def przetworz(rekord):
             continue
         tekst_zm, dopasowanie = sekcje_aktu(tekst_zm, rekord["eli"])
         wynik["licznik"]["zakres:" + dopasowanie] += 1
-        if dopasowanie == "adresat-nierozpoznany":
+        if tekst_zm is None:
             wynik["flagi"].append({"powod": "adresat-nowelizacji-nierozpoznany",
-                                   "zmiana": z["eli_zmieniajacego"], "szczegol": ""})
+                                   "zmiana": z["eli_zmieniajacego"], "szczegol": dopasowanie})
+            continue
         glowa, bloki = bloki_polecen(tekst_zm)
         wynik["licznik"]["blokow"] += len(bloki)
         zakres = zloz_adres({}, adres_tokeny(glowa[-400:]))
@@ -559,8 +609,8 @@ def zapisz(wynik, katalog):
             f.write(tekst_ujednolicony(wynik))
 
 
-def wczytaj_liste():
-    with open(LISTA, encoding="utf-8") as f:
+def wczytaj_liste(sciezka=LISTA):
+    with open(sciezka, encoding="utf-8") as f:
         return [json.loads(l) for l in f]
 
 
@@ -592,8 +642,9 @@ def main():
     ap.add_argument("--wszystko", action="store_true")
     ap.add_argument("--eli")
     ap.add_argument("--katalog", default=WYJSCIE)
+    ap.add_argument("--lista", default=LISTA, help="plik jsonl z tekstami bazowymi i zmianami")
     a = ap.parse_args()
-    lista = wczytaj_liste()
+    lista = wczytaj_liste(a.lista)
     if a.eli:
         lista = [r for r in lista if r["eli"] == a.eli]
     elif a.pilotaz:

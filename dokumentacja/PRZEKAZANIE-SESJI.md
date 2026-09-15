@@ -44,8 +44,8 @@ mark: przekazanie — przeczytaj to najpierw, potem pliki z sekcji „Najpierw p
    `katalogowanie/autotezy/paczka-korekcyjna-galezi/`; (2) wektory kolejnej warstwy; (3) pełny bieg autotez.
    Pipeline: `katalogowanie/autotezy/pipeline-pod/`. NIE uruchamiać bez wskazania zadania (koszt GPU).
 2. **Po zakończeniu budowy** — naprawy z backlogu w kolejności: #4 mapa zastąpień → `akty-tekst-v3`;
-   #2 pełna segmentacja przepisów (982 284); #3 ponowny parser nowelizacji; #5 fizyczne wydzielenie TK z eli-T.
-3. **eli-T**: uzgodnić metodę zliczania TK (sufiks 1 397 vs S4 pełny ELI 1 121) przed `mv`.
+   #2 pełna segmentacja przepisów (982 284); #3 ponowny parser nowelizacji. (#5 wydzielenie TK z eli-T — zrobione 15.09 03:34.)
+3. **eli-T**: rozstrzygnięte — liczy się rejestr ELI (organ wydający + tytuł), nie sufiks nazwy ani postać ELI. **1 725 orzeczeń TK, 93 stara konwencja, 11 626 tekstów ujednoliconych**; wydzielone. Otwarte: poz. 5a backlogu — 318 aktów w bazie ma za tekst wyrok TK, bo filtr ładowacza nie zna 320 orzeczeń o sufiksie `L`.
 
 ## Decyzje Operatora — otwarte
 - **Słownik gałęzi** (#1) — zatwierdzenie po kontroli (patrz wyżej; delegowane mi warunkowo).

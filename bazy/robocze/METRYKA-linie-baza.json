@@ -1,0 +1,184 @@
+{
+ "wygenerowano": "2026-09-15T03:39:38+00:00",
+ "rozdzial": "9.2",
+ "podstawa": "decyzja 44 (cytowanie = wiązanie) i decyzja 45 (miernik dopasowania)",
+ "wsad_linii_budowanych": 552351,
+ "wsad_wiazan": 4931537,
+ "linii_budowanych_w_bazie": 552351,
+ "linii_odrzuconych_przy_wstawieniu": 0,
+ "par_odrzuconych_brak_orzeczenia": 98370,
+ "stan_przed": {
+  "linii": [
+   {
+    "pochodzenie": "(bez pochodzenia)",
+    "rodzaj": "zrodlowa",
+    "ile": "1115"
+   }
+  ],
+  "linii_ugruntowanych": 0,
+  "par": 8878,
+  "par_z_miernikiem": 0,
+  "par_do_rankingu": 0,
+  "komentarzy": 8049,
+  "w_rejestrze_numerow": 1115
+ },
+ "stan_po": {
+  "linii": [
+   {
+    "pochodzenie": "linia_z_cytowan",
+    "rodzaj": "budowana",
+    "ile": "552351"
+   },
+   {
+    "pochodzenie": "linia_zrodlowa",
+    "rodzaj": "zrodlowa",
+    "ile": "1115"
+   }
+  ],
+  "linii_ugruntowanych": 40096,
+  "par": 4842045,
+  "par_z_miernikiem": 4833167,
+  "par_do_rankingu": 4268363,
+  "komentarzy": 8049,
+  "w_rejestrze_numerow": 553466
+ },
+ "rozklad_miernika_w_bazie": [
+  {
+   "setne": "30",
+   "ile": "52"
+  },
+  {
+   "setne": "35",
+   "ile": "939"
+  },
+  {
+   "setne": "40",
+   "ile": "917"
+  },
+  {
+   "setne": "45",
+   "ile": "444"
+  },
+  {
+   "setne": "50",
+   "ile": "60609"
+  },
+  {
+   "setne": "55",
+   "ile": "693860"
+  },
+  {
+   "setne": "60",
+   "ile": "352294"
+  },
+  {
+   "setne": "65",
+   "ile": "470737"
+  },
+  {
+   "setne": "70",
+   "ile": "1264905"
+  },
+  {
+   "setne": "75",
+   "ile": "743278"
+  },
+  {
+   "setne": "80",
+   "ile": "206301"
+  },
+  {
+   "setne": "85",
+   "ile": "80989"
+  },
+  {
+   "setne": "90",
+   "ile": "265701"
+  },
+  {
+   "setne": "95",
+   "ile": "140354"
+  },
+  {
+   "setne": "100",
+   "ile": "236"
+  },
+  {
+   "setne": "105",
+   "ile": "551551"
+  }
+ ],
+ "najwieksze_linie": [
+  {
+   "klucz": "z-cytowan:1669048",
+   "orzeczenie_wiodace": "1669048",
+   "cytowan": "8737",
+   "wiazan_mocnych": "1350",
+   "ugruntowana": "t"
+  },
+  {
+   "klucz": "z-cytowan:461504",
+   "orzeczenie_wiodace": "461504",
+   "cytowan": "8290",
+   "wiazan_mocnych": "1395",
+   "ugruntowana": "t"
+  },
+  {
+   "klucz": "z-cytowan:2547605",
+   "orzeczenie_wiodace": "2547605",
+   "cytowan": "7482",
+   "wiazan_mocnych": "1362",
+   "ugruntowana": "t"
+  },
+  {
+   "klucz": "z-cytowan:285960",
+   "orzeczenie_wiodace": "285960",
+   "cytowan": "7317",
+   "wiazan_mocnych": "2308",
+   "ugruntowana": "t"
+  },
+  {
+   "klucz": "z-cytowan:1245651",
+   "orzeczenie_wiodace": "1245651",
+   "cytowan": "6534",
+   "wiazan_mocnych": "1081",
+   "ugruntowana": "t"
+  },
+  {
+   "klucz": "z-cytowan:911229",
+   "orzeczenie_wiodace": "911229",
+   "cytowan": "6306",
+   "wiazan_mocnych": "4898",
+   "ugruntowana": "t"
+  },
+  {
+   "klucz": "z-cytowan:912046",
+   "orzeczenie_wiodace": "912046",
+   "cytowan": "4572",
+   "wiazan_mocnych": "11",
+   "ugruntowana": "t"
+  },
+  {
+   "klucz": "z-cytowan:291914",
+   "orzeczenie_wiodace": "291914",
+   "cytowan": "4278",
+   "wiazan_mocnych": "3",
+   "ugruntowana": "f"
+  },
+  {
+   "klucz": "z-cytowan:262610",
+   "orzeczenie_wiodace": "262610",
+   "cytowan": "3887",
+   "wiazan_mocnych": "15",
+   "ugruntowana": "t"
+  },
+  {
+   "klucz": "z-cytowan:913047",
+   "orzeczenie_wiodace": "913047",
+   "cytowan": "3791",
+   "wiazan_mocnych": "3101",
+   "ugruntowana": "t"
+  }
+ ],
+ "sekund": 78.71909
+}

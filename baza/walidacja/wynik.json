@@ -1,0 +1,903 @@
+{
+ "etap": "walidacja-budowy",
+ "skrypt": "kontrola/walidacja_budowy.py",
+ "start": "2026-09-15T03:42:06.429164+00:00",
+ "dsn": "host=127.0.0.1 port=5432 dbname=lex user=lex_budowa",
+ "rozdzial_planu": 15,
+ "pliki_kanoniczne": {
+  "uruchomiono": "/danaco/projekty/danaco-lex/katalogowanie/buduj_baze.py",
+  "komponenty": [
+   {
+    "id": 1,
+    "nazwa": "Akty prawne (z tekstem)",
+    "policzono": 155039,
+    "manifest": 155039
+   },
+   {
+    "id": 2,
+    "nazwa": "Przepisy (jednostki + oś czasu)",
+    "policzono": 982284,
+    "manifest": 982284
+   },
+   {
+    "id": 3,
+    "nazwa": "Orzeczenia (wykaz v4)",
+    "policzono": 2871304,
+    "manifest": 2871304
+   },
+   {
+    "id": 4,
+    "nazwa": "Tezy",
+    "policzono": 1107478,
+    "manifest": 1107478
+   },
+   {
+    "id": 5,
+    "nazwa": "Linie orzecznicze",
+    "policzono": 1115,
+    "manifest": 1115
+   },
+   {
+    "id": 6,
+    "nazwa": "Komentarze",
+    "policzono": 8049,
+    "manifest": 8049
+   }
+  ],
+  "sekund": 3.3,
+  "kod_wyjscia": 0,
+  "wyjscie": "Tryb --policz: liczę wiersze kanonicznych plików, nic nie zapisuję.\n  [1] Akty prawne (z tekstem): policzono 155039, manifest 155039 — zgodne (zrodla/01-akty-prawne/wykaz/akty-wykaz.jsonl)\n  [2] Przepisy (jednostki + oś czasu): policzono 982284, manifest 982284 — zgodne (zrodla/02-przepisy/artykuly/artykuly.000{1..5}.jsonl.zst)\n  [3] Orzeczenia (wykaz v4): policzono 2871304, manifest 2871304 — zgodne (zrodla/03-orzecznictwo/wykaz/orzeczenia-wykaz-v4.jsonl)\n  [4] Tezy: policzono 1107478, manifest 1107478 — zgodne (zrodla/04-tezy/tezy-zebrane.jsonl)\n  [5] Linie orzecznicze: policzono 1115, manifest 1115 — zgodne (zrodla/05-linie-orzecznicze/jednostki/linie.0001.jsonl.zst)\n  [6] Komentarze: policzono 8049, manifest 8049 — zgodne (zrodla/06-komentarze/jednostki/komentarze.0001.jsonl.zst + zrodla/06-komentarze/jednostki/komentarze-zakup-2026.jsonl.zst)\n",
+  "zgodnych": 6
+ },
+ "ladowanie_w_toku": {
+  "tablice": [],
+  "biegi": []
+ },
+ "baza": {
+  "akty.akt": 155039,
+  "akty.jednostka": 374584,
+  "akty.brzmienie": 673751,
+  "orzecznictwo.orzeczenie": 2871304,
+  "pismiennictwo.teza": 887679,
+  "kolejka.tezy": 0,
+  "pismiennictwo.linia (zrodlowa)": 1115,
+  "pismiennictwo.linia (budowana)": 552351,
+  "pismiennictwo.komentarz": 8049,
+  "orzecznictwo.cytowanie": 4266733,
+  "orzecznictwo.powolanie": 12661002,
+  "pismiennictwo.autoteza": 46967,
+  "pismiennictwo.linia_orzeczenie": 4842045,
+  "akty.akt_tekst": 90278,
+  "wspolne.indeks": 4897088
+ },
+ "integralnosc": {
+  "wiezy_niezwalidowane": [],
+  "wiezow_obcych": 37,
+  "osierocenia": {
+   "tezy bez orzeczenia": 0,
+   "autotezy bez orzeczenia": 0,
+   "powołania bez orzeczenia": 0,
+   "powołania bez jednostki": 0,
+   "cytowania bez orzeczenia cytującego": 0,
+   "cytowania bez orzeczenia cytowanego": 0,
+   "komentarze z jednostką spoza `akty.jednostka`": 0,
+   "komentarze bez publikacji": 0,
+   "pary linia–orzeczenie bez linii": 0,
+   "pary linia–orzeczenie bez orzeczenia": 0,
+   "orzeczenia z przepisem głównym spoza `akty.jednostka`": 0,
+   "jednostki bez aktu": 0
+  },
+  "mapa_id": {
+   "plik": "/danaco/projekty/danaco-lex/zrodla/03-orzecznictwo/mapa-id-danaco.tsv",
+   "par": 3181383,
+   "roznych_danaco_id": 2708665,
+   "najwyzszy_danaco_id_w_mapie": 170020553,
+   "stary_zasob_bez_odwzorowania": 0,
+   "orzeczen_bez_odwzorowania": 360893,
+   "bez_odwzorowania_wg_zrodla": {
+    "portal-ms-indeks": 309235,
+    "kio-uzp": 25619,
+    "tsue-cellar": 14094,
+    "etpcz-hudoc": 9576,
+    "tk-ipo": 1610,
+    "sn-2024-2026": 759
+   },
+   "danaco_id_w_mapie_bez_orzeczenia": 198254,
+   "powolan_bez_odwzorowania": 0,
+   "cytowan_bez_odwzorowania": 0
+  }
+ },
+ "reguly": {
+  "tezy_bramka_nie_przeszla": 33840,
+  "tezy_powtorzony_klucz": 586,
+  "tezy_oznaczone_duplikat_do": 586,
+  "autotezy_wstrzymane": 446,
+  "autotezy_wstrzymane_a_publikowane": 0,
+  "autotezy_wstrzymane_z_numerem": 446,
+  "tablice_klauzul": [],
+  "biegi_klauzul": 0,
+  "fragmenty_uzasadnienia": 747362,
+  "stan_z_teza_bez_tezy": 0,
+  "graf": {
+   "wg_zrodla": {
+    "graf-v3": 63548,
+    "surowe": 4203185
+   },
+   "kolumna_przeslanka": false,
+   "metryka_przeslanki_uzyteczne": {
+    "data-pelna": 5164,
+    "jedyny-wyrok-lub-uchwala": 47460,
+    "rodzaj": 28016
+   },
+   "metryka_suma_mocnych": 80640,
+   "metryka_weszlo_v3": 70835,
+   "metryka_orzeczen_cytowanych": 552351
+  },
+  "galezie_niezatwierdzone": 10,
+  "indeks_danacolex": {
+   "akt": {
+    "w_indeksie": 155039,
+    "bytow": 155039
+   },
+   "jednostka": {
+    "w_indeksie": 374584,
+    "bytow": 374584
+   },
+   "orzeczenie": {
+    "w_indeksie": 2871304,
+    "bytow": 2871304
+   },
+   "teza": {
+    "w_indeksie": 887679,
+    "bytow": 887679
+   },
+   "autoteza": {
+    "w_indeksie": 46967,
+    "bytow": 46521
+   },
+   "linia": {
+    "w_indeksie": 553466,
+    "bytow": 553466
+   },
+   "komentarz": {
+    "w_indeksie": 8049,
+    "bytow": 8049
+   }
+  },
+  "kolejka_bez_powodu": 0
+ },
+ "braki": {
+  "orzeczenia bez gałęzi prawa (`galaz IS NULL`)": 381782,
+  "orzeczenia bez sądu (`sad_id IS NULL`)": 506506,
+  "orzeczenia bez wydziału (`wydzial_id IS NULL`)": 2858390,
+  "orzeczenia bez treści (`tresc IS NULL`)": 2871304,
+  "orzeczenia bez przepisu głównego": 928573,
+  "orzeczenia ze źródłem przepisu głównego `brak`": 868296,
+  "orzeczenia bez źródła przepisu głównego (`jednostka-poza-aktem`)": 60277,
+  "orzeczenia oznaczone jako duplikat": 104245,
+  "akty bez tekstu": 64761,
+  "akty bez gałęzi/dziedziny w drzewie": 154075,
+  "jednostki bez brzmienia": 0,
+  "komentarze bez jednostki (`jednostka_id IS NULL`)": 1729,
+  "komentarze oznaczone jako duplikat starej bazy": 997,
+  "linie bez przypiętej jednostki": 75231,
+  "tezy bez klasyfikacji postaci (`postac IS NULL`)": 112448,
+  "kolejka_reczna": [
+   {
+    "etap": "przepis-glowny",
+    "powod": "bez-przepisu-glownego",
+    "pozycji": 868296
+   },
+   {
+    "etap": "orzecznictwo",
+    "powod": "sad-bez-dopasowania-do-rejestru",
+    "pozycji": 506506
+   },
+   {
+    "etap": "przepis-glowny",
+    "powod": "jednostka-poza-aktem",
+    "pozycji": 60277
+   },
+   {
+    "etap": "orzecznictwo",
+    "powod": "klucz-naturalny-powtorzony",
+    "pozycji": 51955
+   },
+   {
+    "etap": "akty",
+    "powod": "os-czasu-nierozstrzygalna",
+    "pozycji": 790
+   },
+   {
+    "etap": "komentarz-bez-przepisu",
+    "powod": "skrót aktu 'OrdPod' bez jednoznacznego oznaczenia w akty.akt_oznaczenie",
+    "pozycji": 701
+   },
+   {
+    "etap": "komentarz-bez-przepisu",
+    "powod": "skrót aktu 'WarTechR' bez jednoznacznego oznaczenia w akty.akt_oznaczenie",
+    "pozycji": 341
+   },
+   {
+    "etap": "komentarz-bez-przepisu",
+    "powod": "skrót aktu 'KPC' bez jednoznacznego oznaczenia w akty.akt_oznaczenie",
+    "pozycji": 310
+   },
+   {
+    "etap": "slowniki-wspolne",
+    "powod": "wydział bez właściwości rzeczowej w źródle — gałęzi nie da się wywieść",
+    "pozycji": 257
+   },
+   {
+    "etap": "komentarz-bez-przepisu",
+    "powod": "skrót aktu 'KC' bez jednoznacznego oznaczenia w akty.akt_oznaczenie",
+    "pozycji": 211
+   },
+   {
+    "etap": "akty",
+    "powod": "skrot-bez-aktu",
+    "pozycji": 67
+   },
+   {
+    "etap": "komentarz-bez-przepisu",
+    "powod": "skrót aktu 'UoOS' bez jednoznacznego oznaczenia w akty.akt_oznaczenie",
+    "pozycji": 64
+   },
+   {
+    "etap": "komentarz-bez-przepisu",
+    "powod": "pozycja nieartykułowa (wstęp, wykaz skrótów, preambuła)",
+    "pozycji": 62
+   },
+   {
+    "etap": "komentarz-bez-przepisu",
+    "powod": "skrót aktu 'USkPrzewl' bez jednoznacznego oznaczenia w akty.akt_oznaczenie",
+    "pozycji": 19
+   },
+   {
+    "etap": "komentarz-bez-przepisu",
+    "powod": "skrót aktu 'UoSUS' bez jednoznacznego oznaczenia w akty.akt_oznaczenie",
+    "pozycji": 14
+   },
+   {
+    "etap": "komentarz-bez-przepisu",
+    "powod": "skrót aktu 'UPOL' bez jednoznacznego oznaczenia w akty.akt_oznaczenie",
+    "pozycji": 5
+   },
+   {
+    "etap": "orzecznictwo",
+    "powod": "data-niepoprawna-kalendarzowo",
+    "pozycji": 4
+   },
+   {
+    "etap": "komentarz-bez-przepisu",
+    "powod": "skrót aktu 'UDorE' bez jednoznacznego oznaczenia w akty.akt_oznaczenie",
+    "pozycji": 2
+   },
+   {
+    "etap": "rejestr-danacolex",
+    "powod": "zrodla/wyciag/indeks-danacolex.tsv nadaje różne numery DanacoLex temu samemu adresowi trwałemu — 40 166 wierszy rodzaju jednostka odrzuconych więzem UNIQUE(adres_trwaly); adres nie rozwiązuje się wtedy do jednego bytu (rozdz. 4.2)",
+    "pozycji": 1
+   }
+  ],
+  "stan_tezy": {
+   "bez-tezy": 2754439,
+   "z-autoteza": 89582,
+   "z-teza": 27283
+  },
+  "klauzule": {
+   "klauzul": 7463,
+   "wierszy_bez_wyroku": 5770,
+   "sygnatur_unikalnych": 5194,
+   "nadal_brak_sygnatur_unikalnych": 4126,
+   "plik": "/danaco/projekty/danaco-lex/zrodla/90-poza-baza/klauzule/METRYKA-klauzula_orzeczenia-v2.json"
+  }
+ },
+ "kontrole": [
+  {
+   "grupa": "A",
+   "kontrola": "plik kanoniczny [1] Akty prawne (z tekstem)",
+   "oczekiwane": 155039,
+   "zmierzone": 155039,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "A",
+   "kontrola": "plik kanoniczny [2] Przepisy (jednostki + oś czasu)",
+   "oczekiwane": 982284,
+   "zmierzone": 982284,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "A",
+   "kontrola": "plik kanoniczny [3] Orzeczenia (wykaz v4)",
+   "oczekiwane": 2871304,
+   "zmierzone": 2871304,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "A",
+   "kontrola": "plik kanoniczny [4] Tezy",
+   "oczekiwane": 1107478,
+   "zmierzone": 1107478,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "A",
+   "kontrola": "plik kanoniczny [5] Linie orzecznicze",
+   "oczekiwane": 1115,
+   "zmierzone": 1115,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "A",
+   "kontrola": "plik kanoniczny [6] Komentarze",
+   "oczekiwane": 8049,
+   "zmierzone": 8049,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "A",
+   "kontrola": "manifest — komponentów zgodnych",
+   "oczekiwane": 6,
+   "zmierzone": 6,
+   "werdykt": "zielony",
+   "uwaga": "liczenie strumieniowe kanonicznych plików źródeł"
+  },
+  {
+   "grupa": "A",
+   "kontrola": "`akty.akt`",
+   "oczekiwane": 155039,
+   "zmierzone": 155039,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "A",
+   "kontrola": "`akty.jednostka` wobec 982 284 artykułów",
+   "oczekiwane": 982284,
+   "zmierzone": 374584,
+   "werdykt": "opisany",
+   "uwaga": "rozbieżność opisana w STAN-BUDOWY rozdz. 5: 982 284 wiersze `artykuly` to jednostki powtórzone w każdym tekście jednolitym; nadmiar poszedł do `akty.brzmienie` (673751), bo w `akty.jednostka` łamałby `UNIQUE (akt_id, numer_kanon)`"
+  },
+  {
+   "grupa": "A",
+   "kontrola": "`orzecznictwo.orzeczenie`",
+   "oczekiwane": 2871304,
+   "zmierzone": 2871304,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "A",
+   "kontrola": "`pismiennictwo.teza` — wczytane wg dziennika etapu 7",
+   "oczekiwane": 887679,
+   "zmierzone": 887679,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "A",
+   "kontrola": "`pismiennictwo.teza` + kolejka ręczna = 1 107 478",
+   "oczekiwane": 1107478,
+   "zmierzone": 887679,
+   "werdykt": "czerwony",
+   "uwaga": "w tablicy 887679, w kolejce ręcznej 0; dziennik etapu (`dzienniki/tezy-wczytanie.json`) zna 219799 odłożonych (21 559 teza bez orzeczenia + 198 240 pozycji interpretacyjnych spoza wykazu), ale ładowacz nie zapisał ich do `wspolne.kolejka_reczna`"
+  },
+  {
+   "grupa": "A",
+   "kontrola": "`pismiennictwo.linia` rodzaj `zrodlowa`",
+   "oczekiwane": 1115,
+   "zmierzone": 1115,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "A",
+   "kontrola": "`pismiennictwo.komentarz`",
+   "oczekiwane": 8049,
+   "zmierzone": 8049,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "A",
+   "kontrola": "`orzecznictwo.cytowanie` wobec metryki grafu",
+   "oczekiwane": 4365942,
+   "zmierzone": 4266733,
+   "werdykt": "czerwony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "B",
+   "kontrola": "więzy obce `NOT VALID` (naruszenia niesprawdzone)",
+   "oczekiwane": 0,
+   "zmierzone": 0,
+   "werdykt": "zielony",
+   "uwaga": "wszystkie klucze obce zwalidowane — silnik nie wpuści naruszenia"
+  },
+  {
+   "grupa": "B",
+   "kontrola": "tezy bez orzeczenia",
+   "oczekiwane": 0,
+   "zmierzone": 0,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "B",
+   "kontrola": "autotezy bez orzeczenia",
+   "oczekiwane": 0,
+   "zmierzone": 0,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "B",
+   "kontrola": "powołania bez orzeczenia",
+   "oczekiwane": 0,
+   "zmierzone": 0,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "B",
+   "kontrola": "powołania bez jednostki",
+   "oczekiwane": 0,
+   "zmierzone": 0,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "B",
+   "kontrola": "cytowania bez orzeczenia cytującego",
+   "oczekiwane": 0,
+   "zmierzone": 0,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "B",
+   "kontrola": "cytowania bez orzeczenia cytowanego",
+   "oczekiwane": 0,
+   "zmierzone": 0,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "B",
+   "kontrola": "komentarze z jednostką spoza `akty.jednostka`",
+   "oczekiwane": 0,
+   "zmierzone": 0,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "B",
+   "kontrola": "komentarze bez publikacji",
+   "oczekiwane": 0,
+   "zmierzone": 0,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "B",
+   "kontrola": "pary linia–orzeczenie bez linii",
+   "oczekiwane": 0,
+   "zmierzone": 0,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "B",
+   "kontrola": "pary linia–orzeczenie bez orzeczenia",
+   "oczekiwane": 0,
+   "zmierzone": 0,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "B",
+   "kontrola": "orzeczenia z przepisem głównym spoza `akty.jednostka`",
+   "oczekiwane": 0,
+   "zmierzone": 0,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "B",
+   "kontrola": "jednostki bez aktu",
+   "oczekiwane": 0,
+   "zmierzone": 0,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "B",
+   "kontrola": "mapa `id` → `danaco_id` — par w pliku",
+   "oczekiwane": 3181383,
+   "zmierzone": 3181383,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "B",
+   "kontrola": "orzeczenia ze starego zasobu bez odwzorowania w mapie",
+   "oczekiwane": 0,
+   "zmierzone": 0,
+   "werdykt": "zielony",
+   "uwaga": "stary zasób to numery do 170 020 553 włącznie"
+  },
+  {
+   "grupa": "B",
+   "kontrola": "orzeczenia spoza mapy `id` → `danaco_id` (materiał dołożony N12)",
+   "oczekiwane": "materiał nowy, bez starego `id`",
+   "zmierzone": 360893,
+   "werdykt": "opisany",
+   "uwaga": "portal-ms-indeks: 309235, kio-uzp: 25619, tsue-cellar: 14094, etpcz-hudoc: 9576, tk-ipo: 1610, sn-2024-2026: 759 — te pozycje nie mogą mieć powiązań kluczowanych starym `id`"
+  },
+  {
+   "grupa": "B",
+   "kontrola": "`danaco_id` w mapie bez orzeczenia w wykazie v4",
+   "oczekiwane": "—",
+   "zmierzone": 198254,
+   "werdykt": "pomiar",
+   "uwaga": "zgadza się z 198 240 pozycjami interpretacyjnymi odłożonymi przez ładowacz tez jako `poza-wykazem-orzeczen`"
+  },
+  {
+   "grupa": "B",
+   "kontrola": "powołania bez odwzorowania w mapie",
+   "oczekiwane": 0,
+   "zmierzone": 0,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "B",
+   "kontrola": "cytowania bez odwzorowania w mapie",
+   "oczekiwane": 0,
+   "zmierzone": 0,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "C",
+   "kontrola": "tezy z bramki cytatu (`bramka = 'nie-przeszla'`) — raz, nie dwa",
+   "oczekiwane": 33840,
+   "zmierzone": 33840,
+   "werdykt": "zielony",
+   "uwaga": "`tezy-odrzucone.jsonl` to proweniencja; wczytany osobno podwoiłby te wiersze"
+  },
+  {
+   "grupa": "C",
+   "kontrola": "dublety tez — każdy powtórzony klucz jest oznaczony",
+   "oczekiwane": "0 nieoznaczonych",
+   "zmierzone": 0,
+   "werdykt": "zielony",
+   "uwaga": "powtórzeń klucza `(pochodzenie, teza_id)`: 586; oznaczonych `duplikat_do`: 586"
+  },
+  {
+   "grupa": "C",
+   "kontrola": "autotezy wstrzymane decyzją 35 (`do_ponownej_ekstrakcji`)",
+   "oczekiwane": 446,
+   "zmierzone": 446,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "C",
+   "kontrola": "autotezy wstrzymane, a mimo to `do_publikacji`",
+   "oczekiwane": 0,
+   "zmierzone": 0,
+   "werdykt": "zielony",
+   "uwaga": "decyzja 35 — zostają w komplecie, oznaczone, poza publikacją"
+  },
+  {
+   "grupa": "C",
+   "kontrola": "autotezy wstrzymane z nadanym numerem DanacoLex",
+   "oczekiwane": 0,
+   "zmierzone": 446,
+   "werdykt": "czerwony",
+   "uwaga": "decyzja 35 — numeru nie dostają; kolumna zwrotna `pismiennictwo.autoteza.nr` ma zostać pusta"
+  },
+  {
+   "grupa": "C",
+   "kontrola": "`klauzula_orzeczenia` v1 nieużyta w budowie — tablice w bazie",
+   "oczekiwane": 0,
+   "zmierzone": 0,
+   "werdykt": "zielony",
+   "uwaga": "błędna w 100 % (kontrola S5); materiał leży w `zrodla/90-poza-baza/klauzule`"
+  },
+  {
+   "grupa": "C",
+   "kontrola": "biegi ładujące klauzule w `wspolne.dziennik_biegow`",
+   "oczekiwane": 0,
+   "zmierzone": 0,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "C",
+   "kontrola": "fragmenty uzasadnienia w `pismiennictwo.teza`",
+   "oczekiwane": 747362,
+   "zmierzone": 747362,
+   "werdykt": "zielony",
+   "uwaga": "liczone osobno, nie podnoszą stanu tezy (decyzja 43)"
+  },
+  {
+   "grupa": "C",
+   "kontrola": "orzeczenia w stanie `z-teza` bez tezy postaci `teza`",
+   "oczekiwane": 0,
+   "zmierzone": 0,
+   "werdykt": "zielony",
+   "uwaga": "decyzja 43: sam fragment uzasadnienia nie daje stanu `z-teza`"
+  },
+  {
+   "grupa": "C",
+   "kontrola": "graf — krawędzi ze źródła `surowe`",
+   "oczekiwane": 4295107,
+   "zmierzone": 4203185,
+   "werdykt": "czerwony",
+   "uwaga": "metryka etapu 9.1 vs tablica"
+  },
+  {
+   "grupa": "C",
+   "kontrola": "graf — krawędzi ze źródła `graf-v3`",
+   "oczekiwane": 70835,
+   "zmierzone": 63548,
+   "werdykt": "czerwony",
+   "uwaga": "metryka etapu 9.1 vs tablica"
+  },
+  {
+   "grupa": "C",
+   "kontrola": "graf — krawędzi o mocnej przesłance wg metryki etapu 9.1",
+   "oczekiwane": 80640,
+   "zmierzone": 80640,
+   "werdykt": "zielony",
+   "uwaga": "`data-pelna` + `rodzaj` + `jedyny-wyrok-lub-uchwala`"
+  },
+  {
+   "grupa": "C",
+   "kontrola": "graf — przesłanka krawędzi zapisana w bazie",
+   "oczekiwane": "kolumna `przeslanka` w `orzecznictwo.cytowanie`",
+   "zmierzone": "brak kolumny",
+   "werdykt": "czerwony",
+   "uwaga": "reguły „do miar wpływu tylko 80 640 krawędzi\" nie da się sprawdzić ani wymusić na bazie: tablica niesie `zrodlo` i `pewnosc`, nie przesłankę. Miara wpływu z `bazy/robocze/graf-wplyw.tsv` policzona na pełnym grafie (552351 orzeczeń cytowanych)"
+  },
+  {
+   "grupa": "C",
+   "kontrola": "gałęzie prawa niezatwierdzone (warunek publikacji z planu 15)",
+   "oczekiwane": 0,
+   "zmierzone": 10,
+   "werdykt": "czerwony",
+   "uwaga": "publikacja odmawia zmiany nazw schematów, dopóki flaga `zatwierdzony` nie jest prawdziwa dla wszystkich gałęzi"
+  },
+  {
+   "grupa": "C",
+   "kontrola": "numer DanacoLex — rodzaj `akt`",
+   "oczekiwane": 155039,
+   "zmierzone": 155039,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "C",
+   "kontrola": "numer DanacoLex — rodzaj `jednostka`",
+   "oczekiwane": 374584,
+   "zmierzone": 374584,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "C",
+   "kontrola": "numer DanacoLex — rodzaj `orzeczenie`",
+   "oczekiwane": 2871304,
+   "zmierzone": 2871304,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "C",
+   "kontrola": "numer DanacoLex — rodzaj `teza`",
+   "oczekiwane": 887679,
+   "zmierzone": 887679,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "C",
+   "kontrola": "numer DanacoLex — rodzaj `autoteza`",
+   "oczekiwane": 46521,
+   "zmierzone": 46967,
+   "werdykt": "czerwony",
+   "uwaga": "nadmiar 446 numerów"
+  },
+  {
+   "grupa": "C",
+   "kontrola": "numer DanacoLex — rodzaj `linia`",
+   "oczekiwane": 553466,
+   "zmierzone": 553466,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "C",
+   "kontrola": "numer DanacoLex — rodzaj `komentarz`",
+   "oczekiwane": 8049,
+   "zmierzone": 8049,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "C",
+   "kontrola": "pozycje kolejki ręcznej bez powodu (warunek publikacji)",
+   "oczekiwane": 0,
+   "zmierzone": 0,
+   "werdykt": "zielony",
+   "uwaga": ""
+  },
+  {
+   "grupa": "D",
+   "kontrola": "orzeczenia bez gałęzi prawa (`galaz IS NULL`)",
+   "oczekiwane": 381782,
+   "zmierzone": 381782,
+   "werdykt": "zielony",
+   "uwaga": "naprawa N5 — gałąź przypisana tylko tam, gdzie da się ją wyprowadzić z kodu repertorium"
+  },
+  {
+   "grupa": "D",
+   "kontrola": "orzeczenia bez sądu (`sad_id IS NULL`)",
+   "oczekiwane": 506506,
+   "zmierzone": 506506,
+   "werdykt": "zielony",
+   "uwaga": "każda pozycja ma wiersz w `wspolne.kolejka_reczna`"
+  },
+  {
+   "grupa": "D",
+   "kontrola": "orzeczenia bez wydziału (`wydzial_id IS NULL`)",
+   "oczekiwane": 2858390,
+   "zmierzone": 2858390,
+   "werdykt": "zielony",
+   "uwaga": "wykaz v4 nie niesie wydziału"
+  },
+  {
+   "grupa": "D",
+   "kontrola": "orzeczenia bez treści (`tresc IS NULL`)",
+   "oczekiwane": "—",
+   "zmierzone": 2871304,
+   "werdykt": "pomiar",
+   "uwaga": "ładowanie treści z korpusów to osobny bieg `orzeczenia_tresc.py`"
+  },
+  {
+   "grupa": "D",
+   "kontrola": "orzeczenia bez przepisu głównego",
+   "oczekiwane": 928573,
+   "zmierzone": 928573,
+   "werdykt": "zielony",
+   "uwaga": "868 296 ze źródłem `brak` (863 409 nie ma w źródle żadnego powołania, 5 231 ma powołanie nierozwiązywalne) + 60 277 `jednostka-poza-aktem`, czyli przepis wskazany, ale jednostki nie ma w `akty.jednostka`"
+  },
+  {
+   "grupa": "D",
+   "kontrola": "orzeczenia ze źródłem przepisu głównego `brak`",
+   "oczekiwane": 868296,
+   "zmierzone": 868296,
+   "werdykt": "zielony",
+   "uwaga": "zgodne z metryką etapu 8.1"
+  },
+  {
+   "grupa": "D",
+   "kontrola": "orzeczenia bez źródła przepisu głównego (`jednostka-poza-aktem`)",
+   "oczekiwane": 60277,
+   "zmierzone": 60277,
+   "werdykt": "zielony",
+   "uwaga": "każda pozycja ma wiersz w `wspolne.kolejka_reczna`, etap `przepis-glowny`"
+  },
+  {
+   "grupa": "D",
+   "kontrola": "orzeczenia oznaczone jako duplikat",
+   "oczekiwane": 104245,
+   "zmierzone": 104245,
+   "werdykt": "zielony",
+   "uwaga": "oznaczone, nie skasowane"
+  },
+  {
+   "grupa": "D",
+   "kontrola": "akty bez tekstu",
+   "oczekiwane": 64761,
+   "zmierzone": 64761,
+   "werdykt": "zielony",
+   "uwaga": "39 126 tylko skan · 25 550 brak w ELI · 85 OCR nieużyteczny"
+  },
+  {
+   "grupa": "D",
+   "kontrola": "akty bez gałęzi/dziedziny w drzewie",
+   "oczekiwane": "—",
+   "zmierzone": 154075,
+   "werdykt": "pomiar",
+   "uwaga": "dziedzina jest tylko przy aktach z treścią (rozdz. 4.3 / 5)"
+  },
+  {
+   "grupa": "D",
+   "kontrola": "jednostki bez brzmienia",
+   "oczekiwane": "—",
+   "zmierzone": 0,
+   "werdykt": "pomiar",
+   "uwaga": ""
+  },
+  {
+   "grupa": "D",
+   "kontrola": "komentarze bez jednostki (`jednostka_id IS NULL`)",
+   "oczekiwane": "—",
+   "zmierzone": 1729,
+   "werdykt": "pomiar",
+   "uwaga": "927 skrótów aktów nie ma jeszcze odpowiednika w `akty.akt_oznaczenie`; komentarz zostaje z powodem w kolejce"
+  },
+  {
+   "grupa": "D",
+   "kontrola": "komentarze oznaczone jako duplikat starej bazy",
+   "oczekiwane": 997,
+   "zmierzone": 997,
+   "werdykt": "zielony",
+   "uwaga": "oznaczone, nie usuwane (decyzja Operatora)"
+  },
+  {
+   "grupa": "D",
+   "kontrola": "linie bez przypiętej jednostki",
+   "oczekiwane": "—",
+   "zmierzone": 75231,
+   "werdykt": "pomiar",
+   "uwaga": "decyzja 44 zdejmuje wymóg wspólnego przepisu głównego"
+  },
+  {
+   "grupa": "D",
+   "kontrola": "tezy bez klasyfikacji postaci (`postac IS NULL`)",
+   "oczekiwane": 112448,
+   "zmierzone": 112448,
+   "werdykt": "zielony",
+   "uwaga": "autotezy w tablicy `teza` — do rozstrzygnięcia przez agenta rozdz. 7"
+  },
+  {
+   "grupa": "D",
+   "kontrola": "kolejka ręczna — pozycje z powodem (40 największych grup)",
+   "oczekiwane": "—",
+   "zmierzone": 1489882,
+   "werdykt": "pomiar",
+   "uwaga": "przepis-glowny/bez-przepisu-glownego: 868296; orzecznictwo/sad-bez-dopasowania-do-rejestru: 506506; przepis-glowny/jednostka-poza-aktem: 60277; orzecznictwo/klucz-naturalny-powtorzony: 51955; akty/os-czasu-nierozstrzygalna: 790; komentarz-bez-przepisu/skrót aktu 'OrdPod' bez jednoznacznego oznaczenia w akty.akt_oznaczenie: 701"
+  },
+  {
+   "grupa": "D",
+   "kontrola": "rozkład stanu tezy",
+   "oczekiwane": "suma = 2 871 304",
+   "zmierzone": 2871304,
+   "werdykt": "pomiar",
+   "uwaga": "bez-tezy: 2754439; z-autoteza: 89582; z-teza: 27283"
+  },
+  {
+   "grupa": "D",
+   "kontrola": "klauzule niedozwolone bez wyroku (materiał poza bazą)",
+   "oczekiwane": "—",
+   "zmierzone": 5770,
+   "werdykt": "pomiar",
+   "uwaga": "7463 klauzul w v2, 4126 sygnatur nadal bez odwzorowania; v1 wykluczona z budowy jako błędna w 100 %"
+  }
+ ],
+ "podsumowanie": {
+  "zielony": 55,
+  "opisany": 2,
+  "czerwony": 8,
+  "pomiar": 9
+ },
+ "koniec": "2026-09-15T03:42:30.915243+00:00",
+ "sekund": 24.5,
+ "wynik": "blad",
+ "status_slownie": "8 kontroli czerwonych — publikacja wstrzymana",
+ "warunek_publikacji": {
+  "spelniony": false,
+  "opis": "NIESPEŁNIONY — 8 kontroli czerwonych"
+ }
+}

@@ -37,8 +37,11 @@ Numer DanacoLex liczony bez bazy → `zrodla/wyciag/indeks-danacolex.tsv` (impor
 
 ### Backlog napraw danych — `dokumentacja/NAPRAWY-DANYCH-BACKLOG.md`
 - Po budowie (kolejność): #4 mapa zastąpień→`akty-tekst-v3` → #2 pełna segmentacja → #3 parser nowelizacji.
-- eli-T: lista TK gotowa `zrodla/90-poza-baza/weryfikacja-S3-S5/S4-eli-t-klasyfikacja.jsonl` (1 397 TK po
-  sufiksie vs 1 121 S4 — uzgodnić metodę przed `mv`; przenieść po budowie).
+- eli-T: **ZROBIONE 15.09 03:34.** Metodę rozstrzyga rejestr ELI (organ + tytuł), nie sufiks nazwy:
+  **1 725 orzeczeń TK, 93 stara konwencja, 11 626 tekstów ujednoliconych**. Przeniesione `mv` + dowiązania
+  do `zrodla/03-orzecznictwo/tk-eli-t/` i `zrodla/01-akty-prawne/eli-T-stara-konwencja/`. Lista:
+  `zrodla/90-poza-baza/weryfikacja-S3-S5/S4-eli-t-klasyfikacja.jsonl`. Zostaje poz. 5a backlogu:
+  filtr ładowacza aktów nie zna 320 z nich, 318 aktów ma za tekst wyrok TK.
 - Decyzje Operatora otwarte: słownik gałęzi (kontrola w toku — patrz wyżej), klauzule (zgoda dana, pobranie
   w toku), 446 autotez (wariant 1 podów).
 

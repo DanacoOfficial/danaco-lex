@@ -100,3 +100,4 @@ node_modules/
 # To dane, nie kod: 3,2 GB odtwarzalne biegiem `baza/ladowanie/akty_tekst.py`
 # i `akty_jednostki.py`. Metryki biegów leżą w `dzienniki/`.
 /bazy/robocze/akty/
+produkcja/

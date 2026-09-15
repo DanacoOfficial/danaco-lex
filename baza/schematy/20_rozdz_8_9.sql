@@ -97,3 +97,44 @@ CREATE TABLE IF NOT EXISTS pismiennictwo.linia_orzeczenie (
   pozycja       integer NOT NULL,
   PRIMARY KEY (linia_id, orzeczenie_nr)
 );
+
+-- @blok: linie-decyzja-44-45
+-- Decyzja 44: linia powstaje z grafu cytowań (552 351 orzeczeń cytowanych).
+-- Decyzja 45: wiązania w linii są rankingowane miernikiem 0–1, a linia
+-- z co najmniej 6 mocno dopasowanymi wiązaniami jest ugruntowana.
+ALTER TABLE pismiennictwo.linia
+  ADD COLUMN IF NOT EXISTS pochodzenie          text    NOT NULL DEFAULT '',
+  ADD COLUMN IF NOT EXISTS cytowan              integer NOT NULL DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS cytowan_rankingowych integer NOT NULL DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS wiazan_mocnych       integer NOT NULL DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS ugruntowana          boolean NOT NULL DEFAULT false;
+
+COMMENT ON COLUMN pismiennictwo.linia.pochodzenie IS
+  'linia_z_cytowan = zbudowana z grafu rozdz. 9.1 (decyzja 44); '
+  'linia_zrodlowa = 1 115 linii ze starej bazy, materiał dodatkowy.';
+COMMENT ON COLUMN pismiennictwo.linia.cytowan_rankingowych IS
+  'Cytowania o przesłance data-pelna, rodzaj, jedyny-wyrok-lub-uchwala albo '
+  'z toru surowego — tylko one liczą się do miar wpływu.';
+COMMENT ON COLUMN pismiennictwo.linia.ugruntowana IS
+  'Linia ma co najmniej 6 wiązań o mierniku ≥ 0,70 (decyzja 45).';
+
+CREATE INDEX IF NOT EXISTS linia_ugruntowana_idx
+  ON pismiennictwo.linia (ugruntowana) WHERE ugruntowana;
+CREATE INDEX IF NOT EXISTS linia_wiodace_idx
+  ON pismiennictwo.linia (orzeczenie_wiodace);
+
+ALTER TABLE pismiennictwo.linia_orzeczenie
+  ADD COLUMN IF NOT EXISTS sposob      text    NOT NULL DEFAULT '',
+  ADD COLUMN IF NOT EXISTS przeslanka  text    NOT NULL DEFAULT '',
+  ADD COLUMN IF NOT EXISTS do_rankingu boolean NOT NULL DEFAULT false,
+  ADD COLUMN IF NOT EXISTS miernik     real;
+
+COMMENT ON COLUMN pismiennictwo.linia_orzeczenie.sposob IS
+  'wiodace = orzeczenie, wokół którego stoi linia; cytujace = orzeczenie, '
+  'które je cytuje; zrodlowa = pozycja linii źródłowej.';
+COMMENT ON COLUMN pismiennictwo.linia_orzeczenie.przeslanka IS
+  'Przesłanka rozstrzygnięcia krawędzi z grafu v3 (albo „surowe" dla toru '
+  'surowego) — po niej widać, na czym stoi wiązanie.';
+COMMENT ON COLUMN pismiennictwo.linia_orzeczenie.miernik IS
+  'Miernik dopasowania 0–1 (decyzja 45): 0,40 siła przesłanki + 0,20 wspólny '
+  'przepis główny + 0,15 zgodność gałęzi + 0,15 ranga organu + 0,10 świeżość.';

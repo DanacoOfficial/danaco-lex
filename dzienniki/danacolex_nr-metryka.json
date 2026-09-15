@@ -1,5 +1,94 @@
 {
  "etap": "danacolex-nr",
- "wynik": "blad",
- "sekund": 19.0
+ "wynik": "ok",
+ "nadane": {
+  "orzeczenie": 0,
+  "akt": 0,
+  "jednostka": 0,
+  "teza": 0,
+  "autoteza": 0,
+  "linia": 0,
+  "komentarz": 0
+ },
+ "przejete_z_rejestru": {
+  "akt": 155039,
+  "jednostka": 374584,
+  "teza": 887679,
+  "autoteza": 46967,
+  "linia": 1115,
+  "komentarz": 8049
+ },
+ "wyjscie": 1473433,
+ "sieroty": {
+  "linia": 0,
+  "komentarz": 0,
+  "autoteza": 0,
+  "akt": 0,
+  "jednostka": 0,
+  "teza": 0,
+  "orzeczenie": 0
+ },
+ "rejestr_bez_bytu": {
+  "linia": 0,
+  "komentarz": 0,
+  "autoteza": 0,
+  "akt": 0,
+  "jednostka": 0,
+  "teza": 0,
+  "orzeczenie": 0
+ },
+ "rozklad": [
+  {
+   "rodzaj": "orzeczenie",
+   "bytow": "2871304",
+   "najmniejszy": "100001",
+   "najwiekszy": "170381446"
+  },
+  {
+   "rodzaj": "akt",
+   "bytow": "155039",
+   "najmniejszy": "170512181",
+   "najwiekszy": "170667219"
+  },
+  {
+   "rodzaj": "jednostka",
+   "bytow": "374584",
+   "najmniejszy": "170667423",
+   "najwiekszy": "172885476"
+  },
+  {
+   "rodzaj": "teza",
+   "bytow": "887679",
+   "najmniejszy": "172885477",
+   "najwiekszy": "173773155"
+  },
+  {
+   "rodzaj": "autoteza",
+   "bytow": "46967",
+   "najmniejszy": "173773156",
+   "najwiekszy": "173820122"
+  },
+  {
+   "rodzaj": "linia",
+   "bytow": "1115",
+   "najmniejszy": "173820123",
+   "najwiekszy": "173821237"
+  },
+  {
+   "rodzaj": "komentarz",
+   "bytow": "8049",
+   "najmniejszy": "173821238",
+   "najwiekszy": "173829286"
+  }
+ ],
+ "zakres-orzeczen": 0,
+ "zakres-pozostalych": 0,
+ "etykieta-postac": 0,
+ "wskazanie-spojne": 0,
+ "etykieta_922791": "[DanacoLex nr 0000922791]",
+ "adresow": 4344737,
+ "probka_sprawdzonych": 1000,
+ "zdane": true,
+ "sha256": "8eca83ab654d4755f85bb45bcca9c588e995c1be8d264fc632d47d50a6e81ca8",
+ "sekund": 9.8
 }

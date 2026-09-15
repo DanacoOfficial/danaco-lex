@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import os
 import subprocess
 import sys
 import tempfile
@@ -54,6 +55,38 @@ def wymagaj_tabele(schemat: str, tabela: str, minimum: int = 1) -> int:
             f"{minimum}. Ładowacz rozdz. 8–9 nie startuje."
         )
     return ile
+
+
+class KolizjaEtapu(RuntimeError):
+    """Tabele etapu należą już do innego ładowacza — ten by je nadpisał."""
+
+
+def odmow_gdy_wlasciciel_zaladowal() -> None:
+    """Etap ``pismiennictwo`` zaczyna od TRUNCATE — nie wolno mu wejść na cudze.
+
+    Komentarze i 1 115 linii źródłowych ładuje ``pismiennictwo_09_wczytaj.py``
+    (pełna treść, 8 049 pozycji, pozycje bez przypięcia zachowane), a 552 351
+    linii budowanych — ``pismiennictwo_03_linie_budowane.py``. Ten etap tamtego
+    nie odtwarza, więc gdy tabele są już zasilone, odmawia zamiast kasować.
+    Obejście świadome: ``WSTAW_89_NADPISZ_PISMIENNICTWO=1``.
+    """
+    if os.environ.get("WSTAW_89_NADPISZ_PISMIENNICTWO") == "1":
+        return
+    if not pg.istnieje_tabela("pismiennictwo", "komentarz"):
+        return
+    komentarzy = pg.liczba("SELECT count(*) FROM pismiennictwo.komentarz")
+    linii = pg.liczba("SELECT count(*) FROM pismiennictwo.linia")
+    if komentarzy or linii:
+        raise KolizjaEtapu(
+            f"pismiennictwo.komentarz ma {komentarzy} wierszy, pismiennictwo.linia "
+            f"{linii} — zasilił je ładowacz dedykowany. Etap pismiennictwo "
+            "zaczyna się od TRUNCATE i te dane by przepadły, więc nie startuje. "
+            "Odświeżenie: python3 baza/ladowanie/pismiennictwo_09_wczytaj.py "
+            "(komentarze, linie źródłowe) oraz "
+            "python3 baza/ladowanie/pismiennictwo_03_linie_budowane.py "
+            "(linie z cytowań, decyzje 44–45). Świadome nadpisanie: "
+            "WSTAW_89_NADPISZ_PISMIENNICTWO=1."
+        )
 
 
 def rozpakuj(sciezka: Path, katalog: Path) -> Path:
@@ -207,6 +240,7 @@ def etap_graf(katalog: Path) -> dict:
 def etap_pismiennictwo(katalog: Path) -> dict:
     wymagaj_tabele("akty", "jednostka", 1)
     wymagaj_tabele("orzecznictwo", "orzeczenie", 1)
+    odmow_gdy_wlasciciel_zaladowal()
     pg.plik(DDL)
 
     pg.wykonaj(
@@ -219,11 +253,14 @@ def etap_pismiennictwo(katalog: Path) -> dict:
           stan_prawny text, kompletnosc text, licencja text, znakow integer,
           zrodlo text);
         CREATE TABLE IF NOT EXISTS pismiennictwo.linia_wsad (
-          klucz text, rodzaj text, tytul text, autor text, rok text, status text,
-          dziedzina text, artykul_id bigint, eli text, numer text,
-          orzeczenie_wiodace bigint, orzeczen integer, plik_tekstu text);
+          klucz text, rodzaj text, pochodzenie text, tytul text, autor text,
+          rok text, status text, dziedzina text, artykul_id bigint, eli text,
+          numer text, orzeczenie_wiodace bigint, orzeczen integer,
+          cytowan integer, cytowan_rankingowych integer, wiazan_mocnych integer,
+          ugruntowana boolean, plik_tekstu text);
         CREATE TABLE IF NOT EXISTS pismiennictwo.linia_orzeczenie_wsad (
-          klucz text, orzeczenie_nr bigint, pozycja integer, sposob text);
+          klucz text, orzeczenie_nr bigint, pozycja integer, sposob text,
+          przeslanka text, do_rankingu boolean, miernik real);
         TRUNCATE pismiennictwo.publikacja_wsad, pismiennictwo.komentarz_wsad,
                  pismiennictwo.linia_wsad, pismiennictwo.linia_orzeczenie_wsad;
         TRUNCATE pismiennictwo.linia_orzeczenie, pismiennictwo.linia,
@@ -244,14 +281,15 @@ def etap_pismiennictwo(katalog: Path) -> dict:
     )
     kopiuj(
         "pismiennictwo.linia_wsad",
-        "klucz, rodzaj, tytul, autor, rok, status, dziedzina, artykul_id, eli, "
-        "numer, orzeczenie_wiodace, orzeczen, plik_tekstu",
+        "klucz, rodzaj, pochodzenie, tytul, autor, rok, status, dziedzina, "
+        "artykul_id, eli, numer, orzeczenie_wiodace, orzeczen, cytowan, "
+        "cytowan_rankingowych, wiazan_mocnych, ugruntowana, plik_tekstu",
         ROBOCZE / "linia.tsv.zst",
         katalog,
     )
     kopiuj(
         "pismiennictwo.linia_orzeczenie_wsad",
-        "klucz, orzeczenie_nr, pozycja, sposob",
+        "klucz, orzeczenie_nr, pozycja, sposob, przeslanka, do_rankingu, miernik",
         ROBOCZE / "linia_orzeczenie.tsv.zst",
         katalog,
     )
@@ -276,18 +314,25 @@ def etap_pismiennictwo(katalog: Path) -> dict:
          ON CONFLICT DO NOTHING;
 
         INSERT INTO pismiennictwo.linia
-          (klucz, rodzaj, tytul, autor, rok, status, dziedzina, jednostka_id,
-           orzeczenie_wiodace, orzeczen, plik_tekstu)
-        SELECT w.klucz, w.rodzaj, w.tytul, w.autor, w.rok, w.status, w.dziedzina,
-               j.id, o.nr, w.orzeczen, w.plik_tekstu
+          (klucz, rodzaj, pochodzenie, tytul, autor, rok, status, dziedzina,
+           jednostka_id, orzeczenie_wiodace, orzeczen, cytowan,
+           cytowan_rankingowych, wiazan_mocnych, ugruntowana, plik_tekstu)
+        SELECT w.klucz, w.rodzaj, coalesce(w.pochodzenie, ''),
+               coalesce(w.tytul, ''), coalesce(w.autor, ''), coalesce(w.rok, ''),
+               coalesce(w.status, ''), coalesce(w.dziedzina, ''), j.id, o.nr,
+               coalesce(w.orzeczen, 0), coalesce(w.cytowan, 0),
+               coalesce(w.cytowan_rankingowych, 0), coalesce(w.wiazan_mocnych, 0),
+               coalesce(w.ugruntowana, false), coalesce(w.plik_tekstu, '')
           FROM pismiennictwo.linia_wsad w
           LEFT JOIN akty.akt a ON a.eli = w.eli
           LEFT JOIN akty.jednostka j ON j.akt_id = a.id AND j.numer_kanon = w.numer
           LEFT JOIN orzecznictwo.orzeczenie o ON o.nr = w.orzeczenie_wiodace
          ON CONFLICT DO NOTHING;
 
-        INSERT INTO pismiennictwo.linia_orzeczenie (linia_id, orzeczenie_nr, pozycja)
-        SELECT l.id, w.orzeczenie_nr, w.pozycja
+        INSERT INTO pismiennictwo.linia_orzeczenie
+          (linia_id, orzeczenie_nr, pozycja, sposob, przeslanka, do_rankingu, miernik)
+        SELECT l.id, w.orzeczenie_nr, w.pozycja, coalesce(w.sposob, ''),
+               coalesce(w.przeslanka, ''), coalesce(w.do_rankingu, false), w.miernik
           FROM pismiennictwo.linia_orzeczenie_wsad w
           JOIN pismiennictwo.linia l ON l.klucz = w.klucz
           JOIN orzecznictwo.orzeczenie o ON o.nr = w.orzeczenie_nr

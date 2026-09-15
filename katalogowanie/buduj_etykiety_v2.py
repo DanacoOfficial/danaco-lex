@@ -73,6 +73,13 @@ def nazwa_aktu(tytul: str, typ: str = "") -> str:
     return bez or (tytul or "").rstrip(".")
 
 
+def norm_wersaliki(tekst: str) -> str:
+    """Tytuł → postać wersalikowa z myślnikami (jak `wspolne_89.norm_wersaliki`)."""
+    for a, z in zip("ąćęłńóśżźĄĆĘŁŃÓŚŻŹ", "acelnoszzACELNOSZZ"):
+        tekst = tekst.replace(a, z)
+    return re.sub(r"[^A-Z0-9]+", "-", tekst.upper()).strip("-")
+
+
 def czlon1(oznaczenie: str, numer: str, skrot: str) -> str:
     o = (oznaczenie or "").strip()
     if skrot and o.endswith(" " + skrot):
@@ -105,10 +112,13 @@ class Rozwiazywacz:
         self.glowa: dict[str, str] = {}
         self.skrot_eli: dict[str, str] = {}
         self.zrodlo: dict[str, str] = {}
+        self.w_mocy_po_nazwie: dict[str, str] = {}
+        self.poprawki: dict[str, tuple[str, str]] = {}
 
     @classmethod
     def wczytaj(cls) -> Rozwiazywacz:
         self = cls()
+        po_nazwie: dict[str, list[str]] = collections.defaultdict(list)
         for r in wiersze_jsonl(WYKAZ):
             eli = r.get("eli")
             if not eli:
@@ -119,6 +129,14 @@ class Rozwiazywacz:
                 adres = poz.get("eli")
                 if adres:
                     self.glowa.setdefault(adres, eli)
+            tytul = (r.get("tytul") or "").strip()
+            if tytul and r.get("w_mocy"):
+                for postac in {norm_wersaliki(tytul),
+                               norm_wersaliki(nazwa_aktu(tytul, r.get("typ") or ""))}:
+                    if postac:
+                        po_nazwie[postac].append(eli)
+        # jednoznaczne tylko wtedy, gdy w mocy jest dokładnie jeden akt tej nazwy
+        self.w_mocy_po_nazwie = {k: v[0] for k, v in po_nazwie.items() if len(v) == 1}
         self.skrot_eli = json.loads((W / "skrot-eli.json").read_text(encoding="utf-8"))
         if AKTY_ZRODLO.exists():
             for r in wiersze_zst(AKTY_ZRODLO):
@@ -133,7 +151,8 @@ class Rozwiazywacz:
         return self
 
     def rozwiaz(self, skrot: str) -> tuple[str | None, str]:
-        """(eli głowy, droga). Droga: skrot-eli | akty-zrodlo | adres-wprost | brak."""
+        """(eli głowy, droga). Droga: skrot-eli | akty-zrodlo | adres-wprost |
+        poprawka-w-mocy | brak."""
         if not skrot:
             return None, "brak"
         for droga, kandydat in (
@@ -145,8 +164,28 @@ class Rozwiazywacz:
                 continue
             glowa = self.glowa.get(kandydat)
             if glowa:
-                return glowa, droga
+                return self.popraw_imiennika(skrot, glowa, droga)
         return None, "brak"
+
+    def popraw_imiennika(self, skrot: str, eli: str, droga: str) -> tuple[str, str]:
+        """Skrót wersalikowy wskazujący uchylonego imiennika → akt w mocy.
+
+        `akty_zrodlo` odwzorowuje `ORDYNACJA-PODATKOWA` na `DU/1934/346`
+        (Ordynacja Podatkowa z 1934 r.), a jednostki pod tym skrótem to
+        art. 14b, 119a i 306a — czyli Ordynacja podatkowa z 1997 r.
+        (`DU/1997/926`). Poprawka rusza tylko wtedy, gdy wskazany akt **nie
+        jest w mocy**, skrót jest wersalikową postacią nazwy, a w rejestrze
+        stoi **dokładnie jeden** akt w mocy o tej nazwie.
+        """
+        if self.akt[eli].get("w_mocy"):
+            return eli, droga
+        if skrot.startswith(("DU/", "MP/")) or skrot != norm_wersaliki(skrot):
+            return eli, droga
+        w_mocy = self.w_mocy_po_nazwie.get(skrot)
+        if not w_mocy or w_mocy == eli:
+            return eli, droga
+        self.poprawki[skrot] = (eli, w_mocy)
+        return w_mocy, "poprawka-w-mocy"
 
     def rozwiaz_v1(self, skrot: str) -> str | None:
         """Dokładnie to, co robił `buduj_etykiety.py` — do pomiaru „przed”."""
@@ -302,6 +341,12 @@ def main() -> None:
     }
     if not args.tylko_akty:
         metryka["przepisy"] = buduj_przepisy(r)
+        metryka["poprawki_imiennika"] = {
+            "skrotow": len(r.poprawki),
+            "wykaz": [{"akt_skrot": s, "z_uchylonego": a, "na_w_mocy": b,
+                       "nazwa": (r.akt[b].get("tytul") or "")[:120]}
+                      for s, (a, b) in sorted(r.poprawki.items())],
+        }
     (W / "METRYKA-etykiety-v2.json").write_text(
         json.dumps(metryka, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(metryka, ensure_ascii=False, indent=1))

@@ -2,9 +2,9 @@
  "etap": "pismiennictwo-stan-tezy",
  "skrypt": "tezy_stan.py",
  "tryb": "wstaw",
- "start": "2026-09-15T03:18:27+00:00",
- "koniec": "2026-09-15T03:19:26+00:00",
- "sekund": 58.4,
+ "start": "2026-09-15T03:28:12+00:00",
+ "koniec": "2026-09-15T03:31:05+00:00",
+ "sekund": 172.8,
  "wejscie": 2871304,
  "wyjscie": 2871304,
  "odrzucone": 0,
@@ -12,7 +12,7 @@
   {
    "nazwa": "rachunek z bazy zgodny z rachunkiem z plików",
    "wynik": "blad",
-   "szczegol": "{'bez-tezy': 2776955, 'z-autoteza': 89582, 'z-teza': 4767}"
+   "szczegol": "{'bez-tezy': 2754439, 'z-autoteza': 89582, 'z-teza': 27283}"
   },
   {
    "nazwa": "trzy stany pokrywają wszystkie orzeczenia",
@@ -52,9 +52,9 @@
    "pominieto-duplikat": 586
   },
   "z_bazy": {
-   "bez-tezy": 2776955,
+   "bez-tezy": 2754439,
    "z-autoteza": 89582,
-   "z-teza": 4767
+   "z-teza": 27283
   }
  }
 }

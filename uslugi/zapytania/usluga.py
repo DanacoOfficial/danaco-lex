@@ -419,7 +419,22 @@ def _klucz_z_adresu(eli: str, jednostka: str) -> zlozenie.KluczJednostki | None:
         return None
     numer = rz.norm_jednostka(m.group(1))
     if wspolne.tryb() == "postgresql":
-        return zlozenie.KluczJednostki(None, numer)
+        # Sam numer jednostki nie jest tożsamością — `art-415` ma kilkaset
+        # aktów. Adres rozwiązujemy przez ELI, a skrót aktu dokładamy dla
+        # dalszych kroków złożenia (orzeczenia, linie, komentarze).
+        w = wspolne.schemat
+        wiersze = wspolne.postgres().pytaj(
+            f"""SELECT j.id, a.skrot
+                FROM {w('akty')}.jednostka j
+                JOIN {w('akty')}.akt a ON a.id = j.akt_id
+                WHERE a.eli = %(eli)s AND j.numer_kanon = %(numer)s
+                LIMIT 1""",
+            {"eli": eli, "numer": numer},
+        )
+        if not wiersze:
+            return None
+        return zlozenie.KluczJednostki(wiersze[0]["skrot"], numer,
+                                       id=wiersze[0]["id"])
     if not zlozenie.BAZA_INDEKSU.exists():
         return None
     db = sqlite3.connect(f"file:{zlozenie.BAZA_INDEKSU}?mode=ro", uri=True)

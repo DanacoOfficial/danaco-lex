@@ -34,9 +34,15 @@ class Zlozone:
     tory: list[str] = field(default_factory=list)
 
     def jako_json(self) -> dict:
+        # Trafienie adresowane niesie wewnątrz nieskończoność, żeby sortowanie
+        # postawiło je na pozycji 1. Na zewnątrz nie może tak wyjść: `Infinity`
+        # nie jest wartością JSON-a (RFC 8259) i wywraca ścisłe parsery, więc
+        # w odpowiedzi zostaje pole logiczne zamiast liczby.
+        adresowane = self.wynik == float("inf")
         return {
             **self.trafienie.jako_json(),
-            "wynik_rrf": round(self.wynik, 6),
+            "wynik_rrf": None if adresowane else round(self.wynik, 6),
+            "adresowane": adresowane,
             "tory": self.tory,
             "rangi": self.rangi,
         }

@@ -266,14 +266,26 @@ class Sklad:
                 WHERE a.skrot = %(skrot)s AND j.numer_kanon = %(numer)s"""
         razem = wspolne.postgres().pytaj(
             f"SELECT count(*) AS ile {warunek}", parametry)[0]["ile"]
+        # `orzecznictwo.orzeczenie` trzyma sąd kluczem obcym do słownika
+        # wspólnego, a liczby cytowań nie trzyma wcale — wychodzi z grafu
+        # rozdz. 9.1 po indeksie `cytowanie (cytowane_nr)`. Liczona jest tylko
+        # dla orzeczeń tego przepisu, nie przy zliczaniu całości.
         wiersze = wspolne.postgres().pytaj(
             f"""SELECT o.nr, {w('wspolne')}.etykieta_nr(o.nr) AS nr_etykieta,
-                       o.sygnatura, o.organ, o.sad, o.data_orzeczenia::text AS data,
-                       o.stan_tezy, o.cytowan
-                {warunek} AND (%(od)s::bigint IS NULL OR o.nr > %(od)s)
-                ORDER BY CASE o.stan_tezy WHEN 'z-teza' THEN 0 WHEN 'z-autoteza'
-                         THEN 1 ELSE 2 END,
-                         o.ranga_organu, o.cytowan DESC, o.data_orzeczenia DESC
+                       o.sygnatura, o.organ, s.nazwa AS sad,
+                       o.data_orzeczenia::text AS data,
+                       o.stan_tezy, coalesce(c.cytowan, 0) AS cytowan
+                FROM {w('orzecznictwo')}.orzeczenie o
+                JOIN {w('akty')}.jednostka j ON j.id = o.przepis_glowny_id
+                JOIN {w('akty')}.akt a ON a.id = j.akt_id
+                LEFT JOIN {w('wspolne')}.sad s ON s.id = o.sad_id
+                LEFT JOIN LATERAL (
+                    SELECT count(*) AS cytowan
+                    FROM {w('orzecznictwo')}.cytowanie k
+                    WHERE k.cytowane_nr = o.nr) c ON true
+                WHERE a.skrot = %(skrot)s AND j.numer_kanon = %(numer)s
+                  AND (%(od)s::bigint IS NULL OR o.nr > %(od)s)
+                ORDER BY {self._PORZADEK_PG}
                 LIMIT %(ile)s""",
             parametry,
         )
@@ -282,13 +294,17 @@ class Sklad:
     # Porządek z rozdz. 13.2 wyrażony w SQL, żeby strona powstawała bez
     # wyciągania wszystkich orzeczeń przepisu do pamięci — art. 233 KPC ma ich
     # blisko 15 tysięcy, a do odpowiedzi idzie dwadzieścia.
-    _PORZADEK = (
-        "CASE o.stan_tezy WHEN 'z-teza' THEN 0 WHEN 'z-autoteza' THEN 1 ELSE 2 END, "
-        "CASE o.organ " + " ".join(
-            f"WHEN '{organ}' THEN {ranga}" for organ, ranga in RANGA_ORGANU.items()
-        ) + " ELSE 99 END, "
-        "coalesce(c.cytowan, 0) DESC, o.data DESC, o.nr"
-    )
+    _RANGA_SQL = ("CASE o.organ " + " ".join(
+        f"WHEN '{organ}' THEN {ranga}" for organ, ranga in RANGA_ORGANU.items()
+    ) + " ELSE 99 END")
+    _STAN_SQL = ("CASE o.stan_tezy WHEN 'z-teza' THEN 0 "
+                 "WHEN 'z-autoteza' THEN 1 ELSE 2 END")
+    _PORZADEK = (f"{_STAN_SQL}, {_RANGA_SQL}, "
+                 "coalesce(c.cytowan, 0) DESC, o.data DESC, o.nr")
+    # Ten sam porządek nad schematem PostgreSQL: tam data nazywa się
+    # `data_orzeczenia`, a liczba cytowań przychodzi ze złączenia bocznego.
+    _PORZADEK_PG = (f"{_STAN_SQL}, {_RANGA_SQL}, "
+                    "coalesce(c.cytowan, 0) DESC, o.data_orzeczenia DESC, o.nr")
 
     def _orzeczenia_pliki(self, klucz: KluczJednostki, od_nr: int | None,
                           ile: int) -> tuple[list[dict], int]:
@@ -343,12 +359,20 @@ class Sklad:
         if wspolne.tryb() == "postgresql":
             w = wspolne.schemat
             wiersze = wspolne.postgres().pytaj(
-                f"""SELECT o.nr, o.sygnatura, o.organ, o.sad, o.wydzial,
+                f"""SELECT o.nr, o.sygnatura, o.organ, s.nazwa AS sad,
+                           wy.nazwa AS wydzial,
                            o.data_orzeczenia::text AS data, o.stan_tezy, o.tresc,
-                           o.cytowan, j.numer_kanon, a.skrot, a.eli
+                           coalesce(c.cytowan, 0) AS cytowan,
+                           j.numer_kanon, a.skrot, a.eli
                     FROM {w('orzecznictwo')}.orzeczenie o
                     LEFT JOIN {w('akty')}.jednostka j ON j.id = o.przepis_glowny_id
                     LEFT JOIN {w('akty')}.akt a ON a.id = j.akt_id
+                    LEFT JOIN {w('wspolne')}.sad s ON s.id = o.sad_id
+                    LEFT JOIN {w('wspolne')}.wydzial wy ON wy.id = o.wydzial_id
+                    LEFT JOIN LATERAL (
+                        SELECT count(*) AS cytowan
+                        FROM {w('orzecznictwo')}.cytowanie k
+                        WHERE k.cytowane_nr = o.nr) c ON true
                     WHERE o.nr = %(nr)s""",
                 {"nr": nr},
             )
@@ -435,17 +459,25 @@ class Sklad:
         if wspolne.tryb() == "postgresql":
             w = wspolne.schemat
             wiersze = wspolne.postgres().pytaj(
-                f"""SELECT l.nr, l.rodzaj, l.tytul, l.orzeczen, l.orzeczenie_wiodace_nr
+                # Decyzje 44–45: linia powstaje z cytowania, a jej wagę niesie
+                # liczba mocno dopasowanych wiązań i znacznik ugruntowania.
+                f"""SELECT l.nr, l.rodzaj, l.tytul, l.orzeczen, l.orzeczenie_wiodace,
+                           l.pochodzenie, l.cytowan, l.wiazan_mocnych, l.ugruntowana
                     FROM {w('pismiennictwo')}.linia l
                     JOIN {w('akty')}.jednostka j ON j.id = l.jednostka_id
                     JOIN {w('akty')}.akt a ON a.id = j.akt_id
-                    WHERE a.skrot = %(skrot)s AND j.numer_kanon = %(numer)s""",
+                    WHERE a.skrot = %(skrot)s AND j.numer_kanon = %(numer)s
+                    ORDER BY l.ugruntowana DESC, l.wiazan_mocnych DESC,
+                             l.orzeczen DESC, l.nr""",
                 {"skrot": klucz.akt_skrot, "numer": klucz.numer_norm},
             )
             return [
                 {"nr": wspolne.numer(x["nr"]), "rodzaj": x["rodzaj"],
                  "tytul": x["tytul"], "orzeczen": x["orzeczen"],
-                 "orzeczenie_wiodace": wspolne.numer(x["orzeczenie_wiodace_nr"])}
+                 "pochodzenie": x["pochodzenie"], "cytowan": x["cytowan"],
+                 "wiazan_mocnych": x["wiazan_mocnych"],
+                 "ugruntowana": x["ugruntowana"],
+                 "orzeczenie_wiodace": wspolne.numer(x["orzeczenie_wiodace"])}
                 for x in wiersze
             ]
         db = self.sqlite()
@@ -465,10 +497,12 @@ class Sklad:
         if wspolne.tryb() == "postgresql":
             w = wspolne.schemat
             return wspolne.postgres().pytaj(
-                f"""SELECT l.nr, l.rodzaj, l.tytul, l.orzeczen
+                f"""SELECT l.nr, l.rodzaj, l.tytul, l.orzeczen, l.ugruntowana,
+                           lo.miernik, lo.przeslanka, lo.do_rankingu
                     FROM {w('pismiennictwo')}.linia l
-                    JOIN {w('pismiennictwo')}.linia_orzeczenie lo ON lo.linia_nr = l.nr
-                    WHERE lo.orzeczenie_nr = %(nr)s""",
+                    JOIN {w('pismiennictwo')}.linia_orzeczenie lo ON lo.linia_id = l.id
+                    WHERE lo.orzeczenie_nr = %(nr)s
+                    ORDER BY l.ugruntowana DESC, lo.miernik DESC NULLS LAST, l.nr""",
                 {"nr": nr},
             )
         db = self.sqlite()
@@ -487,11 +521,13 @@ class Sklad:
         if wspolne.tryb() == "postgresql":
             w = wspolne.schemat
             wiersze = wspolne.postgres().pytaj(
-                f"""SELECT k.nr, k.publikacja, k.autor, k.stan_prawny::text AS stan_prawny,
-                           k.tresc
+                f"""SELECT k.nr, p.tytul AS publikacja, k.autor,
+                           k.stan_prawny::text AS stan_prawny, k.tresc
                     FROM {w('pismiennictwo')}.komentarz k
                     JOIN {w('akty')}.jednostka j ON j.id = k.jednostka_id
                     JOIN {w('akty')}.akt a ON a.id = j.akt_id
+                    LEFT JOIN {w('pismiennictwo')}.publikacja p
+                           ON p.id = k.publikacja_id
                     WHERE a.skrot = %(skrot)s AND j.numer_kanon = %(numer)s
                     ORDER BY k.stan_prawny DESC NULLS LAST""",
                 {"skrot": klucz.akt_skrot, "numer": klucz.numer_norm},
@@ -524,8 +560,11 @@ class Sklad:
         if wspolne.tryb() == "postgresql":
             w = wspolne.schemat
             wiersze = wspolne.postgres().pytaj(
-                f"""SELECT a.nr, a.eli, a.tytul, a.nazwa_potoczna, a.rodzaj, a.status,
-                           t.tekst
+                # W bazie rodzaj aktu nazywa się `typ` (`akty.akt`); na zewnątrz
+                # zostaje nazwa `rodzaj` z rozdz. 14.1, żeby drzewo i usługa
+                # mówiły o tym samym jednym słowem.
+                f"""SELECT a.nr, a.eli, a.tytul, a.nazwa_potoczna,
+                           a.typ AS rodzaj, a.status, t.tekst
                     FROM {w('akty')}.akt a
                     LEFT JOIN {w('akty')}.akt_tekst t ON t.akt_id = a.id
                     WHERE a.eli = %(eli)s""",
