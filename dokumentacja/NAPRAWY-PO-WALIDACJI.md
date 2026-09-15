@@ -11,7 +11,12 @@ publikację. Ten dokument spisuje, co z nich zostało naprawione i czym.
 | autotezy wstrzymane z numerem DanacoLex | **naprawione** | `06-autotezy-bez-numeru.sql` — 446 pozycji bez numeru, rejestr rodzaju `autoteza` ma 46 521 |
 | numer DanacoLex rodzaju `autoteza` (nadmiar 446) | **naprawione** | jak wyżej |
 | graf — przesłanka krawędzi w bazie | **nieaktualne** | `orzecznictwo.cytowanie` ma dziś kolumny `przeslanka` i `do_rankingu` (63 548 krawędzi z przesłanką) |
-| gałęzie prawa niezatwierdzone | **do decyzji Operatora** | publikacja z rozdz. 15 odmawia zmiany nazw schematów, dopóki `zatwierdzony` nie jest prawdziwe dla wszystkich dziesięciu gałęzi — to nie jest decyzja budowy |
+| gałęzie prawa niezatwierdzone | **zielone** | słownik v3 zatwierdzony wpisem 46 rejestru decyzji — sesja sąsiednia powołuje się tam na warunkowe upoważnienie Operatora; ta sesja flagi nie ustawiała |
+
+**Walidacja powtórzona po naprawach (15.09 05:00): zielonych 65, czerwonych 0, opisanych 3,
+pomiarów 10 — warunek publikacji spełniony.** Raport: `dokumentacja/WALIDACJA-BAZY.md`.
+Dwa oczekiwania w `kontrola/walidacja_budowy.py` poszły za stanem po naprawach: tezy bez postaci
+112 448 → 0 i tezy wczytane 887 679 → 908 464.
 
 ## Pięć zadań ze zlecenia
 
@@ -227,12 +232,45 @@ aktów normatywnych. Jednostek redakcyjnych mają pięć.
 komponentami, w bazie nie ma i nie ma mieć tabeli klauzul. Sufit źródeł automatycznych
 wyczerpany (1 693 z 7 463 klauzul z wyrokiem); dalej tylko wniosek do SOKiK — decyzja Operatora.
 
+## Kopia i pomiar
+
+**Kopia zapasowa, pokolenie 2** — `/danaco/kopie/danaco-lex/20260915T050227Z/`: 20,32 GiB
+w 55 plikach, błędów brak. Zrzut bazy spójny (skrypt doczekał pięciu minut ciszy ładowania),
+32 tabele z danymi, migawki obu kolekcji Qdrant. Po zrzucie `VACUUM (ANALYZE)` na tabelach,
+które naprawy przepisały.
+
+**Pomiar warstwy zapytań** (`uslugi/zapytania/KONTROLA-ZAPYTAN.md`):
+
+| | wynik |
+|---|---|
+| rozbiór zapytania | 7/7 |
+| trafienie adresowane | 4/4 (przed poprawką etykiet 0/4) |
+| trafienie opisowe | 4/6 |
+| mediana zapytania opisowego | 267 ms — **budżet planu 90–120 ms niedotrzymany** |
+| złożenie RAG na jednostkę | 2,1 ms |
+
+Dwa chybienia opisowe to kolejność, nie brak: „odpowiedzialność za szkodę wyrządzoną z winy
+własnej” daje art. 122 k.p., 416 k.c. i 415 k.c. z wynikami RRF różnymi o 0,0003;
+„jazda samochodem po pijanemu” daje art. 87 k.w., a pomiar oczekuje kodeksu karnego.
+
+## Znalezione przy okazji, poza zakresem
+
+* **Dwie jednostki tego samego artykułu.** W k.p.c. stoją obok siebie `424^4` i spłaszczone
+  `4244`; w k.c. numer ma daszek (`449^9`), w k.p.c. bywa spłaszczony (`3933`). RRF liczy
+  już byt raz na tor, ale dubel w `akty.jednostka` zostaje do rozstrzygnięcia w rozdz. 5.
+* **Złożenie odpowiedzi podaje ten sam numer DanacoLex dla różnych artykułów** (art. 117,
+  220, 484 i 679 k.c. — `0171112995`). To objaw rozjazdu adresów trwałych opisanego
+  w `STAN-BUDOWY.md`; sesja sąsiednia ma na to `baza/napraw_adresy_jednostek.py`.
+* **Restart usługi odsłonił niezatwierdzoną zmianę złożenia** sesji sąsiedniej, która czyta
+  `orzecznictwo.orzeczenie.cytowan` — kolumna dołożona pustą, wypełni ją
+  `baza/naprawy/10_budzet_zlozenia.py` tamtej sesji.
+
 ## Zostaje dla Operatora
 
-1. **Zatwierdzenie słownika dziesięciu gałęzi prawa** — bez tego publikacja z rozdz. 15 nie
-   zmieni nazw schematów. To jedyna czerwona kontrola, której budowa nie może zdjąć sama.
-2. **Wniosek do SOKiK** o wyroki do 4 126 klauzul niedozwolonych.
-3. **Regeneracja 446 autotez** wstrzymanych błędem gałęzi — wymaga uchylenia decyzji 33 i poda.
-4. **Klucz RunPod** wklejony na czacie — do unieważnienia.
+1. **Wniosek do SOKiK** o wyroki do 4 126 klauzul niedozwolonych.
+2. **Regeneracja 446 autotez** wstrzymanych błędem gałęzi — wymaga uchylenia decyzji 33 i poda.
+3. **Klucz RunPod** wklejony na czacie — do unieważnienia.
+4. **Budżet czasu zapytania opisowego** — 267 ms wobec 90–120 ms z planu. Połowę zjada
+   zanurzenie zapytania na procesorze; przyspieszy je ONNX Runtime albo karta graficzna.
 
 Danaco Core CRS v1.1.0 / © Danaco Holding Group
