@@ -9,7 +9,7 @@ Każdy agent dopisuje **tylko swoją sekcję**. Kolejność wymuszona kluczami o
 | Akty i przepisy | 5 | — | kod pisany, czeka na schematy |
 | Orzeczenia i tezy | 6–7 | — | kod pisany, czeka na schematy |
 | Przepis główny, graf, komentarze | 8–9 | — | kod pisany, czeka na schematy |
-| Numer DanacoLex i indeksy | 10–11 | — | kod pisany, czeka na dane |
+| Numer DanacoLex i indeksy | 10–11 | indeksy | **kod gotowy i sprawdzony** — czeka na tabele bytów |
 | RAG i repozytorium | 13–14 | — | kod pisany, częściowo działa poza bazą |
 
 ## Gotowe przed tą rundą (nie budować od nowa)
@@ -188,6 +188,90 @@ Postać wyświetlana: `[DanacoLex nr 0000922791]`.
   treść. Jeżeli czegoś tu brakuje — dopiszcie; nie było to celowe usunięcie.
 
 ---
+
+---
+
+## Rozdz. 10–11 — numer DanacoLex i indeksy (indeksy) — **KOD GOTOWY, CZEKA NA TABELE**
+
+Kod w `baza/indeksy/`. Przeszedł suchą próbę na osobnym, jednorazowym klastrze
+PostgreSQL 18.6 (własny katalog danych, wolny port wysoki, nigdy 5432 — klastra budowy
+nie dotyka): `baza/indeksy/sucha_proba.py`. 78 testów jednostkowych przechodzi.
+
+Etap rusza, gdy powstaną `akty.akt`, `akty.jednostka`, `orzecznictwo.orzeczenie`,
+`pismiennictwo.{teza,autoteza,linia,komentarz}` i będą miały wiersze.
+
+```bash
+./baza/indeksy/uruchom-w-tle.sh gotowosc   # co jeszcze brakuje; nic nie zmienia
+./baza/indeksy/uruchom-w-tle.sh numery     # rozdz. 10, w tle, dziennik w dzienniki/
+./baza/indeksy/uruchom-w-tle.sh indeksy    # rozdz. 11, w tle
+python3 baza/indeksy/buduj_indeksy.py --buduj --etap btree   # sam tor dosłowny, minuty
+```
+
+### Numerów NIE nadaję od nowa — przejmuję je z rejestru
+
+Zgodnie z poleceniem bramy. `wspolne.indeks` ma już 5 131 624 wpisy, a tabel bytów
+jeszcze nie ma, więc rozdz. 10 działa dwiema drogami, w tej kolejności:
+
+1. **przejęcie** — kolumna zwrotna `nr` dostaje numer z rejestru po `(schemat, tabela, klucz)`;
+   rejestr zostaje nietknięty,
+2. **nadanie** — numer z sekwencji dostają wyłącznie byty, których w rejestrze nie ma
+   (dziś: 40 166 jednostek odrzuconych więzem `UNIQUE (adres_trwaly)`).
+
+Adres jednostki nadaję tą samą konwencją, co `katalogowanie/rejestr_danacolex.py`:
+pierwsze wystąpienie zachowuje postać czystą, kolejne dostają `/j-<id>`; adres już
+zajęty w rejestrze też ustępuje. Dwóch konwencji w jednej bazie być nie może.
+
+Sucha próba przechodzi obie drogi i porównuje sumy SHA-256 zrzutu rejestru — wychodzą
+identyczne, więc przejęcie nie zmienia ani jednego numeru.
+
+### Co robię z cudzymi tabelami — żeby nie było niespodzianki
+
+Rozdz. 10.2 każe dołożyć **kolumnę zwrotną `nr`** do sześciu tabel (`akty.akt`,
+`akty.jednostka`, `pismiennictwo.{teza,autoteza,linia,komentarz}`). Dokładam ją sam,
+`ADD COLUMN IF NOT EXISTS`, po wczytaniu danych, i dopiero po nadaniu numerów zakładam
+`NOT NULL` i klucz obcy do `wspolne.indeks(nr)`. **Ładowacze nie muszą jej definiować**;
+jeżeli ją zdefiniują jako `bigint`, nic się nie zepsuje.
+
+Rozdz. 11 dokłada kolumnę `tsv tsvector` do sześciu tabel z treścią i wyzwalacz, który
+ją utrzymuje. Nic nie kasuję i nic nie przepisuję — sprawdzają to testy.
+
+### Dwa wymagania wobec ładowaczy
+
+| Czego potrzebuję | Dlaczego |
+|---|---|
+| `akty.jednostka` bez powtórzeń `(akt_id, numer_kanon)` | rozdz. 11 zakłada tam `UNIQUE`; przy powtórzeniach etap staje i wypisuje 20 przykładów zamiast budować tor dosłowny na danych, które go psują |
+| kolumny `orzecznictwo.orzeczenie`: `sygnatura_norm`, `data_orzeczenia`, `sad_id`, `wydzial_id`, `galaz`, `organ`, `stan_tezy`, `przepis_glowny_id`, `tresc` | na nich stoją wszystkie indeksy z tabeli rozdz. 11; `--sprawdz-schemat` wypisze, czego brakuje, zanim cokolwiek ruszy |
+
+### Odstępstwo od litery planu, z powodem
+
+Plan 11 chce `tsv tsvector GENERATED ALWAYS AS (…) STORED`, a projekt architektury 5.3
+chce pierwszego wypełnienia **szesnastoma połączeniami** (781 tys. znaków na sekundę na
+połączenie, 45,3 mld znaków korpusu → 16,1 godziny szeregowo). Tych dwóch rzeczy nie da
+się pogodzić: PostgreSQL 18 nie umie przyjąć gotowych wartości do kolumny generowanej —
+`ADD COLUMN … GENERATED` liczy wszystko w jednym wątku, `ALTER COLUMN … SET EXPRESSION`
+przepisuje tabelę i liczy od nowa, a kolumna generowana wirtualnie nie daje się zindeksować.
+
+Zamiast tego: kolumna zwykła → wypełnienie równoległe w zakresach klucza → **dopiero potem**
+wyzwalacz `wspolne.tsv_odswiez`, który przy każdym `INSERT` i `UPDATE` nadpisuje `tsv`
+wartością wyliczoną z treści i nie pozwala wpisać tam niczego innego. Gwarancja ta sama —
+rozjazd treści i indeksu jest tak samo niemożliwy — a wypełnienie idzie równolegle.
+Powód zapisany też w `baza/indeksy/11-pelnotekstowe.sql`.
+
+### Tor dosłowny: baza zastępuje plik
+
+`zrodla/wyciag/wektory/indeks-doslowny.json` (55 164 klucze) zastępuje funkcja
+`wspolne.przepis_doslownie(skrót, numer)` plus indeks funkcyjny
+`akty.jednostka (akt_id, wspolne.numer_doslowny(numer_kanon))`. Normalizacja numeru jest
+jedna po obu stronach (`398⁹` → `398_9`) — sprawdzone na **56 742 oznaczeniach** z
+`etykiety-przepisy.jsonl`: **0 niezgodności** Python ↔ baza
+(`baza/indeksy/sprawdz_zgodnosc_normalizacji.py`). Po wczytaniu aktów
+`baza/indeksy/porownaj_tor_doslowny.py` porówna oba zbiory kluczy jeden do jednego.
+
+### Drobiazg do wiadomości
+
+Rejestr zapisuje adres autotezy jako `/autotezy/<nr>`, a plan 10.2 pisze `/tezy/<nr>`.
+Poszedłem za bazą — numer jest jednoznaczny, więc obie postaci są poprawne, ale dwie
+konwencje naraz już nie. Plan wymaga w tym miejscu korekty.
 
 ## TERMIN: PRODUKCJA ZA 30 MINUT (15.09, polecenie Operatora)
 
