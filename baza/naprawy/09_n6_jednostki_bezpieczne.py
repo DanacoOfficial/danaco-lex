@@ -211,6 +211,21 @@ def main() -> int:
                AND (w.do_ IS NULL OR w.do_ > w.od)
         """)
         brzmien = k.rowcount
+        # Jednostka bez brzmienia: akt uchylony nie później niż wszedł w życie, więc
+        # oś czasu byłaby pusta. Daty nie zgadujemy — pozycja idzie do kolejki.
+        k.execute("""
+            INSERT INTO wspolne.kolejka_reczna (etap, schemat, tabela, klucz, powod, dane)
+            SELECT 'n6-jednostki', 'akty', 'jednostka', j.id,
+                   'jednostka-bez-brzmienia:uchylenie-nie-pozniej-niz-wejscie-w-zycie',
+                   jsonb_build_object('eli', w.eli, 'numer_kanon', j.numer_kanon,
+                                      'od', w.od, 'do', w.do_)
+              FROM n6_wsad w
+              JOIN akty.jednostka j ON j.akt_id = w.akt_id AND j.numer_kanon = w.numer_kanon
+             WHERE NOT EXISTS (SELECT 1 FROM akty.brzmienie b WHERE b.jednostka_id = j.id)
+               AND NOT EXISTS (SELECT 1 FROM wspolne.kolejka_reczna q
+                                WHERE q.etap = 'n6-jednostki' AND q.klucz = j.id)
+        """)
+        licz["jednostek-do-kolejki-bez-brzmienia"] = k.rowcount
     polacz.commit()
     with polacz.cursor() as k:
         k.execute("SELECT count(*) FROM akty.jednostka")

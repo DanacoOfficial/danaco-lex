@@ -79,7 +79,14 @@ def main() -> int:
         CREATE OR REPLACE FUNCTION akty.brzmienie_tsv_odswiez() RETURNS trigger
         LANGUAGE plpgsql AS $$
         BEGIN
-          NEW.tsv := to_tsvector('polski', NEW.tekst);
+          -- tsvector ma limit 1 048 575 B. Brzmienie z bardzo wieloma różnymi
+          -- słowami (jednostka N6 z całym załącznikiem: 1 249 416 B) go przekracza;
+          -- wtedy indeksujemy pierwsze 200 000 znaków, zamiast odrzucać wiersz.
+          BEGIN
+            NEW.tsv := to_tsvector('polski', NEW.tekst);
+          EXCEPTION WHEN program_limit_exceeded THEN
+            NEW.tsv := to_tsvector('polski', left(NEW.tekst, 200000));
+          END;
           RETURN NEW;
         END $$;
     """)
@@ -103,9 +110,13 @@ def main() -> int:
                                   "sekund": round(time.time() - start)}), flush=True)
     print("4. wypełnione", flush=True)
 
-    wykonaj("SET maintenance_work_mem = '2GB'; "
-            "CREATE INDEX CONCURRENTLY IF NOT EXISTS brzmienie_tsv_kol "
-            "ON akty.brzmienie USING gin (tsv)")
+    # CONCURRENTLY nie może stać w bloku transakcji, a kilka poleceń w jednym
+    # `execute` psycopg wysyła jako jeden blok — stąd osobne połączenie i polecenia
+    with psycopg.connect(DSN, autocommit=True) as c:
+        c.execute("SET maintenance_work_mem = '2GB'")
+        c.execute("SET statement_timeout = 0")
+        c.execute("CREATE INDEX CONCURRENTLY IF NOT EXISTS brzmienie_tsv_kol "
+                  "ON akty.brzmienie USING gin (tsv)")
     wykonaj("ANALYZE akty.brzmienie")
     with psycopg.connect(DSN) as c:
         puste = c.execute("SELECT count(*) FROM akty.brzmienie WHERE tsv IS NULL").fetchone()[0]
