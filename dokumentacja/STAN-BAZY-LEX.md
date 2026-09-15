@@ -164,8 +164,8 @@ rodzinne 1 139 · międzynarodowe 801 · zawodowe 698 · bez dziedziny 19 878.
 ## 6. Komentarze
 
 **8 049** komentarzy z **106 publikacji**, łącznie **54,2 mln znaków**.
-Przypiętych do konkretnej jednostki redakcyjnej: **6 320 (78,5 %)** — reszta czeka na
-segmentację (patrz luka z p. 1).
+Przypiętych do konkretnej jednostki redakcyjnej: **7 904 (98,2 %)** — było 6 320 (78,5 %),
+naprawione 15.09, patrz p. 10.
 
 Najlepiej obsłużone akty: KC 2 259 · KPC 1 416 · KK 913 · Ordynacja podatkowa 702 ·
 KKW 690 · ustawa o s.u.s. 423 · KPK 414 · Prawo o prokuraturze 390 ·
@@ -330,5 +330,57 @@ tylko sporny stan prawny, którego nie wolno rozstrzygać skryptem:
 W drugą stronę (`w_mocy = false` przy statusie „obowiązujący") sprzeczności **nie ma** — 0.
 
 Lista: `bazy/robocze/audyt-w-mocy/wady-w-mocy.txt`.
+
+## 10. Imienniki skrótów w bazie — naprawione 15.09
+
+Warstwa poprawek skrótów v3 (55 pozycji) była wpięta w usługę zapytań i w ładunki Qdranta,
+ale **nie w tabele bazy**. Skutek: usługa rozstrzygała skróty poprawnie, a baza — nie.
+
+### Co było źle
+
+**Wszystkie 55** wierszy `akty.akt_oznaczenie` dla tych skrótów wskazywały akt
+**nieobowiązujący** — poprzednika o tym samym tytule:
+
+| Skrót | Baza wskazywała | Powinno być |
+|---|---|---|
+| `KKW` | DU/1969/98 — k.k.w. z 1969, uchylony 1998 | DU/1997/557 |
+| `PrTel` | DU/2001/1321 — ustawa **zmieniająca** | DU/2004/1800 |
+| `RegSN` | DU/1932/911 | DU/2022/1489 |
+| `ORDYNACJA-PODATKOWA` | DU/1934/346 | DU/1997/926 |
+| `PRAWO-BANKOWE` | DU/1975/108 | DU/1997/939 |
+| …i 50 dalszych | zawsze akt bez mocy | akt w mocy |
+
+Najdotkliwszy skutek: **688 komentarzy wisiało pod artykułami k.k.w. z 1969 r.** —
+prawnik szukający komentarza do art. 1 KKW dostawał kodeks uchylony 28 lat temu.
+
+### Co zrobione
+
+1. **688 komentarzy przepiętych** na k.k.w. z 1997 r. (wszystkie 688 miały odpowiednik
+   o tym samym numerze), z wadą `przepiete-z-imiennika-KKW-1969`.
+2. **55 wierszy `akt_oznaczenie`** przestawionych na akty wskazane przez v3; 0 pozostało
+   niezgodnych, 0 stało się dwuznacznych.
+3. **3 wskaźniki `akty.akt.skrot`** zdjęte z aktów-imienników i nadane właściwym
+   (`KKW`, `PrTel`, `RegSN`).
+4. **7 brakujących skrótów dopisanych** do `akt_oznaczenie`: `OrdPod`, `WarTechR`
+   (były w `akt_oznaczenie.tsv`, nie weszły do tabeli), `UoSUS`, `UPOL` (ze słownika
+   usługi) oraz `UDorE`, `UoOS`, `USkPrzewl` rozpoznane z tytułów komentarzy —
+   `UoOS` to **ochrona sygnalistów**, nie ochrona środowiska.
+5. **1 584 komentarze dopięte** do jednostek, w tym 457 przez uzgodnienie zapisu indeksu
+   górnego (komentarze piszą `449_1`, baza trzyma `449^1`).
+
+Stan sprzed każdej zmiany: `wspolne.audyt_skroty_20260915`.
+
+| | Przed | Po |
+|---|---:|---:|
+| komentarze przypięte do jednostki | 6 320 (78,5 %) | **7 904 (98,2 %)** |
+| kolejka `komentarz-bez-przepisu` | 1 729 | **145** |
+
+Reszta kolejki to twarde dno: 62 pozycje nieartykułowe (wstęp, wykaz skrótów — poprawnie
+bez przypięcia) i 83 artykuły, których w bazie zwyczajnie nie ma (`1153¹⁶`, `183¹²`,
+`795¹⁰` k.p.c.) — to znów luka segmentacji z p. 1.
+
+Poprawiony też **mylący komunikat kolejki**: obwiniał skrót zawsze, gdy `kodeks` było
+niepuste, choć 540 z 1 667 pozycji miało skrót rozwiązywalny i brakowało im wyłącznie
+jednostki. Teraz powód nazywa rzecz po imieniu (`pismiennictwo_09_wczytaj.py`).
 
 Danaco Core CRS v1.1.0 / © Danaco Holding Group

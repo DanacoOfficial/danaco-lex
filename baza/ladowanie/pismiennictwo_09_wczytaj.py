@@ -412,18 +412,31 @@ def kolejka(kur, komentarze: list[dict]) -> int:
         "DELETE FROM wspolne.kolejka_reczna WHERE etap IN "
         "('komentarz-bez-przepisu','linia-bez-orzeczen')"
     )
+    # Rozstrzygamy, na czym naprawdę stanęło: na skrócie czy na numerze artykułu.
+    # Dotąd powód zawsze obwiniał skrót, gdy tylko `kodeks` było niepuste — a 540
+    # z 1 667 takich pozycji miało skrót rozwiązywalny i brakowało im wyłącznie
+    # jednostki. Komunikat wysyłał czytającego pod zły adres.
     kur.execute(
         """
+        WITH jedn AS (
+          SELECT oznaczenie, min(akt_id) AS akt_id FROM akty.akt_oznaczenie
+           GROUP BY oznaczenie HAVING count(DISTINCT akt_id) = 1
+        )
         SELECT k.id, k.zrodlo, k.id_zrodlowe, k.kodeks, k.numer_artykulu,
-               k.jednostka_typ
-          FROM pismiennictwo.komentarz k WHERE k.jednostka_id IS NULL
+               k.jednostka_typ, o.akt_id IS NOT NULL AS skrot_ok
+          FROM pismiennictwo.komentarz k
+          LEFT JOIN jedn o ON o.oznaczenie = k.kodeks
+         WHERE k.jednostka_id IS NULL
         """
     )
     braki = kur.fetchall()
-    for kid, zrodlo, id_zr, kodeks, numer, typ in braki:
+    for kid, zrodlo, id_zr, kodeks, numer, typ, skrot_ok in braki:
         powod = (
             "pozycja nieartykułowa (wstęp, wykaz skrótów, preambuła)"
             if not numer or typ in {"preambula", "wstep"}
+            else f"skrót '{kodeks}' rozwiązany, ale aktu nie ma jednostki "
+                 f"o numerze '{numer}' (luka segmentacji)"
+            if skrot_ok
             else f"skrót aktu '{kodeks}' bez jednoznacznego oznaczenia w akty.akt_oznaczenie"
             if kodeks
             else "brak skrótu aktu w źródle"
