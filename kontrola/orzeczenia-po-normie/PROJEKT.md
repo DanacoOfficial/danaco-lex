@@ -163,3 +163,11 @@ Domknąć największe kategorie nierozwiązanych wyłącznie z danych. Słownik 
 * ZMIANA KONTRAKTU ODPOWIEDZI. Tezy stają się obiektami {norma, akt, jednostka, teza, pochodzenie, pasuje_do_przepisu}, dochodzą pola droga i orzeczen_z_norma, a stronicowanie idzie po pozycji. tezy_tekst zostaje przez jedno wydanie. Potrzebna zgoda na zmianę dla agentów korzystających z usługi.
 * ODEJŚCIE OD PLANU. Rozdz. 12 mówi „jeden punkt w Qdrant na jednostkę, nie na orzeczenie”, a rozdz. 13.2 przewiduje jedną drogę po przepisie głównym. Projekt od tego odchodzi — zatwierdzić to nową decyzją. Druga sprawa: czy zapisywać normę Portalu także w pismiennictwo.teza.norma (UPDATE partiami z kopią). Rekomendacja: nie; norma żyje w norma_tezy.
 * WEKTORY: liczyć na podach L40S (decyzja 17, około 1 min liczenia) czy na procesorze serwera (62–82 min, do 2× przy równoległej sesji)?
+
+## Decyzje Operatora dopięte w trakcie budowy (15.09)
+
+- **Tezy z negatywną kontrolą cytatu wchodzą do warstwy 1.** „Lepiej kiepska teza niż żadna.”
+  Dotyczy 33 840 tez (`bramka = 'nie-przeszla'`), z których 33 828 ma normę, dla 17 032 orzeczeń.
+  Wchodzą do warstwy 1 na równi z pozostałymi, oznaczone flagą `kontrola-cytatu`, żeby dało się je
+  odróżnić w wyświetleniu. Zdejmuje to wcześniejsze założenie robocze `bramka <> 'nie-przeszla'`.
+- **Zgoda na przełączenie produkcji** po przejściu weryfikacji na instancji próbnej :8714.
