@@ -152,17 +152,56 @@ minut, a usługa przez cały czas odpowiada.
 trafienia rankingowane, a indeks po wyrażeniu `teza_tsv` wystarcza do pytania „czy pasuje”.
 Pełne teksty aktów i tytuły też zostają przy indeksach wyrażeniowych.
 
-**Tor pełnotekstowy usługi był martwy.** `TorPelnotekstowy._szukaj_pg` pytał o kolumnę
+**Tor pełnotekstowy usługi był martwy** — i po ożywieniu wymagał jeszcze dwóch poprawek. `TorPelnotekstowy._szukaj_pg` pytał o kolumnę
 `akty.jednostka.szukajka`, której w bazie nie ma — każde zapytanie opisowe odpadało
 z `pominieto: pełnotekstowy niedostępny` i wynik składał sam tor wektorowy. Tor przepisany
-na brzmienia (ranking po kolumnie `tsv`) i tytuły jednostek (indeks wyrażeniowy).
+na brzmienia z rankingiem po kolumnie `tsv`.
+
+Surowe `ts_rank_cd` wynosiło na szczyt ustawy nowelizujące i artykuły „(uchylony)”. Ranking
+ustawiono na próbie zapytań opisowych: słowa przez LUB z premią za komplet, miara dzielona
+przez długość, tylko brzmienie obowiązujące, bez aktów zmieniających, akt ze skrótem i akt
+w mocy wyżej.
+
+Złączenie torów (RRF) rozdzielało tę samą jednostkę na dwie pozycje, bo tor wektorowy zwraca
+identyfikator punktu Qdranta bez numeru DanacoLex, a pełnotekstowy — `akty.jednostka.id`.
+Klucz jednostki to teraz (ELI, numer kanoniczny). Po tej zmianie jednostka znaleziona przez
+oba tory idzie na górę, a to jest cała wartość RRF:
+
+    „przedawnienie roszczeń majątkowych”   art. 117, 120, 118 k.c., art. 292 k.p.
+    „zasiedzenie nieruchomości w dobrej wierze”   art. 172, 292, 304 k.c.
+    „wypowiedzenie umowy najmu lokalu”   art. 692, 679 k.c.
+
+Usługa :8713 uruchomiona ponownie z tym kodem. Przy pierwszym restarcie wyszło, że
+złożenie odpowiedzi (zmiana sąsiedniej sesji, jeszcze niezatwierdzona) czyta kolumnę
+`orzecznictwo.orzeczenie.cytowan`, której w bazie nie było — każde zapytanie kończyło się
+błędem 500. Kolumna została dołożona w tej samej postaci, w jakiej zakłada ją skrypt tamtej
+sesji (`integer NOT NULL DEFAULT 0`, zmiana katalogu), więc jej bieg ją rozpozna i wypełni.
 
 **N5 — gałęzie prawa.** Wczytane `orzeczenia-galezie-v3.jsonl`: **321 211 przypisań**,
 pokrycie gałęzią **97,89 %** (bez gałęzi zostaje 60 571 — nierozpoznane kody izb SN i SOKiK
 oraz 516 orzeczeń NSA bez sygnatury).
 
-**N6 — pełna segmentacja.** Produkt plikowy, wprost oznaczony jako **nienadający się do
-wczytania** do `akty.jednostka` (pokrycie numerów 0,886 wobec `artykuly`). Nie wczytywany.
+**N6 — pełna segmentacja.** Agent N6 zastrzegł, że produktu **nie wolno wczytać w całości**:
+plik postaci `O` bywa zakresem stron z kilkoma pozycjami Dziennika, więc część jednostek
+należy do sąsiedniej pozycji. Wczytany został podzbiór, którego to zastrzeżenie nie dotyczy
+(`baza/naprawy/09_n6_jednostki_bezpieczne.py`):
+
+| filtr | aktów odpadło |
+|---|---:|
+| akt ma już jednostki w bazie | 6 629 |
+| wady numeracji (restart, nieciągłość, indeks górny) | 24 215 |
+| data aktu nie pada w nagłówku tekstu | 2 151 |
+| tekst z OCR | 394 |
+| Monitor Polski sprzed 2000 r. (skany z warstwą tekstu) | 5 580 |
+| w tekście jednostki zaczyna się nagłówek innego aktu | 5 583 |
+| **wczytane** | **6 523 akty · 29 987 jednostek · 29 914 brzmień** |
+
+Dwa ostatnie filtry dołożyła próbka: w skanie MP/1958/127 § 2 wchłonął początek następnego
+zarządzenia, choć numeracja się nie zrestartowała. Po zaostrzeniu próbka ośmiu losowych aktów
+nie pokazała cudzego tekstu. Brzmienia mają `pewnosc = 'n6-segmentacja-pelna'`; 73 jednostki
+bez brzmienia (akt uchylony nie później niż wszedł w życie) stoją w kolejce ręcznej.
+Jednostek w bazie: 374 584 → **404 571**. Reszta N6 czeka na przycięcie tekstu `O`
+do granicy pozycji Dziennika.
 
 **N8 — parser nowelizacji.** 27,49 % naniesionych operacji. Wąskim gardłem nie jest tekst
 bazowy, tylko lokalizacja adresata w akcie zmieniającym. Nic do wczytania.
