@@ -1,0 +1,420 @@
+#!/usr/bin/env python3
+"""Trzy tory wyszukiwania z rozdz. 13.1 — dosłowny, pełnotekstowy, wektorowy.
+
+Każdy tor zwraca listę `Trafienie` uporządkowaną malejąco po własnej mierze.
+Miary torów są nieporównywalne (1,0 dosłownego, BM25 pełnotekstowego, cosinus
+wektorowego) i nigdy nie są dodawane — składa je wyłącznie RRF z `rrf.py`,
+po rangach.
+
+  TOR DOSŁOWNY        klucz (skrót aktu, numer jednostki), sygnatura, numer
+                      DanacoLex, ELI; indeks w pamięci; rząd 0,5 ms
+  TOR PEŁNOTEKSTOWY   PostgreSQL: GIN po `to_tsvector('polish', …)` wg rozdz. 11
+                      pliki: odwrócony indeks etykiet w pamięci, miara BM25
+  TOR WEKTOROWY       etykieta → BGE-M3 → Qdrant `lex_przepisy` / `lex_akty`
+"""
+from __future__ import annotations
+
+import json
+import math
+import re
+import sys
+import threading
+from collections import defaultdict
+from dataclasses import dataclass, field
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+import requests
+
+from uslugi import wspolne
+from uslugi.zapytania import rozbior as rz
+
+
+@dataclass
+class Trafienie:
+    """Jedna jednostka (przepis) albo akt z jednego toru."""
+
+    id: int | None
+    etykieta: str
+    tor: str
+    miara: float
+    akt_skrot: str | None = None
+    eli: str | None = None
+    oznaczenie: str | None = None
+    rodzaj: str = "jednostka"  # jednostka · akt · orzeczenie
+    nr: int | None = None
+    dodatkowe: dict = field(default_factory=dict)
+
+    @property
+    def klucz(self) -> str:
+        """Tożsamość na potrzeby złączenia — ten sam byt z różnych torów to jeden klucz."""
+        if self.nr is not None:
+            return f"nr:{self.nr}"
+        if self.rodzaj == "akt":
+            return f"akt:{self.eli}"
+        return f"{self.rodzaj}:{self.id}"
+
+    def jako_json(self) -> dict:
+        return {
+            "id": self.id,
+            "nr": wspolne.numer(self.nr) if self.nr is not None else None,
+            "rodzaj": self.rodzaj,
+            "etykieta": self.etykieta,
+            "akt": self.akt_skrot,
+            "eli": self.eli,
+            "oznaczenie": self.oznaczenie,
+            "tor": self.tor,
+            "miara": round(self.miara, 4),
+        }
+
+
+# ─────────────────────────────── tor dosłowny ───────────────────────────────
+
+
+class TorDoslowny:
+    """Zapytania adresowane. Pomiar z `zrodla/wyciag/wektory/KONTROLA.md`: 4/4.
+
+    Indeks dosłowny buduje `katalogowanie/tor_doslowny.py --buduj` (55 164 klucze).
+    Indeksy sygnatur i numerów DanacoLex buduje `uslugi/zapytania/buduj_indeksy.py`.
+    """
+
+    def __init__(self) -> None:
+        self._indeks: dict[str, list] | None = None
+        self._sygnatury: dict[str, list] | None = None
+        self._eli_skrot: dict[str, str] | None = None
+        self._zamek = threading.Lock()
+
+    # Ładowanie leniwe: usługa wstaje od razu, indeks wchodzi przy pierwszym pytaniu.
+    def _zaladuj(self) -> None:
+        if self._indeks is not None:
+            return
+        with self._zamek:
+            if self._indeks is not None:
+                return
+            self._indeks = wspolne.wczytaj_json(wspolne.P_INDEKS_DOSLOWNY, {}) or {}
+            self._sygnatury = wspolne.wczytaj_json(
+                wspolne.INDEKSY / "sygnatury.json", {}
+            ) or {}
+            skrot_eli = wspolne.wczytaj_json(wspolne.P_SKROT_ELI, {}) or {}
+            self._eli_skrot = {eli: skrot for skrot, eli in skrot_eli.items()}
+
+    @property
+    def gotowy(self) -> bool:
+        return wspolne.P_INDEKS_DOSLOWNY.exists()
+
+    def szukaj(self, r: rz.Rozbior, ile: int = 10) -> list[Trafienie]:
+        if wspolne.tryb() == "postgresql":
+            return self._szukaj_pg(r, ile)
+        return self._szukaj_pliki(r, ile)
+
+    # — PostgreSQL —
+
+    def _szukaj_pg(self, r: rz.Rozbior, ile: int) -> list[Trafienie]:
+        pg = wspolne.postgres()
+        w = wspolne.schemat
+        if r.rodzaj == "numer":
+            wiersze = pg.pytaj(
+                f"SELECT i.nr, i.rodzaj, i.adres_trwaly, i.etykieta "
+                f"FROM {w('wspolne')}.indeks i WHERE i.nr = %(nr)s",
+                {"nr": r.numer},
+            )
+            return [
+                Trafienie(None, x["adres_trwaly"], "dosłowny", 1.0,
+                          rodzaj=x["rodzaj"], nr=x["nr"])
+                for x in wiersze
+            ]
+        if r.rodzaj == "przepis":
+            wiersze = pg.pytaj(
+                f"""SELECT j.id, j.nr, j.numer_kanon, j.tytul, a.eli, a.skrot
+                    FROM {w('akty')}.jednostka j
+                    JOIN {w('akty')}.akt a ON a.id = j.akt_id
+                    WHERE (%(eli)s IS NULL OR a.eli = %(eli)s)
+                      AND (%(skrot)s IS NULL OR a.skrot = %(skrot)s)
+                      AND j.numer_kanon = %(numer)s
+                    LIMIT %(ile)s""",
+                {"eli": r.eli, "skrot": r.akt_skrot, "numer": r.jednostka, "ile": ile},
+            )
+            return [
+                Trafienie(x["id"], f"{x['numer_kanon']} · {x['skrot']} · {x['tytul'] or ''}",
+                          "dosłowny", 1.0, akt_skrot=x["skrot"], eli=x["eli"],
+                          oznaczenie=x["numer_kanon"], nr=x["nr"])
+                for x in wiersze
+            ]
+        if r.rodzaj == "sygnatura":
+            wiersze = pg.pytaj(
+                f"""SELECT o.nr, o.sygnatura, o.organ, o.data_orzeczenia
+                    FROM {w('orzecznictwo')}.orzeczenie o
+                    WHERE o.sygnatura_norm = %(sygnatura)s LIMIT %(ile)s""",
+                {"sygnatura": r.sygnatura, "ile": ile},
+            )
+            return [
+                Trafienie(None, f"{x['sygnatura']} · {x['organ']} · {x['data_orzeczenia']}",
+                          "dosłowny", 1.0, rodzaj="orzeczenie", nr=x["nr"])
+                for x in wiersze
+            ]
+        if r.rodzaj == "eli":
+            wiersze = pg.pytaj(
+                f"""SELECT a.nr, a.eli, a.tytul FROM {w('akty')}.akt a
+                    WHERE a.eli = %(eli)s""",
+                {"eli": r.eli},
+            )
+            return [
+                Trafienie(None, x["tytul"], "dosłowny", 1.0, rodzaj="akt",
+                          eli=x["eli"], nr=x["nr"])
+                for x in wiersze
+            ]
+        return []
+
+    # — pliki —
+
+    def _szukaj_pliki(self, r: rz.Rozbior, ile: int) -> list[Trafienie]:
+        self._zaladuj()
+        assert self._indeks is not None and self._sygnatury is not None
+
+        if r.rodzaj == "numer":
+            wpis = self._sygnatury.get(f"nr:{r.numer}")
+            if wpis:
+                return [Trafienie(None, wpis[0]["etykieta"], "dosłowny", 1.0,
+                                  rodzaj="orzeczenie", nr=r.numer)]
+            return []
+
+        if r.rodzaj == "sygnatura":
+            klucz = rz.norm_sygnatura(r.sygnatura or "").lower()
+            return [
+                Trafienie(None, t["etykieta"], "dosłowny", 1.0,
+                          rodzaj="orzeczenie", nr=t.get("nr"))
+                for t in self._sygnatury.get(f"syg:{klucz}", [])[:ile]
+            ]
+
+        if r.rodzaj == "eli":
+            assert self._eli_skrot is not None
+            skrot = self._eli_skrot.get(r.eli or "")
+            return [Trafienie(None, r.eli or "", "dosłowny", 1.0, rodzaj="akt",
+                              eli=r.eli, akt_skrot=skrot)]
+
+        if r.rodzaj == "przepis":
+            skroty: list[str] = []
+            if r.akt_skrot:
+                skroty.append(r.akt_skrot)
+            if r.eli:
+                assert self._eli_skrot is not None
+                z_eli = self._eli_skrot.get(r.eli)
+                if z_eli and z_eli not in skroty:
+                    skroty.append(z_eli)
+            trafienia: list[Trafienie] = []
+            for skrot in skroty:
+                for t in self._indeks.get(f"{skrot.lower()}|{r.jednostka}", []):
+                    trafienia.append(
+                        Trafienie(t["id"], t["etykieta"], "dosłowny", 1.0,
+                                  akt_skrot=skrot, oznaczenie=f"art. {r.jednostka}")
+                    )
+            return trafienia[:ile]
+        return []
+
+
+# ───────────────────────────── tor pełnotekstowy ────────────────────────────
+
+RX_TOKEN = re.compile(r"[0-9a-ząćęłńóśźżA-ZĄĆĘŁŃÓŚŹŻ]+")
+# Słowa bez mocy rozróżniającej — nie wnoszą nic do dopasowania, a psują miarę.
+NIEISTOTNE = {
+    "i", "w", "z", "na", "do", "o", "od", "po", "za", "przez", "dla", "przy",
+    "oraz", "albo", "lub", "a", "u", "ze", "we", "nie", "się", "jest", "są",
+    "art", "ust", "pkt", "par", "lit", "to", "co", "czy", "jak", "ten", "tego",
+}
+
+
+def tokeny(tekst: str) -> list[str]:
+    """Podział na tokeny z prostym skróceniem fleksji.
+
+    W trybie plikowym nie ma słownika polskiego, więc wyraz dłuższy niż sześć
+    znaków jest ucinany do sześciu — „przedawnienie", „przedawnienia",
+    „przedawnieniu" dają ten sam token. To namiastka, nie odmiana: w trybie
+    PostgreSQL zastępuje ją `to_tsvector('polski', …)` z rozdz. 11.
+    """
+    wynik = []
+    for surowy in RX_TOKEN.findall((tekst or "").lower()):
+        if surowy in NIEISTOTNE or len(surowy) < 2:
+            continue
+        wynik.append(surowy[:6] if len(surowy) > 6 and not surowy.isdigit() else surowy)
+    return wynik
+
+
+class TorPelnotekstowy:
+    """Dopasowanie po słowach. Dwie drogi, ta sama umowa wyjścia.
+
+    PostgreSQL — `GIN` po `to_tsvector('polski', …)` na brzmieniach, tezach
+    i orzeczeniach, wg rozdz. 11 planu; to jest droga docelowa.
+    Pliki — odwrócony indeks po etykietach przepisów z BM25. Etykieta niesie
+    numer, nazwę aktu i tytuł jednostki, więc pokrywa zapytanie o nazwę
+    instytucji prawnej, ale nie pokrywa pełnego brzmienia. Dopóki PostgreSQL
+    nie stanie, tor jest **częściowy** i mówi to o sobie polem `pelnia`.
+    """
+
+    K1 = 1.2
+    B = 0.75
+
+    def __init__(self) -> None:
+        self._postings: dict[str, list[tuple[int, int]]] | None = None
+        self._rekordy: list[dict] = []
+        self._dlugosci: list[int] = []
+        self._srednia: float = 0.0
+        self._zamek = threading.Lock()
+
+    @property
+    def pelnia(self) -> str:
+        if wspolne.tryb() == "postgresql":
+            return "pełny — brzmienia, tezy i orzeczenia w PostgreSQL"
+        return "częściowy — etykiety przepisów, bez brzmień (PostgreSQL nie stoi)"
+
+    def _zaladuj(self) -> None:
+        if self._postings is not None:
+            return
+        with self._zamek:
+            if self._postings is not None:
+                return
+            postings: dict[str, list[tuple[int, int]]] = defaultdict(list)
+            rekordy: list[dict] = []
+            dlugosci: list[int] = []
+            for rekord in wspolne.czytaj_jsonl(wspolne.P_ETYKIETY_PRZEPISY):
+                pozycja = len(rekordy)
+                rekordy.append(rekord)
+                liczby: dict[str, int] = defaultdict(int)
+                for token in tokeny(rekord.get("etykieta", "")):
+                    liczby[token] += 1
+                for token, ile in liczby.items():
+                    postings[token].append((pozycja, ile))
+                dlugosci.append(sum(liczby.values()) or 1)
+            self._rekordy = rekordy
+            self._dlugosci = dlugosci
+            self._srednia = (sum(dlugosci) / len(dlugosci)) if dlugosci else 1.0
+            self._postings = dict(postings)
+
+    def szukaj(self, zapytanie: str, ile: int = 10) -> list[Trafienie]:
+        if wspolne.tryb() == "postgresql":
+            return self._szukaj_pg(zapytanie, ile)
+        return self._szukaj_pliki(zapytanie, ile)
+
+    def _szukaj_pg(self, zapytanie: str, ile: int) -> list[Trafienie]:
+        pg = wspolne.postgres()
+        w = wspolne.schemat
+        wiersze = pg.pytaj(
+            f"""SELECT j.id, j.nr, j.numer_kanon, j.tytul, a.eli, a.skrot,
+                       ts_rank_cd(j.szukajka, plainto_tsquery('polski', %(q)s)) AS miara
+                FROM {w('akty')}.jednostka j
+                JOIN {w('akty')}.akt a ON a.id = j.akt_id
+                WHERE j.szukajka @@ plainto_tsquery('polski', %(q)s)
+                ORDER BY miara DESC
+                LIMIT %(ile)s""",
+            {"q": zapytanie, "ile": ile},
+        )
+        return [
+            Trafienie(x["id"], f"{x['numer_kanon']} · {x['skrot']} · {x['tytul'] or ''}",
+                      "pełnotekstowy", float(x["miara"]), akt_skrot=x["skrot"],
+                      eli=x["eli"], oznaczenie=x["numer_kanon"], nr=x["nr"])
+            for x in wiersze
+        ]
+
+    def _szukaj_pliki(self, zapytanie: str, ile: int) -> list[Trafienie]:
+        self._zaladuj()
+        assert self._postings is not None
+        pytane = tokeny(zapytanie)
+        if not pytane:
+            return []
+        liczba = len(self._rekordy)
+        punkty: dict[int, float] = defaultdict(float)
+        for token in set(pytane):
+            lista = self._postings.get(token)
+            if not lista:
+                continue
+            idf = math.log(1 + (liczba - len(lista) + 0.5) / (len(lista) + 0.5))
+            for pozycja, ile_razy in lista:
+                dl = self._dlugosci[pozycja]
+                licznik = ile_razy * (self.K1 + 1)
+                mianownik = ile_razy + self.K1 * (1 - self.B + self.B * dl / self._srednia)
+                punkty[pozycja] += idf * licznik / mianownik
+        najlepsze = sorted(punkty.items(), key=lambda x: -x[1])[:ile]
+        wynik = []
+        for pozycja, miara in najlepsze:
+            r = self._rekordy[pozycja]
+            wynik.append(
+                Trafienie(r.get("id"), r.get("etykieta", ""), "pełnotekstowy", miara,
+                          akt_skrot=r.get("akt"), eli=r.get("eli"),
+                          oznaczenie=r.get("oznaczenie"))
+            )
+        return wynik
+
+
+# ───────────────────────────── tor wektorowy ────────────────────────────────
+
+
+class TorWektorowy:
+    """Znaczenie, nie słowa. Kolekcje `lex_przepisy` i `lex_akty` w Qdrant.
+
+    Pomiar z KONTROLA.md: opisowe 5/6 na pozycji 1, adresowane 0/4 — dlatego
+    plan kieruje adresowane do toru dosłownego i wektor je pomija.
+    """
+
+    def __init__(self) -> None:
+        self._model = None
+        self._zamek = threading.Lock()
+
+    def _zaladuj(self):
+        if self._model is None:
+            with self._zamek:
+                if self._model is None:
+                    from sentence_transformers import SentenceTransformer
+
+                    model = SentenceTransformer(wspolne.MODEL_ZANURZEN, device="cpu")
+                    model.max_seq_length = 128
+                    self._model = model
+        return self._model
+
+    @property
+    def gotowy(self) -> bool:
+        try:
+            odpowiedz = requests.get(f"{wspolne.QDRANT}/collections", timeout=3)
+            return odpowiedz.status_code == 200
+        except requests.RequestException:
+            return False
+
+    def szukaj(self, zapytanie: str, kolekcja: str = "lex_przepisy",
+               ile: int = 10) -> list[Trafienie]:
+        wektor = self._zaladuj().encode([zapytanie], normalize_embeddings=True)[0].tolist()
+        odpowiedz = requests.post(
+            f"{wspolne.QDRANT}/collections/{kolekcja}/points/search",
+            json={"vector": wektor, "limit": ile, "with_payload": True},
+            timeout=60,
+        )
+        if odpowiedz.status_code != 200:
+            raise RuntimeError(f"Qdrant {kolekcja}: {odpowiedz.status_code} "
+                               f"{odpowiedz.text[:200]}")
+        wynik = []
+        for punkt in odpowiedz.json().get("result", []):
+            ladunek = punkt.get("payload") or {}
+            wynik.append(
+                Trafienie(
+                    punkt.get("id"),
+                    ladunek.get("etykieta", ""),
+                    "wektorowy",
+                    float(punkt.get("score", 0.0)),
+                    akt_skrot=ladunek.get("akt"),
+                    eli=ladunek.get("eli"),
+                    oznaczenie=ladunek.get("oznaczenie"),
+                    rodzaj="akt" if kolekcja == "lex_akty" else "jednostka",
+                )
+            )
+        return wynik
+
+
+if __name__ == "__main__":
+    zapytanie = sys.argv[1] if len(sys.argv) > 1 else "przedawnienie roszczeń majątkowych"
+    r = rz.rozbierz(zapytanie)
+    print(f"rozbiór: {json.dumps(r.jako_json(), ensure_ascii=False)}")
+    for nazwa, trafienia in (
+        ("dosłowny", TorDoslowny().szukaj(r, 5)),
+        ("pełnotekstowy", TorPelnotekstowy().szukaj(zapytanie, 5)),
+    ):
+        print(f"\n— {nazwa} —")
+        for i, t in enumerate(trafienia, 1):
+            print(f"{i:2d}. [{t.miara:.3f}] {t.etykieta[:120]}")

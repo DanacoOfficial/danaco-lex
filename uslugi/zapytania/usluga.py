@@ -1,0 +1,452 @@
+#!/usr/bin/env python3
+"""Usługa zapytań Danaco LEX — dziewięć punktów z rozdz. 13.3.
+
+**Usługa nie ma interfejsu dla człowieka.** Odbiorcą jest agent: wejście i wyjście
+to JSON, nie ma stron, formularzy ani stylów. Nasłuch wyłącznie na 127.0.0.1.
+
+| Punkt | Wejście | Wyjście |
+|---|---|---|
+| `POST /zapytanie` | `{"tekst", "stan_na", "limit"}` | lista obiektów z rozdz. 13.2 z wynikiem RRF |
+| `GET /danacolex/{nr}` | numer dziesięciocyfrowy | byt dowolnego rodzaju w pełnej treści |
+| `GET /akty/{eli}` | adres ELI | akt z pełnym tekstem, wersjami i jednostkami |
+| `GET /akty/{eli}/{jednostka}` | adres trwały | obiekt z rozdz. 13.2 |
+| `GET /akty/{eli}/{jednostka}/brzmienia` | adres trwały | wszystkie brzmienia z zakresami dat |
+| `GET /orzeczenia/{nr}` | numer | orzeczenie z treścią, tezami, przepisem głównym |
+| `GET /orzeczenia/{nr}/linia` | numer | linie, do których należy orzeczenie |
+| `GET /repozytorium/{drzewo}/{sciezka}` | rozdz. 14 | dzieci węzła z licznikami albo liście |
+| `GET /stan` | — | liczby z ostatniego biegu; nigdy nie liczy na żywo |
+
+Uruchomienie:
+    nohup /danaco/programy/srodowiska/wiedza/bin/python -m uslugi.zapytania.usluga \
+        > dzienniki/usluga-zapytan.log 2>&1 &
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import threading
+import time
+import traceback
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, unquote, urlparse
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from uslugi import wspolne
+from uslugi.zapytania import rozbior as rz
+from uslugi.zapytania import rrf, tory, zlozenie
+
+ADRES = "127.0.0.1"
+PORT = 8713
+DZIENNIK = wspolne.DZIENNIKI / "usluga-zapytan-czasy.jsonl"
+
+# Progi z rozdz. 13.3 — usługa ich nie wymusza, tylko odnotowuje przekroczenie.
+PROG_ADRESOWANE_MS = 10.0
+PROG_OPISOWE_MS = 120.0
+
+
+class Silnik:
+    """Jedno miejsce, w którym żyją tory, skład i indeksy — dzielone przez wątki."""
+
+    def __init__(self) -> None:
+        self.doslowny = tory.TorDoslowny()
+        self.pelnotekstowy = tory.TorPelnotekstowy()
+        self.wektorowy = tory.TorWektorowy()
+        self.sklad = zlozenie.Sklad()
+
+    def rozgrzej(self) -> None:
+        """Wczytuje to, co i tak wczyta się przy pierwszym pytaniu.
+
+        Model zanurzeń wstaje na procesorze kilka sekund, indeks dosłowny to
+        10 MB JSON, a odwrócony indeks etykiet powstaje z 56 742 wierszy.
+        Bez rozgrzania pierwsze pytanie agenta kosztowałoby rząd 5 s — i to
+        ono trafiłoby do dziennika czasów jako pomiar.
+        """
+        for nazwa, czynnosc in (
+            ("indeks dosłowny", lambda: self.doslowny.szukaj(
+                rz.rozbierz("art. 1 kc"), 1)),
+            ("indeks pełnotekstowy", lambda: self.pelnotekstowy.szukaj("rozgrzewka", 1)),
+            ("model zanurzeń", lambda: self.wektorowy.szukaj("rozgrzewka",
+                                                             "lex_przepisy", 1)),
+            ("indeks składu", lambda: self.sklad.jednostka(
+                zlozenie.KluczJednostki("KC", "1"))),
+        ):
+            start = time.perf_counter()
+            try:
+                czynnosc()
+                print(f"rozgrzane: {nazwa} ({(time.perf_counter() - start) * 1000:.0f} ms)",
+                      flush=True)
+            except Exception as blad:
+                print(f"rozgrzewanie {nazwa} nie powiodło się: {blad}", flush=True)
+
+    # ───────────────────────────── zapytanie ────────────────────────────
+
+    def zapytanie(self, tekst: str, stan_na: str | None = None, limit: int = 10,
+                  zloz_rag: bool = True, orzeczen: int = zlozenie.ORZECZEN_NA_STRONE) -> dict:
+        zegar = wspolne.Zegar()
+        r = rz.rozbierz(tekst)
+        zegar.etap("rozbior")
+
+        czolo: list[tory.Trafienie] = []
+        listy: dict[str, list[tory.Trafienie]] = {}
+        pominieto: list[str] = []
+
+        if r.adresowane:
+            # Trafienie adresowane zwiera obwód: wynik toru dosłownego idzie na
+            # pozycję 1, wektor nie jest liczony (rozdz. 13.1).
+            czolo = self.doslowny.szukaj(r, limit)
+            zegar.etap("tor_doslowny")
+            if czolo:
+                pominieto.append("wektorowy — trafienie adresowane zwarło obwód")
+                pominieto.append("pełnotekstowy — trafienie adresowane zwarło obwód")
+
+        if not czolo:
+            # Zapytanie opisowe albo adresowane bez trafienia: dwa tory równolegle.
+            kolekcja = "lex_akty" if r.rodzaj == "akt" else "lex_przepisy"
+            try:
+                listy["pełnotekstowy"] = self.pelnotekstowy.szukaj(tekst, limit * 2)
+            except Exception as blad:  # tor niedostępny nie może wywrócić zapytania
+                pominieto.append(f"pełnotekstowy niedostępny: {blad}")
+            zegar.etap("tor_pelnotekstowy")
+            try:
+                listy["wektorowy"] = self.wektorowy.szukaj(tekst, kolekcja, limit * 2)
+            except Exception as blad:
+                pominieto.append(f"wektorowy niedostępny: {blad}")
+            zegar.etap("tor_wektorowy")
+
+        zlozone = rrf.zloz(listy, na_czolo=czolo, limit=limit)
+        zegar.etap("rrf")
+
+        wyniki = []
+        for pozycja in zlozone:
+            wpis = pozycja.jako_json()
+            if zloz_rag and pozycja.trafienie.rodzaj == "jednostka":
+                klucz = self._klucz(pozycja.trafienie, r)
+                obiekt = zlozenie.zloz(self.sklad, klucz, stan_na, orzeczen=orzeczen)
+                if obiekt is not None:
+                    wpis.update(obiekt)
+                else:
+                    wpis["powod_braku_zlozenia"] = (
+                        "jednostki nie ma w składzie pod kluczem "
+                        f"{klucz.akt_skrot}|{klucz.numer_norm}"
+                    )
+            wyniki.append(wpis)
+        zegar.etap("zlozenie")
+
+        odpowiedz = {
+            "zapytanie": tekst,
+            "rozbior": r.jako_json(),
+            "tor": "dosłowny" if czolo else "+".join(listy) or "brak",
+            "pominieto": pominieto,
+            "pelnia_toru_pelnotekstowego": self.pelnotekstowy.pelnia,
+            "zrodlo_danych": wspolne.tryb(),
+            "limit": limit,
+            "wynikow": len(wyniki),
+            "wyniki": wyniki,
+            "czas_ms": zegar.podsumowanie(),
+        }
+        prog = PROG_ADRESOWANE_MS if r.adresowane else PROG_OPISOWE_MS
+        odpowiedz["prog_ms"] = prog
+        odpowiedz["prog_dotrzymany"] = zegar.razem_ms <= prog
+        self._do_dziennika(odpowiedz)
+        return odpowiedz
+
+    def _klucz(self, trafienie: tory.Trafienie, r: rz.Rozbior) -> zlozenie.KluczJednostki:
+        """Z trafienia toru robi klucz jednostki — skrót aktu i numer po normalizacji."""
+        skrot = trafienie.akt_skrot or r.akt_skrot
+        numer = None
+        if trafienie.oznaczenie:
+            numer = zlozenie._numer_z_oznaczenia(trafienie.oznaczenie)
+        if not numer and r.jednostka:
+            numer = r.jednostka
+        if not numer and trafienie.etykieta:
+            numer = zlozenie._numer_z_oznaczenia(trafienie.etykieta.split("·")[0])
+        return zlozenie.KluczJednostki(skrot, rz.norm_jednostka(numer) if numer else None)
+
+    def _do_dziennika(self, odpowiedz: dict) -> None:
+        """Dziennik czasów — z niego liczy się dotrzymanie progów z rozdz. 13.3."""
+        try:
+            wspolne.DZIENNIKI.mkdir(parents=True, exist_ok=True)
+            with DZIENNIK.open("a", encoding="utf-8") as plik:
+                plik.write(json.dumps({
+                    "kiedy": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+                    "zapytanie": odpowiedz["zapytanie"][:200],
+                    "rodzaj": odpowiedz["rozbior"]["rodzaj"],
+                    "tor": odpowiedz["tor"],
+                    "wynikow": odpowiedz["wynikow"],
+                    "czas_ms": odpowiedz["czas_ms"],
+                    "prog_ms": odpowiedz["prog_ms"],
+                    "prog_dotrzymany": odpowiedz["prog_dotrzymany"],
+                }, ensure_ascii=False) + "\n")
+        except OSError:
+            pass
+
+    # ─────────────────────────── punkty proste ──────────────────────────
+
+    def danacolex(self, nr: int) -> dict | None:
+        """Rozwiązanie numeru na byt dowolnego rodzaju — w PostgreSQL przez `wspolne.indeks`."""
+        if wspolne.tryb() == "postgresql":
+            w = wspolne.schemat
+            wiersze = wspolne.postgres().pytaj(
+                f"SELECT nr, rodzaj, schemat, tabela, klucz, adres_trwaly, etykieta "
+                f"FROM {w('wspolne')}.indeks WHERE nr = %(nr)s", {"nr": nr})
+            if not wiersze:
+                return None
+            wpis = wiersze[0]
+            if wpis["rodzaj"] == "orzeczenie":
+                return {"rodzaj": "orzeczenie", **(self.sklad.orzeczenie(nr) or {})}
+            if wpis["rodzaj"] == "akt":
+                akt = wspolne.postgres().pytaj(
+                    f"SELECT eli FROM {w('akty')}.akt WHERE nr = %(nr)s", {"nr": nr})
+                return {"rodzaj": "akt", **(self.sklad.akt(akt[0]["eli"]) or {})}
+            return {"rodzaj": wpis["rodzaj"], "adres": wpis["adres_trwaly"],
+                    "nr": wpis["etykieta"]}
+
+        # Skład plikowy: numery DanacoLex mają na razie wyłącznie orzeczenia
+        # (rozdz. 10 nadaje je pozostałym bytom dopiero w PostgreSQL).
+        orzeczenie = self.sklad.orzeczenie(nr)
+        if orzeczenie is not None:
+            return {"rodzaj": "orzeczenie", **orzeczenie}
+        return None
+
+    def stan(self) -> dict:
+        """Liczby z ostatniego biegu — nigdy liczone na żywo (rozdz. 13.3)."""
+        if wspolne.tryb() == "postgresql":
+            w = wspolne.schemat
+            wiersze = wspolne.postgres().pytaj(
+                f"""SELECT etap, wierszy, zakonczono::text AS zakonczono, uwagi
+                    FROM {w('wspolne')}.dziennik_biegow
+                    WHERE bieg_id = (SELECT max(bieg_id) FROM {w('wspolne')}.dziennik_biegow)
+                    ORDER BY etap""", {})
+            return {"zrodlo_danych": "postgresql", "bieg": wiersze}
+
+        import sqlite3
+
+        wynik: dict = {"zrodlo_danych": "pliki", "indeks_uslugi": []}
+        if zlozenie.BAZA_INDEKSU.exists():
+            db = sqlite3.connect(f"file:{zlozenie.BAZA_INDEKSU}?mode=ro", uri=True)
+            wynik["indeks_uslugi"] = [
+                {"etap": e, "wierszy": w, "sekund": s, "zbudowano": k}
+                for e, w, s, k in db.execute(
+                    "SELECT etap, wierszy, sekund, zbudowano FROM metryka ORDER BY etap")
+            ]
+            db.close()
+        wynik["qdrant"] = self._stan_qdrant()
+        wynik["tory"] = {
+            "dosłowny": "gotowy" if self.doslowny.gotowy else "brak indeksu",
+            "pełnotekstowy": self.pelnotekstowy.pelnia,
+            "wektorowy": "gotowy" if self.wektorowy.gotowy else "Qdrant nie odpowiada",
+        }
+        wynik["postgresql"] = {
+            **wspolne.postgres().stan(),
+            "uwaga": ("tor pełnotekstowy w pełni i `stan_na` działają dopiero, gdy "
+                      "rozdz. 5–9 zapełnią `akty` i `orzecznictwo`"),
+        }
+        return wynik
+
+    def _stan_qdrant(self) -> dict:
+        import requests
+
+        wynik: dict = {}
+        for kolekcja in ("lex_przepisy", "lex_akty"):
+            try:
+                odpowiedz = requests.get(
+                    f"{wspolne.QDRANT}/collections/{kolekcja}", timeout=3)
+                dane = odpowiedz.json().get("result", {})
+                wynik[kolekcja] = {"punktow": dane.get("points_count"),
+                                   "stan": dane.get("status")}
+            except Exception as blad:
+                wynik[kolekcja] = {"blad": str(blad)[:120]}
+        return wynik
+
+
+SILNIK = Silnik()
+
+
+# ───────────────────────────── obsługa żądań ────────────────────────────────
+
+
+class Obsluga(BaseHTTPRequestHandler):
+    server_version = "DanacoLEX/1.0"
+    protocol_version = "HTTP/1.1"
+
+    def log_message(self, format: str, *args) -> None:
+        print(f"{self.address_string()} {format % args}", flush=True)
+
+    def _odpowiedz(self, kod: int, dane) -> None:
+        tresc = json.dumps(dane, ensure_ascii=False, indent=1).encode("utf-8")
+        self.send_response(kod)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(tresc)))
+        self.end_headers()
+        self.wfile.write(tresc)
+
+    def _blad(self, kod: int, powod: str) -> None:
+        self._odpowiedz(kod, {"blad": powod, "zrodlo_danych": wspolne.tryb()})
+
+    # — GET —
+
+    def do_GET(self) -> None:
+        rozbity = urlparse(self.path)
+        czesci = [unquote(c) for c in rozbity.path.strip("/").split("/") if c]
+        pytania = parse_qs(rozbity.query)
+        try:
+            self._kieruj_get(czesci, pytania)
+        except Exception as blad:
+            traceback.print_exc()
+            self._blad(500, f"{type(blad).__name__}: {blad}")
+
+    def _kieruj_get(self, czesci: list[str], pytania: dict) -> None:
+        if not czesci or czesci == ["stan"]:
+            self._odpowiedz(200, SILNIK.stan())
+            return
+
+        if czesci[0] == "danacolex" and len(czesci) == 2:
+            nr = wspolne.rozbierz_numer(czesci[1])
+            if nr is None:
+                self._blad(400, "numer DanacoLex ma dziesięć cyfr")
+                return
+            byt = SILNIK.danacolex(nr)
+            self._odpowiedz(200 if byt else 404,
+                            byt or {"blad": f"numer {czesci[1]} nie rozwiązuje się do bytu"})
+            return
+
+        if czesci[0] == "orzeczenia" and len(czesci) in (2, 3):
+            nr = wspolne.rozbierz_numer(czesci[1]) or (
+                int(czesci[1]) if czesci[1].isdigit() else None)
+            if nr is None:
+                self._blad(400, "numer orzeczenia musi być liczbą")
+                return
+            if len(czesci) == 3 and czesci[2] == "linia":
+                self._odpowiedz(200, {"nr": wspolne.numer(nr),
+                                      "linie": SILNIK.sklad.linie_orzeczenia(nr)})
+                return
+            z_trescia = pytania.get("tresc", ["tak"])[0] != "nie"
+            orzeczenie = SILNIK.sklad.orzeczenie(nr, z_trescia)
+            self._odpowiedz(200 if orzeczenie else 404,
+                            orzeczenie or {"blad": f"brak orzeczenia {nr}"})
+            return
+
+        if czesci[0] == "akty" and len(czesci) >= 4:
+            eli = "/".join(czesci[1:4])
+            if len(czesci) == 4:
+                akt = SILNIK.sklad.akt(eli)
+                self._odpowiedz(200 if akt else 404, akt or {"blad": f"brak aktu {eli}"})
+                return
+            jednostka = czesci[4]
+            klucz = _klucz_z_adresu(eli, jednostka)
+            if klucz is None:
+                self._blad(400, f"nie rozumiem adresu jednostki „{jednostka}”")
+                return
+            if len(czesci) == 6 and czesci[5] == "brzmienia":
+                self._odpowiedz(200, {"adres": f"/akty/{eli}/{jednostka}",
+                                      "brzmienia": SILNIK.sklad.brzmienia(klucz)})
+                return
+            stan_na = pytania.get("stan_na", [None])[0]
+            obiekt = zlozenie.zloz(SILNIK.sklad, klucz, stan_na)
+            self._odpowiedz(200 if obiekt else 404,
+                            obiekt or {"blad": f"brak jednostki {jednostka} w akcie {eli}"})
+            return
+
+        if czesci[0] == "repozytorium":
+            from uslugi.repozytorium import czytaj
+
+            drzewo = czesci[1] if len(czesci) > 1 else ""
+            sciezka = czesci[2:]
+            if not drzewo:
+                self._odpowiedz(200, czytaj.drzewa())
+                return
+            strona = int(pytania.get("strona", ["1"])[0])
+            stan_tezy = pytania.get("stan_tezy", [None])[0]
+            wynik = czytaj.wezel(drzewo, sciezka, strona=strona, stan_tezy=stan_tezy)
+            self._odpowiedz(200 if wynik else 404,
+                            wynik or {"blad": f"brak węzła {drzewo}/{'/'.join(sciezka)}"})
+            return
+
+        self._blad(404, f"nieznany punkt: /{'/'.join(czesci)}")
+
+    # — POST —
+
+    def do_POST(self) -> None:
+        rozbity = urlparse(self.path)
+        if rozbity.path.rstrip("/") != "/zapytanie":
+            self._blad(404, "jedyny punkt POST to /zapytanie")
+            return
+        try:
+            dlugosc = int(self.headers.get("Content-Length") or 0)
+            zadanie = json.loads(self.rfile.read(dlugosc) or b"{}")
+            tekst = (zadanie.get("tekst") or "").strip()
+            if not tekst:
+                self._blad(400, "pole `tekst` jest wymagane")
+                return
+            self._odpowiedz(200, SILNIK.zapytanie(
+                tekst,
+                stan_na=zadanie.get("stan_na"),
+                limit=int(zadanie.get("limit") or 10),
+                zloz_rag=bool(zadanie.get("zlozenie", True)),
+                orzeczen=int(zadanie.get("orzeczen") or zlozenie.ORZECZEN_NA_STRONE),
+            ))
+        except Exception as blad:
+            traceback.print_exc()
+            self._blad(500, f"{type(blad).__name__}: {blad}")
+
+
+def _klucz_z_adresu(eli: str, jednostka: str) -> zlozenie.KluczJednostki | None:
+    """`/akty/DU/1964/93/art-415` → klucz jednostki. Adres trwały jest tożsamością."""
+    import re
+    import sqlite3
+
+    m = re.match(r"^(?:art|par|§)[-.]?\s*([0-9]+[a-z]*(?:_\d+)?)$", jednostka, re.IGNORECASE)
+    if not m:
+        return None
+    numer = rz.norm_jednostka(m.group(1))
+    if wspolne.tryb() == "postgresql":
+        return zlozenie.KluczJednostki(None, numer)
+    if not zlozenie.BAZA_INDEKSU.exists():
+        return None
+    db = sqlite3.connect(f"file:{zlozenie.BAZA_INDEKSU}?mode=ro", uri=True)
+    # Skrót bierzemy z jednostek tego aktu, nie z wiersza aktu: gdy akt leży
+    # w źródle pod dwoma skrótami, jednostki pokazują oba, a właściwy jest ten
+    # kodeksowy — pod nim zapisane są powołania w orzeczeniach.
+    skroty = [w[0] for w in db.execute(
+        "SELECT DISTINCT akt_skrot FROM jednostka WHERE eli = ? AND numer_norm = ?",
+        (eli, numer))]
+    if not skroty:
+        wiersz = db.execute("SELECT skrot FROM akt WHERE eli = ?", (eli,)).fetchone()
+        skroty = [wiersz[0]] if wiersz and wiersz[0] else []
+    db.close()
+    wybrany = None
+    for skrot in skroty:
+        wybrany = wspolne.lepszy_skrot(wybrany, skrot)
+    return zlozenie.KluczJednostki(wybrany, numer)
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(description="Usługa zapytań Danaco LEX (odbiorcą jest agent).")
+    p.add_argument("--port", type=int, default=PORT)
+    p.add_argument("--adres", default=ADRES, help="wyłącznie pętla zwrotna")
+    p.add_argument("--bez-rozgrzania", action="store_true",
+                   help="nie wczytuj modelu i indeksów przy starcie")
+    a = p.parse_args()
+    if a.adres not in ("127.0.0.1", "localhost", "::1"):
+        sys.exit("Usługa nasłuchuje wyłącznie na pętli zwrotnej (rozdz. 13.3).")
+    serwer = ThreadingHTTPServer((a.adres, a.port), Obsluga)
+    print(f"usługa zapytań: http://{a.adres}:{a.port} · skład: {wspolne.tryb()}", flush=True)
+    if not a.bez_rozgrzania:
+        # Rozgrzanie w wątku pobocznym: gniazdo jest już otwarte, więc agent
+        # może pytać od razu, a nie czeka na wczytanie modelu.
+        threading.Thread(target=SILNIK.rozgrzej, daemon=True).start()
+    print("punkty: POST /zapytanie · GET /danacolex/{nr} · /akty/{eli}[/{jednostka}"
+          "[/brzmienia]] · /orzeczenia/{nr}[/linia] · /repozytorium/{drzewo}/{ścieżka}"
+          " · /stan", flush=True)
+    try:
+        serwer.serve_forever()
+    except KeyboardInterrupt:
+        print("zatrzymano", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

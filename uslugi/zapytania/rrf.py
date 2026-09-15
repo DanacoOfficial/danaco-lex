@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""Złączenie list wyników wzajemnymi rangami (RRF) — rozdz. 13.1, budżet 2,2 ms.
+
+Miary torów są nieporównywalne: dosłowny daje 1,0, pełnotekstowy BM25 w rzędzie
+kilkunastu, wektorowy cosinus w przedziale 0–1. Dodawanie ich nie ma sensu.
+RRF składa listy po **pozycjach**, nie po miarach:
+
+    wynik(byt) = Σ  waga(tor) / (k + ranga(byt, tor))
+
+Plan ustala wagę 1,0 dla toru pełnotekstowego i wektorowego. Stała `k` tłumi
+przewagę pierwszych pozycji; wartość 60 jest wartością zwyczajową dla RRF
+i pozostaje parametrem — do zmiany bez ruszania reszty potoku.
+
+Trafienie adresowane nie wchodzi do złączenia: wg rozdz. 13.1 idzie na pozycję 1
+i zwiera obwód, a wektor nie jest liczony. Robi to `zloz` przez `na_czolo`.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+from uslugi.zapytania.tory import Trafienie
+
+K = 60
+WAGI = {"pełnotekstowy": 1.0, "wektorowy": 1.0, "dosłowny": 1.0}
+
+
+@dataclass
+class Zlozone:
+    """Byt po złączeniu: jedna tożsamość, wynik RRF i ślad, skąd przyszedł."""
+
+    trafienie: Trafienie
+    wynik: float
+    rangi: dict[str, int] = field(default_factory=dict)
+    tory: list[str] = field(default_factory=list)
+
+    def jako_json(self) -> dict:
+        return {
+            **self.trafienie.jako_json(),
+            "wynik_rrf": round(self.wynik, 6),
+            "tory": self.tory,
+            "rangi": self.rangi,
+        }
+
+
+def zloz(
+    listy: dict[str, list[Trafienie]],
+    na_czolo: list[Trafienie] | None = None,
+    limit: int = 10,
+    k: int = K,
+    wagi: dict[str, float] | None = None,
+) -> list[Zlozone]:
+    """Składa listy torów w jedną. `na_czolo` to trafienia adresowane.
+
+    Trafienia adresowane zajmują pozycje od 1 w kolejności podania i nie biorą
+    udziału w liczeniu RRF — plan wymaga, żeby przepis wskazany wprost stał na
+    pozycji 1 niezależnie od tego, co powiedział wektor.
+    """
+    wagi = wagi or WAGI
+    wyniki: dict[str, Zlozone] = {}
+
+    czolo: list[Zlozone] = []
+    zajete: set[str] = set()
+    for trafienie in na_czolo or []:
+        if trafienie.klucz in zajete:
+            continue
+        zajete.add(trafienie.klucz)
+        czolo.append(
+            Zlozone(trafienie, wynik=float("inf"), rangi={"dosłowny": 1},
+                    tory=["dosłowny"])
+        )
+
+    for tor, lista in listy.items():
+        waga = wagi.get(tor, 1.0)
+        for ranga, trafienie in enumerate(lista, start=1):
+            if trafienie.klucz in zajete:
+                continue
+            wpis = wyniki.get(trafienie.klucz)
+            if wpis is None:
+                wpis = Zlozone(trafienie, 0.0)
+                wyniki[trafienie.klucz] = wpis
+            wpis.wynik += waga / (k + ranga)
+            wpis.rangi[tor] = ranga
+            if tor not in wpis.tory:
+                wpis.tory.append(tor)
+
+    # Byt obecny w kilku torach wygrywa z bytem obecnym w jednym — to jest cała
+    # wartość RRF i dlatego kolejność liczy się wyłącznie po sumie, bez progów.
+    reszta = sorted(wyniki.values(), key=lambda z: (-z.wynik, z.trafienie.klucz))
+    return (czolo + reszta)[:limit]
+
+
+if __name__ == "__main__":
+    a = Trafienie(1, "Art. 117 · KC · Przedawnienie", "pełnotekstowy", 19.5)
+    b = Trafienie(2, "Art. 118 · KC · Terminy", "pełnotekstowy", 14.1)
+    c = Trafienie(2, "Art. 118 · KC · Terminy", "wektorowy", 0.81)
+    d = Trafienie(3, "Art. 123 · KC · Przerwanie", "wektorowy", 0.78)
+    for z in zloz({"pełnotekstowy": [a, b], "wektorowy": [c, d]}, limit=5):
+        print(f"{z.wynik:.6f}  {z.tory}  {z.trafienie.etykieta}")

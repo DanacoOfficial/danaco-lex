@@ -367,3 +367,72 @@ Poprawione w `katalogowanie/rejestr_danacolex.py`: pierwsze wystąpienie zachowu
 kolejne dostają `/j-{id}`. Metryka sprawdza teraz także jednoznaczność adresu, nie tylko numeru.
 Rejestr przeliczany; po przeliczeniu trzeba **wczytać ponownie** (skrypt bramy
 `baza/importuj_indeks_danacolex.sh` robi COPY i `setval` w jednej transakcji).
+
+## Rozdz. 13–14 — warstwa zapytań, RRF, złożenie RAG i repozytorium
+
+Stan: **kod gotowy i zmierzony**, oddane 2026-09-15. Kod w `uslugi/zapytania/`
+i `uslugi/repozytorium/`. Usługa **nie ma interfejsu dla człowieka** — wejście
+i wyjście to JSON, odbiorcą jest agent.
+
+### Co stoi
+
+| Element | Stan |
+|---|---|
+| Rozbiór zapytania (13.1) | 7/7 rodzajów rozpoznanych: numer DanacoLex, przepis, sygnatura, ELI, ELI z jednostką, akt, opisowe |
+| Tor dosłowny | 4/4 adresowane na pozycji 1, mediana 0,0 ms — zwiera obwód, wektor nie jest liczony |
+| Tor pełnotekstowy | dwie drogi: PostgreSQL (`to_tsvector('polski', …)`, gotowa do włączenia) i przejściowa plikowa (BM25 po etykietach przepisów) |
+| RRF (13.1) | złączenie po rangach, `k = 60`, waga 1,0 dla obu torów; trafienie adresowane omija złączenie |
+| Złożenie RAG (13.2) | pełny kształt obiektu: przepis, orzeczenia po przepisie głównym, linie, wszystkie komentarze, kolejka; mediana 13,2 ms |
+| Punkty usługi (13.3) | dziewięć, wszystkie odpowiadają; nasłuch `127.0.0.1:8713` |
+| Drzewo aktów (14.1) | 155 128 węzłów: gałąź → rodzaj → akt → jednostki jako liście stronicowane |
+| Drzewo orzecznictwa (14.2) | 14 962 węzły: organ → apelacja → okręg → sąd → wydział → rocznik |
+| Przekrój stanu tez (14.3) | cztery liczniki na każdym węźle obu drzew i na każdej jednostce; suma korzeni = 2 871 304 = suma trzech stanów |
+
+### Jak uruchomić
+
+```bash
+cd /danaco/projekty/danaco-lex
+P=/danaco/programy/srodowiska/wiedza/bin/python
+nohup $P -m uslugi.zapytania.usluga > dzienniki/usluga-zapytan.log 2>&1 &
+curl -s http://127.0.0.1:8713/stan
+curl -s -X POST http://127.0.0.1:8713/zapytanie \
+     -H 'content-type: application/json' -d '{"tekst":"art. 415 kc","limit":1}'
+```
+
+Pomiar: `$P -m uslugi.zapytania.pomiar` → `uslugi/zapytania/KONTROLA-ZAPYTAN.md`.
+
+### Skład danych — usługa przełącza się sama
+
+`uslugi/wspolne.py::tryb()` wybiera PostgreSQL dopiero wtedy, gdy `akty.jednostka`
+i `orzecznictwo.orzeczenie` **istnieją i są zapełnione**. Dopóki nie są, usługa
+odpowiada z indeksu przejściowego `uslugi/indeksy/lex.sqlite` zbudowanego
+z kanonicznych plików `zrodla/` (poza repozytorium, rząd 4 GB, odtwarzalny
+poleceniem `$P -m uslugi.zapytania.buduj_indeksy`, około trzech minut).
+Każda odpowiedź niesie pole `zrodlo_danych`, więc agent wie, skąd ma treść.
+Po zapełnieniu schematów **nie trzeba nic przełączać** — usługa sama przejdzie
+na PostgreSQL przy najbliższym sprawdzeniu (ważność 30 s).
+
+Do środowiska `wiedza` dołożono `psycopg 3` (obok `sentence_transformers`),
+bo usługa potrzebuje jednocześnie modelu zanurzeń i sterownika bazy.
+
+### Czego brakuje i czyja to robota
+
+| Brak | Skutek dla usługi | Kto domyka |
+|---|---|---|
+| `akty`, `orzecznictwo`, `pismiennictwo` puste | usługa pracuje na składzie plikowym; `stan_na` nie działa, bo pliki nie niosą zakresów dat brzmień | rozdz. 5–9 |
+| Konfiguracja `polski` (rozdz. 3.2) | tor pełnotekstowy jest częściowy — dopasowuje etykiety przepisów, nie brzmienia | rozdz. 3.2 + rozdz. 11 (GIN) |
+| Przepis główny ze źródeł 1–2 (norma tezy i autotezy) | indeks usługi zna tylko źródła 3–4: 2 348 z `teza-yaml`, 2 171 129 z powołania najczęstszego, 866 459 orzeczeń bez przepisu głównego | rozdz. 8 |
+| Linie budowane (rozdz. 9) | z 1 115 linii źródłowych tylko 42 spełniają regułę 60 % wspólnego przepisu głównego, więc większość jednostek nie ma linii | rozdz. 9 |
+| Gałąź prawa przy akcie | 150 615 aktów ze 155 039 siedzi w węźle „bez przypisanej gałęzi" (dziedzina jest tylko przy 43 004 aktach z treścią, z czego 37 030 ma `_nieprzypisane`) | rozdz. 4.3 / 5 |
+| Wydział przy orzeczeniu | wykaz v4 go nie niesie, więc drzewo orzecznictwa kończy się na sądzie i roczniku — stąd 14 962 węzły zamiast rzędu 120 tysięcy z planu | rozdz. 6 |
+
+### Pomiar wobec budżetów planu
+
+| Rodzaj | Budżet | Mediana | Uwaga |
+|---|---|---|---|
+| adresowane, bez złożenia | 10 ms | **0,0 ms** | dotrzymany |
+| opisowe, bez złożenia | 90–120 ms | **184,9 ms** | niedotrzymany: zanurzenie BGE-M3 na procesorze to rząd 150 ms na zapytanie i tego nie da się obejść bez karty graficznej |
+| złożenie RAG na jednostkę | rząd 20 ms | **13,2 ms** | dotrzymany |
+| trafność opisowa | — | 5/6 | tyle samo, co sam wektor; RRF poprawia pozycje 2–5, nie pierwszą |
+
+Pełna tabela: `uslugi/zapytania/KONTROLA-ZAPYTAN.md`.

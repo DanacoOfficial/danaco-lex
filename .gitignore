@@ -24,6 +24,9 @@
 /bazy/**/*.parquet
 /pobrane/
 /tmp/
+# Indeks przejściowy usługi zapytań (rozdz. 13) — odtwarzalny z zrodla/
+# poleceniem `python -m uslugi.zapytania.buduj_indeksy`; rząd 4 GB.
+/uslugi/indeksy/
 
 # Sekrety — do ~/.sekrety, nigdy do projektu.
 *.env
