@@ -60,6 +60,19 @@ Druga droga — para (sygnatura znormalizowana, data) wskazująca **dokładnie j
 Tabela tez: **908 464**. Reszta (199 014) stoi w `wspolne.kolejka_reczna` z powodem, więc
 równanie walidacji zamyka się co do sztuki.
 
+**Stan tezy orzeczeń przeliczony** (`tezy_stan.py`, zapis tylko wierszy, których stan się zmienia):
+
+| stan | przed | po |
+|---|---:|---:|
+| `z-teza` | 27 283 | **47 298** |
+| `z-autoteza` | 89 582 | 89 511 |
+| `bez-tezy` | 2 754 439 | 2 734 495 |
+
+Warunek `z-teza` wprost wyklucza pochodzenie autotez — bez tego, po nadaniu autotezom
+`postac = 'teza'`, wchłonąłby je wszystkie. Skrypt zgłasza trzy „błędy” własnych sprawdzeń;
+żaden nie jest regresją: rachunek na plikach nie zna tez dowiązanych po sygnaturze, a progi
+„rząd 150 tys.” i „rząd 200 tys.” pochodzą z planu i źródła nigdy ich nie osiągały.
+
 ### 4. Etykiety wektorowe
 
 Materiał v2 (`buduj_etykiety_v2.py`) był policzony, ale nie zwektoryzowany. Rozwinięcie nazwy
