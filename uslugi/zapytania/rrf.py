@@ -84,6 +84,16 @@ def zloz(
             if wpis is None:
                 wpis = Zlozone(trafienie, 0.0)
                 wyniki[trafienie.klucz] = wpis
+            else:
+                # Ten sam byt z drugiego toru. Numer DanacoLex bierzemy z toru,
+                # który go zna; etykietę — z wektorowego, bo tylko ona niesie
+                # nazwę aktu i tytuł jednostki („Art. 117 · Kodeks cywilny ·
+                # Przedawnienie roszczeń majątkowych" zamiast „117 · KC · ").
+                if wpis.trafienie.nr is None and trafienie.nr is not None:
+                    wpis.trafienie.nr = trafienie.nr
+                    wpis.trafienie.id = trafienie.id
+                if tor == "wektorowy" and trafienie.etykieta:
+                    wpis.trafienie.etykieta = trafienie.etykieta
             wpis.wynik += waga / (k + ranga)
             wpis.rangi[tor] = ranga
             if tor not in wpis.tory:

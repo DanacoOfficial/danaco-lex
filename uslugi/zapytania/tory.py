@@ -31,6 +31,25 @@ from uslugi import wspolne
 from uslugi.zapytania import rozbior as rz
 
 
+RE_OZNACZENIE_NUMER = re.compile(r"^\s*(?:art\.?|§)\s*([0-9]+[a-z]*[⁰¹²³⁴⁵⁶⁷⁸⁹]*)", re.IGNORECASE)
+# `akty.jednostka.numer_kanon` przechowuje indeks górny spłaszczony („art. 393³" → „3933"),
+# więc etykieta „Art. 685¹" musi dać „6851", inaczej zleje się z art. 685.
+INDEKS_GORNY = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
+
+
+def numer_z_oznaczenia(oznaczenie: str | None) -> str | None:
+    """„Art. 117" → „117", „art. 243 UKom" → „243", „§ 5a" → „5a".
+
+    Ładunek punktów `lex_przepisy` z etykiet v2 nie niesie `numer_kanon`, tylko
+    oznaczenie — a złączenie torów potrzebuje numeru, żeby rozpoznać tę samą
+    jednostkę w wyniku wektorowym i pełnotekstowym.
+    """
+    if not oznaczenie:
+        return None
+    dop = RE_OZNACZENIE_NUMER.match(oznaczenie)
+    return dop.group(1).lower().translate(INDEKS_GORNY) if dop else None
+
+
 @dataclass
 class Trafienie:
     """Jedna jednostka (przepis) albo akt z jednego toru."""
@@ -45,10 +64,20 @@ class Trafienie:
     rodzaj: str = "jednostka"  # jednostka · akt · orzeczenie
     nr: int | None = None
     dodatkowe: dict = field(default_factory=dict)
+    numer_kanon: str | None = None
 
     @property
     def klucz(self) -> str:
-        """Tożsamość na potrzeby złączenia — ten sam byt z różnych torów to jeden klucz."""
+        """Tożsamość na potrzeby złączenia — ten sam byt z różnych torów to jeden klucz.
+
+        Jednostka ma klucz (ELI, numer kanoniczny), bo tory nie mówią o niej tym
+        samym identyfikatorem: wektorowy zwraca identyfikator punktu Qdranta
+        (dawne `artykuly.id`, bez numeru DanacoLex), pełnotekstowy i dosłowny —
+        `akty.jednostka.id` z numerem. Klucz po `nr` rozdzielał art. 117 k.c.
+        z obu torów na dwie pozycje wyniku.
+        """
+        if self.rodzaj == "jednostka" and self.eli and self.numer_kanon:
+            return f"jednostka:{self.eli}:{self.numer_kanon}"
         if self.nr is not None:
             return f"nr:{self.nr}"
         if self.rodzaj == "akt":
@@ -138,7 +167,8 @@ class TorDoslowny:
             return [
                 Trafienie(x["id"], f"{x['numer_kanon']} · {x['skrot']} · {x['tytul'] or ''}",
                           "dosłowny", 1.0, akt_skrot=x["skrot"], eli=x["eli"],
-                          oznaczenie=x["numer_kanon"], nr=x["nr"])
+                          oznaczenie=x["numer_kanon"], nr=x["nr"],
+                          numer_kanon=x["numer_kanon"])
                 for x in wiersze
             ]
         if r.rodzaj == "sygnatura":
@@ -295,55 +325,72 @@ class TorPelnotekstowy:
             return self._szukaj_pg(zapytanie, ile)
         return self._szukaj_pliki(zapytanie, ile)
 
+    # Brzmienie dłuższe niż tyle znaków nie wchodzi do rankingu: to zwykle
+    # artykuł-worek (słowniczek, delegacja z dwudziestoma punktami) albo cały akt
+    # nowelizujący w jednym „art. 1" — trafia każde słowo, a o niczym nie mówi.
+    MAKS_ZNAKOW = 10000
+
     def _szukaj_pg(self, zapytanie: str, ile: int) -> list[Trafienie]:
-        """Brzmienia przepisów i tytuły jednostek — GIN z rozdz. 11.
+        """Brzmienia przepisów — GIN nad `akty.brzmienie.tsv` (rozdz. 11).
 
-        Ranking idzie po kolumnie `akty.brzmienie.tsv` (GENERATED STORED).
-        Przy indeksie po samym wyrażeniu `ts_rank_cd` rozbierałby tekst drugi
-        raz, w czasie zapytania: pomiar dał 7,3 s na 2 000 brzmień. Kolumna
-        kosztuje jedno przepisanie tabeli i tyle — uzasadnienie w
-        `baza/indeksy/11-gin-kolumny.sql`.
+        Kolumny `akty.jednostka.szukajka`, o którą tor pytał wcześniej, w bazie
+        nie ma — tor był martwy i wynik opisowy składał sam tor wektorowy.
 
-        Tytuł jednostki dokłada trafienia dla nazw instytucji prawnych, których
-        w brzmieniu nie ma dosłownie; indeks nad nim jest wyrażeniowy, bo po
-        tytule się nie porządkuje.
+        Ranking ustawiony na próbie czterech zapytań opisowych, na których
+        surowe `ts_rank_cd` wynosiło na szczyt ustawy nowelizujące i artykuły
+        „(uchylony)":
+
+        * słowa łączone przez LUB, a jednostka zawierająca **wszystkie** dostaje ×4
+          — prawnik opisuje instytucję słowami, których przepis nie powtarza
+          w jednym zdaniu;
+        * `ts_rank_cd(…, 2|32)` — miara dzielona przez długość dokumentu;
+        * tylko brzmienie obowiązujące (`upper_inf(obowiazuje)`), bez aktów
+          zmieniających i bez jednostek uchylonych albo pominiętych;
+        * akt ze skrótem (kodeks, ustawa z nazwą) ×2, akt w mocy ×1,5.
+
+        Efekt na próbie: „przedawnienie roszczeń majątkowych" → art. 117 k.c.
+        na pozycji 1; „wypowiedzenie umowy najmu lokalu" → art. 679, 682, 691 k.c.
+        Instytucji nienazwanej w brzmieniu (art. 172 k.c. nie zawiera słowa
+        „zasiedzenie") tor nie znajdzie — od tego jest tor wektorowy po tytułach.
         """
         pg = wspolne.postgres()
         w = wspolne.schemat
         wiersze = pg.pytaj(
-            f"""WITH zap AS (SELECT plainto_tsquery('polski', %(q)s) AS q),
-                 z_brzmienia AS (
-                   SELECT b.jednostka_id, max(ts_rank_cd(b.tsv, zap.q)) AS miara
+            f"""WITH zap AS (
+                   SELECT replace(plainto_tsquery('polski', %(q)s)::text,
+                                  ' & ', ' | ')::tsquery AS lub,
+                          plainto_tsquery('polski', %(q)s) AS wszystkie
+                 ),
+                 kandydaci AS (
+                   SELECT b.jednostka_id,
+                          ts_rank_cd(b.tsv, zap.lub, 2|32)
+                            * CASE WHEN b.tsv @@ zap.wszystkie THEN 4 ELSE 1 END AS miara
                      FROM {w('akty')}.brzmienie b CROSS JOIN zap
-                    WHERE b.tsv @@ zap.q
-                    GROUP BY b.jednostka_id
-                 ),
-                 z_tytulu AS (
-                   SELECT j.id AS jednostka_id,
-                          ts_rank_cd(to_tsvector('polski', coalesce(j.tytul,'')),
-                                     zap.q) AS miara
-                     FROM {w('akty')}.jednostka j CROSS JOIN zap
-                    WHERE to_tsvector('polski', coalesce(j.tytul,'')) @@ zap.q
-                 ),
-                 razem AS (
-                   SELECT jednostka_id, max(miara) AS miara
-                     FROM (SELECT * FROM z_brzmienia
-                           UNION ALL SELECT * FROM z_tytulu) x
-                    GROUP BY jednostka_id
+                    WHERE b.tsv @@ zap.lub
+                      AND upper_inf(b.obowiazuje)
+                      AND length(b.tekst) < %(maks)s
+                      AND b.tekst !~* '^[[:space:]]*(art[.]|§)[[:space:]]*[^[:space:]]+[[:space:]]*[(](uchylony|pominięty)[)]'
                  )
                  SELECT j.id, j.nr, j.numer_kanon, j.tytul, a.eli, a.skrot,
-                        r.miara
-                   FROM razem r
-                   JOIN {w('akty')}.jednostka j ON j.id = r.jednostka_id
+                        max(k.miara)
+                          * CASE WHEN a.skrot IS NOT NULL AND a.skrot !~ '^DU[0-9]'
+                                 THEN 2 ELSE 1 END
+                          * CASE WHEN a.w_mocy THEN 1.5 ELSE 0.5 END AS miara
+                   FROM kandydaci k
+                   JOIN {w('akty')}.jednostka j ON j.id = k.jednostka_id
                    JOIN {w('akty')}.akt a ON a.id = j.akt_id
-                  ORDER BY r.miara DESC, j.id
+                  WHERE NOT j.uchylony
+                    AND a.tytul !~* 'o zmianie|zmieniając'
+                  GROUP BY j.id, j.nr, j.numer_kanon, j.tytul, a.eli, a.skrot, a.w_mocy
+                  ORDER BY miara DESC, j.id
                   LIMIT %(ile)s""",
-            {"q": zapytanie, "ile": ile},
+            {"q": zapytanie, "ile": ile, "maks": self.MAKS_ZNAKOW},
         )
         return [
             Trafienie(x["id"], f"{x['numer_kanon']} · {x['skrot']} · {x['tytul'] or ''}",
                       "pełnotekstowy", float(x["miara"]), akt_skrot=x["skrot"],
-                      eli=x["eli"], oznaczenie=x["numer_kanon"], nr=x["nr"])
+                      eli=x["eli"], oznaczenie=x["numer_kanon"], nr=x["nr"],
+                      numer_kanon=x["numer_kanon"])
             for x in wiersze
         ]
 
@@ -434,6 +481,8 @@ class TorWektorowy:
                     eli=ladunek.get("eli"),
                     oznaczenie=ladunek.get("oznaczenie"),
                     rodzaj="akt" if kolekcja == "lex_akty" else "jednostka",
+                    numer_kanon=ladunek.get("numer_kanon")
+                    or numer_z_oznaczenia(ladunek.get("oznaczenie")),
                 )
             )
         return wynik
