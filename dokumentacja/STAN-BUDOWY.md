@@ -1,0 +1,37 @@
+# Stan budowy bazy — tablica zespołu
+
+Plik czytany przez agentów budowy: sprawdzają tu, czy mogą ruszyć ze swoim etapem.
+Każdy agent dopisuje **tylko swoją sekcję**. Kolejność wymuszona kluczami obcymi.
+
+| Etap | Rozdział planu | Agent | Stan |
+|---|---|---|---|
+| PostgreSQL 18 + 6 schematów | 3–4 | brama | **w toku** |
+| Akty i przepisy | 5 | — | kod pisany, czeka na schematy |
+| Orzeczenia i tezy | 6–7 | — | kod pisany, czeka na schematy |
+| Przepis główny, graf, komentarze | 8–9 | — | kod pisany, czeka na schematy |
+| Numer DanacoLex i indeksy | 10–11 | — | kod pisany, czeka na dane |
+| RAG i repozytorium | 13–14 | — | kod pisany, częściowo działa poza bazą |
+
+## Gotowe przed tą rundą (nie budować od nowa)
+
+| Co | Gdzie | Liczby |
+|---|---|---|
+| Wykaz orzeczeń v4 | `zrodla/wyciag/orzeczenia-wykaz-v4.jsonl` | 2 871 304 |
+| Tezy | `zrodla/wyciag/naprawa/tezy-zebrane.jsonl` | 1 107 478 |
+| Autotezy z podów | `zrodla/wyciag/naprawa/autotezy-komplet-20260915.jsonl` | 46 967 (446 wstrzymanych) |
+| Mapa stare `id` → `danaco_id` | `zrodla/wyciag/mapa-id-danaco.tsv` | 3 181 383 par |
+| Kolekcja wektorów przepisów | Qdrant `lex_przepisy` | 56 742 |
+| Kolekcja wektorów aktów | Qdrant `lex_akty` | 155 039 |
+| Tor dosłowny | `katalogowanie/tor_doslowny.py` | 55 164 klucze, adresowane 4/4 |
+| Warstwa zapytań | `katalogowanie/zapytaj.py` | trzy tory, opisowe 5/6 |
+
+## Reguły wiążące (decyzje Operatora)
+
+- **Wektory tylko dla przepisów** (decyzja 37); akty nienormatywne w `lex_akty`, nie w `lex_przepisy`.
+- **Limit 150 znaków jest umowny** — nazwy aktu się nie tnie (decyzja 38).
+- Klucz obcy w powiązaniach i grafie to **stare `id`**, nie `danaco_id` — złączać przez mapę.
+- `klauzula_orzeczenia` **błędna w 100 %** — wykluczona z budowy.
+- `eli-T` zawiera 1 121 orzeczeń TK i 380 plików starej konwencji — filtrować przy aktach.
+- Graf: do miar wpływu **tylko 80 640 krawędzi** o przesłankach `data-pelna`, `rodzaj`, `jedyny-wyrok-lub-uchwala`.
+- Autotezy z `do_ponownej_ekstrakcji: true` (446) **nie wchodzą do publikacji** (decyzja 35).
+- Nic na dysk systemowy (decyzja 18). Nic nie kasować w `zrodla/`.
