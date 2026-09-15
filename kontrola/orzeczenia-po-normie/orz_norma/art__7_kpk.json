@@ -1,0 +1,465 @@
+{
+ "zapytanie": "art. 7 kpk",
+ "rozbior": {
+  "rodzaj": "przepis",
+  "adresowane": true,
+  "numer": null,
+  "akt_skrot": "KPK",
+  "eli": null,
+  "jednostka": "7",
+  "paragraf": null,
+  "ustep": null,
+  "punkt": null,
+  "sygnatura": null,
+  "uwagi": []
+ },
+ "tor": "dosłowny",
+ "pominieto": [
+  "wektorowy — trafienie adresowane zwarło obwód",
+  "pełnotekstowy — trafienie adresowane zwarło obwód"
+ ],
+ "pelnia_toru_pelnotekstowego": "pełny — brzmienia, tezy i orzeczenia w PostgreSQL",
+ "zrodlo_danych": "postgresql",
+ "limit": 10,
+ "wynikow": 1,
+ "wyniki": [
+  {
+   "id": 84040,
+   "nr": "[DanacoLex nr 0172865767]",
+   "rodzaj": "jednostka",
+   "etykieta": "Art. 7 · Kodeks postępowania karnego",
+   "akt": "KPK",
+   "eli": "DU/1997/555",
+   "oznaczenie": "7",
+   "tor": "dosłowny",
+   "miara": 1.0,
+   "wynik_rrf": null,
+   "adresowane": true,
+   "tory": [
+    "dosłowny"
+   ],
+   "rangi": {
+    "dosłowny": 1
+   },
+   "przepis": {
+    "nr": "[DanacoLex nr 0172865767]",
+    "adres": "/akty/DU/1997/555/art-7",
+    "akt": {
+     "nr": "[DanacoLex nr 0170549434]",
+     "eli": "DU/1997/555",
+     "tytul": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks postępowania karnego.",
+     "nazwa_potoczna": "Kodeks postępowania karnego",
+     "skrot": "KPK"
+    },
+    "numer_kanon": "7",
+    "tytul": null,
+    "brzmienie": "Art. 7. Organy postępowania kształtują swe przekonanie na podstawie wszystkich przeprowadzonych dowodów, ocenianych swobodnie z uwzględnieniem zasad prawidłowego rozumowania oraz wskazań wiedzy i doświadczenia życiowego.",
+    "obowiazuje": "[2016-09-16,)",
+    "brzmienia_historyczne": 1
+   },
+   "orzeczenia": [
+    {
+     "nr": "[DanacoLex nr 0000898907]",
+     "sygnatura": "IV KS 13/24",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2024-05-08",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Konieczność uzupełnienia postępowania dowodowego, podobnie jak i potrzeba dokonania ponownej, spełniającej wymogi art. 7 k.p.k., oceny dowodów jużprzeprowadzonych prawidłowo, bez względu na ich rangę i znaczenie dla wyniku postępowania, w żadnym razie nie może stanowić uzasadnienia dla uchylenia wyrokusądu pierwszej instancji."
+     ],
+     "cytowan": 7,
+     "adres": "/orzeczenia/898907"
+    },
+    {
+     "nr": "[DanacoLex nr 0000898463]",
+     "sygnatura": "II ZIZ 21/23",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2023-09-19",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Z treści art. 7 k.p.k. można wyprowadzić normę dotyczącą przedmiotu oceny oraz odnoszącą się do sposobu tej oceny. Przedmiotem oceny powinny być wszystkie\nprzeprowadzone dowody, a sposób oceny tych dowodów polega na dokonaniu jej z uwzględnieniem zasad prawidłowego rozumowania oraz wskazań wiedzy i\ndoświadczenia życiowego. Z przepisu art. 7 k.p.k.wynika więc, że warunkiem prawidłowej oceny materiału dowodowego zgromadzonego w sprawie jest wzięcie pod\nuwagę i dokonanie oceny wszystkich przeprowadzonych dowodów.\n\nli ZIZ 20/23, Dostatecznie uzasadnione podejrzenie popełnienia przestępstwa - Uchwała Sądu Najwyższego"
+     ],
+     "cytowan": 2,
+     "adres": "/orzeczenia/898463"
+    },
+    {
+     "nr": "[DanacoLex nr 0000776556]",
+     "sygnatura": "III CSK 173/13",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2014-04-24",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Legalność działań podjętych przez funkcjonariuszy celnych wymaga stwierdzenia wystąpienia szczególnych okoliczności, uzasadniających tak samą interwencję i rodzajzastosowanych środków, jak i zachowanie określonej procedury. Tylko z legalnym wdrożeniem postępowania karnego wiązać można ryzyko, jakie ponosić musządotknięte nim osoby w interesie ochrony dobra wspólnego, jakim jest bezpieczeństwo publiczne. SNO 6/14 - Wyrok Sądu Najwyższego LEX nr 1469150 - wyrok z dnia 7 kwietnia 2014 r.TEZA | aktualnaStosownie do art. 7 k.p.k. organy postępowania kształtują swe przekonanie na podstawie wszystkich przeprowadzonych dowodów, ocenianych swobodnie zuwzględnieniem zasad prawidłowego rozumowania oraz wskazań wiedzy i doświadczenia życiowego."
+     ],
+     "cytowan": 2,
+     "adres": "/orzeczenia/776556"
+    },
+    {
+     "nr": "[DanacoLex nr 0000899552]",
+     "sygnatura": "III KS 47/24",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2024-10-22",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Konieczność uzupełnienia postępowania dowodowego, względnie potrzeba dokonania ponownej, spełniającej wymogi art. 7 k.p.k., oceny dowodów już zgromadzonych,nie mieści się w ustawowych podstawach orzeczenia kasatoryjnego, w znaczeniu wynikającym z art. 437 § 2 zdanie drugie in fine k.p.k., bez względu na rangę tychdowodów i ich znaczenie dla wyniku postępowania."
+     ],
+     "cytowan": 1,
+     "adres": "/orzeczenia/899552"
+    },
+    {
+     "nr": "[DanacoLex nr 0000853087]",
+     "sygnatura": "III KK 432/14",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2015-03-18",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "1. Osobą najbliższą jest powinowaty, a za takiego uznaje się pasierba w stosunku do macochy. 2\\. Kategoryczny pogląd co do znamion strony podmiotowej przestępstwa znęcania ograniczający ją jedynie do dolus directus uznać należy co najmniej za wątpliwy. WA 1/15, Wartość dowodu z zeznań świadka - Wyrok Sądu Najwyższego LEX nr 1677814 - wyrok z dnia 10 marca 2015 r.TEZA | aktualnaOceniając dowód z zeznań świadka, który może być podstawą wyroku skazującego, poprzez prymat art. 7 k.p.k., niezbędne jest rozważenie jego osobowości orazokoliczności i warunków, w jakich czyni świadek spostrzeżenia. A do standardowych elementów oceny zeznań świadka, jakie stanowią jego inteligencja, wykształcenie,sylwetka moralna, spostrzegawczość i stosunek do stron procesowych, dochodzi konieczność oceny, w jakim stosunku do stron procesowych pozostają poszczególnetwierdzenia świadka do możliwości uzyskania korzystnej sytuacji procesowej."
+     ],
+     "cytowan": 1,
+     "adres": "/orzeczenia/853087"
+    },
+    {
+     "nr": "[DanacoLex nr 0000901118]",
+     "sygnatura": "I ZI 33/25",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2025-10-22",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "**Teza 1:**\n\nSformułowanie \"dostatecznie uzasadnione podejrzenie popełnienia przestępstwa\" jest nieostre (niedookreślone), zatem ocena, czy spełniona została opisana nim\nprzesłanka, zawsze zależy od konkretnych okoliczności sprawy. Podejrzenie popełnienia przestępstwa musi być jednak w pełni uzasadnione, nienasuwające żadnych\nistotnych wątpliwości ani zastrzeżeń, zarówno co do popełnienia czynu jak i zaistnienia wszystkich znamion konkretnego typu przestępstwa. Zatem do wydania uchwały\nzezwalającej na pociągnięcie prokuratora do odpowiedzialności karnej niezbędne są dowody, które ocenione z zachowaniem reguły z art. 7 k.p.k., uzasadniają\ndostatecznie podejrzenie popełnienia czynu wyczerpującego znamiona przestępstwa opisanego we wniosku o podjęcie uchwały o zezwoleniu na pociągnięcie\nprokuratora do odpowiedzialności karnej. Jasnym też jest, że nie każde uzasadnione podejrzenie popełnienia przestępstwa daje podstawę do uchylenia immunitetu,\nbowiem należy wykazać, że podejrzenie jest dostatecznie uzasadnione.\n\nII PZP 2/25 - Uchwała Sądu Najwyższego\nOSNP 2026/2/11 - uchwała z dnia 21 października 2025 r.\n\n**Teza 2:**\n\nRoszczenie prokuratora będącego żołnierzem zawodowym pełniącym służbę wojskową w powszechnej jednostce organizacyjnej prokuratury przeciwko tej powszechnej\njednostce organizacyjnej prokuratury o zapłatę wynagrodzenia stanowiącego różnicę pomiędzy wynagrodzeniem obliczonym na podstawie art. 123 § 1 ustawy z dnia 28\nstycznia 2016 r. - Prawo o prokuraturze a wynagrodzeniem faktycznie wypłaconym prokuratorowi na podstawie ustaw okołobudżetowych, to jest art. 14 ust. 1 ustawy z\ndnia 19 listopada 2020 r. o szczególnych rozwiązaniach służących realizacji ustawy budżetowej na rok 2021 i art. 10 ust. 1 ustawy z dnia 17 grudnia 2021 r. o\nszczególnych rozwiązaniach służących realizacji ustawy budżetowej na rok 2022 podlega rozpoznaniu w postępowaniu właściwym dla spraw pracowniczych.\n\nli ZZP 1/24 - Uchwała Sądu Najwyższego\nOSNK 2025/11-12/80 - uchwała z dnia 15 października 2025 r.\n\n**Teza 3:**\n\nImmunitet formalny przysługuje sędziemu i sędziemu w stanie spoczynku oraz prokuratorowi i prokuratorowi w stanie spoczynku wyłącznie w okresie pozostawania\nprzez nich w określonym w odpowiedniej ustawie stosunku służbowym.\n\nNadano powyższej uchwale moc zasady prawnej.\n\n6h\n\n6h\n\nII CZP 47/24 - Uchwała Sądu Najwyższego\nOSNC 2026/4/32 - uchwała z dnia 8 października 2025 r.\n\n**Teza 4:**\n\nW przypadku, gdy strona złożyła wniosek o sporządzenie uzasadnienia postanowienia o odmowie zwolnienia od kosztów sądowych wydanego przez sąd drugiej\ninstancji i nie wniosła zażalenia na to postanowienie, wskazany w art. 112 ust. 3 ustawy z dnia 28 lipca 2005 r. o kosztach sądowych w sprawach cywilnych (tekst jedn.:\nDz. U. z 2023 r. poz. 1144 z późn. zm.) tygodniowy termin do opłacenia pisma biegnie od dnia uprawomocnienia się tego postanowienia.\n\nII CZP 20/25 - Uchwała Sądu Najwyższego"
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/901118"
+    },
+    {
+     "nr": "[DanacoLex nr 0000899003]",
+     "sygnatura": "V KK 133/24",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2024-05-24",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Chociaż Sąd Najwyższy nie jest właściwym podmiotem do czynienia ustaleń faktycznych, to władny jest ocenić prawidłowość zastosowania wskazań dotyczącychsposobu dokonywania swobodnej oceny dowodów, a wynikających z art. 7 k.p.k. Nie jest bowiem celem postępowania kasacyjnego wskazywanie czy dowodyprzemawiają za winą osoby oskarżonej, czy też nie, a jedynie wskazanie ewentualnego rażącego naruszenia prawa i jego wpływu na treść wyroku."
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/899003"
+    },
+    {
+     "nr": "[DanacoLex nr 0000851266]",
+     "sygnatura": "III KK 432/14",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2015-03-10",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Oceniając dowód z zeznań świadka, który może być podstawą wyroku skazującego, poprzez prymat art. 7 k.p.k., niezbędne jest rozważenie jego osobowości orazokoliczności i warunków, w jakich czyni świadek spostrzeżenia. A do standardowych elementów oceny zeznań świadka, jakie stanowią jego inteligencja, wykształcenie,sylwetka moralna, spostrzegawczość i stosunek do stron procesowych, dochodzi konieczność oceny, w jakim stosunku do stron procesowych pozostają poszczególnetwierdzenia świadka do możliwości uzyskania korzystnej sytuacji procesowej."
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/851266"
+    },
+    {
+     "nr": "[DanacoLex nr 0000772244]",
+     "sygnatura": "III CSK 173/13",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2014-04-07",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Stosownie do art. 7 k.p.k. organy postępowania kształtują swe przekonanie na podstawie wszystkich przeprowadzonych dowodów, ocenianych swobodnie zuwzględnieniem zasad prawidłowego rozumowania oraz wskazań wiedzy i doświadczenia życiowego."
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/772244"
+    },
+    {
+     "nr": "[DanacoLex nr 0000412115]",
+     "sygnatura": "III KK 65/08",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2008-09-26",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Sąd Okręgowy rozpatrujący sprawę w postępowaniu odwoławczym naruszając dyspozycję art. 167 nie uwzględnił wniosku dowodowego oskarżonego oprzeprowadzenie dowodu z opinii biegłego pismoznawcy na okoliczność tego, czy podpis na zaświadczeniu o zatrudnieniu mogła nakreślić inna osoba, ale też ograniczyłsię w uzasadnieniu do sformułowania szeregu pochwał pod adresem uzasadnienia orzeczenia sądu meriti, nie odnosząc się w sposób należyty do zarzutówsformułowanych w osobistej apelacji oskarżonego. Praktycznie każdy argument podnoszony w sprawie przez oskarżonego, który miał świadczyć na jego korzyść zostałoceniony przez sądy obu instancji odmiennie - z naruszeniem zasady swobodnej oceny dowodów art. 7 k.p.k., a stanowisko takie nie zostało w sposób odpowiedniumotywowane."
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/412115"
+    },
+    {
+     "nr": "[DanacoLex nr 0000899766]",
+     "sygnatura": "II AKa 43/24",
+     "sad": null,
+     "organ": "SA",
+     "data": "2024-11-28",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Przekonanie sądu o wiarygodności jednych i niewiarygodności innych dowodów pozostaje pod ochroną art. 7 k.p.k. wtedy, gdy jest poprzedzone ujawnieniem narozprawie głównej całokształtu istotnych okoliczności sprawy w sposób podyktowany obowiązkiem dociekania prawdy i stanowi wyraz rozważenia, zgodnie z regułamipoprawnego rozumowania, doświadczeniem życiowym i wskazaniami wiedzy, wszystkich ważkich okoliczności przemawiających na korzyść i niekorzyść oskarżonego."
+     ],
+     "cytowan": 4,
+     "adres": "/orzeczenia/899766"
+    },
+    {
+     "nr": "[DanacoLex nr 0000899458]",
+     "sygnatura": "II AKa 190/24",
+     "sad": null,
+     "organ": "SA",
+     "data": "2024-10-03",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Nie można uznać, że poprzez zarzut obrazy przepisów postępowania karnego można kwestionować ustalenia faktyczne. Zarzut obrazy art. 7 k.p.k. służby bowiemjedynie do podważenia dokonanej przez sąd oceny określonego dowodu a nie do kwestionowania ustaleń faktycznych."
+     ],
+     "cytowan": 4,
+     "adres": "/orzeczenia/899458"
+    },
+    {
+     "nr": "[DanacoLex nr 0000900814]",
+     "sygnatura": "II AKa 19/25",
+     "sad": null,
+     "organ": "SA",
+     "data": "2025-06-26",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Zarzut naruszenia art. 7 k.p.k. wymaga wykazania wad w ocenie konkretnych dowodów."
+     ],
+     "cytowan": 2,
+     "adres": "/orzeczenia/900814"
+    },
+    {
+     "nr": "[DanacoLex nr 0000899203]",
+     "sygnatura": "II AKa 197/24",
+     "sad": null,
+     "organ": "SA",
+     "data": "2024-07-11",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Przekonanie Sądu o wiarygodności jednych dowodów i niewiarygodności innych pozostaje pod ochroną art. 7 k.p.k. wtedy, gdy jest poprzedzone ujawnieniem w tokurozprawy głównej całokształtu okoliczności sprawy i to w sposób podyktowany obowiązkiem dochodzenia prawdy, stanowi wyraz rozważenia wszystkich tychokoliczności przemawiających zarówno na korzyść, jak i na niekorzyść oskarżonego, jest wyczerpujące i logiczne - z uwzględnieniem wskazań wiedzy i doświadczeniażyciowego - uargumentowane w uzasadnieniu wyroku."
+     ],
+     "cytowan": 2,
+     "adres": "/orzeczenia/899203"
+    },
+    {
+     "nr": "[DanacoLex nr 0000899024]",
+     "sygnatura": "II AKa 307/23",
+     "sad": null,
+     "organ": "SA",
+     "data": "2024-05-29",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Przekonanie sądu o wiarygodności jednych dowodów i niewiarygodności innych pozostaje pod ochroną przepisu art. 7 k.p.k., jeżeli tylko:\n\n1\\) jest poprzedzone ujawnieniem w toku rozprawy głównej całokształtu okoliczności sprawy;\n\n2\\) stanowi wyraz rozważenia wszystkich okoliczności przemawiających zarówno na korzyść jak i na niekorzyść oskarżonego;\n\n3\\) jest zgodne ze wskazaniami wiedzy i doświadczenia życiowego, a nadto motywy orzeczenia zostały logicznie przedstawione w uzasadnieniu wyroku."
+     ],
+     "cytowan": 2,
+     "adres": "/orzeczenia/899024"
+    },
+    {
+     "nr": "[DanacoLex nr 0000898876]",
+     "sygnatura": "II AKa 32/24",
+     "sad": null,
+     "organ": "SA",
+     "data": "2024-05-06",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Zarzut obrazy przepisu art. 7 k.p.k. może być skuteczny tylko wtedy, gdy jego autor wskaże na czym konkretnie polegało przekroczenie granic swobodnej ocenydowodów, tj. wykaże, że ocena pewnych dowodów kłóciła się z zasadami doświadczenia życiowego lub została dokonana wbrew wskazaniom wiedzy względnie byłasprzeczna z regułami logicznego rozumowania bądź wykaże, że poczynione przez sąd meriti ustalenia wykazują błędy natury faktycznej lub błędy logiczne."
+     ],
+     "cytowan": 2,
+     "adres": "/orzeczenia/898876"
+    },
+    {
+     "nr": "[DanacoLex nr 0000898532]",
+     "sygnatura": "VIII AKa 237/23",
+     "sad": null,
+     "organ": "SA",
+     "data": "2024-01-18",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Ustanowiony w art. 7 k.p.k. obowiązek dokonywania oceny wiarygodności materiału dowodowego w oparciu o wszechstronną, zgodną z zasadami logicznegorozumowania, wskazaniami wiedzy i doświadczenia życiowego analizę dotyczy nie tylko sądu orzekającego. Także skarżący, który zmierza do podważenia zasadnościrozstrzygnięcia poprzez zakwestionowanie oceny dowodów stanowiących jego podstawę, nie może ograniczyć się do prostego zanegowania jej i arbitralnegostwierdzenia, że walorem wiarygodności winny być obdarzone wyłącznie dowody korzystne dla oskarżonej. Obowiązkiem skarżącego jest wykazanie, jakich konkretnychuchybień dopuścił się sąd meriti w kontekście zasad wiedzy - w szczególności logicznego rozumowania - oraz doświadczenia życiowego, oceniając zebrany materiałdowodowy. Za oczywiście niewystarczające należy tu także uznać samo przeciwstawienie dowodom, na których oparł się sąd orzekający, występujących w sprawiedowodów przeciwnych, jeśli przy tym nie zostanie wykazane, że to właśnie owe dowody przeciwne, ocenione w świetle zasad logiki i doświadczenia życiowego, winnyuzyskać walor wiarygodności, zaś dowody stanowiące podstawę ustaleń sądu, w świetle tych samych zasad, są tego waloru pozbawione."
+     ],
+     "cytowan": 2,
+     "adres": "/orzeczenia/898532"
+    },
+    {
+     "nr": "[DanacoLex nr 0000900881]",
+     "sygnatura": "II AKa 22/25",
+     "sad": null,
+     "organ": "SA",
+     "data": "2025-07-17",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Przekonanie sądu o wiarygodności jednych i niewiarygodności innych dowodów pozostaje pod ochroną art. 7 k.p.k. wtedy, gdy jest poprzedzone ujawnieniem narozprawie głównej całokształtu istotnych okoliczności sprawy w sposób podyktowany obowiązkiem dociekania prawdy i stanowi wyraz rozważenia, zgodnie z regułamipoprawnego rozumowania, doświadczeniem życiowym i wskazaniami wiedzy, wszystkich ważkich okoliczności przemawiających na korzyść i niekorzyść oskarżonego."
+     ],
+     "cytowan": 1,
+     "adres": "/orzeczenia/900881"
+    },
+    {
+     "nr": "[DanacoLex nr 0000900546]",
+     "sygnatura": "II AKa 37/25",
+     "sad": null,
+     "organ": "SA",
+     "data": "2025-04-16",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Zarzut naruszenia art. 7 k.p.k. nie może ograniczać się do wskazania wadliwości sędziowskiego przekonania o wiarygodności jednych, a niewiarygodności innych źródełczy środków dowodowych. Powinien wykazać konkretne błędy w samym sposobie dochodzenia do określonych ocen, przemawiające w zasadniczy sposób przeciwkodokonanemu rozstrzygnięciu, jak np. pominięcie istotnych środków dowodowych, niedostrzeżenie ważnych rozbieżności, uchylenie się od oceny wewnętrznych czywzajemnych sprzeczności."
+     ],
+     "cytowan": 1,
+     "adres": "/orzeczenia/900546"
+    },
+    {
+     "nr": "[DanacoLex nr 0000899193]",
+     "sygnatura": "VIII AKa 38/23",
+     "sad": null,
+     "organ": "SA",
+     "data": "2024-07-10",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Ustalenia faktyczne nie zawsze muszą bezpośrednio wynikać z konkretnych dowodów. Mogą one także wypływać z nieodpartej logiki sytuacji stwierdzonej konkretnymidowodami, jeżeli owa sytuacja jest tego rodzaju, że stanowi oczywistą przesłankę, na której podstawie doświadczenie życiowe nasuwa jednoznaczny wniosek, iż daneokoliczności faktyczne wystąpiły. Dedukcyjne wnioskowanie, a więc dochodzenie od prawdziwych przesłanek do prawdziwych wniosków, jako logicznie niezawodne,odpowiada zasadom prawidłowego rozumowania i tym samym mieści się w granicach swobodnej oceny dowodów określonych w art. 7 k.p.k."
+     ],
+     "cytowan": 1,
+     "adres": "/orzeczenia/899193"
+    }
+   ],
+   "orzeczen_razem": 1359,
+   "orzeczen_nastepna_strona": "[DanacoLex nr 0000899193]",
+   "linie": [
+    {
+     "nr": "[DanacoLex nr 0174354816]",
+     "rodzaj": "budowana",
+     "tytul": "art. 7 KPK — linia wokół III KK 222/22 (SN, 2022-07-12)",
+     "orzeczen": 71,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 70,
+     "wiazan_mocnych": 61,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0002640831]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174365496]",
+     "rodzaj": "budowana",
+     "tytul": "art. 7 KPK — linia wokół II KK 468/21 (SN, 2022-11-30)",
+     "orzeczen": 53,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 52,
+     "wiazan_mocnych": 38,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0002780027]"
+    },
+    {
+     "nr": "[DanacoLex nr 0173969700]",
+     "rodzaj": "budowana",
+     "tytul": "art. 7 KPK — linia wokół II KK 247/18 (SN, 2019-04-17)",
+     "orzeczen": 39,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 38,
+     "wiazan_mocnych": 31,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0001273028]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174366448]",
+     "rodzaj": "budowana",
+     "tytul": "art. 7 KPK — linia wokół II KK 56/23 (SN, 2023-04-26)",
+     "orzeczen": 20,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 19,
+     "wiazan_mocnych": 19,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0002791086]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174243178]",
+     "rodzaj": "budowana",
+     "tytul": "art. 7 KPK — linia wokół III KK 286/17 (SN, 2018-02-27)",
+     "orzeczen": 22,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 21,
+     "wiazan_mocnych": 11,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0001252441]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174352395]",
+     "rodzaj": "budowana",
+     "tytul": "art. 7 KPK — linia wokół III KK 155/23 (SN, 2023-09-13)",
+     "orzeczen": 11,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 10,
+     "wiazan_mocnych": 10,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0002615756]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174368331]",
+     "rodzaj": "budowana",
+     "tytul": "art. 7 KPK — linia wokół II KK 287/23 (SN, 2023-12-21)",
+     "orzeczen": 10,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 9,
+     "wiazan_mocnych": 9,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0002815301]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174204586]",
+     "rodzaj": "budowana",
+     "tytul": "art. 7 KPK — linia wokół II KK 29/05 (SN, 2006-01-12)",
+     "orzeczen": 88,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 87,
+     "wiazan_mocnych": 8,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0000917834]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174210688]",
+     "rodzaj": "budowana",
+     "tytul": "art. 7 KPK — linia wokół V KK 281/10 (SN, 2011-02-10)",
+     "orzeczen": 19,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 18,
+     "wiazan_mocnych": 7,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0000938581]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174087380]",
+     "rodzaj": "budowana",
+     "tytul": "art. 7 KPK — linia wokół I KK 51/21 (SN, 2022-02-08)",
+     "orzeczen": 7,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 6,
+     "wiazan_mocnych": 6,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0002768936]"
+    }
+   ],
+   "linii_razem": 257,
+   "komentarze": [
+    {
+     "nr": "[DanacoLex nr 0173826692]",
+     "publikacja": "Kodeks postępowania karnego. Tom I. Komentarz aktualizowany",
+     "autor": "Świecki D. (red.)",
+     "stan_prawny": "2026-01-31",
+     "tresc": "Teza 1\n\nUstanowiona w komentowanym artykule zasada swobodnej oceny dowodów obejmuje wszystkie organy\npostępowania karnego, co znacznie rozszerza zakres jej obowiązywania w stosunku do art. 4 k.p.k. 1969\n(Hofmański, Sadzik, Zgryzek,\nKodeks, t.\n1, 2011, s.\n92). Tym\nsamym organy\npostępowania\nprzygotowawczego nie tylko powinny kierować się wskazaną dyrektywą, lecz także ich rozstrzygnięcia\npowinny pozostawać pod ochroną, jaką daje ta zasada, co zresztą co do wyroków wprost wyraża Sąd\nNajwyższy. Jednocześnie brak zawężenia kręgu organów do sądu pierwszej instancji narzuca konieczność\nprzyjęcia generalnej tezy, że zasada ta działa zawsze wtedy, kiedy przez organy procesowe dokonywane są\nustalenia faktyczne. Stanowi ona również kryterium oceny działań sądu drugiej instancji wówczas, kiedy\nsąd ten dokonuje oceny przeprowadzonych w sprawie dowodów, a w szczególności kiedy prowadzi\nsamodzielnie postępowanie dowodowe (wyrok SN z 15.05.2012 r., IV KK 398/11, Prok. i Pr.-wkł. 2012/9,\npoz. 7). Nabiera to szczególnego znaczenia w zakresie sądowego postępowania odwoławczego, w którym\ndokonano znaczącej zmiany zakresu prowadzonego postępowania dowodowego, rozszerzając go, także\nprzez ograniczenie możliwości wydawania rozstrzygnięć o charakterze kasatoryjnym.\n\nTeza 2\n\nZ treści komentowanego przepisu można wyprowadzić dwie normy: pierwszą – dotyczącą przedmiotu\noceny, i drugą – odnoszącą się do sposobu tej oceny. Przedmiotem oceny powinny być bowiem wszystkie\nprzeprowadzone dowody (art. 7 in principio). Natomiast sposób oceny tych dowodów polega na dokonaniu\njej z uwzględnieniem zasad prawidłowego rozumowania oraz wskazań wiedzy i doświadczenia życiowego\n(art. 7 in fine). Z komentowanego przepisu wynika więc, że warunkiem prawidłowej oceny materiału\ndowodowego zgromadzonego w sprawie jest wzięcie pod uwagę i dokonanie oceny wszystkich\nprzeprowadzonych dowodów. Użyte tu określenie „wszystkie dowody” odnosi się tylko do dowodów\nistotnych w sprawie (art. 366 § 1). Dowodów nieistotnych nie przeprowadza się, gdyż wniosek dowodowy\nco do okoliczności niemającej znaczenia dla rozstrzygnięcia podlega oddaleniu (art. 170 § 1 pkt 2). Gdyby\njednak przeprowadzono także dowody, które są bez znaczenia w sprawie, to nie podlegają one w ogóle\nocenie. Taki dowód organ procesowy powinien pominąć.\n\nTeza 3\n\nNatomiast gdyby przy ocenie dowodów sąd pominął jakiś dowód istotny w sprawie, to ocena materiału\ndowodowego jest niepełna, a tym samym może być nieprawidłowa. Jednakże aby dowód mógł zostać\noceniony, najpierw musi zostać prawidłowo przeprowadzony. Dlatego też pierwsza norma wynikająca z\nart. 7 jest ściśle związana z art. 92 i 410. Przepisy te odnoszą się również do podstawy dowodowej, ale\ndotyczącej wydanego orzeczenia, a nie – jak w art. 7 – dokonywanej oceny. Sposób, w jaki sąd powinien\nprzeprowadzić dowody lub czuwać nad ich prowadzeniem przez strony, aby mogły stanowić podstawę\ndowodową orzeczenia, zależy od forum orzekania i rodzaju dowodu.\n\nTeza 4\n\nW wypadku orzekania na posiedzeniu podstawą orzeczenia powinien być całokształt okoliczności\nujawnionych w postępowaniu, mających znaczenie dla rozstrzygnięcia (art. 92). Przepis ten nie wymaga\njednak ujawnienia dowodów na posiedzeniu, co oznacza, że podstawę dowodową orzeczenia stanowią\ndowody zgromadzone w aktach sprawy. Natomiast gdy sąd orzeka na rozprawie głównej, podstawą wyroku\npowinien być całokształt okoliczności ujawnionych na rozprawie (art. 410).\nPodkreślić należy, że zmieniony zakres prowadzonego postępowania\ndowodowego przed sądem\nodwoławczym wywołuje konieczność odniesienia się do możliwości skutecznego podniesienia naruszenia\ntreści komentowanej normy prawnej jako zarzutu kasacyjnego. Abstrahując tu od innych warunków\ndotyczących skuteczności zarzutu kasacyjnego, należy podzielić stanowisko, że w sytuacji niedokonywania\nna nowo ustaleń faktycznych i nieoceniania na nowo materiału dowodowego brak jest podstaw skutecznego\nwystąpienia z takim zarzutem kasacyjnym (postanowienie SN z 28.06.2017 r., II KK 187/17).\n\nUwzględnienie wszystkich przeprowadzonych dowodów\n\nTeza 5\n\nZasada\nswobodnej\noceny\ndowodów\nnakazuje\nw\npierwszej\nkolejności\nuwzględniać\nwszystkie\nprzeprowadzone dowody (dopuszczalne w świetle reguł dowodowych) i przy ich ocenie kierować się\nprzede wszystkim zasadami logicznego myślenia oraz dodatkowo podkreśla konieczność przestrzegania\nwskazań wiedzy i doświadczenia życiowego. Już sama regulacja dotycząca omawianej zasady zawarta w\nkomentowanym artykule ewidentnie wskazuje na jej niebagatelne znaczenie dla realizacji innych zasad.\nWprowadzony wymóg oparcia orzeczenia na wszelkich wytworzonych w sprawie dowodach powoduje\nkonieczność uwzględniania i oceniania dowodów przemawiających zarówno na korzyść, jak i na\nniekorzyść oskarżonego, co jest gwarancją realizacji zasady obiektywizmu (szerzej na temat stosunku do\ninnych zasad zob. Stefański, Zabłocki, Kodeks, t. 1, 2003, s. 225).\n\nTeza 6\n\nUregulowanie zasady swobodnej oceny dowodów oznacza wprost odejście od legalnej teorii dowodowej i\nnie pozwala na wartościowanie aprioryczne dowodów i przyjmowanie z góry określonej ich wartości.\nKażde odmienne założenie będzie sprzeczne z zasadą swobodnej oceny dowodów. Jednocześnie brak\njednoznacznego wartościowania dowodów nie oznacza braku kontroli nad orzeczeniem. Wskazane kryteria\n(logika, wiedza, doświadczenie) stanowią bowiem zobiektywizowane kryteria oceny przestrzegania zasady\nswobodnej oceny dowodów, z tym zastrzeżeniem, że realność ich badania występuje jedynie wtedy, kiedy\norzeczenie ma uzasadnienie. Ugruntowany jeszcze w czasie obowiązywania poprzedniej regulacji\nkarnoprocesowej pogląd (por. wyrok SN z 5.09.1974 r., II KR 114/74, OSNKW 1975/2, poz. 28), że\nustalenia faktyczne wyroku tylko wtedy nie wykraczają poza ramy swobodnej oceny dowodów, gdy zostały\npoczynione na podstawie wszechstronnej analizy przeprowadzonych dowodów, których ocena nie\nwykazuje błędów natury faktycznej czy logicznej, jest zgodna ze wskazaniami wiedzy i doświadczenia\nżyciowego oraz prowadzi do sędziowskiego przekonania, którego odzwierciedleniem jest uzasadnienie\norzeczenia, jest w dalszym ciągu aktualny. Nowsze orzecznictwo oprócz powtarzania wskazanej tezy\nkoncentruje się na elementach, które decydują o zachowaniu zasady swobodnej oceny dowodów. Są nimi:\n1) ujawnienie w toku rozprawy głównej całokształtu okoliczności sprawy (art. 410) zgodnie z regułami\nwskazanymi w art. 2 § 2;\n2) rozważenie wszystkich okoliczności, przemawiających zarówno na korzyść, jak i na niekorzyść\noskarżonego (art. 4);\n3)\nargumentacja wyczerpująca i logiczna, z jednoczesnym uwzględnieniem wskazań wiedzy i\ndoświadczenia życiowego, zawarta w uzasadnieniu orzeczenia (art. 424 § 1 pkt 1).\nZ uwagi na fakt, że ustawodawca przyjął zasadę swobodnej oceny dowodów, a nie oceny dowolnej, musiał\n\nwprowadzić instrument kontrolny, którym jest uzasadnienie. To właśnie ta część orzeczenia pozwala\ndokonać oceny, czy ustalenia i wyciągnięte przez organy wnioski są zgodne z zasadami wskazanymi w\nkomentowanym przepisie, a zatem czy spełnione są wymienione przesłanki.\nZakaz wartościowania dowodów\n\nTeza 7\n\nZakaz wartościowania dowodów działa nie tylko na płaszczyźnie różnych źródeł dowodowych, lecz także\nw zakresie dowodów uzyskanych z tego samego źródła. W tym znaczeniu oznacza on zakaz apriorycznego\nprzyjmowania, że wyjaśnienia lub zeznania złożone w postępowaniu przygotowawczym czy postępowaniu\nsądowym mają większą wartość. Ocena ich wiarygodności ma być dokonywana w świetle reguł\nwskazanych w art. 7. Takie stanowisko przyjął zresztą Sąd Najwyższy w wyroku z 22.06.2006 r., WA\n20/06, OSNKW 2006/11, poz. 103. Zostało ono zaakceptowane przez orzecznictwo sądów powszechnych\n(np. wyrok SA w Łodzi z 27.09.2012 r., II AKa 211/12). Szczególnie istotne znaczenie\nporuszona kwestia ma w świetle zasady bezpośredniości rozumianej jako konieczność bezpośredniego\nprzesłuchania osobowego źródła dowodowego. Przyjmuje się bowiem słusznie, że ocena dowodu w\npłaszczyźnie jego wiarygodności powinna być prowadzona zarówno przez pryzmat treści tych zeznań\n(wyjaśnień), jak i samego podmiotu je składającego. Jednak ocena samego źródła dowodowego nie może\nstanowić podstawy ustalania wiarygodności dowodu (por. Stefański, Zabłocki, Kodeks, t. 1, 2003, s. 233).\n\nTeza 8\n\nZakaz wartościowania dowodów dotyczy również konieczności przyjęcia braku prymatu dowodów obrony\nnad dowodami oskarżenia. Nie można zasadnie wywodzić tezy, że dowody obrony mają jakąkolwiek\nwiększą wartość dowodową niż dowody oskarżenia. Obie grupy dowodów muszą być oceniane z punktu\nwidzenia całokształtu materiału dowodowego (wyrok SN z 3.03.1997 r., II KKN 159/96, Prok. i Pr.-wkł.\n1998/2, poz. 7).\n\nTeza 9\n\nBrak jest podstaw wartościowania mocy dowodowej różnych źródeł dowodowych. Ustawa nie przewiduje\nprymatu jednych dowodów nad drugimi niezależnie od ich wytwórcy. Tym samym dowód w postaci opinii\nbiegłego ma takie samo znaczenie jak dowód z przesłuchania świadka czy z dokumentu. Każdy z tych\ndowodów podlega bowiem ocenie w świetle zasad wymienionych w komentowanym przepisie (wyrok SN\nz 9.04.1973 r., Rw 316/73, OSNKW 1973/9, poz. 116). Dodatkowo należy podkreślić, że dowód z opinii\nbiegłego oprócz wskazanych reguł podlega ponadto ocenie w świetle przepisów szczególnych pod\nwzględem jego zupełności, logiczności i niesprzeczności (art. 201) oraz dodatkowo cech wydającego go\n\nbiegłego w zakresie posiadanej wiedzy, podstaw teoretycznych opinii czy też jej kategoryczności (por. J.\nGrajewski [w:] Grajewski, Paprzycki, Steinborn, Kodeks, t. 1, 2015, komentarz do art. 6, 7 i 8).\n\nTeza 10\n\nZasada swobodnej oceny dowodów oddziałuje również w pełnym zakresie w sytuacji ponownego\nrozpoznawania sprawy w wyniku uchylenia wyroku instancji. W tym znaczeniu należy wskazać, że sąd\nodwoławczy nie może wypowiadać zaleceń co do sposobu oceny dowodów. W sytuacji gdyby jednak sąd\nodwoławczy takie „zalecenia” wskazał, są one całkowicie niewiążące dla sądu ponownie rozpoznającego\nsprawę. Sąd pierwszej instancji obowiązany jest bowiem dokonywać oceny dowodów wedle własnego\nprzekonania, będąc związany zasadami wskazanymi w art. 7 (wyrok SA w Katowicach z 6.12.2006 r., II\nAKa 213/06, KZS 2007/5, poz. 73). Nie oznacza to automatycznie zakazu dokonania takich ocen w\nuzasadnieniu wyroku sądu odwoławczego, ale nakazuje jedynie pełne przestrzeganie zasady swobodnej\noceny dowodów.\n\nTeza 11\n\nZasada swobodnej oceny dowodów pozwala na postawienie tezy, że ważna jest nie liczba czy rodzaj\nuzyskanych dowodów, ale ich wartość w świetle całokształtu materiału dowodowego. Oznacza to, że w\nsytuacji wielości dowodów, gdy tylko jeden z nich obciąża oskarżonego, możliwe jest wydanie orzeczenia\nuznającego jego winę jedynie wówczas, gdy dowód ten nie jest sprzeczny z innymi dowodami, którym sąd\nnadał walor wiarygodności (Hofmański, Sadzik, Zgryzek, Kodeks, t. 1, 2011, s. 99–102). Podstawowym\nzatem problemem stojącym przed organami procesowymi jest ustalenie (najczęściej chodzi tu o osobowe\nźródła dowodowe), czy zeznania świadka są wiarygodne, tzn. czy są spójne, logiczne, oraz jakimi\nmotywami kierował się ten podmiot, składając określonej treści zeznania. Nie oznacza to konieczności\nwymagania\npodania\nod\nświadka\nwszelkich\nokoliczności\nzdarzenia,\ngdyż\nz\npunktu\nwidzenia\npsychologicznego jest to niemożliwe. Nie można uznać za prawidłowe a priori niedawania wiary\nzeznaniom pokrzywdzonego – osoby obcej i niepozostającej w konflikcie z oskarżonym, którego\nrozpoznaje, w razie istnienia zeznań świadków osób najbliższych dla oskarżonego wskazujących, iż nie\nmógł on popełnić czynu zabronionego. W szczególności dokonując oceny tych drugich zeznań, należy\nwziąć pod uwagę odstęp czasowy od zdarzenia, czas ujawnienia takiego świadka oraz szczegółowość\npodawanych przez niego relacji.\n\nTeza 12\n\nBrak jest podstaw dokonywania odmiennego wartościowania wyjaśnień podejrzanego pomawiającego inne\nosoby i uznawania ich a priori za niewiarygodne. Kryteria oceny dowodów są jednakowe dla każdego\n\ndowodu i ich wyznacznikiem jest komentowany przepis. Dowód taki powinien być badany na takich\nsamych zasadach jak każdy inny dowód. Nie do przyjęcia jest teza, że powinien on być szczególnie\nwnikliwie badany (wyrok SN z 6.02.1970 r., IV KR 249/69, OSNKW 1970/4–5, poz. 46), oznaczałoby to\nbowiem, że wobec innych dowodów taka wnikliwość nie jest już zalecana. Przez jasne reguły zasady\nswobodnej oceny dowodów narzucane są jednakowe kryteria oceny dowodów i brak tu konieczności\nstosowania dodatkowych elementów. Każdy bowiem dowód musi być rozpatrywany na tle innych\ndowodów, możliwości czy też niemożliwości wystąpienia określonych faktów czy zjawisk, kompletności i\nlogiczności (szerzej na temat krytyki orzecznictwa Sądu Najwyższego zob. J. Gurgul, Wartość..., s. 31–37).\n\nTeza 13\n\nZakaz wartościowania\ndowodów\nnie\noznacza zakazu\noceny\nświadka\npod względem\nzdolności\nzapamiętywania i odtwarzania faktów. Nie oznacza on również konieczności odrzucenia z góry jako\nniewiarygodnych zeznań osoby, która korzysta z leczenia psychiatrycznego (Grzegorczyk, Kodeks, t. 1,\n2014, s. 79). Zeznania każdego świadka mogą stanowić pełnoprawny dowód w postępowaniu karnym, przy\nczym powinny być ocenianie z wykorzystaniem instytucji procesowych, np. w postaci opinii biegłego co\ndo zdolności spostrzegania, zapamiętywania i odtwarzania określonych zdarzeń. Należy podkreślić, iż rolą\nbiegłego jest wówczas nie wskazywanie, czy zeznania są wiarygodne, ale jedynie określenie przebiegu\nprocesów pamięciowych. Ostateczna ocena zeznań takiego świadka jest bowiem prowadzona przez organ\nprocesowy w świetle całokształtu materiału dowodowego. Należy uznać za słuszny pogląd Sądu\nNajwyższego, że brak jest powodu do przyjęcia, iż dany dowód jest niewiarygodny ze względu na leczenie\npsychiatryczne świadka, wówczas gdy opinia biegłych z zakresu psychiatrii i psychologii nie stwierdza\nistnienia podstaw do kwestionowania tych zeznań (wyrok SN z 11.01.1980 r., III KR 358/79, OSNKW\n1980/7, poz. 64). Teza ta jest jednak niepełna, gdyż pomija jeden istotny fakt – że opinia ta także podlega\nocenie w świetle całokształtu materiału dowodowego sprawy i pomimo że istnieją (zgodnie z tą opinią)\npodstawy kwestionowania wiarygodności, w świetle innych dowodów zeznania takiego świadka mogą\nzostać uznane za wiarygodne, co powoduje konieczność podkreślenia zakazu dokonywania oceny\nwiarygodności dowodów przez biegłych w zastępstwie sądu.\n\nTeza 14\n\nKomentowana\nzasada\nswobodnej\noceny\ndowodów\nma\nrównież\nzastosowanie\nw\npostępowaniu\nodwoławczym, gdyż zgodnie z art. 437 § 2 i art. 452 § 2 sąd odwoławczy może orzec odmiennie co do\nistoty sprawy zarówno na podstawie dowodów zebranych w pierwszej instancji, jak i przeprowadzonych w\npostępowaniu odwoławczym. W takim przypadku sąd odwoławczy ma uprawnienie do merytorycznego\norzekania. Wynika ono m.in. z zasady swobodnej, ale kontrolowanej oceny dowodów, która stanowi\npodstawę korygowania w postępowaniu odwoławczym błędów w ocenie dowodów (por. D. Świecki,\n\nBezpośredniość..., s. 271)."
+    }
+   ],
+   "kolejka": {
+    "orzeczen_bez_przepisu_glownego_w_akcie": 0,
+    "zrodlo_licznika": "wspolne.kolejka_reczna, etap przepis-glowny"
+   },
+   "zrodlo_danych": "postgresql"
+  }
+ ],
+ "czas_ms": {
+  "razem": 2.34,
+  "rozbior": 0.02,
+  "tor_doslowny": 0.3,
+  "rrf": 0.01,
+  "zlozenie": 2.01
+ },
+ "prog_ms": 10.0,
+ "czas_szukania_ms": 0.33,
+ "prog_dotrzymany": true,
+ "prog_zlozenia_ms": 20.0,
+ "prog_zlozenia_dotrzymany": true
+}

@@ -1,0 +1,154 @@
+{
+ "wierszy": 17413384,
+ "pliki": 88,
+ "orzeczen_distinct": 2568638,
+ "z_paragrafem": 7862251,
+ "bez_aktu": 69667,
+ "zrodlo": {
+  "teza-yaml": 3616,
+  "przypisanie": 78689,
+  "tekst": 15180582,
+  "eureka-przepisy": 515792,
+  "przypisanie-sekcja": 334188,
+  "portalms-xlexlink": 1300517
+ },
+ "zrodlo_pewnosc": {
+  "tekst|0.8": 15169965,
+  "portalms-xlexlink|0.95": 1300517,
+  "eureka-przepisy|None": 515792,
+  "przypisanie-sekcja|1.0": 334188,
+  "przypisanie|1.0": 78689,
+  "tekst|0.5": 10617,
+  "teza-yaml|1.0": 3616
+ },
+ "orzeczen_wg_zrodla": {
+  "teza-yaml": 2348,
+  "przypisanie": 78689,
+  "tekst": 2206572,
+  "eureka-przepisy": 197587,
+  "przypisanie-sekcja": 188779,
+  "portalms-xlexlink": 58841
+ },
+ "top_akty": [
+  [
+   "PPSA",
+   4935550
+  ],
+  [
+   "KPA",
+   2592167
+  ],
+  [
+   "KPC",
+   2343107
+  ],
+  [
+   "KC",
+   1666963
+  ],
+  [
+   "OP",
+   1246451
+  ],
+  [
+   "KK",
+   919493
+  ],
+  [
+   "KPK",
+   774964
+  ],
+  [
+   "UPTU",
+   513904
+  ],
+  [
+   "USTAWA-O-PODATKU-OD-TOWAROW-I-USLUG",
+   321857
+  ],
+  [
+   "KP",
+   199568
+  ],
+  [
+   "UPDOF",
+   155901
+  ],
+  [
+   "UGH",
+   132494
+  ],
+  [
+   "KSH",
+   115639
+  ],
+  [
+   "KKS",
+   89756
+  ],
+  [
+   "USTAWA-O-PODATKU-DOCHODOWYM-OD-OSOB-FIZYCZNYCH",
+   80906
+  ],
+  [
+   "UAkc",
+   79289
+  ],
+  [
+   "PZP",
+   76341
+  ],
+  [
+   null,
+   69667
+  ],
+  [
+   "UGN",
+   65162
+  ],
+  [
+   "UPDOP",
+   63611
+  ],
+  [
+   "UPOL",
+   62483
+  ],
+  [
+   "WDU19640160093",
+   60584
+  ],
+  [
+   "KRO",
+   54229
+  ],
+  [
+   "KW",
+   52575
+  ],
+  [
+   "PrBud",
+   43662
+  ],
+  [
+   "USG",
+   43287
+  ],
+  [
+   "USTAWA-O-PODATKU-DOCHODOWYM-OD-OSOB-PRAWNYCH",
+   38425
+  ],
+  [
+   "WDU19970880553",
+   27218
+  ],
+  [
+   "UoSUS",
+   26646
+  ],
+  [
+   "UPS",
+   23462
+  ]
+ ]
+}

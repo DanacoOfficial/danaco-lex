@@ -1,0 +1,1999 @@
+{
+ "autoteza-ai-baza": {
+  "liczniki": {
+   "tez": 89360,
+   "z_norma": 89349,
+   "czlonow": 98480,
+   "czlonow_rozw": 92176,
+   "R1_rozw": 78321,
+   "R2_rozw": 84474,
+   "pusta": 11
+  },
+  "probka": {
+   "n": 3000,
+   "R1": 2624,
+   "R2": 2855,
+   "R1_proc": 87.5,
+   "R2_proc": 95.2
+  },
+  "przyczyny_normy_nierozwiazanej": [
+   [
+    "tytul-nierozpoznany",
+    3324
+   ],
+   [
+    "bez-oznaczenia-aktu",
+    618
+   ],
+   [
+    "skrot-nierozpoznany",
+    562
+   ],
+   [
+    "akt-unijny-miedzynarodowy",
+    125
+   ],
+   [
+    "numer-poza-aktem",
+    102
+   ],
+   [
+    "bez-artykulu(§)",
+    96
+   ],
+   [
+    "bez-artykulu",
+    17
+   ],
+   [
+    "akt-w-bazie-bez-jednostek",
+    12
+   ],
+   [
+    "pusta",
+    11
+   ],
+   [
+    "akt-ogolnikowy(ustawy/dekretu)",
+    10
+   ],
+   [
+    "wyliczenie-lub-indeks-przed-aktem",
+    4
+   ],
+   [
+    "nazwa-aktu-ucieta-[...]",
+    3
+   ],
+   [
+    "konstytucja-nierozpoznana",
+    2
+   ]
+  ],
+  "przyczyny_czlonu": [
+   [
+    "tytul-nierozpoznany",
+    4223
+   ],
+   [
+    "bez-oznaczenia-aktu",
+    974
+   ],
+   [
+    "skrot-nierozpoznany",
+    683
+   ],
+   [
+    "akt-unijny-miedzynarodowy",
+    213
+   ],
+   [
+    "numer-poza-aktem",
+    123
+   ],
+   [
+    "bez-artykulu",
+    31
+   ],
+   [
+    "akt-ogolnikowy(ustawy/dekretu)",
+    29
+   ],
+   [
+    "akt-w-bazie-bez-jednostek",
+    12
+   ],
+   [
+    "konstytucja-nierozpoznana",
+    7
+   ],
+   [
+    "nazwa-aktu-ucieta-[...]",
+    4
+   ],
+   [
+    "wyliczenie-lub-indeks-przed-aktem",
+    4
+   ],
+   [
+    "bez-artykulu(§)",
+    1
+   ]
+  ],
+  "tryb_numeru": {
+   "dokladny": 83439,
+   "splaszczony": 8737
+  },
+  "droga_aktu": {
+   "oznaczenia-8.2": 91031,
+   "akty.akt_oznaczenie": 124,
+   "skroty.py": 1021
+  },
+  "przyklady": {
+   "bez-oznaczenia-aktu": [
+    "art. 58 § 1 pkt 6",
+    "art. 58",
+    "art. 172",
+    "art. 193",
+    "art. 19",
+    "art. 18 § 1"
+   ],
+   "tytul-nierozpoznany": [
+    "art. 99 Przepisów wprowadzających ustawę - Prawo o ustroju sądów administracyjnych i ustawę - Prawo o postępowaniu przed sądami administracyjnymi",
+    "art. 184 ustawy o emeryturach i rentach z FUS",
+    "art. 21 ust. 1 pkt 1 ustawy z dnia 17 grudnia 1998 r. o emeryturach i rentach z FUS",
+    "art. 33 u.g.n. [w dawnym brzmieniu]",
+    "art. 184 ustawy o emeryturach i rentach z FUS",
+    "art. 299 k.s.h. (poprzednio art. 298 k.h.)"
+   ],
+   "skrot-nierozpoznany": [
+    "art. 184 ustawy o FUS",
+    "art. 32 ustawy o FUS",
+    "art. 386 § 1k.p.c. i art. 397 § 2k.p.c.",
+    "art. 47714par. 1 i 2 kpc",
+    "art. 3 ust. 1 u.z.g.",
+    "art. 6 ust. 2 u.z.g."
+   ],
+   "numer-poza-aktem": [
+    "art. 624 KPSW",
+    "art. 1714 KC",
+    "art. 425 KK",
+    "art. 445 KW",
+    "art. 46 UZNK",
+    "art. 9982 KC"
+   ],
+   "bez-artykulu(§)": [
+    "§ 13 ust. 1 pkt. 1 rozporządzenia Ministra Sprawiedliwości z dnia 28 września 2002 r. w sprawie opłat za czynności adwokackie oraz ponoszenia przez Skarb Państw",
+    "§ 12 ust. 1 pkt 2 rozporządzenia Ministra Sprawiedliwości z dnia 28 września 2002 r. w sprawie opłat za czynności adwokackie oraz ponoszenia przez Skarb Państwa",
+    "§ 6 pkt 4 rozporządzenia Ministra Sprawiedliwości z dnia 28 września 2002 r. w sprawie opłat za czynności adwokackie oraz ponoszenia przez Skarb Państwa kosztów",
+    "§ 6 pkt 1 rozporządzenia Ministra Sprawiedliwości z dnia 28 września 2002 roku w sprawie opłat za czynności radców prawnych oraz ponoszenia przez Skarb Państwa ",
+    "§ 1 ust. 1 rozporządzenia Rady Ministrów z dnia 7.02.1983 r. w sprawie wieku emerytalnego pracowników zatrudnionych w szczególnych warunkach lub w szczególnym c",
+    "§ 2 ust. 1 rozporządzenia Rady Ministrów z dnia 7.02.1983 r. w sprawie wieku emerytalnego pracowników zatrudnionych w szczególnych warunkach lub w szczególnym c"
+   ],
+   "nazwa-aktu-ucieta-[...]": [
+    "art. 32 ustawy o emerytur[...] Społecznych",
+    "art. 184 ustawy o emerytur[...] Społecznych",
+    "art. 77 ust. 1ordynacji wyborczej […]"
+   ],
+   "akt-unijny-miedzynarodowy": [
+    "art. 2 TFUE",
+    "art. 8 Konwencji Celnej dotyczącej międzynarodowego przewozu towarów z zastosowaniem Karnetów TIR sporządzonej w Genewie dnia 14 listopada 1975 r.",
+    "art. 10 Europejskiej Konwencji o Ochronie Praw Człowieka i Podstawowych Wolności",
+    "art. 10 Europejskiej Konwencji o Ochronie Praw Człowieka i Podstawowych Wolności",
+    "art. 10 dyrektywy Rady 2000/78/WE",
+    "art. 41 Konwencji o jurysdykcji i wykonywaniu orzeczeń sądowych w sprawach cywilnych i handlowych, sporządzonej w Lugano dnia 16 września 1988 r."
+   ],
+   "bez-artykulu": [
+    "rozporządzenie Rady Ministrów z dnia 7 lutego 1983 r. w sprawie wieku emerytalnego pracowników zatrudnionych w szczególnych warunkach lub w szczególnym charakte",
+    "rozporządzenie Ministra Spraw Wewnętrznych i Administracji z 02.08.2004 r. w sprawie rozliczenia rocznego i miesięcznego wypłaconych kwot emerytur lub rent inwa",
+    "reguła 2 lit. a Ogólnych Reguł Interpretacji Nomenklatury Scalonej",
+    "\"",
+    "rozporządzenie Rady Ministrów z dnia 7.02.1983 r. w sprawie wieku emerytalnego pracowników zatrudnionych w szczególnych warunkach lub w szczególnym charakterze",
+    "rozporządzenie Rady Ministrów z dnia 7.02.1983 r. w sprawie wieku emerytalnego pracowników zatrudnionych w szczególnych warunkach lub w szczególnym charakterze"
+   ],
+   "akt-ogolnikowy(ustawy/dekretu)": [
+    "art. 107 ust. 1 ustawy",
+    "art. 34 ust.1 dekretu",
+    "art. 34 ust.1 dekretu",
+    "art. 34 ust.1 dekretu",
+    "art. 34 ust.1 dekretu",
+    "art. 36 Rozporządzenia oraz art. 29 Konwencji lugańskiej"
+   ],
+   "akt-w-bazie-bez-jednostek": [
+    "art. 19 ustawy z dnia 28 maja 1957 r. o zaopatrzeniu emerytalnym górników i ich rodzin",
+    "art. 277 Kodeksu handlowego",
+    "art. 280 § 3 Kodeksu handlowego",
+    "art. 388 Kodeksu handlowego",
+    "art. 413 § 2 pkt 2 Kodeksu handlowego",
+    "art. 191 Kodeksu handlowego"
+   ],
+   "konstytucja-nierozpoznana": [
+    "art. 2 Konstytucji Rzeczypospolitej Polskiej oraz § 1 rozporządzenia Rady Ministrów z dnia 18 listopada 1983 r. w sprawie chorób zawodowych w związku z pkt 15 w",
+    "art. 183 § 1 Konstytucji RP, ustawa z dnia 8 grudnia 2017 r. o Sądzie Najwyższym"
+   ],
+   "wyliczenie-lub-indeks-przed-aktem": [
+    "art. 52 § 1pkt 1_k.p._w_brzmieniu_obowiazujacym_przed_dniem_1_stycznia_2004_r.",
+    "art. 25 ust. 1, 3, 4, 5, 6-10 ustawy o emeryturach i rentach z FUS w zw. z art. 26 ust. 1",
+    "art. 77 ust. 1, 4-6 UGN",
+    "art. 442 1§2 k.c"
+   ]
+  },
+  "przyczyny_R1": [
+   [
+    "tytul-nierozpoznany",
+    5326
+   ],
+   [
+    "wyliczenie-lub-indeks-przed-aktem",
+    2877
+   ],
+   [
+    "skrot-nierozpoznany",
+    1485
+   ],
+   [
+    "bez-oznaczenia-aktu",
+    900
+   ],
+   [
+    "akt-unijny-miedzynarodowy",
+    157
+   ],
+   [
+    "bez-artykulu(§)",
+    96
+   ],
+   [
+    "numer-poza-aktem",
+    84
+   ],
+   [
+    "konstytucja-nierozpoznana",
+    65
+   ],
+   [
+    "bez-artykulu",
+    17
+   ],
+   [
+    "akt-ogolnikowy(ustawy/dekretu)",
+    9
+   ],
+   [
+    "akt-w-bazie-bez-jednostek",
+    8
+   ],
+   [
+    "nazwa-aktu-ucieta-[...]",
+    4
+   ]
+  ],
+  "top_nierozwiazane": [
+   [
+    "tytul-nierozpoznany",
+    "ustawy o emeryturach i rentach z FUS",
+    890
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 17 czerwca 2004 r. o skardze na naruszenie prawa str",
+    143
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 17 czerwca 2004 r. o skardze na naruszenie prawa",
+    133
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy emerytalnej",
+    101
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 17 grudnia 1998 r. o emeryturach i rentach z Funduszu Ub",
+    100
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 17 grudnia 1998 roku o emeryturach i rentach z Funduszu ",
+    61
+   ],
+   [
+    "tytul-nierozpoznany",
+    "Karty Nauczyciela",
+    57
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy o skardze na przewlekłość",
+    49
+   ],
+   [
+    "tytul-nierozpoznany",
+    "k.p.c. per analogiam",
+    44
+   ],
+   [
+    "skrot-nierozpoznany",
+    "n. uSN",
+    31
+   ],
+   [
+    "skrot-nierozpoznany",
+    "u.o.k.k",
+    30
+   ],
+   [
+    "skrot-nierozpoznany",
+    "u.s.m",
+    29
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 17 czerwca 2004 r. o skardze na naruszenie prawa do",
+    29
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy o emeryturach i rentach",
+    27
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy o ochronie praw lokatorów",
+    26
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy systemowej",
+    25
+   ],
+   [
+    "akt-unijny-miedzynarodowy",
+    "rozporządzenia Parlamentu Europejskiego i Rady (WE) nr 883/2004",
+    23
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z 17 grudnia 1998 r. o emeryturach i rentach z Funduszu Ubezpie",
+    22
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy o systemie ubezpieczeń społecz",
+    22
+   ],
+   [
+    "skrot-nierozpoznany",
+    "uokik",
+    21
+   ],
+   [
+    "skrot-nierozpoznany",
+    "p.u.n",
+    20
+   ],
+   [
+    "skrot-nierozpoznany",
+    "PW",
+    19
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 22 maja 2003 roku o ubezpieczeniach obowiązkowych, Ubezp",
+    18
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 29 lipca 2005 roku o przeciwdziałaniu narkomanii",
+    18
+   ],
+   [
+    "akt-unijny-miedzynarodowy",
+    "dyrektywy 93/13/EWG",
+    18
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 17 grudnia 1998 r. o emeryturach i rentach z FUS",
+    17
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 25 czerwca 1999 roku o świadczeniach pieniężnych z ubezp",
+    17
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 17 grudnia 1998r. o emeryturach i rentach z Funduszu Ube",
+    17
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 30 października 2002 roku o ubezpieczeniu społecznym z t",
+    16
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 30 października 2002 r. o ubezpieczeniu społecznym z tyt",
+    16
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy o skardze na przewlekłość postępowania",
+    16
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 16 grudnia 1994 r. o negocjacyjnym systemie kształtowani",
+    15
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 23 lutego 1991 r. o uznaniu za nieważne orzeczeń wydanyc",
+    15
+   ],
+   [
+    "tytul-nierozpoznany",
+    "pierwsze k.p.c",
+    14
+   ],
+   [
+    "skrot-nierozpoznany",
+    "drugie k.p.c",
+    14
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 22 maja 2003 r. o ubezpieczeniach obowiązkowych, Ubezpie",
+    13
+   ],
+   [
+    "akt-unijny-miedzynarodowy",
+    "TFUE",
+    13
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 18 grudnia 1976 r. o ubezpieczeniu społecznym osób prowa",
+    13
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 13 października 1998 roku o systemie ubezpieczeń społecz",
+    13
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 13 października 1998 r",
+    13
+   ]
+  ]
+ },
+ "autoteza-gpu": {
+  "liczniki": {
+   "tez": 23088,
+   "z_norma": 23086,
+   "czlonow": 28900,
+   "czlonow_rozw": 26015,
+   "R1_rozw": 15382,
+   "R2_rozw": 20821,
+   "pusta": 2
+  },
+  "probka": {
+   "n": 3000,
+   "R1": 2007,
+   "R2": 2707,
+   "R1_proc": 66.9,
+   "R2_proc": 90.2
+  },
+  "przyczyny_normy_nierozwiazanej": [
+   [
+    "tytul-nierozpoznany",
+    1290
+   ],
+   [
+    "skrot-nierozpoznany",
+    625
+   ],
+   [
+    "bez-oznaczenia-aktu",
+    159
+   ],
+   [
+    "akt-unijny-miedzynarodowy",
+    75
+   ],
+   [
+    "bez-artykulu(§)",
+    48
+   ],
+   [
+    "akt-w-bazie-bez-jednostek",
+    32
+   ],
+   [
+    "numer-poza-aktem",
+    19
+   ],
+   [
+    "bez-artykulu",
+    7
+   ],
+   [
+    "wyliczenie-lub-indeks-przed-aktem",
+    6
+   ],
+   [
+    "nazwa-aktu-ucieta-[...]",
+    2
+   ],
+   [
+    "konstytucja-nierozpoznana",
+    2
+   ],
+   [
+    "pusta",
+    2
+   ]
+  ],
+  "przyczyny_czlonu": [
+   [
+    "tytul-nierozpoznany",
+    1724
+   ],
+   [
+    "skrot-nierozpoznany",
+    716
+   ],
+   [
+    "bez-oznaczenia-aktu",
+    243
+   ],
+   [
+    "akt-unijny-miedzynarodowy",
+    105
+   ],
+   [
+    "akt-w-bazie-bez-jednostek",
+    34
+   ],
+   [
+    "numer-poza-aktem",
+    31
+   ],
+   [
+    "bez-artykulu(§)",
+    8
+   ],
+   [
+    "wyliczenie-lub-indeks-przed-aktem",
+    8
+   ],
+   [
+    "konstytucja-nierozpoznana",
+    7
+   ],
+   [
+    "nazwa-aktu-ucieta-[...]",
+    5
+   ],
+   [
+    "bez-artykulu",
+    4
+   ]
+  ],
+  "tryb_numeru": {
+   "dokladny": 23418,
+   "splaszczony": 2597
+  },
+  "droga_aktu": {
+   "oznaczenia-8.2": 25491,
+   "skroty.py": 424,
+   "akty.akt_oznaczenie": 100
+  },
+  "przyklady": {
+   "bez-artykulu(§)": [
+    "§ 8 ogólnych warunków ubezpieczenia autocasco",
+    "§ 19 ust. 1 pkt 1 rozporządzenia Rady Ministrów z dnia 6 czerwca 1983 r. w sprawie zasad obliczania zasiłków z ubezpieczenia społecznego oraz pokrywania wydatkó",
+    "§ 19 ust. 1 pkt 1 rozporządzenia Rady Ministrów z dnia 6 czerwca 1983 r. w sprawie zasad obliczania zasiłków z ubezpieczenia społecznego oraz pokrywania wydatkó",
+    "§ 9 zarządzenia Ministra Pracy i Polityki Socjalnej z dnia 23 grudnia 1989 r. w sprawie ustalania okresów pracy i innych okresów uprawniających do nagrody jubil",
+    "§ 9 zarządzenia Ministra Pracy i Polityki Socjalnej z dnia 23 grudnia 1989 r. w sprawie ustalania okresów pracy i innych okresów uprawniających do nagrody jubil",
+    "§ 17 rozporządzenia Rady Ministrów z dnia 17 lipca 1991 r. w sprawie urlopów wychowawczych"
+   ],
+   "tytul-nierozpoznany": [
+    "art. 184 ustawy o emeryturach i rentach z FUS",
+    "art. 21 ust. 1 pkt 1 ustawy z dnia 17 grudnia 1998 r. o emeryturach i rentach z FUS",
+    "art. 33 u.g.n. [w dawnym brzmieniu]",
+    "art. 442 § 1 k.c. [uchylony]",
+    "art. 184 ustawy o emeryturach i rentach z FUS",
+    "art. 299 k.s.h. (poprzednio art. 298 k.h.)"
+   ],
+   "skrot-nierozpoznany": [
+    "art. 184 ustawy o FUS",
+    "art. 32 ustawy o FUS",
+    "art. 71 § 1 USP_85",
+    "art. 71 § 1 USP_85",
+    "art. 71 § 1 USP_85",
+    "art. 71 § 1 USP_85"
+   ],
+   "bez-oznaczenia-aktu": [
+    "art. 286, Art. 294",
+    "art. 479",
+    "art. 417",
+    "art. 417",
+    "art. 18 ust. 2 pkt 2 oraz art. 97 ust. 4 ustawy o samorządzie terytorialnym",
+    "art. 18 ust. 2 pkt 2 oraz art. 97 ust. 4 ustawy o samorządzie terytorialnym"
+   ],
+   "akt-unijny-miedzynarodowy": [
+    "art. 2 TFUE",
+    "art. 8 Konwencji Celnej dotyczącej międzynarodowego przewozu towarów z zastosowaniem Karnetów TIR sporządzonej w Genewie dnia 14 listopada 1975 r.",
+    "art. 8 Konwencji Celnej dotyczącej międzynarodowego przewozu towarów z zastosowaniem Karnetów TIR sporządzonej w Genewie dnia 14 listopada 1975 r.",
+    "art. 4 i 9 Konwencji CMR",
+    "art. 4 i 9 Konwencji CMR",
+    "art. 1 Protokołu nr 1 do Konwencji o ochronie praw człowieka i podstawowych wolności"
+   ],
+   "nazwa-aktu-ucieta-[...]": [
+    "art. 77 ust. 1ordynacji wyborczej […]",
+    "art. 77 ust. 1ordynacji wyborczej […]"
+   ],
+   "akt-w-bazie-bez-jednostek": [
+    "art. 19 ustawy z dnia 28 maja 1957 r. o zaopatrzeniu emerytalnym górników i ich rodzin",
+    "art. 19 ustawy z dnia 28 maja 1957 r. o zaopatrzeniu emerytalnym górników i ich rodzin",
+    "art. 4 ustawy z dnia 28 czerwca 1950 r. o powszechnej elektryfikacji wsi i osiedli",
+    "art. 34 ust. 1 dekretu z dnia 8 marca 1946 r. o majątkach opuszczonych i poniemieckich",
+    "art. 34 ust. 1 dekretu z dnia 8 marca 1946 r. o majątkach opuszczonych i poniemieckich",
+    "art. 34 ust. 1 dekretu z dnia 8 marca 1946 r. o majątkach opuszczonych i poniemieckich"
+   ],
+   "konstytucja-nierozpoznana": [
+    "art. 2 Konstytucji Rzeczypospolitej Polskiej oraz § 1 rozporządzenia Rady Ministrów z dnia 18 listopada 1983 r. w sprawie chorób zawodowych w związku z pkt 15 w",
+    "art. 2 Konstytucji Rzeczypospolitej Polskiej oraz § 1 rozporządzenia Rady Ministrów z dnia 18 listopada 1983 r. w sprawie chorób zawodowych w związku z pkt 15 w"
+   ],
+   "wyliczenie-lub-indeks-przed-aktem": [
+    "art. 52 § 1pkt 1_k.p._w_brzmieniu_obowiazujacym_przed_dniem_1_stycznia_2004_r.",
+    "art. 52 § 1pkt 1_k.p._w_brzmieniu_obowiazujacym_przed_dniem_1_stycznia_2004_r.",
+    "art. 80 § 1pkt 1USP_1990",
+    "art. 385 i 386§1 k.p.c.",
+    "art. 3989 § 1pkt 1_k.p.c._",
+    "art. 393 1pkt 2 ) k.p.c."
+   ],
+   "bez-artykulu": [
+    "reguła 2 lit. a Ogólnych Reguł Interpretacji Nomenklatury Scalonej",
+    "reguła 2 lit. a Ogólnych Reguł Interpretacji Nomenklatury Scalonej",
+    "art. VI ust. 1 tiret pierwsze UKWH",
+    "art. …",
+    "[oznaczenie]",
+    "**sygnatura:** VI ACa 2001/16"
+   ],
+   "numer-poza-aktem": [
+    "art. 711 § 6 ustawy z dnia 20 czerwca 1985 r. Prawo o ustroju sądów powszechnych",
+    "art. 711 § 6 ustawy z dnia 20 czerwca 1985 r. Prawo o ustroju sądów powszechnych",
+    "art. 3944 KPC",
+    "art. 3944 KPC",
+    "art. 27 Prawa upadłościowego - rozporządzenie Prezydenta RP z dnia 24 października 1934 r. (Dz. U. 1950 r. Nr 38, poz. 349 ze zm.)",
+    "art. 32 ust. 1 ustawy o zawodzie lekarza"
+   ]
+  },
+  "przyczyny_R1": [
+   [
+    "tytul-nierozpoznany",
+    4346
+   ],
+   [
+    "wyliczenie-lub-indeks-przed-aktem",
+    1342
+   ],
+   [
+    "skrot-nierozpoznany",
+    1241
+   ],
+   [
+    "bez-oznaczenia-aktu",
+    506
+   ],
+   [
+    "akt-unijny-miedzynarodowy",
+    94
+   ],
+   [
+    "konstytucja-nierozpoznana",
+    68
+   ],
+   [
+    "bez-artykulu(§)",
+    48
+   ],
+   [
+    "akt-w-bazie-bez-jednostek",
+    31
+   ],
+   [
+    "numer-poza-aktem",
+    17
+   ],
+   [
+    "bez-artykulu",
+    7
+   ],
+   [
+    "nazwa-aktu-ucieta-[...]",
+    4
+   ]
+  ],
+  "top_nierozwiazane": [
+   [
+    "tytul-nierozpoznany",
+    "ustawy o emeryturach i rentach z FUS",
+    258
+   ],
+   [
+    "skrot-nierozpoznany",
+    "k.h",
+    79
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 17 czerwca 2004 r. o skardze na naruszenie prawa strony ",
+    50
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 17 grudnia 1998 r. o emeryturach i rentach z FUS",
+    40
+   ],
+   [
+    "skrot-nierozpoznany",
+    "kpk z 1969 r",
+    37
+   ],
+   [
+    "skrot-nierozpoznany",
+    "ustawy o FUS",
+    34
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 18 grudnia 1976 r. o ubezpieczeniu społecznym osób prowa",
+    24
+   ],
+   [
+    "skrot-nierozpoznany",
+    "kk z 1969 r",
+    23
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 28 grudnia 1989 r. o szczególnych zasadach rozwiązywania",
+    20
+   ],
+   [
+    "skrot-nierozpoznany",
+    "ustawy o z.e.p",
+    20
+   ],
+   [
+    "tytul-nierozpoznany",
+    "Karty Nauczyciela",
+    19
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 8 września 2000 r. o komercjalizacji, restrukturyzacji i",
+    19
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 1 marca 1996 r. o zmianie Kodeksu postępowania cywilnego",
+    18
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 8 września 2000 r. o komercjalizacji‚ restrukturyzacji i",
+    18
+   ],
+   [
+    "skrot-nierozpoznany",
+    "d.kpk",
+    18
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 12 czerwca 1975 r. o świadczeniach pieniężnych z tytułu ",
+    16
+   ],
+   [
+    "skrot-nierozpoznany",
+    "k.p.k. z 1969 r",
+    15
+   ],
+   [
+    "skrot-nierozpoznany",
+    "PT",
+    15
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 17 października 1991 r. o rewaloryzacji emerytur i rent,",
+    14
+   ],
+   [
+    "skrot-nierozpoznany",
+    "u.s.m",
+    14
+   ],
+   [
+    "skrot-nierozpoznany",
+    "dkk",
+    14
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy o samorządzie terytorialnym",
+    13
+   ],
+   [
+    "tytul-nierozpoznany",
+    "k.p.c. [w dawnym brzmieniu]",
+    13
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 16 grudnia 1994 r. o negocjacyjnym systemie kształtowani",
+    13
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z 17 grudnia 1998 r. o emeryturach i rentach z FUS",
+    13
+   ],
+   [
+    "akt-w-bazie-bez-jednostek",
+    "dekretu z dnia 8 marca 1946 r. o majątkach opuszczonych i poniemieckic",
+    13
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 30 sierpnia 1996 r. o komercjalizacji i prywatyzacji prz",
+    12
+   ],
+   [
+    "tytul-nierozpoznany",
+    "KARTY_NAUCZYCIELA",
+    11
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 8 marca 1990 r. o samorządzie terytorialnym",
+    11
+   ],
+   [
+    "skrot-nierozpoznany",
+    "p.u.s.p",
+    11
+   ],
+   [
+    "tytul-nierozpoznany",
+    "k.p.c. w dawnym brzmieniu",
+    11
+   ],
+   [
+    "tytul-nierozpoznany",
+    "KARTY NAUCZYCIELA",
+    10
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ordynacji wyborczej do sejmu rzeczypospolitej polskiej i do senatu rze",
+    10
+   ],
+   [
+    "skrot-nierozpoznany",
+    "UKS",
+    10
+   ],
+   [
+    "akt-unijny-miedzynarodowy",
+    "rozporządzenia Parlamentu Europejskiego i Rady (WE) nr 883/2004",
+    10
+   ],
+   [
+    "skrot-nierozpoznany",
+    "u.z.t",
+    9
+   ],
+   [
+    "skrot-nierozpoznany",
+    "uokik",
+    9
+   ],
+   [
+    "tytul-nierozpoznany",
+    "pierwsze k.p.c",
+    8
+   ],
+   [
+    "skrot-nierozpoznany",
+    "UKWH_1982",
+    8
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 28 lutego 2003 r. – Prawo upadłościowe i naprawcze",
+    8
+   ]
+  ]
+ },
+ "pismiennictwo.autoteza": {
+  "liczniki": {
+   "tez": 46967,
+   "z_norma": 46199,
+   "czlonow": 47973,
+   "czlonow_rozw": 47412,
+   "R1_rozw": 45190,
+   "R2_rozw": 45685,
+   "pusta": 768
+  },
+  "probka": {
+   "n": 3000,
+   "R1": 2935,
+   "R2": 2973,
+   "R1_proc": 97.8,
+   "R2_proc": 99.1
+  },
+  "przyczyny_normy_nierozwiazanej": [
+   [
+    "pusta",
+    768
+   ],
+   [
+    "tytul-nierozpoznany",
+    165
+   ],
+   [
+    "akt-unijny-miedzynarodowy",
+    145
+   ],
+   [
+    "skrot-nierozpoznany",
+    106
+   ],
+   [
+    "bez-artykulu(§)",
+    45
+   ],
+   [
+    "numer-poza-aktem",
+    34
+   ],
+   [
+    "akt-w-bazie-bez-jednostek",
+    16
+   ],
+   [
+    "bez-artykulu",
+    2
+   ],
+   [
+    "nazwa-aktu-ucieta-[...]",
+    1
+   ]
+  ],
+  "przyczyny_czlonu": [
+   [
+    "tytul-nierozpoznany",
+    178
+   ],
+   [
+    "akt-unijny-miedzynarodowy",
+    164
+   ],
+   [
+    "skrot-nierozpoznany",
+    111
+   ],
+   [
+    "numer-poza-aktem",
+    87
+   ],
+   [
+    "akt-w-bazie-bez-jednostek",
+    16
+   ],
+   [
+    "bez-artykulu",
+    2
+   ],
+   [
+    "bez-artykulu(§)",
+    2
+   ],
+   [
+    "nazwa-aktu-ucieta-[...]",
+    1
+   ]
+  ],
+  "tryb_numeru": {
+   "dokladny": 47334,
+   "splaszczony": 78
+  },
+  "droga_aktu": {
+   "oznaczenia-8.2": 47080,
+   "akty.akt_oznaczenie": 95,
+   "skroty.py": 237
+  },
+  "przyklady": {
+   "numer-poza-aktem": [
+    "art. 385^1 § 1 | ustawa z dnia 17 listopada 1964 r. – Kodeks postępowania cywilnego",
+    "art. 824 1 pkt 3 | ustawa z dnia 17 listopada 1964 r. – Kodeks postępowania cywilnego",
+    "art. 497⁴³ | ustawa z dnia 17 listopada 1964 r. – Kodeks postępowania cywilnego",
+    "art. 119 § 1 i z art. 126 § 1 | ustawa z dnia 20 lutego 2015 r. o zmianie ustawy – Kodeks karny oraz niektórych ",
+    "art. 385 § 1 | ustawa z dnia 29 sierpnia 1997 r. – Ordynacja podatkowa",
+    "art. 385^1 § 1 | ustawa z dnia 17 listopada 1964 r. – Kodeks postępowania cywilnego"
+   ],
+   "tytul-nierozpoznany": [
+    "art. 128 ust. 1 i 2 ustawy Prawo upadłościowe i naprawcze | ustawa z dnia 28 lutego 2003 r. – Prawo upadłościowe i naprawcze",
+    "art. 9 ust. 1 lit. b rozporządzenia nr 207/2009 | rozporządzenie nr 207/2009",
+    "art. 99 ustawy z dnia 16 kwietnia 2020 r. o szczególnych instrumentach wsparcia w związku z rozprzestrzenianiem się wirusa (...) (Dz.U. poz. 695) | ustawa z dnia 16 kwietnia 2020 r. o szczególnych instrumentach wsparcia w związk",
+    "art. 28 ust. 1 ustawy z dnia 16 lipca 2004 r. - Prawo telekomunikacyjne, Dz.U. Nr 171, poz. 1800, z późn. zm. | ustawa z dnia 16 lipca 2004 r. - Prawo telekomunikacyjne, Dz.U. Nr 171, poz. 180",
+    "art. 2 ust. 1 lit. b dekretu z dnia 6 września 1944 r. o przeprowadzeniu reformy rolnej | dekret z dnia 6 września 1944 r. o przeprowadzeniu reformy rolnej",
+    "art. 11a ust. 1 ustawy z dnia 29 sierpnia 1997 r. o usługach turystycznych | ustawa z dnia 29 sierpnia 1997 r. o usługach turystycznych"
+   ],
+   "bez-artykulu(§)": [
+    "§ 14 ust. 2 pkt 5 rozporządzenia Ministra Sprawiedliwości z dnia 28 września 2002r. w sprawie opłat za czynności adwokackie oraz ponoszenia przez Skarb Państwa  | rozporządzenie Ministra Sprawiedliwości z dnia 28 września 2002r. w sprawie opła",
+    "§ 9 ust. 2 rozporządzenia Ministra Sprawiedliwości z dnia 22 października 2015 r. w sprawie opłat za czynności adwokackie | rozporządzenie Ministra Sprawiedliwości z dnia 22 października 2015 r. w sprawie",
+    "§ 11 i § 13 ust. 2 s. kodeksu cywilnego | s. kodeks cywilny",
+    "§ 4 ust. 1 pkt 3 rozporządzenia Rady Ministrów z dnia 7 lutego 1983 r. w sprawie wieku emerytalnego dla pracowników zatrudnionych w szczególnych warunkach lub w | rozporządzenie Rady Ministrów z dnia 7 lutego 1983 r. w sprawie wieku emerytalne",
+    "§ 16 ust. 1 pkt 1 rozporządzenia Ministra Sprawiedliwości z 3 października 2016 r. | rozporządzenie Ministra Sprawiedliwości z dnia 3 października 2016 r. w sprawie ",
+    "§ 22 zarządzenia Prezesa Narodowego Funduszu Zdrowia z dnia 20 października 2011r. o numerze 81/2011/DSOZ w sprawie określenia warunków zawierania i realizacji  | Zarządzenie Nr 81/2011/DSOZ Prezesa Narodowego Funduszu Zdrowia z dnia 20 paździ"
+   ],
+   "akt-unijny-miedzynarodowy": [
+    "art. 85 ust. 1 rozporządzenia Parlamentu Europejskiego i Rady (WE) nr 883/2004 z dnia 29.04.2004 r. | rozporządzenie Parlamentu Europejskiego i Rady (WE) nr 883/2004 z dnia 29.04.200",
+    "art. 11 ust. 3a rozporządzenia Parlamentu Europejskiego i Rady (WE) nr 883/2004 z 29.04.2004 r. | rozporządzenie Parlamentu Europejskiego i Rady (WE) nr 883/2004 z 29.04.2004 r. ",
+    "art. 13 rozporządzenia Parlamentu Europejskiego i Rady (WE) nr 883/2004 z dnia 29.04.2004 r. w sprawie koordynacji systemów zabezpieczenia społecznego (Dz. Urz. | rozporządzenie Parlamentu Europejskiego i Rady (WE) nr 883/2004 z dnia 29.04.200",
+    "art. 9 ust. 1 lit. a) rozporządzenia nr 207/2009 | Rozporządzenie Rady (WE) nr 207/2009 z dnia 26 lutego 2009 r. w sprawie wspólnot",
+    "art. 267 ust. 3 TFUE | Traktat o Funkcjonowaniu Unii Europejskiej",
+    "art. 17 Konwencji o umowie międzynarodowego przewozu drogowego towarów (CMR) | Konwencja o umowie międzynarodowego przewozu drogowego towarów (CMR) sporządzona"
+   ],
+   "akt-w-bazie-bez-jednostek": [
+    "art. 35 ustawy z 12 marca 1958 roku o zasadach i trybie wywłaszczania nieruchomości | ustawa z dnia 12 marca 1958 r. o zasadach i trybie wywłaszczania nieruchomości",
+    "art. 34 dekretu z dnia 8 marca 1946 r. o majątkach opuszczonych i poniemieckich | dekret z dnia 8 marca 1946 r. o majątkach opuszczonych i poniemieckich",
+    "art. 22 dekretu z dn. 13.VI.1946 r. | dekret z dnia 13 czerwca 1946 r. o przestępstwach szczególnie niebezpiecznych w ",
+    "art. 6 ust. 1 | ustawa z dnia 12 marca 1958 r. o zasadach i trybie wywłaszczania nieruchomości",
+    "art. 20 § 1 Kodeksu karnego Wojska Polskiego | Kodeks karny Wojska Polskiego",
+    "art. 36 dekretu z dnia 13 czerwca 1946 r. | dekret z dnia 13 czerwca 1946 r. o przestępstwach szczególnie niebezpiecznych w "
+   ],
+   "skrot-nierozpoznany": [
+    "art. 32 ust. 1 pkt 1 w zw. z art. 12 ustawy z 18 lutego 1994 r. o zaopatrzeniu emerytalnym funkcjonariuszy Policji, Agencji Bezpieczeństwa Wewnętrznego, Agencji | ustawa z dnia 18 lutego 1994 r. – ustawa zaopatrzeniowa",
+    "art. 373 ust. 1 pkt 1 w związku z art. 376 ust. 1 prawa upadłościowego i naprawczego | ustawa z dnia 28 lutego 2003 r. – Prawo upadłościowe i naprawcze",
+    "art. 25 § 1 | ustawa z dnia 6 czerwca 1997 r. – Kodeks karny (Dz.U. Nr 88, poz. 553 ze zm.), w",
+    "art. 85 | ustawa z dnia 6 czerwca 1997 r. – Kodeks karny (Dz.U. Nr 88, poz. 553 ze zm.), w",
+    "art. 4 § 1 | ustawa z dnia 6 czerwca 1997 r. – Kodeks karny (Dz.U. Nr 88, poz. 553 ze zm.), w",
+    "art. 116 § 1 pkt 1 ppkt a | ustawa z dnia 29 sierpnia 1997 roku ordynacja podatkowa"
+   ],
+   "bez-artykulu": [
+    "art. LIV PWKC | ustawa z dnia 23 kwietnia 1964 r. – Przepisy wprowadzające kodeks cywilny",
+    "Rozporządzenie Ministra Sprawiedliwości z 9 marca 2018 roku w sprawie określenia zwrotu wydatków poniesionych przez kuratora ustanowionego dla strony w sprawie  | Rozporządzenie Ministra Sprawiedliwości z 9 marca 2018 roku w sprawie określenia"
+   ],
+   "nazwa-aktu-ucieta-[...]": [
+    "art. 6 ust. 1 pkt 6 ustawy wypadkowej | ustawa z dnia […] r. – ustawa wypadkowa"
+   ]
+  },
+  "przyczyny_R1": [
+   [
+    "skrot-nierozpoznany",
+    345
+   ],
+   [
+    "tytul-nierozpoznany",
+    272
+   ],
+   [
+    "akt-unijny-miedzynarodowy",
+    148
+   ],
+   [
+    "wyliczenie-lub-indeks-przed-aktem",
+    120
+   ],
+   [
+    "numer-poza-aktem",
+    49
+   ],
+   [
+    "bez-artykulu(§)",
+    45
+   ],
+   [
+    "akt-w-bazie-bez-jednostek",
+    21
+   ],
+   [
+    "konstytucja-nierozpoznana",
+    6
+   ],
+   [
+    "bez-artykulu",
+    2
+   ],
+   [
+    "nazwa-aktu-ucieta-[...]",
+    1
+   ]
+  ],
+  "top_nierozwiazane": [
+   [
+    "skrot-nierozpoznany",
+    "",
+    102
+   ],
+   [
+    "akt-unijny-miedzynarodowy",
+    "",
+    37
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 18 lutego 1994 r. o zaopatrzeniu emerytalnym funkcjonari",
+    28
+   ],
+   [
+    "akt-unijny-miedzynarodowy",
+    "rozporządzenia Parlamentu Europejskiego i Rady (WE) nr 883/2004 z dnia",
+    21
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 17 czerwca 2004 r",
+    17
+   ],
+   [
+    "akt-unijny-miedzynarodowy",
+    "rozporządzenia (WE) nr 261/2004",
+    13
+   ],
+   [
+    "numer-poza-aktem",
+    " #DU/1964/296 385^1,3851,385_1",
+    11
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 17 czerwca 2004 r. o skardze na naruszenie prawa strony ",
+    8
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy o skardze na przewlekłość postępowania",
+    8
+   ],
+   [
+    "akt-unijny-miedzynarodowy",
+    "Rozporządzenia (WE) nr 261/2004",
+    7
+   ],
+   [
+    "akt-unijny-miedzynarodowy",
+    "rozporządzenia nr 261/2004",
+    7
+   ],
+   [
+    "akt-unijny-miedzynarodowy",
+    "rozporządzenia Parlamentu Europejskiego i Rady (WE) nr 987/2009 z dnia",
+    6
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z 18.02.1994 r. o zaopatrzeniu emerytalnym funkcjonariuszy Poli",
+    6
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy o skardze na przewlekłość",
+    6
+   ],
+   [
+    "akt-unijny-miedzynarodowy",
+    "rozporządzenia Parlamentu Europejskiego i Rady (WE) nr 883/2004 z 29.0",
+    5
+   ],
+   [
+    "akt-unijny-miedzynarodowy",
+    "TFUE",
+    5
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy o emeryturach i rentach z FUS",
+    4
+   ],
+   [
+    "akt-w-bazie-bez-jednostek",
+    "",
+    4
+   ],
+   [
+    "akt-unijny-miedzynarodowy",
+    "dyrektywy 93/13",
+    4
+   ],
+   [
+    "akt-unijny-miedzynarodowy",
+    "rozporządzenia nr 883/2004",
+    3
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 8 września 2000 r. o komercjalizacji, restrukturyzacji i",
+    3
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z 18 lutego 1994 r. o zaopatrzeniu emerytalnym funkcjonariuszy ",
+    3
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 13 maja 2016 r. o przeciwdziałaniu zagrożeniom przestępc",
+    3
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 28 lutego 2003 r. - Prawo upadłościowe i naprawcze",
+    3
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 9 listopada 2012 r. o umorzeniu należności powstałych z ",
+    3
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy zaopatrzeniowej",
+    3
+   ],
+   [
+    "akt-unijny-miedzynarodowy",
+    "ppkt (ii) rozporządzenia nr 883/2004",
+    3
+   ],
+   [
+    "akt-unijny-miedzynarodowy",
+    "rozporządzenia (WE) nr 261/2004 Parlamentu Europejskiego i Rady z dnia",
+    3
+   ],
+   [
+    "akt-unijny-miedzynarodowy",
+    "RODO",
+    3
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 2 czerwca 2020 r. o szczególnych zasadach organizacji wy",
+    3
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy Prawo upadłościowe i naprawcze",
+    2
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 16 lipca 2004 r. - Prawo telekomunikacyjne, Dz.U. Nr 171",
+    2
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 29 sierpnia 1997 r. o usługach turystycznych",
+    2
+   ],
+   [
+    "akt-unijny-miedzynarodowy",
+    "rozporządzenia Parlamentu Europejskiego i Rady (WE) nr 883/2004",
+    2
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z 8 września 2000 r. o komercjalizacji, restrukturyzacji i pryw",
+    2
+   ],
+   [
+    "numer-poza-aktem",
+    " #DU/2009/417 448",
+    2
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 28 lutego 2003 r. – Prawo upadłościowe i naprawcze (dale",
+    2
+   ],
+   [
+    "numer-poza-aktem",
+    "zb. z #DU/1999/930 223",
+    2
+   ],
+   [
+    "numer-poza-aktem",
+    "zb. z #DU/1999/930 224",
+    2
+   ],
+   [
+    "numer-poza-aktem",
+    " #DU/1999/930 258",
+    2
+   ]
+  ]
+ },
+ "portal-legalBases": {
+  "liczniki": {
+   "tez": 42721,
+   "z_norma": 33127,
+   "czlonow": 50544,
+   "czlonow_rozw": 40622,
+   "R2_rozw": 25956,
+   "R1_rozw": 14635,
+   "pusta": 9594
+  },
+  "probka": {
+   "n": 3000,
+   "R1": 1384,
+   "R2": 2401,
+   "R1_proc": 46.1,
+   "R2_proc": 80.0
+  },
+  "przyczyny_normy_nierozwiazanej": [
+   [
+    "pusta",
+    9594
+   ],
+   [
+    "tytul-nierozpoznany",
+    3168
+   ],
+   [
+    "skrot-nierozpoznany",
+    1373
+   ],
+   [
+    "bez-oznaczenia-aktu",
+    1360
+   ],
+   [
+    "bez-artykulu",
+    858
+   ],
+   [
+    "bez-artykulu(§)",
+    139
+   ],
+   [
+    "wyliczenie-lub-indeks-przed-aktem",
+    125
+   ],
+   [
+    "akt-unijny-miedzynarodowy",
+    79
+   ],
+   [
+    "numer-poza-aktem",
+    59
+   ],
+   [
+    "akt-ogolnikowy(ustawy/dekretu)",
+    6
+   ],
+   [
+    "akt-w-bazie-bez-jednostek",
+    4
+   ]
+  ],
+  "przyczyny_czlonu": [
+   [
+    "tytul-nierozpoznany",
+    5220
+   ],
+   [
+    "bez-oznaczenia-aktu",
+    2087
+   ],
+   [
+    "skrot-nierozpoznany",
+    1868
+   ],
+   [
+    "akt-unijny-miedzynarodowy",
+    250
+   ],
+   [
+    "wyliczenie-lub-indeks-przed-aktem",
+    158
+   ],
+   [
+    "numer-poza-aktem",
+    150
+   ],
+   [
+    "bez-artykulu",
+    118
+   ],
+   [
+    "bez-artykulu(§)",
+    32
+   ],
+   [
+    "konstytucja-nierozpoznana",
+    16
+   ],
+   [
+    "akt-ogolnikowy(ustawy/dekretu)",
+    15
+   ],
+   [
+    "akt-w-bazie-bez-jednostek",
+    8
+   ]
+  ],
+  "tryb_numeru": {
+   "dokladny": 40448,
+   "splaszczony": 174
+  },
+  "droga_aktu": {
+   "oznaczenia-8.2": 39557,
+   "skroty.py": 829,
+   "akty.akt_oznaczenie": 236
+  },
+  "przyklady": {
+   "tytul-nierozpoznany": [
+    "art. 7 ust.1 Ustawy  z dnia 28.10.2002 r. o odpowiedzialności podmiotu zbiorowego za czyny zabronione pod groźbą kary",
+    "art. 11 ust 2 pkt 3) ustawy o ochronie praw lokatorów, mieszkaniowym zasobie gminy i o zmianie Kodeksu cywilnego ; art. 11 ust 3 pkt 2) ustawy o ochronie praw l",
+    "art. 138 ustawy o emeryturach i rentach z FUS",
+    "art. 225 § 1  k.k. z 1932 roku w zw. z art. 2 ust. 1 oraz art. 3 Ustawy z dnia 18 grudnia 1998 roku o Instytucie Pamięci Narodowej - Komisji Ścigania Zbrodni pr",
+    "art. 8 ust. 2 ustawy z 17.06.2004 r.",
+    "art. 713 Kodeksu Napoleona"
+   ],
+   "akt-unijny-miedzynarodowy": [
+    "art. 5 ust. 1 a Rozp. Rady WE z dnia 22 grudnia 2001 r. (44/2001) art. 2 i 12 Dyrektywy 2004/109/WE",
+    "art. 3 dyrektywy Parlamentu Europejskiego i Rady z 16.12.1996r. dotyczącej delegowania pracowników w ramach świadczenia usług (Dz.U. UE.L.97.18.1) - 96/71/WE ; ",
+    "art. 12 ust. 1 Rozporządzenia Parlamentu Europejskiego i Rady Nr 883/2004 z 29.04.2004r. ; art. 83(6) ustawy o systemie ubezpieczeń społecznych",
+    "art. 471 k.c., § 8 ust.2 Rozporządzenia Komisji (WE) Nr 800/2008 z dnia 6 sierpnia 2008 r. uznającego niektóre rodzaje pomocy za zgodne ze wspólnym rynkiem  w z",
+    "art.17 ust.1 i 2 Rozp.(WE) nr 1896/2006 Parlamentu Europejskiego i Rady z dnia 12.12.2006 r. ustanawiające post. w sprawie europejskiego nakazu zapłaty",
+    "art.13 rozporządzenia Parlamentu Europejskiego i Rady ( WE) nr 883/2004"
+   ],
+   "bez-oznaczenia-aktu": [
+    "art. 30 ust. 1 w zw. z art. 35 ust. 1ustawy z 29.05.1974 r. o zaopatrzeniu inwalidów wojennych i wojskowych oraz ich rodzin",
+    "art.1 ust.1 i art.11 ust.1 ustawy z dnia 23 lutego 1991r.",
+    "art. 417^1^§2kc",
+    "art. 184 w związku z art. 32 ustawy o emeryturach i rentach z FUS",
+    "art. 9 ust. 1 w zw. z art. 6 ust.2 ustawy z 17.06.2004 r.",
+    "art. 16, art. 70¹, art. 78, art. 79"
+   ],
+   "skrot-nierozpoznany": [
+    "art. 64 kc i 1047 k.p.c.",
+    "437§2 kpk i 100 kk",
+    "art. 224 - 230 k.c., 353¹ k.c.",
+    "art. 25 par 1k.k.",
+    "24 kc,448kc",
+    "art.65 k.c i 224 k.c."
+   ],
+   "bez-artykulu": [
+    "38 i 83 ust. 1 pkt 1 i 2 ustawy z dnia 13.10.1998r. o systemie ubezpieczeń społecznych",
+    "art . 299 k.sh",
+    "417(2) k.c.",
+    "art,898 paragraf 1 kc",
+    "ustawa o powszechnym ubezpieczeniu zdrowotnym z 1997r., ustawa o powszechnym ubezpieczeniu zdrowotnym w NFZ z 2003r. , ustawa o świadczeniach opieki zdrowotnej ",
+    "art,23 kc"
+   ],
+   "bez-artykulu(§)": [
+    "§14 ust.4 pkt. 2 rozporządzenia Ministra Sprawiedliwości z dnia 28 września 2002 r. w sprawie opłat za czynności adwokackie oraz ponoszenia przez Skarb Państwa ",
+    "§15 rozpozrządzenie z dnia 28.09.2002 r. w sprawie opłat za czynności radców prawnych oraz ponoszenia przez Skarb państwa kosztów pomocy prawnej udzielonej prze",
+    "§ 6 rozporządzenia Ministra Sprawiedliwości z 28.09.2002 r. w sprawie opłat za czynności radców prawnych...",
+    "§119 pkt 2 rozporządzenia Ministra Sparwiedliwości z dnia 28 września 2002 r. w sprawie opłat za czynności adwokackie oraz ponoszenia przez Skarb Państwa kosztó",
+    "§13 Rozporządzenia Ministra Zdrowia z dnia 10 sierpnia 2004r. w sprawie wykazu zakładów psychiatrycznych i zakładów leczenia odwykowego przeznaczonych do wykony",
+    "§ 15 i 4  rozporządzenia Rady Ministrów z dnia 7 lutego 1983 r. w sprawie wieku emerytalnego pracowników zatrudnionych w szczególnych warunkach lub w szczególny"
+   ],
+   "wyliczenie-lub-indeks-przed-aktem": [
+    "art. 931§1, 945§1 pkt 1 k.c.",
+    "art. 17§1p.2kpk",
+    "art. 3 ust. 2 ust. z 10.12.1993r. o zmianie ustawy o zaopatrzeniu emerytalnym żołnierzy zawodowych oraz ich rodzin oraz zmianie ustawy (...) (Dz. U. nr 24, poz.",
+    "art. 413 § 2p. 1k.p.k.",
+    "135§1kro i 133§1kro",
+    "Art. 57 Ust. Z 17.12.1998r. O Emeryturach I Rentach Z Funduszu Ubezpieczeń Społecznych (tj. Dz. U. Z 2009r., Nr 153, Poz. 1227 ze zm.)."
+   ],
+   "numer-poza-aktem": [
+    "437§1 kk",
+    "art. 437§1 kk",
+    "art. 270 u.g,.n",
+    "art. 437 § 1 kk",
+    "art. 438 par. 1 kk",
+    "art. 437 par. 1 i 2 kk"
+   ],
+   "akt-w-bazie-bez-jednostek": [
+    "art.32 ust.1 lit.c konwencji o umowie międzynarodowego przewozu drogowego towarów (CMR) i protokołu podpisania, sporządzonych w Genewie dnia 19 maja 1956r. (Dz.",
+    "art. 3 Konwencji o prawie właściwym dla wypadków drogowych (Dz.U.2003 Nr 63 poz. 585)",
+    "art. 50 dekretu z 11.10.1946 r. – Prawo rzeczowe",
+    "art. 35 ust. 1 ustawy z dnia 12 marca 1958 r. o zasadach i trybie wywłaszczania nieruchomości"
+   ],
+   "akt-ogolnikowy(ustawy/dekretu)": [
+    "art. 16 ustawy",
+    "art. 6 ust. 1 ustawy w zw. z art. 2 §14 w zw. z art 8 ust. 6 pkt 4 ustawy systemowej",
+    "art 24,26 174 ustawy",
+    "art 24,26,174 ustawy",
+    "ustawa o emeryturach i rentach z FUS art. 184 ustawy.",
+    "art 52 ustawy"
+   ]
+  },
+  "przyczyny_R1": [
+   [
+    "tytul-nierozpoznany",
+    9860
+   ],
+   [
+    "skrot-nierozpoznany",
+    3238
+   ],
+   [
+    "wyliczenie-lub-indeks-przed-aktem",
+    2458
+   ],
+   [
+    "bez-artykulu",
+    2110
+   ],
+   [
+    "bez-artykulu(§)",
+    1092
+   ],
+   [
+    "bez-oznaczenia-aktu",
+    1082
+   ],
+   [
+    "akt-unijny-miedzynarodowy",
+    194
+   ],
+   [
+    "konstytucja-nierozpoznana",
+    126
+   ],
+   [
+    "numer-poza-aktem",
+    37
+   ],
+   [
+    "akt-w-bazie-bez-jednostek",
+    8
+   ],
+   [
+    "akt-ogolnikowy(ustawy/dekretu)",
+    7
+   ]
+  ],
+  "top_nierozwiazane": [
+   [
+    "tytul-nierozpoznany",
+    "ustawy o emeryturach i rentach z FUS",
+    678
+   ],
+   [
+    "skrot-nierozpoznany",
+    "ustawy o FUS",
+    230
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 17.12.1998r. o emeryturach i rentach z FUS",
+    92
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 17.12.1998 r. o emeryturach i rentach z FUS",
+    78
+   ],
+   [
+    "skrot-nierozpoznany",
+    "kk i in",
+    73
+   ],
+   [
+    "skrot-nierozpoznany",
+    "c",
+    68
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z 17.12.1998 r. o emeryturach i rentach z FUS",
+    59
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy o ochronie praw lokatorów",
+    53
+   ],
+   [
+    "tytul-nierozpoznany",
+    "krio, 135§1 i 2 krio, 138 kro",
+    53
+   ],
+   [
+    "skrot-nierozpoznany",
+    "TUE",
+    50
+   ],
+   [
+    "tytul-nierozpoznany",
+    "rozporządzenia nr 261/2004",
+    50
+   ],
+   [
+    "tytul-nierozpoznany",
+    "kc a contrario",
+    48
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy o ubezpieczeniach obowiązkowych",
+    46
+   ],
+   [
+    "skrot-nierozpoznany",
+    "FUS",
+    45
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z 13.10.1998 roku o systemie ubezpieczeń społecznych",
+    45
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 17 grudnia 1998 r",
+    40
+   ],
+   [
+    "skrot-nierozpoznany",
+    "ustawy FUS",
+    38
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z 17.12.1998r. o emeryturach i rentach z FUS",
+    38
+   ],
+   [
+    "tytul-nierozpoznany",
+    "USTAWY Z DN.17.12.1998R. O EMERYTURACH I RENTACH Z FUS",
+    38
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 17 grudnia 1998 roku o emeryturach i rentach z Funduszu ",
+    35
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z 17.12.1998 roku o emeryturach i rentach z FUS",
+    35
+   ],
+   [
+    "skrot-nierozpoznany",
+    "kriop",
+    34
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy emerytalnej",
+    33
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 18 lutego 1994 r. o zaopatrzeniu emerytalnym funkcjonari",
+    29
+   ],
+   [
+    "tytul-nierozpoznany",
+    "Karty Nauczyciela",
+    28
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy zasiłkowej",
+    28
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z 13.10.98 r. o systemie ubezpieczeń społecznych",
+    26
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dn. 13.10.1998r. o systemie ubezpieczeń społecznych",
+    25
+   ],
+   [
+    "skrot-nierozpoznany",
+    "^1^ kc",
+    24
+   ],
+   [
+    "skrot-nierozpoznany",
+    "a",
+    23
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dn.13.10.1998r. o systemie ubezpieczeń społecznych",
+    23
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 13.10.1998 roku o systemie ubezpieczeń społecznych",
+    23
+   ],
+   [
+    "skrot-nierozpoznany",
+    "^1^ k.c",
+    22
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z 13. 10. 1998 r. o systemie ubezpieczeń społecznych",
+    21
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy o emeryturach i rentach",
+    20
+   ],
+   [
+    "skrot-nierozpoznany",
+    "u.o.k.k",
+    20
+   ],
+   [
+    "tytul-nierozpoznany",
+    "prawa upadłościowego i naprawczego",
+    19
+   ],
+   [
+    "akt-unijny-miedzynarodowy",
+    "TFUE",
+    19
+   ],
+   [
+    "tytul-nierozpoznany",
+    "ustawy z dnia 17.12.1998 roku o emeryturach i rentach z FUS",
+    17
+   ],
+   [
+    "akt-unijny-miedzynarodowy",
+    "Konwencji CMR",
+    16
+   ]
+  ]
+ },
+ "baza-zastana-teza-yaml": {
+  "liczniki": {
+   "tez": 3616,
+   "z_norma": 3616,
+   "czlonow": 3616,
+   "czlonow_rozw": 3555,
+   "R1_rozw": 3486,
+   "R2_rozw": 3555
+  },
+  "probka": {
+   "n": 3000,
+   "R1": 2894,
+   "R2": 2952,
+   "R1_proc": 96.5,
+   "R2_proc": 98.4
+  },
+  "przyczyny_normy_nierozwiazanej": [
+   [
+    "skrot-nierozpoznany",
+    44
+   ],
+   [
+    "numer-poza-aktem",
+    16
+   ],
+   [
+    "bez-oznaczenia-aktu",
+    1
+   ]
+  ],
+  "przyczyny_czlonu": [
+   [
+    "skrot-nierozpoznany",
+    44
+   ],
+   [
+    "numer-poza-aktem",
+    16
+   ],
+   [
+    "bez-oznaczenia-aktu",
+    1
+   ]
+  ],
+  "tryb_numeru": {
+   "dokladny": 3190,
+   "splaszczony": 365
+  },
+  "droga_aktu": {
+   "oznaczenia-8.2": 3552,
+   "skroty.py": 3
+  },
+  "przyklady": {
+   "skrot-nierozpoznany": [
+    "art. 361 § 1 k.c. k",
+    "art. 58 § 3 k.c. c",
+    "art. 3531 k.c. k",
+    "art. 614 § 1 k.r.",
+    "art. 6 k.c. k",
+    "Art. 141 ust. 3 u.e.r.f.u.s."
+   ],
+   "numer-poza-aktem": [
+    "art. 3582 § 3 k.c.",
+    "art. 753 k.p.",
+    "art. 736 k.p.",
+    "art. 747 k.p.",
+    "art. 7301 § 3 k.p.",
+    "art. 738 k.p."
+   ],
+   "bez-oznaczenia-aktu": [
+    "art. 396 § 1kpk"
+   ]
+  },
+  "przyczyny_R1": [
+   [
+    "skrot-nierozpoznany",
+    108
+   ],
+   [
+    "numer-poza-aktem",
+    18
+   ],
+   [
+    "wyliczenie-lub-indeks-przed-aktem",
+    3
+   ],
+   [
+    "bez-oznaczenia-aktu",
+    1
+   ]
+  ],
+  "top_nierozwiazane": [
+   [
+    "skrot-nierozpoznany",
+    "k.c. k",
+    11
+   ],
+   [
+    "skrot-nierozpoznany",
+    "u.s.u.s",
+    8
+   ],
+   [
+    "skrot-nierozpoznany",
+    "k.r",
+    4
+   ],
+   [
+    "skrot-nierozpoznany",
+    "c",
+    4
+   ],
+   [
+    "skrot-nierozpoznany",
+    "p.k",
+    4
+   ],
+   [
+    "numer-poza-aktem",
+    "k.p #DU/1974/141 738",
+    3
+   ],
+   [
+    "skrot-nierozpoznany",
+    "k.c. c",
+    2
+   ],
+   [
+    "numer-poza-aktem",
+    "k.p #DU/1974/141 736",
+    2
+   ],
+   [
+    "skrot-nierozpoznany",
+    "k",
+    2
+   ],
+   [
+    "skrot-nierozpoznany",
+    "p.c",
+    2
+   ],
+   [
+    "skrot-nierozpoznany",
+    "u.k.k",
+    2
+   ],
+   [
+    "numer-poza-aktem",
+    "k.p #DU/1974/141 755",
+    2
+   ],
+   [
+    "numer-poza-aktem",
+    "k.c #DU/1964/93 3582",
+    1
+   ],
+   [
+    "skrot-nierozpoznany",
+    "u.e.r.f.u.s",
+    1
+   ],
+   [
+    "numer-poza-aktem",
+    "k.p #DU/1974/141 753",
+    1
+   ],
+   [
+    "numer-poza-aktem",
+    "k.p #DU/1974/141 747",
+    1
+   ],
+   [
+    "numer-poza-aktem",
+    "k.p #DU/1974/141 7301",
+    1
+   ],
+   [
+    "skrot-nierozpoznany",
+    "k.k. k",
+    1
+   ],
+   [
+    "numer-poza-aktem",
+    "k.p #DU/1974/141 840",
+    1
+   ],
+   [
+    "skrot-nierozpoznany",
+    "u.s.d.g",
+    1
+   ],
+   [
+    "skrot-nierozpoznany",
+    "st. 1 u.p.a.p.p",
+    1
+   ],
+   [
+    "skrot-nierozpoznany",
+    "kw k",
+    1
+   ],
+   [
+    "numer-poza-aktem",
+    "k.k #DU/1997/553 454",
+    1
+   ],
+   [
+    "numer-poza-aktem",
+    "k.p.c #DU/1964/296 5981653",
+    1
+   ],
+   [
+    "numer-poza-aktem",
+    "k.p.c #DU/1964/296 477142",
+    1
+   ],
+   [
+    "numer-poza-aktem",
+    "k.p #DU/1974/141 731",
+    1
+   ]
+  ]
+ },
+ "_portal_bez_tezy_w_bazie": 747
+}

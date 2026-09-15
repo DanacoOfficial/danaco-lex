@@ -1,0 +1,472 @@
+{
+ "zapytanie": "art. 58 kc",
+ "rozbior": {
+  "rodzaj": "przepis",
+  "adresowane": true,
+  "numer": null,
+  "akt_skrot": "KC",
+  "eli": null,
+  "jednostka": "58",
+  "paragraf": null,
+  "ustep": null,
+  "punkt": null,
+  "sygnatura": null,
+  "uwagi": []
+ },
+ "tor": "dosłowny",
+ "pominieto": [
+  "wektorowy — trafienie adresowane zwarło obwód",
+  "pełnotekstowy — trafienie adresowane zwarło obwód"
+ ],
+ "pelnia_toru_pelnotekstowego": "pełny — brzmienia, tezy i orzeczenia w PostgreSQL",
+ "zrodlo_danych": "postgresql",
+ "limit": 10,
+ "wynikow": 1,
+ "wyniki": [
+  {
+   "id": 36881,
+   "nr": "[DanacoLex nr 0171027746]",
+   "rodzaj": "jednostka",
+   "etykieta": "Art. 58 · Kodeks cywilny",
+   "akt": "KC",
+   "eli": "DU/1964/93",
+   "oznaczenie": "58",
+   "tor": "dosłowny",
+   "miara": 1.0,
+   "wynik_rrf": null,
+   "adresowane": true,
+   "tory": [
+    "dosłowny"
+   ],
+   "rangi": {
+    "dosłowny": 1
+   },
+   "przepis": {
+    "nr": "[DanacoLex nr 0171027746]",
+    "adres": "/akty/DU/1964/93/art-58",
+    "akt": {
+     "nr": "[DanacoLex nr 0170537151]",
+     "eli": "DU/1964/93",
+     "tytul": "Ustawa z dnia 23 kwietnia 1964 r. - Kodeks cywilny.",
+     "nazwa_potoczna": "Kodeks cywilny",
+     "skrot": "KC"
+    },
+    "numer_kanon": "58",
+    "tytul": null,
+    "brzmienie": "Art. 58. § 1. Czynność prawna sprzeczna z ustawą albo mająca na celu obejście ustawy jest nieważna, chyba że właściwy przepis przewiduje inny skutek, w szczególności ten, iż na miejsce nieważnych postanowień czynności prawnej\nwchodzą odpowiednie przepisy ustawy.\n§ 2. Nieważna jest czynność prawna sprzeczna z zasadami współżycia społecznego.\n§ 3. Jeżeli nieważnością jest dotknięta tylko część czynności prawnej, czynność pozostaje w mocy co do pozostałych\nczęści, chyba że z okoliczności wynika, iż bez postanowień dotkniętych nieważnością czynność nie zostałaby dokonana.",
+    "obowiazuje": "[2017-02-09,)",
+    "brzmienia_historyczne": 3
+   },
+   "orzeczenia": [
+    {
+     "nr": "[DanacoLex nr 0000282828]",
+     "sygnatura": "II CK 152/03",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2004-04-22",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Zbieżność przedmiotu uregulowania objęta przepisami art. 23 ustawy z 1985 r. o gospodarce gruntami i wywłaszczaniu nieruchomości oraz art. 34 ustawy z 1997 r. o\ngospodarce nieruchomościami sama w sobie nie może przesądzać o zbieżności skutków naruszeń każdego z tych przepisów. Ustawa o gospodarce gruntami i\nwywłaszczaniu nieruchomości nie zawierała odpowiednika art. 36 ustawy o gospodarce nieruchomościami. W tych warunkach zaistniałe naruszenie zasady\npierwszeństwa, jako pozostające w sprzeczności z prawem, podlegało, jak każda tego rodzaju zdarzenie, ocenie na gruncie art. 58 k.c. Art. 36 ustawy o gospodarce\nnieruchomościami stosowanie art. 58 k.c. eliminuje. Jeżeli mianowicie według tego przepisu sprawcy naruszenia \"ponoszą odpowiedzialność na zasadach ogólnych\", to\noznacza to odesłanie do ogólnych zasad odpowiedzialności przewidzianych prawem cywilnym. Jeżeli z kolei mieć na uwadze, że przepis adresowany jest wprost do\nprzypadków realizacji ustawowego pierwszeństwa, to należy przyjąć, że w tym względzie ma on byt samodzielny i wyłączny. W konsekwencji, naruszenie pierwszeństwa\nnabycia nieruchomości, o czym mowa w art. 34 ustawy o gospodarce nieruchomościami, pozwala zainteresowanemu skorzystać tylko z roszczenia odszkodowawczego."
+     ],
+     "cytowan": 12,
+     "adres": "/orzeczenia/282828"
+    },
+    {
+     "nr": "[DanacoLex nr 0000899961]",
+     "sygnatura": "II CSKP 2111/22",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2025-01-10",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Zamieszczenie w umowie kredytowej postanowień przyznających kredytodawcy prawo kształtowania w sposób dowolny wysokości świadczenia obciążającegokredytobiorcę, w wyniku zastosowania stworzonej przez bank tabeli, określającej kursy walut stanowiących podstawę rozliczenia wysokości zobowiązaniakredytobiorcy, uzasadniające stwierdzenie ich abuzywności, nie jest wystarczające do stwierdzenia nieważności umowy z uwagi na sprzeczność treści umowy zprzepisami prawa (art. 58 § 1 k.c.). Nie jest wprawdzie wykluczone uznanie abuzywnego postanowienia umownego jako sprzecznego z zasadami współżycia społecznegolub sprzecznego z naturą stosunku prawnego, jednakże samo postanowienie umowne przyznające bankowi uprawnienie do posługiwania się tabelą określająca kurswaluty, nie pozostaje w sprzeczności z zasadą swobody umów, nie narusza zasad współżycia społecznego i nie jest sprzeczne z naturą zobowiązania wynikającego zzawarcia umowy kredytowej. Podobnie należy ocenić zamieszczenie w umowie kredytowej klauzuli indeksacyjnej służącej określeniu wysokości zobowiązaniakredytobiorcy przy wykorzystaniu kursu takiej waluty jak frank szwajcarski."
+     ],
+     "cytowan": 9,
+     "adres": "/orzeczenia/899961"
+    },
+    {
+     "nr": "[DanacoLex nr 0000283732]",
+     "sygnatura": "I CK 638/03",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2004-05-07",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "**Teza 1:**\n\nWażność umowy sprzedaży nie zależy od jej \"zdolności\" do przeniesienia prawa mającego być przedmiotem obrotu. Umowa sprzedaży, która - wobec braku po\nstronie sprzedającego przymiotu właściciela - nie przenosi na kupującego prawa własności , nie jest nieważna w rozumieniu art. 58 § 1 k.c. lecz jedynie bezskuteczna i to\nerga omnes.\n\n**Teza 2:**\n\nWywłaszczenie jest czynnością prawną polegającą na odjęciu lub ograniczeniu dotychczasowemu właścicielowi (użytkownikowi wieczystemu posiadaczowi innego\nprawa rzeczowego) jego prawa w trybie przewidzianym w przepisach o wywłaszczeniu i przejęciu tego prawa przez Skarb Państwa lub jednostkę samorządową. Za\nnieruchomość wywłaszczoną w rozumieniu art. 47 ust. 4 ustawy z 1985 r. o gospodarce gruntami i wywłaszczeniu nieruchomości można więc uznać tylko taką\nnieruchomość, która jest przedmiotem prawa uzyskanego w wyniku odjęcia tego prawa innej osobie na podstawie przepisów wywłaszczeniowych. O tym, że\nprzedmiotem zbycia jest nieruchomość wywłaszczona można mówić wówczas, gdy zbyw ającym jest osoba, które swoje prawa uzyskała w następstwie ich odjęcia w\ndrodze wywłaszczenia dotychczasowego właś cicielowi. Zbywca, który legitymuje się uzyskaniem prawa do nieruchomości z innej czynności prawnej niż odjęcie prawa\npoprzedniemu właścicielowi nie zbywa nieruchomości wywłaszczonej. Przymiot \"wywłaszczona\" określa nieruchomości tylko w relacji do wywłaszczonego właściciela i\nprzejemcy prawa odjętego właścicielowi."
+     ],
+     "cytowan": 6,
+     "adres": "/orzeczenia/283732"
+    },
+    {
+     "nr": "[DanacoLex nr 0000900493]",
+     "sygnatura": "II CSKP 15/23",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2025-04-08",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Jeżeli bez niedozwolonych postanowień umownych umowa nie może obowiązywać i nie zaszły przesłanki umożliwiające zastosowanie regulacji zastępczej, a konsumentpostanowień abuzywnych nie potwierdził, nie udzielając następczo świadomej i wolnej zgody na te klauzule i tym samym odmawiając przywrócenia im skuteczności zmocą wsteczną, umowa jest trwale bezskuteczna (nieważna), a podstawą tej nieważności jest art. 58 k.c."
+     ],
+     "cytowan": 2,
+     "adres": "/orzeczenia/900493"
+    },
+    {
+     "nr": "[DanacoLex nr 0000159401]",
+     "sygnatura": "II CKN 727/98",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2000-02-04",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Postanowienie ogólnych warunków ubezpieczenia auto-casco, wiążące strony w następstwie zawarcia umowy ubezpieczenia, stanowiące, że odpowiedzialność\nubezpieczyciela kończy się w razie nieopłace nia kolejnej raty składki - z upływem terminu płatności określonego w dokumencie ubezpieczenia, nie jest sprzeczne z\nprzepisami Kodeksu cywilnego dotyczącymi umowy ubezpieczenia.\nPostanowienie ogólnych warunków ubezpieczenia auto-casco stanowiące, że odpowiedzial ność ubezpieczyciela kończy się - w razie nieopłacenia kolejnej raty składki - z\nupływem terminu płatności określonego w dokumencie ubezpieczenia, nie jest sprzeczne z przepisami kodeksu cywilnego dotyczącymi umowy ubezpieczenia, a w\nkonsekwencji umowa zawarta przez strony na takich warunkach nie jest nieważna (art. 58 § 1 k.c.)."
+     ],
+     "cytowan": 1,
+     "adres": "/orzeczenia/159401"
+    },
+    {
+     "nr": "[DanacoLex nr 0000901114]",
+     "sygnatura": "I CSK 2603/24",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2025-10-10",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Umowa opcji walutowej nie chroni kontrahenta banku przed poniesieniem jakiegokolwiek uszczerbku wynikającego ze zmiany kursu waluty. Nieważnościtransakcji opcyjnych nie może uzasadniać samo akcentowanie oczywistej przewagi banku jako kontrahenta, a nierównomierne rozłożenie ryzyka osiągnięciakorzyści i wysokości świadczeń obciążających tylko jedną lub obie strony umowy nie oznacza per se, że umowa opcji walutowej narusza zasady słusznościkontraktowej i z tej przyczyny jest nieważna na podstawie art. 58 § 2 k.c.\n\nIII OW 56/25 - Wyrok Naczelnego Sądu Administracyjnego\n\nLEX nr 3929277 - wyrok z dnia 10 października 2025 r.autoTEZADziałania, do których odsyła przedmiotowy przepis, to wskazane szczegółowo formy przetwarzania odpadów (a więc między innymi formy odzysku lubunieszkodliwiania). Nie oznacza to jednak, że instalacje, o których stanowi ust. 5 pkt 5 załącznika do rozporządzenia z dnia 27 sierpnia 2014 r., są instalacjami doodzysku lub unieszkodliwiania odpadów, ponieważ z treści tego przepisu jednoznacznie wynika, że chodzi tu o instalacje do magazynowania odpadówniebezpiecznych \"w oczekiwaniu na działania\", polegające na przetwarzaniu odpadów. Jest to zatem regulacja, która koresponduje z pojęciami prawnymi u.o.,gdzie wyraźnie rozróżniono tymczasowe magazynowanie odpadów przez prowadzącego zbieranie odpadów od ich późniejszego odzysku lub unieszkodliwiania.Ustawodawca dopuszcza zatem sytuację, w której w jednej instalacji odpady niebezpieczne są jedynie magazynowane przez zbierającego odpady (i nie jest toinstalacja zawsze znacząco oddziałująca na środowisko), a ich przetwarzanie (odzysk lub unieszkodliwianie) następuje w innej instalacji prowadzonej w ramachodrębnego zakładu w rozumieniu art. 3 pkt 48 p.o.ś. (por. postanowienia NSA z dnia: 12 listopada 2024 r., sygn. akt III OW 50/24 oraz 9 października 2018 r., sygn.akt II OW 50/18).\n\nNOWOŚĆC-80/24, Cesja opartej na sankcji kredytu darmowego wierzytelności konsumentawzględem banku, dokonana przez niego na rzecz przedsiębiorstwa skupującego wierzytelności,ZWROTYBANKOWE.PL SP. Z O.O. PRZECIWKO POWSZECHNA KASA OSZCZĘDNOŚCI BANK POLSKIS.A. - Wyrok Trybunału Sprawiedliwości\n\nwww.eur-lex.europa.eu - wyrok z dnia 9 października 2025 r. TEZA | nieoceniana co do aktualnościArt. 22 ust. 2 dyrektywy 2008/48 w sprawie umów o kredyt konsumencki należy interpretować w ten sposób, że nie stoi on na przeszkodzie przepisom prawakrajowego umożliwiającym konsumentowi zbycie na rzecz osoby trzeciej, która nie jest konsumentem, wierzytelności opartej na naruszeniu prawa przyznanegomu na mocy przepisów prawa krajowego wprowadzających w życie tę dyrektywę.\n\n(por. pkt 30 oraz pkt 1 sentencji).\n\nTEZA | nieoceniana co do aktualnościArt. 6 ust. 1 i art. 7 ust. 1 dyrektywy 93/13 w sprawie nieuczciwych warunków w umowach konsumenckich należy interpretować w ten sposób, że sąd krajowy niema obowiązku zbadania z urzędu nieuczciwego charakteru warunku umowy cesji wierzytelności zawartej przez konsumenta, jeżeli zawisły przed tym sądem spórmiędzy spółką będącą cesjonariuszem a przedsiębiorcą dotyczy nie tej umowy cesji, lecz wierzytelności konsumenta wobec tego przedsiębiorcy.\n\n(por. pkt 47 oraz pkt 2 sentencji).\n\nI OSK 1985/24 - Wyrok Naczelnego Sądu Administracyjnego"
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/901114"
+    },
+    {
+     "nr": "[DanacoLex nr 0002859146]",
+     "sygnatura": "II CSKP 137/23",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2025-05-30",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Rozstrzygnięcie, o którym mowa w art. 366 k.p.c., jest rozstrzygnięciem o żądaniu pozwu, a nie o zarzutach pozwanego."
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/2859146"
+    },
+    {
+     "nr": "[DanacoLex nr 0000899839]",
+     "sygnatura": "II CSKP 1902/22",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2024-12-11",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Oceniając czynność prawną na podstawie art. 58 § 2 k.c. istotne jest nie tyle wskazanie jakiejś konkretnej zasady współżycia społecznego, z którą umowa pozostaje wsprzeczności, ile wskazanie okoliczności usprawiedliwiających uznanie, że umowa jest nieetyczna i nie do pogodzenia z aprobowanymi w społeczeństwie normamimoralnymi."
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/899839"
+    },
+    {
+     "nr": "[DanacoLex nr 0000495477]",
+     "sygnatura": "I ACa 96/10",
+     "sad": "Sąd Apelacyjny w Poznaniu",
+     "organ": "SA",
+     "data": "2010-02-25",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "**Teza 1:**\n\nArt. 58 k.c. ma na względzie tylko zgodność z ustawą treści i celu czynności prawnej.\n\n**Teza 2:**\n\nDo umowy zawartej przez zarząd spółdzielni bez wymaganej do jej ważności uchwały walnego zgromadzenia lub rady nadzorczej ma zastosowanie w drodze analogii\nart. 103 § 1 i 2 k.c."
+     ],
+     "cytowan": 8,
+     "adres": "/orzeczenia/495477"
+    },
+    {
+     "nr": "[DanacoLex nr 0000482518]",
+     "sygnatura": "I ACa 770/09",
+     "sad": "Sąd Apelacyjny w Poznaniu",
+     "organ": "SA",
+     "data": "2009-12-03",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "**Teza 1:**\n\nSprzeczność z zasadami współżycia społecznego czynności prawnej może m.in. wiązać się z celem, w jakim zostaje ona podjęta. Jakkolwiek przepis art. 58 § 2 k.c. nie\nmówi o sprzeczności celu czynności prawnej z zasadami współżycia społecznego (por. art. 58 § 1 k.c.), ale te same argumenty, które przemawiają za uwzględnieniem\ncelu czynności prawnej sprzecznej z ustawą, przemawiają także na rzecz negatywnej oceny czynności prawnej ze względu na jej cel sprzeczny z zasadami współżycia\nspołecznego. Celem tym jest, nieobjęty treśc ią czynności prawnej, jej rezultat, który można określić jako dalszy cel czynności, przy czym można go jednak brać pod\nuwagę wtedy, gdy był znany wszystkim stronom czynności prawnej.\n\n**Teza 2:**\n\nZasługującym na napiętnowanie, celem podjętej czynności może być zamiar uniemożl iwienia lub istotnego utrudnienia wykonania korzystnego dla osoby trzeciej\nwyroku sądu. Takie zachowanie świadczy bowiem o lekceważeniu norm prawnych oraz obowiązującego w państwie systemu rozwiązywania sporów."
+     ],
+     "cytowan": 7,
+     "adres": "/orzeczenia/482518"
+    },
+    {
+     "nr": "[DanacoLex nr 0000899230]",
+     "sygnatura": "I ACa 1330/22",
+     "sad": "Sąd Apelacyjny w Poznaniu",
+     "organ": "SA",
+     "data": "2024-07-18",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Zważywszy iż artykuł 385 (1) § 2 k.c. wyłącza stosowanie przepisu art. 58 § 3 k.c., omawiane nieuczciwe postanowienia indeksacyjne w kredytach walutowych niepowinny być zastępowane innym mechanizmem przeliczeniowym, opartym na przepisach k.c., czy ustaw szczególnych."
+     ],
+     "cytowan": 3,
+     "adres": "/orzeczenia/899230"
+    },
+    {
+     "nr": "[DanacoLex nr 0000900640]",
+     "sygnatura": "I ACa 1566/23",
+     "sad": "Sąd Apelacyjny w Krakowie",
+     "organ": "SA",
+     "data": "2025-05-09",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Zastosowanie art. 58 § 2 k.c. może być uzasadnione wyłącznie w przypadkach, gdy nie ma możliwości zastosowania przepisu przewidującego sankcję łagodniejszą,zapewniającą uprawnionemu wystarczającą ochronę. Funkcją art. 58 § 2 k.c. jest bowiem wyeliminowanie z obrotu prawnego czynności prawnych niezgodnych zzasadami współżycia społecznego, a jednocześnie niesprzecznych z innymi zasadami prawa."
+     ],
+     "cytowan": 2,
+     "adres": "/orzeczenia/900640"
+    },
+    {
+     "nr": "[DanacoLex nr 0000900774]",
+     "sygnatura": "I ACa 435/23",
+     "sad": "Sąd Apelacyjny w Poznaniu",
+     "organ": "SA",
+     "data": "2025-06-17",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Celem prawidłowej oceny spornej umowy z kryteriami ustanowionymi w przepisie art. 58 § 1 k.c., tj. jej sprzeczności z prawem bądź zmierzania do jego obejścia,wyjaśnić należy na czym one polegają. Czynność prawna sprzeczna jest z ustawą wówczas, gdy indywidualna i konkretna norma postępowania, jaka wynika zdokonanej czynności prawnej pozostaje w kolizji z normą generalną i abstrakcyjną wynikającą z ustawy. Sprzeczność zachodzi zwłaszcza wówczas, kiedy toczynność nie respektuje zakazu ustawowego oraz gdy nie zawiera treści lub innych elementów objętych nakazem wynikającym z normy prawnej. Z kolei przezczynność prawną mającą na celu obejście ustawy należy rozumieć taką czynność, która wprawdzie nie jest objęta zakazem ustawowym, jednakże przedsięwziętazostaje w celu osiągnięcia skutku zakazanego przez ustawodawcę. Czynność taka zawiera pozór zgodności z ustawą, gdyż brak jest w jej treści elementów wprost zustawą sprzecznych, jednakże skutki, które czynność ta wywołuje, i które objęte są zamiarem stron, naruszają zakazy lub nakazy ustawowe."
+     ],
+     "cytowan": 1,
+     "adres": "/orzeczenia/900774"
+    },
+    {
+     "nr": "[DanacoLex nr 0000898827]",
+     "sygnatura": "I ACa 651/23",
+     "sad": "Sąd Apelacyjny w Łodzi",
+     "organ": "SA",
+     "data": "2024-04-23",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Uregulowanie zawarte w art. 58 k.c. dotyczy tylko przesłanki odnoszącej się do treści i celu czynności prawnej, jednakże w wypadkach nieważności poszczególnychpostanowień czynności prawnej, wynikającej z innych przepisów niż art. 58 § 1 i 2 k.c., należy dopuścić analogię z art. 58 § 3 k.c. Wypadki te wykazują bowiemdaleko idące podobieństwo z sytuacjami, w których poszczególne postanowienia czynności prawnej są nieważne z mocy art. 58 § 1 i 2 k.c."
+     ],
+     "cytowan": 1,
+     "adres": "/orzeczenia/898827"
+    },
+    {
+     "nr": "[DanacoLex nr 0000901215]",
+     "sygnatura": "I ACa 83/08",
+     "sad": "Sąd Apelacyjny w Białymstoku",
+     "organ": "SA",
+     "data": null,
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Nadużycie umocowania zachodzi wówczas, gdy pełnomocnik wprawdzie działa w granicach ważnego umocowania, ale wbrew rzeczywistej lub hipotetycznej woli\nmocodawcy, zaś jego czynności przynoszą reprezentowanemu zamiast korzyści straty. Czynność prawna realizująca umowę w takich warunkach jest sprzeczna z\nzasadami współżycia społecznego i nieważna na podstawie art. 58 § 2 k.c."
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/901215"
+    },
+    {
+     "nr": "[DanacoLex nr 0000900504]",
+     "sygnatura": "III AUa 673/24",
+     "sad": "Sąd Apelacyjny w Poznaniu",
+     "organ": "SA",
+     "data": "2025-04-09",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Zgodnie z art. 58 § 2 k.c. nieważna jest czynność prawna sprzeczna z zasadami współżycia społecznego, wyrażająca się m.in. poprzez ustanowienie rażącowygórowanego, a zatem niegodziwego wynagrodzenia. Jednym z najistotniejszych kryterium godziwości (sprawiedliwości) wynagrodzenia za pracę, jestekwiwalentność wynagrodzenia wobec pracy danego rodzaju, przy uwzględnieniu kwalifikacji wymaganych do jej wykonywania, jak też ilości i jakości świadczonejpracy."
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/900504"
+    },
+    {
+     "nr": "[DanacoLex nr 0000900505]",
+     "sygnatura": "III AUa 651/24",
+     "sad": null,
+     "organ": "SA",
+     "data": "2025-04-09",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Sprzeczny z zasadami współżycia społecznego może być niegodziwy cel umowy o pracę, polegający na ustaleniu nadmiernej wysokości wynagrodzenia (rażącowygórowanego), aby otrzymywać zawyżone świadczenia z ubezpieczeń społecznych kosztem innych ubezpieczonych. Zgodnie z art. 58 § 2 k.c. nieważna jestczynność prawna sprzeczna z zasadami współżycia społecznego, wyrażająca się m.in. poprzez ustanowienie rażąco wygórowanego, a zatem niegodziwegowynagrodzenia. Jednym z najistotniejszych kryterium godziwości (sprawiedliwości) wynagrodzenia za pracę, jest ekwiwalentność wynagrodzenia wobec pracydanego rodzaju, przy uwzględnieniu kwalifikacji wymaganych do jej wykonywania, jak też ilości i jakości świadczonej pracy."
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/900505"
+    },
+    {
+     "nr": "[DanacoLex nr 0000899929]",
+     "sygnatura": "I ACa 1623/22",
+     "sad": null,
+     "organ": "SA",
+     "data": "2024-12-20",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Do uznania bezwzględnej nieważności umowy na podstawie art. 58 § 2 k.c. niezbędne jest wykazanie konkretnych okoliczności, świadczących o sprzecznościumowy z zasadami współżycia społecznego. Sama zatem dysproporcja między wartością określonych w umowie wzajemnych świadczeń stron, czy teżdysproporcja pomiędzy ryzykiem osiągnięcia korzyści bądź strat, nie jest wystarczająca dla uznania umowy za sprzeczną z zasadami współżycia. Niezbędne jestdodatkowo wykazanie, że w okolicznościach konkretnej sprawy - z uwagi, przykładowo, na cel umowy, sytuację faktyczną stron, stan świadomości stron i ichmotywację, pozycję stron, sposób wykonywania umowy itp. - umowa pozostaje w kolizji z zasadami słuszności, uczciwego obrotu, uczciwości, czy też lojalności."
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/899929"
+    },
+    {
+     "nr": "[DanacoLex nr 0000898495]",
+     "sygnatura": "I ACa 2634/22",
+     "sad": "Sąd Apelacyjny w Łodzi",
+     "organ": "SA",
+     "data": "2024-01-05",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "W świetle art. 58 § 3 k.c. chodzi o ustalenie, czy uwzględniając konkretne okoliczności, w jakich czynność prawną podjęto, i zakładając rozsądną ich ocenę, doszłobydo dokonania czynności prawnej przez strony bez nieważnych postanowień, czy też nie."
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/898495"
+    },
+    {
+     "nr": "[DanacoLex nr 0000667620]",
+     "sygnatura": "I ACa 989/12",
+     "sad": "Sąd Apelacyjny w Poznaniu",
+     "organ": "SA",
+     "data": "2013-01-30",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Za pomocą reguł wykładni nie można nigdy dokonywać ustaleń całkowicie sprzecznych z treścią umowy.\nI ACa 841/12, Ochrona stosunku członkostwa w stowarzyszeniu. - Wyrok Sądu Apelacyjnego w\nGdańsku\n\n\n\n\n\n\n\n\nTEZA  | aktualnaSkoro statut stowarzyszenia nie jest ustawą, a jako jedyny \"akt prawny\" określa zasady funkcjonowania stowarzyszenia należy go traktować jako czynność prawną -\numowę, zaś stosunek członkostwa jako stosunek cywilnoprawny, do którego zastosowani e mają przepisy kodeksu cywilnego. W celu ochrony stosunku członkostwa w\nprzypadku uchybienia normie ustawowej można żądać stwierdzenia (ustalenia) nieważności uchwały (art. 58 § 1 k.c.), w razie sprzeczności uchwały władz\nstowarzyszenia z zasadami współżycia społecznego można domagać się stwierdzenia nieważności uchwały na podstawie art. 58 § 2 k.c., w przypadku zaś naruszenia\npostanowień statutu (czyli umowy) można żądać ustalenia istnienia stosunku członkostwa, względnie bezskuteczności uchwały pozbawiającej członkostwa."
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/667620"
+    }
+   ],
+   "orzeczen_razem": 7132,
+   "orzeczen_nastepna_strona": "[DanacoLex nr 0000667620]",
+   "linie": [
+    {
+     "nr": "[DanacoLex nr 0174217282]",
+     "rodzaj": "budowana",
+     "tytul": "art. 58 KC — linia wokół IV CSK 53/13 (SN, 2013-05-21)",
+     "orzeczen": 1310,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 1309,
+     "wiazan_mocnych": 995,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0000974600]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174364924]",
+     "rodzaj": "budowana",
+     "tytul": "art. 58 KC — linia wokół II CSKP 10/22 (SN, 2022-06-24)",
+     "orzeczen": 637,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 636,
+     "wiazan_mocnych": 636,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0002774303]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174086875]",
+     "rodzaj": "budowana",
+     "tytul": "art. 58 KC — linia wokół I CSKP 166/21 (SN, 2021-09-16)",
+     "orzeczen": 551,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 550,
+     "wiazan_mocnych": 550,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0002764438]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174351835]",
+     "rodzaj": "budowana",
+     "tytul": "art. 58 KC — linia wokół II CSKP 701/22 (SN, 2022-06-20)",
+     "orzeczen": 558,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 557,
+     "wiazan_mocnych": 540,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0002610074]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174203952]",
+     "rodzaj": "budowana",
+     "tytul": "art. 58 KC — linia wokół II UZP 2/05 (SN, 2005-04-27)",
+     "orzeczen": 861,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 860,
+     "wiazan_mocnych": 526,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0000916172]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174204220]",
+     "rodzaj": "budowana",
+     "tytul": "art. 58 KC — linia wokół III UK 89/05 (SN, 2005-08-09)",
+     "orzeczen": 754,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 753,
+     "wiazan_mocnych": 467,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0000916872]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174352996]",
+     "rodzaj": "budowana",
+     "tytul": "art. 58 KC — linia wokół II CSKP 1030/22 (SN, 2022-05-18)",
+     "orzeczen": 448,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 447,
+     "wiazan_mocnych": 432,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0002621539]"
+    },
+    {
+     "nr": "[DanacoLex nr 0173928160]",
+     "rodzaj": "budowana",
+     "tytul": "art. 58 KC — linia wokół II UK 16/05 (SN, 2005-08-04)",
+     "orzeczen": 510,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 509,
+     "wiazan_mocnych": 371,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0000916839]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174208174]",
+     "rodzaj": "budowana",
+     "tytul": "art. 58 KC — linia wokół III UK 7/09 (SN, 2009-05-19)",
+     "orzeczen": 497,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 496,
+     "wiazan_mocnych": 361,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0000928928]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174367700]",
+     "rodzaj": "budowana",
+     "tytul": "art. 58 KC — linia wokół II CSKP 820/23 (SN, 2023-10-25)",
+     "orzeczen": 340,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 339,
+     "wiazan_mocnych": 332,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0002805893]"
+    }
+   ],
+   "linii_razem": 2075,
+   "komentarze": [
+    {
+     "nr": "[DanacoLex nr 0173823674]",
+     "publikacja": "Kodeks cywilny wyd. 2. Komentarz",
+     "autor": "Beata J. Kowalczyk",
+     "stan_prawny": "1 lipca 2024",
+     "tresc": "Art. 58. [Nieważność bezwzględna; Klauzula salwatoryjna]\n\n§ 1. Czynność prawna sprzeczna z ustawą albo mająca na celu obejście ustawy jest nieważna‚ chyba że właściwy przepis przewiduje inny skutek, w szczególności ten‚ iż na miejsce nieważnych postanowień czynności prawnej wchodzą odpowiednie przepisy ustawy.\n\n§ 2. Nieważna jest czynność prawna sprzeczna z zasadami współżycia społecznego.\n\n§ 3. Jeżeli nieważnością jest dotknięta tylko część czynności prawnej‚ czynność pozostaje w mocy co do pozostałych części‚ chyba że z okoliczności wynika‚ iż bez postanowień dotkniętych nieważnością czynność nie zostałaby dokonana.\n\n 1. Termin „nieważność” odnosi się do czynności‚ którym ustawa odmawia znaczenia‚ ponieważ nie wywołują skutków prawnych. Z tego punktu widzenia może być uznana za nieważną tylko pewna czynność prawna, jak umowa czy też inne oświadczenie woli lub akt administracyjny zastępujący czynność cywilnoprawną1106. Koncepcja nieważności wywodzi się z ius strictum‚ które nie może być korygowane za pomocą ocen sędziowskich zgodnie z wymaganiami życia1107. Koncepcja nieważności czynności prawnej znana była już w starożytnym Rzymie, o czym świadczyć może m.in. reguła stworzona przez jurystę rzymskiego Paulusa: quod ab initio vitiosum est‚ non potest tractu temporis convalescere, tj. czynność prawna od początku nieważna nie może być uzdrowiona przez upływ czasu. Już w prawie rzymskim przewidywano także sankcję nieważności z powodu sprzeczności z ustawą (contra legem). W odniesieniu do niej Rzymianie rozwinęli stosowany do dziś podział aktów normatywnych na leges perfectae (przewidywały jedynie nieważność zakazanej czynności), leges minus quam perfectae (nakładały tylko sankcję karną), leges imperfectae (pozbawione konsekwencji prawnych). W czasach porzymskich wprowadzono dodatkowo nazwę leges plus quam perfectae, dla sytuacji, gdy czynności były zarazem nieważne i karalne. Na równi z czynnościami contra legem Rzymianie stawiali czynności zgodne z brzmieniem ustawy‚ ale obchodzące ją w sprzecznym z nią celu (in fraudem legis)1108. Ponadto sankcją nieważności objęte były także czynności przeciwne dobrym obyczajom (contra bonos mores), np. obietnica spadku po osobie żyjącej oraz czynności formalne nieobyczajnej treści np. przyrzeczenie stypulacyjne popełnienia świętokradztwa1109.\n\nNieważność określona w art. 58 ma charakter: pierwotny, gdyż czynność prawna jest nieważna od początku, od chwili jej „dokonania” (ex tunc, ab initio), definitywny, czynność nieważna nie może być bowiem konwalidowana, a także powszechny‚ jako że działa erga omnes. Może się na nią powołać każda osoba, która ma w tym interes prawny‚ a zatem nie tylko strona nieważnej czynności prawnej. Ponadto nieważność ta powstaje z mocy prawa (ex lege), dlatego sądy muszą ją brać pod uwagę z urzędu (ex officio)‚ a nie wyłącznie na skutek zarzutu strony postępowania1110.\n\n2. Charakter prawny nieważności z art. 58 przesądza o tym‚ że sankcja ta realizuje się bez konieczności jakichkolwiek dodatkowych oświadczeń woli stron czynności prawnej, tj. oświadczenia o uchyleniu się od skutków prawnych czynności czy innych aktów administracyjnych lub orzeczeń sądowych. Osoba mająca interes prawny może podnieść zarzut nieważności czynności prawnej w procesie o świadczenie‚ o ukształtowanie prawa lub stosunku prawnego‚ a jeżeli brak jest innych możliwości ochrony jej praw, może wytoczyć powództwo o ustalenie (stwierdzenie) nieważności czynności prawnej na podstawie art. 189 k.p.c. Orzeczenie sądowe ustalające nieważność czynności prawnej ma charakter jedynie deklaratoryjny, ponieważ potwierdza fakt nieważności czynności, nie kreując go. Uprawnienie do wystąpienia z żądaniem stwierdzenia nieważności czynności prawnej nie ulega przedawnieniu1111.\n\nZawarte w art. 58 § 1 ab initio sformułowanie „czynność prawna sprzeczna z ustawą” dotyczy czynności, w której treści wyrażony został – obok zamiaru wywołania skutku prawnego – zamiar osiągnięcia skutku niedozwolonego. Sprzeczna z ustawą będzie także wola stron zmierzająca do zmiany ustawy, np. kiedy strony nazwą umową o dzieło zobowiązanie, którego przedmiotem nie jest dzieło w rozumieniu art. 627 k.c.1112 Natomiast „obejście prawa” polega na osiągnięciu zabronionego celu za pomocą czynności prawnie dozwolonej1113. O sprzeczności czynności prawnej z ustawą decyduje przejawiona wola, która stanowi treść czynności, natomiast w konstrukcji obejścia ustawy istotna jest wola wewnętrzna skierowana na osiągnięcie celu niedozwolonego1114. Przy tym do uznania, iż czynność prawna zmierza in fraudem legis, konieczne jest, aby wszystkie strony miały świadomość takiego stanu rzeczy i świadomie dokonały czynności w celu obejścia prawa1115. Sankcja nieważności jest z mocy art. 58 § 1 wyłączona, jeżeli właściwy przepis przewiduje inny skutek. Nie jest w szczególności nieważna czynność sprzeczna z ustawą, gdy z mocy właściwego przepisu na miejsce nieważnych postanowień czynności wchodzą odpowiednie przepisy ustawy (art. 58 § 1 in fine)1116.\n\n3. Artykuł 58 § 1 odnosi się wyłącznie do czynności, których treść sprzeczna jest z normami prawa bezwzględnie obowiązującymi (ius cogens)1117. Chodzi tu nie tylko o normy zawarte w ustawach, ale w ogóle o wszelkie obowiązujące przepisy prawa. Tak samo „właściwym przepisem” przewidującym inny skutek niż nieważność nie musi być przepis ustawy, lecz może być to każdy obowiązujący przepis prawa1118. Jednak nie może uchodzić za nieważną w myśl art. 58 § 1 czynność prawna, w której określono tzw. naturalia negotii inaczej, niż przewiduje ustawa. Naturalia negotii to postanowienia uboczne, nieistotne dla powstania ważnej czynności prawnej, które dotyczą już samych skutków prawnych związanych z określonym rodzajem czynności prawnej1119.\n\n4. Przepis art. 58 § 2 zapobiega nieakceptowanej przez system prawny sprzeczności między treścią norm postępowania ustanowionych na podstawie zasady autonomii woli przez czynności prawne a treścią przyjętych w społeczeństwie zasad moralnych. Negatywna ocena czynności prawnej może być ukształtowana tylko po dokonaniu oceny moralnej jej treści, celu lub skutków. Nieważność takiej czynności następuje tylko przez odwołanie się do ogólnie przyjętej w kulturze naszego społeczeństwa zasady, że prawo nie może tolerować stosunków prawnych, które pozostawałyby w kolizji z powszechnie akceptowanymi wartościami1120. Sprzeczność czynności prawnej tylko z dobrymi obyczajami, bez równoczesnej sprzeczności z zasadami współżycia społecznego, nie powoduje jej nieważności, ponieważ norma wyrażona w art. 58 § 2 nie może być interpretowana rozszerzająco1121. Zastosowanie komentowanej regulacji może mieć miejsce jedynie w odniesieniu do stosunków prawnych mających charakter cywilnoprawny, np. tytułów prawnych, których źródłem jest stosunek zobowiązaniowy1122. W najnowszym orzecznictwie wskazuje się, że do ustalenia bezwzględnej nieważności czynności prawnej z powodu sprzeczności z zasadami współżycia społecznego bierze się pod uwagę okoliczności konkretnego przypadku, ponieważ jest to zagadnienie kontekstu faktycznego, np. działanie pod wpływem nacisku kontrahenta, wykorzystanie swoich wpływów albo pozycji związanej z zajmowanym stanowiskiem, z którym wiąże się decydowanie o sytuacji prawnej kontrahenta, wszelkie działania podjęte przed zawarciem umowy, a mające wpływ na jej treść, w tym na ekwiwalentność świadczeń1123. Zgodnie z najnowszym orzecznictwem uznane za nieważne jako niezgodne z zasadami współżycia społecznego może być w konkretnych okolicznościach np. ustalenie rażąco wysokiego wynagrodzenia za pracę, rażąca dysproporcja świadczeń, zastrzeganie nadmiernie wysokich odsetek, które nie mają uzasadnienia ani w inflacji, ani w normalnie osiąganych zyskach‚ naganne zachowanie jednej strony umowy wymierzone przeciwko drugiej stronie i wypełniające znamiona przestępstwa‚ ustalenie klauzuli zawierającej niejednoznacznie określony warunek ryzyka walutowego, które godzi w równowagę kontraktową stron na poziomie informacyjnym1124. W opinii Sądu Najwyższego sprzeczna z zasadami społecznymi jest także koluzja‚ tj. umowa zawarta przez reprezentanta w zmowie z kontrahentem i ze szkodą dla interesów reprezentowanego, ewentualnie umowa z udziałem pełnomocnika działającego sprzecznie z rzeczywistą lub domniemaną wolą mocodawcy‚ o czym osoba trzecia – strona tej umowy – wiedziała lub bez trudu (przy dołożeniu należytej staranności) mogła się dowiedzieć1125. W literaturze przyjmuje się‚ że klauzule abuzywne stanowią postać sprzeczności umowy z zasadami współżycia społecznego (art. 58 § 2)1126. Sankcja przewidziana w art. 58 § 2 może być uzasadniona wyłącznie w przypadkach, gdy nie ma możliwości zastosowania przepisu‚ który przewiduje sankcję łagodniejszą‚ zapewniającą uprawnionemu wystarczającą ochronę‚ np. art. 527 § 1 k.c.\n\n5. Częściowa nieważność czynności prawnej ma swoje źródło w prawie rzymskim‚ a jej wyrazem jest skonstruowana przez Bartolusa zasada utile per inutile non vitiatur (to‚ co jest właściwe‚ nie jest obciążone wadą tego, co niewłaściwe)1127. Nieważność częściowa musi na podstawie reguł ogólnych opierać się na przesłankach wskazanych w art. 58 § 3. Czynność wywołuje główne‚ określone w oświadczeniu woli skutki prawne – z pominięciem takich postanowień, które są sprzeczne z ius cogens lub z zasadami współżycia społecznego albo niemożliwe do wykonania1128. Przesłanką decydującą o utrzymaniu części czynności prawnej w mocy jest zatem to‚ czy strony zawarłyby czynność bez postanowień nieważnych1129. Nieważność, o której mowa w komentowanym artykule, nie może dotyczyć „części” postanowienia umownego, może dotyczyć jednak części czynności prawnej, np. tylko niektórych postanowień (accidentalia negotii)1130. Muszą one niewątpliwie dać się oddzielić od reszty umowy, nie mogą być postanowieniami o charakterze przedmiotowo istotnym‚ a ponadto musi istnieć podstawa do przyjęcia, że strony zawarłyby umowę nawet bez postanowień uznanych za nieważne1131. Jeżeli jednak skutkiem wyeliminowania z umowy niedozwolonego postanowienia umownego będzie brak możliwości określenia elementów przedmiotowo istotnych, np. głównego zobowiązania stron umowy, to konieczne będzie unieważnienie całej umowy ex tunc1132. W przypadku niemożności zastosowania art. 58 i unieważnienia określonych, budzących wątpliwości postanowień umownych pomocne mogą być art. 3851 § 1 k.c. i ewentualne uznanie danego postanowienia umownego za nieuczciwe, a w konsekwencji bezskuteczne1133."
+    },
+    {
+     "nr": "[DanacoLex nr 0173823673]",
+     "publikacja": "Balwicka-Szczyrba M., Sylwestrzak A. (red.)",
+     "autor": "Balwicka-Szczyrba M., Sylwestrzak A. (red.)",
+     "stan_prawny": "",
+     "tresc": "Art. 58. [Nieważność bezwzględna; Klauzula salwatoryjna]\n§ 1. Czynność prawna sprzeczna z ustawą albo mająca na celu obejście ustawy jest nieważna‚ chyba że właściwy przepis przewiduje inny skutek, w szczególności ten‚ iż na miejsce nieważnych postanowień czynności prawnej wchodzą odpowiednie przepisy ustawy.\n§ 2. Nieważna jest czynność prawna sprzeczna z zasadami współżycia społecznego.\n§ 3. Jeżeli nieważnością jest dotknięta tylko część czynności prawnej‚ czynność pozostaje w mocy co do pozostałych części‚ chyba że z okoliczności wynika‚ iż bez postanowień dotkniętych nieważnością czynność nie zostałaby dokonana.\n1. Termin „nieważność” odnosi się do czynności‚ którym ustawa odmawia znaczenia‚ ponieważ nie wywołują skutków prawnych. Z tego punktu widzenia może być uznana za nieważną tylk o pewna czynność prawna, jak umowa czy też inne oświadczenie woli lub akt administracyjny zastępujący czynność cywilnoprawną 1106 . Koncepcja nieważności wywodzi się z ius strictum ‚ które nie może być korygowane za pomocą ocen sędziowskich zgodnie z wymaganiami życia 1107 . Koncepcja nieważności czynności prawnej znana była już w starożytnym Rzymie, o czym świadczyć może m.in. reguła stworzona przez jurystę rzymskiego Paulusa: quod ab initio vitiosum est‚ non potest tractu temporis convalescere , tj. czynność prawna od początku nieważna nie może być uzdrowiona prze z upływ czasu. Już w prawie rzymskim przewidywano także sankcję nieważności z powodu sprzeczności z ustawą ( contra legem ). W odniesieniu do niej Rzymianie rozwinęli stosowany do dziś podział aktów normatywnych na leges perfectae (przewidywały jedynie nieważność zakazanej czynności), leges minus quam perfectae (nakładały tylko sankcję karną), leges imperfectae (pozbawione konsekwencji prawnych). W czasach porzymskich wprowadzono dodatkowo nazwę leges plus quam perfectae , dla sytuacji, gdy czynności były zarazem nieważne i karalne. Na równi z czynnościami contra legem Rzymianie stawiali czynności zgodne z brzmieniem ustawy‚ ale obchodzące ją w sprzecznym z nią celu ( in fraudem legis ) 1108 . Ponadto sankcją nieważności objęte były także czynności przeciwne dobrym obyczajom ( contra bonos mores ), np. obietnica spadku po osobie żyjącej oraz czynności formalne nieobyczajnej treści np. przyrzeczenie stypulacyjne popełnienia świętokradztwa 1109 .\nNieważność określona w art. 58 ma charakter: pierwotny, gdyż czynność prawna jest nieważna od początku, od chwili jej „dokonania” ( ex tunc , ab initio ), definitywny, czynność nieważna nie może być bowiem konwalidowana, a także powszechny‚ jako że działa erga omnes . Może się na nią powołać każda osoba, która ma w tym interes prawny‚ a zatem nie tylko strona nieważnej czynności prawnej. Ponadto nieważnoś ć ta powstaje z mocy prawa ( ex lege ), dlatego sądy muszą ją brać pod uwagę z urzędu ( ex officio )‚ a nie wyłącznie na skutek zarzutu strony postępowania 1110 .\n2. Charakter prawny nieważności z art. 58 przesądza o tym‚ że sankcja ta realizuje się bez konieczności jakichkolwiek dodatkowych oświadczeń woli stron czynności prawnej, tj. oświadczenia o uchyleniu się od skutków prawnych czynności czy innych aktów administracyjnych lub orzeczeń sądowych. Osoba mająca interes prawny może podnieść zarzut nieważności czynności prawnej w procesie o świadczenie‚ o ukształtowanie prawa lub stosunku prawnego‚ a jeżeli brak jest innych możliwości ochrony jej praw, może wytoczyć powództwo o ustalenie (stwierdzenie) nieważności czynności prawnej na podstawie art. 189 k.p.c. Orzeczenie sądowe ustalające nieważność czynności prawnej ma charakter jedynie deklaratoryjny, ponieważ potwierdza fakt nieważności czynności, nie kreując go. Uprawnienie do wystąpienia z żądaniem stwierdzenia nieważności czynności prawnej nie ulega przedawnieniu 1111 .\nZawarte w art. 58 § 1 ab initio sformułowanie „czynność prawna sprzeczna z ustawą” dotyczy czynności, w której treści wyrażony został – obok zamiaru wywołania skutku prawnego – zamiar osiągnięcia skutku niedozwolonego. Sprzeczna z ustawą będzie także wola stron zmierzająca do zmiany ustawy, np. kiedy strony nazwą umową o dzieło zobowiązanie, którego przedmiotem nie jest dzieło w rozumieniu art. 627 k.c. 1112 Natomiast „obejście prawa” polega na osiągnięciu zabronionego celu za pomocą czynności praw nie dozwolonej 1113 . O sprzeczności czynności prawnej z ustawą decyduje przejawiona wola, która stanowi treść czynności, natomiast w konstrukcji obejścia ustawy istotna jest wola wewnętrzna skierowana na osiągnięcie celu niedozwolonego 1114 . Przy tym do uznania, iż czynność prawna zmierza in fraudem legis , konieczne jest, aby wszystkie strony miały świadomość takiego stanu rzeczy i świadomie dokonały czynności w celu obejścia prawa 1115 . Sankcja nieważności jest z mocy art. 58 § 1 wyłączona, jeżeli właściwy przepis przewiduje inny skutek. Nie jest w szczególności nieważna czynność sprzeczna z ustawą, gdy z mocy właściwego przepisu na miejsce nieważnych postanowień czynności wchodzą odpowiednie przepisy ustawy (art. 58 § 1 in fine ) 1116 .\n3. Artykuł 58 § 1 odnosi się wyłącznie do czynności, których treść sprzeczna jest z normami prawa bezwzględnie obowiązującymi ( ius cogens ) 1117 . Chodzi tu nie tylko o normy zawarte w ustawach, ale w ogóle o wszelkie obowiązujące przepisy prawa. Tak samo „właściwym przepisem” przewidującym inny skutek niż nieważność nie musi być przepis ustawy, lecz może być to każdy obowiązujący przepis prawa 1118 . Jednak nie może uchodzić za nieważną w myśl art. 58 § 1 czynność prawna, w której określono tzw. naturalia negotii inaczej, niż przewiduje ustawa. Naturalia negotii to postanowienia uboczne, nieis totne dla powstania ważnej czynności prawnej, które dotyczą już samych skutków prawnych związanych z określonym rodzajem czynności prawnej 1119 .\n4. Przepis art. 58 § 2 zapobiega nieakceptowanej przez system prawny sprzeczności między treścią norm postępowania ustanowionych na podstawie zasady autonomii woli przez czynności prawne a treścią przyjętych w społeczeństwie zasad moralnych. Negatywna ocena czynności prawnej może być ukształtowana tylko po dokonaniu oceny moralnej jej tre ści, celu lub skutków. Nieważność takiej czynności następuje tylko przez odwołanie się do ogólnie przyjętej w kulturze naszego społeczeństwa zasady, że prawo nie może tolerować stosunków prawnych, które pozostawałyby w kolizji z powszechnie akceptowanymi wartościami 1120 . Sprzeczność czynności prawnej tylko z dobrymi obyczajam i, bez równoczesnej sprzeczności z zasadami współżycia społecznego, nie powoduje jej nieważności, ponieważ norma wyrażona w art. 58 § 2 nie może być interpretowana rozszerzająco 1121 . Zastosowanie komentowanej regulacji może mieć miejsce jedynie w odniesieniu do stosunków prawnych mających charakter cywilnoprawny, np. tytułów prawnych, których źródłem jest stosunek zobowiązaniowy 1122 . W najnowszym orzecznictwie wskazuje się, że do ustalenia bezwzględnej nieważności czynności prawnej z powodu sprzeczności z zasadami współżycia społecznego bierze się pod uwagę okoliczności konkretnego przypadku, ponieważ jest to zagadnienie kontekstu faktycznego, np. działanie pod wpływem nacisku kontrahenta, wykorzystanie swoich wpływów albo pozycji związanej z zajmowanym stanowiskiem, z którym wiąże się decydowanie o sytuacji prawnej kontrahenta, wszelkie działania podjęte przed zawarciem umowy, a mające wpływ na jej treść, w tym na ekwiwalentność świadczeń 1123 . Zgodnie z najnowszym orzecznictwem uznane za nieważne jako niezgodne z zasadami współżycia społecznego może być w konkretnych okolicznościach np. ustalenie rażąco wysokiego wynagrodzenia za pracę, rażąca dysproporcja świadczeń, zastrzeganie nadmiernie wysokich odsetek, które nie mają uzasadnienia ani w inflacji, ani w normalnie osiąganych zyskach‚ naganne zachowanie jednej strony umowy wymierzone przeciwko drugiej stronie i wypełniające znamiona przestępstwa‚ ustalenie klauzuli zawierającej niejednoznacznie określony warunek ryzyka walutowego, które godzi w równowagę kontraktową stron na poziomie informacyjnym 1124 . W opinii Sądu Najwyższego sprzeczna z zasadami społecznymi jest także koluzja‚ tj. umowa zawarta przez reprezentanta w zmowie z kontrahentem i ze szkodą dla interesów reprezentowanego, ewentualnie umowa z udziałem pełnomocnika działającego sprzecznie z rzeczywistą lub domniemaną wolą mocodawcy‚ o czym osoba trzecia – strona tej umowy – wiedziała lub bez trudu (przy dołożeniu należytej staranności) mogła się dowiedzieć 1125 . W literaturze przyjmuje się‚ że klauzule abuzywne stanowią postać sprzeczności umowy z zasadami współżycia społecznego (art. 58 § 2) 1126 . Sankcja przewidziana w art. 58 § 2 może być uzasadniona wyłącznie w przypadkach, gdy nie ma możliwości zastosowania przepisu‚ który przewiduje sankcję łagodniejszą‚ zapewniającą uprawnionemu wystarczającą ochronę‚ np. art. 527 § 1 k.c.\n5. Częściowa nieważność czynności prawnej ma swoje źródło w prawie rzymskim‚ a jej wyrazem jest skonstruowana przez Bartolusa zasada utile per inutile non vitiatur (to‚ co jest właściwe‚ nie jest obciążone wadą tego, co niewłaściwe) 1127 . Nieważność częściowa musi na podstawie reguł ogólnych opierać się na przesłankach wskazanych w art. 58 § 3. Czynność wywołuje główne‚ określone w oświadczeniu woli skutki prawne – z pominięciem takich postanowień, które są sprzeczne z ius cogens lub z zasadami współżycia społecznego albo niemożliwe do wykonania 1128 . Przesłanką decydującą o utrzymaniu cz ęści czynności prawnej w mocy jest zatem to‚ czy strony zawarłyby czynność bez postanowień nieważnych 1129 . Nieważność, o której mowa w komentowanym artykule, nie może dotyczyć „części” postanowienia umownego, może dotyczyć jednak części czynności prawnej, np. tylko niektórych posta nowień ( accidentalia negotii ) 1130 . Muszą one niewątpliwie dać się oddzielić od reszty umowy, nie mogą być postanowieniami o charakterze przedmiotowo istotnym ‚ a ponadto musi istnieć podstawa do przyjęcia, że strony zawarłyby umowę nawet bez postanowień uznanych za nieważne 1131 . Jeżeli jednak skutkiem wyeliminowania z umowy niedozwolonego postanowienia umownego będzie brak możliwości określenia elementów przedmiotowo istotnych, np. głównego zobowiązania stron umowy, to konieczne będzie unieważnienie całej umowy ex tunc 1132 . W przypadku niemożności zastosowania art. 58 i unieważnienia określonych, budzących wątpliwości postanowień umownych pomocne mogą być art. 385 1 § 1 k.c. i ewentualne uznanie danego postanowienia umownego za nieuczciwe, a w konsekwencji bezskuteczne 1133 ."
+    }
+   ],
+   "kolejka": {
+    "orzeczen_bez_przepisu_glownego_w_akcie": 7500,
+    "zrodlo_licznika": "wspolne.kolejka_reczna, etap przepis-glowny"
+   },
+   "zrodlo_danych": "postgresql"
+  }
+ ],
+ "czas_ms": {
+  "razem": 2.17,
+  "rozbior": 0.02,
+  "tor_doslowny": 0.29,
+  "rrf": 0.01,
+  "zlozenie": 1.84
+ },
+ "prog_ms": 10.0,
+ "czas_szukania_ms": 0.33,
+ "prog_dotrzymany": true,
+ "prog_zlozenia_ms": 20.0,
+ "prog_zlozenia_dotrzymany": true
+}

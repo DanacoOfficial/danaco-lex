@@ -1,0 +1,69 @@
+{
+ "n": 158187,
+ "tokenizacja_s": 12.1,
+ "A_tokeny_sr": 148.9,
+ "A_mediana": 110,
+ "A_p90": 237,
+ "A_sr_w_oknie_128": 96.5,
+ "A_ucietych_128": 67173,
+ "B_tokeny_sr": 49.6,
+ "B_max": 362,
+ "B_ucietych_128": 270,
+ "teza_tokeny_sr": 136.3,
+ "prefiks_tokeny_sr": 14.7,
+ "prefiks_p99": 55,
+ "A_znaki_sr": 583,
+ "B_znaki_sr": 185,
+ "B_znaki_max": 1097,
+ "prefiks_znaki_sr": 42,
+ "prefiks_znaki_max": 946,
+ "prefiks_ponad_150_zn": 2291,
+ "roznych_artykulow": 5608,
+ "top10_artykulow": [
+  [
+   "Art. 398⁹ · Kodeks postępowania cywilnego · Przesłanki przyjęcia skarg",
+   13861
+  ],
+  [
+   "Art. 233 · Kodeks postępowania cywilnego · Zasada swobodnej oceny dowo",
+   7817
+  ],
+  [
+   "Art. 6 · Kodeks cywilny · Ciężar dowodu - onus probandi",
+   2353
+  ],
+  [
+   "Art. 535 · Kodeks postępowania karnego · Rozprawa i posiedzenie w spra",
+   2117
+  ],
+  [
+   "Art. 385 · Kodeks postępowania cywilnego · Oddalenie apelacji",
+   1954
+  ],
+  [
+   "Art. 98 · Kodeks postępowania cywilnego · Koszty procesu",
+   1822
+  ],
+  [
+   "Art. 386 · Kodeks postępowania cywilnego · Rozstrzygnięcia sądu drugie",
+   1769
+  ],
+  [
+   "Art. 7 · Kodeks postępowania karnego · Zasada swobodnej oceny dowodów",
+   1518
+  ],
+  [
+   "Art. 385¹ · Kodeks cywilny · Niedozwolone postanowienia umowne",
+   1462
+  ],
+  [
+   "Art. 481 · Kodeks cywilny · Odsetki za opóźnienie w spełnianiu świadcz",
+   1372
+  ]
+ ],
+ "artykulow_z_1_teza": 1826,
+ "identycznych_etykiet_A": 22231,
+ "identycznych_etykiet_B": 37837,
+ "zlozonych_norm": 13149,
+ "czlon1_z_utraconym_indeksem_gornym_3989_4241_itp": 7410
+}

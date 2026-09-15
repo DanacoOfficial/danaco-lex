@@ -1,0 +1,5060 @@
+{
+ "art. 415 kc": {
+  "jednostka_id": 36632,
+  "orzeczen_razem_pg": 2057,
+  "powolujacych_orzeczen": 20336,
+  "pg_rozklad": [
+   [
+    "bez-tezy",
+    "powolanie-najczestsze",
+    1561
+   ],
+   [
+    "z-autoteza",
+    "norma-autotezy",
+    56
+   ],
+   [
+    "z-autoteza",
+    "norma-tezy",
+    335
+   ],
+   [
+    "z-autoteza",
+    "powolanie-najczestsze",
+    28
+   ],
+   [
+    "z-teza",
+    "norma-tezy",
+    1
+   ],
+   [
+    "z-teza",
+    "powolanie-najczestsze",
+    71
+   ],
+   [
+    "z-teza",
+    "powolanie-teza-yaml",
+    5
+   ]
+  ],
+  "orz_w_odpowiedzi": 20,
+  "z_teza_w_odpowiedzi": 20,
+  "z_teza_postac_teza": 20,
+  "tylko_fragment": 0,
+  "pierwsza_fragment": 2,
+  "z_norma_ten_w_odpowiedzi": 1,
+  "tez_z_norma_ten": 802,
+  "orzeczen_z_norma_ten_teza": 730,
+  "orzeczen_z_norma_ten_teza_bramka": 463,
+  "wg_pochodzenia": {
+   "autoteza-ai-baza": 623,
+   "autoteza-gpu": 120
+  },
+  "orzeczen_z_norma_ten_autoteza_tab": 104,
+  "autoteza_tab_do_publikacji": 104,
+  "autoteza_tab_poza_teza": 66,
+  "orzeczen_suma_teza_lub_autoteza": 796,
+  "orzeczen_bez_aktu_ten_numer": 0,
+  "rozklad_N": {
+   "pg=inny": 361,
+   "powolanie_ten": 704,
+   "pg=ten": 355,
+   "pg=brak": 14,
+   "duplikat": 15
+  },
+  "rozklad_NA_minus_N": {
+   "pg=inny": 13,
+   "pg=ten": 53,
+   "powolanie_ten": 61
+  },
+  "pozycje_N_pod_pg": {
+   "ile": 355,
+   "na_str1": 1,
+   "pierwsze": [
+    4,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86
+   ],
+   "mediana": 280
+  },
+  "strona": [
+   {
+    "nr": 265829,
+    "sygn": "III CK 271/02",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 32,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 319828,
+    "sygn": "I CK 318/05",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 4,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 901115,
+    "sygn": "I PSKP 24/25",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 2866906,
+    "sygn": "II CSKP 351/23",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "norma-tezy",
+    "cytowan": 0,
+    "tez_w_odp": 2,
+    "postaci": {
+     "teza": 2
+    },
+    "pochodzenie": {
+     "baza-zastana": 1,
+     "autoteza-ai-baza": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [
+     "art. 415 k.c. w związku z art. 5 ust. 1 pkt 4 ustawy z 13 września 1996 r. o utr"
+    ],
+    "norma_ten": true,
+    "w_zbiorze_N": true,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 899274,
+    "sygn": "III APa 1/24",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 672094,
+    "sygn": "I ACa 846/12",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 2980384,
+    "sygn": "I C 440/19",
+    "organ": "SR",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 896176,
+    "sygn": "I C 1046/14",
+    "organ": "SR",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 0,
+    "tez_w_odp": 2,
+    "postaci": {
+     "fragment-uzasadnienia": 1,
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1,
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "fragment-uzasadnienia",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 798181,
+    "sygn": "V GC 161/13",
+    "organ": "SR",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 0,
+    "tez_w_odp": 2,
+    "postaci": {
+     "fragment-uzasadnienia": 1,
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1,
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "fragment-uzasadnienia",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 2477139,
+    "sygn": "I C 998/18",
+    "organ": "inny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 2573006,
+    "sygn": "I C 917/18",
+    "organ": "inny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 2563566,
+    "sygn": "I C 921/18",
+    "organ": "inny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 2525346,
+    "sygn": "I C 1117/19",
+    "organ": "inny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 2676875,
+    "sygn": "I C 31/19",
+    "organ": "inny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 2472800,
+    "sygn": "I C 1124/18",
+    "organ": "inny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 1044758,
+    "sygn": "I C 245/13",
+    "organ": "powszechny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 7,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 1270980,
+    "sygn": "I C 1988/18",
+    "organ": "powszechny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 3,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 1143425,
+    "sygn": "V GC 314/15",
+    "organ": "powszechny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 2,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 1206758,
+    "sygn": "V P 60/16",
+    "organ": "powszechny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 1189954,
+    "sygn": "V GC 318/17",
+    "organ": "powszechny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   }
+  ]
+ },
+ "art. 233 kpc": {
+  "jednostka_id": 34106,
+  "orzeczen_razem_pg": 21899,
+  "powolujacych_orzeczen": 120382,
+  "pg_rozklad": [
+   [
+    "bez-tezy",
+    "powolanie-najczestsze",
+    14776
+   ],
+   [
+    "z-autoteza",
+    "norma-autotezy",
+    5421
+   ],
+   [
+    "z-autoteza",
+    "norma-tezy",
+    452
+   ],
+   [
+    "z-autoteza",
+    "powolanie-najczestsze",
+    820
+   ],
+   [
+    "z-teza",
+    "norma-autotezy",
+    30
+   ],
+   [
+    "z-teza",
+    "powolanie-najczestsze",
+    299
+   ],
+   [
+    "z-teza",
+    "powolanie-teza-yaml",
+    101
+   ]
+  ],
+  "orz_w_odpowiedzi": 20,
+  "z_teza_w_odpowiedzi": 20,
+  "z_teza_postac_teza": 20,
+  "tylko_fragment": 0,
+  "pierwsza_fragment": 0,
+  "z_norma_ten_w_odpowiedzi": 0,
+  "tez_z_norma_ten": 2136,
+  "orzeczen_z_norma_ten_teza": 1985,
+  "orzeczen_z_norma_ten_teza_bramka": 943,
+  "wg_pochodzenia": {
+   "autoteza-ai-baza": 1791,
+   "autoteza-gpu": 213
+  },
+  "orzeczen_z_norma_ten_autoteza_tab": 6153,
+  "autoteza_tab_do_publikacji": 5752,
+  "autoteza_tab_poza_teza": 6109,
+  "orzeczen_suma_teza_lub_autoteza": 8094,
+  "orzeczen_bez_aktu_ten_numer": 1,
+  "rozklad_N": {
+   "pg=inny": 1397,
+   "powolanie_ten": 1941,
+   "pg=ten": 562,
+   "duplikat": 76,
+   "pg=brak": 26
+  },
+  "rozklad_NA_minus_N": {
+   "pg=ten": 5435,
+   "powolanie_ten": 2667,
+   "pg=inny": 623,
+   "pg=brak": 51
+  },
+  "pozycje_N_pod_pg": {
+   "ile": 562,
+   "na_str1": 0,
+   "pierwsze": [
+    433,
+    442,
+    453,
+    455,
+    463,
+    474,
+    475,
+    502,
+    507,
+    509
+   ],
+   "mediana": 4286
+  },
+  "strona": [
+   {
+    "nr": 446894,
+    "sygn": "II CSK 557/08",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 262,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 297281,
+    "sygn": "I UK 137/04",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 113,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 298636,
+    "sygn": "II CK 385/04",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 92,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 292365,
+    "sygn": "V CK 143/04",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 85,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 487735,
+    "sygn": "II PK 132/09",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 43,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 2820022,
+    "sygn": "III UZP 8/23",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "norma-autotezy",
+    "cytowan": 34,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": true,
+    "duplikat_do": null
+   },
+   {
+    "nr": 423343,
+    "sygn": "I PK 94/08",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 29,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 282742,
+    "sygn": "II UK 314/03",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 27,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 2758302,
+    "sygn": "III CZP 9/20",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "norma-autotezy",
+    "cytowan": 9,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": true,
+    "duplikat_do": null
+   },
+   {
+    "nr": 166285,
+    "sygn": "II UKN 249/00",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 7,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 2868820,
+    "sygn": "II ZZP 1/24",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "norma-autotezy",
+    "cytowan": 5,
+    "tez_w_odp": 2,
+    "postaci": {
+     "teza": 2
+    },
+    "pochodzenie": {
+     "baza-zastana": 1,
+     "autoteza-ai-baza": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [
+     "art. 55 ust. 1 ustawy o Sądzie Najwyższym, art. 80 § 1 ustawy – Prawo o ustroju,"
+    ],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": true,
+    "duplikat_do": null
+   },
+   {
+    "nr": 297002,
+    "sygn": "III CK 314/02",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 5,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 2744743,
+    "sygn": "III CZP 11/19",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "norma-autotezy",
+    "cytowan": 4,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": true,
+    "duplikat_do": null
+   },
+   {
+    "nr": 2811387,
+    "sygn": "III UZP 6/23",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "norma-autotezy",
+    "cytowan": 3,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": true,
+    "duplikat_do": null
+   },
+   {
+    "nr": 470254,
+    "sygn": "II PK 83/09",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 3,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 2877845,
+    "sygn": "II CSKP 669/25",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "norma-autotezy",
+    "cytowan": 2,
+    "tez_w_odp": 2,
+    "postaci": {
+     "teza": 2
+    },
+    "pochodzenie": {
+     "baza-zastana": 1,
+     "autoteza-ai-baza": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [
+     "art. 483 w zw. z art. 58 § 1 k.c."
+    ],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": true,
+    "duplikat_do": null
+   },
+   {
+    "nr": 2764925,
+    "sygn": "III CZP 52/20",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "norma-autotezy",
+    "cytowan": 2,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": true,
+    "duplikat_do": null
+   },
+   {
+    "nr": 284794,
+    "sygn": "IV CK 402/03",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 2,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 899532,
+    "sygn": "I USKP 50/24",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 2762075,
+    "sygn": "III UZP 2/21",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   }
+  ]
+ },
+ "art. 58 kc": {
+  "jednostka_id": 36881,
+  "orzeczen_razem_pg": 7132,
+  "powolujacych_orzeczen": 31180,
+  "pg_rozklad": [
+   [
+    "bez-tezy",
+    "powolanie-najczestsze",
+    6298
+   ],
+   [
+    "z-autoteza",
+    "norma-autotezy",
+    300
+   ],
+   [
+    "z-autoteza",
+    "norma-tezy",
+    251
+   ],
+   [
+    "z-autoteza",
+    "powolanie-najczestsze",
+    146
+   ],
+   [
+    "z-teza",
+    "norma-autotezy",
+    1
+   ],
+   [
+    "z-teza",
+    "powolanie-najczestsze",
+    116
+   ],
+   [
+    "z-teza",
+    "powolanie-teza-yaml",
+    20
+   ]
+  ],
+  "orz_w_odpowiedzi": 20,
+  "z_teza_w_odpowiedzi": 20,
+  "z_teza_postac_teza": 20,
+  "tylko_fragment": 0,
+  "pierwsza_fragment": 0,
+  "z_norma_ten_w_odpowiedzi": 0,
+  "tez_z_norma_ten": 677,
+  "orzeczen_z_norma_ten_teza": 607,
+  "orzeczen_z_norma_ten_teza_bramka": 440,
+  "wg_pochodzenia": {
+   "autoteza-ai-baza": 509,
+   "autoteza-gpu": 102
+  },
+  "orzeczen_z_norma_ten_autoteza_tab": 344,
+  "autoteza_tab_do_publikacji": 334,
+  "autoteza_tab_poza_teza": 318,
+  "orzeczen_suma_teza_lub_autoteza": 925,
+  "orzeczen_bez_aktu_ten_numer": 7,
+  "rozklad_N": {
+   "pg=inny": 258,
+   "powolanie_ten": 606,
+   "pg=ten": 307,
+   "duplikat": 9,
+   "pg=brak": 42
+  },
+  "rozklad_NA_minus_N": {
+   "pg=inny": 16,
+   "powolanie_ten": 262,
+   "pg=ten": 298,
+   "pg=brak": 4
+  },
+  "pozycje_N_pod_pg": {
+   "ile": 307,
+   "na_str1": 0,
+   "pierwsze": [
+    139,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    148,
+    149,
+    150
+   ],
+   "mediana": 405
+  },
+  "strona": [
+   {
+    "nr": 282828,
+    "sygn": "II CK 152/03",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 12,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 899961,
+    "sygn": "II CSKP 2111/22",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 9,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 283732,
+    "sygn": "I CK 638/03",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 6,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 900493,
+    "sygn": "II CSKP 15/23",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 2,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 159401,
+    "sygn": "II CKN 727/98",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 901114,
+    "sygn": "I CSK 2603/24",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 2859146,
+    "sygn": "II CSKP 137/23",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 899839,
+    "sygn": "II CSKP 1902/22",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 495477,
+    "sygn": "I ACa 96/10",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 8,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 482518,
+    "sygn": "I ACa 770/09",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 7,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 899230,
+    "sygn": "I ACa 1330/22",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 3,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 900640,
+    "sygn": "I ACa 1566/23",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 2,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 900774,
+    "sygn": "I ACa 435/23",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 898827,
+    "sygn": "I ACa 651/23",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 901215,
+    "sygn": "I ACa 83/08",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 900504,
+    "sygn": "III AUa 673/24",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 900505,
+    "sygn": "III AUa 651/24",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 899929,
+    "sygn": "I ACa 1623/22",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 898495,
+    "sygn": "I ACa 2634/22",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 667620,
+    "sygn": "I ACa 989/12",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   }
+  ]
+ },
+ "art. 471 kc": {
+  "jednostka_id": 36726,
+  "orzeczen_razem_pg": 1567,
+  "powolujacych_orzeczen": 16224,
+  "pg_rozklad": [
+   [
+    "bez-tezy",
+    "powolanie-najczestsze",
+    1198
+   ],
+   [
+    "z-autoteza",
+    "norma-autotezy",
+    65
+   ],
+   [
+    "z-autoteza",
+    "norma-tezy",
+    238
+   ],
+   [
+    "z-autoteza",
+    "powolanie-najczestsze",
+    29
+   ],
+   [
+    "z-teza",
+    "norma-tezy",
+    1
+   ],
+   [
+    "z-teza",
+    "powolanie-najczestsze",
+    27
+   ],
+   [
+    "z-teza",
+    "powolanie-teza-yaml",
+    9
+   ]
+  ],
+  "orz_w_odpowiedzi": 20,
+  "z_teza_w_odpowiedzi": 20,
+  "z_teza_postac_teza": 20,
+  "tylko_fragment": 0,
+  "pierwsza_fragment": 0,
+  "z_norma_ten_w_odpowiedzi": 1,
+  "tez_z_norma_ten": 610,
+  "orzeczen_z_norma_ten_teza": 539,
+  "orzeczen_z_norma_ten_teza_bramka": 380,
+  "wg_pochodzenia": {
+   "autoteza-ai-baza": 440,
+   "autoteza-gpu": 105
+  },
+  "orzeczen_z_norma_ten_autoteza_tab": 89,
+  "autoteza_tab_do_publikacji": 88,
+  "autoteza_tab_poza_teza": 72,
+  "orzeczen_suma_teza_lub_autoteza": 611,
+  "orzeczen_bez_aktu_ten_numer": 0,
+  "rozklad_N": {
+   "pg=ten": 260,
+   "powolanie_ten": 528,
+   "pg=inny": 263,
+   "pg=brak": 16,
+   "duplikat": 13
+  },
+  "rozklad_NA_minus_N": {
+   "pg=ten": 63,
+   "powolanie_ten": 65,
+   "pg=inny": 8,
+   "pg=brak": 1
+  },
+  "pozycje_N_pod_pg": {
+   "ile": 260,
+   "na_str1": 1,
+   "pierwsze": [
+    4,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    45,
+    46,
+    47
+   ],
+   "mediana": 194
+  },
+  "strona": [
+   {
+    "nr": 471553,
+    "sygn": "II PK 110/09",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 11,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 136859,
+    "sygn": "I CRN 140/94",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 10,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 899923,
+    "sygn": "II CSKP 1701/22",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 4,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 2875564,
+    "sygn": "II CSKP 608/25",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "norma-tezy",
+    "cytowan": 0,
+    "tez_w_odp": 2,
+    "postaci": {
+     "teza": 2
+    },
+    "pochodzenie": {
+     "baza-zastana": 1,
+     "autoteza-ai-baza": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [
+     "art. 471 k.c."
+    ],
+    "norma_ten": true,
+    "w_zbiorze_N": true,
+    "ma_autoteze_tab": true,
+    "duplikat_do": null
+   },
+   {
+    "nr": 900438,
+    "sygn": "II CZP 46/23",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 900143,
+    "sygn": "II CSKP 2376/22",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 900180,
+    "sygn": "I ACa 245/23",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 899543,
+    "sygn": "I ACa 973/23",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 659938,
+    "sygn": "VI ACa 624/12",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 677925,
+    "sygn": "I ACa 1024/12",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 965577,
+    "sygn": "I C 1951/11",
+    "organ": "powszechny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 4,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 966492,
+    "sygn": "I C 252/10",
+    "organ": "powszechny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 3,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 1270940,
+    "sygn": "I C 2261/18",
+    "organ": "powszechny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 1068551,
+    "sygn": "I C 741/14",
+    "organ": "powszechny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 988613,
+    "sygn": "V GC 933/12",
+    "organ": "powszechny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 1262716,
+    "sygn": "XIII GC 3329/17",
+    "organ": "powszechny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 1208092,
+    "sygn": "I C 358/17",
+    "organ": "powszechny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 1199371,
+    "sygn": "X C 2966/16",
+    "organ": "powszechny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 1172772,
+    "sygn": "I C 34/17",
+    "organ": "powszechny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 1173026,
+    "sygn": "I C 1584/16",
+    "organ": "powszechny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   }
+  ]
+ },
+ "art. 7 kpk": {
+  "jednostka_id": 84040,
+  "orzeczen_razem_pg": 1359,
+  "powolujacych_orzeczen": 39762,
+  "pg_rozklad": [
+   [
+    "bez-tezy",
+    "powolanie-najczestsze",
+    348
+   ],
+   [
+    "z-autoteza",
+    "norma-autotezy",
+    841
+   ],
+   [
+    "z-autoteza",
+    "norma-tezy",
+    129
+   ],
+   [
+    "z-autoteza",
+    "powolanie-najczestsze",
+    12
+   ],
+   [
+    "z-teza",
+    "powolanie-teza-yaml",
+    29
+   ]
+  ],
+  "orz_w_odpowiedzi": 20,
+  "z_teza_w_odpowiedzi": 20,
+  "z_teza_postac_teza": 20,
+  "tylko_fragment": 0,
+  "pierwsza_fragment": 0,
+  "z_norma_ten_w_odpowiedzi": 0,
+  "tez_z_norma_ten": 669,
+  "orzeczen_z_norma_ten_teza": 626,
+  "orzeczen_z_norma_ten_teza_bramka": 448,
+  "wg_pochodzenia": {
+   "autoteza-ai-baza": 604,
+   "autoteza-gpu": 24
+  },
+  "orzeczen_z_norma_ten_autoteza_tab": 887,
+  "autoteza_tab_do_publikacji": 887,
+  "autoteza_tab_poza_teza": 880,
+  "orzeczen_suma_teza_lub_autoteza": 1506,
+  "orzeczen_bez_aktu_ten_numer": 4,
+  "rozklad_N": {
+   "pg=inny": 496,
+   "powolanie_ten": 621,
+   "pg=ten": 130,
+   "duplikat": 52
+  },
+  "rozklad_NA_minus_N": {
+   "pg=inny": 39,
+   "powolanie_ten": 851,
+   "pg=ten": 841
+  },
+  "pozycje_N_pod_pg": {
+   "ile": 130,
+   "na_str1": 0,
+   "pierwsze": [
+    32,
+    33,
+    36,
+    37,
+    40,
+    53,
+    71,
+    72,
+    98,
+    99
+   ],
+   "mediana": 925
+  },
+  "strona": [
+   {
+    "nr": 898907,
+    "sygn": "IV KS 13/24",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 7,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 898463,
+    "sygn": "II ZIZ 21/23",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 2,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 776556,
+    "sygn": "III CSK 173/13",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 2,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 899552,
+    "sygn": "III KS 47/24",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 853087,
+    "sygn": "III KK 432/14",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 901118,
+    "sygn": "I ZI 33/25",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 899003,
+    "sygn": "V KK 133/24",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 851266,
+    "sygn": "III KK 432/14",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 772244,
+    "sygn": "III CSK 173/13",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 412115,
+    "sygn": "III KK 65/08",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 899766,
+    "sygn": "II AKa 43/24",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 4,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 899458,
+    "sygn": "II AKa 190/24",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 4,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 900814,
+    "sygn": "II AKa 19/25",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 2,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 899203,
+    "sygn": "II AKa 197/24",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 2,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 899024,
+    "sygn": "II AKa 307/23",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 2,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 898876,
+    "sygn": "II AKa 32/24",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 2,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 898532,
+    "sygn": "VIII AKa 237/23",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 2,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 900881,
+    "sygn": "II AKa 22/25",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 900546,
+    "sygn": "II AKa 37/25",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 899193,
+    "sygn": "VIII AKa 38/23",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   }
+  ]
+ },
+ "art. 178a kk": {
+  "jednostka_id": 82684,
+  "orzeczen_razem_pg": 4936,
+  "powolujacych_orzeczen": 12890,
+  "pg_rozklad": [
+   [
+    "bez-tezy",
+    "powolanie-najczestsze",
+    4336
+   ],
+   [
+    "z-autoteza",
+    "norma-autotezy",
+    121
+   ],
+   [
+    "z-autoteza",
+    "norma-tezy",
+    144
+   ],
+   [
+    "z-autoteza",
+    "powolanie-najczestsze",
+    45
+   ],
+   [
+    "z-teza",
+    "norma-autotezy",
+    1
+   ],
+   [
+    "z-teza",
+    "powolanie-najczestsze",
+    280
+   ],
+   [
+    "z-teza",
+    "powolanie-teza-yaml",
+    9
+   ]
+  ],
+  "orz_w_odpowiedzi": 20,
+  "z_teza_w_odpowiedzi": 20,
+  "z_teza_postac_teza": 20,
+  "tylko_fragment": 0,
+  "pierwsza_fragment": 2,
+  "z_norma_ten_w_odpowiedzi": 0,
+  "tez_z_norma_ten": 268,
+  "orzeczen_z_norma_ten_teza": 250,
+  "orzeczen_z_norma_ten_teza_bramka": 180,
+  "wg_pochodzenia": {
+   "autoteza-ai-baza": 227,
+   "autoteza-gpu": 23
+  },
+  "orzeczen_z_norma_ten_autoteza_tab": 137,
+  "autoteza_tab_do_publikacji": 137,
+  "autoteza_tab_poza_teza": 127,
+  "orzeczen_suma_teza_lub_autoteza": 377,
+  "orzeczen_bez_aktu_ten_numer": 0,
+  "rozklad_N": {
+   "pg=ten": 160,
+   "powolanie_ten": 246,
+   "duplikat": 25,
+   "pg=inny": 90
+  },
+  "rozklad_NA_minus_N": {
+   "pg=ten": 124,
+   "powolanie_ten": 94,
+   "pg=inny": 3
+  },
+  "pozycje_N_pod_pg": {
+   "ile": 160,
+   "na_str1": 0,
+   "pierwsze": [
+    292,
+    293,
+    295,
+    296,
+    298,
+    301,
+    302,
+    303,
+    304,
+    305
+   ],
+   "mediana": 512
+  },
+  "strona": [
+   {
+    "nr": 900631,
+    "sygn": "II ZIZ 7/22",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 2,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 900580,
+    "sygn": "I ZI 26/25",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 2,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 899790,
+    "sygn": "V KK 162/22",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 899746,
+    "sygn": "I ZI 41/24",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 900820,
+    "sygn": "IV KK 198/25",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 900426,
+    "sygn": "IV KK 100/25",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 899551,
+    "sygn": "III KK 310/24",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 899555,
+    "sygn": "V KK 402/24",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 898492,
+    "sygn": "I ZI 1/24",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 3002740,
+    "sygn": "IV Ka 111/26",
+    "organ": "SO",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "norma-autotezy",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": true,
+    "duplikat_do": null
+   },
+   {
+    "nr": 2981162,
+    "sygn": "II Ka 385/22",
+    "organ": "SO",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 1239633,
+    "sygn": "VII Ka 856/18",
+    "organ": "SO",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 3022156,
+    "sygn": "II K 266/18",
+    "organ": "SR",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 820954,
+    "sygn": "II K 705/14",
+    "organ": "SR",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 0,
+    "tez_w_odp": 2,
+    "postaci": {
+     "fragment-uzasadnienia": 1,
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1,
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "fragment-uzasadnienia",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 774533,
+    "sygn": "II K 70/14",
+    "organ": "SR",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 0,
+    "tez_w_odp": 2,
+    "postaci": {
+     "fragment-uzasadnienia": 1,
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1,
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "fragment-uzasadnienia",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 2530788,
+    "sygn": "II K 1146/19",
+    "organ": "inny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 2,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 2562108,
+    "sygn": "II K 202/20",
+    "organ": "inny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 1084751,
+    "sygn": "II K 351/15",
+    "organ": "powszechny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 10,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 1044013,
+    "sygn": "II K 567/14",
+    "organ": "powszechny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 10,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 1142171,
+    "sygn": "II K 181/16",
+    "organ": "powszechny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 7,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   }
+  ]
+ },
+ "art. 138 kpa": {
+  "jednostka_id": 30620,
+  "orzeczen_razem_pg": 49764,
+  "powolujacych_orzeczen": 139813,
+  "pg_rozklad": [
+   [
+    "bez-tezy",
+    "powolanie-najczestsze",
+    49758
+   ],
+   [
+    "z-autoteza",
+    "powolanie-najczestsze",
+    6
+   ]
+  ],
+  "orz_w_odpowiedzi": 20,
+  "z_teza_w_odpowiedzi": 13,
+  "z_teza_postac_teza": 6,
+  "tylko_fragment": 7,
+  "pierwsza_fragment": 7,
+  "z_norma_ten_w_odpowiedzi": 1,
+  "tez_z_norma_ten": 3,
+  "orzeczen_z_norma_ten_teza": 3,
+  "orzeczen_z_norma_ten_teza_bramka": 2,
+  "wg_pochodzenia": {
+   "autoteza-ai-baza": 3
+  },
+  "orzeczen_z_norma_ten_autoteza_tab": 0,
+  "autoteza_tab_do_publikacji": 0,
+  "autoteza_tab_poza_teza": 0,
+  "orzeczen_suma_teza_lub_autoteza": 3,
+  "orzeczen_bez_aktu_ten_numer": 1,
+  "rozklad_N": {
+   "pg=inny": 2,
+   "powolanie_ten": 3,
+   "pg=ten": 1
+  },
+  "rozklad_NA_minus_N": {},
+  "pozycje_N_pod_pg": {
+   "ile": 1,
+   "na_str1": 1,
+   "pierwsze": [
+    6
+   ],
+   "mediana": 6
+  },
+  "strona": [
+   {
+    "nr": 1259624,
+    "sygn": "III ZP 5/96",
+    "organ": "SN",
+    "stan_tezy": "z-autoteza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 215,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "autoteza-gpu": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [
+     "art. 34 ust. 1 ustawy o NSA (1995)"
+    ],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 907533,
+    "sygn": "III RN 35/97",
+    "organ": "SN",
+    "stan_tezy": "z-autoteza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 69,
+    "tez_w_odp": 3,
+    "postaci": {
+     "teza": 3
+    },
+    "pochodzenie": {
+     "autoteza-ai-baza": 1,
+     "autoteza-gpu": 2
+    },
+    "pierwsza_postac": "teza",
+    "normy": [
+     "art. 42 ust. 1 pkt 3 i 5 ustawy z dnia 7 lipca 1994 r. o zagospodarowaniu przestrzennym"
+    ],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 1244549,
+    "sygn": "III RN 114/97",
+    "organ": "SN",
+    "stan_tezy": "z-autoteza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "autoteza-gpu": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [
+     "art. 23 ust. 1 ustawy z dnia 28 grudnia 1989 r. – Prawo celne"
+    ],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 1137770,
+    "sygn": "I ACa 1400/15",
+    "organ": "SA",
+    "stan_tezy": "z-autoteza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "autoteza-ai-baza": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [
+     "art. 417 KC"
+    ],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 2904746,
+    "sygn": "IV SA/Wr 258/25",
+    "organ": "WSA",
+    "stan_tezy": "z-autoteza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "autoteza-ai-baza": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [
+     "art. 75 ust. 1 ustawy z dnia 20 lipca 2018 r. Prawo o szkolnictwie wyższym i nau"
+    ],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 2904749,
+    "sygn": "VII SA/Wa 561/25",
+    "organ": "WSA",
+    "stan_tezy": "z-autoteza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "autoteza-ai-baza": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [
+     "art. 138 § 1 pkt 3) k.p.a. w zw. z art. 105 § 1 k.p.a."
+    ],
+    "norma_ten": true,
+    "w_zbiorze_N": true,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 912874,
+    "sygn": "SK 4/01",
+    "organ": "TK",
+    "stan_tezy": "bez-tezy",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 32,
+    "tez_w_odp": 0,
+    "postaci": {},
+    "pochodzenie": {},
+    "pierwsza_postac": null,
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 946117,
+    "sygn": "SK 32/10",
+    "organ": "TK",
+    "stan_tezy": "bez-tezy",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 14,
+    "tez_w_odp": 0,
+    "postaci": {},
+    "pochodzenie": {},
+    "pierwsza_postac": null,
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 3248729,
+    "sygn": "P 9/17",
+    "organ": "TK",
+    "stan_tezy": "bez-tezy",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 1,
+    "tez_w_odp": 0,
+    "postaci": {},
+    "pochodzenie": {},
+    "pierwsza_postac": null,
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 937539,
+    "sygn": "Ts 103/09",
+    "organ": "TK",
+    "stan_tezy": "bez-tezy",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 0,
+    "tez_w_odp": 0,
+    "postaci": {},
+    "pochodzenie": {},
+    "pierwsza_postac": null,
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 932470,
+    "sygn": "Ts 103/09",
+    "organ": "TK",
+    "stan_tezy": "bez-tezy",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 0,
+    "tez_w_odp": 0,
+    "postaci": {},
+    "pochodzenie": {},
+    "pierwsza_postac": null,
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 914172,
+    "sygn": "Ts 143/03",
+    "organ": "TK",
+    "stan_tezy": "bez-tezy",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 0,
+    "tez_w_odp": 0,
+    "postaci": {},
+    "pochodzenie": {},
+    "pierwsza_postac": null,
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 909129,
+    "sygn": "III RN 7/99",
+    "organ": "SN",
+    "stan_tezy": "bez-tezy",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 194,
+    "tez_w_odp": 1,
+    "postaci": {
+     "fragment-uzasadnienia": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "fragment-uzasadnienia",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 909210,
+    "sygn": "III RN 25/99",
+    "organ": "SN",
+    "stan_tezy": "bez-tezy",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 109,
+    "tez_w_odp": 1,
+    "postaci": {
+     "fragment-uzasadnienia": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "fragment-uzasadnienia",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 912426,
+    "sygn": "III RN 59/01",
+    "organ": "SN",
+    "stan_tezy": "bez-tezy",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 104,
+    "tez_w_odp": 1,
+    "postaci": {
+     "fragment-uzasadnienia": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "fragment-uzasadnienia",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 911255,
+    "sygn": "III RN 95/00",
+    "organ": "SN",
+    "stan_tezy": "bez-tezy",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 100,
+    "tez_w_odp": 1,
+    "postaci": {
+     "fragment-uzasadnienia": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "fragment-uzasadnienia",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 908085,
+    "sygn": "III RN 34/98",
+    "organ": "SN",
+    "stan_tezy": "bez-tezy",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 91,
+    "tez_w_odp": 1,
+    "postaci": {
+     "fragment-uzasadnienia": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "fragment-uzasadnienia",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 908492,
+    "sygn": "III RN 51/98",
+    "organ": "SN",
+    "stan_tezy": "bez-tezy",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 71,
+    "tez_w_odp": 1,
+    "postaci": {
+     "fragment-uzasadnienia": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "fragment-uzasadnienia",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 940833,
+    "sygn": "V CSK 373/10",
+    "organ": "SN",
+    "stan_tezy": "bez-tezy",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 64,
+    "tez_w_odp": 0,
+    "postaci": {},
+    "pochodzenie": {},
+    "pierwsza_postac": null,
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 909903,
+    "sygn": "III RN 161/99",
+    "organ": "SN",
+    "stan_tezy": "bez-tezy",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 63,
+    "tez_w_odp": 1,
+    "postaci": {
+     "fragment-uzasadnienia": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "fragment-uzasadnienia",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   }
+  ]
+ },
+ "art. 30 kp": {
+  "jednostka_id": 43667,
+  "orzeczen_razem_pg": 1710,
+  "powolujacych_orzeczen": 7444,
+  "pg_rozklad": [
+   [
+    "bez-tezy",
+    "powolanie-najczestsze",
+    1510
+   ],
+   [
+    "z-autoteza",
+    "norma-autotezy",
+    20
+   ],
+   [
+    "z-autoteza",
+    "norma-tezy",
+    49
+   ],
+   [
+    "z-autoteza",
+    "powolanie-najczestsze",
+    23
+   ],
+   [
+    "z-teza",
+    "powolanie-najczestsze",
+    106
+   ],
+   [
+    "z-teza",
+    "powolanie-teza-yaml",
+    2
+   ]
+  ],
+  "orz_w_odpowiedzi": 20,
+  "z_teza_w_odpowiedzi": 20,
+  "z_teza_postac_teza": 20,
+  "tylko_fragment": 0,
+  "pierwsza_fragment": 0,
+  "z_norma_ten_w_odpowiedzi": 0,
+  "tez_z_norma_ten": 220,
+  "orzeczen_z_norma_ten_teza": 156,
+  "orzeczen_z_norma_ten_teza_bramka": 117,
+  "wg_pochodzenia": {
+   "autoteza-ai-baza": 124,
+   "autoteza-gpu": 44
+  },
+  "orzeczen_z_norma_ten_autoteza_tab": 22,
+  "autoteza_tab_do_publikacji": 22,
+  "autoteza_tab_poza_teza": 22,
+  "orzeczen_suma_teza_lub_autoteza": 178,
+  "orzeczen_bez_aktu_ten_numer": 3,
+  "rozklad_N": {
+   "pg=ten": 56,
+   "powolanie_ten": 152,
+   "pg=inny": 95,
+   "pg=brak": 5,
+   "duplikat": 4
+  },
+  "rozklad_NA_minus_N": {
+   "pg=ten": 20,
+   "powolanie_ten": 22,
+   "pg=inny": 2
+  },
+  "pozycje_N_pod_pg": {
+   "ile": 56,
+   "na_str1": 0,
+   "pierwsze": [
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118
+   ],
+   "mediana": 150
+  },
+  "strona": [
+   {
+    "nr": 161062,
+    "sygn": "I PKN 312/00",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 29,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 166462,
+    "sygn": "I PKN 875/00",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 3258736,
+    "sygn": "IV P 43/25",
+    "organ": "SR",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 3260777,
+    "sygn": "IV P 47/22",
+    "organ": "SR",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 2978132,
+    "sygn": "IV P 313/21",
+    "organ": "SR",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 2964068,
+    "sygn": "IV P 122/20",
+    "organ": "SR",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 3027008,
+    "sygn": "IV P 81/15",
+    "organ": "SR",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 2466937,
+    "sygn": "IV P 4/19",
+    "organ": "inny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 1129512,
+    "sygn": "III RC 84/15",
+    "organ": "powszechny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 4,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 1263277,
+    "sygn": "IV P 32/18",
+    "organ": "powszechny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 3,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 1007398,
+    "sygn": "VI P 95/13",
+    "organ": "powszechny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 3,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 977115,
+    "sygn": "IV P 145/12",
+    "organ": "powszechny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 3,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 1084015,
+    "sygn": "IV U 208/15",
+    "organ": "powszechny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 2,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 1024247,
+    "sygn": "VI P 225/13",
+    "organ": "powszechny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 2,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 1193468,
+    "sygn": "VII P 81/17",
+    "organ": "powszechny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 1191845,
+    "sygn": "IV P 202/16",
+    "organ": "powszechny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 1154047,
+    "sygn": "IV U 114/16",
+    "organ": "powszechny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 1142866,
+    "sygn": "VI P 137/16",
+    "organ": "powszechny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 1142024,
+    "sygn": "IV U 238/16",
+    "organ": "powszechny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 1132562,
+    "sygn": "IV U 740/15",
+    "organ": "powszechny",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-najczestsze",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "portal-orzeczen": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   }
+  ]
+ },
+ "art. 5 kc": {
+  "jednostka_id": 36758,
+  "orzeczen_razem_pg": 1755,
+  "powolujacych_orzeczen": 29326,
+  "pg_rozklad": [
+   [
+    "bez-tezy",
+    "powolanie-najczestsze",
+    1501
+   ],
+   [
+    "z-autoteza",
+    "norma-autotezy",
+    14
+   ],
+   [
+    "z-autoteza",
+    "norma-tezy",
+    122
+   ],
+   [
+    "z-autoteza",
+    "powolanie-najczestsze",
+    33
+   ],
+   [
+    "z-teza",
+    "norma-tezy",
+    1
+   ],
+   [
+    "z-teza",
+    "powolanie-najczestsze",
+    56
+   ],
+   [
+    "z-teza",
+    "powolanie-teza-yaml",
+    28
+   ]
+  ],
+  "orz_w_odpowiedzi": 20,
+  "z_teza_w_odpowiedzi": 20,
+  "z_teza_postac_teza": 20,
+  "tylko_fragment": 0,
+  "pierwsza_fragment": 0,
+  "z_norma_ten_w_odpowiedzi": 1,
+  "tez_z_norma_ten": 501,
+  "orzeczen_z_norma_ten_teza": 471,
+  "orzeczen_z_norma_ten_teza_bramka": 314,
+  "wg_pochodzenia": {
+   "autoteza-ai-baza": 428,
+   "autoteza-gpu": 47
+  },
+  "orzeczen_z_norma_ten_autoteza_tab": 20,
+  "autoteza_tab_do_publikacji": 18,
+  "autoteza_tab_poza_teza": 16,
+  "orzeczen_suma_teza_lub_autoteza": 487,
+  "orzeczen_bez_aktu_ten_numer": 10,
+  "rozklad_N": {
+   "pg=inny": 330,
+   "powolanie_ten": 465,
+   "pg=ten": 129,
+   "duplikat": 14,
+   "pg=brak": 12
+  },
+  "rozklad_NA_minus_N": {
+   "pg=ten": 14,
+   "powolanie_ten": 13,
+   "pg=inny": 2
+  },
+  "pozycje_N_pod_pg": {
+   "ile": 129,
+   "na_str1": 1,
+   "pierwsze": [
+    11,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    96
+   ],
+   "mediana": 177
+  },
+  "strona": [
+   {
+    "nr": 482262,
+    "sygn": "I UK 174/09",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 225,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 138636,
+    "sygn": "III CKN 29/96",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 41,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 115001,
+    "sygn": "II PR 58/71",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 19,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 901255,
+    "sygn": "II CK 243/02",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 6,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 900816,
+    "sygn": "II CSKP 141/24",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 900732,
+    "sygn": "II CSKP 855/23",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 899779,
+    "sygn": "II CSKP 1597/22",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 899714,
+    "sygn": "II CSKP 2166/22",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 899323,
+    "sygn": "II CSKP 22/23",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 901017,
+    "sygn": "I CSK 1115/25",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 2863374,
+    "sygn": "II CSKP 699/23",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "norma-tezy",
+    "cytowan": 0,
+    "tez_w_odp": 2,
+    "postaci": {
+     "teza": 2
+    },
+    "pochodzenie": {
+     "baza-zastana": 1,
+     "autoteza-ai-baza": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [
+     "art. 5 k.c."
+    ],
+    "norma_ten": true,
+    "w_zbiorze_N": true,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 900359,
+    "sygn": "III PSKP 22/24",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 899684,
+    "sygn": "II CSKP 1092/22",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 455658,
+    "sygn": "II CSK 536/09",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 445652,
+    "sygn": "I ACa 459/08",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 68,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 455909,
+    "sygn": "V ACa 128/09",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 20,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 484901,
+    "sygn": "I ACa 896/09",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 16,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 419303,
+    "sygn": "III AUa 330/08",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 9,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 653448,
+    "sygn": "VI ACa 697/12",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 2,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 898539,
+    "sygn": "I ACa 405/23",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   }
+  ]
+ },
+ "art. 361 kc": {
+  "jednostka_id": 36563,
+  "orzeczen_razem_pg": 6017,
+  "powolujacych_orzeczen": 29851,
+  "pg_rozklad": [
+   [
+    "bez-tezy",
+    "powolanie-najczestsze",
+    5296
+   ],
+   [
+    "z-autoteza",
+    "norma-autotezy",
+    78
+   ],
+   [
+    "z-autoteza",
+    "norma-tezy",
+    262
+   ],
+   [
+    "z-autoteza",
+    "powolanie-najczestsze",
+    89
+   ],
+   [
+    "z-teza",
+    "powolanie-najczestsze",
+    271
+   ],
+   [
+    "z-teza",
+    "powolanie-teza-yaml",
+    21
+   ]
+  ],
+  "orz_w_odpowiedzi": 20,
+  "z_teza_w_odpowiedzi": 20,
+  "z_teza_postac_teza": 20,
+  "tylko_fragment": 0,
+  "pierwsza_fragment": 0,
+  "z_norma_ten_w_odpowiedzi": 0,
+  "tez_z_norma_ten": 838,
+  "orzeczen_z_norma_ten_teza": 794,
+  "orzeczen_z_norma_ten_teza_bramka": 528,
+  "wg_pochodzenia": {
+   "autoteza-ai-baza": 731,
+   "autoteza-gpu": 64
+  },
+  "orzeczen_z_norma_ten_autoteza_tab": 92,
+  "autoteza_tab_do_publikacji": 92,
+  "autoteza_tab_poza_teza": 81,
+  "orzeczen_suma_teza_lub_autoteza": 875,
+  "orzeczen_bez_aktu_ten_numer": 0,
+  "rozklad_N": {
+   "pg=inny": 490,
+   "powolanie_ten": 781,
+   "pg=ten": 290,
+   "duplikat": 20,
+   "pg=brak": 14
+  },
+  "rozklad_NA_minus_N": {
+   "pg=ten": 77,
+   "powolanie_ten": 73,
+   "pg=inny": 4
+  },
+  "pozycje_N_pod_pg": {
+   "ile": 290,
+   "na_str1": 0,
+   "pierwsze": [
+    293,
+    294,
+    295,
+    296,
+    297,
+    298,
+    299,
+    300,
+    301,
+    302
+   ],
+   "mediana": 494
+  },
+  "strona": [
+   {
+    "nr": 257211,
+    "sygn": "V CKN 1640/00",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 18,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 899585,
+    "sygn": "II CSKP 52/23",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 2,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 900932,
+    "sygn": "II CSKP 640/23",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 494562,
+    "sygn": "IV CSK 428/09",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 900981,
+    "sygn": "I CNP 37/25",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 900093,
+    "sygn": "II CSKP 1041/23",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 899859,
+    "sygn": "II CSKP 2097/22",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 899645,
+    "sygn": "II CNPP 44/22",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 899648,
+    "sygn": "II CSKP 621/23",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 899386,
+    "sygn": "II CSKP 1709/22",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 161077,
+    "sygn": "II CSK 564/08",
+    "organ": "SN",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 899200,
+    "sygn": "I ACa 1875/22",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 3,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 898547,
+    "sygn": "I ACa 1747/22",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 1,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 900833,
+    "sygn": "I ACa 2652/23",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 900035,
+    "sygn": "I ACa 127/25",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 898751,
+    "sygn": "V ACa 431/22",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 680650,
+    "sygn": "I ACa 142/13",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 664413,
+    "sygn": "II AKa 16/13",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 660236,
+    "sygn": "I ACa 963/12",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   },
+   {
+    "nr": 653698,
+    "sygn": "I ACa 790/12",
+    "organ": "SA",
+    "stan_tezy": "z-teza",
+    "pg_zrodlo": "powolanie-teza-yaml",
+    "cytowan": 0,
+    "tez_w_odp": 1,
+    "postaci": {
+     "teza": 1
+    },
+    "pochodzenie": {
+     "baza-zastana": 1
+    },
+    "pierwsza_postac": "teza",
+    "normy": [],
+    "norma_ten": false,
+    "w_zbiorze_N": false,
+    "ma_autoteze_tab": false,
+    "duplikat_do": null
+   }
+  ]
+ }
+}

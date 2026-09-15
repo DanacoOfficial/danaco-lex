@@ -1,0 +1,459 @@
+{
+ "zapytanie": "art. 233 kpc",
+ "rozbior": {
+  "rodzaj": "przepis",
+  "adresowane": true,
+  "numer": null,
+  "akt_skrot": "KPC",
+  "eli": null,
+  "jednostka": "233",
+  "paragraf": null,
+  "ustep": null,
+  "punkt": null,
+  "sygnatura": null,
+  "uwagi": []
+ },
+ "tor": "dosłowny",
+ "pominieto": [
+  "wektorowy — trafienie adresowane zwarło obwód",
+  "pełnotekstowy — trafienie adresowane zwarło obwód"
+ ],
+ "pelnia_toru_pelnotekstowego": "pełny — brzmienia, tezy i orzeczenia w PostgreSQL",
+ "zrodlo_danych": "postgresql",
+ "limit": 10,
+ "wynikow": 1,
+ "wyniki": [
+  {
+   "id": 34106,
+   "nr": "[DanacoLex nr 0170727821]",
+   "rodzaj": "jednostka",
+   "etykieta": "Art. 233 · Kodeks postępowania cywilnego",
+   "akt": "KPC",
+   "eli": "DU/1964/296",
+   "oznaczenie": "233",
+   "tor": "dosłowny",
+   "miara": 1.0,
+   "wynik_rrf": null,
+   "adresowane": true,
+   "tory": [
+    "dosłowny"
+   ],
+   "rangi": {
+    "dosłowny": 1
+   },
+   "przepis": {
+    "nr": "[DanacoLex nr 0170727821]",
+    "adres": "/akty/DU/1964/296/art-233",
+    "akt": {
+     "nr": "[DanacoLex nr 0170537054]",
+     "eli": "DU/1964/296",
+     "tytul": "Ustawa z dnia 17 listopada 1964 r. - Kodeks postępowania cywilnego.",
+     "nazwa_potoczna": "Kodeks postępowania cywilnego",
+     "skrot": "KPC"
+    },
+    "numer_kanon": "233",
+    "tytul": null,
+    "brzmienie": "Art. 233. § 1. Sąd ocenia wiarogodność i moc dowodów według własnego przekonania, na podstawie wszechstronnego rozważenia zebranego materiału.\n§ 2. Sąd oceni na tej samej podstawie, jakie znaczenie nadać odmowie przedstawienia przez stronę dowodu lub przeszkodom stawianym przez nią w jego przeprowadzeniu wbrew postanowieniu sądu.",
+    "obowiazuje": "[2016-10-31,)",
+    "brzmienia_historyczne": 2
+   },
+   "orzeczenia": [
+    {
+     "nr": "[DanacoLex nr 0000446894]",
+     "sygnatura": "II CSK 557/08",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2009-04-29",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "**Teza 1:**\n\nSąd drugiej instancji, w razie stwierdzenia, że sąd pierwszej instancji przekroczył wyznaczone w art. 233 § 1 k.p.c. granice swobodnej oceny dowodów - nie może\nzmienić ustaleń faktycznych tego sądu w następstwie odmiennej oceny tych samych dowodów.\n\n**Teza 2:**\n\nDokumentem w aspekcie przepisów kodeksu postępowania cywilnego o dowodach jest oryginał. Kserokopia - jako odwzorowanie oryginału - może być uznana za\nodpis dokumentu. Z kolei odpis dokumentu jest dokumentem wskazującym na istnienie dokumentu oryginalnego. Niepoświadczona podpisem strony kserokopia nie\njest dokumentem. Warunkiem zatem uznania kserokopii za dokument jest umieszczone na niej i zaopatrzone podpisem poświadczenie jej zgodności z oryginałem.\n\n**Teza 3:**\n\nSkładające się na podstawę faktyczną domniemania podlegają ogólnym regułom dowodowym i dopiero udowodniona pewność ich istnienia może stanowić podstawę\nwnioskowania."
+     ],
+     "cytowan": 262,
+     "adres": "/orzeczenia/446894"
+    },
+    {
+     "nr": "[DanacoLex nr 0000297281]",
+     "sygnatura": "I UK 137/04",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2005-01-20",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "**Teza 1:**\n\nJeżeli z określonego materiału dowodowego sąd wyprowadził wnioski logicznie poprawne i zgodne z zasadami doświadczenia życiowego, to taka ocena dowodów nie\nnarusza zasady swobodnej oceny dowodów przewidzianej w art. 233 k.p.c., choćby dowied zione zostało, że z tego samego materiału dałoby się wysnuć równie logiczne i\nzgodne z zasadami doświadczenia życiowego wnioski odmienne. Tylko w przypadku wyka zania, że brak jest powiązania, w świetle kryteriów wyżej wzmiankowanych,\nprzyjętych wniosków z zebranym materiałem dowodowym, możliwe jest skuteczne podważenie oceny dowodów dokonanej przez sąd; nie jest tu wystarczająca sama\npolemika naprowadzająca wnioski odmienne, lecz wymagane jest wskazanie, w czym wyraża się brak logiki lub uchybienie regułom doświadczenia życiowego w\nprzyjęciu wniosków kwestionowanych.\n\n**Teza 2:**\n\nNierozpoznanie istoty sprawy oznacza zaniechanie przez sąd pierwszej instancji zbadan ia materialnej (istotnej) podstawy żądania pozwu albo całkowite pominięcie\nmerytorycznych zarzutów pozwanego, a nie ustalenie stanu faktycznego w sposób odmienny niż prezentowany przez stronę w toku postępowania."
+     ],
+     "cytowan": 113,
+     "adres": "/orzeczenia/297281"
+    },
+    {
+     "nr": "[DanacoLex nr 0000298636]",
+     "sygnatura": "II CK 385/04",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2005-02-10",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Postawienie w kasacji zarzutu obrazy art. 233 § 1 k.p.c. nie może polegać na prezentowaniu przez skarżącego stanu faktycznego, uznawanego przez stronę procesu za\nprawdziwy, ponieważ Sąd Najwyższy w ramach kontroli kasacyjnej zarzutu naruszenia art. 233 § 1 k.p.c. przez sąd drugiej instancji nie ustala ponownie faktów; skarżący\nmoże natomiast wykazywać, posługując się wyłącznie argumentami jurydycznymi, że sąd drugiej instancji naruszył ustanowione w wymienionym przepisie zasady\noceny wiarygodności i mocy dowodów i że naruszenie to mogło mieć wpływ na wynik sprawy."
+     ],
+     "cytowan": 92,
+     "adres": "/orzeczenia/298636"
+    },
+    {
+     "nr": "[DanacoLex nr 0000292365]",
+     "sygnatura": "V CK 143/04",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2004-10-21",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Opinia biegłego podlega ocenie przy zastosowaniu art. 233 § 1 k.p.c. na podstawie właściwych dla jej przedmiotu kryteriów zgodności z zasadami logiki i wiedzy\npowszechnej, poziomu wiedzy biegłego, podstaw teoretycznych opinii a także sposobu motywowania oraz stopnia stanowczości wyrażonych w niej wniosków."
+     ],
+     "cytowan": 85,
+     "adres": "/orzeczenia/292365"
+    },
+    {
+     "nr": "[DanacoLex nr 0000487735]",
+     "sygnatura": "II PK 132/09",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2010-01-07",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "**Teza 1:**\n\nZgodnie z art. 3983 § 3 k.p.c., podstawą skargi kasacyjnej nie mogą być zarzuty dotyczące ustalenia faktów lub oceny dowodów. Skoro art. 233 k.p.c. dotyczy\nbezpośrednio i jednoznacznie oceny dowodów, to zarzut jego naruszenia nie może - co do zasady - stanowić podstawy skargi kasacyjnej. Rolą Sądu Najwyższego nie jest\nrozważanie, czy sąd drugiej instancji prawidłowo ocenił zgromadzony materiał dowodow y. Ocena materiału dowodowego należy do kompetencji sądów pierwszej i\ndrugiej instancji.\n\n**Teza 2:**\n\nUstrojową funkcją Sądu Najwyższego jest sprawowanie nadzoru judykacyjnego, w tym zapewnianie jednolitości orzecznictwa sądów powszechnych. Z tego punktu\nwidzenia każdy zarzut skargi kasacyjnej, który ma na celu polemikę z ustaleniami faktycznymi sądu drugiej instancji, chociażby pod pozorem błędnej wykładni lub\nniewłaściwego zastosowania określonych przepisów prawa materialnego, z uwagi na jego kolizję z art. 3983 § 3 k.p.c. jest a limine niedopuszczalny, a jeżeli skarga\nbyłaby oparta tylko na takich zarzutach, podlegałaby odrzuceniu.\n\n**Teza 3:**\n\nPracodawca może odpowiadać tylko za normalne następstwa działania lub zaniechania, które można przypisać jemu samemu, a nie osobom trzecim, za które nie\nodpowiada (kierownictwo supermarketu nie odpowiada za zachowanie klientów).\n\n**Teza 4:**\n\nOdpowiedzialność deliktowa pracodawcy za wypadek przy pracy doznany przez pracownika jest odpowiedzialnością subsydiarną w stosunku do odpowiedzialności\ninstytucji ubezpieczeniowej, która odpowiad a w razie spełnienia warunków (przesłanek) z ustawy o wypadkach przy pracy. Dopuszczalne jest dochodzenie przez\npracownika od pracodawcy roszczeń uzupełniających z tytułu wypadku przy pracy, opartych na przepisach prawa cywilnego (art. 415 k.c., art. 444 k.c. i art. 445 k.c.).\nPracownik, występując z takim powództwem, nie może w postępowaniu sądowym powołać się jedynie na fakt wypadku przy pracy, który stwierdzony został protokołem\npowypadkowym, lecz musi wykazać wszystkie przesłanki prawne cywilnej odpowiedzialności odszkodowawczej. W przypadku deliktu są to: 1) ciążąca na pracodawcy\nodpowiedzialność z tytułu czynu niedozwolonego, w szczególności oparta na zasadzie winy (art. 415 k.c.), 2) poniesiona szkoda (wynikająca z uszczerbku na zdrowiu -\nart. 361 § 2 k.c., art. 444 i 445 k.c.), 3) związek przyczynowy pomiędzy zdarzeniem będącym wypadkiem przy pracy a powstaniem szkody (art. 361 § 1 k.c.).\n\n**Teza 5:**\n\nOdpowiedzialność pracodawcy na zasadzie winy za skutki wypadku przy pracy uwarunkowana jest wykazaniem przez pracownika w toku procesu, że w konkretnych\nokolicznościach faktycznych praca została zorganizowana nieprawidłowo, co w konsekwencji doprowadziło do wypadku, albo że istniejące realne zagrożenia przy jej\nwykonywaniu nie zostały rozpoznane przez pracodawcę, wobec czego pracownik nie miał o nich żadnej wiedzy, albo zagrożenia faktycznie rozpoznane nie zostały\nwyeliminowane przez pracodawcę, co naraziło na uszczerbek zdrowie pracownika."
+     ],
+     "cytowan": 43,
+     "adres": "/orzeczenia/487735"
+    },
+    {
+     "nr": "[DanacoLex nr 0002820022]",
+     "sygnatura": "III UZP 8/23",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2024-02-21",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Wspólnik dwuosobowej spółki z ograniczoną odpowiedzialnością posiadający 99 procent udziałów nie podlega ubezpieczeniom społecznym na podstawie art. 6 ust. 1 pkt 5 w związku z art. 8 ust. 6 pkt 4 ustawy z dnia 13 października 1998 r. o systemie ubezpieczeń społecznych (jednolity tekst: Dz. U. z 2023 r., poz. 1230)."
+     ],
+     "cytowan": 34,
+     "adres": "/orzeczenia/2820022"
+    },
+    {
+     "nr": "[DanacoLex nr 0000423343]",
+     "sygnatura": "I PK 94/08",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2008-12-03",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "**Teza 1:**\n\nZłamaniem zakazu konkurencji jest uczestnictwo w spółce, a także wejście w skład jej organu zarządzającego, gdy spółka ta podejmuje czynności przygotowawcze do\npodjęcia działalności konkurencyjnej.\n\n**Teza 2:**\n\nZarzut naruszenia art. 233 k.p.c. w ogóle nie może być przedmiotem rozważań Sądu Najwyższego w postępowaniu kasacyjnym, ponieważ podstawą skargi kasacyjnej\nnie mogą być zarzuty dotyczące ustalenia faktów lub oceny dowodów (art. 3983 § 3 k.p.c.).\n\n**Teza 3:**\n\nOkoliczność, że zakaz konkurencji przestał obowiązywać przed upływem terminu, na jaki została zawarta umowa, nie oznacza obowiązku zwrotu przez pracownika\nwypłaconego mu wcześniej odszkodowania (części odszkodowania odpowiadającej okresowi obowiązywania zakazu konkurencji i faktycznego respektowania przez\npracownika tego zakazu).\n\n**Teza 4:**\n\nNaruszenie przez byłego pracownika umowy o zakazie konkurencji upoważnia byłego pracodawcę (niezależnie od domagania się odszkodowania za naruszenie\nzakazu konkurencji na podstawie art. 471 k.c.) do wstrzymania wypłaty dalszych rat odszkodowania przewidzianego w 1012 § 3 k.p., poczynając od daty powzięcia o tym\nwiadomości przez pracodawcę, a jeżeli praco dawca wypłacał raty odszkodowania w czas ie, gdy doszło już do naruszenia tego zakazu przez byłego pracownika - do\nżądania ich zwrotu na podstawie przepisów o bezpodstawnym wzbogaceniu (art. 405 i nast. k.c.)."
+     ],
+     "cytowan": 29,
+     "adres": "/orzeczenia/423343"
+    },
+    {
+     "nr": "[DanacoLex nr 0000282742]",
+     "sygnatura": "II UK 314/03",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2004-04-21",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "**Teza 1:**\n\nGranice swobodnej oceny dowodów wyznaczają w szczególności: obowiązek wyprowadzenia przez sąd z zebranego materiału dowodowego wniosków logicznie\nprawidłowych (zgodnych z zasadami logicznego rozumowania), ramy proceduralne (ocena dowodów musi respektować pewne warunki określone przez prawo\nprocesowe, w szczególności art. 227 - 234 k.p.c.), wreszcie poziom świadomości prawnej sędziego oraz dominujące poglądy na sądowe stosowanie prawa. Swobodna\nocena dowodów dokonywana jest przez pryzmat własnych przekonań sądu, jego wiedzy i posiadanego zasobu doświadczeń życiowych, ale powinna także uwzględniać\nwymagania prawa procesowego oraz reguły logicznego myślenia, według których sąd w sposób bezstronny, racjonalny i wszechstronny rozważa materiał dowodowy\njako całość, dokonuje wyboru określonych środków dowodowych i - ważąc ich moc oraz wiarygodność - odnosi je do pozostałego materiału dowodowego.\n\n**Teza 2:**\n\nNie ma usprawiedliwionych podstaw kasac ja, oparta na ogólnikowym zarzucie naruszen ia przez sąd art. 233 § 1 k.p.c. w sytuacji gdy dokonane przez sąd ustalenia są\nniewadliwe i zgodne z treścią zebranego materiału dowodowego.\n\n**Teza 3:**\n\nRzeczywisty charakter pracowniczego zatrudnienia osób bliskich pracodawcy wymaga nie tylko stwierdzenia braku formalnych zakazów do ich zatrudniania w\nramach stosunku pracy, ale rygorystycznych ustaleń i przekonującej oceny, że zostały spełnione formalne i realne warunki do podjęcia zatrudnienia, a następnie miało\nmiejsce rzeczywiste wykonywanie przez osobę bliską obowiązków o cechach charakteryzujących stosunek pracy wywołujących zobowiązanie pracownicze. Jest to\nniezbędne dla wyeliminowania z obrotu prawnego zachowań osób bliskich zmierzających do obejścia lub nadużycia prawa do korzystniejszego tytułu i świadczeń z\nubezpieczenia społecznego.\n\n**Teza 4:**\n\nWprawdzie stan ciąży na ogół nie dyskwalifikuje zdolności do wykonywania zatrudnienia, poza przypadkami prac wzbronionych pracownicom w ciąży, ale w sytuacji\ngdy między zawarciem umowy nazwanej umową o pracę, a faktycznym zaprzestaniem wykonywania pracy w związku z niezdolnością do niej minął niespełna miesiąc\nusprawiedliwione jest stwierdzenie, że umowa taka dotknięta byłą pozornością a nadto nie może korzystać z ochrony skoro w istocie zmierzała do obejścia prawa."
+     ],
+     "cytowan": 27,
+     "adres": "/orzeczenia/282742"
+    },
+    {
+     "nr": "[DanacoLex nr 0002758302]",
+     "sygnatura": "III CZP 9/20",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2021-02-16",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Naruszenie zasady niezmienności składu sądu wyznaczonego do rozpoznania apelacji, polegające na bezpodstawnym wyznaczeniu zastępcy sędziego nie będącego referentem, może powodować sprzeczność składu sądu orzekającego z przepisami prawa (art. 379 pkt 4 k.p.c.)."
+     ],
+     "cytowan": 9,
+     "adres": "/orzeczenia/2758302"
+    },
+    {
+     "nr": "[DanacoLex nr 0000166285]",
+     "sygnatura": "II UKN 249/00",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2002-03-12",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Subiektywne przekonanie strony, że zebrany w sprawie materiał dowodowy nie stanowi dostatecznej podstawy do prawidłowego rozstrzygnięcia sprawy nie wystarcza\ndo uznania zasadności zarzutu naruszenia art. 233 k.p.c."
+     ],
+     "cytowan": 7,
+     "adres": "/orzeczenia/166285"
+    },
+    {
+     "nr": "[DanacoLex nr 0002868820]",
+     "sygnatura": "II ZZP 1/24",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2025-10-15",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Immunitet formalny przysługuje sędziemu i sędziemu w stanie spoczynku oraz prokuratorowi i prokuratorowi w stanie spoczynku wyłącznie w okresie pozostawania przez nich w określonym w odpowiedniej ustawie stosunku służbowym.\nNadać powyższej uchwale moc zasady prawnej.\nSąd Najwyższy postanowił nadać uchwale moc zasady prawnej",
+      "Immunitet formalny przysługuje sędziemu i sędziemu w stanie spoczynku oraz prokuratorowi i prokuratorowi w stanie spoczynku wyłącznie w okresie pozostawania przez nich w określonym w odpowiedniej ustawie stosunku służbowym. Nie obejmuje on okresu po wygaśnięciu tego stosunku, niezależnie od tego, czy czyny objęte zarzutami oskarżenia przypadają na czas sprawowania urzędu. Immunitet jest ściśle związany ze statusem sędziego lub prokuratora i nie może być interpretowany rozszerzająco poza ten okres."
+     ],
+     "cytowan": 5,
+     "adres": "/orzeczenia/2868820"
+    },
+    {
+     "nr": "[DanacoLex nr 0000297002]",
+     "sygnatura": "III CK 314/02",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2005-01-18",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Przepis art. 382 k.p.c. nie nakłada na sąd odwoławczy obowiązku prowadzenia własneg o (uzupełniającego) postępowania dowodowego. Jest on jedynie emanacją\nzasady, że podstawą orzekania przez ten sąd są wszystkie dowody przeprowadzone w sprawie, a uprzednio zebrane w postępowaniu pierwszoinstancyjnym oraz\nprzeprowadzone w postępowaniu odwoławczym (jeżeli istnieje taka potrzeba). Sąd drugiej instancji może orzec na podstawie materiału zebranego w postępowaniu I\ninstancji oraz w postępowaniu apelacyjnym, ale musi - zwłaszcza jeżeli dokonuje innych ustaleń, niż to uczynił sąd I instancji - cały materiał dowodowy zebrany w\nsprawie ocenić stosownie do reguł określonych w art. 233 § 1 k.p.c., czemu musi dać stosowny wyraz w uzasadnieniu wyroku.\n\n\n\n\n\nOSNC-ZD 2010/2/50  - wyrok  z dnia  10 lipca 2009  r. - Analiza treści"
+     ],
+     "cytowan": 5,
+     "adres": "/orzeczenia/297002"
+    },
+    {
+     "nr": "[DanacoLex nr 0002744743]",
+     "sygnatura": "III CZP 11/19",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2019-08-08",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Artykuł 63 ust. 1 pkt 1 w zw. z art. 61 ust. 1 pkt 1 ustawy z dnia 17 maja 1989 r. o stosunku Państwa do Kościoła Katolickiego w Rzeczypospolitej Polskiej ( jedn. tekst: Dz.U. z 2018 r., poz. 380 ze zm.) nie stanowi przepisu zawartego w ustawie szczególnej w rozumieniu art. 2 ustawy z dnia 6 lipca 2001 r. o zachowaniu narodowego charakteru strategicznych zasobów naturalnych kraju (jedn. tekst: Dz.U. z 2018 r., poz. 1235)."
+     ],
+     "cytowan": 4,
+     "adres": "/orzeczenia/2744743"
+    },
+    {
+     "nr": "[DanacoLex nr 0002811387]",
+     "sygnatura": "III UZP 6/23",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2023-11-29",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Wskaźnik częstości zatrudnionych w warunkach zagrożenia, stosowany przy obliczaniu stopy procentowej składki na ubezpieczenie wypadkowe zgodnie z art. 28 ust. 2, art. 30 ust. 1 i ust. 2 pkt 4 oraz art. 31 ust. 3 pkt 3 ustawy z dnia 30 października 2002 r. o ubezpieczeniu społecznym z tytułu wypadków przy pracy i chorób zawodowych (jednolity tekst: Dz.U. z 2022 r. poz. 2189 ze zm.) w związku z § 4 i 5 rozporządzenia Ministra Pracy i Polityki Społecznej z dnia 29 listopada 2002 r. w sprawie różnicowania stopy procentowej składki na ubezpieczenie społeczne z tytułu wypadków przy pracy i chorób zawodowych w zależności od zagrożeń zawodowych i ich skutków (jednolity tekst: Dz.U. z 2022, poz. 740) jest ustalany z uwzględnieniem osób wyposażonych w środki ochrony indywidualnej."
+     ],
+     "cytowan": 3,
+     "adres": "/orzeczenia/2811387"
+    },
+    {
+     "nr": "[DanacoLex nr 0000470254]",
+     "sygnatura": "II PK 83/09",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2009-09-30",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "**Teza 1:**\n\nZarzut naruszenia art. 233 § 1 k.p.c., dotyczącego oceny wiarygodności i mocy dowodów, należy do zarzutów niedopuszczalnych w postępowaniu kasacyjnym.\n\n**Teza 2:**\n\nArt. 382 k.p.c. nie nakłada na sąd drugiej instancji obowiązku przeprowadzenia postępowania dowodowego, sąd władny jest samodzielnie dokonać ustaleń\nfaktycznych bez potrzeby uzupełniania materiału dowodowego zebranego przed sądem pierwszej instancji, o ile nie zachodzą ku temu potrzeby."
+     ],
+     "cytowan": 3,
+     "adres": "/orzeczenia/470254"
+    },
+    {
+     "nr": "[DanacoLex nr 0002877845]",
+     "sygnatura": "II CSKP 669/25",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2026-01-21",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "1. Suma (pieniężna) z art. 483 § 1 k.c. nie jest to kwota, która ma zostać wyliczona w przyszłości, ale kwota znana w momencie, w którym dłużnik zaciąga zobowiązanie umowne, co oznacza, że musi ona zostać ustalona jako stała kwota albo jako część liczona od kwoty znanej stronom w dacie zawarcia umowy. 2. Nie można zmiarkować kary umownej „do zera”.",
+      "Postanowienia umowy dotyczące kar umownych są nieważne, jeśli nie określają w sposób jednoznaczny podstawy ich obliczenia, tj. wartości poszczególnych etapów umowy, co uniemożliwia weryfikację zasadności i wysokości naliczonej kary. Sąd może stwierdzić nieważność takich postanowień na podstawie art. 58 § 1 k.c. z uwagi na ich sprzeczność z zasadami współżycia społecznego, jeśli prowadzą do rażąco niesprawiedliwych skutków, zwłaszcza gdy kara przewyższa dwukrotnie wynagrodzenie umowne, a wykonawca ostatecznie wykonał umowę. W takim przypadku kara umowna podlega zmiarkowaniu, a w skrajnych przypadkach może zostać uznana za nieważną w całości."
+     ],
+     "cytowan": 2,
+     "adres": "/orzeczenia/2877845"
+    },
+    {
+     "nr": "[DanacoLex nr 0002764925]",
+     "sygnatura": "III CZP 52/20",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2021-10-07",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Do rozstrzygnięcia o kosztach postępowania egzekucyjnego zawieszonego na skutek wniosku wierzyciela przed dniem 31 grudnia 2018 r., którego umorzenie z mocy prawa zostało stwierdzone przez komornika sądowego postanowieniem wydanym po dniu 31 grudnia 2018 r., ma zastosowanie art. 49 ust. 2 ustawy z dnia 29 sierpnia 1997 r. o komornikach sądowych i egzekucji (jedn. tekst: Dz.U. z 2018 r., poz. 1309)."
+     ],
+     "cytowan": 2,
+     "adres": "/orzeczenia/2764925"
+    },
+    {
+     "nr": "[DanacoLex nr 0000284794]",
+     "sygnatura": "IV CK 402/03",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2004-06-02",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "**Teza 1:**\n\nTrafności oceny odmowy przedstawienia dowodu nie mieści się w dyspozycji art. 233 § 2 k.p.c.\n\n**Teza 2:**\n\nZ treści zaś art. 694 i 662 § 3 k.c. wynik a, że w razie zniszczenia rzeczy z przyczyn nie obciążających dzierżawcy, nie ma on obowiązku przywrócenia stanu\npoprzedniego."
+     ],
+     "cytowan": 2,
+     "adres": "/orzeczenia/284794"
+    },
+    {
+     "nr": "[DanacoLex nr 0000899532]",
+     "sygnatura": "I USKP 50/24",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2024-10-17",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Zadaniem Sądu Najwyższego realizowanym w postępowaniu kasacyjnym jest kontrola prawa: materialnego i procesowego, nie zaś kontrola oceny dowodów idokonanych w sprawie ustaleń faktycznych, co jest zadaniem realizowanym przez sądy powszechne rozpoznających sprawę w pierwszej i drugiej instancji. Art. 3983 § 3k.p.c. wprawdzie nie wskazuje expressis verbis konkretnych przepisów, których naruszenie, w związku z ustalaniem faktów i przeprowadzaniem oceny dowodów, niemoże być przedmiotem zarzutów wypełniających drugą podstawę kasacyjną, nie ulega jednak wątpliwości, że obejmuje on art. 233 k.p.c., bowiem właśnie ten przepisokreśla kryteria oceny wiarygodności i mocy dowodów."
+     ],
+     "cytowan": 1,
+     "adres": "/orzeczenia/899532"
+    },
+    {
+     "nr": "[DanacoLex nr 0002762075]",
+     "sygnatura": "III UZP 2/21",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2021-06-16",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Utrata ważności zaświadczenia lekarskiego na podstawie art. 59 ust. 6 ustawy z dnia 25 czerwca 1999 r. o świadczeniach pieniężnych z ubezpieczenia społecznego w razie choroby i macierzyństwa (jednolity tekst: Dz.U. z 2020 r., poz. 870 ze zm.), nie oznacza odzyskania zdolności do pracy przez osobę, która wcześniej, w okolicznościach wskazanych w art. 7 tej ustawy, nabyła prawo do zasiłku chorobowego, a zatem nie powoduje ustania prawa do zasiłku chorobowego za dalszy okres niezdolności do pracy, a jedynie za okres objęty unieważnionym zaświadczeniem następujący po terminie, o którym mowa w art. 59 ust. 5 tej ustawy."
+     ],
+     "cytowan": 1,
+     "adres": "/orzeczenia/2762075"
+    }
+   ],
+   "orzeczen_razem": 21899,
+   "orzeczen_nastepna_strona": "[DanacoLex nr 0002762075]",
+   "linie": [
+    {
+     "nr": "[DanacoLex nr 0174073778]",
+     "rodzaj": "budowana",
+     "tytul": "art. 233 KPC — linia wokół III CZP 6/21 (SN, 2021-05-07)",
+     "orzeczen": 2823,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 2822,
+     "wiazan_mocnych": 2671,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0002596649]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174353194]",
+     "rodzaj": "budowana",
+     "tytul": "art. 233 KPC — linia wokół III CZP 25/22 (SN, 2024-04-25)",
+     "orzeczen": 1739,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 1738,
+     "wiazan_mocnych": 1688,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0002623668]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174074997]",
+     "rodzaj": "budowana",
+     "tytul": "art. 233 KPC — linia wokół II CSKP 459/22 (SN, 2022-02-03)",
+     "orzeczen": 1318,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 1317,
+     "wiazan_mocnych": 1301,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0002610076]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174351245]",
+     "rodzaj": "budowana",
+     "tytul": "art. 233 KPC — linia wokół II CSK 483/18 (SN, 2019-11-27)",
+     "orzeczen": 1454,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 1453,
+     "wiazan_mocnych": 1295,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0002604424]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174076111]",
+     "rodzaj": "budowana",
+     "tytul": "art. 233 KPC — linia wokół V CSKP 49/21 (SN, 2021-07-27)",
+     "orzeczen": 1298,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 1297,
+     "wiazan_mocnych": 1286,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0002621538]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174073107]",
+     "rodzaj": "budowana",
+     "tytul": "art. 233 KPC — linia wokół III CZP 11/20 (SN, 2021-02-16)",
+     "orzeczen": 964,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 963,
+     "wiazan_mocnych": 834,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0002589339]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174076110]",
+     "rodzaj": "budowana",
+     "tytul": "art. 233 KPC — linia wokół II CSKP 415/22 (SN, 2022-02-03)",
+     "orzeczen": 714,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 713,
+     "wiazan_mocnych": 696,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0002621537]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174074643]",
+     "rodzaj": "budowana",
+     "tytul": "art. 233 KPC — linia wokół II CSKP 650/22 (SN, 2022-05-26)",
+     "orzeczen": 641,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 640,
+     "wiazan_mocnych": 632,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0002606179]"
+    },
+    {
+     "nr": "[DanacoLex nr 0173925621]",
+     "rodzaj": "budowana",
+     "tytul": "art. 233 KPC — linia wokół II UKN 685/98 (SN, 1999-06-10)",
+     "orzeczen": 3049,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 3048,
+     "wiazan_mocnych": 616,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0000909135]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174368007]",
+     "rodzaj": "budowana",
+     "tytul": "art. 233 KPC — linia wokół II CSKP 1460/22 (SN, 2023-11-29)",
+     "orzeczen": 578,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 577,
+     "wiazan_mocnych": 576,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0002811331]"
+    }
+   ],
+   "linii_razem": 4431,
+   "komentarze": [],
+   "kolejka": {
+    "orzeczen_bez_przepisu_glownego_w_akcie": 50991,
+    "zrodlo_licznika": "wspolne.kolejka_reczna, etap przepis-glowny"
+   },
+   "zrodlo_danych": "postgresql"
+  }
+ ],
+ "czas_ms": {
+  "razem": 3.03,
+  "rozbior": 0.03,
+  "tor_doslowny": 0.45,
+  "rrf": 0.01,
+  "zlozenie": 2.54
+ },
+ "prog_ms": 10.0,
+ "czas_szukania_ms": 0.49,
+ "prog_dotrzymany": true,
+ "prog_zlozenia_ms": 20.0,
+ "prog_zlozenia_dotrzymany": true
+}

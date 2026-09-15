@@ -1,0 +1,1115 @@
+{
+ "autoteza-ai-baza": {
+  "tez": 89360,
+  "tez_z_norma": 89349,
+  "tez_z_norma_rozwiazana": 84474,
+  "orzeczen_z_teza": 41263,
+  "orzeczen_z_norma": 41263,
+  "orzeczen_z_jednostka_R2": 37995,
+  "orzeczen_z_jednostka_R2_bez_duplikatow": 37076,
+  "orzeczen_z_jednostka_R1_pierwszy_czlon": 35027,
+  "orzeczen_z_jednostka_R1_bez_duplikatow": 34124,
+  "jednostek_na_teze_rozklad": [
+   [
+    "0",
+    4875
+   ],
+   [
+    "1",
+    78869
+   ],
+   [
+    "2",
+    4201
+   ],
+   [
+    "3",
+    991
+   ],
+   [
+    "4-5",
+    390
+   ],
+   [
+    "6-10",
+    23
+   ],
+   [
+    "11+",
+    0
+   ]
+  ],
+  "jednostek_na_teze_srednio_wsrod_rozwiazanych": 1.089,
+  "czlonow_norm_na_teze_rozklad": [
+   [
+    "0",
+    112
+   ],
+   [
+    "1",
+    82528
+   ],
+   [
+    "2",
+    4902
+   ],
+   [
+    "3",
+    1248
+   ],
+   [
+    "4-5",
+    531
+   ],
+   [
+    "6-10",
+    27
+   ],
+   [
+    "11+",
+    1
+   ]
+  ],
+  "roznych_jednostek": 4847,
+  "tez_na_jednostke_rozklad": [
+   [
+    "1",
+    1967
+   ],
+   [
+    "2-5",
+    1490
+   ],
+   [
+    "6-20",
+    783
+   ],
+   [
+    "21-100",
+    426
+   ],
+   [
+    "101-1000",
+    173
+   ],
+   [
+    "1001+",
+    8
+   ]
+  ],
+  "tez_na_jednostke_mediana": 2,
+  "top10": [
+   [
+    "art. 398^9 KPC [DU/1964/296] (jednostka.id=34374)",
+    3889,
+    3100
+   ],
+   [
+    "art. 385 KPC [DU/1964/296] (jednostka.id=34304)",
+    1893,
+    1795
+   ],
+   [
+    "art. 233 KPC [DU/1964/296] (jednostka.id=34106)",
+    1855,
+    1788
+   ],
+   [
+    "art. 98 KPC [DU/1964/296] (jednostka.id=35790)",
+    1759,
+    1737
+   ],
+   [
+    "art. 6 KC [DU/1964/93] (jednostka.id=36903)",
+    1465,
+    1457
+   ],
+   [
+    "art. 481 KC [DU/1964/93] (jednostka.id=36737)",
+    1286,
+    1243
+   ],
+   [
+    "art. 386 KPC [DU/1964/296] (jednostka.id=34305)",
+    1240,
+    1130
+   ],
+   [
+    "art. 445 KC [DU/1964/93] (jednostka.id=36681)",
+    1027,
+    944
+   ],
+   [
+    "art. 437 KPK [DU/1997/555] (jednostka.id=83515)",
+    797,
+    771
+   ],
+   [
+    "art. 361 KC [DU/1964/93] (jednostka.id=36563)",
+    746,
+    731
+   ]
+  ]
+ },
+ "autoteza-gpu": {
+  "tez": 23088,
+  "tez_z_norma": 23086,
+  "tez_z_norma_rozwiazana": 20821,
+  "orzeczen_z_teza": 13028,
+  "orzeczen_z_norma": 13028,
+  "orzeczen_z_jednostka_R2": 11863,
+  "orzeczen_z_jednostka_R2_bez_duplikatow": 11659,
+  "orzeczen_z_jednostka_R1_pierwszy_czlon": 9237,
+  "orzeczen_z_jednostka_R1_bez_duplikatow": 9073,
+  "jednostek_na_teze_rozklad": [
+   [
+    "0",
+    2265
+   ],
+   [
+    "1",
+    17042
+   ],
+   [
+    "2",
+    2806
+   ],
+   [
+    "3",
+    756
+   ],
+   [
+    "4-5",
+    188
+   ],
+   [
+    "6-10",
+    29
+   ],
+   [
+    "11+",
+    0
+   ]
+  ],
+  "jednostek_na_teze_srednio_wsrod_rozwiazanych": 1.244,
+  "czlonow_norm_na_teze_rozklad": [
+   [
+    "0",
+    52
+   ],
+   [
+    "1",
+    18763
+   ],
+   [
+    "2",
+    3120
+   ],
+   [
+    "3",
+    861
+   ],
+   [
+    "4-5",
+    255
+   ],
+   [
+    "6-10",
+    35
+   ],
+   [
+    "11+",
+    0
+   ]
+  ],
+  "roznych_jednostek": 3323,
+  "tez_na_jednostke_rozklad": [
+   [
+    "1",
+    798
+   ],
+   [
+    "2-5",
+    1727
+   ],
+   [
+    "6-20",
+    581
+   ],
+   [
+    "21-100",
+    181
+   ],
+   [
+    "101-1000",
+    36
+   ],
+   [
+    "1001+",
+    0
+   ]
+  ],
+  "tez_na_jednostke_mediana": 2,
+  "top10": [
+   [
+    "art. 6 KC [DU/1964/93] (jednostka.id=36903)",
+    985,
+    707
+   ],
+   [
+    "art. 398^9 KPC [DU/1964/296] (jednostka.id=34374)",
+    535,
+    475
+   ],
+   [
+    "art. 233 KPC [DU/1964/296] (jednostka.id=34106)",
+    279,
+    214
+   ],
+   [
+    "art. 394^1 KPC [DU/1964/296] (jednostka.id=34341)",
+    233,
+    166
+   ],
+   [
+    "art. 4241 KPC [DU/1964/296] (jednostka.id=34408)",
+    231,
+    167
+   ],
+   [
+    "art. 45 KP [DU/1974/141] (jednostka.id=43701)",
+    223,
+    117
+   ],
+   [
+    "art. 24 KC [DU/1964/93] (jednostka.id=36413)",
+    215,
+    140
+   ],
+   [
+    "art. 398^4 KPC [DU/1964/296] (jednostka.id=34369)",
+    195,
+    152
+   ],
+   [
+    "art. 445 KC [DU/1964/93] (jednostka.id=36681)",
+    183,
+    129
+   ],
+   [
+    "art. 415 KC [DU/1964/93] (jednostka.id=36632)",
+    167,
+    119
+   ]
+  ]
+ },
+ "pismiennictwo.autoteza": {
+  "tez": 46967,
+  "tez_z_norma": 46199,
+  "tez_z_norma_rozwiazana": 45685,
+  "orzeczen_z_teza": 46967,
+  "orzeczen_z_norma": 46199,
+  "orzeczen_z_jednostka_R2": 45685,
+  "orzeczen_z_jednostka_R2_bez_duplikatow": 45685,
+  "orzeczen_z_jednostka_R1_pierwszy_czlon": 45190,
+  "orzeczen_z_jednostka_R1_bez_duplikatow": 45190,
+  "jednostek_na_teze_rozklad": [
+   [
+    "0",
+    514
+   ],
+   [
+    "1",
+    44536
+   ],
+   [
+    "2",
+    856
+   ],
+   [
+    "3",
+    186
+   ],
+   [
+    "4-5",
+    88
+   ],
+   [
+    "6-10",
+    18
+   ],
+   [
+    "11+",
+    1
+   ]
+  ],
+  "jednostek_na_teze_srednio_wsrod_rozwiazanych": 1.036,
+  "czlonow_norm_na_teze_rozklad": [
+   [
+    "0",
+    45
+   ],
+   [
+    "1",
+    44910
+   ],
+   [
+    "2",
+    922
+   ],
+   [
+    "3",
+    200
+   ],
+   [
+    "4-5",
+    96
+   ],
+   [
+    "6-10",
+    23
+   ],
+   [
+    "11+",
+    3
+   ]
+  ],
+  "roznych_jednostek": 2939,
+  "tez_na_jednostke_rozklad": [
+   [
+    "1",
+    1351
+   ],
+   [
+    "2-5",
+    903
+   ],
+   [
+    "6-20",
+    409
+   ],
+   [
+    "21-100",
+    223
+   ],
+   [
+    "101-1000",
+    49
+   ],
+   [
+    "1001+",
+    4
+   ]
+  ],
+  "tez_na_jednostke_mediana": 2,
+  "top10": [
+   [
+    "art. 398^9 KPC [DU/1964/296] (jednostka.id=34374)",
+    9630,
+    9630
+   ],
+   [
+    "art. 233 KPC [DU/1964/296] (jednostka.id=34106)",
+    6153,
+    6153
+   ],
+   [
+    "art. 535 KPK [DU/1997/555] (jednostka.id=83644)",
+    1648,
+    1648
+   ],
+   [
+    "art. 385^1 KC [DU/1964/93] (jednostka.id=36593)",
+    1397,
+    1397
+   ],
+   [
+    "art. 37 KPK [DU/1997/555] (jednostka.id=83429)",
+    923,
+    923
+   ],
+   [
+    "art. 7 KPK [DU/1997/555] (jednostka.id=84040)",
+    887,
+    887
+   ],
+   [
+    "art. 386 KPC [DU/1964/296] (jednostka.id=34305)",
+    459,
+    459
+   ],
+   [
+    "art. 545 KPK [DU/1997/555] (jednostka.id=83664)",
+    430,
+    430
+   ],
+   [
+    "art. 2 USPN [DU/2004/1843] (jednostka.id=130961)",
+    415,
+    415
+   ],
+   [
+    "art. 437 KPK [DU/1997/555] (jednostka.id=83515)",
+    404,
+    404
+   ]
+  ]
+ },
+ "portal-legalBases": {
+  "tez": 42721,
+  "tez_z_norma": 33127,
+  "tez_z_norma_rozwiazana": 25956,
+  "orzeczen_z_teza": 42535,
+  "orzeczen_z_norma": 33009,
+  "orzeczen_z_jednostka_R2": 25856,
+  "orzeczen_z_jednostka_R2_bez_duplikatow": 25667,
+  "orzeczen_z_jednostka_R1_pierwszy_czlon": 14571,
+  "orzeczen_z_jednostka_R1_bez_duplikatow": 14459,
+  "jednostek_na_teze_rozklad": [
+   [
+    "0",
+    7171
+   ],
+   [
+    "1",
+    17500
+   ],
+   [
+    "2",
+    5241
+   ],
+   [
+    "3",
+    1891
+   ],
+   [
+    "4-5",
+    1045
+   ],
+   [
+    "6-10",
+    252
+   ],
+   [
+    "11+",
+    27
+   ]
+  ],
+  "jednostek_na_teze_srednio_wsrod_rozwiazanych": 1.548,
+  "czlonow_norm_na_teze_rozklad": [
+   [
+    "0",
+    923
+   ],
+   [
+    "1",
+    21465
+   ],
+   [
+    "2",
+    6680
+   ],
+   [
+    "3",
+    2307
+   ],
+   [
+    "4-5",
+    1334
+   ],
+   [
+    "6-10",
+    387
+   ],
+   [
+    "11+",
+    31
+   ]
+  ],
+  "roznych_jednostek": 3771,
+  "tez_na_jednostke_rozklad": [
+   [
+    "1",
+    1636
+   ],
+   [
+    "2-5",
+    1235
+   ],
+   [
+    "6-20",
+    587
+   ],
+   [
+    "21-100",
+    242
+   ],
+   [
+    "101-1000",
+    71
+   ],
+   [
+    "1001+",
+    0
+   ]
+  ],
+  "tez_na_jednostke_mediana": 2,
+  "top10": [
+   [
+    "art. 138 KRIO [DU/1964/59] (jednostka.id=35950)",
+    995,
+    995
+   ],
+   [
+    "art. 385 KPC [DU/1964/296] (jednostka.id=34304)",
+    764,
+    763
+   ],
+   [
+    "art. 822 KC [DU/1964/93] (jednostka.id=37227)",
+    763,
+    762
+   ],
+   [
+    "art. 437 KPK [DU/1997/555] (jednostka.id=83515)",
+    720,
+    719
+   ],
+   [
+    "art. 6 KC [DU/1964/93] (jednostka.id=36903)",
+    626,
+    621
+   ],
+   [
+    "art. 135 KRIO [DU/1964/59] (jednostka.id=35947)",
+    550,
+    550
+   ],
+   [
+    "art. 133 KRIO [DU/1964/59] (jednostka.id=35945)",
+    544,
+    543
+   ],
+   [
+    "art. 445 KC [DU/1964/93] (jednostka.id=36681)",
+    539,
+    537
+   ],
+   [
+    "art. 69 PrBank [DU/1997/939] (jednostka.id=90171)",
+    496,
+    496
+   ],
+   [
+    "art. 386 KPC [DU/1964/296] (jednostka.id=34305)",
+    456,
+    456
+   ]
+  ]
+ },
+ "baza-zastana-teza-yaml": {
+  "tez": 3616,
+  "tez_z_norma": 3616,
+  "tez_z_norma_rozwiazana": 3555,
+  "orzeczen_z_teza": 2348,
+  "orzeczen_z_norma": 2348,
+  "orzeczen_z_jednostka_R2": 2323,
+  "orzeczen_z_jednostka_R2_bez_duplikatow": 2295,
+  "orzeczen_z_jednostka_R1_pierwszy_czlon": 2296,
+  "orzeczen_z_jednostka_R1_bez_duplikatow": 2270,
+  "jednostek_na_teze_rozklad": [
+   [
+    "0",
+    61
+   ],
+   [
+    "1",
+    3555
+   ],
+   [
+    "2",
+    0
+   ],
+   [
+    "3",
+    0
+   ],
+   [
+    "4-5",
+    0
+   ],
+   [
+    "6-10",
+    0
+   ],
+   [
+    "11+",
+    0
+   ]
+  ],
+  "jednostek_na_teze_srednio_wsrod_rozwiazanych": 1.0,
+  "czlonow_norm_na_teze_rozklad": [
+   [
+    "0",
+    0
+   ],
+   [
+    "1",
+    3616
+   ],
+   [
+    "2",
+    0
+   ],
+   [
+    "3",
+    0
+   ],
+   [
+    "4-5",
+    0
+   ],
+   [
+    "6-10",
+    0
+   ],
+   [
+    "11+",
+    0
+   ]
+  ],
+  "roznych_jednostek": 866,
+  "tez_na_jednostke_rozklad": [
+   [
+    "1",
+    435
+   ],
+   [
+    "2-5",
+    297
+   ],
+   [
+    "6-20",
+    103
+   ],
+   [
+    "21-100",
+    29
+   ],
+   [
+    "101-1000",
+    2
+   ],
+   [
+    "1001+",
+    0
+   ]
+  ],
+  "tez_na_jednostke_mediana": 1,
+  "top10": [
+   [
+    "art. 385^1 KC [DU/1964/93] (jednostka.id=36593)",
+    127,
+    113
+   ],
+   [
+    "art. 233 KPC [DU/1964/296] (jednostka.id=34106)",
+    117,
+    112
+   ],
+   [
+    "art. 286 KK [DU/1997/553] (jednostka.id=82847)",
+    69,
+    68
+   ],
+   [
+    "art. 189 KPC [DU/1964/296] (jednostka.id=34031)",
+    69,
+    69
+   ],
+   [
+    "art. 439 KPK [DU/1997/555] (jednostka.id=83517)",
+    68,
+    66
+   ],
+   [
+    "art. 58 KC [DU/1964/93] (jednostka.id=36881)",
+    60,
+    55
+   ],
+   [
+    "art. 7 KPK [DU/1997/555] (jednostka.id=84040)",
+    48,
+    48
+   ],
+   [
+    "art. 170 KPK [DU/1997/555] (jednostka.id=83155)",
+    45,
+    35
+   ],
+   [
+    "art. 5 KC [DU/1964/93] (jednostka.id=36758)",
+    40,
+    39
+   ],
+   [
+    "art. 6 KC [DU/1964/93] (jednostka.id=36903)",
+    39,
+    38
+   ]
+  ]
+ },
+ "BAZA: teza.norma + autoteza (razem)": {
+  "tez": 159415,
+  "tez_z_norma": 158634,
+  "tez_z_norma_rozwiazana": 150980,
+  "orzeczen_z_teza": 90784,
+  "orzeczen_z_norma": 90075,
+  "orzeczen_z_jednostka_R2": 86270,
+  "orzeczen_z_jednostka_R2_bez_duplikatow": 85195,
+  "orzeczen_z_jednostka_R1_pierwszy_czlon": 81414,
+  "orzeczen_z_jednostka_R1_bez_duplikatow": 80386,
+  "jednostek_na_teze_rozklad": [
+   [
+    "0",
+    7654
+   ],
+   [
+    "1",
+    140447
+   ],
+   [
+    "2",
+    7863
+   ],
+   [
+    "3",
+    1933
+   ],
+   [
+    "4-5",
+    666
+   ],
+   [
+    "6-10",
+    70
+   ],
+   [
+    "11+",
+    1
+   ]
+  ],
+  "jednostek_na_teze_srednio_wsrod_rozwiazanych": 1.094,
+  "czlonow_norm_na_teze_rozklad": [
+   [
+    "0",
+    209
+   ],
+   [
+    "1",
+    146201
+   ],
+   [
+    "2",
+    8944
+   ],
+   [
+    "3",
+    2309
+   ],
+   [
+    "4-5",
+    882
+   ],
+   [
+    "6-10",
+    85
+   ],
+   [
+    "11+",
+    4
+   ]
+  ],
+  "roznych_jednostek": 6611,
+  "tez_na_jednostke_rozklad": [
+   [
+    "1",
+    2138
+   ],
+   [
+    "2-5",
+    2358
+   ],
+   [
+    "6-20",
+    1209
+   ],
+   [
+    "21-100",
+    633
+   ],
+   [
+    "101-1000",
+    258
+   ],
+   [
+    "1001+",
+    15
+   ]
+  ],
+  "tez_na_jednostke_mediana": 3,
+  "top10": [
+   [
+    "art. 398^9 KPC [DU/1964/296] (jednostka.id=34374)",
+    14054,
+    11528
+   ],
+   [
+    "art. 233 KPC [DU/1964/296] (jednostka.id=34106)",
+    8287,
+    8092
+   ],
+   [
+    "art. 6 KC [DU/1964/93] (jednostka.id=36903)",
+    2488,
+    2125
+   ],
+   [
+    "art. 535 KPK [DU/1997/555] (jednostka.id=83644)",
+    2120,
+    2053
+   ],
+   [
+    "art. 385^1 KC [DU/1964/93] (jednostka.id=36593)",
+    2005,
+    1779
+   ],
+   [
+    "art. 385 KPC [DU/1964/296] (jednostka.id=34304)",
+    2001,
+    1884
+   ],
+   [
+    "art. 98 KPC [DU/1964/296] (jednostka.id=35790)",
+    1910,
+    1851
+   ],
+   [
+    "art. 386 KPC [DU/1964/296] (jednostka.id=34305)",
+    1850,
+    1655
+   ],
+   [
+    "art. 7 KPK [DU/1997/555] (jednostka.id=84040)",
+    1551,
+    1503
+   ],
+   [
+    "art. 481 KC [DU/1964/93] (jednostka.id=36737)",
+    1426,
+    1327
+   ]
+  ]
+ },
+ "BAZA + Portal legalBases (potencjał)": {
+  "tez": 202136,
+  "tez_z_norma": 191761,
+  "tez_z_norma_rozwiazana": 176936,
+  "orzeczen_z_teza": 133247,
+  "orzeczen_z_norma": 123017,
+  "orzeczen_z_jednostka_R2": 112066,
+  "orzeczen_z_jednostka_R2_bez_duplikatow": 110802,
+  "orzeczen_z_jednostka_R1_pierwszy_czlon": 95961,
+  "orzeczen_z_jednostka_R1_bez_duplikatow": 94821,
+  "jednostek_na_teze_rozklad": [
+   [
+    "0",
+    14825
+   ],
+   [
+    "1",
+    157947
+   ],
+   [
+    "2",
+    13104
+   ],
+   [
+    "3",
+    3824
+   ],
+   [
+    "4-5",
+    1711
+   ],
+   [
+    "6-10",
+    322
+   ],
+   [
+    "11+",
+    28
+   ]
+  ],
+  "jednostek_na_teze_srednio_wsrod_rozwiazanych": 1.161,
+  "czlonow_norm_na_teze_rozklad": [
+   [
+    "0",
+    1132
+   ],
+   [
+    "1",
+    167666
+   ],
+   [
+    "2",
+    15624
+   ],
+   [
+    "3",
+    4616
+   ],
+   [
+    "4-5",
+    2216
+   ],
+   [
+    "6-10",
+    472
+   ],
+   [
+    "11+",
+    35
+   ]
+  ],
+  "roznych_jednostek": 7656,
+  "tez_na_jednostke_rozklad": [
+   [
+    "1",
+    2515
+   ],
+   [
+    "2-5",
+    2624
+   ],
+   [
+    "6-20",
+    1439
+   ],
+   [
+    "21-100",
+    745
+   ],
+   [
+    "101-1000",
+    309
+   ],
+   [
+    "1001+",
+    24
+   ]
+  ],
+  "tez_na_jednostke_mediana": 3,
+  "top10": [
+   [
+    "art. 398^9 KPC [DU/1964/296] (jednostka.id=34374)",
+    14054,
+    11528
+   ],
+   [
+    "art. 233 KPC [DU/1964/296] (jednostka.id=34106)",
+    8357,
+    8161
+   ],
+   [
+    "art. 6 KC [DU/1964/93] (jednostka.id=36903)",
+    3114,
+    2746
+   ],
+   [
+    "art. 385 KPC [DU/1964/296] (jednostka.id=34304)",
+    2765,
+    2647
+   ],
+   [
+    "art. 385^1 KC [DU/1964/93] (jednostka.id=36593)",
+    2425,
+    2193
+   ],
+   [
+    "art. 386 KPC [DU/1964/296] (jednostka.id=34305)",
+    2306,
+    2111
+   ],
+   [
+    "art. 535 KPK [DU/1997/555] (jednostka.id=83644)",
+    2120,
+    2053
+   ],
+   [
+    "art. 98 KPC [DU/1964/296] (jednostka.id=35790)",
+    2015,
+    1954
+   ],
+   [
+    "art. 437 KPK [DU/1997/555] (jednostka.id=83515)",
+    1961,
+    1888
+   ],
+   [
+    "art. 445 KC [DU/1964/93] (jednostka.id=36681)",
+    1959,
+    1735
+   ]
+  ]
+ },
+ "Portal references (poziom orzeczenia)": {
+  "liczniki": {
+   "tez": 42721,
+   "tez_z_references": 39317,
+   "references": 129560,
+   "ref_akt_rozwiazany": 129557,
+   "art_tokenow": 743645,
+   "art_rozwiazany": 736939,
+   "tez_z_jednostka": 39281,
+   "art_poza_aktem": 5941,
+   "art_bez_numeru": 765,
+   "ref_nieparsowalne": 3
+  },
+  "orzeczen_z_jednostka": 39229,
+  "jednostek_na_teze_rozklad": [
+   [
+    "0",
+    3440
+   ],
+   [
+    "1",
+    769
+   ],
+   [
+    "2",
+    2139
+   ],
+   [
+    "3",
+    2807
+   ],
+   [
+    "4-5",
+    6353
+   ],
+   [
+    "6-10",
+    13167
+   ],
+   [
+    "11+",
+    14046
+   ]
+  ]
+ },
+ "UNIA orzeczeń: baza + portal legalBases + teza-yaml": {
+  "orzeczen": 114388,
+  "bez_duplikatow": 113096
+ }
+}

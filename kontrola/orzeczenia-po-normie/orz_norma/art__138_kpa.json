@@ -1,0 +1,453 @@
+{
+ "zapytanie": "art. 138 kpa",
+ "rozbior": {
+  "rodzaj": "przepis",
+  "adresowane": true,
+  "numer": null,
+  "akt_skrot": "KPA",
+  "eli": null,
+  "jednostka": "138",
+  "paragraf": null,
+  "ustep": null,
+  "punkt": null,
+  "sygnatura": null,
+  "uwagi": []
+ },
+ "tor": "dosłowny",
+ "pominieto": [
+  "wektorowy — trafienie adresowane zwarło obwód",
+  "pełnotekstowy — trafienie adresowane zwarło obwód"
+ ],
+ "pelnia_toru_pelnotekstowego": "pełny — brzmienia, tezy i orzeczenia w PostgreSQL",
+ "zrodlo_danych": "postgresql",
+ "limit": 10,
+ "wynikow": 1,
+ "wyniki": [
+  {
+   "id": 30620,
+   "nr": "[DanacoLex nr 0170793679]",
+   "rodzaj": "jednostka",
+   "etykieta": "Art. 138 · Kodeks postępowania administracyjnego",
+   "akt": "KPA",
+   "eli": "DU/1960/168",
+   "oznaczenie": "138",
+   "tor": "dosłowny",
+   "miara": 1.0,
+   "wynik_rrf": null,
+   "adresowane": true,
+   "tory": [
+    "dosłowny"
+   ],
+   "rangi": {
+    "dosłowny": 1
+   },
+   "przepis": {
+    "nr": "[DanacoLex nr 0170793679]",
+    "adres": "/akty/DU/1960/168/art-138",
+    "akt": {
+     "nr": "[DanacoLex nr 0170535583]",
+     "eli": "DU/1960/168",
+     "tytul": "Ustawa z dnia 14 czerwca 1960 r. Kodeks postępowania administracyjnego.",
+     "nazwa_potoczna": "Kodeks postępowania administracyjnego",
+     "skrot": "KPA"
+    },
+    "numer_kanon": "138",
+    "tytul": null,
+    "brzmienie": "Art. 138. § 1. Organ odwoławczy wydaje decyzję, w której:\n1)   utrzymuje w mocy zaskarżoną decyzję albo\n2)   uchyla zaskarżoną decyzję w całości albo w części i w tym zakresie orzeka co do istoty sprawy albo uchylając tę\ndecyzję – umarza postępowanie pierwszej instancji w całości albo w części, albo\n3)   umarza postępowanie odwoławcze.\n§ 2. Organ odwoławczy może uchylić zaskarżoną decyzję w całości i przekazać sprawę do ponownego rozpatrzenia\norganowi pierwszej instancji, gdy decyzja ta została wydana z naruszeniem przepisów postępowania, a konieczny do wyjaśnienia zakres sprawy ma istotny wpływ na jej rozstrzygnięcie. Przekazując sprawę, organ ten powinien wskazać, jakie okoliczności\nnależy wziąć pod uwagę przy ponownym rozpatrzeniu sprawy.\n§ 2a. Jeżeli organ pierwszej instancji dokonał w zaskarżonej decyzji błędnej wykładni przepisów prawa, które mogą\nznaleźć zastosowanie w sprawie, w decyzji, o której mowa w § 2, organ odwoławczy określa także wytyczne w zakresie\nwykładni tych przepisów.\n§ 2b. Przepisu § 2 nie stosuje się w przypadkach, o których mowa w art. 136 § 2 lub 3. Organ odwoławczy po przeprowadzeniu postępowania wyjaśniającego w zakresie niezbędnym do rozstrzygnięcia sprawy wydaje decyzję, o której mowa\nw § 1 albo 4.\n§ 3. (uchylony)\n§ 4. Jeżeli przepisy przewidują wydanie decyzji na blankiecie urzędowym, a istnieją podstawy do zmiany zaskarżonej\ndecyzji, organ odwoławczy uchyla decyzję i zobowiązuje organ pierwszej instancji do wydania decyzji o określonej treści.",
+    "obowiazuje": "[2022-09-14,)",
+    "brzmienia_historyczne": 8
+   },
+   "orzeczenia": [
+    {
+     "nr": "[DanacoLex nr 0001259624]",
+     "sygnatura": "III ZP 5/96",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "1997-01-16",
+     "stan_tezy": "z-autoteza",
+     "tezy": [
+      "Można wnieść do Naczelnego Sądu Administracyjnego skargę na decyzję organu odwoławczego uchylającą decyzję organu pierwszej instancji i przekazującą sprawę do ponownego rozpatrzenia (art. 138 § 2 KPA). Warunkiem dopuszczalności skargi na tę decyzję jest wyczerpanie środków odwoławczych (art. 34 ust. 1 ustawy o NSA); wymóg ten nie obejmuje natomiast obowiązku uprzedniego wezwania organu do usunięcia naruszenia prawa (art. 34 ust. 3 ustawy o NSA).\n\n===========================================================================================================================\nStan prawny: Orzeczenie (fragment) wydano na gruncie:\n- KPC_PRZYP: Kodeks postępowania administracyjnego - art. 138 § 2 [Organ odwoławczy może uchylić zaskarżoną decyzję w całości lub w części i przekazać sprawę do ponownego rozpatrzenia przez organ pierwszej instancji, gdy rozstrzygnięcie sprawy wymaga uprzedniego przeprowadzenia postępowania wyjaśniającego w całości lub w znacznej części. Przekazując sprawę organ ten może wskazać, jakie okoliczności należy wziąć pod uwagę przy ponownym rozpatrzeniu sprawy.]\n- NSA_PRZYP: Ustawa z dnia 11 maja 1995 r. o Naczelnym Sądzie Administracyjnym (Dz.U. Nr 74, poz. 368) - art. 16 ust. 1 [Sąd orzeka w sprawach skarg na], art. 34 ust. 1–3 [1. Skargę można wnieść po wyczerpaniu środków odwoławczych, jeżeli służyły one skarżącemu w postępowaniu przed organem właściwym w sprawie, chyba że skargę wnosi prokurator lub Rzecznik Praw Obywatelskich./ 2. Przez wyczerpanie środków odwoławczych należy rozumieć sytuację, w której stronie nie przysługuje żaden środek odwoławczy przewidziany w ustawie./ 3. Jeżeli ustawa nie przewiduje środków odwoławczych w sprawie będącej przedmiotem skargi‚ skargę na decyzję można wnieść po uprzednim wezwaniu na piśmie właściwego organu do usunięcia naruszenia prawa, w terminie 30 dni od dnia powzięcia wiadomości o wydaniu decyzji.]"
+     ],
+     "cytowan": 215,
+     "adres": "/orzeczenia/1259624"
+    },
+    {
+     "nr": "[DanacoLex nr 0000907533]",
+     "sygnatura": "III RN 35/97",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "1997-09-03",
+     "stan_tezy": "z-autoteza",
+     "tezy": [
+      "Decyzja o ustaleniu warunków zabudowy i zagospodarowania terenu powinna wytyczać podstawowe kierunki ukształtowania projektowanej inwestycji budowlanej w sposób wiążący projektanta obiektu budowlanego, jak również organ wydający decyzję o pozwoleniu na budowę lub zatwierdzającą projekt budowlany, w tym określać warunki wynikające z przepisów szczególnych oraz wymagania dotyczące ochrony interesów osób trzecich. Brak tych elementów uniemożliwia prawidłowe przeprowadzenie kolejnych stadiów procesu inwestycyjnego – projektowania architektoniczno-urbanistycznego i wydania decyzji o pozwoleniu na budowę. Rozkład ten wynika z art. 42 ust. 1 pkt 3 i 5 ustawy o zagospodarowaniu przestrzennym, jako że decyzja ta wytycza ogólne podstawowe kierunki projektowanej inwestycji budowlanej‚ podlegające dalszym szczegółowym ustaleniom, przewidzianym w prawie budowlanym i przepisach o warunkach technicznych‚ w tym w zakresie usytuowania budowli w stosunku do innych obiektów i sąsiednich działek budowlanych. Pominięcie tych wymagań w decyzji o ustaleniu warunków zabudowy i zagospodarowania terenu jest niedopuszczalne, gdyż zakładałoby, że należą one do organu wydającego pozwolenie na budowę, co byłoby sprzeczne z wymaganiami ustawy o zagospodarowaniu przestrzennym.",
+      "Decyzja o ustaleniu warunków zabudowy i zagospodarowania terenu powinna wytyczać podstawowe kierunki ukształtowania projektowanej inwestycji budowlanej w sposób wiążący projektanta obiektu budowlanego, jak również organ wydający decyzję o pozwoleniu na budowę lub zatwierdzającą projekt budowlany, w tym określać warunki wynikające z przepisów szczególnych oraz wymagania dotyczące ochrony interesów osób trzecich. Brak tych elementów uniemożliwia prawidłowe przeprowadzenie kolejnych stadiów procesu inwestycyjnego – projektowania architektoniczno-urbanistycznego i wydania decyzji o pozwoleniu na budowę.\n\nRozkład ten wynika z art. 42 ust. 1 pkt 3 i 5 ustawy o zagospodarowaniu przestrzennym, jako że decyzja ta wytycza ogólne podstawowe kierunki projektowanej inwestycji budowlanej‚ podlegające dalszym szczegółowym ustaleniom, przewidzianym w prawie budowlanym i przepisach o warunkach technicznych‚ w tym w zakresie usytuowania budowli w stosunku do innych obiektów i sąsiednich działek budowlanych. Pominięcie tych wymagań w decyzji o ustaleniu warunków zabudowy i zagospodarowania terenu jest niedopuszczalne, gdyż zakładałoby, że należą one do organu wydającego pozwolenie na budowę, co byłoby sprzeczne z wymaganiami ustawy o zagospodarowaniu przestrzennym.",
+      "Decyzja o ustaleniu warunków zabudowy i zagospodarowania terenu powinna wytyczać podstawowe kierunki ukształtowania projektowanej inwestycji budowlanej w sposób wiążący projektanta obiektu budowlanego, jak również organ wydający decyzję o pozwoleniu na budowę lub zatwierdzającą projekt budowlany, w tym określać warunki wynikające z przepisów szczególnych oraz wymagania dotyczące ochrony interesów osób trzecich. Brak tych elementów uniemożliwia prawidłowe przeprowadzenie kolejnych stadiów procesu inwestycyjnego – projektowania architektoniczno-urbanistycznego i wydania decyzji o pozwoleniu na budowę.\n\nRozkład ten wynika z art. 42 ust. 1 pkt 3 i 5 ustawy o zagospodarowaniu przestrzennym, jako że decyzja ta wytycza ogólne podstawowe kierunki projektowanej inwestycji budowlanej‚ podlegające dalszym szczegółowym ustaleniom, przewidzianym w prawie budowlanym i przepisach o warunkach technicznych‚ w tym w zakresie usytuowania budowli w stosunku do innych obiektów i sąsiednich działek budowlanych. Pominięcie tych wymagań w decyzji o ustaleniu warunków zabudowy i zagospodarowania terenu jest niedopuszczalne, gdyż zakładałoby, że należą one do organu wydającego pozwolenie na budowę, co byłoby sprzeczne z wymaganiami ustawy o zagospodarowaniu przestrzennym."
+     ],
+     "cytowan": 69,
+     "adres": "/orzeczenia/907533"
+    },
+    {
+     "nr": "[DanacoLex nr 0001244549]",
+     "sygnatura": "III RN 114/97",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "1998-02-13",
+     "stan_tezy": "z-autoteza",
+     "tezy": [
+      "Klasyfikacja taryfowa musi być oparta na materialnych aspektach towaru, głównie parametrach technicznych i deklaracji producenta‚ jeżeli badanie towaru nie nasuwa wątpliwości interpretacyjnych. Braki postępowania dowodowego nie mogą dyskwalifikować decyzji, jeżeli zebrany materiał jest wystarczający do oceny prawidłowości zastosowania stawek celnych. Organy celne winny brać pod uwagę preferencje unijne w ramach wspólnotowego kodeksu celnego. Podmiot ubiegający się o ulgę celną ma obowiązek lojalnej współpracy z organami celnymi celem wykazania spełnienia przesłanek do zastosowania indywidualnej stawki celnej zero. Strona nie może powoływać się selektywnie na dyrektywy unijne ignorując inne instrumenty prawa UE chroniące rynek europejski.."
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/1244549"
+    },
+    {
+     "nr": "[DanacoLex nr 0001137770]",
+     "sygnatura": "I ACa 1400/15",
+     "sad": "Sąd Apelacyjny w Warszawie",
+     "organ": "SA",
+     "data": "2016-07-21",
+     "stan_tezy": "z-autoteza",
+     "tezy": [
+      "Solidarna odpowiedzialność inwestora wobec podwykonawcy jest odpowiedzialnością gwarancyjną za cudzy dług, powstającą z mocy ustawy. Inwestor może być zobowiązany do dwukrotnej zapłaty wynagrodzenia za te same roboty: raz wobec wykonawcy na podstawie umowy, drugi raz wobec podwykonawcy na podstawie tego przepisu. Odmienne źródło zobowiązania nie stoi na przeszkodzie potrąceniu wierzytelności przysługującej wobec wykonawcy po zaspokojeniu podwykonawcy."
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/1137770"
+    },
+    {
+     "nr": "[DanacoLex nr 0002904746]",
+     "sygnatura": "IV SA/Wr 258/25",
+     "sad": "Sąd Najwyższy",
+     "organ": "WSA",
+     "data": "2025-10-23",
+     "stan_tezy": "z-autoteza",
+     "tezy": [
+      "Organizację studiów oraz związane z nimi prawa i obowiązki studenta określa regulamin studiów, który jest uchwalany przez senat uczelni. W przypadku odmowy wznowienia studiów przez osobę uprzednio skreśloną z listy studentów, organ uczelni powinien stosować przepisy regulaminu obowiązującego w dniu wydania decyzji, a nie w chwili złożenia wniosku. Zmiana regulaminu, skracająca okres możliwości wznowienia studiów, nie narusza zasady ochrony praw nabytych, jeśli organ stosuje aktualnie obowiązujące przepisy. Odmowa wznowienia studiów jest uzasadniona, gdy od rozpoczęcia studiów minęło więcej niż 6 lat w przypadku studiów pierwszego stopnia, zgodnie z obowiązującym regulaminem."
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/2904746"
+    },
+    {
+     "nr": "[DanacoLex nr 0002904749]",
+     "sygnatura": "VII SA/Wa 561/25",
+     "sad": "Sąd Najwyższy",
+     "organ": "WSA",
+     "data": "2025-09-11",
+     "stan_tezy": "z-autoteza",
+     "tezy": [
+      "Organ administracyjny nie może umorzyć postępowania odwoławczego jako bezprzedmiotowego, jeśli decyzja, od której wniesiono odwołanie, została wyeliminowana z obrotu prawnego w wyniku stwierdzenia jej nieważności. Umorzenie postępowania odwoławczego jest dopuszczalne tylko wtedy, gdy brak jest przedmiotu zaskarżenia w sposób trwały i nieodwracalny, a nie w sytuacji, gdy decyzja została unieważniona, co otwiera drogę do ponownego rozpatrzenia sprawy przez organ pierwszej instancji. Naruszenie tej zasady stanowi rażące naruszenie prawa procesowego, skutkujące uchyleniem decyzji o umorzeniu postępowania."
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/2904749"
+    },
+    {
+     "nr": "[DanacoLex nr 0000912874]",
+     "sygnatura": "SK 4/01",
+     "sad": "Trybunał Konstytucyjny",
+     "organ": "TK",
+     "data": "2002-11-06",
+     "stan_tezy": "bez-tezy",
+     "tezy": [],
+     "cytowan": 32,
+     "adres": "/orzeczenia/912874"
+    },
+    {
+     "nr": "[DanacoLex nr 0000946117]",
+     "sygnatura": "SK 32/10",
+     "sad": "Trybunał Konstytucyjny",
+     "organ": "TK",
+     "data": "2012-02-28",
+     "stan_tezy": "bez-tezy",
+     "tezy": [],
+     "cytowan": 14,
+     "adres": "/orzeczenia/946117"
+    },
+    {
+     "nr": "[DanacoLex nr 0003248729]",
+     "sygnatura": "P 9/17",
+     "sad": "Trybunał Konstytucyjny",
+     "organ": "TK",
+     "data": "2019-06-11",
+     "stan_tezy": "bez-tezy",
+     "tezy": [],
+     "cytowan": 1,
+     "adres": "/orzeczenia/3248729"
+    },
+    {
+     "nr": "[DanacoLex nr 0000937539]",
+     "sygnatura": "Ts 103/09",
+     "sad": "Trybunał Konstytucyjny",
+     "organ": "TK",
+     "data": "2010-12-13",
+     "stan_tezy": "bez-tezy",
+     "tezy": [],
+     "cytowan": 0,
+     "adres": "/orzeczenia/937539"
+    },
+    {
+     "nr": "[DanacoLex nr 0000932470]",
+     "sygnatura": "Ts 103/09",
+     "sad": "Trybunał Konstytucyjny",
+     "organ": "TK",
+     "data": "2010-02-22",
+     "stan_tezy": "bez-tezy",
+     "tezy": [],
+     "cytowan": 0,
+     "adres": "/orzeczenia/932470"
+    },
+    {
+     "nr": "[DanacoLex nr 0000914172]",
+     "sygnatura": "Ts 143/03",
+     "sad": "Trybunał Konstytucyjny",
+     "organ": "TK",
+     "data": "2004-01-28",
+     "stan_tezy": "bez-tezy",
+     "tezy": [],
+     "cytowan": 0,
+     "adres": "/orzeczenia/914172"
+    },
+    {
+     "nr": "[DanacoLex nr 0000909129]",
+     "sygnatura": "III RN 7/99",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "1999-06-09",
+     "stan_tezy": "bez-tezy",
+     "tezy": [
+      "Organ odwoławczy w uzasadnieniu decyzji kasacyjnej (art. 138 § 2 KPA) powinien wskazać przyczyny niezastosowania art. 136 KPA."
+     ],
+     "cytowan": 194,
+     "adres": "/orzeczenia/909129"
+    },
+    {
+     "nr": "[DanacoLex nr 0000909210]",
+     "sygnatura": "III RN 25/99",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "1999-07-07",
+     "stan_tezy": "bez-tezy",
+     "tezy": [
+      "Przepisy rozporządzenia Rady Ministrów z dnia 7 lutego 1983 r. w sprawie wieku emerytalnego dla pracowników zatrudnionych w szczególnych warunkach lub w szczególnym charakterze (Dz.U. Nr 8, poz. 43 ze zm.) mają zastosowanie również do pracowników zatrudnionych przez prywatnych pracodawców."
+     ],
+     "cytowan": 109,
+     "adres": "/orzeczenia/909210"
+    },
+    {
+     "nr": "[DanacoLex nr 0000912426]",
+     "sygnatura": "III RN 59/01",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2002-05-07",
+     "stan_tezy": "bez-tezy",
+     "tezy": [
+      "Zmiana przepisów prawa materialnego w toku postępowania administracyjnego, między wydaniem decyzji w pierwszej instancji a rozpatrzeniem odwołania, zobowiązuje organ odwoławczy do uwzględnienia nowego stanu prawnego, jeżeli z nowych przepisów nie wynika inny skutek. Jeżeli podstawę prawną decyzji organu pierwszej instancji stanowił art. 26 ust. 1 i 2 ustawy z dnia 29 kwietnia 1985 r. o gospodarce gruntami i wywłaszczaniu nieruchomości (jednolity tekst: Dz.U. z 1991 r. Nr 30, poz. 127 ze zm.), a podstawa ta odpadła przed rozpatrzeniem odwołania wskutek wejścia w życie ustawy z dnia 21 sierpnia 1997 r. o gospodarce nieruchomościami (jednolity tekst: Dz.U. z 2000 r. Nr 46, poz. 543 ze zm.) to organ odwoławczy powinien uchylić zaskarżoną decyzję i umorzyć postępowanie."
+     ],
+     "cytowan": 104,
+     "adres": "/orzeczenia/912426"
+    },
+    {
+     "nr": "[DanacoLex nr 0000911255]",
+     "sygnatura": "III RN 95/00",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2001-05-18",
+     "stan_tezy": "bez-tezy",
+     "tezy": [
+      "1. Chwilę powstania zobowiązania w podatku od towarów i usług w zakresie usług budowlanych i budowlano-montażowych należy ustalać zgodnie z kryteriami określonymi w art. 6 ust. 8 ustawy z dnia 8 stycznia 1993 r. o podatku od towarów i usług oraz o podatku akcyzowym (Dz.U. Nr 11, poz. 50 ze zm.), nie zaś na podstawie § 6 ust. 1 pkt 2 lit. d rozporządzenia Ministra Finansów z dnia 21 grudnia 1995 r. w sprawie wykonania przepisów ustawy o podatku od towarów i usług oraz podatku akcyzowym (Dz.U. Nr 154, poz. 797 ze zm.), wydanego z upoważnienia ustawowego sprzecznego z art. 92 ust. 1 i art. 217 Konstytucji RP. 2. Otrzymanie zaliczki w wysokości niższej niż połowa ceny przed wykonaniem usługi budowlanej lub budowlano-montażowej nie powoduje powstania obowiązku w podatku od towarów i usług."
+     ],
+     "cytowan": 100,
+     "adres": "/orzeczenia/911255"
+    },
+    {
+     "nr": "[DanacoLex nr 0000908085]",
+     "sygnatura": "III RN 34/98",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "1998-05-08",
+     "stan_tezy": "bez-tezy",
+     "tezy": [
+      "1. Koncesja ma charakter publicznoprawnego uprawnienia podmiotowego i z tej przyczyny co do zasady wyłączona jest z obrotu cywilnoprawnego. 2. Organ podatkowy wykonujący kompetencje wynikające z § 1 i 2 ust. 1 pkt 1 rozporządzenia Ministra Finansów z dnia 12 maja 1993 r. w sprawie opodatkowania podatkiem od towarów i usług eksportu i importu niektórych usług (Dz.U. Nr 39, poz. 175 ze zm.), obowiązany jest badać, czy podatnik takiego podatku jest \"uprawnionym przewoźnikiem drogowym\"."
+     ],
+     "cytowan": 91,
+     "adres": "/orzeczenia/908085"
+    },
+    {
+     "nr": "[DanacoLex nr 0000908492]",
+     "sygnatura": "III RN 51/98",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "1998-10-15",
+     "stan_tezy": "bez-tezy",
+     "tezy": [
+      "Przepis art. 25 ust. 1 pkt 4 ustawy z dnia 28 grudnia 1989 r. - Prawo celne (jednolity tekst: Dz.U. z 1994 r. Nr 71, poz. 312 ze zm.) ma zastosowanie do opłat licencyjnych, które kupujący (licencjobiorca) na podstawie umowy licencji lub na podstawie umowy sprzedaży był zobowiązany zapłacić jako warunek nabycia kopii filmowych od sprzedawcy, który nie jest podmiotem praw autorskich do filmu utrwalonego na tych kopiach (licencjodawcą)."
+     ],
+     "cytowan": 71,
+     "adres": "/orzeczenia/908492"
+    },
+    {
+     "nr": "[DanacoLex nr 0000940833]",
+     "sygnatura": "V CSK 373/10",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2011-06-15",
+     "stan_tezy": "bez-tezy",
+     "tezy": [],
+     "cytowan": 64,
+     "adres": "/orzeczenia/940833"
+    },
+    {
+     "nr": "[DanacoLex nr 0000909903]",
+     "sygnatura": "III RN 161/99",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2000-04-06",
+     "stan_tezy": "bez-tezy",
+     "tezy": [
+      "Organ odwoławczy nie narusza zakazu reformationis in peius w sytuacji, gdy na podstawie art. 138 § 2 KPA uchyla zaskarżoną decyzję w całości i przekazuje sprawę do ponownego rozpoznania przez organ pierwszej instancji."
+     ],
+     "cytowan": 63,
+     "adres": "/orzeczenia/909903"
+    }
+   ],
+   "orzeczen_razem": 49764,
+   "orzeczen_nastepna_strona": "[DanacoLex nr 0000909903]",
+   "linie": [
+    {
+     "nr": "[DanacoLex nr 0174345121]",
+     "rodzaj": "budowana",
+     "tytul": "art. 138 KPA — linia wokół SA/Wr 1996/95 (NSA, 1996-03-22)",
+     "orzeczen": 823,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 822,
+     "wiazan_mocnych": 269,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0002534745]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174339917]",
+     "rodzaj": "budowana",
+     "tytul": "art. 138 KPA — linia wokół V SA 3169/00 (NSA, 2001-04-23)",
+     "orzeczen": 708,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 707,
+     "wiazan_mocnych": 220,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0002480195]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174060604]",
+     "rodzaj": "budowana",
+     "tytul": "art. 138 KPA — linia wokół IV SA 1496/02 (NSA, 2003-11-25)",
+     "orzeczen": 274,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 273,
+     "wiazan_mocnych": 203,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0002454492]"
+    },
+    {
+     "nr": "[DanacoLex nr 0173997583]",
+     "rodzaj": "budowana",
+     "tytul": "art. 138 KPA — linia wokół II OSK 1386/15 (NSA, 2017-02-14)",
+     "orzeczen": 347,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 346,
+     "wiazan_mocnych": 164,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0001556830]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174038789]",
+     "rodzaj": "budowana",
+     "tytul": "art. 138 KPA — linia wokół I SA/Ka 960/98 (NSA, 2000-01-13)",
+     "orzeczen": 880,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 879,
+     "wiazan_mocnych": 131,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0002165455]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174141326]",
+     "rodzaj": "budowana",
+     "tytul": "art. 138 KPA — linia wokół II OSK 1441/08 (NSA, 2009-09-25)",
+     "orzeczen": 121,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 120,
+     "wiazan_mocnych": 102,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0000385703]"
+    },
+    {
+     "nr": "[DanacoLex nr 0173858649]",
+     "rodzaj": "budowana",
+     "tytul": "art. 138 KPA — linia wokół II GSK 29/08 (NSA, 2008-04-11)",
+     "orzeczen": 161,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 160,
+     "wiazan_mocnych": 99,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0000335198]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174143262]",
+     "rodzaj": "budowana",
+     "tytul": "art. 138 KPA — linia wokół II OSK 1461/08 (NSA, 2009-10-01)",
+     "orzeczen": 270,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 269,
+     "wiazan_mocnych": 94,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0000402082]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174022304]",
+     "rodzaj": "budowana",
+     "tytul": "art. 138 KPA — linia wokół II GSK 470/14 (NSA, 2015-04-29)",
+     "orzeczen": 96,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 95,
+     "wiazan_mocnych": 90,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0001814381]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174341626]",
+     "rodzaj": "budowana",
+     "tytul": "art. 138 KPA — linia wokół I SA/Po 945/98 (NSA, 1999-08-24)",
+     "orzeczen": 108,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 107,
+     "wiazan_mocnych": 87,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0002499029]"
+    }
+   ],
+   "linii_razem": 17839,
+   "komentarze": [
+    {
+     "nr": "[DanacoLex nr 0173821281]",
+     "publikacja": "Kodeks postępowania administracyjnego. Komentarz aktualizowany",
+     "autor": "Przybysz P.M.",
+     "stan_prawny": "2026-02-01",
+     "tresc": "Teza 1\n\nKomentowany przepis uzyskał obecnie obowiązujące brzmienie z dniem 5 października 2021 r. Zmiana\npolega na skreśleniu w § 4 wskazania na możność wydania decyzji za pomocą środków komunikacji\nelektronicznej. Zgodnie z nową konwencją terminologiczną, wprowadzoną do Kodeksu z dniem 5\npaździernika 2021 r., pismo może być utrwalone w postaci papierowej lub elektronicznej (zob. art. 14 § 1a\n). Oznacza to, że blankiet urzędowy może mieć postać papierową lub elektroniczną.\n\nTeza 2\n\nKomentowany\nprzepis\nokreśla\nsposoby\nzakończenia\npostępowania\nodwoławczego\nw\nprzypadku\nstwierdzenia, że odwołanie jest dopuszczalne i zostało wniesione w terminie (w sprawie stwierdzenia\nniedopuszczalności odwołania oraz uchybienia terminowi do wniesienia odwołania zob. art. 134). Organ\nodwoławczy może zatem utrzymać w mocy zaskarżoną decyzję organu I instancji albo uchylić tę decyzję i\nbądź merytorycznie rozstrzygnąć sprawę, bądź wydać jedno z dwóch rozstrzygnięć procesowych –\numorzyć postępowanie I instancji (art. 138 § 1 pkt 2) lub przekazać sprawę organowi I instancji do\nponownego rozpoznania (art. 138 § 2).\nZ dniem 11 kwietnia 2011 r. zmieniono art. 138 § 1 pkt 2, dopuszczając możliwość uchylenia zaskarżonej\ndecyzji nie tylko w całości, lecz także w części. Od tej daty jest zatem dopuszczalne utrzymanie decyzji w\nmocy w części, a w pozostałym zakresie uchylenie jej i orzeczenie co do istoty sprawy albo umorzenie\npostępowania w odpowiedniej części. Warunkiem dopuszczalności takiego rozstrzygnięcia organu\nodwoławczego jest możność wydania rozstrzygnięcia co do części sprawy (w sprawie dopuszczalności\n\nrozstrzygnięcia sprawy w części zob. komentarz do art. 104).\nUprzednio wypowiadano pogląd, że organ odwoławczy nie może równocześnie utrzymać w mocy części\ndecyzji organu I instancji, uchylić jej w części, przekazując sprawę do ponownego rozpoznania, oraz\numorzyć w części postępowanie I instancji (wyrok NSA z 7 maja 2008 r., II GSK 102/08).\nPogląd ten jest nadal aktualny, gdyż w przypadku utrzymania w mocy części decyzji możliwe\nrozstrzygnięcia, to jest orzeczenie co do istoty części sprawy oraz umorzenie postępowania I instancji w\nczęści, są przedzielone spójnikiem „albo”.\nOrgan odwoławczy jest zobligowany do wydania rozstrzygnięcia odnoszącego się do całości sprawy\nzakończonej decyzją pierwszoinstancyjną. Nie może on pozostawić poza zakresem swego rozstrzygnięcia\njakiejkolwiek części sprawy załatwionej decyzją organu pierwszej instancji (wyrok NSA z 13 października\n2020 r., II OSK 1632/20). Organ odwoławczy jest jednak związany granicami odwołania\ni nie może wydać rozstrzygnięcia co do całości decyzji pierwszoinstancyjnej, jeżeli w odwołaniu\nzaskarżono tylko część rozstrzygnięcia organu pierwszej instancji (zob. komentarz do art. 127 k.p.a.).\n\nTeza 3\n\nNie jest dopuszczalne wydanie przez organ odwoławczy decyzji na podstawie art. 138 § 2 oraz art. 145 § 1\npkt 5, ponieważ są to przepisy wzajemnie się wykluczające (wyrok NSA z 28 maja 1997 r., I SA/Ka 165/96\n).\nOrgan odwoławczy nie może orzekać równocześnie na podstawie komentowanego przepisu oraz art. 156\n(wyrok NSA z 12 marca 1981 r., SA 472/81, ONSA 1981, nr 1, poz. 21; wyrok NSA z 5 stycznia 1982 r.,\nII SA 919/81, ONSA 1982, nr 1, poz. 5).\nNie jest dopuszczalne stwierdzenie przez organ odwoławczy nieważności decyzji wydanej w I instancji\n(zob. np. wyrok NSA z 13 września 1999 r., IV SA 39/99; wyrok NSA z 4 stycznia 2000 r.,\nI SA 344/99). Zastosowanie sankcji nieważności w postępowaniu odwoławczym jest\nrażącym naruszeniem prawa w rozumieniu art. 156 § 1 pkt 2 k.p.a. (wyrok NSA z 3 grudnia 1999 r.,\nI SA/Wr 101/98). W orzecznictwie wskazuje się na prawo strony wyboru trybu weryfikacji\ndecyzji wydanej w I instancji. Strona może zatem zrezygnować z trybu odwoławczego na rzecz\npostępowania nadzwyczajnego w sprawie stwierdzenia nieważności decyzji (zob. uwagi do art. 156).\nNiedopuszczalność orzekania przez organ odwoławczy na podstawie art. 145 § 1 i art. 156 nie oznacza\njednak, że organ odwoławczy, dokonując oceny prawidłowości decyzji organu I instancji, nie jest\nuprawniony do brania pod uwagę wad wskazanych w tych przepisach. Organ odwoławczy, stwierdzając\njedną z wad stanowiących podstawę do stwierdzenia nieważności decyzji lub do wznowienia postępowania,\nmoże orzec w jeden ze sposobów wskazanych w komentowanym przepisie, tj. może uchylić decyzję i orzec\nco do istoty sprawy lub uchylić decyzję i umorzyć postępowanie I instancji (m.in. gdy decyzja skierowana\njest do osoby niebędącej stroną w sprawie) albo wydać decyzję kasacyjną (zob. np. wyrok NSA z 13\n\nczerwca 1997 r., I SA/Gd 12/96).\n\nTeza 4\n\nNie jest dopuszczalne zakończenie postępowania odwoławczego w sposób inny niż wskazany w\nkomentowanym przepisie oraz w art. 134. Między innymi nie jest możliwe samo uchylenie zaskarżonej\ndecyzji, w całości lub w części, bez przekazania sprawy do ponownego rozpatrzenia, albo umorzenia\npostępowania w I instancji, albo orzeczenia co do istoty sprawy (wyrok NSA z 29 listopada 1995 r., SA/Kr\n1552/95, POP 1997, nr 4, poz. 148; wyrok NSA z 13 lutego 1996 r., SA/Sz 2157/95; wyrok\nNSA z 13 grudnia 1996 r., SA/Łd 1833/95; wyrok NSA z 22 września 1999 r., IV SA\n1722/98; wyrok NSA z 13 czerwca 2000 r., III SA 1376/99, ONSA 2002, nr 3, poz. 110).\nW orzecznictwie istnieją rozbieżności co do tego, czy taka ułomna decyzja narusza prawo w sposób rażący,\npowodując stwierdzenie jej nieważności, czy w sposób zwykły, prowadzący jedynie do jej uchylenia.\nOrgan odwoławczy dopuszcza się naruszenia omawianego artykułu, jeżeli zmienia zaskarżoną decyzję, nie\nuchylając jej (wyrok NSA z 31 października 1995 r., SA/Wr 586/95).\nOrgan odwoławczy nie może uchylić zaskarżonej decyzji i równocześnie umorzyć postępowania I instancji\noraz postępowania odwoławczego. Takie rozstrzygnięcie jest wewnętrznie sprzeczne i stanowi rażące\nnaruszenie art. 138 § 1 pkt 3 (wyrok NSA z 1 lipca 1997 r., II SA/Gd 516/96).\n„Uchylenie w całości decyzji organu I instancji i orzeczenie co do istoty sprawy bądź uchylenie jej w\ncałości i umorzenie postępowania w I instancji, o czym mowa w art. 138 § 1 pkt 2 k.p.a., całkowicie\nwyłącza możliwość umorzenia postępowania odwoławczego, przewidzianą w art. 138 § 1 pkt 3 k.p.a.”\n(wyrok NSA z 29 listopada 1995 r., SA/Kr 451/95, ONSA 1997, nr 1, poz. 17).\n\nTeza 5\n\nOrgan odwoławczy dopuszcza się rażącego naruszenia art. 138 § 1 pkt 2, gdy uchyla zaskarżoną\nodwołaniem decyzję organu I instancji, a równocześnie utrzymuje w mocy tę decyzję, która nie istnieje już\nw obrocie prawnym, skoro została wcześniej uchylona (wyrok SN z 4 listopada 1999 r., III RN 97/99,\nOSNAPiUS 2000, nr 17, poz. 638).\n\nTeza 6\n\nSprawa, w której orzeka organ odwoławczy, musi być tą samą sprawą, którą rozstrzygnął organ I instancji.\n„Decyzja organu odwoławczego, która w trybie art. 138 § 1 k.p.a. rozstrzyga o decyzji organu I instancji\nniebędącej przedmiotem odwołania, jest wydana z rażącym naruszeniem prawa (art. 156 § 1 pkt 2 k.p.a.)”\n(wyrok NSA z 17 września 1990 r., III SA 647/90, „Wspólnota” 1991, nr 36, s. 21).\n\nTeza 7\n\nWymaganie tożsamości sprawy rozpatrywanej w I oraz II instancji oznacza w odniesieniu do trybów\nnadzwyczajnych, że organ odwoławczy nie ma uprawnień do merytorycznego rozstrzygnięcia sprawy.\n„Jeżeli organ I instancji nie rozpatrywał sprawy w zakresie merytorycznym – »co do jej istoty«, lecz\nwyłącznie w granicach określonych w art. 156 § 1 k.p.a., i w związku z tym był uprawniony do wydania\ndecyzji o charakterze wyłącznie kasatoryjnym, to organ odwoławczy, w ramach sprawowanej kontroli\ninstancyjnej, również nie jest władny wydać decyzję reformatoryjną, orzekającą »co do istoty sprawy«”\n(wyrok NSA z 23 listopada 1992 r., IV SA 721/92, ONSA 1993, nr 3, poz. 72).\nOrgan odwoławczy, rozpatrując odwołanie w postępowaniu nadzorczym przewidzianym w art. 156 § 1 i\nart. 159 § 1, ma uprawnienia reformatoryjne i może orzec co do istoty sprawy. Istotą sprawy jest\nstwierdzenie nieważności decyzji bądź odmowa stwierdzenia nieważności. Organ odwoławczy może\nzatem, orzekając na podstawie art. 138 § 1 pkt 2, uchylić decyzję organu I instancji i stwierdzić nieważność\norzeczenia podlegającego kontroli (wyrok NSA z 21 sierpnia 1998 r., IV SA 1596/96).\nAnalogiczny pogląd prawny należy sformułować w odniesieniu do uprawnień organu odwoławczego\nrozpatrującego odwołanie od decyzji odmawiającej wznowienia postępowania. Organ odwoławczy, uznając\ntę decyzję za wadliwą, może orzec co do istoty sprawy, tj. uchylić decyzję organu I instancji i wydać\npostanowienie o wznowieniu postępowania, chyba że zachodzą przesłanki wymienione w art. 138 § 2, tj.\nrozstrzygnięcie sprawy wymaga uprzedniego przeprowadzenia postępowania wyjaśniającego w całości lub\nw znacznej części (wyrok NSA z 3 czerwca 1988 r., IV SA 316/88, OSP 1991, nr 7–8, poz. 177).\n\nTeza 8\n\nPodobnie są ograniczone uprawnienia organu odwoławczego rozpatrującego zażalenie na postanowienie.\nW orzecznictwie wskazano, że organ odwoławczy, rozpatrując zażalenie na postanowienie o zawieszeniu\npostępowania, kontroluje tylko pewien fragment postępowania administracyjnego, tj. ma wyłącznie\nkompetencje do dokonania oceny\nzgodności z prawem zaskarżonego postanowienia w sprawie\nzawieszenia. Organ odwoławczy nie może wówczas wyjść poza przedmiot zaskarżenia i rozstrzygnąć\nsprawę co do meritum (wyrok WSA w Olsztynie z 10 października 2007 r., II SA/Ol 683/07) albo orzec o zakończeniu postępowania przez jego umorzenie (wyrok NSA z 2 czerwca 1993 r.,\nSA/Wr 1744/92, OSP 1995, nr 1, poz. 21; wyrok NSA z 8 sierpnia 1995 r., SA/Wr 96/95, OSP 1997, nr 11,\npoz. 201; wyrok NSA z 18 czerwca 1996 r., I SA 674/95, ONSA 1997, nr 2, poz. 94; wyrok NSA z 22\npaździernika 1998 r., I SA 421/98; wyrok NSA z 3 listopada 1998 r., II SA 1130/98). W starszym orzecznictwie dopuszczano natomiast możliwość uchylenia przez organ\nodwoławczy postanowienia o zawieszeniu postępowania i umorzenia postępowania I instancji jako\nbezprzedmiotowego (zob. wyrok NSA z 7 kwietnia 1992 r., I SA 1547/92, Prok. i Pr. 1995, nr 3, poz. 76).\n\n„Skoro organ I instancji wydał decyzję w sprawie o umorzenie pożyczki, wszczętej i prowadzonej na\npodstawie obowiązującego wówczas art. 18 ust. 8 ustawy z 1994 r. o zatrudnieniu i przeciwdziałaniu\nbezrobociu, umarzając postępowanie w tej sprawie z uwagi na uchylenie tego przepisu, to kompetencja\norganu odwoławczego rozpoznającego odwołanie od takiej decyzji sprowadzała się do oceny, czy\nstanowisko organu I instancji co do umorzenia postępowania w sprawie rozpoznawanej przez ten organ jest\nprawidłowe” (wyrok NSA z 22 stycznia 1998 r., II SA 903/97).\n\nTeza 9\n\nOrgan odwoławczy stosuje te przepisy prawa materialnego, które obowiązują w dniu wydania decyzji przez\nten organ. Wynika z nich także, czy i w jakim zakresie organ ten powinien stosować przepisy dawniejsze.\nOznacza to, że jeśli przepisy prawa materialnego ulegną zmianie w czasie między wydaniem decyzji w I\ninstancji a rozpatrzeniem odwołania, to organ odwoławczy obowiązany jest uwzględnić nowy stan prawny,\nchyba że z nowych przepisów wynika możliwość stosowania przepisów obowiązujących wcześniej (zob.\nnp. wyrok NSA z 14 stycznia 1993 r., SA/Wr 1384/92, ONSA 1994, nr 1, poz. 32; wyrok NSA z 3 sierpnia\n1995 r., SA/Gd 435/95, OSS 1996, nr 2, poz. 39; wyrok NSA z 21 grudnia 1999 r., IV SA 2079/97).\n„Decyzja organu odwoławczego utrzymująca w mocy decyzję organu I instancji w czasie, gdy\nobowiązywały\njuż\nzmienione\nprzepisy\nprawa\nmaterialnego,\nwprowadzające\nnowe\nprzesłanki\nrozstrzygnięcia sprawy, byłaby decyzją wadliwą w rozumieniu art. 156 § 1 pkt 2 k.p.a.” (wyrok NSA z 3\nmarca 1993 r., IV SA 1241/92, ONSA 1993, nr 3, poz. 79; wyrok NSA z 29 kwietnia 1999 r., I SA 1325/98\n).\n\nTeza 10\n\nZarówno uchylenie przepisów stanowiących podstawę do wydania decyzji w I instancji i wyłączenie\ndopuszczalności wydania decyzji w sprawach danego rodzaju, jak i utrata właściwości do rozstrzygnięcia\nsprawy przez organ I instancji, prowadzi do konieczności uchylenia przez organ odwoławczy zaskarżonej\ndecyzji w całości i umorzenia postępowania I instancji (art. 138 § 1 pkt 2), ponieważ postępowanie I\ninstancji stało się bezprzedmiotowe, chociaż nie było bezprzedmiotowe w chwili wszczęcia (zob. wyrok\nNSA z 21 kwietnia 1983 r., II SA 163/82, RNGA 1985, nr 3, s. 47; wyrok NSA z 4 listopada 1998 r., I SA\n641/98; wyrok NSA z 29 kwietnia 1999 r., I SA 1325/98; wyrok NSA z 5\nkwietnia 2006 r., II GSK 17/06).\nUtrzymanie w mocy decyzji wydanej na podstawie przepisów, które w czasie rozpatrywania odwołania już\nnie obowiązywały, stanowi podstawę do stwierdzenia nieważności decyzji organu odwoławczego z\nprzyczyny określonej w art. 156 § 1 pkt 2 (wyrok NSA z 6 marca 1998 r., SA/Bk 395/97).\n\nTeza 11\n\nObowiązkiem organu odwoławczego jest uwzględnienie zmian stanu faktycznego sprawy, jakie nastąpiły\npo wydaniu decyzji przez organ I instancji (wyrok NSA z 8 lutego 1994 r., SA/Wr 1891/93, ONSA 1995,\nnr 2, poz. 64). Z zasady prawdy obiektywnej wynika dla organu odwoławczego obowiązek podjęcia\nwszelkich kroków niezbędnych do dokładnego wyjaśnienia stanu faktycznego, a więc także dopuszczenia\nnowych dowodów, jeżeli przyczyniają się do wyjaśnienia sprawy (zob. wyrok NSA z 15 lutego 1999 r., IV\nSA 271/97; wyrok NSA z 26 marca 1999 r., I SA/Lu 130/98). Jeżeli\nkonieczny do wyjaśnienia zakres sprawy ma istotny wpływ na jej rozstrzygnięcie, to organ odwoławczy\nuchyla decyzję i przekazuje sprawę organowi I instancji do ponownego rozpatrzenia. Organ odwoławczy\nnie może jednak odstąpić od przeprowadzenia postępowania wyjaśniającego i uchylić zaskarżoną decyzję,\njeżeli zaskarżona decyzja została wydana z naruszeniem przepisów postępowania, a konieczny do\nwyjaśnienia zakres sprawy ma istotny wpływ na jej rozstrzygnięcie, zaś wszystkie strony bądź złożyły w\nodwołaniu zgodny wniosek o przeprowadzenie postępowania wyjaśniającego (art. 136 § 2), bądź wyraziły\nna to zgodę w terminie czternastu dni od dnia doręczenia im zawiadomienia o wniesieniu odwołania,\nzawierającego wniosek o przeprowadzenie przez organ odwoławczy postępowania wyjaśniającego w\nzakresie niezbędnym do rozstrzygnięcia sprawy (art. 136 § 3).\nZ możnością przeprowadzenia przez organ odwoławczy uzupełniającego postępowania dowodowego wiąże\nsię obowiązek organu odwoławczego, wynikający z art. 10 § 1, zapoznania strony przed wydaniem decyzji\nz całym zebranym w sprawie materiałem dowodowym (wyrok NSA z 7 marca 1995 r., SA/Lu 762/94).\n\nTeza 12\n\nDecyzja organu odwoławczego powinna spełniać wymagania określone w art. 107 § 1–3 i 5.\nW orzecznictwie rozważane jest zagadnienie uzasadniania decyzji kasacyjnej organu odwoławczego (art.\n138 § 2 in fine). W przypadku uchylenia zaskarżonej decyzji i przekazania sprawy do ponownego\nrozpatrzenia przez organ I instancji organ odwoławczy powinien wskazać, jakie okoliczności mają prawne\nznaczenie w sprawie i powinny być wyjaśnione przy ponownym rozpatrzeniu sprawy. Właściwe\nuzasadnienie decyzji kasacyjnej jest zatem szczególnie ważne nie tylko z punktu widzenia strony, lecz\ntakże organu I instancji, który ma tę decyzję wykonywać, oraz organu kontroli (organu nadzoru oraz sądu\nadministracyjnego); (zob. wyrok NSA z 23 stycznia 1998 r., I SA/Łd 704/97, „Serwis Podatkowy” 2001, nr\n9, s. 21).\nTreść uzasadnienia decyzji organu odwoławczego nie ma wpływu zarówno na zakres, jak i na prawa strony\nw ponownym rozpoznaniu sprawy i nie ogranicza prawa strony do obrony jej słusznych interesów przed\norganem I instancji. W takiej sytuacji nie jest konieczne ustosunkowanie się przez organ odwoławczy do\n\nwszystkich zarzutów odwołania (wyrok NSA z 16 kwietnia 1999 r., I SA/Gd 595/97). W\norzecznictwie wyrażono jednak także odmienny pogląd prawny – o obowiązku organu odwoławczego\nrozpatrzenia wszystkich żądań strony i ustosunkowania się do nich w uzasadnieniu swojej decyzji.\n„Obowiązek taki ma wynikać, poprzez art. 140, bezpośrednio z art. 107 § 1–3, decyzja kasacyjna bowiem\npodlega takim samym wymaganiom formalnoprawnym, jak każda inna decyzja” (wyrok NSA z 4 listopada\n1998 r., I SA/Lu 1056/97).\n„Nie jest dopuszczalnym przenoszenie części uzasadnienia decyzji kasacyjnej organu II instancji do\nodrębnych pism” (wyrok NSA z 9 kwietnia 1998 r., I SA/Kr 879/97).\n\nTeza 13\n\nOrgan odwoławczy powinien zakończyć postępowanie odwoławcze, wydając jedną decyzję. Brak podstaw\ndo wydawania odrębnych pod względem podmiotowym decyzji odwoławczych, które zapadają w\nnastępstwie wniesienia odwołania od tej samej decyzji organu I instancji (wyrok NSA z 6 lutego 2018 r., II\nOSK 2437/16).\n\nTeza 14\n\nPrzed dniem 1 czerwca 2017 r. w orzecznictwie oraz literaturze ukształtował się pogląd, że organ\nodwoławczy nie może ani przesądzać o sposobie załatwienia sprawy przez organ I instancji, ani nawet\nwywierać wpływu na treść rozstrzygnięcia sprawy przekazanej do ponownego rozpoznania. Organ\nodwoławczy może tylko wytknąć organowi I instancji wadliwe zastosowanie przepisów prawa oraz\nnakazać rozstrzygnięcie wniosku skarżącego bez wskazania sposobu załatwienia tej sprawy, z wyjątkiem\nsytuacji wskazanych w art. 138 § 4.\nWywodzono, że organ I instancji może podtrzymać swój pogląd prawny wyrażony w decyzji zaskarżonej\nodwołaniem, z art. 138 § 2 bowiem nie wynika, że organ I instancji jest związany poglądem prawnym\nwyrażonym w uzasadnieniu decyzji kasacyjnej (wyrok NSA z 4 listopada 1998 r., I SA/Lu 1056/97). W praktyce zdarzało się, że kilkakrotnie w danej sprawie organ I instancji wydaje decyzję, która\nzostaje uchylona przez organ odwoławczy, a następnie organ I instancji, ponownie rozpatrując sprawę,\nkolejny raz wydaje decyzję o tej samej treści, co decyzja wcześniej uchylona. Tego rodzaju sytuacje są\nnegatywnie oceniane w orzecznictwie oraz literaturze i świadczą one o nadużywaniu przez organy\nodwoławcze możliwości orzekania w sposób kasacyjny, czy wręcz o wydawaniu decyzji z naruszeniem art.\n138 § 2.\n„Organ II instancji, rozpoznający odwołanie od decyzji wydanej w wyniku ponownego rozpatrzenia sprawy\nprzez organ I instancji, nie jest związany swym poglądem prawnym wyrażonym na wcześniejszym etapie\npostępowania w decyzji wydanej w oparciu o art. 138 § 2 k.p.a.” (wyrok NSA z 25 września 2012 r., II\n\nOSK 930/11).\nWprowadzony z dniem 1 czerwca 2017 r. przepis art. 138 § 2a zobligował organ odwoławczy, który uchyla\ndecyzję i przekazuje sprawę do ponownego rozpatrzenia, do określenia wytycznych w zakresie wykładni\ntych przepisów, których błędnej wykładni dokonał organ I instancji w zaskarżonej decyzji.\nW orzecznictwie pojawiły się wątpliwości co do tego, czy powyższe wytyczne mogą dotyczyć wykładni\nprzepisów prawa materialnego. Z jednej strony wskazuje się, że mogą one dotyczyć tylko tych przepisów\npostępowania, które organ błędnie zinterpretował w uzasadnieniu zaskarżonej decyzji (wyrok WSA w\nWarszawie z 21 listopada 2019 r., VIII SA/Wa 737/19). Z drugiej strony przyjmuje się,\nże błędna wykładnia może dotyczyć zarówno przepisów proceduralnych, jak i materialnych (wyrok WSA\nw Warszawie z 15 stycznia 2020 r., V SA/Wa 2235/19).\nZajmując stanowisko wobec powyższej kontrowersji należy stwierdzić, że konieczny do wyjaśnienia zakres\nsprawy, mający istotny wpływ na jej rozstrzygnięcie, należy oceniać przez pryzmat przepisów prawa\nmaterialnego mogących mieć zastosowanie w danej sprawie. Skoro zakres postępowania wyjaśniającego\ndeterminują przepisy stanowiące podstawę rozstrzygnięcia merytorycznego w sprawie, to kwestie\nmaterialnoprawne nie mogą być przez organ odwoławczy zignorowane w wytycznych dla organu pierwszej\ninstancji. Organ odwoławczy dostrzegając zatem, że organ pierwszej instancji dokonał nieprawidłowej\nwykładni przepisów prawa materialnego, w wyniku czego w niewłaściwy sposób określił zakres\npostępowania wyjaśniającego, może sformułować wytyczne co do sposobu wykładni tych przepisów (por.\nwyroki NSA: z 13 lutego 2019 r., II OSK 132/19; z 26 listopada 2019 r., II OSK 3311/19\n; z 19 lutego 2021 r., II OSK 286/21; z 23 marca 2021 r., II OSK 512/21\n).\nWytyczne organu odwoławczego są wiążące dla organu pierwszej instancji (wyrok NSA z 20 listopada\n2020 r., I GSK 595/18). Nie jest to jednak związanie bezwzględne – obowiązek ich\nrespektowania upada w przypadku zmiany przepisów prawa lub takiej zmiany istotnych okoliczności\nsprawy, w wyniku której w sprawie powinny być zastosowane inne przepisy prawa.\nKonsekwencją wiążącego charakteru wytycznych jest obowiązek organu odwoławczego, w przypadku\nponownego rozpatrywania sprawy, zbadania w pierwszej kolejności sposobu wykonania wytycznych przez\norgan pierwszej instancji. Wprawdzie organ odwoławczy ponownie rozpatrując sprawę może odstąpić od\nwcześniej sformułowanych wytycznych, ale nie może tego uczynić bez uzasadnionej przyczyny. Odmienne\npostępowanie organu odwoławczego należy uznać za naruszenie zasady ogólnej budzenia zaufania do\nwładzy publicznej oraz respektowania utrwalonych praktyk rozstrzygania spraw (art. 8 k.p.a.).\nJeżeli w sprawie orzekał sąd administracyjny, to organ pierwszej instancji jest związany oceną prawną i\nwskazaniami co do dalszego postępowania wyrażonymi w orzeczeniu sądu (art. 153 p.p.s.a.) i nie może\nodstąpić od nich powołując się na wytyczne organu odwoławczego.\n\nUTRZYMANIE W MOCY ZASKARŻONEJ DECYZJI\n\nTeza 15\n\nUtrzymanie w mocy zaskarżonej decyzji jest konsekwencją stwierdzenia, że decyzja ta jest prawidłowa.\nMówiąc inaczej, utrzymanie w mocy decyzji jest możliwe jedynie w przypadku, gdy ocena organu II\ninstancji jest co do istoty sprawy taka sama jak rozstrzygnięcie organu I instancji.\n„Naruszeniem przepisów proceduralnych jest utrzymanie w mocy przez organ II instancji decyzji, która\nnigdy nie została skutecznie doręczona stronie, a zatem nie weszła do obrotu prawnego” (orzeczenie WSA\nw Gdańsku z 18 grudnia 2006 r., I SA/Gd 556/06, „Rzeczpospolita” 2007, nr 9, s. F5). Sytuacja taka jest\nmożliwa wówczas, gdy stronie nieprawidłowo doręczono decyzję i wniosła ona odwołanie od tej decyzji.\n\nTeza 16\n\nNie można sprowadzać celu postępowania odwoławczego do kontroli zasadności zarzutów podniesionych\nw odwołaniu od decyzji wydanej w I instancji. Postępowanie odwoławcze powinno polegać na ponownym\nrozpatrzeniu sprawy od nowa, i to zarówno pod względem legalności, jak i celowości (zob. np. wyrok NSA\nz 22 marca 1996 r., SA/Wr 1996/95, ONSA 1997, nr 1, poz. 35; wyrok NSA z 20 stycznia 1998 r., IV SA\n587/96; wyrok NSA z 26 maja 1998 r., II SA 420/98; wyrok NSA z 24\nczerwca 1998 r., III SA 1379/97, ONSA 1999, nr 3, poz. 85; wyrok NSA z 5 października 1998 r., II SA\n1104/98; wyrok NSA z 3 listopada 1998 r., II SA 1130/98; wyrok NSA z 21\nmaja 1999 r., I SA 1456/98; wyrok NSA z 11 czerwca 1999 r., IV SA 2498/98; wyrok NSA z 15 października 1999 r., IV SA 1654/97).\n„Brak przytoczenia podstawy prawnej w decyzji organu I instancji bądź nieprzytoczenie wszystkich\nprzepisów prawa, które powinny być wskazane, nie powoduje samo przez się takiej wady, która skutkuje\nuchyleniem decyzji. Organ II instancji jest organem powołanym do merytorycznego rozpoznania sprawy i\nwskazane wyżej uchybienie organu I instancji może naprawić, przywołując właściwą podstawę prawną\nrozstrzygnięcia zawartego w decyzji” (wyrok NSA z 6 maja 1999 r., II SA/Gd 134/97).\nUCHYLENIE DECYZJI WYDANEJ W PIERWSZEJ INSTANCJI\n\nTeza 17\n\nDo uchylenia decyzji wydanej w I instancji powinno dojść zawsze, gdy nie jest ona zgodna z prawem (zob.\nnp. wyrok NSA z 26 listopada 1999 r., I SA 37/99). Utrzymanie w mocy decyzji wydanej w\nI instancji i nieusunięcie naruszeń prawa popełnionych przez organ pierwszej instancji oznacza, że organ\nodwoławczy wydaje decyzję również naruszającą prawo (wyrok NSA z 25 lipca 1986 r., II SA 1829/85,\n\nONSA 1986, nr 2, poz. 43). Niemniej jednak organ odwoławczy jest związany zawartym w art. 139\nzakazem wydania decyzji na niekorzyść strony odwołującej się. Uchylenie decyzji i rozstrzygnięcie sprawy\nprzez organ odwoławczy nie będzie zatem dopuszczalne w przypadku stwierdzenia, że nowa decyzja\npogorszy sytuację strony wnoszącej odwołanie, a wady zaskarżonej decyzji nie mają charakteru rażącego.\n\nTeza 18\n\nOrgan odwoławczy, mający wątpliwości co do okoliczności istotnych dla rozstrzygnięcia sprawy, powinien\nalbo przeprowadzić postępowanie dowodowe uzupełniające na podstawie art. 136, albo uchylić zaskarżoną\ndecyzję w całości i przekazać sprawę organowi I instancji do ponownego rozpatrzenia. Natomiast\nutrzymanie decyzji organu I instancji w mocy, a następnie wskazanie temu organowi w odrębnym piśmie\nwarunków, od których spełnienia uzależnione jest wykonanie tej wadliwej decyzji, a nawet jej moc prawna,\nstanowi naruszenie powyższych przepisów, mające wpływ na wynik sprawy (wyrok NSA z 4 maja 1982 r.,\nI SA 95/82, ONSA 1982, nr 1, poz. 41).\n\nTeza 19\n\n„Przejście praw własności w toku postępowania administracyjnego nie stanowi konieczności prowadzenia\ntego postępowania od początku i nie może też stanowić samodzielnej podstawy uchylenia decyzji\npierwszoinstancyjnej i przekazania sprawy do ponownego rozpoznania z udziałem nowych stron. Nie\nzwalnia to również organu odwoławczego z obowiązku ustosunkowania się i oceny zarzutów zgłoszonych\nw odwołaniu strony, mimo że w jej miejsce wstąpiła nowa strona” (wyrok NSA z 6 sierpnia 1999 r., IV SA\n2776/98). Odmienny pogląd prawny – o konieczności uchylenia decyzji wydanej w I\ninstancji w celu umożliwienia wzięcia udziału w postępowaniu podmiotowi, który stał się stroną\npostępowania wskutek nabycia praw właścicielskich do części nieruchomości już po wydaniu decyzji przez\norgan I instancji, a przed rozpoznaniem sprawy przez organ odwoławczy – wypowiedziano w wyroku NSA\nz 25 stycznia 1999 r. (IV SA 124/97). Skład orzekający w tej sprawie uznał, że w związku z\ntym, iż strona ma prawo brać udział w każdym stadium postępowania, organ odwoławczy był obligowany\ndo uchylenia decyzji organu I instancji i przekazania temu organowi sprawy do ponownego rozpoznania w\ntym celu, aby umożliwić skarżącym wzięcie udziału w pierwszoinstancyjnym stadium tego postępowania.\n\nTeza 20\n\n„Stwierdzenie organu odwoławczego, iż w okolicznościach konkretnej sprawy rozstrzygnięcie organu I\ninstancji jest nietrafne z uwagi na jakąkolwiek przesłankę przepisu, upoważniać może co najwyżej do\nwydania stosownej decyzji reformatoryjnej, nigdy natomiast wskazanej w art. 138 § 1 pkt 2 in fine” (wyrok\nNSA z 6 sierpnia 1999 r., IV SA 1167/97).\n\nTeza 21\n\n„Organ orzekający, wydając decyzję kasacyjną, winien dokonać oceny zgromadzonego przez organ I\ninstancji materiału dowodowego w aspekcie jego zupełności i dopiero na tej podstawie, w sposób\numotywowany, wskazać, jakie okoliczności nie zostały udowodnione. Zupełnie inna jest przy tym sytuacja,\ngdy organ I instancji pominie dowody na daną okoliczność, inna – gdy dowody takie jak w niniejszej\nsprawie przeprowadzi i oceni. W tym drugim przypadku, jeżeli organ odwoławczy uzna postępowanie\ndowodowe za niewystarczające, to nie może ograniczyć się do stwierdzenia, że dana okoliczność wymaga\nudowodnienia, lecz winien podać, dlaczego przeprowadzone dotychczas dowody uważa za nieprzydatne\nbądź niewystarczające, i wskazać, w jakim kierunku postępowanie dowodowe winno być przeprowadzone\n(uzupełnione). Trzeba przy tym pamiętać, że jeżeli zakres zalecanego uzupełnienia postępowania\ndowodowego nie odpowiada »znacznej części« w rozumieniu art. 138 § 2 k.p.a., dowody powinien\nprzeprowadzić organ odwoławczy” (wyrok NSA z 2 listopada 2000 r., V SA 856/00).\n\nTeza 22\n\nW przypadku uchylenia decyzji organu I instancji organ odwoławczy powinien w sposób jednoznaczny i\nniebudzący żadnych wątpliwości określić własne stanowisko w kwestii wadliwości postępowania przed\norganem I instancji, czego organ odwoławczy w niniejszej sprawie nie uczynił. Uchylenie decyzji ze\nwzględu na ewentualnie odmienną ocenę dowodów przez organ I instancji podczas ponownego\npostępowania jest niedopuszczalne (wyrok NSA z 13 lipca 1999 r., SA/Rz 280/98).\nNie jest także dopuszczalne uchylenie decyzji wyłącznie z braku odpowiedniego jej uzasadnienia (wyrok\nNSA z 11 stycznia 2006 r., II GSK 332/05).\n\nTeza 23\n\n„Organ odwoławczy, rozpatrując sprawę ponownie co do jej istoty, jest obowiązany usunąć te wadliwości\ndecyzji, których dopuścił się organ I instancji. Uchylenie decyzji w toku instancji z powodu błędnego\npowołania podstawy prawnej oraz niewłaściwego jej uzasadnienia jest sprzeczne z art. 138 k.p.a.” (wyrok\nNSA z 29 września 1987 r., IV SA 220/87, ONSA 1987, nr 2, poz. 67).\n\nTeza 24\n\nOrgan odwoławczy nie może ograniczyć się do uchylenia decyzji wydanej w I instancji, gdyż jest on\nzobowiązany do wydania rozstrzygnięcia co do dalszego toku sprawy administracyjnej. Może on zatem\nalbo wydać decyzję rozstrzygającą sprawę w sposób merytoryczny, albo wydać decyzję o charakterze\nprocesowym – o umorzeniu postępowania I instancji lub o przekazaniu sprawy organowi I instancji w celu\nponownego rozpatrzenia. Organ odwoławczy, uchylając decyzję pierwszoinstancyjną, może umorzyć\n\npostępowanie I instancji w części, jednakże będzie on wówczas zobowiązany do merytorycznego\nrozstrzygnięcia sprawy w zakresie nieobjętym umorzeniem.\n\nTeza 25\n\n„Organ odwoławczy uchyla jedynie decyzję organu I instancji, a nie całe postępowanie przed tym organem.\nDecyzja zostaje usunięta z obrotu prawnego, zaś wszelkie czynności i dowody zgromadzone w\npostępowaniu\npodatkowym\npozostają\nważne\ni\nmogą\nbyć\nwykorzystywane\nw\nkontynuowanym\npostępowaniu” (wyrok WSA w Bydgoszczy z 24 maja 2006 r., I SA/Bk 12/06, „Gazeta Prawna” 2006, nr\n201, s. 26).\nDECYZJA REFORMATORYJNA\n\nTeza 26\n\nWydanie przez organ odwoławczy decyzji uchylającej zaskarżoną decyzję i rozstrzygającej sprawę co do\nmeritum powinno być podstawowym sposobem rozstrzygnięcia sprawy w postępowaniu odwoławczym.\nPozwala to na realizację zasady szybkości postępowania administracyjnego (art. 12). Należy jednak\nwskazać w tym miejscu na konieczność respektowania zasady dwuinstancyjności postępowania (art. 15).\nOrgan odwoławczy nie może zatem orzec co do istoty sprawy, jeżeli zostałoby w ten sposób ograniczone\nprawo strony do dwukrotnego rozpatrzenia jej sprawy. Tytułem przykładu należy przywołać utrwalony w\norzecznictwie sądów administracyjnych pogląd, że organ II instancji, rozpatrując odwołanie od negatywnej\ndecyzji o warunkach zabudowy, nie może po raz pierwszy orzec co do istoty sprawy i ustalić warunki\nzabudowy dla wnioskowanej inwestycji (zob. np. wyrok WSA w Poznaniu z 29 marca 2012 r., IV SA/Po\n86/12; wyrok NSA z 8 listopada 2011 r., II OSK 1564/10). Podobnie\norgan odwoławczy, uchylając decyzję organu I instancji o umorzeniu postępowania administracyjnego z\nuwagi na jego bezprzedmiotowość, nie może uchylić tej decyzji i w tym zakresie orzec co do istoty sprawy\n(art. 138 § 1 pkt 2), gdyż tak wydana decyzja narusza zasadę dwuinstancyjności postępowania\nadministracyjnego (wyrok NSA z 9 listopada 2012 r., II OSK 801/12). Jeżeli organ I\ninstancji umorzy postępowanie administracyjne uznając się za organ niewłaściwy rzeczowo do rozpatrzenia\nsprawy, to organ odwoławczy nie może uchylić tej decyzji i orzec co do istoty, gdyż taka decyzja narusza\nzasadę dwuinstancyjności postępowania administracyjnego (wyrok NSA z 19 czerwca 2019 r., II OSK\n2111/17).\nPrzeprowadzenie postępowania w I instancji z rażącym naruszeniem norm prawa procesowego, w sposób\nistotnie naruszający zasadę czynnego udziału stron w postępowaniu, bądź popełnienie istotnych uchybień w\nzakresie prowadzenia postępowania wyjaśniającego, stanowi podstawę do wydania decyzji kasacyjnej i\nprzekazania sprawy organowi I instancji do ponownego rozpatrzenia (wyrok NSA z 10 kwietnia 1997 r., I\n\nSA/Po 1237/96, POP 1998, nr 3, poz. 92; wyrok NSA z 12 sierpnia 1997 r., SA/Rz 770/97).\nWydanie decyzji merytorycznej w postępowaniu odwoławczym nie może sanować tego rodzaju uchybień,\nponieważ naruszałoby zawartą w art. 15 zasadę dwuinstancyjności postępowania administracyjnego, która\nwymaga, aby każda sprawa była nie tylko rozstrzygnięta, ale i rozpoznana przez dwa organy administracji\nróżnych stopni (zob. wyrok NSA z 25 czerwca 1998 r., IV SA 1409/96; wyrok NSA z 13\nlipca 1999 r., IV SA 1283/97; wyrok NSA z 21 lipca 1999 r., IV SA 1047/96).\nZ dniem 1 czerwca 2017 r. zostały jednakże wprowadzone do Kodeksu art. 136 § 2–3, które nakazują\norganowi odwoławczemu przeprowadzenie postępowania wyjaśniającego w zakresie niezbędnym do\nrozstrzygnięcia sprawy, jeżeli zaskarżona decyzja została wydana z naruszeniem przepisów postępowania,\na konieczny do wyjaśnienia zakres sprawy ma istotny wpływ na jej rozstrzygnięcie, zaś wszystkie strony\nalbo zgodnie wniosły o to w odwołaniu, albo wyraziły na to zgodę w terminie czternastu dni od dnia\ndoręczenia im zawiadomienia o wniesieniu odwołania, zawierającego wniosek o przeprowadzenie przez\norgan odwoławczy postępowania wyjaśniającego w zakresie niezbędnym do rozstrzygnięcia sprawy.\n\nTeza 27\n\n„Uchylenie decyzji organu I instancji w całości i orzeczenie co do istoty sprawy nie oznacza wcale, że\norgan odwoławczy w całości kwestionuje ustalenia i wyrażone w uzasadnieniu uchylonej decyzji poglądy\norganu I instancji; organ odwoławczy powinien odnieść się do nich w uzasadnieniu swojej decyzji, a nie w\njej rozstrzygnięciu” (wyrok NSA z 26 maja 1998 r., I SA/Łd 335/97).\nUMORZENIE POSTĘPOWANIA PIERWSZEJ INSTANCJI\n\nTeza 28\n\nOrgan odwoławczy uchyla zaskarżoną decyzję i umarza postępowanie I instancji (art. 138 § 1 pkt 2), jeżeli\npostępowanie przed organem I instancji stało się z jakiejkolwiek przyczyny bezprzedmiotowe (zob. wyrok\nNSA z 11 czerwca 1981 r., SA 1031/81, ONSA 1981, nr 1, poz. 60; wyrok NSA z 8 sierpnia 1995 r., SA/\nWr 96/95, OSP 1997, nr 11, poz. 201; wyrok NSA z 9 lutego 1999 r., III SA 1591/98).\nUmorzenie postępowania przez organ odwoławczy w wypadku uchylenia decyzji organu I instancji jest\ndopuszczalne tylko w związku z art. 105, ponieważ tylko w art. 105 wymienia się przyczyny stanowiące\npodstawę umorzenia postępowania, natomiast w innych przepisach wskazuje przypadki, w których\nnastępuje zakończenie sprawy w danej instancji przez umorzenie postępowania (B. Adamiak [w:] B.\nAdamiak, J. Borkowski, Kodeks..., art. 105, pkt 3).\nW sprawie bezprzedmiotowości postępowania – zob. uwagi do art. 105.\n\n„Komendant Wojewódzki Policji, działający jako organ I instancji, wydał decyzję administracyjną\nodmawiającą wyrażenia zgody na nabycie lokalu mieszkalnego. Decyzja ta, jako wydana bez podstawy\nprawnej, jest nieważna, a wobec tego Komendant Główny Policji jako organ odwoławczy miał obowiązek\nrozstrzygnięcia odwołania w sposób wynikający z art. 138 k.p.a. Jedyną możliwością było wydanie decyzji\nokreślonej w art. 138 § 1 pkt 2 k.p.a., gdyż decyzja naruszała prawo, a postępowanie w ogóle nie powinno\nsię toczyć” (wyrok NSA z 26 października 1998 r., I SA 658/98).\n\nTeza 29\n\nBezprzedmiotowość postępowania prowadzonego w I instancji może być wynikiem stwierdzenia, że nie ma\npodstaw do wydania decyzji w sprawie (zob. wyrok NSA z 19 lutego 1999 r., IV SA 310/97, dotyczącego sytuacji, w której organ I instancji wydał decyzję o nałożeniu na stronę obowiązku\nwynikającego wprost z przepisu prawa).\n\nTeza 30\n\nW toku\npostępowania odwoławczego może nastąpić zmiana\nokoliczności faktycznych, czyniąca\npostępowanie w sprawie bezprzedmiotowym. Organ odwoławczy powinien wówczas wydać decyzję\nprzewidzianą w zdaniu drugim art. 138 § 1 pkt 2, tj. powinien uchylić zaskarżoną decyzję i umorzyć\npostępowanie I instancji. Takiemu rozstrzygnięciu nie stoi na przeszkodzie sformułowanie „umarza\npostępowanie I instancji”, w istocie bowiem znaczy ono tylko to, że umarza postępowanie w sprawie\n(wyrok NSA z 8 sierpnia 1997 r., I SA/Gd 514/96, POP 1999, nr 4, poz. 102).\nNie powoduje natomiast bezprzedmiotowości postępowania odwoławczego ustanie obowiązywania aktu,\nktórego czas obowiązywania jest ograniczony z mocy samego prawa lub z mocy treści tego aktu, albo\nwydanie przez organ decyzji zawierającej rozstrzygnięcie dalej idące (wyrok NSA z 29 marca 2007 r., II\nOSK 564/06).\nUMORZENIE POSTĘPOWANIA ODWOŁAWCZEGO\n\nTeza 31\n\nDo umorzenia postępowania odwoławczego na podstawie art. 138 § 1 pkt 3 dochodzi wówczas, gdy\npostępowanie to stało się bezprzedmiotowe. Będzie to miało miejsce w czterech przypadkach:\n1) wnoszący odwołanie twierdził, że jest stroną postępowania, a organ odwoławczy nie zweryfikował\npozytywnie tego twierdzenia w toku postępowania odwoławczego (szerzej na ten temat – zob. uwagi do\nart. 134);\n2) strona skutecznie cofnie odwołanie (zob. np. wyrok NSA z 14 października 1999 r., I SA 980/98,\n; wyrok NSA z 3 grudnia 1998 r., I SA 440/98); w sprawie cofnięcia\n\nodwołania zob. art. 137;\n3) organ odwoławczy rozpatrywał zażalenie na postanowienie organu I instancji dotyczące decyzji, np.\npostanowienie o wstrzymaniu wykonania decyzji, które to postanowienie stało się bezprzedmiotowe ze\nwzględu na utratę mocy obowiązującej tej decyzji (wyrok NSA z 2 września 1988 r., IV SA 606/88,\nONSA 1988, nr 2, poz. 81);\n4)\norganowi\nodwoławczemu\nprzedstawiono\nodwołanie,\nktóre\ndotyczy\nczęści\nżądań\nstrony\nnierozstrzygniętych w decyzji organu I instancji, ale które nie zostało potraktowane przez ten organ jako\nżądanie uzupełnienia decyzji co do rozstrzygnięcia w trybie art. 111 § 1 (teza pierwsza postanowienia\nSN z 7 lipca 1988 r., III AZP 10/88, OSNCP 1990, nr 9, poz. 116).\n\nTeza 32\n\nBrak podstaw do twierdzenia, że postępowanie odwoławcze jest bezprzedmiotowe, jeżeli strona złożyła\nodwołanie od decyzji korzystnej dla niej. Organ odwoławczy jest obowiązany w takim przypadku\nmerytorycznie ustosunkować się do treści odwołania i orzec o prawidłowości bądź nieprawidłowości\nzaskarżonej decyzji (wyrok NSA z 23 czerwca 1995 r., II SA 286/94, ONSA 1996, nr 3, poz. 130).\nWyłącznie strona może dokonać oceny, czy jej interes został w pełni zrealizowany w decyzji organu I\ninstancji (wyrok NSA z 3 lipca 1992 r., SA/Wr 455/92, ONSA 1993, nr 3, poz. 62).\n\nTeza 33\n\nUmorzenie postępowania odwoławczego nie oznacza zniesienia postępowania prowadzonego w I instancji.\nSkutkiem umorzenia postępowania odwoławczego jest zatem wiążąca moc decyzji organu I instancji\n(wyrok NSA z 22 września 1999 r., IV SA 2326/96).\nDECYZJA KASACYJNA\n\nTeza 34\n\nUprawnienia kasacyjne organu odwoławczego mają charakter wyjątkowy – zasadą powinno być orzekanie\nco do istoty sprawy. Kasacyjny rodzaj decyzji organu odwoławczego, stanowiący wyłom od zasady\nmerytorycznego rozstrzygnięcia\nsprawy przez\norgan odwoławczy,\nnie\nmoże podlegać\nwykładni\nrozszerzającej (zob. np. wyrok NSA z 17 października 1996 r., I SA/Po 234/96; wyrok\nNSA z 12 grudnia 1996 r., SA/Ka 1994/95; wyrok NSA z 29 kwietnia 1998 r., I SA/Gd\n166/97; postanowienie NSA z 16 grudnia 1998 r., I SA/Lu 1292/97; wyrok\nNSA z 6 stycznia 1999 r., IV SA 2246/97; wyrok NSA z 13 maja 1999 r., IV SA 723/97,\n; wyrok NSA z 21 czerwca 1999 r., IV SA 1606/96; wyrok NSA z 23\nczerwca 1999 r., IV SA 1037/97; wyrok NSA z 6 sierpnia 1999 r., IV SA 2776/98; wyrok NSA z 27 października 1999 r., I SA 2127/98; wyrok NSA z 2 grudnia 1999\nr., I SA 632/99; wyrok NSA z 25 listopada 2003 r., IV SA 1496/02, M. Praw. 2004, nr 2, s.\n60).\nWarunkiem koniecznym dopuszczalności wydania decyzji na podstawie art. 138 § 2 jest stwierdzenie, że\nsprawa może być załatwiona w sposób merytoryczny w formie decyzji. Jeżeli nie jest dopuszczalne w\ndanej sprawie prowadzenie postępowania administracyjnego i rozstrzygnięcie sprawy decyzją, to organ\nodwoławczy powinien uchylić zaskarżoną decyzję i umorzyć postępowanie I instancji na podstawie art.\n138 § 1 pkt 2 in fine.\nJeżeli organ odwoławczy nie ma wątpliwości co do stanu faktycznego i nie stwierdził potrzeby\nprzeprowadzenia dodatkowego postępowania w celu uzupełnienia dowodów (art. 136), to ma obowiązek\norzec co do istoty sprawy (wyrok NSA z 22 września 1981 r., II SA 400/81, ONSA 1981, nr 2, poz. 88;\nwyrok NSA z 28 grudnia 1995 r., SA/Wr 2569/95; wyrok NSA z 8 stycznia 1996 r., SA/Wr\n1068/95; wyrok NSA z 19 stycznia 1998 r., IV SA 529/96; wyrok NSA z 27\nlipca 1999 r., IV SA 714/97; wyrok NSA z 2 grudnia 1999 r., I SA 632/99).\nJeżeli jednak organ odwoławczy stwierdził, że dla ustalonego stanu faktycznego należy zastosować inne\nprzepisy prawa materialnego, niż przyjęto we wcześniejszej fazie postępowania, to powinien uchylić\ndecyzję organu I instancji i przekazać mu sprawę do ponownego rozpoznania (por. wyrok WSA w\nWarszawie z 23 kwietnia 2007 r., IV SA/Wa 74/07).\n\nTeza 35\n\nWydanie przez organ odwoławczy decyzji kasacyjnej na podstawie art. 138 § 2 jest uzasadnione w\nprzypadku stwierdzenia, że doszło do wydania decyzji z naruszeniem przepisów postępowania oraz że\nzakres sprawy konieczny do wyjaśnienia ma istotny wpływ na rozstrzygnięcie. Komentowany przepis art.\n138 § 2, w brzmieniu obowiązującym do 11 kwietnia 2011 r., dopuszczał wydanie decyzji kasacyjnej, gdy\nrozstrzygnięcie sprawy wymagało uprzedniego przeprowadzenia postępowania wyjaśniającego w całości\nlub w znacznej części. Zmiana przesłanek wydania decyzji kasacyjnej ma na celu ograniczenie możliwości\nuchylania się organu odwoławczego od merytorycznego rozstrzygnięcia sprawy poprzez wydanie decyzji\nkasacyjnej. Organ odwoławczy, wydając decyzję kasacyjną, nie może w obecnym stanie prawnym\nograniczyć się do stwierdzenia, że jest konieczne przeprowadzenie postępowania wyjaśniającego w\nzakresie wykraczającym poza możliwości uzupełnienia go przez organ odwoławczy. Powinnością organu\nodwoławczego jest wskazanie, jakie okoliczności należy wziąć pod uwagę przy ponownym rozpatrzeniu\nsprawy (art. 138 § 2).\nW świetle art. 138 § 2 k.p.a. konieczny do wyjaśnienia zakres sprawy, mający istotny wpływ na jej\nrozstrzygnięcie, należy oceniać przez pryzmat przepisów prawa materialnego mogących mieć zastosowanie\nw danej sprawie (wyrok NSA z 13.02.2019 r., II OSK 132/19). Należy pamiętać, że zakres i przedmiot\n\npostępowania wyjaśniającego, które winny przeprowadzić organy administracji, wyznaczają przepisy\nprawa materialnego mogące znaleźć zastosowanie w danej sprawie.\nW sprawach, w których postępowanie wszczęto po dniu 1 czerwca 2017 r., organ odwoławczy jest również\nzobligowany do określenia wytycznych w zakresie wykładni przepisów, których błędnej wykładni dokonał\norgan I instancji w zaskarżonej decyzji (art. 138 § 2a).\n\nTeza 36\n\nZachowuje aktualność dotychczasowe orzecznictwo dotyczące dopuszczalności wydania decyzji kasacyjnej\nze względu na braki postępowania wyjaśniającego. Należy pamiętać, że w obecnym stanie prawnym\nprzesłanką wydania decyzji kasacyjnej może być nie tylko stwierdzenie konieczności uzupełnienia\npostępowania wyjaśniającego,\nlecz\ntakże naruszenie przy\nwydawaniu\ndecyzji innych przepisów\npostępowania, o ile naruszenie takie wiąże się ze stwierdzeniem, że zakres sprawy konieczny do\nwyjaśnienia ma istotny wpływ na rozstrzygnięcie. Z kolei zgodny wniosek stron zawarty w odwołaniu lub\nzgoda pozostałych stron na przeprowadzenie postępowania wyjaśniającego w zakresie niezbędnym do\nrozstrzygnięcia sprawy – w sytuacji, gdy zaskarżona decyzja została wydana z naruszeniem przepisów\npostępowania, a konieczny do wyjaśnienia zakres sprawy ma istotny wpływ na jej rozstrzygnięcie, stanowi\nprzeszkodę dla wydania decyzji kasacyjnej.\nKonieczność przeprowadzenia dowodu, uzupełnienia w niewielkim zakresie postępowania lub uzupełnienia\nrozstrzygnięcia mieści się w kompetencjach organu odwoławczego do uzupełnienia postępowania\nwyjaśniającego, wyłączając dopuszczalność kasacji decyzji (wyrok NSA z 21 czerwca 1999 r., IV SA\n1606/96; wyrok NSA z 17 października 1996 r., I SA/Po 234/96; wyrok\nNSA z 30 września 1999 r., IV SA 1591/97).\nOrgan odwoławczy, wydając decyzję kasacyjną na podstawie art. 138 § 2, jest zobowiązany do wykazania\nw uzasadnieniu swej decyzji, dlaczego nie jest możliwe uzupełnienie postępowania dowodowego w trybie\nart. 136 (postanowienie NSA z 16 grudnia 1998 r., I SA/Lu 1292/97; wyrok SN z 9 czerwca\n1999 r., III RN 7/99, OSNAPiUS 2000, nr 9, poz. 338).\nStwierdzenie konieczności przeprowadzenia dowodu z opinii biegłego prowadzi do obowiązku uchylenia\nprzez organ odwoławczy decyzji i przekazania sprawy do ponownego rozpatrzenia przez organ I instancji\n(wyrok WSA w Warszawie z 10 kwietnia 2007 r., I SA/Wa 10/07).\nJeżeli organ odwoławczy stwierdza, że organ I instancji błędnie ocenił wiarygodność przeprowadzonych\ndowodów albo wyciągnął na ich podstawie błędne wnioski co do istnienia lub nieistnienia określonych\nokoliczności, istotnych dla rozstrzygnięcia sprawy, to nie ma potrzeby ponownego przeprowadzenia tych\ndowodów. Organ odwoławczy nie może zatem wyłącznie z tego powodu zwrócić sprawy organowi I\ninstancji do ponownego rozpatrzenia (Z.R. Kmiecik, Warunki i zakres prowadzenia postępowania\ndowodowego przez organ odwoławczy w postępowaniu administracyjnym, „Casus” 2007, nr 4, s. 16).\n\n„W niniejszej sprawie decyzja kasacyjna została wydana tylko z tego powodu, iż organ odwoławczy uznał\nza nieudowodnione, kiedy przedmiotowe kraty zostały wykonane, podczas gdy okoliczność ta jest\nniesporna w sprawie. Uczestniczka postępowania sama podała datę zrealizowania przedmiotowych krat,\nzaś skarżący, domagając się ich likwidacji, nie kwestionuje tej okoliczności. W tym stanie rzeczy nie\nzachodzi określona w art. 138 § 2 k.p.a. przesłanka wydania decyzji kasacyjnej” (wyrok NSA z 27 maja\n1998 r., IV SA 80/96).\n\nTeza 37\n\n„Organ odwoławczy, który uznał, że decyzja organu I instancji nie budzi zastrzeżeń merytorycznych, lecz\nmimo to decyzję tę uchylił i przekazał sprawę do ponownego rozpatrzenia tylko z tego powodu, że jako\npodstawę prawną powołano przepis nieobowiązujący w czasie jej wydania, dopuszcza się rażącego\nnaruszenia art. 138 § 2 k.p.a.” (wyrok NSA z 25 maja 1983 r., II SA 403/83, ONSA 1983, nr 1, poz. 38).\n\nTeza 38\n\n„Dla usprawiedliwienia decyzji kasacyjnej nie jest wystarczające stwierdzenie, iż »skarżący podnosił w\nswoim odwołaniu zarzut pozbawienia go w istotny sposób możliwości czynnego wpływania na ustalenie w\nniniejszej sprawie faktów prawotwórczych, a organ odwoławczy uznał ten zarzut za zasadny«. Do zarzutów\nodwołania nie można bowiem podchodzić bezkrytycznie, zasadność ich powinna być oceniona w świetle\nprzepisów prawa, a wynik tej oceny wraz z przytoczeniem konkretnych ustaleń należy przedstawić w\nuzasadnieniu decyzji (art. 107 § 1 i 3 k.p.a.)” (wyrok NSA z 22 maja 1998 r., I SA/Lu 519/97).\n\nTeza 39\n\nNie jest prawnie dopuszczalne wydanie decyzji na podstawie art. 138 § 2 w sprawie rozpatrywanej wskutek\nwniesienia wniosku o ponowne rozpatrzenie sprawy (wyrok NSA z 10 czerwca 1999 r., II SA 655/99; wyrok WSA w Gliwicach z 8 lipca 2009 r., III SA/Gl 116/09).\n\nTeza 40\n\nJeżeli organ odwoławczy dostrzeże potrzebę ustalenia intencji wnioskodawcy, to jest zobligowany do\nprzekazania sprawy do ponownego rozpatrzenia organowi I instancji (wyrok WSA w Białymstoku z 28\nlistopada 2013 r., II SA/Bk 427/13).\n\nTeza 41\n\nDecyzja kasacyjna jest decyzją ostateczną (J. Zimmermann, Glosa do wyroku NSA z 22 maja 1991 r., IV\nSA 349/91, OSP 1992, nr 10, poz. 229); (zob. także art. 16 § 1). Od 1 czerwca 2017 r. od decyzji\nkasacyjnej nie przysługuje skarga, można natomiast wnieść sprzeciw do sądu administracyjnego (zob. art.\n64a p.p.s.a.).\n\nTeza 42\n\nUżyte w art. 138 § 4 określenie „blankiet urzędowy” odnosi się do druków, w tym do dokumentów\nelektronicznych, które posiadają cechy szczególne, na przykład znak wodny lub hologram albo sygnaturę\ncyfrową, i które po wypełnieniu treścią przez organ administracji stają się decyzją administracyjną.\nObowiązek stosowania blankietów urzędowych może wynikać z przepisów pozakodeksowych. Cechy\nszczególne blankietu urzędowego służą weryfikacji decyzji jako dokumentu sporządzonego przez organ\nadministracji i stanowią przesłankę ważności wydanej decyzji. Skoro organ odwoławczy nie dysponuje\nwymaganym blankietem urzędowym, to w konsekwencji nie może wydać decyzji na takim blankiecie i jest\nzmuszony, uchylając zaskarżoną decyzję, zobowiązać organ I instancji do wydania decyzji o określonej\ntreści."
+    }
+   ],
+   "kolejka": {
+    "orzeczen_bez_przepisu_glownego_w_akcie": 38,
+    "zrodlo_licznika": "wspolne.kolejka_reczna, etap przepis-glowny"
+   },
+   "zrodlo_danych": "postgresql"
+  }
+ ],
+ "czas_ms": {
+  "razem": 4.2,
+  "rozbior": 0.02,
+  "tor_doslowny": 0.28,
+  "rrf": 0.01,
+  "zlozenie": 3.89
+ },
+ "prog_ms": 10.0,
+ "czas_szukania_ms": 0.31,
+ "prog_dotrzymany": true,
+ "prog_zlozenia_ms": 20.0,
+ "prog_zlozenia_dotrzymany": true
+}

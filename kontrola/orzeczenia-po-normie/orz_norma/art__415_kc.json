@@ -1,0 +1,475 @@
+{
+ "zapytanie": "art. 415 kc",
+ "rozbior": {
+  "rodzaj": "przepis",
+  "adresowane": true,
+  "numer": null,
+  "akt_skrot": "KC",
+  "eli": null,
+  "jednostka": "415",
+  "paragraf": null,
+  "ustep": null,
+  "punkt": null,
+  "sygnatura": null,
+  "uwagi": []
+ },
+ "tor": "dosłowny",
+ "pominieto": [
+  "wektorowy — trafienie adresowane zwarło obwód",
+  "pełnotekstowy — trafienie adresowane zwarło obwód"
+ ],
+ "pelnia_toru_pelnotekstowego": "pełny — brzmienia, tezy i orzeczenia w PostgreSQL",
+ "zrodlo_danych": "postgresql",
+ "limit": 10,
+ "wynikow": 1,
+ "wyniki": [
+  {
+   "id": 36632,
+   "nr": "[DanacoLex nr 0170892338]",
+   "rodzaj": "jednostka",
+   "etykieta": "Art. 415 · Kodeks cywilny · Kto z winy swej wyrządził drugiemu szkodę, obowiązany jest do jej naprawienia.",
+   "akt": "KC",
+   "eli": "DU/1964/93",
+   "oznaczenie": "415",
+   "tor": "dosłowny",
+   "miara": 1.0,
+   "wynik_rrf": null,
+   "adresowane": true,
+   "tory": [
+    "dosłowny"
+   ],
+   "rangi": {
+    "dosłowny": 1
+   },
+   "przepis": {
+    "nr": "[DanacoLex nr 0170892338]",
+    "adres": "/akty/DU/1964/93/art-415",
+    "akt": {
+     "nr": "[DanacoLex nr 0170537151]",
+     "eli": "DU/1964/93",
+     "tytul": "Ustawa z dnia 23 kwietnia 1964 r. - Kodeks cywilny.",
+     "nazwa_potoczna": "Kodeks cywilny",
+     "skrot": "KC"
+    },
+    "numer_kanon": "415",
+    "tytul": "Kto z winy swej wyrządził drugiemu szkodę, obowiązany jest do jej naprawienia.",
+    "brzmienie": "Art. 415. Kto z winy swej wyrządził drugiemu szkodę, obowiązany jest do jej naprawienia.",
+    "obowiazuje": "[2016-02-17,)",
+    "brzmienia_historyczne": 2
+   },
+   "orzeczenia": [
+    {
+     "nr": "[DanacoLex nr 0000265829]",
+     "sygnatura": "III CK 271/02",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2003-11-21",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Podstawą określonej w art. 49 ustawy z 1991 r. o notariacie odpowiedzialności notariusza zarówno wobec jego klientów jak i wobec osób trzecich jest przepis art. 415\nk.c. a zatem jest to odpowiedzialność deliktowa. Przy takiej podstawie odpowiedzialności, notariusz odpowiada wobec klientów także wówczas, gdy sporządził umowę\nzgodnie z ich życzeniem, choć w świetle art. 81 ustawy z 1991 r. o notariacie powinien był odmówić jej sporządzenia, jako sprzecznej z prawem."
+     ],
+     "cytowan": 32,
+     "adres": "/orzeczenia/265829"
+    },
+    {
+     "nr": "[DanacoLex nr 0000319828]",
+     "sygnatura": "I CK 318/05",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2006-02-03",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Przewidziane w art. 23 ust. 1 ustawy z 1997 r. o komornikach sądowych i egzekucji odpowiedzialność odszkodowawcza komornika za szkodę wyrządzoną w toku\negzekucji przed dniem 1.09.2004 r. jest odpowiedzialnością deliktową za działanie niezgod ne z prawem. Dla określenia odpowiedzialności odszkodowawczej komornika\nmiarodajne są ogólne przesłanki odpowiedzialności deliktowej przewidziane w art. 415 k.c., natomiast nie wchodzi już w grę wina jako zasada tej odpowiedzialności."
+     ],
+     "cytowan": 4,
+     "adres": "/orzeczenia/319828"
+    },
+    {
+     "nr": "[DanacoLex nr 0000901115]",
+     "sygnatura": "I PSKP 24/25",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2025-10-15",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Artykuł 943 § 4 k.p.c. nie wchodzi w relację (\"w związek\") z art. 415 k.c. Staje się to zrozumiałe, jeśli uwzględni się, że odpowiedzialność odszkodowawcza pracodawcy ztytułu mobbingu wywodzona jest z kontraktu, a nie z deliktu. TEZA | aktualnaKwalifikacji mobbingu dokonuje się z pozycji \"ofiary rozsądnej\", opierając się na obiektywnych kryteriach. Zmienna ta umożliwia wyeliminowanie przypadkówwynikających z nadmiernej wrażliwości pracownika, bądź braku takiej wrażliwości. Wzorzec ten dotyczy wszystkich przesłanek wymienionych w art. 943 § 2 k.p., nie majednak znaczenia, jeśli sprawca działa w sposób zawiniony. W tym wypadku \"uporczywość\" postępowania jest wystarczającą przesłanką wystąpienia mobbingu, bezwzględu na sposób jego odbioru przez pracownika. Nie jest przecież tak, że wysoce naganne natężenie złej woli po stronie sprawcy może być deprecjonowane przezsposób percepcji ofiary."
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/901115"
+    },
+    {
+     "nr": "[DanacoLex nr 0002866906]",
+     "sygnatura": "II CSKP 351/23",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2025-08-28",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Przemieszczanie się przez pieszego po nieodśnieżonym fragmencie (pasie) chodnika może stanowić przyczynienie się do powstania szkody, uzasadniające zmniejszenie obowiązku jej naprawienia (art. 362 k.c.).",
+      "Odpowiedzialność odszkodowawcza z art. 415 k.c. w związku z art. 5 ust. 1 pkt 4 ustawy o utrzymaniu czystości i porządku w gminach powstaje, gdy podmiot odpowiedzialny za utrzymanie bezpieczeństwa (np. spółdzielnia mieszkaniowa) nie dochowa należytej staranności, co prowadzi do szkody. Należyta staranność obejmuje systematyczne i adekwatne do warunków pogodowych odśnieżanie i zabezpieczanie chodników. Brak umowy z gminą na odśnieżanie nie zwalnia z odpowiedzialności, jeśli obowiązek ten wynika z ustawy lub wewnętrznych regulacji. Pomiędzy zaniedbaniem a szkodą musi istnieć związek przyczynowy, a szkoda musi być bezpośrednim skutkiem zaniedbania. W przypadku częściowego odśnieżenia (np. tylko środkowej części chodnika), odpowiedzialność może być uznana, jeśli zaniedbana część była używana przez poszkodowanego i stanowiła realne zagrożenie."
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/2866906"
+    },
+    {
+     "nr": "[DanacoLex nr 0000899274]",
+     "sygnatura": "III APa 1/24",
+     "sad": null,
+     "organ": "SA",
+     "data": "2024-07-31",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Dochodząc odszkodowania na zasadach przewidzianych w art. 415 k.c. pracownik musi udowodnić wszystkie przesłanki odpowiedzialności odszkodowawczejpracodawcy, a więc: bezprawność, winę, szkodę i związek przyczynowy, w tym w szczególności rodzaj i rozmiar szkody poniesionej w związku z niezgodnym zprawem działaniem pracodawcy. Zawinione zachowanie pracodawcy musi przybrać postać umyślnego naruszenia obowiązujących przepisów, czyli zamierzonegodziałania pracodawcy na szkodę pracownika (wina umyślna lub rażące niedbalstwo). Chodzi bowiem o szczególnie naganne zachowanie pracodawcy, polegającena rozmyślnym naruszeniu przez niego obowiązujących norm."
+     ],
+     "cytowan": 1,
+     "adres": "/orzeczenia/899274"
+    },
+    {
+     "nr": "[DanacoLex nr 0000672094]",
+     "sygnatura": "I ACa 846/12",
+     "sad": "Sąd Apelacyjny w Białymstoku",
+     "organ": "SA",
+     "data": "2013-02-20",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Wina jako przesłanka odpowiedzialności deliktowej (art. 415 k.c.) składa się z dwóch elementów: obiektywnego określanego mianem bezprawności oraz subiektywnego.\nBezprawność obejmuje swoim zakresem naruszenie przepisów prawa pozytywnego oraz zasad współżycia społecznego. Element subiektywny winy wyraża się w\nniewłaściwym nastawieniu psychicznym spraw cy szkody (w postaci umyślności lub nieumyślności). W wypadku winy umyślnej sprawca chce wyrządzić drugiemu szkodę\nlub co najmniej świadomie godzi się na powstanie takiego skutku. W wypadku winy nieumyślnej szkoda jest wynikiem niedołożenia przez sprawcę należytej staranności."
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/672094"
+    },
+    {
+     "nr": "[DanacoLex nr 0002980384]",
+     "sygnatura": "I C 440/19",
+     "sad": "Sąd Rejonowy w Gdyni",
+     "organ": "SR",
+     "data": "2022-06-08",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "brak"
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/2980384"
+    },
+    {
+     "nr": "[DanacoLex nr 0000896176]",
+     "sygnatura": "I C 1046/14",
+     "sad": "Sąd Rejonowy w Gdyni",
+     "organ": "SR",
+     "data": "2016-03-31",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Powódka R. G. wniosła pozew przeciwko (...) Spółce Akcyjnej w Ł. o zapłatę kwoty 40.641 zł wraz z ustawowymi odsetkami od dnia 28 maja 2013r. do dnia zapłaty. W uzasadnieniu powódka wskazała, że w dniu 14 grudnia 2012r. schodząc z ostatniego stopnia schodów na klatce schodowej budynku, w którym mieszka tj. przy ul. (...) w G. stanęła na gumowej wycieraczce przykrywającej znajdującą się w zagłębieniu kratkę do otrzepywania butów. Z uwagi na nierówność metalowej kratki i poziomów, wycieraczka ugięła się, w wyniku czego powódka doznała złamania kostki bocznej lewego stawu skokowego.",
+      "nietezowane"
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/896176"
+    },
+    {
+     "nr": "[DanacoLex nr 0000798181]",
+     "sygnatura": "V GC 161/13",
+     "sad": "Sąd Rejonowy w Łomży",
+     "organ": "SR",
+     "data": "2014-07-16",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Powód (...) Spółka Akcyjna z siedzibą w L. w pozwie skierowanym przeciwko J. L. prowadzącemu działalność gospodarczą pod firmą (...) wniósł o zasądzenie od pozwanego na swoją rzecz kwoty 21.688,55 zł wraz z ustawowymi odsetkami od dnia 06.10.2012r. do dnia zapłaty oraz kosztami postępowania sądowego, w tym kosztami zastępstwa procesowego według norm przepisanych. W uzasadnieniu wskazał, iż w dniu 20.08.2012r. doszło do uszkodzenia 2 słupów energetycznych oraz linii energetycznych nN w Ł., przy ul. (...).",
+      "przesłanki odpowiedzialności za szkodę na podst. art. 415 kc"
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/798181"
+    },
+    {
+     "nr": "[DanacoLex nr 0002477139]",
+     "sygnatura": "I C 998/18",
+     "sad": "Sąd Rejonowy w Gdyni",
+     "organ": "inny",
+     "data": "2019-08-22",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "nie"
+     ],
+     "cytowan": 1,
+     "adres": "/orzeczenia/2477139"
+    },
+    {
+     "nr": "[DanacoLex nr 0002573006]",
+     "sygnatura": "I C 917/18",
+     "sad": "Sąd Rejonowy w Gdyni",
+     "organ": "inny",
+     "data": "2020-10-12",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "brak"
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/2573006"
+    },
+    {
+     "nr": "[DanacoLex nr 0002563566]",
+     "sygnatura": "I C 921/18",
+     "sad": "Sąd Rejonowy w Gdyni",
+     "organ": "inny",
+     "data": "2020-09-02",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "brak"
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/2563566"
+    },
+    {
+     "nr": "[DanacoLex nr 0002525346]",
+     "sygnatura": "I C 1117/19",
+     "sad": "Sąd Rejonowy w Gdyni",
+     "organ": "inny",
+     "data": "2020-01-31",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "nie"
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/2525346"
+    },
+    {
+     "nr": "[DanacoLex nr 0002676875]",
+     "sygnatura": "I C 31/19",
+     "sad": "Sąd Rejonowy w Gdyni",
+     "organ": "inny",
+     "data": "2020-01-17",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "brak"
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/2676875"
+    },
+    {
+     "nr": "[DanacoLex nr 0002472800]",
+     "sygnatura": "I C 1124/18",
+     "sad": "Sąd Rejonowy w Gdyni",
+     "organ": "inny",
+     "data": "2019-06-18",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "brak"
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/2472800"
+    },
+    {
+     "nr": "[DanacoLex nr 0001044758]",
+     "sygnatura": "I C 245/13",
+     "sad": "Sąd Okręgowy w Legnicy",
+     "organ": "powszechny",
+     "data": "2014-11-06",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "W stosunkach między osobami fizycznymi zakres obowiązku naprawienia szkody może być stosownie do okoliczności ograniczony."
+     ],
+     "cytowan": 7,
+     "adres": "/orzeczenia/1044758"
+    },
+    {
+     "nr": "[DanacoLex nr 0001270980]",
+     "sygnatura": "I C 1988/18",
+     "sad": "Sąd Rejonowy w Łomży",
+     "organ": "powszechny",
+     "data": "2019-05-06",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "odpowiedzialność ubezpieczyciela za działania i zaniechania podmiotu dbającego o zieleń miejską - złamanie drzewa i uszkodzenia pojazdu"
+     ],
+     "cytowan": 3,
+     "adres": "/orzeczenia/1270980"
+    },
+    {
+     "nr": "[DanacoLex nr 0001143425]",
+     "sygnatura": "V GC 314/15",
+     "sad": "Sąd Rejonowy w Nowym Sączu",
+     "organ": "powszechny",
+     "data": "2016-09-16",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Obowiązek „utrzymania zieleni przydrożnej” (wynikający z art. 20 pkt 16 u.d.p.) rozumieć trzeba jako obowiązek utrzymania tejże zieleni w stanie niezagrażającym ruchowi drogowemu oraz – w razie rzeczowej potrzeby – usunięcia."
+     ],
+     "cytowan": 2,
+     "adres": "/orzeczenia/1143425"
+    },
+    {
+     "nr": "[DanacoLex nr 0001206758]",
+     "sygnatura": "V P 60/16",
+     "sad": null,
+     "organ": "powszechny",
+     "data": "2017-11-28",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "nietezowane"
+     ],
+     "cytowan": 1,
+     "adres": "/orzeczenia/1206758"
+    },
+    {
+     "nr": "[DanacoLex nr 0001189954]",
+     "sygnatura": "V GC 318/17",
+     "sad": "Sąd Rejonowy w Kielcach",
+     "organ": "powszechny",
+     "data": "2017-07-19",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "poniesione przez powoda koszty kalkulacji naprawy pojazdu,  nie pozostają w adekwatnym związku przyczynowym ze zdarzeniem wywołującym szkodę. Jeśli poszkodowany ma wątpliwości, czy odszkodowanie zapewni przywrócenie pojazdu do stanu poprzedniego, może oddać samochód do profesjonalnej naprawy i obciążyć pozwanego rzeczywiście poniesionymi, a nie hipotetycznymi kosztami usunięcia szkody. Ponieważ powód profesjonalnie zajmuje się skupowaniem i dochodzeniem roszczeń z tytułu szkód komunikacyjnych, zatem szacowanie kosztów usunięcia szkody jest w ocenie Sądu kosztem jego działalności gospodarczej i stanowi jego ryzyko."
+     ],
+     "cytowan": 1,
+     "adres": "/orzeczenia/1189954"
+    }
+   ],
+   "orzeczen_razem": 2057,
+   "orzeczen_nastepna_strona": "[DanacoLex nr 0001189954]",
+   "linie": [
+    {
+     "nr": "[DanacoLex nr 0173931634]",
+     "rodzaj": "budowana",
+     "tytul": "art. 415 KC — linia wokół I PK 135/08 (SN, 2009-01-28)",
+     "orzeczen": 94,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 93,
+     "wiazan_mocnych": 28,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0000927553]"
+    },
+    {
+     "nr": "[DanacoLex nr 0173933808]",
+     "rodzaj": "budowana",
+     "tytul": "art. 415 KC — linia wokół II PK 28/10 (SN, 2010-08-18)",
+     "orzeczen": 87,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 86,
+     "wiazan_mocnych": 25,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0000935432]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174219918]",
+     "rodzaj": "budowana",
+     "tytul": "art. 415 KC — linia wokół IV CSK 135/13 (SN, 2013-11-14)",
+     "orzeczen": 84,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 83,
+     "wiazan_mocnych": 21,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0000995303]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174242422]",
+     "rodzaj": "budowana",
+     "tytul": "art. 415 KC — linia wokół IV CSK 104/17 (SN, 2017-06-14)",
+     "orzeczen": 23,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 22,
+     "wiazan_mocnych": 17,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0001250161]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174205259]",
+     "rodzaj": "budowana",
+     "tytul": "art. 415 KC — linia wokół III CSK 174/06 (SN, 2006-11-08)",
+     "orzeczen": 21,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 20,
+     "wiazan_mocnych": 16,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0000919666]"
+    },
+    {
+     "nr": "[DanacoLex nr 0173929175]",
+     "rodzaj": "budowana",
+     "tytul": "art. 415 KC — linia wokół V CSK 266/06 (SN, 2006-11-17)",
+     "orzeczen": 443,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 442,
+     "wiazan_mocnych": 14,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0000919761]"
+    },
+    {
+     "nr": "[DanacoLex nr 0173927687]",
+     "rodzaj": "budowana",
+     "tytul": "art. 415 KC — linia wokół V CK 426/04 (SN, 2005-01-26)",
+     "orzeczen": 141,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 140,
+     "wiazan_mocnych": 14,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0000915620]"
+    },
+    {
+     "nr": "[DanacoLex nr 0173929493]",
+     "rodzaj": "budowana",
+     "tytul": "art. 415 KC — linia wokół II CSK 528/06 (SN, 2007-03-15)",
+     "orzeczen": 36,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 35,
+     "wiazan_mocnych": 12,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0000920782]"
+    },
+    {
+     "nr": "[DanacoLex nr 0173967382]",
+     "rodzaj": "budowana",
+     "tytul": "art. 415 KC — linia wokół III PK 18/17 (SN, 2018-03-01)",
+     "orzeczen": 24,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 23,
+     "wiazan_mocnych": 12,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0001252480]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174079241]",
+     "rodzaj": "budowana",
+     "tytul": "art. 415 KC — linia wokół II FSK 36/06 (NSA, 2007-01-09)",
+     "orzeczen": 66,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 65,
+     "wiazan_mocnych": 10,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0002660076]"
+    }
+   ],
+   "linii_razem": 461,
+   "komentarze": [
+    {
+     "nr": "[DanacoLex nr 0173823324]",
+     "publikacja": "Kodeks cywilny wyd. 2. Komentarz",
+     "autor": "Leszek Jantowski",
+     "stan_prawny": "1 lipca 2024",
+     "tresc": "Art. 415. [Odpowiedzialność na zasadzie winy ex delicto]\n\nKto z winy swej wyrządził drugiemu szkodę, obowiązany jest do jej naprawienia.\n\nI. Uwagi ogólne\n\n 1. Komentowany przepis tworzy normę konstruującą ogólną zasadę odpowiedzialności deliktowej opartej na zasadzie winy. Przesłankami odpowiedzialności deliktowej są:\n\n1) czyn niedozwolony – bezprawny i jednocześnie zawiniony;\n\n2) szkoda;\n\n3) związek przyczynowy pomiędzy czynem niedozwolonym a szkodą.\n\nII. Przesłanki odpowiedzialności\n\n1. Czyn sprawcy\n\n2. Wyrządzenie szkody, o której mowa w komentowanej regulacji, musi być konsekwencją zachowania człowieka, przez co należy rozumieć zarówno działanie, jak i zaniechanie. Mówiąc o „działaniu”, wskazuje się na aktywne czynności o charakterze psychofizycznym. Zaniechanie jest natomiast negatywnym odpowiednikiem konkretnego działania, które przez daną osobę powinno być w określonych realiach podjęte. Innymi słowy, „zaniechanie” od strony negatywnej może być definiowane jako „niepodjęcie określonego działania lub zespołu działań”, które sprawca czynu mógł i powinien był podjąć w określonym układzie stosunków faktycznych4660.\n\n2. Bezprawność\n\n3. Element obiektywny odpowiedzialności odszkodowawczej na podstawie komentowanego przepisu wyznacza pojęcie „bezprawności”, inaczej „obiektywnej nieprawidłowości zachowania sprawcy czynu”. Za dominujące należy uznać w literaturze i orzecznictwie stanowisko przyjmujące szerokie rozumienie bezprawności, obejmujące nie tylko sprzeczność zachowania określonego podmiotu z obowiązującym porządkiem prawnym (w szczególności normami prawa cywilnego, karnego, administracyjnego, pracy, finansowego itp.), ale i z zasadami współżycia społecznego lub dobrymi obyczajami. Inaczej mówiąc, bezprawność oznacza relację pomiędzy zachowaniem a normą postępowania, przy czym nie chodzi wyłącznie o normy prawne, ale także o normy o charakterze aksjologicznym, wyznaczone przez zasady współżycia społecznego czy też dobre obyczaje4661.\n\n3. Wina i jej postacie\n\n4. Dopiero gdy zostanie ustalone, że zachowanie sprawcy czynu było „obiektywnie nieprawidłowe” (bezprawne), zaktualizuje się potrzeba zbadania, czy zachowanie to było zawinione4662. Wina – w uzupełnieniu do bezprawności – stanowi element subiektywny, od którego zaistnienia zależy powstanie odpowiedzialności ex delicto. W Kodeksie cywilnym, a w szczególności w art. 415, brak jest definicji legalnej pojęcia winy4663. Doktryna i orzecznictwo wykształciły na gruncie prawa cywilnego – poprzez odesłanie do norm prawa karnego – pojęcie winy umyślnej, rozumianej jako działanie z zamiarem bezpośrednim (dolus directus), gdy sprawca przewiduje możliwość wystąpienia skutku swojego zachowania w formie uszczerbku w dobrach prawnie chronionych i chce wystąpienia tego skutku w postaci szeroko rozumianej szkody, lub z zamiarem ewentualnym (dolus eventualis)‚ gdy godzi się na taką możliwość‚ że dana szkoda zostanie w wyniku jego zachowania wyrządzona.\n\n5. Wina nieumyślna rozumiana jest powszechnie jako niezachowanie należytej staranności i obejmuje sytuacje, gdy sprawca nie chciał wprawdzie‚ by dany skutek nastąpił, jednakże doprowadził do jego powstania w wyniku niezachowania należytej staranności. Innymi słowy‚ u sprawcy nie występuje zamiar popełnienia danego czynu‚ jednakże albo przewiduje on możliwość jego popełnienia, bezpodstawnie przypuszczając‚ że tego uniknie‚ albo w ogóle nie przewiduje możliwości popełnienia takiego czynu‚ choć mógł i powinien to przewidzieć. Na gruncie prawa cywilnego nie wyodrębnia się karnistycznego terminu „lekkomyślność” dotyczącego sytuacji‚ w których sprawca nie ma woli wywołania określonego skutku‚ lecz ma świadomość‚ że może on nastąpić i bezpodstawnie przypuszcza, że uniknie powstania tego skutku. „Nieumyślność” w ujęciu cywilistycznym rozumiana jako niedbalstwo jest pojęciem zbiorczym‚ obejmującym także „lekkomyślność” w znaczeniu norm prawa karnego.\n\n6. Pojęcie winy nieumyślnej należy zatem rozumieć szeroko: od najmniejszego stopnia winy w postaci lekkiego niedbalstwa (culpa levissima), zwykłego niedbalstwa (culpa levis‚ neglegentia) do najwyższego stopnia w postaci rażącego niedbalstwa (culpa lata) rozumianego jako naruszenie elementarnych reguł prawidłowego zachowania się w danej sytuacji, tudzież nieprzestrzegania podstawowych zasad ostrożności4664. Należy jednak pamiętać, że owe „stopniowanie” winy nieumyślnej w rozumieniu niedbalstwa nie jest do końca de lege lata uzasadnione o tyle, że komentowana regulacja nie czyni dystynkcji pomiędzy różnymi rodzajami i stopniami winy. Podział taki ma raczej walor porządkujący, ułatwiający w praktyce ocenę, czy zachowanie sprawcy czynu było zawinione. Przy ocenie‚ czy dane zachowanie sprawcy czynu niedozwolonego cechowała wina nieumyślna, należy sięgnąć do mierników wymaganej staranności wskazanych w art. 355 (zob. komentarz do tego przepisu). Za dominujące w literaturze należy bowiem uznać stanowisko, że art. 355 nie tylko dotyczy odpowiedzialności ex contractu, lecz także odnosi się do reżimu odpowiedzialności ex delicto opartego na zasadzie winy. W praktyce zatem aby ustalić, czy sprawca szkody dopuścił się niedbalstwa (niezależnie od tego, czy chodzi o niedbalstwo w najlżejszej postaci, czy też rażące niedbalstwo), należy jego zachowanie w konkretnym stanie faktycznym odnieść do obiektywnego wzorca prawidłowego postępowania‚ przy czym ów wzorzec powinien być konstruowany z uwzględnieniem „stosunków danego rodzaju”, tzn. uwzględniać pewnego rodzaju spersonalizowanie dotyczące tego‚ jak powinna w danej sytuacji zachować się osoba należycie wykonująca swoje obowiązki, np. jako lekarz4665‚ notariusz4666‚ właściciel nieruchomości zobowiązany do utrzymania czystości na terenie posesji oraz wokół niej4667, kierowca‚ nauczyciel‚ opiekun czy też każda rozsądna osoba postawiona w konkretnej sytuacji4668. Warunkiem sine qua non przypisania winy jest jednak to, aby sprawca czynu w konkretnym stanie faktycznym mógł (ze względu na swoje cechy indywidualne, np. wiek, chorobę) i powinien był zachować się z należytą starannością, czego jednak nie uczynił4669.\n\n7. Powyższy podział na winę umyślną i nieumyślną nie ma jednak o tyle praktycznego znaczenia na gruncie odpowiedzialności deliktowej opartej na zasadzie winy, że komentowana regulacja – uzależniając powstanie odpowiedzialności odszkodowawczej od zachowania zawinionego – nie rozróżnia, czy ma to być wina umyślna, czy też nieumyślna (zob. jednak komentarz do art. 422). Innymi słowy, odpowiedzialność ta powstanie niezależnie od tego, czy sprawcy deliktu można przypisać umyślność (w zamiarze bezpośrednim albo ewentualnym), czy też nieumyślność w postaci culpa levissima czy culpa lata4670.\n\n4. Okoliczności wyłączające bezprawność i winę\n\n8. W doktrynie i judykaturze zgodnie zalicza się do okoliczności wyłączających bezprawność (kontratypów):\n\n1) działanie w ramach obrony koniecznej (zob. komentarz do art. 423);\n\n2) działanie w stanie wyższej konieczności (zob. komentarz do art. 424);\n\n3) dozwoloną samopomoc (zob. komentarz do art. 343 i 432);\n\n4) zgodę poszkodowanego i działanie na własne ryzyko4671.\n\n9. Okolicznościami wyłączającymi winę są niepoczytalność (art. 425) i nieukończenie 13. roku życia (art. 426).\n\n5. Szkoda i związek przyczynowy – odesłanie\n\n10. W odniesieniu do ustalenia rozmiaru szkody oraz związku przyczynowego pomiędzy czynem sprawczym a szkodą mają zastosowanie ogólne reguły z art. 361–363 (zob. komentarze do tych przepisów).\n\n6. Szczególne rodzaje czynów niedozwolonych rodzące odpowiedzialność deliktową\n\n11. W judykaturze wyrażone zostało stanowisko, że za czyn niedozwolony mogący rodzić odpowiedzialność odszkodowawczą ex delicto (art. 415) może być in casu uznane np.: wypełnienie weksla in blanco po terminie przedawnienia roszczeń, które weksel ten zabezpieczał, i przeniesienie go na inny podmiot przez indos4672, sporządzenie nierzetelnej opinii przez biegłego sądowego4673, zaniechanie bądź nienależyte wykonanie przez właściciela budynku obowiązku określonego w art. 61 pkt 1 pr. bud.4674, brak odpowiedniej reakcji na skargi na złe samopoczucie zawodnika przygotowującego się do paraolimpiady i na jego zasłabnięcie w czasie treningu lub sprawdzianu4675, fałszywe przypisywanie drugiemu przestępstwa4676, dokonanie przez jednego z małżonków czynności przekraczających zakres zwykłego zarządu majątkiem wspólnym (art. 36 § 2 k.r.o.) bez zgody drugiego małżonka, gdy dokonane rozporządzenie składnikami majątku wspólnego ma definitywny charakter prawny4677, zabór wspólnie zgromadzonych środków pieniężnych przez jednego z małżonków bez zgody drugiego i przeznaczenie ich na własne cele4678, niezapewnienie przez bank posiadaczowi rachunku bankowego bezpieczeństwa jego środków pieniężnych znajdujących się na tym rachunku4679, wszczęcie egzekucji na podstawie tytułu egzekucyjnego w postaci aktu notarialnego, gdy nie było podstaw żądania nadania klauzuli wykonalności aktowi notarialnemu4680, brak wystawienia faktury VAT przez podmiot obowiązany do jej wystawienia4681.\n\n12. Z drugiej strony do kategorii czynu niedozwolonego nie można zaliczyć zachowania polegającego na samym niewykonaniu lub nienależytym wykonaniu zobowiązania, chyba że jest to połączone z naruszeniem obowiązku powszechnego ciążącego na każdym podmiocie. W takim wypadku Kodeks cywilny dopuszcza zbieg roszczenia z tytułu niewykonania lub nienależytego wykonania zobowiązania i roszczenia z tytułu czynu niedozwolonego, pozostawiając poszkodowanemu wybór jednego z tych roszczeń (art. 443; zob. komentarz do tego przepisu)4682. Nie może być także uznane za czyn niedozwolony wystąpienie na drogę sądową z żądaniem rozstrzygnięcia określonego sporu o charakterze cywilnoprawnym, chociażby powództwo było oczywiście bezzasadne, a także – co do zasady – wszczęcie i prowadzenie przez wierzyciela egzekucji przeciwko dłużnikowi na podstawie tytułu wykonawczego w postaci prawomocnego orzeczenia sądu zapatrzonego w klauzulę wykonalności4683."
+    },
+    {
+     "nr": "[DanacoLex nr 0173823323]",
+     "publikacja": "Balwicka-Szczyrba M., Sylwestrzak A. (red.)",
+     "autor": "Balwicka-Szczyrba M., Sylwestrzak A. (red.)",
+     "stan_prawny": "",
+     "tresc": "Art. 415. [Odpowiedzialność na zasadzie winy ex delicto ]\nKto z winy swej wyrządził drugiemu szkodę, obowiązany jest do jej naprawienia.\nI. Uwagi ogólne\n1. Komentowany przepis tworzy normę konstruującą ogólną zasadę odpowiedzialności deliktowej opartej na zasadzie winy. Przesłankami odpowiedzialności deliktowej są:\n1) czyn niedozwolony – bezprawny i jednocześnie zawiniony;\n2) szkoda;\n3) związek przyczynowy pomiędzy czynem niedozwolonym a szkodą.\nII. Przesłanki odpowiedzialności\n1. Czyn sprawcy\n2. Wyrządzenie szkody, o której mowa w komentowanej regulacji, musi być konsekwencją zachowania człowieka , przez co należy rozumieć zarówno działanie , jak i zaniechanie . Mówiąc o „działaniu”, wskazuje się na aktywne czynności o charakterze psychofizycznym. Zaniechanie jest natomiast negatywnym odpowiednikiem konkretnego działania, które przez daną osobę powinno być w określonych realiach podjęte. Innymi słowy, „zaniechanie” od strony negatywnej może być definiowane jako „niepodjęcie określonego działania lub zespołu działań” , które sprawca czynu mógł i powinien był podjąć w określonym układzie stosunków faktycznych 4660 .\n2. Bezprawność\n3. Element obiektywny odpowiedzialności odszkodowawczej na podstawie komentowanego przepisu wyznacza pojęcie „bezprawności”, inaczej „obiektywnej nieprawidłowości zachowania sprawcy czynu”. Za dominujące należy uznać w literaturze i orzecznictwie stanowisko przyjmujące szerokie rozumienie bezprawności, obejmujące nie tylko sprzeczność zachowania określonego podmiotu z obowiązującym porządkiem prawnym (w szczególności normami prawa cywilnego, karnego, administracyjnego, pracy, finansowego itp.), ale i z zasadami współżycia społecznego lub dobrymi obyczajami. Inaczej mówiąc, bezprawność oznacza relację pomiędzy zachowaniem a normą postępowania, przy czym nie chodzi wyłącznie o normy prawne, ale także o normy o charakterze aksjologicznym, wyznaczone przez zasady współżycia społecznego czy też dobre obyczaje 4661 .\n3. Wina i jej postacie\n4. Dopiero gdy zostanie ustalone, że zachowanie sprawcy czynu było „obiektywnie nieprawidłowe” (bezprawne), zaktualizuje się potrzeba zbadania, czy zachowanie to było zawinione 4662 . Wina – w uzupełnieniu do bezprawności – stanowi element subiektywny , od którego zaistnienia zależy powstanie odpowiedzialności ex delicto. W Kodeksie cywilnym, a w szczególności w art. 415, brak jest definicji legalnej pojęcia winy 4663 . Doktryna i orzecznictwo wykształciły na gruncie prawa cywilnego – poprzez odesłanie do norm prawa karnego – pojęcie winy umyślnej , rozumianej jako działanie z zamiarem bezpośrednim ( dolus directus ) , gdy sprawca przewiduje możliwość wystąpienia skutku swojego zachowania w formie uszczerbku w dobrach prawnie chronionych i chce wystąpienia tego skutku w postaci szeroko rozumianej szkody, lub z zamiarem ewentualnym ( dolus eventualis ) ‚ gdy godzi się na taką możliwość‚ że dana szkoda zostanie w wyniku jego zachowania wyrządzona.\n5. Wina nieumyślna rozumiana jest powszechnie jako niezachowanie należytej staranności i obejmuje sytuacje, gdy sprawca nie chciał wprawdzie‚ by dany skutek nastąpił, jednakże doprowadził do jego powstania w wyniku niezachowania należytej staranności. Innymi słowy‚ u sprawcy nie występuje zamiar popełnienia danego czynu‚ jednakże albo przewiduje on możliwość jego popełnienia, bezpodstawnie przypuszczając‚ że tego uniknie‚ albo w ogóle nie przewiduje możliwości popełnienia takiego czynu‚ choć mógł i powinien to przewidzieć. Na gruncie prawa cywilnego nie wyodrębnia się karnistycznego terminu „lekkomyślność” dotyczącego sytuacji‚ w których sprawca nie ma woli wywołania określonego skutku‚ lecz ma świadomość‚ że może on nastąpić i bezpodstawnie przypuszcza, że uniknie powstania tego skutku. „Nieumyślność” w ujęciu cywilistycznym rozumiana jako niedbalstwo jest pojęciem zbiorczym‚ obejmującym także „lekkomyślność” w znaczeniu norm prawa karnego.\n6. Pojęcie winy nieumyślnej należy zatem rozumieć szeroko: od najmniejszego stopnia winy w postaci lekkiego niedbalstwa ( culpa levissima ), zwykłego niedbalstwa ( culpa levis‚ neglegentia ) do najwyższego stopnia w postaci rażącego niedbalstwa ( culpa lata ) rozumianego jako naruszenie elementarnych reguł prawidłowego zachowania się w danej sytuacji, tudzież nieprzestrzegania podstawowych zasad ostrożności 4664 . Należy jednak pamiętać, że owe „stopniowanie” winy nieumyślnej w rozumieniu niedbalstwa nie jest do końca de lege lata uzasadnione o tyle, że komentowana regulacja nie czyni dystynkcji pomiędzy różnymi rodzajami i stopniami winy. Podział taki ma raczej walor porządkujący, ułatwiający w praktyce ocenę, czy zachowanie sprawcy czynu było zawinione. Przy ocenie‚ czy dane zachowanie sprawcy czynu niedozwolonego cechowała wina nieumyślna, należy sięgnąć do mierników wymaganej staranności wskazanych w art. 355 (zob. komentarz do tego przepisu). Za dominujące w literaturze należy bowiem uznać stanowisko, że art. 355 nie tylko dotyczy odpowiedzialności ex contractu , lecz także odnosi się do reżimu odpowiedzialności ex delicto opartego na zasadzie winy. W praktyce zatem aby ustalić, czy sprawca szkody dopuścił się niedbalstwa (niezależnie od tego, czy chodzi o niedbalstwo w najlżejszej postaci, czy też rażące niedbalstwo), należy jego zachowanie w konkretnym stanie faktycznym odnieść do obiektywnego wzorca prawidłowego postępowania‚ przy czym ów wzorzec powinien być konstruowany z uwzględnieniem „stosunków danego rodzaju”, tzn. uwzględniać pewnego rodzaju spersonalizowanie dotyczące tego‚ jak powinna w danej sytuacji zachować się osoba należycie wykonująca swoje obowiązki, np. jako lekarz 4665 ‚ notariusz 4666 ‚ właściciel nieruchomości zobowiązany do utrzymania czystości na terenie posesji oraz wokół niej 4667 , kierowca‚ nauczyciel‚ opiekun czy też każda rozsądna osoba postawiona w konkretnej sytuacji 4668 . Warunkiem sine qua non przypisania winy jest jednak to, aby sprawca czynu w konkretnym stanie faktycznym mógł (ze względu na swoje cechy indywidualne, np. wiek, chorobę) i powinien był zachować się z należytą starannością, czego jednak nie uczynił 4669 .\n7. Powyższy podział na winę umyślną i nieumyślną nie ma jednak o tyle praktycznego znaczenia na gruncie odpowiedzialności deliktowej opartej na zasadzie winy, że komentowana regulacja – uzależniając powstanie odpowiedzialności odszkodowawczej od zachowania zawinionego – nie rozróżnia, czy ma to być wina umyślna, czy też nieumyślna (zob. jednak komentarz do art. 422). Innymi słowy, odpowiedzialność ta powstanie niezależnie od tego, czy sprawcy deliktu można przypisać umyślność (w zamiarze bezpośrednim albo ewentualnym), czy też nieumyślność w postaci culpa levissima czy culpa lata 4670 .\n4. Okoliczności wyłączające bezprawność i winę\n8. W doktrynie i judykaturze zgodnie zalicza się do okoliczności wyłączających bezprawność (kontratypów):\n1) działanie w ramach obrony koniecznej (zob. komentarz do art. 423);\n2) działanie w stanie wyższej konieczności (zob. komentarz do art. 424);\n3) dozwoloną samopomoc (zob. komentarz do art. 343 i 432);\n4) zgodę poszkodowanego i działanie na własne ryzyko 4671 .\n9. Okolicznościami wyłączającymi winę są niepoczytalność (art. 425) i nieukończenie 13. roku życia (art. 426).\n5. Szkoda i związek przyczynowy – odesłanie\n10. W odniesieniu do ustalenia rozmiaru szkody oraz związku przyczynowego pomiędzy czynem sprawczym a szkodą mają zastosowanie ogólne reguły z art. 361–363 (zob. komentarze do tych przepisów).\n6. Szczególne rodzaje czynów niedozwolonych rodzące odpowiedzialność deliktową\n11. W judykaturze wyrażone zostało stanowisko, że za czyn niedozwolony mogący rodzić odpowiedzialność odszkodowawczą ex delicto (art. 415) może być in casu uznane np.: wypełnienie weksla in blanco po terminie przedawnienia roszczeń, które weksel ten zabezpieczał, i przeniesienie go na inny podmiot przez indos 4672 , sporządzenie nierzetelnej opinii przez biegłego sądowego 4673 , zaniechanie bądź nienależyte wykonanie przez właściciela budynku obowiązku określonego w art. 61 pkt 1 pr. bud. 4674 , brak odpowiedniej reakcji na skargi na złe samopoczucie zawodnika przygotowującego się do paraolimpiady i na jego zasłabnięcie w czasie treningu lub sprawdzianu 4675 , fałszywe przypisywanie drugiemu przestępstwa 4676 , dokonanie przez jednego z małżonków czynności przekraczających zakres zwykłego zarządu majątkiem wspólnym (art. 36 § 2 k.r.o.) bez zgody drugiego małżonka, gdy dokonane rozporządzenie składnikami majątku wspólnego ma definitywny charakter prawny 4677 , zabór wspólnie zgromadzonych środków pieniężnych przez jednego z małżonków bez zgody drugiego i przeznaczenie ich na własne cele 4678 , niezapewnienie przez bank posiadaczowi rachunku bankowego bezpieczeństwa jego środków pieniężnych znajdujących się na tym rachunku 4679 , wszczęcie egzekucji na podstawie tytułu egzekucyjnego w postaci aktu notarialnego, gdy nie było podstaw żądania nadania klauzuli wykonalności aktowi notarialnemu 4680 , brak wystawienia faktury VAT przez podmiot obowiązany do jej wystawienia 4681 .\n12. Z drugiej strony do kategorii czynu niedozwolonego nie można zaliczyć zachowania polegającego na samym niewykonaniu lub nienależytym wykonaniu zobowiązania, chyba że jest to połączone z naruszeniem obowiązku powszechnego ciążącego na każdym podmiocie. W takim wypadku Kodeks cywilny dopuszcza zbieg roszczenia z tytułu niewykonania lub nienależytego wykonania zobowiązania i roszczenia z tytułu czynu niedozwolonego, pozostawiając poszkodowanemu wybór jednego z tych roszczeń (art. 443; zob. komentarz do tego przepisu) 4682 . Nie może być także uznane za czyn niedozwolony wystąpienie na drogę sądową z żądaniem rozstrzygnięcia określonego sporu o charakterze cywilnoprawnym, chociażby powództwo było oczywiście bezzasadne, a także – co do zasady – wszczęcie i prowadzenie przez wierzyciela egzekucji przeciwko dłużnikowi na podstawie tytułu wykonawczego w postaci prawomocnego orzeczenia sądu zapatrzonego w klauzulę wykonalności 4683 ."
+    }
+   ],
+   "kolejka": {
+    "orzeczen_bez_przepisu_glownego_w_akcie": 7500,
+    "zrodlo_licznika": "wspolne.kolejka_reczna, etap przepis-glowny"
+   },
+   "zrodlo_danych": "postgresql"
+  }
+ ],
+ "czas_ms": {
+  "razem": 16.54,
+  "rozbior": 0.03,
+  "tor_doslowny": 14.44,
+  "rrf": 0.02,
+  "zlozenie": 2.04
+ },
+ "prog_ms": 10.0,
+ "czas_szukania_ms": 14.51,
+ "prog_dotrzymany": false,
+ "prog_zlozenia_ms": 20.0,
+ "prog_zlozenia_dotrzymany": true
+}

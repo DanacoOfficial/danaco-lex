@@ -1,0 +1,457 @@
+{
+ "zapytanie": "art. 30 kp",
+ "rozbior": {
+  "rodzaj": "przepis",
+  "adresowane": true,
+  "numer": null,
+  "akt_skrot": "KP",
+  "eli": null,
+  "jednostka": "30",
+  "paragraf": null,
+  "ustep": null,
+  "punkt": null,
+  "sygnatura": null,
+  "uwagi": []
+ },
+ "tor": "dosłowny",
+ "pominieto": [
+  "wektorowy — trafienie adresowane zwarło obwód",
+  "pełnotekstowy — trafienie adresowane zwarło obwód"
+ ],
+ "pelnia_toru_pelnotekstowego": "pełny — brzmienia, tezy i orzeczenia w PostgreSQL",
+ "zrodlo_danych": "postgresql",
+ "limit": 10,
+ "wynikow": 1,
+ "wyniki": [
+  {
+   "id": 43667,
+   "nr": "[DanacoLex nr 0170866834]",
+   "rodzaj": "jednostka",
+   "etykieta": "Art. 30 · Kodeks pracy",
+   "akt": "KP",
+   "eli": "DU/1974/141",
+   "oznaczenie": "30",
+   "tor": "dosłowny",
+   "miara": 1.0,
+   "wynik_rrf": null,
+   "adresowane": true,
+   "tory": [
+    "dosłowny"
+   ],
+   "rangi": {
+    "dosłowny": 1
+   },
+   "przepis": {
+    "nr": "[DanacoLex nr 0170866834]",
+    "adres": "/akty/DU/1974/141/art-30",
+    "akt": {
+     "nr": "[DanacoLex nr 0170540057]",
+     "eli": "DU/1974/141",
+     "tytul": "Ustawa z dnia 26 czerwca 1974 r. Kodeks pracy.",
+     "nazwa_potoczna": "Kodeks pracy",
+     "skrot": "KP"
+    },
+    "numer_kanon": "30",
+    "tytul": null,
+    "brzmienie": "Art. 30. § 1. Umowa o pracę rozwiązuje się:\n1)   na mocy porozumienia stron;\n2)   przez oświadczenie jednej ze stron z zachowaniem okresu wypowiedzenia (rozwiązanie umowy o pracę za wypowiedzeniem);\n3)   przez oświadczenie jednej ze stron bez zachowania okresu wypowiedzenia (rozwiązanie umowy o pracę bez wypowiedzenia);\n4)   z upływem czasu, na który była zawarta.\n5)   (uchylony)\n\fDziennik Ustaw                                             – 18 –                                              Poz. 277\n\n§ 2. Umowa o pracę na okres próbny rozwiązuje się z upływem tego okresu, a przed jego upływem może być rozwiązana za wypowiedzeniem.\n§ 21. Okres wypowiedzenia umowy o pracę obejmujący tydzień lub miesiąc albo ich wielokrotność kończy się odpowiednio\nw sobotę lub w ostatnim dniu miesiąca.\n§ 3. Oświadczenie każdej ze stron o wypowiedzeniu lub rozwiązaniu umowy o pracę bez wypowiedzenia powinno\nnastąpić na piśmie.\n§ 4. W oświadczeniu pracodawcy o wypowiedzeniu umowy o pracę zawartej na czas określony lub umowy o pracę\nzawartej na czas nieokreślony lub o rozwiązaniu umowy o pracę bez wypowiedzenia powinna być wskazana przyczyna\nuzasadniająca wypowiedzenie lub rozwiązanie umowy.\n§ 5. W oświadczeniu pracodawcy o wypowiedzeniu umowy o pracę lub jej rozwiązaniu bez wypowiedzenia powinno\nbyć zawarte pouczenie o przysługującym pracownikowi prawie odwołania do sądu pracy.",
+    "obowiazuje": "[2025-02-14,)",
+    "brzmienia_historyczne": 5
+   },
+   "orzeczenia": [
+    {
+     "nr": "[DanacoLex nr 0000161062]",
+     "sygnatura": "I PKN 312/00",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2001-03-21",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "**Teza 1:**\n\nZ materiału dowodowego zebranego w sądzie pierwszej instancji sąd apelacyjny może skorzystać w ten sposób, że - stosownie do swojego uznania - albo podzieli w\ncałości ustalenia sądu pierwszej instancji bez przeprowadzania we własnym zakresie postępowania dowodowego albo ponowi niektóre przeprowadzone dowody i\npodda je własnej ocenie, korzystając w pozostałym zakresie z ustaleń sądu niższej instancji. Jeżeli sąd apelacyjny nie uzupełnia postępowania dowodowego ani nie\nznajduje przesłanek do zakwestionowania ustaleń faktycznych, które stanowiły podstawę wydania orzeczenia przez sąd pierwszej instancji, wówczas może te ustalenia\nprzyjąć za podstawę faktyczną swego rozstrzygnięcia; powinien wtedy jedynie dać temu wyraz w uzasadnieniu swojego orzeczenia.\n\n**Teza 2:**\n\nW oświadczeniu pracodawcy o wypowied zeniu umowy o pracę zawartej na czas nie określony powinna być wskazana przyczyna uzasadniająca wypowiedzenie.\nPrzyczyna powinna być rzeczywista i konkretn a, aby pracownik mógł ocenić, czy wypowiedzenie mu umowy o pracę jest - jego zdaniem - uzasadnione i czy w związku z\ntym warto podejmować obronę przez wniesienie do sądu pracy odwołania od wypowiedzenia, a ponadto aby sąd pracy mógł ocenić prawdziwość (rzeczywistość) tej\nprzyczyny.\n\n**Teza 3:**\n\nPracodawca może w wypowiedzeniu pracownikowi umowy o pracę wskazać kilka (więcej niż jedną) przyczyn wypowiedzenia. Jeżeli spośród kilku podanych przyczyn\nwypowiedzenia uzasadniona okaże się tylko jedna, może ona stanowić wystarczającą podstawę do uznania przez sąd pracy w sprawie wszczętej w wyniku odwołania\npracownika od wypowiedzenia (art. 44 k.p.), że wypowiedzenie było zgodne z prawem (w szczególności z art. 30 § 4 k.p.) i uzasadnione (art. 45 § 1 k.p.)."
+     ],
+     "cytowan": 29,
+     "adres": "/orzeczenia/161062"
+    },
+    {
+     "nr": "[DanacoLex nr 0000166462]",
+     "sygnatura": "I PKN 875/00",
+     "sad": "Sąd Najwyższy",
+     "organ": "SN",
+     "data": "2002-03-28",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Kasacyjny zarzut naruszenia jedynie art. 30 § 4 k.p. nie wystarcza do zbadania zasadnoś ci wskazanych pracownikowi przyczyn wypowiedzenia w trybie art. 45 k.p.,\nktórego skarżący nie przytoczył w skardze kasacyjnej i który nie mieścił się w granicach kasacji (art. 39311 k.p.c.)."
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/166462"
+    },
+    {
+     "nr": "[DanacoLex nr 0003258736]",
+     "sygnatura": "IV P 43/25",
+     "sad": null,
+     "organ": "SR",
+     "data": "2025-06-10",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Przyczyna rozwiązania umowy o pracę bez wypowiedzenia zgodnie z art. 30 § 4 k.p. powinna być konkretna, odwoływać się do określonych zdarzeń, a w przypadku użycia sformułowań ogólnych, zdarzenia te winny być przedstawione pracownikowi, najpóźniej w chwili wręczenia pracownikowi oświadczenia o rozwiązaniu umowy o pracę. Konkretność i jasność przyczyny podlega ocenie w perspektywie wiedzy pracownika."
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/3258736"
+    },
+    {
+     "nr": "[DanacoLex nr 0003260777]",
+     "sygnatura": "IV P 47/22",
+     "sad": null,
+     "organ": "SR",
+     "data": "2023-02-23",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Przeprowadzone w sprawie postępowanie zmierzać miało do jednoznacznego ustalenia, czy strona pozwana dokonując wypowiedzenia umowy o pracę z zachowaniem 3 miesięcznego okresu wypowiedzenia uczyniła to w sposób prawidłowy i z uzasadnionych przyczyn. Wskazać trzeba, że skuteczność wypowiedzenia zależy nie tylko od spełnienia formalnego wymagania wskazania przyczyny uzasadniającej wypowiedzenie, lecz również od tego, czy przyczyna ta jest prawdziwa, rzeczywista i uzasadniona w rozumieniu art. 45 § 1 k.p.."
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/3260777"
+    },
+    {
+     "nr": "[DanacoLex nr 0002978132]",
+     "sygnatura": "IV P 313/21",
+     "sad": "Sąd Rejonowy w Toruniu",
+     "organ": "SR",
+     "data": "2022-06-29",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Zasadność zwolnienia przy ocenie zakładowych efektów pracy pracownika"
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/2978132"
+    },
+    {
+     "nr": "[DanacoLex nr 0002964068]",
+     "sygnatura": "IV P 122/20",
+     "sad": "Sąd Rejonowy w Świdnicy",
+     "organ": "SR",
+     "data": "2022-03-11",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "oddalenie odwołania"
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/2964068"
+    },
+    {
+     "nr": "[DanacoLex nr 0003027008]",
+     "sygnatura": "IV P 81/15",
+     "sad": "Sąd Rejonowy w Żarach",
+     "organ": "SR",
+     "data": "2016-10-04",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "oddala powództwo"
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/3027008"
+    },
+    {
+     "nr": "[DanacoLex nr 0002466937]",
+     "sygnatura": "IV P 4/19",
+     "sad": "Sąd Rejonowy w Świdnicy",
+     "organ": "inny",
+     "data": "2019-04-30",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "oddalenie powództwa"
+     ],
+     "cytowan": 0,
+     "adres": "/orzeczenia/2466937"
+    },
+    {
+     "nr": "[DanacoLex nr 0001129512]",
+     "sygnatura": "III RC 84/15",
+     "sad": "Sąd Rejonowy w Piszu",
+     "organ": "powszechny",
+     "data": "2016-05-31",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Świadczenie alimentacyjne powinno odpowiadać możliwościom zarobkowym i majątkowym zobowiązanego, być adekwatne do usprawiedliwionych potrzeb uprawnionego i realizować zasadę prawa równości stopy życiowej rodziców i dzieci."
+     ],
+     "cytowan": 4,
+     "adres": "/orzeczenia/1129512"
+    },
+    {
+     "nr": "[DanacoLex nr 0001263277]",
+     "sygnatura": "IV P 32/18",
+     "sad": "Sąd Rejonowy w Suwałkach",
+     "organ": "powszechny",
+     "data": "2018-08-28",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "o szczególnych zasadach rozwiązywania z pracownikami stosunków pracy z przyczyn niedotyczących pracowników"
+     ],
+     "cytowan": 3,
+     "adres": "/orzeczenia/1263277"
+    },
+    {
+     "nr": "[DanacoLex nr 0001007398]",
+     "sygnatura": "VI P 95/13",
+     "sad": "Sąd Rejonowy w Białymstoku",
+     "organ": "powszechny",
+     "data": "2014-02-11",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Zgodnie z wyrokiem Sądu Najwyższego z dnia 6 czerwca 2007 r. II PK 318/06 OSNP 2008/23-24/344 przywrócenie do pracy na poprzednich warunkach w rozumieniu art. 56 § 1 k.p. oznacza przywrócenie do tej samej pracy (na to samo stanowisko), jaka była wykonywana bezpośrednio przed rozwiązaniem umowy o pracę. W w/w wyroku Sąd odwołał się do Uchwały składu siedmiu sędziów Sądu Najwyższego z 28 maja 1976 r., V PZP 12/75 (OSNCP 1976 nr 9, poz. 187). Sąd Najwyższy wyjaśniając charakter prawny orzeczenia o przywróceniu do pracy na poprzednich warunkach uznał, że doprowadza ono do reaktywowania stosunku pracy, jaki istniał przed zakwestionowanym rozwiązaniem umowy o pracę, a zatem restytuuje stosunek pracy o dotychczasowej treści. Przywrócenie do pracy na poprzednich warunkach oznacza, że pracodawca jest obowiązany zatrudnić pracownika na takim samym stanowisku, jakie zajmował on poprzednio, zapewnić mu możliwość wykonywania takiej samej pracy i za wynagrodzeniem takim, jak przed rozwiązaniem, zgodnym z obowiązującym u tego pracodawcy regulaminem lub taryfikatorem wynagrodzeń. (…) Ustalenie , iż uwzględnienie  żądania pracownika przywrócenia go do pracy  na poprzednich warunkach jest niemożliwe lub niecelowe następuje zgodnie z zasadą kontradyktoryjności   , a sąd pracy nie ma obowiązku prowadzenia w tym zakresie postępowania dowodowego z urzędu ( art.45 § 2 kp w związku z art.232 kpc )  ( Wyrok SN z dnia 24 września 2009 r. w sprawie II PK 69/09, Lex nr 529773). Według tej zasady, ciężar dowodu spoczywa na stronach postepowania cywilnego, które są dysponentami toczącego się postępowania i ponoszą odpowiedzialność za jego wynik ."
+     ],
+     "cytowan": 3,
+     "adres": "/orzeczenia/1007398"
+    },
+    {
+     "nr": "[DanacoLex nr 0000977115]",
+     "sygnatura": "IV P 145/12",
+     "sad": "Sąd Rejonowy w Świdnicy",
+     "organ": "powszechny",
+     "data": "2013-06-10",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "oddalenie"
+     ],
+     "cytowan": 3,
+     "adres": "/orzeczenia/977115"
+    },
+    {
+     "nr": "[DanacoLex nr 0001084015]",
+     "sygnatura": "IV U 208/15",
+     "sad": "Sąd Okręgowy w Siedlcach",
+     "organ": "powszechny",
+     "data": "2015-09-09",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Ubezpieczony nabył prawo do świadczenia przedemerytalnego pomimo, iż okres pobierania zasiłku dla bezrobotnych nie przypada bezpośrednio po rozwiązaniu umowy o pracę."
+     ],
+     "cytowan": 2,
+     "adres": "/orzeczenia/1084015"
+    },
+    {
+     "nr": "[DanacoLex nr 0001024247]",
+     "sygnatura": "VI P 225/13",
+     "sad": "Sąd Rejonowy w Białymstoku",
+     "organ": "powszechny",
+     "data": "2014-05-29",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Wykładnia rozważanego przepisu art. 45 § 2 k.p. oraz analiza orzecznictwa Sądu Najwyższego prowadzi do wniosku  ,  że ustalenie , iż uwzględnienie  żądania pracownika przywrócenia go do pracy  na poprzednich warunkach jest niemożliwe lub niecelowe następuje zgodnie z zasadą kontradyktoryjności  , a sąd pracy nie ma obowiązku prowadzenia w tym zakresie postępowania dowodowego z urzędu ( art.45 § 2 kp w związku z art.232 kpc )  ( Wyrok SN z dnia 24 września 2009 r. w sprawie II PK 69/09, Lex nr 529773). Według tej zasady, ciężar dowodu spoczywa na stronach postępowania cywilnego, które są dysponentami toczącego się postępowania i ponoszą odpowiedzialność za jego wynik Zgodnie z treścią art. 6 k.c. na stronie pozwanej ciążył obowiązek udowodnienia okoliczności na podstawie których wywodziła skutki prawne."
+     ],
+     "cytowan": 2,
+     "adres": "/orzeczenia/1024247"
+    },
+    {
+     "nr": "[DanacoLex nr 0001193468]",
+     "sygnatura": "VII P 81/17",
+     "sad": null,
+     "organ": "powszechny",
+     "data": "2017-08-28",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Na pracodawcy spoczywa ciężar dowodu, że pracownika dotyczą nieujawnione przyczyny odwołania ze stanowiska, gdy pracodawca twierdzi, że do odwołania doszło bez żadnej przyczyny lub wyłącznie z przyczyn dotyczących pracownika."
+     ],
+     "cytowan": 1,
+     "adres": "/orzeczenia/1193468"
+    },
+    {
+     "nr": "[DanacoLex nr 0001191845]",
+     "sygnatura": "IV P 202/16",
+     "sad": "Sąd Rejonowy w Puławach",
+     "organ": "powszechny",
+     "data": "2017-08-08",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "oddala powództwo"
+     ],
+     "cytowan": 1,
+     "adres": "/orzeczenia/1191845"
+    },
+    {
+     "nr": "[DanacoLex nr 0001154047]",
+     "sygnatura": "IV U 114/16",
+     "sad": "Sąd Okręgowy w Siedlcach",
+     "organ": "powszechny",
+     "data": "2016-11-24",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Użyte w art. 2 ust. 1 ustawy z 2004 r. o świadczeniach przedemerytalnych sformułowanie \"rozwiązania stosunku pracy z przyczyn dotyczących  zakładu pracy\", przy uwzględnieniu treści art. 32 kp, przemawia za przyjęciem, iż do rozwiązania stosunku pracy musi dojść albo na skutek jednostronnego oświadczenia woli pracodawcy, albo na skutek porozumienia stron."
+     ],
+     "cytowan": 1,
+     "adres": "/orzeczenia/1154047"
+    },
+    {
+     "nr": "[DanacoLex nr 0001142866]",
+     "sygnatura": "VI P 137/16",
+     "sad": "Sąd Rejonowy w Białymstoku",
+     "organ": "powszechny",
+     "data": "2016-09-14",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Co do zasady nie jest wykluczone postrzeganie, jako zasadnej, decyzji o wypowiedzeniu umowy pracownikowi, do którego pracodawca utracił zaufanie wskutek podjęcia przez współmałżonka  działalności konkurencyjnej. W każdym takim przypadku decydujące znaczenie ma jednakże całokształt okoliczności faktycznych rozpoznawanej sprawy. Konkretne okoliczności mogą bowiem uzasadniać obiektywnie utratę zaufania do pracownika, którego małżonek przeszedł do konkurencji, albo przeciwnie- wskazywać, że utrata zaufania jest wynikiem subiektywnych uprzedzeń i nie uzasadnia wypowiedzenia."
+     ],
+     "cytowan": 1,
+     "adres": "/orzeczenia/1142866"
+    },
+    {
+     "nr": "[DanacoLex nr 0001142024]",
+     "sygnatura": "IV U 238/16",
+     "sad": "Sąd Okręgowy w Siedlcach",
+     "organ": "powszechny",
+     "data": "2016-09-08",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Ubezpieczony wykazał, iż spełnia wszystkie przesłanki do nabycia prawa do świadczenia przedemerytalnego."
+     ],
+     "cytowan": 1,
+     "adres": "/orzeczenia/1142024"
+    },
+    {
+     "nr": "[DanacoLex nr 0001132562]",
+     "sygnatura": "IV U 740/15",
+     "sad": "Sąd Okręgowy w Siedlcach",
+     "organ": "powszechny",
+     "data": "2016-06-16",
+     "stan_tezy": "z-teza",
+     "tezy": [
+      "Użyte w art. 2 ust. 1 pkt. 2 ustawy z 2004 r. o świadczeniach przedemerytalnych sformułowanie \"rozwiązania stosunku pracy z przyczyn dotyczących zakładu pracy\", przy uwzględnieniu treści art. 32 kp, przemawia za przyjęciem, iż do rozwiązania stosunku pracy musi dojść albo na skutek jednostronnego oświadczenia woli pracodawcy, albo na skutek porozumienia stron."
+     ],
+     "cytowan": 1,
+     "adres": "/orzeczenia/1132562"
+    }
+   ],
+   "orzeczen_razem": 1710,
+   "orzeczen_nastepna_strona": "[DanacoLex nr 0001132562]",
+   "linie": [
+    {
+     "nr": "[DanacoLex nr 0173934182]",
+     "rodzaj": "budowana",
+     "tytul": "art. 30 KP — linia wokół I PK 107/10 (SN, 2010-11-24)",
+     "orzeczen": 330,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 329,
+     "wiazan_mocnych": 212,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0000937117]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174204839]",
+     "rodzaj": "budowana",
+     "tytul": "art. 30 KP — linia wokół I PK 164/05 (SN, 2006-04-11)",
+     "orzeczen": 230,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 229,
+     "wiazan_mocnych": 94,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0000918474]"
+    },
+    {
+     "nr": "[DanacoLex nr 0173925899]",
+     "rodzaj": "budowana",
+     "tytul": "art. 30 KP — linia wokół I PKN 641/99 (SN, 2000-05-10)",
+     "orzeczen": 391,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 390,
+     "wiazan_mocnych": 93,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0000909987]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174201504]",
+     "rodzaj": "budowana",
+     "tytul": "art. 30 KP — linia wokół I PKN 571/98 (SN, 1999-02-19)",
+     "orzeczen": 290,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 289,
+     "wiazan_mocnych": 83,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0000908809]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174201720]",
+     "rodzaj": "budowana",
+     "tytul": "art. 30 KP — linia wokół I PKN 304/99 (SN, 1999-10-13)",
+     "orzeczen": 219,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 218,
+     "wiazan_mocnych": 68,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0000909418]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174201932]",
+     "rodzaj": "budowana",
+     "tytul": "art. 30 KP — linia wokół I PKN 670/99 (SN, 2000-05-26)",
+     "orzeczen": 145,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 144,
+     "wiazan_mocnych": 51,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0000910057]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174202314]",
+     "rodzaj": "budowana",
+     "tytul": "art. 30 KP — linia wokół I PKN 370/00 (SN, 2001-04-18)",
+     "orzeczen": 169,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 168,
+     "wiazan_mocnych": 40,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0000911170]"
+    },
+    {
+     "nr": "[DanacoLex nr 0173925586]",
+     "rodzaj": "budowana",
+     "tytul": "art. 30 KP — linia wokół I PKN 47/99 (SN, 1999-05-14)",
+     "orzeczen": 123,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 122,
+     "wiazan_mocnych": 35,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0000909050]"
+    },
+    {
+     "nr": "[DanacoLex nr 0174201809]",
+     "rodzaj": "budowana",
+     "tytul": "art. 30 KP — linia wokół I PKN 481/99 (SN, 2000-01-19)",
+     "orzeczen": 146,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 145,
+     "wiazan_mocnych": 34,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0000909680]"
+    },
+    {
+     "nr": "[DanacoLex nr 0173927681]",
+     "rodzaj": "budowana",
+     "tytul": "art. 30 KP — linia wokół II PK 171/04 (SN, 2005-01-25)",
+     "orzeczen": 89,
+     "pochodzenie": "linia_z_cytowan",
+     "cytowan": 88,
+     "wiazan_mocnych": 27,
+     "ugruntowana": true,
+     "orzeczenie_wiodace": "[DanacoLex nr 0000915605]"
+    }
+   ],
+   "linii_razem": 324,
+   "komentarze": [],
+   "kolejka": {
+    "orzeczen_bez_przepisu_glownego_w_akcie": 1509,
+    "zrodlo_licznika": "wspolne.kolejka_reczna, etap przepis-glowny"
+   },
+   "zrodlo_danych": "postgresql"
+  }
+ ],
+ "czas_ms": {
+  "razem": 1.83,
+  "rozbior": 0.02,
+  "tor_doslowny": 0.27,
+  "rrf": 0.01,
+  "zlozenie": 1.53
+ },
+ "prog_ms": 10.0,
+ "czas_szukania_ms": 0.3,
+ "prog_dotrzymany": true,
+ "prog_zlozenia_ms": 20.0,
+ "prog_zlozenia_dotrzymany": true
+}
