@@ -1,0 +1,61 @@
+{
+ "wczytanych": 321211,
+ "bez_galezi_po": 60571,
+ "orzeczen": 2871304,
+ "pokrycie": 0.9789,
+ "liczniki": {
+  "bez-przypisania:brak sygnatury — kod nieodtwarzalny z me": 516,
+  "bez-przypisania:kod z sygnatury nierozpoznany i organ ni": 58938,
+  "bez-przypisania:sygnatura nieczytelna (czlon-nieczytelny": 11,
+  "bez-przypisania:sygnatura nieczytelna (sygnatura-bez-czl": 79,
+  "bez-przypisania:sygnatura nieczytelna (sygnatura-bez-kod": 1027,
+  "wejscie": 381782,
+  "z-przypisaniem": 321211
+ },
+ "rozklad": [
+  {
+   "galaz": "administracyjne",
+   "ile": 1603670
+  },
+  {
+   "galaz": "cywilne",
+   "ile": 466957
+  },
+  {
+   "galaz": "karne",
+   "ile": 221287
+  },
+  {
+   "galaz": "pracy-ubezpieczen",
+   "ile": 194348
+  },
+  {
+   "galaz": "gospodarcze",
+   "ile": 177795
+  },
+  {
+   "galaz": "finansowe-podatkowe",
+   "ile": 93737
+  },
+  {
+   "galaz": null,
+   "ile": 60571
+  },
+  {
+   "galaz": "miedzynarodowe-europejskie",
+   "ile": 27596
+  },
+  {
+   "galaz": "konstytucyjne",
+   "ile": 12623
+  },
+  {
+   "galaz": "rodzinne",
+   "ile": 11495
+  },
+  {
+   "galaz": "zawodowe-dyscyplinarne",
+   "ile": 1225
+  }
+ ]
+}

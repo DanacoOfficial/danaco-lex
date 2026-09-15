@@ -1,16 +1,72 @@
--- Rozdz. 11 — indeksy GIN nad `tsv`. Budowane na końcu, na tabelach już pełnych
--- i z wypełnioną kolumną: budowa na pustej tabeli i dopisywanie do niej jest
--- wielokrotnie wolniejsze (plan 11, zdanie otwierające rozdział).
+-- Rozdz. 11 — pełny tekst. Indeksy GIN nad wyrażeniem `to_tsvector('polski', …)`,
+-- nie nad kolumną `tsv`.
 --
--- Plan przewiduje 7,6 GB na GIN treści orzeczeń (0,1684 B na znak × 45,3 mld znaków).
--- Rzeczywistą objętość wypisuje buduj_indeksy.py po budowie.
+-- Dlaczego bez kolumny: dołożenie kolumny GENERATED STORED przepisuje całą tabelę
+-- jednym wątkiem (orzeczenia + brzmienia + akty to ponad 6 GB) i podwaja miejsce
+-- na dysku. Wyzwalacz robi to samo, tylko ręcznie. Indeks po wyrażeniu nie rusza
+-- tabeli w ogóle, buduje się równolegle i sam utrzymuje się przy UPDATE.
+-- Warunek: zapytanie musi użyć dokładnie tego samego wyrażenia — usługa zapytań
+-- składa je z jednego miejsca (`uslugi/zapytania/pelny_tekst.py`).
+--
+-- Konfiguracja `polski` — Hunspell bez reguły `PFX b`, stoplista bez operatorów
+-- prawnych (`nie`, `lub`, `albo`, `oraz`, `ani`, `i`, `bez`, `jeżeli`).
 
+\timing on
 SET maintenance_work_mem = '4GB';
 SET max_parallel_maintenance_workers = 8;
+SET statement_timeout = 0;
 
-CREATE INDEX IF NOT EXISTS orzeczenie_tsv ON orzecznictwo.orzeczenie USING gin (tsv);
-CREATE INDEX IF NOT EXISTS brzmienie_tsv  ON akty.brzmienie          USING gin (tsv);
-CREATE INDEX IF NOT EXISTS teza_tsv       ON pismiennictwo.teza      USING gin (tsv);
-CREATE INDEX IF NOT EXISTS autoteza_tsv   ON pismiennictwo.autoteza  USING gin (tsv);
-CREATE INDEX IF NOT EXISTS komentarz_tsv  ON pismiennictwo.komentarz USING gin (tsv);
-CREATE INDEX IF NOT EXISTS linia_tsv      ON pismiennictwo.linia     USING gin (tsv);
+-- 1. Tezy — 887 679 wierszy, najważniejszy zbiór w wyszukiwaniu opisowym.
+CREATE INDEX IF NOT EXISTS teza_tsv
+  ON pismiennictwo.teza USING gin (to_tsvector('polski', teza));
+
+-- 2. Brzmienia przepisów — 673 751 wierszy, 922 MB tekstu.
+CREATE INDEX IF NOT EXISTS brzmienie_tsv
+  ON akty.brzmienie USING gin (to_tsvector('polski', tekst));
+
+-- 3. Autotezy.
+CREATE INDEX IF NOT EXISTS autoteza_tsv
+  ON pismiennictwo.autoteza USING gin (to_tsvector('polski', coalesce(teza,'')));
+
+-- 4. Komentarze — 8 049 jednostek, 73 MB.
+CREATE INDEX IF NOT EXISTS komentarz_tsv
+  ON pismiennictwo.komentarz USING gin (to_tsvector('polski', coalesce(tresc,'')));
+
+-- 5. Linie orzecznicze — tytuł i zagadnienie (treści linia nie ma).
+CREATE INDEX IF NOT EXISTS linia_tsv
+  ON pismiennictwo.linia
+  USING gin (to_tsvector('polski', tytul || ' ' || coalesce(zagadnienie,'')));
+
+-- 6. Pełne teksty aktów — 90 278 aktów, 1 259 MB.
+CREATE INDEX IF NOT EXISTS akt_tekst_tsv
+  ON akty.akt_tekst USING gin (to_tsvector('polski', tekst));
+
+-- 7. Tytuły aktów — krótkie, ale to po nich prawnik trafia w akt.
+CREATE INDEX IF NOT EXISTS akt_tytul_tsv
+  ON akty.akt USING gin (to_tsvector('polski', tytul || ' ' || coalesce(nazwa_potoczna,'')));
+
+-- 8. Tytuły jednostek redakcyjnych.
+CREATE INDEX IF NOT EXISTS jednostka_tytul_tsv
+  ON akty.jednostka USING gin (to_tsvector('polski', coalesce(tytul,'')));
+
+-- 9. Sygnatury orzeczeń — trigram, bo prawnik pisze sygnaturę z literówką.
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+CREATE INDEX IF NOT EXISTS orzeczenie_sygnatura_trgm
+  ON orzecznictwo.orzeczenie USING gin (sygnatura_norm gin_trgm_ops);
+
+-- Treść orzeczeń (`orzecznictwo.orzeczenie.tresc`) jest w bazie pusta: teksty
+-- leżą w plikach źródłowych i nie zostały wczytane. Indeks nad nią powstanie
+-- dopiero po wczytaniu tekstów — patrz dokumentacja/STAN-BUDOWY.md, luka N6.
+
+ANALYZE pismiennictwo.teza;
+ANALYZE akty.brzmienie;
+ANALYZE akty.akt_tekst;
+ANALYZE akty.akt;
+ANALYZE akty.jednostka;
+ANALYZE pismiennictwo.linia;
+ANALYZE orzecznictwo.orzeczenie;
+
+SELECT indexrelid::regclass AS indeks, pg_size_pretty(pg_relation_size(indexrelid)) AS rozmiar
+  FROM pg_index WHERE indexrelid::regclass::text LIKE '%tsv'
+     OR indexrelid::regclass::text LIKE '%trgm'
+ ORDER BY pg_relation_size(indexrelid) DESC;
