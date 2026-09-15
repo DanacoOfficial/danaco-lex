@@ -29,7 +29,11 @@ składa tytuł z adresu przepisu i sygnatury orzeczenia, wokół którego linia 
     art. 15 PPSA — linia wokół II FPS 8/09 (NSA, 2010-02-15)     8 290 cytowań, ugruntowana
 
 Przy okazji z orzeczenia wiodącego wchodzi `dziedzina`, a z jednostki redakcyjnej `zagadnienie`.
-Linii bez tytułu: **0**.
+Linii bez tytułu: **0**. Dla 2 313 linii przy aktach bez skrótu adresem jest oznaczenie jednostki
+(„art. 99 DU/2025/636 — linia wokół …”).
+
+Uwaga na marginesie, poza zakresem tej naprawy: tytuł powtarza oznaczenie jednostki ze źródła,
+a źródło spłaszcza indeks górny — art. 393³ k.p.c. występuje jako „art. 3933 KPC”.
 
 ### 2. Autotezy bez `postac`
 
