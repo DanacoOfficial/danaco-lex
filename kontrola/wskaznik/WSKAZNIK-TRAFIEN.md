@@ -66,3 +66,40 @@ w 60 z 300 zapytań. Na 15 rzetelnych przypadkach wyszukiwarka trafiła 2.
    tytule.
 4. **Adres z indeksem górnym.** „art. 449^9 kc” nie trafia torem dosłownym; „art. 449⁹ kc” i
    „art. 4499 kc” trafiają dopiero wektorem.
+
+## Ile wyników daje zapytanie i skąd szum (15.09, po uwagach Operatora)
+
+**Liczba wyników.** Zapytanie opisowe bierze 20 kandydatów z toru pełnotekstowego i 20 z wektorowego,
+łączy je RRF i zwraca **zawsze 10 przepisów** — bez progu trafności, więc ogon listy wypełnia się
+nawet wtedy, gdy nic więcej nie pasuje. Do tych 10 przepisów złożenie dokłada (25 zapytań zestawu D):
+orzeczeń na pierwszej stronie mediana 7 (do 100), łącznie do stronicowania do 1 475; tez mediana 3
+(do 65); linii mediana 3 (do 30). Cosinus pierwszego wyniku wektorowego: fraza bliska zagadnieniu
+mediana 0,67, opis sytuacji 0,58, tytuł dosłownie 0,80.
+
+**Który tor szumi** (`ABLACJA-TOROW-20260915.json`, wzorzec @5):
+
+| konfiguracja | fraza bliska | opis sytuacji | tytuł dosłownie |
+|---|---:|---:|---:|
+| oba tory → RRF (dziś) | **75 %** | **42 %** | **93 %** |
+| sam wektor | 71 % | 40 % | 81 % |
+| sam pełnotekstowy | 52 % | 12 % | 88 % |
+| pełnotekstowy 5 + wektor 20 | 77 % | 40 % | 93 % |
+| wektor bez przepisów uchylonych | 71 % | 40 % | 81 % |
+
+Połączenie torów nie psuje wyniku — każdy tor osobno trafia rzadziej.
+
+**Długość zapytania** (zestaw D, wzorzec @5):
+
+| słów | zapytań | @1 | @5 | akt @5 |
+|---|---:|---:|---:|---:|
+| 3–4 | 17 | 65 % | 88 % | 94 % |
+| 5–6 | 74 | 55 % | 78 % | 93 % |
+| 7–8 | 48 | 44 % | 75 % | 98 % |
+| 9–11 | 72 | 25 % | 42 % | 75 % |
+| 12–15 | 87 | 22 % | 41 % | 78 % |
+
+**Mechaniczne cięcie zapytania do słów kluczowych** (`SLOWA-KLUCZOWE-20260915.json`): wybór 2–3 najrzadszych
+słów bez sprowadzania do formy podstawowej obniżył frazę bliską zagadnieniu z 75 % do 56 % (3 słowa)
+i 36 % (2 słowa) @5. Wybrane słowa gubią sens („sprzedać pistolet żadnego”, „drzwiami interwenient dwie”).
+Test dotyczy strony zapytania; etykiet wektorów jako słów kluczowych nie badano — wymaga przeliczenia
+90 043 wektorów.

@@ -1,0 +1,108 @@
+{
+ "bliskie": {
+  "zdanie · wektor": {
+   "@1": 0.497,
+   "@5": 0.705,
+   "@10": 0.738
+  },
+  "zdanie · wektor+pełnotekstowy": {
+   "@1": 0.503,
+   "@5": 0.752,
+   "@10": 0.799
+  },
+  "3 słowa kluczowe · wektor": {
+   "@1": 0.262,
+   "@5": 0.503,
+   "@10": 0.564
+  },
+  "3 słowa kluczowe · wektor+pełnotekstowy": {
+   "@1": 0.275,
+   "@5": 0.564,
+   "@10": 0.685
+  },
+  "2 słowa kluczowe · wektor": {
+   "@1": 0.141,
+   "@5": 0.228,
+   "@10": 0.356
+  },
+  "2 słowa kluczowe · wektor+pełnotekstowy": {
+   "@1": 0.201,
+   "@5": 0.356,
+   "@10": 0.423
+  }
+ },
+ "opisowe": {
+  "zdanie · wektor": {
+   "@1": 0.268,
+   "@5": 0.403,
+   "@10": 0.45
+  },
+  "zdanie · wektor+pełnotekstowy": {
+   "@1": 0.235,
+   "@5": 0.423,
+   "@10": 0.483
+  },
+  "3 słowa kluczowe · wektor": {
+   "@1": 0.04,
+   "@5": 0.107,
+   "@10": 0.148
+  },
+  "3 słowa kluczowe · wektor+pełnotekstowy": {
+   "@1": 0.047,
+   "@5": 0.121,
+   "@10": 0.195
+  },
+  "2 słowa kluczowe · wektor": {
+   "@1": 0.013,
+   "@5": 0.04,
+   "@10": 0.06
+  },
+  "2 słowa kluczowe · wektor+pełnotekstowy": {
+   "@1": 0.013,
+   "@5": 0.054,
+   "@10": 0.074
+  }
+ },
+ "przyklady": [
+  {
+   "zdanie": "spółdzielnia spłaciła długi i zniknęła z rejestru, a proces przeciwko niej wciąż trwa",
+   "3 słowa kluczowe": "długi proces trwa",
+   "2 słowa kluczowe": "długi proces"
+  },
+  {
+   "zdanie": "uczelnia za granicą nie przyjmie obcokrajowca, bo szkoła służy tylko do legalizacji pobytu",
+   "3 słowa kluczowe": "przyjmie obcokrajowca szkoła",
+   "2 słowa kluczowe": "przyjmie obcokrajowca"
+  },
+  {
+   "zdanie": "sprawa podatkowa toczy się za zamkniętymi drzwiami, czy interwenient może wprowadzić dwie osoby na salę",
+   "3 słowa kluczowe": "drzwiami interwenient dwie",
+   "2 słowa kluczowe": "drzwiami interwenient"
+  },
+  {
+   "zdanie": "kto kieruje parkiem narodowym i może działać w jego imieniu wobec innych",
+   "3 słowa kluczowe": "kieruje parkiem działać",
+   "2 słowa kluczowe": "parkiem działać"
+  },
+  {
+   "zdanie": "czy projektowanie i utrzymanie jazu lub wału to działalność w gospodarce wodnej",
+   "3 słowa kluczowe": "projektowanie utrzymanie wału",
+   "2 słowa kluczowe": "projektowanie wału"
+  },
+  {
+   "zdanie": "pracownik uczelni oskarżony o plagiat, czy komisja musi pytać akademię nauk o zdanie",
+   "3 słowa kluczowe": "oskarżony plagiat akademię",
+   "2 słowa kluczowe": "plagiat akademię"
+  },
+  {
+   "zdanie": "czy wolno kupić, trzymać w domu lub sprzedać pistolet bez żadnego zezwolenia",
+   "3 słowa kluczowe": "sprzedać pistolet żadnego",
+   "2 słowa kluczowe": "sprzedać pistolet"
+  },
+  {
+   "zdanie": "które dodatkowe wypłaty od pracodawcy wlicza się do wyliczenia renty, akt wykonawczy rządu",
+   "3 słowa kluczowe": "dodatkowe wlicza wyliczenia",
+   "2 słowa kluczowe": "wlicza wyliczenia"
+  }
+ ]
+}
