@@ -400,10 +400,42 @@ def liczby_w_bazie(baza: Baza, raport: Raport, limit_s: int) -> dict:
                  blad_km or "", "pismiennictwo.komentarz")
 
     cyt, blad_c = zmierz("orzecznictwo.cytowanie", "orzecznictwo.cytowanie")
-    raport.rowne("A", "`orzecznictwo.cytowanie` wobec metryki grafu",
-                 OCZEKIWANE["cytowania"], cyt, blad_c or "", "orzecznictwo.cytowanie")
+    powiazania = wczytaj_json(METRYKA_POWIAZANIA) or {}
+    odrzucone_krawedzie = (powiazania.get("cytowanie") or {}).get(
+        "odrzuconych_bo_brak_orzeczenia")
+    if cyt is None:
+        raport.dopisz("A", "`orzecznictwo.cytowanie` + krawędzie bez orzeczenia = wsad grafu",
+                      OCZEKIWANE["cytowania"], "—", W_TOKU, blad_c or "")
+    elif odrzucone_krawedzie is None:
+        raport.rowne("A", "`orzecznictwo.cytowanie` wobec metryki grafu",
+                     OCZEKIWANE["cytowania"], cyt,
+                     f"brak {METRYKA_POWIAZANIA.name} — nie ma z czym zestawić odrzuceń",
+                     "orzecznictwo.cytowanie")
+    else:
+        raport.rowne(
+            "A", "`orzecznictwo.cytowanie` + krawędzie bez orzeczenia = wsad grafu",
+            OCZEKIWANE["cytowania"], cyt + odrzucone_krawedzie,
+            f"w tablicy {cyt}; {odrzucone_krawedzie} krawędzi odrzucił więz obcy — "
+            "cel cytowania jest spoza wykazu v4 (`dzienniki/rozdz8-powiazania.json`)",
+            "orzecznictwo.cytowanie")
+        raport.dopisz(
+            "A", "`orzecznictwo.cytowanie` — krawędzi w tablicy", OCZEKIWANE["cytowania"],
+            cyt, OPISANY,
+            f"{odrzucone_krawedzie} krawędzi z wsadu nie ma celu w `orzecznictwo.orzeczenie`; "
+            "ładowacz ich nie wpuścił, liczba jest w metryce etapu 8")
 
-    zmierz("orzecznictwo.powolanie", "orzecznictwo.powolanie")
+    pow_w_tabeli, blad_p = zmierz("orzecznictwo.powolanie", "orzecznictwo.powolanie")
+    wzorzec_pow = (powiazania.get("powolanie") or {})
+    if pow_w_tabeli is not None and wzorzec_pow.get("wierszy_w_tabeli"):
+        raport.rowne("A", "`orzecznictwo.powolanie` wobec metryki ładowacza etapu 8",
+                     wzorzec_pow["wierszy_w_tabeli"], pow_w_tabeli,
+                     f"z {wzorzec_pow.get('rozwiazanych_do_jednostki')} rozwiązanych "
+                     f"powołań odpadło {wzorzec_pow.get('odrzucone_orzeczenie_nr_spoza_wykazu_v4')} "
+                     "(orzeczenie spoza wykazu v4) i "
+                     f"{wzorzec_pow.get('odrzucone_artykul_id_bez_jednostki_w_bazie')} "
+                     "(jednostki nie ma w bazie); reszta to zwinięcie powtórzeń pary "
+                     "`(orzeczenie, jednostka)` do kolumny `powolan`",
+                     "orzecznictwo.powolanie")
     zmierz("pismiennictwo.autoteza", "pismiennictwo.autoteza")
     zmierz("pismiennictwo.linia_orzeczenie", "pismiennictwo.linia_orzeczenie")
     zmierz("akty.akt_tekst", "akty.akt_tekst")
@@ -792,14 +824,22 @@ def sprawdz_graf(baza: Baza, raport: Raport, limit_s: int) -> dict:
           AND column_name = 'przeslanka'""")
     wynik["kolumna_przeslanka"] = bool(kolumna) if blad_k is None else None
 
-    metryka = wczytaj_json(METRYKA_GRAF)
-    z_metryki = None
-    if metryka and isinstance(wynik["wg_zrodla"], dict) and "blad" not in wynik["wg_zrodla"]:
-        for zrodlo, oczekiwane in (metryka.get("wg_zrodla") or {}).items():
+    # Rozkład źródeł krawędzi zestawiamy z metryką ładowacza (po odrzuceniach
+    # na więzie obcym), nie z metryką pliku sprzed wczytania.
+    powiazania = (wczytaj_json(METRYKA_POWIAZANIA) or {}).get("cytowanie") or {}
+    wzorzec = {"surowe": powiazania.get("surowe"),
+               "graf-v3": powiazania.get("graf_v3_silna_przeslanka")}
+    if isinstance(wynik["wg_zrodla"], dict) and "blad" not in wynik["wg_zrodla"]:
+        for zrodlo, oczekiwane in wzorzec.items():
+            if oczekiwane is None:
+                continue
             raport.rowne("C", f"graf — krawędzi ze źródła `{zrodlo}`", oczekiwane,
                          wynik["wg_zrodla"].get(zrodlo, 0),
-                         "metryka etapu 9.1 vs tablica",
+                         "wobec metryki ładowacza etapu 8 (`dzienniki/rozdz8-powiazania.json`)",
                          "orzecznictwo.cytowanie")
+
+    metryka = wczytaj_json(METRYKA_GRAF)
+    z_metryki = None
     if metryka:
         wg = (metryka.get("tor_v3") or {}).get("wg_przeslanki_wiodacej") or {}
         uzyteczne = (metryka.get("tor_v3") or {}).get("przeslanki_uzyteczne") or []
@@ -980,7 +1020,7 @@ KTO_DOMYKA = [
      "rozdz. 9.1 — agent grafu: policzyć, ile krawędzi odpadło na więzie obcym "
      "(cel spoza wykazu v4) i zapisać liczbę w metryce"),
     ("graf — krawędzi ze źródła",
-     "rozdz. 9.1 — agent grafu"),
+     "rozdz. 9.1 — agent grafu: tablica rozjechała się z własną metryką ładowacza"),
     ("graf — przesłanka krawędzi",
      "rozdz. 9.1 — dołożyć kolumnę `przeslanka` do `orzecznictwo.cytowanie`, "
      "inaczej reguły 80 640 krawędzi nie da się wymusić w bazie ani sprawdzić"),

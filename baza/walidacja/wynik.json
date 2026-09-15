@@ -1,7 +1,7 @@
 {
  "etap": "walidacja-budowy",
  "skrypt": "kontrola/walidacja_budowy.py",
- "start": "2026-09-15T03:42:06.429164+00:00",
+ "start": "2026-09-15T03:43:33.523283+00:00",
  "dsn": "host=127.0.0.1 port=5432 dbname=lex user=lex_budowa",
  "rozdzial_planu": 15,
  "pliki_kanoniczne": {
@@ -44,7 +44,7 @@
     "manifest": 8049
    }
   ],
-  "sekund": 3.3,
+  "sekund": 2.9,
   "kod_wyjscia": 0,
   "wyjscie": "Tryb --policz: liczę wiersze kanonicznych plików, nic nie zapisuję.\n  [1] Akty prawne (z tekstem): policzono 155039, manifest 155039 — zgodne (zrodla/01-akty-prawne/wykaz/akty-wykaz.jsonl)\n  [2] Przepisy (jednostki + oś czasu): policzono 982284, manifest 982284 — zgodne (zrodla/02-przepisy/artykuly/artykuly.000{1..5}.jsonl.zst)\n  [3] Orzeczenia (wykaz v4): policzono 2871304, manifest 2871304 — zgodne (zrodla/03-orzecznictwo/wykaz/orzeczenia-wykaz-v4.jsonl)\n  [4] Tezy: policzono 1107478, manifest 1107478 — zgodne (zrodla/04-tezy/tezy-zebrane.jsonl)\n  [5] Linie orzecznicze: policzono 1115, manifest 1115 — zgodne (zrodla/05-linie-orzecznicze/jednostki/linie.0001.jsonl.zst)\n  [6] Komentarze: policzono 8049, manifest 8049 — zgodne (zrodla/06-komentarze/jednostki/komentarze.0001.jsonl.zst + zrodla/06-komentarze/jednostki/komentarze-zakup-2026.jsonl.zst)\n",
   "zgodnych": 6
@@ -407,11 +407,27 @@
   },
   {
    "grupa": "A",
-   "kontrola": "`orzecznictwo.cytowanie` wobec metryki grafu",
+   "kontrola": "`orzecznictwo.cytowanie` + krawędzie bez orzeczenia = wsad grafu",
+   "oczekiwane": 4365942,
+   "zmierzone": 4365942,
+   "werdykt": "zielony",
+   "uwaga": "w tablicy 4266733; 99209 krawędzi odrzucił więz obcy — cel cytowania jest spoza wykazu v4 (`dzienniki/rozdz8-powiazania.json`)"
+  },
+  {
+   "grupa": "A",
+   "kontrola": "`orzecznictwo.cytowanie` — krawędzi w tablicy",
    "oczekiwane": 4365942,
    "zmierzone": 4266733,
-   "werdykt": "czerwony",
-   "uwaga": ""
+   "werdykt": "opisany",
+   "uwaga": "99209 krawędzi z wsadu nie ma celu w `orzecznictwo.orzeczenie`; ładowacz ich nie wpuścił, liczba jest w metryce etapu 8"
+  },
+  {
+   "grupa": "A",
+   "kontrola": "`orzecznictwo.powolanie` wobec metryki ładowacza etapu 8",
+   "oczekiwane": 12661002,
+   "zmierzone": 12661002,
+   "werdykt": "zielony",
+   "uwaga": "z 15156326 rozwiązanych powołań odpadło 741813 (orzeczenie spoza wykazu v4) i 3545 (jednostki nie ma w bazie); reszta to zwinięcie powtórzeń pary `(orzeczenie, jednostka)` do kolumny `powolan`"
   },
   {
    "grupa": "B",
@@ -640,18 +656,18 @@
   {
    "grupa": "C",
    "kontrola": "graf — krawędzi ze źródła `surowe`",
-   "oczekiwane": 4295107,
+   "oczekiwane": 4203185,
    "zmierzone": 4203185,
-   "werdykt": "czerwony",
-   "uwaga": "metryka etapu 9.1 vs tablica"
+   "werdykt": "zielony",
+   "uwaga": "wobec metryki ładowacza etapu 8 (`dzienniki/rozdz8-powiazania.json`)"
   },
   {
    "grupa": "C",
    "kontrola": "graf — krawędzi ze źródła `graf-v3`",
-   "oczekiwane": 70835,
+   "oczekiwane": 63548,
    "zmierzone": 63548,
-   "werdykt": "czerwony",
-   "uwaga": "metryka etapu 9.1 vs tablica"
+   "werdykt": "zielony",
+   "uwaga": "wobec metryki ładowacza etapu 8 (`dzienniki/rozdz8-powiazania.json`)"
   },
   {
    "grupa": "C",
@@ -887,17 +903,17 @@
   }
  ],
  "podsumowanie": {
-  "zielony": 55,
-  "opisany": 2,
-  "czerwony": 8,
+  "zielony": 59,
+  "opisany": 3,
+  "czerwony": 5,
   "pomiar": 9
  },
- "koniec": "2026-09-15T03:42:30.915243+00:00",
- "sekund": 24.5,
+ "koniec": "2026-09-15T03:43:56.800847+00:00",
+ "sekund": 23.3,
  "wynik": "blad",
- "status_slownie": "8 kontroli czerwonych — publikacja wstrzymana",
+ "status_slownie": "5 kontroli czerwonych — publikacja wstrzymana",
  "warunek_publikacji": {
   "spelniony": false,
-  "opis": "NIESPEŁNIONY — 8 kontroli czerwonych"
+  "opis": "NIESPEŁNIONY — 5 kontroli czerwonych"
  }
 }

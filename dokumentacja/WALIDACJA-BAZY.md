@@ -15,8 +15,8 @@ mark: dokument wynikowy — liczby zmierzone, nie przepisane
 | **Rodzaj** | Raport walidacji bazy (rozdz. 15 planu budowy) |
 | **Opis** | Cztery grupy kontroli: liczby wobec manifestu, integralność, reguły wiążące, braki policzone jawnie. |
 | **Producent** | Danaco Holding Group Sp. z o.o. |
-| **Status** | 8 kontroli czerwonych — publikacja wstrzymana |
-| **Data** | 2026-09-15 03:42 |
+| **Status** | 5 kontroli czerwonych — publikacja wstrzymana |
+| **Data** | 2026-09-15 03:43 |
 | **Wytworzył** | `kontrola/walidacja_budowy.py` |
 
 > **Ładowanie bazy trwa równolegle.** Kontrola, której nie dało się zmierzyć (brak tablicy, zamek, przekroczony czas), ma werdykt *w toku* — nie *czerwony*. Walidator niczego nie poprawia.
@@ -25,13 +25,13 @@ mark: dokument wynikowy — liczby zmierzone, nie przepisane
 
 | Werdykt | Kontroli |
 |---|---:|
-| **zielony** | 55 |
-| **CZERWONY** | 8 |
-| *opisany* | 2 |
+| **zielony** | 59 |
+| **CZERWONY** | 5 |
+| *opisany* | 3 |
 | pomiar | 9 |
-| **razem** | **74** |
+| **razem** | **76** |
 
-**Warunek publikacji z planu 15:** NIESPEŁNIONY — 8 kontroli czerwonych
+**Warunek publikacji z planu 15:** NIESPEŁNIONY — 5 kontroli czerwonych
 
 ## 2. A. Liczby wobec manifestu
 
@@ -51,7 +51,9 @@ mark: dokument wynikowy — liczby zmierzone, nie przepisane
 | `pismiennictwo.teza` + kolejka ręczna = 1 107 478 | 1 107 478 | 887 679 | **CZERWONY** | w tablicy 887679, w kolejce ręcznej 0; dziennik etapu (`dzienniki/tezy-wczytanie.json`) zna 219799 odłożonych (21 559 teza bez orzeczenia + 198 240 pozycji interpretacyjnych spoza wykazu), ale ładowacz nie zapisał ich do `wspolne.kolejka_reczna` |
 | `pismiennictwo.linia` rodzaj `zrodlowa` | 1 115 | 1 115 | **zielony** |  |
 | `pismiennictwo.komentarz` | 8 049 | 8 049 | **zielony** |  |
-| `orzecznictwo.cytowanie` wobec metryki grafu | 4 365 942 | 4 266 733 | **CZERWONY** |  |
+| `orzecznictwo.cytowanie` + krawędzie bez orzeczenia = wsad grafu | 4 365 942 | 4 365 942 | **zielony** | w tablicy 4266733; 99209 krawędzi odrzucił więz obcy — cel cytowania jest spoza wykazu v4 (`dzienniki/rozdz8-powiazania.json`) |
+| `orzecznictwo.cytowanie` — krawędzi w tablicy | 4 365 942 | 4 266 733 | *opisany* | 99209 krawędzi z wsadu nie ma celu w `orzecznictwo.orzeczenie`; ładowacz ich nie wpuścił, liczba jest w metryce etapu 8 |
+| `orzecznictwo.powolanie` wobec metryki ładowacza etapu 8 | 12 661 002 | 12 661 002 | **zielony** | z 15156326 rozwiązanych powołań odpadło 741813 (orzeczenie spoza wykazu v4) i 3545 (jednostki nie ma w bazie); reszta to zwinięcie powtórzeń pary `(orzeczenie, jednostka)` do kolumny `powolan` |
 
 ## 3. B. Integralność
 
@@ -90,8 +92,8 @@ mark: dokument wynikowy — liczby zmierzone, nie przepisane
 | biegi ładujące klauzule w `wspolne.dziennik_biegow` | 0 | 0 | **zielony** |  |
 | fragmenty uzasadnienia w `pismiennictwo.teza` | 747 362 | 747 362 | **zielony** | liczone osobno, nie podnoszą stanu tezy (decyzja 43) |
 | orzeczenia w stanie `z-teza` bez tezy postaci `teza` | 0 | 0 | **zielony** | decyzja 43: sam fragment uzasadnienia nie daje stanu `z-teza` |
-| graf — krawędzi ze źródła `surowe` | 4 295 107 | 4 203 185 | **CZERWONY** | metryka etapu 9.1 vs tablica |
-| graf — krawędzi ze źródła `graf-v3` | 70 835 | 63 548 | **CZERWONY** | metryka etapu 9.1 vs tablica |
+| graf — krawędzi ze źródła `surowe` | 4 203 185 | 4 203 185 | **zielony** | wobec metryki ładowacza etapu 8 (`dzienniki/rozdz8-powiazania.json`) |
+| graf — krawędzi ze źródła `graf-v3` | 63 548 | 63 548 | **zielony** | wobec metryki ładowacza etapu 8 (`dzienniki/rozdz8-powiazania.json`) |
 | graf — krawędzi o mocnej przesłance wg metryki etapu 9.1 | 80 640 | 80 640 | **zielony** | `data-pelna` + `rodzaj` + `jedyny-wyrok-lub-uchwala` |
 | graf — przesłanka krawędzi zapisana w bazie | kolumna `przeslanka` w `orzecznictwo.cytowanie` | brak kolumny | **CZERWONY** | reguły „do miar wpływu tylko 80 640 krawędzi" nie da się sprawdzić ani wymusić na bazie: tablica niesie `zrodlo` i `pewnosc`, nie przesłankę. Miara wpływu z `bazy/robocze/graf-wplyw.tsv` policzona na pełnym grafie (552351 orzeczeń cytowanych) |
 | gałęzie prawa niezatwierdzone (warunek publikacji z planu 15) | 0 | 10 | **CZERWONY** | publikacja odmawia zmiany nazw schematów, dopóki flaga `zatwierdzony` nie jest prawdziwa dla wszystkich gałęzi |
@@ -132,10 +134,7 @@ mark: dokument wynikowy — liczby zmierzone, nie przepisane
 | Kontrola | Oczekiwane | Zmierzone | Kto domyka |
 |---|---:|---:|---|
 | `pismiennictwo.teza` + kolejka ręczna = 1 107 478 | 1 107 478 | 887 679 | rozdz. 7 — `baza/ladowanie/tezy_wczytanie.py` ma zapisywać odkład do `wspolne.kolejka_reczna`, a nie tylko do metryki pliku |
-| `orzecznictwo.cytowanie` wobec metryki grafu | 4 365 942 | 4 266 733 | rozdz. 9.1 — agent grafu: policzyć, ile krawędzi odpadło na więzie obcym (cel spoza wykazu v4) i zapisać liczbę w metryce |
 | autotezy wstrzymane z nadanym numerem DanacoLex | 0 | 446 | rozdz. 10 — rejestr DanacoLex pomija autotezy z `powod_wstrzymania = 'blad-galezi-bez-zakotwiczenia'` (decyzja 35) |
-| graf — krawędzi ze źródła `surowe` | 4 295 107 | 4 203 185 | rozdz. 9.1 — agent grafu |
-| graf — krawędzi ze źródła `graf-v3` | 70 835 | 63 548 | rozdz. 9.1 — agent grafu |
 | graf — przesłanka krawędzi zapisana w bazie | kolumna `przeslanka` w `orzecznictwo.cytowanie` | brak kolumny | rozdz. 9.1 — dołożyć kolumnę `przeslanka` do `orzecznictwo.cytowanie`, inaczej reguły 80 640 krawędzi nie da się wymusić w bazie ani sprawdzić |
 | gałęzie prawa niezatwierdzone (warunek publikacji z planu 15) | 0 | 10 | Operator — zatwierdzenie słownika gałęzi v3; do tego czasu plan 15 zakazuje zmiany nazw schematów |
 | numer DanacoLex — rodzaj `autoteza` | 46 521 | 46 967 | rozdz. 10 — ta sama przyczyna co wyżej: 446 numerów nadanych wbrew decyzji 35 |

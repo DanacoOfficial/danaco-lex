@@ -48,7 +48,7 @@ odczytu**, a nie przełączenie:
 | Usługa zapytań (rozdz. 13) | `uslugi/zapytania`, `127.0.0.1:8713` | **stoi, odpowiada z PostgreSQL** |
 | Repozytorium przeglądalne (rozdz. 14) | punkt `/repozytorium/{drzewo}/{ścieżka}` tej samej usługi | **stoi, oba drzewa** |
 | Punkt wejścia dla agenta | dziewięć punktów HTTP, JSON w obie strony | **stoi, osiem z dziewięciu sprawdzonych** |
-| Walidacja przed publikacją (rozdz. 15) | `kontrola/walidacja_budowy.py` → [WALIDACJA-BAZY.md](WALIDACJA-BAZY.md) | **niespełniona — 6 kontroli czerwonych** |
+| Walidacja przed publikacją (rozdz. 15) | `kontrola/walidacja_budowy.py` → [WALIDACJA-BAZY.md](WALIDACJA-BAZY.md) | **niespełniona — 5 kontroli czerwonych** |
 | Kopia `pg_basebackup` i migawka Qdrant | `/danaco/bazy-danych/kopie/`, `/danaco/bazy-danych/qdrant-migawki/` | **nie wykonana** |
 
 Wniosek jednym zdaniem: **warstwa odczytu jest uruchomiona i odpowiada, ale
@@ -111,8 +111,8 @@ psql -h 127.0.0.1 -U lex_budowa -d lex -c 'SELECT * FROM wspolne.stan_budowy;'
 ./uslugi/uruchom.sh zapytanie "art. 415 kc" 1
 ```
 
-Odpowiedź (skrócona; pełna to 63 KB, bo niesie dwadzieścia orzeczeń z tezami
-w pełnym brzmieniu i wszystkie komentarze do jednostki):
+Odpowiedź (skrócona; pełna waży ponad 60 KB, bo niesie dwadzieścia orzeczeń z tezami
+w pełnym brzmieniu, wszystkie linie jednostki i wszystkie komentarze):
 
 ```json
 {
@@ -137,7 +137,9 @@ w pełnym brzmieniu i wszystkie komentarze do jednostki):
                    "sad": "Sąd Najwyższy", "organ": "SN", "data": "2003-11-21",
                    "stan_tezy": "z-teza", "cytowan": 32, "tezy": ["…"]}],
    "orzeczen_razem": 2057,
-   "linie": [],
+   "linie": [{"nr": "[DanacoLex nr 0173931634]", "rodzaj": "budowana", "orzeczen": 94,
+              "pochodzenie": "linia_z_cytowan", "cytowan": 93, "wiazan_mocnych": 28,
+              "ugruntowana": true, "orzeczenie_wiodace": "[DanacoLex nr 0000927553]"}],
    "komentarze": [{"…": "dwa komentarze w pełnej treści"}],
    "kolejka": {"orzeczen_bez_przepisu_glownego_w_akcie": 868296}
  }]
@@ -148,7 +150,7 @@ Trzy rodzaje zapytań sprawdzone tego samego dnia:
 
 | Zapytanie | Rozbiór | Tor | Czas | Wynik |
 |---|---|---|---:|---|
-| `art. 415 kc` | przepis, adresowane | dosłowny | **91 ms** | art. 415 KC na pozycji 1, 2 057 orzeczeń z tym przepisem głównym |
+| `art. 415 kc` | przepis, adresowane | dosłowny | **91 ms** | art. 415 KC na pozycji 1; 2 057 orzeczeń z tym przepisem głównym, 461 linii (pierwsza ugruntowana, 28 mocnych wiązań), 2 komentarze |
 | `III CZP 34/20` | sygnatura, adresowane | dosłowny | **1,3 ms** | orzeczenie SN z 2021-07-06 |
 | `odpowiedzialność za szkodę wyrządzoną z winy` | opisowe | wektorowy | **308 ms** | art. 711 k.c. na pozycji 1 |
 
@@ -193,7 +195,7 @@ wyłącznie z bazy.
 | `GET /akty/{eli}/{jednostka}` | **działa** | np. `/akty/DU/1964/93/art-415` |
 | `GET /akty/{eli}/{jednostka}/brzmienia` | niesprawdzone | |
 | `GET /orzeczenia/{nr}` | **działa** | treść, tezy, przepis główny, liczba cytowań |
-| `GET /orzeczenia/{nr}/linia` | **działa** | zwraca pustą listę, dopóki linie z decyzji 44–45 nie wejdą do bazy |
+| `GET /orzeczenia/{nr}/linia` | **działa** | linie z decyzji 44–45 są już w bazie: 553 466, z tego 40 096 ugruntowanych |
 | `GET /repozytorium/{drzewo}/{ścieżka}` | **działa** | rozdz. 14 |
 | `GET /stan` | **działa** | liczby z ostatniego biegu każdego etapu |
 
@@ -213,18 +215,19 @@ Walidację prowadzi `kontrola/walidacja_budowy.py`; jej wynik to
 python-lex kontrola/walidacja_budowy.py
 ```
 
-Bieg z 15.09.2026 03:39: **55 kontroli zielonych, 2 opisane, 6 czerwonych,
+Bieg z 15.09.2026 03:43: **76 kontroli — 59 zielonych, 5 czerwonych, 3 opisane,
 9 pomiarów** → `warunek_publikacji.spelniony = false`. Czerwone:
 
 1. **Gałęzie prawa niezatwierdzone** — 0 z 10 ma `zatwierdzony = true`.
    To warunek wprost z planu 15 i jedyny, którego nie zdejmie żaden bieg:
    wymaga rozstrzygnięcia Operatora.
-2. `pismiennictwo.teza` — 887 679 z 1 107 478 (ładowanie tez trwało w chwili pomiaru).
+2. `pismiennictwo.teza` — 887 679 z 1 107 478; brakujących **219 799 odłożonych tez
+   nie ma w `wspolne.kolejka_reczna`**, są tylko w `dzienniki/tezy-wczytanie.json`.
 3. `orzecznictwo.cytowanie` — 4 266 733 wobec 4 365 942 z metryki grafu.
-4. Autotezy wstrzymane (decyzja 35) mają nadany numer DanacoLex — nadmiar 1 212.
-5. Przesłanka krawędzi grafu nie jest zapisana w tablicy, więc reguły
-   „do miar wpływu tylko 80 640 krawędzi” nie da się na bazie wymusić.
-6. Numer DanacoLex rodzaju `autoteza` — nadmiar 1 212 wpisów.
+4. **446 autotez wstrzymanych decyzją 35 dostało numer DanacoLex** — `autoteza.nr`
+   wypełnione u wszystkich 46 967, a ma być u 46 521.
+5. `orzecznictwo.cytowanie` nie ma kolumny `przeslanka`, więc reguły „do miar wpływu
+   tylko 80 640 krawędzi” nie da się na bazie ani wymusić, ani sprawdzić.
 
 Do tego jedna wada zmierzona przy sprawdzaniu punktów usługi, nieobjęta
 walidatorem:

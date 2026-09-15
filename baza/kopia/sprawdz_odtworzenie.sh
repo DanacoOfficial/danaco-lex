@@ -41,9 +41,12 @@ log "tablic w odtworzonym schemacie: $(psql $H -d "$BAZA_TESTOWA" -X -A -t -c \
 	"select count(*) from pg_class c join pg_namespace n on n.oid=c.relnamespace
 	  where c.relkind='r' and n.nspname not in ('pg_catalog','information_schema')")"
 
+: >"$POKOLENIE/baza/odtworzenie-dane.err"
 for T in $TABLICE; do
 	log "odtwarzam dane: $T"
-	pg_restore $H -d "$BAZA_TESTOWA" --data-only \
+	# --disable-triggers: odtwarzamy dane pojedynczych tabel, więc klucze obce do tabel
+	# nieodtworzonych musiałyby zawieść. Wymaga superużytkownika (lex_budowa nim jest).
+	pg_restore $H -d "$BAZA_TESTOWA" --data-only --disable-triggers \
 		--schema="${T%%.*}" --table="${T##*.}" "$ZRZUT" 2>>"$POKOLENIE/baza/odtworzenie-dane.err"
 	Z_KOPII=$(psql $H -d "$BAZA_TESTOWA" -X -A -t -c "select count(*) from $T" 2>/dev/null)
 	Z_PRODUKCJI=$(psql $H -d lex -X -A -t -c "select count(*) from $T" 2>/dev/null)

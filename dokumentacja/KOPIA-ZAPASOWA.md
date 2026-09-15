@@ -12,7 +12,9 @@
 | Metryka maszynowa | `/danaco/kopie/danaco-lex/20260915T0330Z/KOPIA.json` |
 | Sumy kontrolne | `/danaco/kopie/danaco-lex/20260915T0330Z/SUMY.sha256` |
 | Sprawdzenie archiwów | `/danaco/kopie/danaco-lex/20260915T0330Z/SPRAWDZENIE-ARCHIWOW.txt` |
-| Usterki biegu | `/danaco/kopie/danaco-lex/20260915T0330Z/BLEDY.txt` (brak pliku = bieg czysty) |
+| Sprawdzenie odtworzenia | `/danaco/kopie/danaco-lex/20260915T0330Z/baza/SPRAWDZENIE-ODTWORZENIA.txt` (skrypt `baza/kopia/sprawdz_odtworzenie.sh`) |
+| Usterki biegu | `/danaco/kopie/danaco-lex/20260915T0330Z/BLEDY.txt` — **pliku nie ma, bieg przeszedł bez usterek** |
+| Objętość | **20,37 GiB w 61 plikach** |
 
 > **Zrzut bazy jest migawką w trakcie budowy.** W chwili sporządzania kopii trwało
 > ładowanie rozdz. 8–9 (powołania, przepis główny, graf, linie). Zrzut jest
@@ -34,6 +36,30 @@
 
 Rozmiary i sumy kontrolne każdego pliku: `KOPIA.json` i `SUMY.sha256` w korzeniu pokolenia.
 
+### Rozmiary pokolenia `20260915T0330Z`
+
+Razem **20,37 GiB w 61 plikach** (stan `KOPIA.json` z 03:47:52Z, rewizja gita `71a806c2`).
+
+| Składnik | Rozmiar | Uwaga |
+|---|---:|---|
+| `zrodla-nieodtwarzalne/01-ze-starej-bazy.tar.zst` | 9 800 MiB | 142 102 pozycje |
+| `zrodla-nieodtwarzalne/02-archiwa-danaco.tar.zst` | 2 897 MiB | 1 537 pozycji |
+| `zrodla-nieodtwarzalne/06-poza-baza-i-wyciag.tar.zst` | 1 666 MiB | 73 643 pozycje |
+| `kod-i-dokumentacja.tar.zst` | 1 071 MiB | 29 258 pozycji, z historią gita |
+| `zrodla-nieodtwarzalne/05-naprawy-i-wykazy.tar.zst` | 874 MiB | 107 452 pozycje |
+| `zrodla-nieodtwarzalne/07-produkty-posrednie-budowy.tar.zst` | 827 MiB | 91 135 pozycji |
+| `qdrant/lex_akty-…snapshot` | 723 MiB | 155 039 punktów |
+| `zrodla-nieodtwarzalne/09-dopelnienie.tar.zst` | 702 MiB | 4 045 plików dryfu |
+| `zrodla-nieodtwarzalne/08-uzupelnienie.tar.zst` | 567 MiB | — |
+| `qdrant/lex_przepisy-…snapshot` | 297 MiB | 56 742 punkty |
+| `zrodla-nieodtwarzalne/04-komentarze-i-linie.tar.zst` | 248 MiB | 5 868 pozycji |
+| `zrodla-nieodtwarzalne/03-tezy-i-autotezy.tar.zst` | 204 MiB | 135 227 pozycji |
+| **`baza/lex-dump/`** | **980 MiB** | 32 tabele, 401 pozycji spisu |
+| `manifesty-i-metryki.tar.zst` | 0,1 MiB | 103 pliki |
+
+Każde archiwo przeszło `zstd -t` i `tar --list` — wynik w `SPRAWDZENIE-ARCHIWOW.txt`;
+liczby pozycji w archiwach zgadzają się z liczbą plików w źródle.
+
 ## 2. Materiał nieodtwarzalny — co i dlaczego
 
 Kryterium doboru: **czego nie da się pobrać ponownie**. Pobrania z ISAP/ELI, Portalu
@@ -50,6 +76,7 @@ czas łącza, nie utratę. Poniższe nie są.
 | `06-poza-baza-i-wyciag.tar.zst` | `90-poza-baza/` (interpretacje, klauzule SOKiK, instytucje, weryfikacja S3–S5, segregacje, repozytorium), `wyciag/wektory/` (etykiety przepisów i aktów, indeks dosłowny), `wyciag/indeks-danacolex.tsv` (345 MB), `MANIFEST-BAZY.json`, `HORYZONT-KOMPLETNOSCI.json`, `baza-finalna/WIDOK-KANONICZNY.json`, `DRZEWO.md` | Materiał poza sześcioma komponentami, którego też nie ma skąd wziąć (część ze starej bazy, część z weryfikacji ręcznych), oraz wsad warstwy wyszukiwania. |
 | `07-produkty-posrednie-budowy.tar.zst` | całe `bazy/robocze/`: `przepis_glowny.tsv.zst`, `cytowanie.tsv.zst`, `linia.tsv.zst`, `komentarz.tsv.zst`, `akt_oznaczenie.tsv`, `jednostka_klucz.tsv`, `powolania/`, `powolania-v2/`, metryki | Formalnie odtwarzalne biegiem ładowaczy, ale to **bezpośredni wsad rozdz. 8–9** i najkrótsza droga do powtórzenia ładowania bez przeliczania 17,4 mln powołań od zera. |
 | `08-uzupelnienie.tar.zst` | `03-orzecznictwo/powiazania/` (`orzeczenia_publikacje` i pokrewne), `03-orzecznictwo/tk-eli-t/` (orzeczenia TK odsiane z `eli-T` regułą S4), `03-orzecznictwo/sokik-klauzule/`, `01-akty-prawne/eli-T-stara-konwencja/`, obie `METRYKA.md` pobrań | Dobrane po przejściu **całej** listy katalogów źródłowych: `powiazania/` to kolejny wyciąg ze starej bazy (DRZEWO.md go nie wymienia — powstał później), `tk-eli-t` i `eli-T-stara-konwencja` to wynik rozdzielenia `eli-T` regułą S4, którego nie chce się robić drugi raz. |
+| `09-dopelnienie.tar.zst` | 4 045 plików, które inni agenci zapisali **w trakcie** pakowania kopii (spis: `dopelnienie-lista.txt`): pełna segmentacja N6 `02-przepisy/przepisy-v2/pelny/`, teksty ujednolicone v2 `wyciag/naprawa/akty-ujednolicone-v2/`, słownik gałęzi v3, klauzule v2, klasyfikacja `eli-T` (S4), odświeżony `MANIFEST-BAZY.json` i `DRZEWO.md` | Kopia powstawała przy pracujących równolegle agentach, więc drzewo źródeł zmieniało się pod ręką. Dopełnienie domyka dryf — **ale te zbiory były w połowie biegu**, więc ich zawartość jest cząstkowa; komplet weźmie drugie pokolenie. |
 
 ## 3. Czego świadomie NIE objęto
 
@@ -89,10 +116,32 @@ walidacji rozdz. 15, segmentacji N6 i klasyfikacji `eli-T`. Czekanie do skutku n
 miało widoków na powodzenie, więc zrzut sporządzono świadomie jako **migawkę w trakcie
 budowy** (`baza/W-TRAKCIE-BUDOWY.txt` = `tak`).
 
+**Sam zrzut wyszedł czysto.** Trwał 6 sekund (dane były w pamięci podręcznej),
+`pg_restore --list` czyta 401 pozycji, wszystkie **32 tabele** mają blok `TABLE DATA`,
+a liczby wierszy w plikach zrzutu zgadzają się **co do sztuki** z produkcją — sprawdzone
+na ośmiu tabelach od 106 do 12,6 mln wierszy:
+
+| Tabela | Wierszy w zrzucie | Wierszy w produkcji |
+|---|---:|---:|
+| `wspolne.sad` | 396 | 396 |
+| `pismiennictwo.publikacja` | 106 | 106 |
+| `akty.akt` | 155 039 | 155 039 |
+| `pismiennictwo.teza` | 887 679 | 887 679 |
+| `orzecznictwo.orzeczenie` | 2 871 304 | 2 871 304 |
+| `pismiennictwo.linia_orzeczenie` | 4 842 045 | 4 842 045 |
+| `wspolne.indeks` | 4 897 088 | 4 897 088 |
+| `orzecznictwo.powolanie` | 12 661 002 | 12 661 002 |
+
+(Licząc wiersze wprost z pliku `<nr>.dat.zst` dodaj poprawkę −3: plik COPY ma nagłówek
+i terminator `\.`.) 980 MB przy 24 GB katalogu danych to nie brak danych — katalog
+danych to w większości indeksy i rozdęcie po `TRUNCATE`/`INSERT`, a `zstd:3` na tym
+materiale daje kilkunastokrotny zysk.
+
 **Do czego taki zrzut służy:** do odtworzenia stanu prac, gdyby klaster padł — schematy,
 dane już wczytane, słowniki, rejestr numerów. **Do czego nie służy:** nie jest bazą
-odebraną wedle rozdz. 18 planu i nie wolno go publikować jako produktu; część tabel
-była w połowie napełniania, więc liczby wierszy nie zgodzą się z manifestem.
+odebraną wedle rozdz. 18 planu i nie wolno go publikować jako produktu. Zrzut jest
+spójny sam w sobie, ale **budowa się na nim nie kończy** — rozdz. 10–11 dopisywały
+numery i indeksy w trakcie, więc kolejne etapy dołożą wierszy, których w zrzucie nie ma.
 
 **Drugie pokolenie jest obowiązkowe** — po zakończeniu ładowania i po zielonej
 walidacji (`dokumentacja/WALIDACJA-BAZY.md`):
@@ -122,8 +171,8 @@ cd "$POKOLENIE" && sha256sum --check SUMY.sha256 | grep -v ': OK$'   # ma nic ni
 ```bash
 # 1. Role klastra — tylko na świeżym klastrze. Kanoniczną drogą jest skrypt z repozytorium
 #    (baza/zaloz_baze.sh → baza/schematy/00_baza_i_role.sql), bo on nadaje hasło lex_odczyt.
-#    baza/role-klastra.sql jest zapisem stanu do wglądu; zrzut sporządzony rolą niebędącą
-#    superużytkownikiem bywa niepełny — sprawdź baza/role-klastra.err.
+#    baza/role-klastra.sql jest zapisem stanu do wglądu (rola lex_budowa jest superużytkownikiem,
+#    więc zrzut jest pełny, z hasłami w postaci SCRAM) — sprawdź baza/role-klastra.err.
 psql -h 127.0.0.1 -U postgres -f "$POKOLENIE/baza/role-klastra.sql"
 
 # 2. Pusta baza docelowa. NIE odtwarzaj na działającą bazę `lex` — użyj nowej nazwy.
@@ -142,6 +191,33 @@ Rozszerzenia (`pg_trgm`, `unaccent`, słownik polszczyzny) są w zrzucie jako
 (oba w `kod-i-dokumentacja.tar.zst`).
 
 ### 5.3 Sprawdzenie odtworzenia
+
+Plan rozdz. 15 wymaga „odtworzenia do katalogu tymczasowego i `SELECT count(*)` z trzech
+tabel zgodnych z produkcją”. Robi to jeden skrypt — odtwarza **cały schemat** (dowód, że
+DDL zrzutu jest kompletny) oraz **dane trzech tabel kontrolnych**, porównuje liczby
+z produkcją i kasuje bazę tymczasową:
+
+```bash
+./baza/kopia/sprawdz_odtworzenie.sh /danaco/kopie/danaco-lex/20260915T0330Z
+# wynik: <pokolenie>/baza/SPRAWDZENIE-ODTWORZENIA.txt
+# ZOSTAW=1 zostawia bazę lex_kopia_test do obejrzenia
+# TABLICE="akty.akt akty.jednostka orzecznictwo.orzeczenie" zmienia zestaw kontrolny
+```
+
+**Wynik dla tego pokolenia (15.09.2026 03:45):** schemat odtworzył się w całości —
+**32 tabele, zero ostrzeżeń i błędów**; dane trzech tabel kontrolnych zgodne z produkcją
+co do wiersza:
+
+| Tabela | Z kopii | Z produkcji | |
+|---|---:|---:|---|
+| `akty.akt` | 155 039 | 155 039 | zgodne |
+| `wspolne.sad` | 396 | 396 | zgodne |
+| `pismiennictwo.publikacja` | 106 | 106 | zgodne |
+
+Przy migawce w trakcie budowy rozbieżność liczb wobec produkcji byłaby dopuszczalna
+(produkcja rośnie po zrzucie) — tu jej nie było, bo te trzy tabele były już domknięte.
+Skrypt odtwarza dane z `--disable-triggers`: pojedyncza tabela ma klucze obce do tabel,
+których przy sprawdzeniu nie odtwarzamy. Poniżej to samo ręcznie:
 
 ```bash
 # Liczby z odtworzonej bazy zestaw z LICZBY-PRODUKCJI.tsv z chwili kopii.
@@ -206,7 +282,7 @@ projektu odtwarzają drzewo w miejscu. Dowiązania zgodności ze starych ścież
 | `/danaco` | 937 GB całości, ok. 300 GB wolnego po kopii |
 | `zrodla/` | 463 GB (w tym 414 GB akty, z czego 302 GB prawo miejscowe) |
 | Katalog danych PostgreSQL | 24 GB |
-| **`/danaco/bazy-danych/wal-archiwum`** | **51 GB w 3 183 segmentach, przyrost rzędu 30 GB/h przy ładowaniu** |
+| **`/danaco/bazy-danych/wal-archiwum`** | **36 GB o 03:05 → 50 GB o 03:29 → 55 GB o 03:35; przyrost rzędu 30 GB/h przy ładowaniu, 3 183 segmenty po 16 MB** |
 
 `archive_mode` jest włączony (`archive_command` kopiuje segmenty do
 `/danaco/bazy-danych/wal-archiwum`), ale:

@@ -101,3 +101,11 @@ node_modules/
 # i `akty_jednostki.py`. Metryki biegów leżą w `dzienniki/`.
 /bazy/robocze/akty/
 produkcja/
+
+# Wyniki pośrednie rozdz. 8 v2 — 578 MB TSV, odtwarzalne biegiem powołań.
+/bazy/robocze/powolania-v2/
+
+# Zrzuty rejestru DanacoLex do COPY — dane, nie dziennik (293 MB).
+# Suma kontrolna obok zostaje, bo waży 87 bajtów i pozwala sprawdzić zrzut.
+/dzienniki/*.csv
+/dzienniki/*.tsv

@@ -637,6 +637,27 @@ def porownaj_z_artykulami(probka_tekstu: int) -> dict:
         for r in rozklad:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
+    # Dlaczego aktu z `artykuly` nie ma w nowej segmentacji — powód, nie milczenie.
+    powody_braku: dict[str, str] = {}
+    braki = KORZEN / "bazy/robocze/akty/akty-bez-tekstu.jsonl"
+    if braki.exists():
+        for wiersz in braki.open(encoding="utf-8"):
+            d = json.loads(wiersz)
+            powody_braku[d["eli"]] = d.get("brak_tekstu_powod") or "nieznany"
+    przerobione: dict[str, dict] = {}
+    for wiersz in (WYJSCIE / "akty.jsonl").open(encoding="utf-8"):
+        d = json.loads(wiersz)
+        przerobione[d["eli"]] = d
+    dlaczego: collections.Counter = collections.Counter()
+    for eli in set(stare) - set(nowe):
+        d = przerobione.get(eli)
+        if d is None:
+            dlaczego["brak tekstu aktu w korpusie: "
+                     + powody_braku.get(eli, "nie ma go w wykazie")] += 1
+        else:
+            dlaczego["przerobiony, 0 jednostek: "
+                     + (d.get("powod_braku_jednostek") or "?")] += 1
+
     return {
         "wierszy_artykuly": wierszy,
         "skrotow_nierozwiazanych": len(nierozwiazane),
@@ -647,6 +668,7 @@ def porownaj_z_artykulami(probka_tekstu: int) -> dict:
         "aktow_porownywalnych": len(wspolne_akty),
         "aktow_tylko_w_nowej": len(set(nowe) - set(stare)),
         "aktow_tylko_w_artykulach": len(set(stare) - set(nowe)),
+        "dlaczego_tylko_w_artykulach": dict(dlaczego.most_common()),
         "jednostek_nowych_w_porownywalnych": suma["nowych"],
         "jednostek_obecnych_w_porownywalnych": suma["obecnych"],
         "jednostek_wspolnych": suma["wspolnych"],
@@ -726,7 +748,9 @@ def kontrola_dopasowania() -> dict:
         if not d["jednostek"]:
             continue
         akt = wykaz.get(d["eli"])
-        if not akt or not akt.get("data_aktu"):
+        oczekiwane = {akt.get("data_aktu"), akt.get("data_aktu_z_tytulu")} if akt else set()
+        oczekiwane.discard(None)
+        if not oczekiwane:
             licznik["bez-daty-w-wykazie"] += 1
             continue
         zadanie = {"eli": d["eli"], "tekst_plik": None}
@@ -740,13 +764,14 @@ def kontrola_dopasowania() -> dict:
         if not daty:
             licznik["bez-daty-w-tekscie"] += 1
             continue
-        if akt["data_aktu"] in daty:
+        if oczekiwane & set(daty):
             licznik["zgodne"] += 1
         else:
             licznik["rozjazd-daty"] += 1
+            licznik["rozjazd:" + d["postac"]] += 1
             rozjazdy.append({
                 "eli": d["eli"], "postac": d["postac"],
-                "data_aktu_z_wykazu": akt["data_aktu"], "daty_z_tekstu": daty[:6],
+                "daty_aktu_z_wykazu": sorted(oczekiwane), "daty_z_tekstu": daty[:6],
                 "jednostek": d["jednostek"], "tytul": akt.get("tytul"),
             })
 
