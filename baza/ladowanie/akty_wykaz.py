@@ -34,6 +34,7 @@ import akty_wspolne as w
 
 ZLACZENIE_TEKSTU = w.ROBOCZE / "akty-tekst.jsonl"
 BRAKI_TEKSTU = w.ROBOCZE / "akty-bez-tekstu.jsonl"
+ODPIETE_TEKSTY = w.ROBOCZE / "akty-tekst-odpiete.jsonl"
 
 # Skrót urzędowy złożony z samych wielkich liter da się zapisać potocznie
 # z kropkami („KC" → „k.c."). Skróty mieszane (`PrBank`, `UoODO`) potocznej
@@ -209,7 +210,13 @@ def zbuduj_oznaczenia(lancuchy: w.Lancuchy, metryka: w.Metryka, kolejka: w.Kolej
     return [(o, r, eli, zrodlo) for (o, r), (eli, zrodlo) in wpisy.items()]
 
 
-def wiersz_aktu(akt: dict, powod_braku: str | None) -> tuple:
+def wiersz_aktu(akt: dict, powod_braku: str | None, wady_tekstu: list | None = None) -> tuple:
+    """Wiersz `akty.akt`. `wady_tekstu` dokłada wady rozpoznane przy doborze
+    tekstu (5.2) do wad z wykazu — zasada projektu: wady się oznacza."""
+    wady = list(akt.get("wady") or [])
+    for wada in wady_tekstu or []:
+        if wada not in wady:
+            wady.append(wada)
     return (
         akt["eli"],
         akt.get("publikator"),
@@ -231,7 +238,7 @@ def wiersz_aktu(akt: dict, powod_braku: str | None) -> tuple:
         akt.get("najblizsza_nowelizacja_przyszla"),
         json.dumps(akt.get("pozycje_lancucha") or [], ensure_ascii=False),
         powod_braku,
-        akt.get("wady") or [],
+        wady,
     )
 
 
@@ -277,7 +284,8 @@ def odmow_gdy_ktos_wisi(kursor) -> None:
 
 
 def wstaw(polacz, lancuchy: w.Lancuchy, braki: dict, teksty: dict,
-          oznaczenia: list, metryka: w.Metryka) -> None:
+          oznaczenia: list, metryka: w.Metryka, wady_tekstu: dict | None = None) -> None:
+    wady_tekstu = wady_tekstu or {}
     with polacz.cursor() as kursor:
         kursor.execute(akty_schemat.DDL)
         odmow_gdy_ktos_wisi(kursor)
@@ -286,7 +294,7 @@ def wstaw(polacz, lancuchy: w.Lancuchy, braki: dict, teksty: dict,
             f"COPY akty.akt ({KOLUMNY_AKT}) FROM STDIN"
         ) as kopia:
             for eli, akt in lancuchy.akt.items():
-                kopia.write_row(wiersz_aktu(akt, braki.get(eli)))
+                kopia.write_row(wiersz_aktu(akt, braki.get(eli), wady_tekstu.get(eli)))
         kursor.execute("SELECT id, eli FROM akty.akt")
         id_po_eli = {eli: nr for nr, eli in kursor.fetchall()}
 
@@ -341,6 +349,18 @@ def main() -> None:
 
     teksty = {r["eli"]: r for r in w.wiersze_jsonl(ZLACZENIE_TEKSTU)}
     braki = {r["eli"]: r["brak_tekstu_powod"] for r in w.wiersze_jsonl(BRAKI_TEKSTU)}
+    # Wady rozpoznane przy doborze tekstu (5.2): cudzy tekst odpięty od aktu
+    # oraz plik z `eli-T`, który tekstem jednolitym nie jest.
+    wady_tekstu: dict[str, list[str]] = {}
+    for eli, pozycja in teksty.items():
+        if pozycja.get("wady"):
+            wady_tekstu.setdefault(eli, []).extend(pozycja["wady"])
+    if ODPIETE_TEKSTY.exists():
+        for rekord in w.wiersze_jsonl(ODPIETE_TEKSTY):
+            wady_tekstu.setdefault(rekord["eli"], []).append(
+                rekord.get("wada") or "tekst-cudzy-odpiety"
+            )
+    metryka.dane["wady_z_doboru_tekstu"] = sum(len(v) for v in wady_tekstu.values())
     oznaczenia = zbuduj_oznaczenia(lancuchy, metryka, kolejka)
 
     metryka.wyjscie = len(lancuchy.akt)
@@ -354,7 +374,7 @@ def main() -> None:
     metryka.dane["kolejka_reczna"] = dict(kolejka.licznik)
 
     if polacz is not None:
-        wstaw(polacz, lancuchy, braki, teksty, oznaczenia, metryka)
+        wstaw(polacz, lancuchy, braki, teksty, oznaczenia, metryka, wady_tekstu)
         w.zapisz_dziennik_biegow(polacz, metryka)
         polacz.commit()
 

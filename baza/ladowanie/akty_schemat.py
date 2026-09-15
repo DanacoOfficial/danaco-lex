@@ -39,7 +39,8 @@ CREATE TABLE IF NOT EXISTS akty.akt (
   -- dostaje wektora. Powód nigdy nie jest pusty po cichu (4.4).
   brak_tekstu_powod  text
                      CHECK (brak_tekstu_powod IS NULL OR brak_tekstu_powod IN
-                            ('tylko-skan','brak-w-eli','ocr-nieuzyteczny')),
+                            ('tylko-skan','brak-w-eli','ocr-nieuzyteczny',
+                             'nie-wczytano','tylko-brzmienie-oglaszane')),
   wady               text[] NOT NULL DEFAULT '{}'
 );
 

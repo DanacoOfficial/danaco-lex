@@ -108,11 +108,17 @@ WITH ponumerowane AS (
 UPDATE pismiennictwo.teza t SET nr = w.nr FROM wstawione w WHERE t.id = w.klucz;
 
 -- @blok: autoteza
+-- Decyzja 35: 446 autotez z błędem gałęzi (`do_ponownej_ekstrakcji` w źródle,
+-- w bazie `powod_wstrzymania = 'blad-galezi-bez-zakotwiczenia'`) NIE wchodzi do
+-- publikacji i numeru DanacoLex nie dostaje. Zostają w tablicy, oznaczone,
+-- z `nr IS NULL`. Wyłączenie jest tutaj, a nie w skrypcie wołającym, bo blok
+-- jest wznawialny i bez tego warunku każdy kolejny bieg nadałby im numer.
 WITH ponumerowane AS (
   SELECT t.id,
          :baza + row_number() OVER (ORDER BY t.orzeczenie_nr, t.id) - 1 AS nr
     FROM pismiennictwo.autoteza t
    WHERE t.nr IS NULL
+     AND t.powod_wstrzymania IS DISTINCT FROM 'blad-galezi-bez-zakotwiczenia'
 ), wstawione AS (
   INSERT INTO wspolne.indeks (nr, rodzaj, schemat, tabela, klucz, adres_trwaly)
   SELECT p.nr, 'autoteza', 'pismiennictwo', 'autoteza', p.id, '/autotezy/' || p.nr
@@ -167,8 +173,11 @@ UPDATE pismiennictwo.teza t SET nr = i.nr FROM wspolne.indeks i
  WHERE i.schemat = 'pismiennictwo' AND i.tabela = 'teza' AND i.klucz = t.id AND t.nr IS NULL;
 
 -- @blok: przejmij-autoteza
+-- Ten sam wyjątek decyzji 35, co w bloku `autoteza`: wstrzymana autoteza nie
+-- przejmuje numeru nawet wtedy, gdy rejestr zapełniono wcześniej ze źródeł.
 UPDATE pismiennictwo.autoteza t SET nr = i.nr FROM wspolne.indeks i
- WHERE i.schemat = 'pismiennictwo' AND i.tabela = 'autoteza' AND i.klucz = t.id AND t.nr IS NULL;
+ WHERE i.schemat = 'pismiennictwo' AND i.tabela = 'autoteza' AND i.klucz = t.id AND t.nr IS NULL
+   AND t.powod_wstrzymania IS DISTINCT FROM 'blad-galezi-bez-zakotwiczenia';
 
 -- @blok: przejmij-linia
 UPDATE pismiennictwo.linia t SET nr = i.nr FROM wspolne.indeks i

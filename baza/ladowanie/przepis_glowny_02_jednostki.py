@@ -15,11 +15,11 @@ Bez obu aliasów powołanie na art. 398(9) KPC nie trafiłoby w jednostkę.
 
 Wejście
   zrodla/02-przepisy/artykuly/artykuly.000{1..5}.jsonl.zst   982 284
-  bazy/robocze/akt_oznaczenie.tsv
+  baza/dane-posrednie/akt_oznaczenie.tsv
 
 Wyjście
-  bazy/robocze/jednostka_klucz.tsv        eli, numer_kanon, artykul_id, uchylony
-  bazy/robocze/METRYKA-jednostka-klucz.json
+  baza/dane-posrednie/jednostka_klucz.tsv        eli, numer_kanon, artykul_id, uchylony
+  baza/dane-posrednie/METRYKA-jednostka-klucz.json
 """
 
 from __future__ import annotations

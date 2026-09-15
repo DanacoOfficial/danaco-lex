@@ -33,9 +33,18 @@ Metoda przypięcia
 Pole `metoda` to `dokladny` albo złączone znakiem „+” składowe heurystyczne, w stałym
 porządku `METODY_HEURYSTYCZNE`: `dziedziczony_akt`, `akt_zastepczy` (numer jest dopiero
 w drugim z kandydujących aktów), `tytul_z_rokiem`, `slownik_tytulow` (akt tylko
-z wierszy `tytuly` słownika jawnego), `numer_bez_art`, `wyliczenie`, `splaszczony_indeks`, `obciecie_litery`
-(„art. 6k.c.”). Metoda heurystyczna wchodzi do warstwy 1 dopiero po weryfikacji
-(próg ≥ 98 % trafnych przypięć — DO POTWIERDZENIA przez Operatora).
+z wierszy `tytuly` słownika jawnego), `numer_bez_art`, `wyliczenie`, `splaszczony_indeks`. Metoda heurystyczna wchodzi do
+warstwy 1 dopiero po weryfikacji (próg ≥ 98 % trafnych przypięć — DO POTWIERDZENIA przez
+Operatora); rozstrzyga o tym `do_warstwy_1()`.
+
+Po weryfikacji próbki 1 386 przypięć (15.09.2026):
+
+* `obciecie_litery` **wycofana** — 0/118 trafnych, obcięcie litery zawsze wskazuje inny
+  przepis niż norma;
+* `dziedziczony_akt` (i każde złożenie z nią) — 92,1 % trafnych, poniżej progu: zostaje
+  w tabeli z `do_warstwy_1 = false`;
+* `wyliczenie` — 98,0 % na styk progu, po poprawce granicy numeru i paragrafu wchodzi;
+* pozostałe metody próbki bez błędu.
 
 Słowniki aktów, w jawnej kolejności
 -----------------------------------
@@ -43,7 +52,7 @@ Dla każdej postaci oznaczenia aktu wyciętej z normy, po kolei:
 
 1. `normy_tez_slownik.tsv`, warstwa `pierwsza` — przypięcia rozstrzygające konflikty
    (Konstytucja RP → DU/1997/483, a nie DU/1921/267 z `akty.akt_oznaczenie`);
-2. `bazy/robocze/akt_oznaczenie.tsv` — słownik 8.2 przepisu głównego;
+2. `baza/dane-posrednie/akt_oznaczenie.tsv` — słownik 8.2 przepisu głównego;
 3. `akty.akt_oznaczenie` — postać dokładna;
 4. warstwa skrótów po kluczu porównawczym: `akty.akt.skrot` → wiersze `skroty` słownika
    jawnego (`skrot-eli`, `poprawka-v3`) → `akty.akt.nazwa_potoczna` aktów ze skrótem →
@@ -131,8 +140,28 @@ METODY_HEURYSTYCZNE = (
     "numer_bez_art",
     "wyliczenie",
     "splaszczony_indeks",
-    "obciecie_litery",
 )
+
+# Metody wycofane z rozbioru (zostają w opisie, żeby dało się czytać starsze biegi).
+METODY_WYCOFANE = ("obciecie_litery",)
+
+# Metody, które po weryfikacji próbki 1 386 przypięć (15.09.2026) NIE wchodzą do warstwy 1:
+# trafność poniżej progu 98 %. Wiersze z tymi metodami są w tabeli, z do_warstwy_1 = false.
+METODY_PONIZEJ_PROGU = frozenset({"dziedziczony_akt"})
+
+
+def do_warstwy_1(metoda: str | None) -> bool:
+    """Czy przypięcie tą metodą wchodzi do warstwy 1 wyniku.
+
+    Złożenie metod jest tak dobre, jak jego najsłabsza składowa, więc wystarczy jedna
+    składowa poniżej progu (`METODY_PONIZEJ_PROGU`), żeby całe przypięcie zostało poza
+    warstwą 1. Wiersz i tak trafia do tabeli — z `do_warstwy_1 = false`."""
+    if not metoda:
+        return False
+    skladowe = set(metoda.split("+"))
+    if skladowe & set(METODY_WYCOFANE):
+        return False
+    return not (skladowe & METODY_PONIZEJ_PROGU)
 
 
 def teza_publikowalna(postac: str | None, duplikat_do: str | None,
@@ -241,6 +270,7 @@ class Slowniki:
         self.ozn_82 = oznaczenia_82
         self.tytul_rok: dict[tuple[str, int], int | None] = {}
         for a in self.akt.values():
+            zmieniajaca = bool(RE_USTAWA_ZMIENIAJACA.search(a.tytul or ""))
             klucze = set()
             for wariant in W.warianty_tytulu(a.tytul):
                 k = klucz(wariant)
@@ -248,6 +278,11 @@ class Slowniki:
                 bez = re.sub(r"^(?:ustawa|rozporzadzenie|dekret|uchwala|obwieszczenie|konstytucja)", "", k)
                 if bez:
                     klucze.add(bez)
+            if zmieniajaca:
+                # „u.KSSiP” nie może trafić w ustawę z 10.12.2020 o ZMIANIE ustawy o KSSiP
+                # (weryfikacja 15.09). Akt nowelizujący zostaje pod kluczem, który sam mówi
+                # o zmianie — pod skróconym tytułem ustawy nowelizowanej już nie.
+                klucze = {k for k in klucze if "zmian" in k}
             for rok in a.lata:
                 for k in klucze:
                     if k:
@@ -388,6 +423,8 @@ class Slowniki:
 # ------------------------------------------------------------------ wyrażenia
 
 GORNE = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
+RE_USTAWA_ZMIENIAJACA = re.compile(r"\bo\s+zmianie\s+(?:ustaw|niekt|rozporz|dekret|kodeks)"
+                                   r"|\bzmieniaj[ąa]c\w*\s+ustaw", re.I)
 RE_EU = re.compile(r"\b(UE|WE|EWG|Unii|Parlamentu Europejskiego|dyrektyw|Konwencji|Traktatu|TFUE"
                    r"|EKPC|EKPCz|Karty Praw|Paktu)\b|\bRady\s*\(", re.I)
 RE_GOLY = re.compile(r"^(ustawy|ustawa|rozporządzenia|rozporządzenie|dekretu|kodeksu|uchwały|u\.?)"
@@ -637,7 +674,10 @@ def _rozbierz(tekst: str) -> _Rozbior | None:
         ogon = ogon[d.end():]
         return True
 
-    lm = re.match(r"^\s+([a-h])(?=\s|$|[,;.])", ogon, re.I) if re.fullmatch(r"\d+", glowny.aliasy[0]) else None
+    # Litera numeru oddzielona spacją („art. 224 b k.k.”), ale NIE skrót aktu historycznego:
+    # w „art. 4 d.kpk” / „art. 128 d.u.s.p.” po literze stoi kropka i dalszy ciąg skrótu,
+    # a wzięcie jej za literę numeru dawało zły kodeks (weryfikacja 15.09).
+    lm = re.match(r"^\s+([a-h])(?=\s|$|[,;])", ogon, re.I) if re.fullmatch(r"\d+", glowny.aliasy[0]) else None
     if lm:
         # „art. 224 b k.k.” — litera numeru oddzielona spacją, jak sklejone „224b”
         glowny.aliasy = W._aliasy_numeru(glowny.aliasy[0], None, lm.group(1).lower())
@@ -705,7 +745,11 @@ def _rozbierz(tekst: str) -> _Rozbior | None:
             biezacy = _Numer(W._aliasy_numeru(*_podziel_numer(numer)), numer, wyliczony=True)
             numery.append(biezacy)
         elif numer:
+            # „art. 58 1 i 3 k.c.” — brak „§” w źródle; pierwsza liczba po numerze artykułu
+            # jest paragrafem, więc i następne liczby wyliczenia są paragrafami, nie
+            # artykułami (weryfikacja 15.09: „art. 58 1 i 3 k.c.” trafiało w art. 3 k.c.).
             dopisz(numer + re.sub(r"\s+", "", zakres))
+            znacznik = True
         elif zakres:
             lacznik = None
             dopisz(re.sub(r"\s+", "", zakres))
@@ -800,20 +844,25 @@ def _akty_czlonu(s: Slowniki, ogon: str, sklejona: str | None, akt_prawny: str) 
 
 def _znajdz_numer(s: Slowniki, aid: int, aliasy: list[str]) -> tuple[int, str] | None:
     """(jednostka_id, tryb): tryb pusty dla numeru dokładnego, `splaszczony_indeks` dla
-    jednoznacznej postaci spłaszczonej, `obciecie_litery`, gdy trafił numer bez litery."""
+    jednoznacznej postaci spłaszczonej.
+
+    Metody `obciecie_litery` już nie ma: weryfikacja z 15.09.2026 dała jej 0/118 trafnych
+    przypięć (obcięcie litery zawsze prowadzi do INNEGO przepisu niż wskazany w normie:
+    „art. 183a KP” → art. 183, „art. 209a § 1 k.k.” → art. 209). Numer z literą, którego
+    nie ma w akcie, zostaje nierozwiązany — tak jak każdy numer spoza aktu."""
     litera = bool(aliasy) and aliasy[0][-1:].isalpha()
     for a in aliasy:
+        if litera and a == aliasy[0][:-1]:
+            continue          # nigdy nie podmieniamy „183a” na „183”
         for nk in (a, a.replace("_", "^")):
             if (aid, nk) in s.jedn:
-                tryb = "obciecie_litery" if litera and a == aliasy[0][:-1] else ""
-                return s.jedn[(aid, nk)], tryb
+                return s.jedn[(aid, nk)], ""
     for a in aliasy:
+        if litera and a == aliasy[0][:-1]:
+            continue
         f = s.plaski.get((aid, a.replace("^", "").replace("_", "")))
         if f and len(f) == 1:
             return f[0], "splaszczony_indeks"
-    for a in aliasy:
-        if a and a[-1].isalpha() and (aid, a[:-1]) in s.jedn:
-            return s.jedn[(aid, a[:-1])], "obciecie_litery"
     return None
 
 

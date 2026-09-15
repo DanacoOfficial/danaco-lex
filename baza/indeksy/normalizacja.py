@@ -5,7 +5,7 @@ Tor dosłowny działa dziś na pliku `zrodla/wyciag/wektory/indeks-doslowny.json
 (55 164 klucze, zapytania adresowane 4/4). Indeks w PostgreSQL ma go zastąpić,
 więc obie strony muszą normalizować numer tak samo — inaczej wyniki się rozjadą.
 
-Wzorcem jest `katalogowanie/tor_doslowny.py`:
+Wzorcem jest `baza/segmentacja/tor_doslowny.py`:
   · małe litery, obcięte białe znaki, usunięte spacje wewnątrz,
   · indeks górny → podkreślnik i cyfra: `398⁹` → `398_9`,
   · obcięta kropka na końcu.

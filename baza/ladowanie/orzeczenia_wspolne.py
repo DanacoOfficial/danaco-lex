@@ -276,6 +276,28 @@ def bieg_koniec(polacz, bieg_id: int, wynik: str, wejscie: int, wyjscie: int,
         )
 
 
+def dziennik_biegu(dsn, etap: str, skrypt: str, start, wynik: str,
+                   wejscie: int, wyjscie: int, odrzucone: int,
+                   metryka: dict) -> None:
+    """Domknięty wiersz `wspolne.dziennik_biegow` na osobnym połączeniu.
+    Biegi naprawcze pracują w jednej transakcji, którą przy niezgodności
+    wycofują w całości — `bieg_start` wewnątrz tej transakcji zniknąłby razem
+    z nią, a ślad po odmowie ma zostać."""
+    polacz = polaczenie(dsn)
+    try:
+        with polacz.cursor() as kursor:
+            kursor.execute(
+                "INSERT INTO wspolne.dziennik_biegow "
+                "(etap, skrypt, start, koniec, wejscie, wyjscie, odrzucone, "
+                " metryka, wynik) "
+                "VALUES (%s, %s, %s, now(), %s, %s, %s, %s, %s)",
+                (etap, skrypt, start, wejscie, wyjscie, odrzucone,
+                 json.dumps(metryka, ensure_ascii=False, default=str), wynik))
+        polacz.commit()
+    finally:
+        polacz.close()
+
+
 def schemat_gotowy(polacz, schemat: str, tabela: str) -> bool:
     with polacz.cursor() as kursor:
         kursor.execute(

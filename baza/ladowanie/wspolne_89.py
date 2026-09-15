@@ -1,6 +1,6 @@
 """Wspólne narzędzia ładowania rozdz. 8–9 (przepis główny, graf, piśmiennictwo).
 
-Nic tu nie pisze do ``zrodla/``. Wyniki pośrednie idą do ``bazy/robocze/``.
+Nic tu nie pisze do ``zrodla/``. Wyniki pośrednie idą do ``baza/dane-posrednie/``.
 """
 
 from __future__ import annotations
@@ -185,7 +185,7 @@ def norm_wersaliki(tekst: str) -> str:
 
 
 def wczytaj_oznaczenia() -> dict[str, str]:
-    """oznaczenie → eli z ``bazy/robocze/akt_oznaczenie.tsv``."""
+    """oznaczenie → eli z ``baza/dane-posrednie/akt_oznaczenie.tsv``."""
     mapa: dict[str, str] = {}
     with open(ROBOCZE / "akt_oznaczenie.tsv", encoding="utf-8") as plik:
         next(plik)

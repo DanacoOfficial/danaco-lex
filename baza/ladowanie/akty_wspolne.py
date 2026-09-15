@@ -53,10 +53,20 @@ AKTY_WERSJE = ZRODLA / "01-akty-prawne/wykaz/akty/akty_wersje.0001.jsonl.zst"
 AKTY_ALIASY = ZRODLA / "01-akty-prawne/wykaz/akty/akty_aliasy.0001.jsonl.zst"
 AKTY_METRYKI = ZRODLA / "01-akty-prawne/wykaz/akty/akty.0001.jsonl.zst"
 
+# Warstwa poprawki nad `akty_zrodlo` — skróty rozwiązywane na akty-imienniki
+# ze złych lat. Produkt `baza/segmentacja/napraw_imienniki_skrotow.py`; nieobecność
+# pliku nie jest błędem (wtedy obowiązuje samo `akty_zrodlo`) — ale skutkiem jest
+# ciche zejście na akt-imiennik, np. `KKW` na kodeks z 1969 r. uchylony w 1998 r.
+# Dlatego pierwszeństwo ma kopia wersjonowana w repozytorium.
+_POPRAWKA_REPO = KORZEN / "baza/segmentacja/skroty/poprawka-skrotow.jsonl"
+_POPRAWKA_ROBOCZA = KORZEN / "baza/dane-posrednie/skroty-v3/poprawka-skrotow.jsonl"
+POPRAWKA_SKROTOW = _POPRAWKA_REPO if _POPRAWKA_REPO.exists() else _POPRAWKA_ROBOCZA
+
 # Korpusy treści — reguła doboru z 5.2.
 ELI_U = ZRODLA / "01-akty-prawne/eli-U"
 ELI_T = ZRODLA / "01-akty-prawne/eli-T"
 ELI_O_TEKST = ZRODLA / "01-akty-prawne/eli-O-tekst"
+ELI_SEJM_HTML = ZRODLA / "01-akty-prawne/eli-sejm-html"
 ELI_O_OCR = ZRODLA / "01-akty-prawne/eli-O-ocr"
 ELI_O_OCR_STRONY = ZRODLA / "01-akty-prawne/eli-O-ocr-strony"
 UZUPELNIENIA = ZRODLA / "01-akty-prawne/eli-uzupelnienia-2026-09-14"
@@ -67,7 +77,13 @@ MAPA_ZASTAPIEN = UZUPELNIENIA / "mapa-zastapien.jsonl"
 REJESTR_ELI = ZRODLA / "01-akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json"
 # Produkt kontroli zbiorów — filtr S4 (manifest: zostawić, nie kasować).
 S4_WADY = ZRODLA / "90-poza-baza/weryfikacja-S3-S5/S4-wady-plikow.jsonl"
-OCR_WYKAZY = KORZEN / "katalogowanie/ocr-akty"
+# Rozstrzygnięcie po rejestrze ELI, co w `eli-T` nie jest tekstem jednolitym:
+# wiersz na każdy z 13 444 plików, pole `do_wydzielenia`. Zastępuje filtr
+# budowany z wad S4, który nie znał 320 orzeczeń TK o sufiksie `L`.
+ELI_T_KLASYFIKACJA = (
+    ZRODLA / "90-poza-baza/weryfikacja-S3-S5/S4-eli-t-klasyfikacja.jsonl"
+)
+OCR_WYKAZY = KORZEN / "baza/ladowanie/ocr-wykazy"
 
 # Powołania — 1 974 postaci oznaczenia aktu do tablicy oznaczeń (5.1).
 POWIAZANIA = ZRODLA / "wyciag/powiazania"
@@ -198,6 +214,15 @@ def wczytaj_skroty() -> dict[str, str]:
 
     Skrótem bywa i `KC`, i sam adres `DU/1918/17`, i postać `DU2026.100`
     z bufora pobierania — tablica `akty_zrodlo` rozwiązuje wszystkie trzy.
+
+    Na wierzchu leży **warstwa poprawki imienników** (`POPRAWKA_SKROTOW`).
+    `akty_zrodlo` odwzorowuje część skrótów na akty-imienniki ze złych lat
+    (`ORDYNACJA-PODATKOWA` → Ordynacja z **1934 r.**, `PRAWO-BANKOWE` → Prawo
+    bankowe z **1975 r.**, `KKW` → Kodeks karny wykonawczy z **1969 r.**).
+    Warstwę wytwarza `baza/segmentacja/napraw_imienniki_skrotow.py`, a regułę
+    doboru aktu (pokrycie zbioru numerów jednostek, czas, pierwszeństwo aktu
+    nieuchylonego) opisuje `baza/segmentacja/rozwiazywanie_skrotow_v3.py`.
+    Samego źródła nie ruszamy.
     """
     wymagaj(AKTY_ZRODLO)
     mapa: dict[str, str] = {}
@@ -210,6 +235,11 @@ def wczytaj_skroty() -> dict[str, str]:
             alias, skrot = rekord.get("alias"), rekord.get("skrot")
             if alias and skrot and alias not in mapa and skrot in mapa:
                 mapa[alias] = mapa[skrot]
+    if POPRAWKA_SKROTOW.exists():
+        for rekord in wiersze_jsonl(POPRAWKA_SKROTOW):
+            skrot, eli = rekord.get("skrot"), rekord.get("eli")
+            if skrot and eli:
+                mapa[skrot] = eli
     return mapa
 
 
@@ -407,7 +437,7 @@ def zapisz_dziennik_biegow(polacz, metryka: Metryka) -> None:
 class Kolejka:
     """Kolejka ręczna działająca w obu trybach.
 
-    Na sucho zapisuje pozycje do pliku w `bazy/robocze/akty/`, przy wstawianiu
+    Na sucho zapisuje pozycje do pliku w `baza/dane-posrednie/akty/`, przy wstawianiu
     dodatkowo do `wspolne.kolejka_reczna`. Dzięki temu powody odrzutów widać,
     zanim baza stanie.
     """

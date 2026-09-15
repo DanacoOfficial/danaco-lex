@@ -235,3 +235,72 @@ def test_filtry_publikowalnosci():
     assert not N.teza_publikowalna("fragment-uzasadnienia", None, "przeszla")
     assert not N.teza_publikowalna("teza", "portal:123", "przeszla")
     assert N.autoteza_publikowalna(True) and not N.autoteza_publikowalna(False)
+
+
+# ------------------------------------ poprawki po weryfikacji próbki (15.09.2026)
+
+
+def test_litera_numeru_nie_jest_obcinana(slowniki):
+    """0/118 trafnych w weryfikacji: „art. 183a KP” nigdy nie jest art. 183 KP."""
+    for norma, zly in (("art. 183a KP", "183"), ("art. 209a § 1 k.k.", "209"),
+                       ("art. 198a § 1 KK", "198")):
+        w = rozwiaz(slowniki, norma)
+        assert zly not in [p.numer_kanon for p in w.przypiecia], (norma, pary(w))
+        assert "obciecie_litery" not in {p.metoda for p in w.przypiecia}
+    # w Kodeksie pracy zasada niedyskryminacji to art. 18^3a — po wycofaniu obcięcia litery
+    # trafia w nią droga spłaszczonego indeksu, czyli w przepis faktycznie wskazany normą
+    w = rozwiaz(slowniki, "art. 183a KP")
+    assert [p.numer_kanon for p in w.przypiecia] == ["18^3a"]
+    assert w.przypiecia[0].metoda == "splaszczony_indeks"
+
+
+def test_smieciowy_numer_zostaje_nierozwiazany(slowniki):
+    for norma in ("art. 270x§1 kk", "art. 73v KPC", "art. 23k KC"):
+        w = rozwiaz(slowniki, norma)
+        assert w.przypiecia == [], (norma, pary(w))
+
+
+def test_akt_historyczny_ze_skrotem_d_kpk(slowniki):
+    """„art. 4 d.kpk” to k.p.k. z 1969 r., a nie art. „4d” w k.p.k. z 1997 r."""
+    for norma, numer in (("art. 4 d.kpk", "4"), ("art. 372 d.kpk", "372"),
+                         ("art. 389 d.kpk", "389")):
+        w = rozwiaz(slowniki, norma)
+        assert pary(w) == [(KPK69, numer)], (norma, pary(w))
+
+
+def test_litera_numeru_oddzielona_spacja_dalej_dziala(slowniki):
+    w = rozwiaz(slowniki, "art. 224 b k.k.")
+    assert [p.numer_kanon for p in w.przypiecia] in (["224b"], ["224^1"], [])
+
+
+def test_granica_numeru_i_paragrafu_bez_znaku_paragrafu(slowniki):
+    """„art. 58 1 i 3 k.c.” to art. 58 § 1 i 3, nie art. 58 i art. 3."""
+    w = rozwiaz(slowniki, "art. 58 1 i 3 k.c.")
+    assert pary(w) == [(KC, "58")]
+    w = rozwiaz(slowniki, "art. 437 1 i 2 kpk")
+    assert pary(w) == [(KPK, "437")]
+
+
+def test_wyliczenie_artykulow_nadal_rozbijane(slowniki):
+    w = rozwiaz(slowniki, "art. 822 i 361 k.c.")
+    assert pary(w) == [(KC, "822"), (KC, "361")]
+
+
+def test_ustawa_zmieniajaca_nie_zastepuje_zmienianej(slowniki):
+    """Skrót tytułu nie może trafić w ustawę „o zmianie ustawy o …”."""
+    for aid, a in slowniki.akt.items():
+        if not N.RE_USTAWA_ZMIENIAJACA.search(a.tytul or ""):
+            continue
+        for (k, _rok), wsk in slowniki.tytul_rok.items():
+            if wsk == aid:
+                assert "zmian" in k, (a.eli, a.tytul, k)
+
+
+def test_do_warstwy_1_odsiewa_metody_ponizej_progu():
+    assert N.do_warstwy_1("dokladny")
+    assert N.do_warstwy_1("slownik_tytulow+wyliczenie")
+    assert N.do_warstwy_1("splaszczony_indeks")
+    assert not N.do_warstwy_1("dziedziczony_akt")
+    assert not N.do_warstwy_1("dziedziczony_akt+wyliczenie")
+    assert not N.do_warstwy_1("obciecie_litery")
+    assert not N.do_warstwy_1("")

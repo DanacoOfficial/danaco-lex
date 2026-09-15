@@ -18,8 +18,8 @@ Warunki przyjęcia — wszystkie naraz:
 Skrót, który któregoś warunku nie spełnia, zostaje nierozstrzygnięty.
 
 Wyjście
-  bazy/robocze/skrot-z-pokrycia.tsv        (dopisywany do akt_oznaczenie.tsv)
-  bazy/robocze/METRYKA-skroty-z-pokrycia.json
+  baza/dane-posrednie/skrot-z-pokrycia.tsv        (dopisywany do akt_oznaczenie.tsv)
+  baza/dane-posrednie/METRYKA-skroty-z-pokrycia.json
 """
 
 from __future__ import annotations

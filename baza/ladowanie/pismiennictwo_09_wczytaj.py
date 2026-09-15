@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Rozdz. 9 — piśmiennictwo: komentarze i linie orzecznicze do PostgreSQL.
 
-Ładuje **prosto ze źródeł**, nie z półproduktów w ``bazy/robocze/``. Powód:
-``bazy/robocze/komentarz.tsv.zst`` niesie 7 894 z 8 049 pozycji (155 odpadło
+Ładuje **prosto ze źródeł**, nie z półproduktów w ``baza/dane-posrednie/``. Powód:
+``baza/dane-posrednie/komentarz.tsv.zst`` niesie 7 894 z 8 049 pozycji (155 odpadło
 przy rozwiązywaniu przepisu) i **nie niesie treści komentarza** ani flag
 ``duplikat_starej_bazy`` i ``wady``. Wymóg etapu to 8 049 wierszy i zero
 utraconych rekordów, więc półprodukt go nie spełnia.

@@ -1,46 +1,51 @@
 # DanacoLex
 
-Baza prawa polskiego budowana od nowa: akty prawne z pełnym wersjonowaniem, orzecznictwo
-z podziałem na sądy i gałęzie prawa, komentarze i linie orzecznicze — działająca zarazem
-jako wyszukiwarka i jako repozytorium do ręcznego przeglądania.
+Baza prawa polskiego: akty prawne z pełnym wersjonowaniem, orzecznictwo z podziałem na sądy
+i gałęzie prawa, komentarze i linie orzecznicze — działająca zarazem jako wyszukiwarka
+i jako repozytorium do ręcznego przeglądania.
 
-## Stan na 14.09.2026
-
-| Warstwa | Stan |
-|---|---|
-| Materiał źródłowy | **447 581 plików, 51,4 GB** — akty, orzeczenia, komentarze, tezy, instytucje |
-| Wyciąg z bazy zastanej | **34 919 331 wierszy** w 584 plikach JSONL |
-| Orzeczenia | **3 181 383 pełne teksty**, podzielone na 12 organów i roczniki |
-| Gałąź prawa przy orzeczeniach | przypisana dla **97 %** (baza zastana miała 34 %) |
-| Konkretny sąd przy orzeczeniu | **88 %** przypięte do jednostki z rejestru instytucji |
-| Akty | **43 006 plików treści**, 982 284 jednostki redakcyjne |
-| Taksonomia sądownictwa | 396 sądów, 2 191 wydziałów, 10 074 obszary właściwości |
+Połączenia: PostgreSQL `127.0.0.1:5432` (baza `lex`), Qdrant `127.0.0.1:6333`,
+usługa zapytań `127.0.0.1:8713`.
 
 ## Układ katalogów
 
+W katalogu projektu stoją wyłącznie cztery rzeczy: źródła bazy, to, co bazę buduje,
+to, co bazę utrzymuje na produkcji, i to, co bazę obsługuje. Nic poza tym.
+
 | Katalog | Zawartość |
 |---|---|
-| `zrodla/` | materiał źródłowy, poza repozytorium — w każdym podkatalogu `METRYKA.md` z aktualnymi liczbami |
-| `stara-baza/` | migawka bazy zastanej i paczki przenosin — materiał odniesienia, poza repozytorium |
-| `dokumentacja/` | ustalenia z pomiarów, badania źródeł, plan budowy |
-| `pozyskiwanie/` | pobieracze źródeł, po katalogu na źródło |
-| `katalogowanie/` | taksonomia, przypisanie gałęzi prawa, segregacja |
-| `weryfikacja/` | kontrola treści, dat, sygnatur, kompletności |
-| `indeksacja/` | etykiety tematyczne, fragmentowanie, wektory |
-| `bazy/` | schematy baz składowych |
-| `repozytorium/` | drzewa nawigacji |
-| `kontrola/` | bramki jakości |
+| `zrodla/` | **jedyne miejsce materiału źródłowego** — 472 GB, podział `01-akty-prawne` … `06-komentarze`, `90-poza-baza`; spis w `zrodla/DRZEWO.md` |
+| `pozyskiwanie/` | pobieracze źródeł, po katalogu na źródło — odtwarzają `zrodla/` |
+| `baza/` | **budowa bazy**: `schematy/`, `ladowanie/`, `segmentacja/`, `wektory/`, `indeksy/`, `naprawy/`, `walidacja/`, `kopia/`, `konfiguracja/` |
+| `bazy-danych/` | **dane produkcyjne**: klaster PostgreSQL, skład Qdranta, archiwum WAL, migawki, kopie, sekrety |
+| `produkcja/` | utrzymanie produkcji: `silniki/` (obieg aktualizacji), `jednostki/` (odpisy systemd), `konfiguracja/`, `aktualizacje/` |
+| `uslugi/` | **komponenty obsługujące bazę**: `zapytania/` (usługa :8713), `repozytorium/` (drzewa nawigacji, PDF), `indeksy/` (indeks toru dosłownego) |
+| `most/` | most API nad bazą — ścieżka wkompilowana w jednostki systemd, nie przenosić |
+| `dokumentacja/` | aktualna dokumentacja bazy i wyniki pomiarów architektury |
+| `dzienniki/` | cel zapisu dzienników biegów — zawartość poza repozytorium |
+
+### Co powstaje przy budowie
+
+`baza/dane-posrednie/` (5,1 GB TSV/JSONL) to wejście silnika segmentacji i ładowarek.
+Jest odtwarzalne z `zrodla/` i trzymane poza repozytorium.
+
+## Wejście na produkcję
+
+Układ obowiązujący: robocze → przedsionek → produkcja. Zmiana nigdy nie idzie wprost
+na produkcję; wejście to przestawienie wskaźnika (przemianowanie schematu, alias kolekcji),
+nie przepisanie danych. Pełne brzmienie w `CLAUDE.md`.
 
 ## Zasada nadrzędna
 
-**Nic nie trafia na dysk systemowy.** Partycja główna ma 9,6 GB i jest w 72 % zajęta.
-Cały materiał, wytwory i katalogi danych usług idą na partycję danych.
+**Nic nie trafia na dysk systemowy.** Cały materiał, wytwory i katalogi danych usług
+leżą na partycji danych, w katalogu projektu.
 
 ## Gdzie zacząć czytanie
 
-1. `dokumentacja/PLAN-BUDOWY.md` — plan i kolejność prac
-2. `dokumentacja/STAN-ZEBRANEGO-MATERIALU.md` — co zebrano i co ustalono
-3. `dokumentacja/WYNIKI-SEGREGACJI.md` — co powstało z rozebrania bazy zastanej
-4. `dokumentacja/DRZEWO-PROJEKTU.md` — układ katalogów i zasady zapisu
+1. `CLAUDE.md` — zasady pracy nad bazą i wejścia na produkcję
+2. `dokumentacja/PLAN-DOMKNIECIA-LEX-v3.md` — plan i kolejność prac
+3. `dokumentacja/REJESTR-LUK.md` — co w bazie jest niedomknięte
+4. `dokumentacja/WALIDACJA-BAZY.md` — stan sprawdzeń
+5. `zrodla/DRZEWO.md` — spis materiału źródłowego
 
 Danaco Core CRS v1.1.0 / © Danaco Holding Group

@@ -33,15 +33,66 @@ RANGA_ORGANU = {
 }
 KOLEJNOSC_STANU = {"z-teza": 0, "z-autoteza": 1, "bez-tezy": 2}
 ORZECZEN_NA_STRONE = 20
+# Decyzja 45: „6–10 najbardziej dopasowanych połączeń" — tyle linii wchodzi do
+# złożenia. Górna granica przedziału, bo budżet rozdz. 13.1 ją utrzymuje.
+LINII_NA_ODPOWIEDZ = 10
+
+
+# ───────────── porządek orzeczeń z rozdz. 13.2 jako wyrażenia SQL ─────────────
+#
+# Jedno źródło prawdy dla trzech miejsc: zapytania PostgreSQL, zapytania
+# w składzie plikowym i **indeksu** `orzeczenie_porzadek_13_2`, który ten
+# porządek realizuje bez sortowania. Indeks zakłada `baza/naprawy/10_budzet_zlozenia.py`
+# i bierze wyrażenia właśnie stąd — gdyby mapowanie rang zmieniło się tutaj,
+# a indeks został stary, zapytanie nadal zwróci **ten sam** wynik, tylko przez
+# sortowanie (wolno). Skrypt to sprawdza i mówi wprost.
+
+
+def stan_sql(alias: str = "o.") -> str:
+    """Kolejność stanu tezy (`z-teza`, `z-autoteza`, reszta) jako wyrażenie SQL."""
+    return (f"CASE {alias}stan_tezy "
+            + " ".join(f"WHEN '{stan}' THEN {kolejnosc}"
+                       for stan, kolejnosc in KOLEJNOSC_STANU.items()
+                       if stan != "bez-tezy")
+            + f" ELSE {KOLEJNOSC_STANU['bez-tezy']} END")
+
+
+def ranga_sql(alias: str = "o.") -> str:
+    """Ranga organu z tabeli rozdz. 13.2 jako wyrażenie SQL."""
+    return (f"CASE {alias}organ "
+            + " ".join(f"WHEN '{organ}' THEN {ranga}"
+                       for organ, ranga in RANGA_ORGANU.items())
+            + " ELSE 99 END")
+
+
+def porzadek_pg_sql(alias: str = "o.") -> str:
+    """Pełny porządek orzeczeń nad schematem PostgreSQL — także treść indeksu.
+
+    `cytowan` jest kolumną zmaterializowaną (`orzecznictwo.orzeczenie.cytowan`),
+    nie liczbą liczoną przy odsłonie: plan (rozdz. 14) każe liczniki liczyć raz
+    po biegu. Liczenie ich złączeniem bocznym po `orzecznictwo.cytowanie`
+    kosztowało 145 ms na jedną odpowiedź przy `art. 138 KPA`.
+    """
+    return (f"{stan_sql(alias)}, {ranga_sql(alias)}, "
+            f"{alias}cytowan DESC, {alias}data_orzeczenia DESC, {alias}nr")
 
 
 @dataclass
 class KluczJednostki:
-    """Tożsamość jednostki w składzie plikowym: skrót aktu i numer po normalizacji."""
+    """Tożsamość jednostki: skrót aktu i numer po normalizacji, a gdy znane — ELI.
+
+    Skrót aktu nie zawsze wystarcza. `akty.akt.skrot` bywa przypięty do
+    aktu-imiennika ze złego rocznika (`KKW` do kodeksu z 1969 r. zamiast
+    z 1997 r.) i wtedy warstwa poprawki v3 kieruje skrót na **inny** akt — ten
+    właściwy skrótu w kolumnie `skrot` w ogóle nie nosi. Dlatego tożsamością
+    jest ELI, gdy tor go ustalił; skrót zostaje dla składu plikowego, który
+    ELI nie indeksuje.
+    """
 
     akt_skrot: str | None
     numer_norm: str | None
     id: int | None = None
+    eli: str | None = None
 
 
 class Sklad:
@@ -50,6 +101,10 @@ class Sklad:
     def __init__(self) -> None:
         self._sqlite: sqlite3.Connection | None = None
         self._kolejka: int | None = None
+        # Licznik kolejki ręcznej na akt. Zmienia się wyłącznie przy biegu
+        # ładowania, nie między odpowiedziami — więc jest buforowany tak samo,
+        # jak gałąź plikowa buforuje swój licznik z metryki biegu.
+        self._kolejka_aktu: dict[str, int] = {}
 
     # — połączenie plikowe —
 
@@ -117,7 +172,14 @@ class Sklad:
     # ───────────────────────────── przepis ──────────────────────────────
 
     def jednostka(self, klucz: KluczJednostki, stan_na: str | None = None) -> dict | None:
-        """Jednostka w brzmieniu na dzień. Brak `stan_na` = brzmienie bieżące."""
+        """Jednostka w brzmieniu na dzień. Brak `stan_na` = brzmienie bieżące.
+
+        Uzupełnia `klucz.id` o tożsamość, którą rozstrzygnął skład. Dalsze kroki
+        złożenia (orzeczenia) pytają wtedy wprost po `przepis_glowny_id`, zamiast
+        drugi raz przechodzić po skrócie aktu i numerze — a że `przepis_glowny_id`
+        jest wtedy stałą, PostgreSQL bierze stronę orzeczeń gotowym porządkiem
+        z indeksu, bez sortowania całego kompletu orzecznictwa przepisu.
+        """
         if wspolne.tryb() == "postgresql":
             return self._jednostka_pg(klucz, stan_na)
         return self._jednostka_pliki(klucz, stan_na)
@@ -140,15 +202,17 @@ class Sklad:
                 LEFT JOIN {w('akty')}.brzmienie b ON b.jednostka_id = j.id
                      AND b.obowiazuje @> coalesce(%(stan)s::date, current_date)
                 WHERE (%(id)s::bigint IS NULL OR j.id = %(id)s)
+                  AND (%(eli)s::text IS NULL OR a.eli = %(eli)s)
                   AND (%(skrot)s::text IS NULL OR a.skrot = %(skrot)s)
                   AND (%(numer)s::text IS NULL OR j.numer_kanon = %(numer)s)
                 LIMIT 1""",
-            {"id": klucz.id, "skrot": klucz.akt_skrot, "numer": klucz.numer_norm,
-             "stan": stan_na},
+            {"id": klucz.id, "eli": klucz.eli, "skrot": klucz.akt_skrot,
+             "numer": klucz.numer_norm, "stan": stan_na},
         )
         if not wiersze:
             return None
         x = wiersze[0]
+        klucz.id = int(x["id"])
         return {
             "nr": x["nr"],
             "adres": x["adres_trwaly"],
@@ -218,18 +282,49 @@ class Sklad:
         }
 
     def brzmienia(self, klucz: KluczJednostki) -> list[dict]:
-        """Wszystkie brzmienia jednostki z zakresami dat — punkt `…/brzmienia`."""
+        """Wszystkie brzmienia jednostki z zakresami dat — punkt `…/brzmienia`.
+
+        `akty.brzmienie` nie ma i nigdy nie miała kolumny `wersja_id` — wersję
+        niesie sam zakres `obowiazuje` (`daterange`), a nie osobny klucz. Punkt
+        wywracał się na tym zapytaniu (`column b.wersja_id does not exist`) przy
+        każdym wywołaniu; kształt tablicy na 15.09.2026 to
+        `id · jednostka_id · obowiazuje · tekst · zrodlo · pewnosc ·
+        akt_zmieniajacy · tsv`.
+
+        Pytanie idzie po `jednostka_id`, gdy punkt go zna — a zna go zawsze, bo
+        adres rozwiązuje się przez ELI. Poprzednia postać pytała po `a.skrot`,
+        więc dla 154 075 aktów **bez** skrótu nie zwracała nic, nawet gdyby
+        zapytanie nie wywracało się wcześniej.
+        """
         if wspolne.tryb() == "postgresql":
             w = wspolne.schemat
-            return wspolne.postgres().pytaj(
-                f"""SELECT b.tekst, b.obowiazuje::text AS obowiazuje, b.wersja_id
+            jednostka_id = self._id_jednostki_pg(klucz)
+            if jednostka_id is None:
+                return []
+            wiersze = wspolne.postgres().pytaj(
+                f"""SELECT b.id, j.numer_kanon AS oznaczenie, j.tytul,
+                           b.tekst, b.zrodlo, b.pewnosc,
+                           b.obowiazuje::text AS obowiazuje,
+                           lower(b.obowiazuje)::text AS obowiazuje_od,
+                           upper(b.obowiazuje)::text AS obowiazuje_do,
+                           upper_inf(b.obowiazuje) AS biezace,
+                           b.akt_zmieniajacy
                     FROM {w('akty')}.brzmienie b
                     JOIN {w('akty')}.jednostka j ON j.id = b.jednostka_id
-                    JOIN {w('akty')}.akt a ON a.id = j.akt_id
-                    WHERE a.skrot = %(skrot)s AND j.numer_kanon = %(numer)s
-                    ORDER BY lower(b.obowiazuje)""",
-                {"skrot": klucz.akt_skrot, "numer": klucz.numer_norm},
+                    WHERE b.jednostka_id = %(jednostka)s
+                    ORDER BY lower(b.obowiazuje) NULLS FIRST, b.id""",
+                {"jednostka": jednostka_id},
             )
+            return [
+                {"id": x["id"], "oznaczenie": x["oznaczenie"], "tytul": x["tytul"],
+                 "tekst": x["tekst"], "obowiazuje": x["obowiazuje"],
+                 "obowiazuje_od": x["obowiazuje_od"],
+                 "obowiazuje_do": x["obowiazuje_do"],
+                 "postac": "bieżące" if x["biezace"] else "historyczne",
+                 "zrodlo": x["zrodlo"], "pewnosc": x["pewnosc"],
+                 "akt_zmieniajacy": x["akt_zmieniajacy"]}
+                for x in wiersze
+            ]
         db = self.sqlite()
         wiersze = db.execute(
             "SELECT id, oznaczenie, tytul, tekst, uchylony, historyczna FROM jednostka "
@@ -255,56 +350,73 @@ class Sklad:
             return self._orzeczenia_pg(klucz, od_nr, ile)
         return self._orzeczenia_pliki(klucz, od_nr, ile)
 
+    def _id_jednostki_pg(self, klucz: KluczJednostki) -> int | None:
+        """Tożsamość jednostki po ELI albo skrócie aktu — gdy woła ją ktoś bez `id`."""
+        if klucz.id is not None:
+            return klucz.id
+        # Bez którejkolwiek tożsamości aktu nie ma czego szukać: sam numer
+        # jednostki („415") mają setki aktów.
+        if not klucz.eli and not klucz.akt_skrot:
+            return None
+        w = wspolne.schemat
+        wiersze = wspolne.postgres().pytaj(
+            f"""SELECT j.id FROM {w('akty')}.jednostka j
+                JOIN {w('akty')}.akt a ON a.id = j.akt_id
+                WHERE (%(eli)s::text IS NULL OR a.eli = %(eli)s)
+                  AND (%(skrot)s::text IS NULL OR a.skrot = %(skrot)s)
+                  AND j.numer_kanon = %(numer)s
+                LIMIT 1""",
+            {"eli": klucz.eli, "skrot": klucz.akt_skrot, "numer": klucz.numer_norm},
+        )
+        if not wiersze:
+            return None
+        klucz.id = int(wiersze[0]["id"])
+        return klucz.id
+
     def _orzeczenia_pg(self, klucz: KluczJednostki, od_nr: int | None,
                        ile: int) -> tuple[list[dict], int]:
+        """Strona orzeczeń przepisu — po `przepis_glowny_id`, porządkiem z indeksu.
+
+        Pytanie idzie po **tożsamości jednostki**, a nie po parze skrót aktu +
+        numer, z jednego powodu: dopiero wtedy `przepis_glowny_id` jest dla
+        planisty stałą i indeks `orzeczenie_porzadek_13_2` daje dwadzieścia
+        wierszy gotowym porządkiem. Przy złączeniu przez `akty.akt` planista
+        musiał wyciągnąć **wszystkie** orzeczenia przepisu (49 764 przy
+        `art. 138 KPA`), policzyć każdemu cytowania i posortować komplet, żeby
+        oddać dwadzieścia — 163 ms na odpowiedź. Skrót aktu jest jednoznaczny
+        (`akty.akt`: 964 skróty, zero powtórzeń), więc wynik jest ten sam.
+        """
         w = wspolne.schemat
-        parametry = {"skrot": klucz.akt_skrot, "numer": klucz.numer_norm,
-                     "od": od_nr, "ile": ile}
-        warunek = f"""FROM {w('orzecznictwo')}.orzeczenie o
-                JOIN {w('akty')}.jednostka j ON j.id = o.przepis_glowny_id
-                JOIN {w('akty')}.akt a ON a.id = j.akt_id
-                WHERE a.skrot = %(skrot)s AND j.numer_kanon = %(numer)s"""
+        jednostka_id = self._id_jednostki_pg(klucz)
+        if jednostka_id is None:
+            return [], 0
+        parametry = {"jednostka": jednostka_id, "od": od_nr, "ile": ile}
         razem = wspolne.postgres().pytaj(
-            f"SELECT count(*) AS ile {warunek}", parametry)[0]["ile"]
-        # `orzecznictwo.orzeczenie` trzyma sąd kluczem obcym do słownika
-        # wspólnego, a liczby cytowań nie trzyma wcale — wychodzi z grafu
-        # rozdz. 9.1 po indeksie `cytowanie (cytowane_nr)`. Liczona jest tylko
-        # dla orzeczeń tego przepisu, nie przy zliczaniu całości.
+            f"""SELECT count(*) AS ile FROM {w('orzecznictwo')}.orzeczenie o
+                WHERE o.przepis_glowny_id = %(jednostka)s""", parametry)[0]["ile"]
+        # Liczba cytowań stoi w kolumnie `orzeczenie.cytowan` policzonej po
+        # biegu grafu (rozdz. 9.1), a nie liczy się przy odsłonie — inaczej
+        # porządek rozdz. 13.2 wymaga przejścia po całym orzecznictwie przepisu.
         wiersze = wspolne.postgres().pytaj(
             f"""SELECT o.nr, {w('wspolne')}.etykieta_nr(o.nr) AS nr_etykieta,
                        o.sygnatura, o.organ, s.nazwa AS sad,
                        o.data_orzeczenia::text AS data,
-                       o.stan_tezy, coalesce(c.cytowan, 0) AS cytowan
+                       o.stan_tezy, o.cytowan
                 FROM {w('orzecznictwo')}.orzeczenie o
-                JOIN {w('akty')}.jednostka j ON j.id = o.przepis_glowny_id
-                JOIN {w('akty')}.akt a ON a.id = j.akt_id
                 LEFT JOIN {w('wspolne')}.sad s ON s.id = o.sad_id
-                LEFT JOIN LATERAL (
-                    SELECT count(*) AS cytowan
-                    FROM {w('orzecznictwo')}.cytowanie k
-                    WHERE k.cytowane_nr = o.nr) c ON true
-                WHERE a.skrot = %(skrot)s AND j.numer_kanon = %(numer)s
+                WHERE o.przepis_glowny_id = %(jednostka)s
                   AND (%(od)s::bigint IS NULL OR o.nr > %(od)s)
-                ORDER BY {self._PORZADEK_PG}
+                ORDER BY {porzadek_pg_sql()}
                 LIMIT %(ile)s""",
             parametry,
         )
         return [self._orzeczenie_json(x) for x in wiersze], int(razem)
 
-    # Porządek z rozdz. 13.2 wyrażony w SQL, żeby strona powstawała bez
-    # wyciągania wszystkich orzeczeń przepisu do pamięci — art. 233 KPC ma ich
-    # blisko 15 tysięcy, a do odpowiedzi idzie dwadzieścia.
-    _RANGA_SQL = ("CASE o.organ " + " ".join(
-        f"WHEN '{organ}' THEN {ranga}" for organ, ranga in RANGA_ORGANU.items()
-    ) + " ELSE 99 END")
-    _STAN_SQL = ("CASE o.stan_tezy WHEN 'z-teza' THEN 0 "
-                 "WHEN 'z-autoteza' THEN 1 ELSE 2 END")
-    _PORZADEK = (f"{_STAN_SQL}, {_RANGA_SQL}, "
+    # Porządek z rozdz. 13.2 w składzie plikowym: te same dwa wyrażenia rangi,
+    # co w PostgreSQL (`stan_sql`, `ranga_sql` — jedno źródło), ale data nazywa
+    # się tu `data`, a liczba cytowań przychodzi ze złączonej tablicy `cytowania`.
+    _PORZADEK = (f"{stan_sql()}, {ranga_sql()}, "
                  "coalesce(c.cytowan, 0) DESC, o.data DESC, o.nr")
-    # Ten sam porządek nad schematem PostgreSQL: tam data nazywa się
-    # `data_orzeczenia`, a liczba cytowań przychodzi ze złączenia bocznego.
-    _PORZADEK_PG = (f"{_STAN_SQL}, {_RANGA_SQL}, "
-                    "coalesce(c.cytowan, 0) DESC, o.data_orzeczenia DESC, o.nr")
 
     def _orzeczenia_pliki(self, klucz: KluczJednostki, od_nr: int | None,
                           ile: int) -> tuple[list[dict], int]:
@@ -362,17 +474,13 @@ class Sklad:
                 f"""SELECT o.nr, o.sygnatura, o.organ, s.nazwa AS sad,
                            wy.nazwa AS wydzial,
                            o.data_orzeczenia::text AS data, o.stan_tezy, o.tresc,
-                           coalesce(c.cytowan, 0) AS cytowan,
+                           o.cytowan,
                            j.numer_kanon, a.skrot, a.eli
                     FROM {w('orzecznictwo')}.orzeczenie o
                     LEFT JOIN {w('akty')}.jednostka j ON j.id = o.przepis_glowny_id
                     LEFT JOIN {w('akty')}.akt a ON a.id = j.akt_id
                     LEFT JOIN {w('wspolne')}.sad s ON s.id = o.sad_id
                     LEFT JOIN {w('wspolne')}.wydzial wy ON wy.id = o.wydzial_id
-                    LEFT JOIN LATERAL (
-                        SELECT count(*) AS cytowan
-                        FROM {w('orzecznictwo')}.cytowanie k
-                        WHERE k.cytowane_nr = o.nr) c ON true
                     WHERE o.nr = %(nr)s""",
                 {"nr": nr},
             )
@@ -454,22 +562,44 @@ class Sklad:
 
     # ─────────────────────────────── linie ──────────────────────────────
 
-    def linie(self, klucz: KluczJednostki) -> list[dict]:
-        """Linie orzecznicze przypięte do jednostki — rozdz. 9."""
+    def linie(self, klucz: KluczJednostki) -> tuple[list[dict], int]:
+        """Linie orzecznicze przypięte do jednostki — rozdz. 9.
+
+        Zwraca **czołówkę** i łączną liczbę linii przypiętych do jednostki.
+        Decyzja 45 mówi „6–10 najbardziej dopasowanych połączeń", więc do
+        odpowiedzi idzie dziesięć pierwszych po porządku miernika,
+        a nie cały zbiór: po przebudowie linii (decyzja 44 — próg spadł do
+        jednego cytowania) popularny przepis ma ich tysiące. `art. 138 KPA`
+        ma 17 839 linii i wyciąganie ich wszystkich do pamięci przekraczało
+        budżet złożenia z rozdz. 13.1 kilkunastokrotnie.
+
+        Łączna liczba jest podana zawsze — tak samo jak przy orzeczeniach
+        (rozdz. 13.2) — żeby ucięcie nie było ciche.
+        """
         if wspolne.tryb() == "postgresql":
             w = wspolne.schemat
+            jednostka_id = self._id_jednostki_pg(klucz)
+            if jednostka_id is None:
+                return [], 0
+            parametry = {"jednostka": jednostka_id, "ile": LINII_NA_ODPOWIEDZ}
+            zrodlo = (f"FROM {w('pismiennictwo')}.linia l "
+                      "WHERE l.jednostka_id = %(jednostka)s")
+            razem = wspolne.postgres().pytaj(
+                f"SELECT count(*) AS ile {zrodlo}", parametry)[0]["ile"]
             wiersze = wspolne.postgres().pytaj(
                 # Decyzje 44–45: linia powstaje z cytowania, a jej wagę niesie
                 # liczba mocno dopasowanych wiązań i znacznik ugruntowania.
+                # Pytanie po `jednostka_id` (nie po skrócie aktu) z tego samego
+                # powodu, co przy orzeczeniach: dopiero stała pozwala wziąć
+                # czołówkę z indeksu `linia_jednostka_porzadek`, zamiast sortować
+                # wszystkie 17 839 linii `art. 138 KPA`, żeby oddać dziesięć.
                 f"""SELECT l.nr, l.rodzaj, l.tytul, l.orzeczen, l.orzeczenie_wiodace,
                            l.pochodzenie, l.cytowan, l.wiazan_mocnych, l.ugruntowana
-                    FROM {w('pismiennictwo')}.linia l
-                    JOIN {w('akty')}.jednostka j ON j.id = l.jednostka_id
-                    JOIN {w('akty')}.akt a ON a.id = j.akt_id
-                    WHERE a.skrot = %(skrot)s AND j.numer_kanon = %(numer)s
+                    {zrodlo}
                     ORDER BY l.ugruntowana DESC, l.wiazan_mocnych DESC,
-                             l.orzeczen DESC, l.nr""",
-                {"skrot": klucz.akt_skrot, "numer": klucz.numer_norm},
+                             l.orzeczen DESC, l.nr
+                    LIMIT %(ile)s""",
+                parametry,
             )
             return [
                 {"nr": wspolne.numer(x["nr"]), "rodzaj": x["rodzaj"],
@@ -479,8 +609,12 @@ class Sklad:
                  "ugruntowana": x["ugruntowana"],
                  "orzeczenie_wiodace": wspolne.numer(x["orzeczenie_wiodace"])}
                 for x in wiersze
-            ]
+            ], int(razem)
         db = self.sqlite()
+        razem = db.execute(
+            "SELECT count(*) FROM linia WHERE akt_skrot = ? AND numer_norm = ?",
+            (klucz.akt_skrot, klucz.numer_norm),
+        ).fetchone()[0]
         return [
             {"nr": self.nr_bytu("linia", x["id"]), "id": x["id"], "rodzaj": x["rodzaj"],
              "tytul": x["tytul"],
@@ -489,8 +623,9 @@ class Sklad:
              "sciezka": x["sciezka"]}
             for x in db.execute(
                 "SELECT * FROM linia WHERE akt_skrot = ? AND numer_norm = ? "
-                "ORDER BY orzeczen DESC", (klucz.akt_skrot, klucz.numer_norm))
-        ]
+                "ORDER BY orzeczen DESC LIMIT ?",
+                (klucz.akt_skrot, klucz.numer_norm, LINII_NA_ODPOWIEDZ))
+        ], int(razem)
 
     def linie_orzeczenia(self, nr: int) -> list[dict]:
         """Linie, do których należy orzeczenie — punkt `/orzeczenia/{nr}/linia`."""
@@ -520,17 +655,18 @@ class Sklad:
         """Wszystkie komentarze do jednostki, w pełnej treści, stan prawny malejąco."""
         if wspolne.tryb() == "postgresql":
             w = wspolne.schemat
+            jednostka_id = self._id_jednostki_pg(klucz)
+            if jednostka_id is None:
+                return []
             wiersze = wspolne.postgres().pytaj(
                 f"""SELECT k.nr, p.tytul AS publikacja, k.autor,
                            k.stan_prawny::text AS stan_prawny, k.tresc
                     FROM {w('pismiennictwo')}.komentarz k
-                    JOIN {w('akty')}.jednostka j ON j.id = k.jednostka_id
-                    JOIN {w('akty')}.akt a ON a.id = j.akt_id
                     LEFT JOIN {w('pismiennictwo')}.publikacja p
                            ON p.id = k.publikacja_id
-                    WHERE a.skrot = %(skrot)s AND j.numer_kanon = %(numer)s
+                    WHERE k.jednostka_id = %(jednostka)s
                     ORDER BY k.stan_prawny DESC NULLS LAST""",
-                {"skrot": klucz.akt_skrot, "numer": klucz.numer_norm},
+                {"jednostka": jednostka_id},
             )
             return [
                 {"nr": wspolne.numer(x["nr"]), "publikacja": x["publikacja"],
@@ -632,14 +768,36 @@ class Sklad:
 
     # ─────────────────────────────── kolejka ────────────────────────────
 
-    def kolejka_aktu(self, klucz: KluczJednostki) -> dict:
-        """Ile orzeczeń powołujących ten akt nie ma jeszcze przepisu głównego."""
+    def kolejka_aktu(self, klucz: KluczJednostki, eli: str | None = None) -> dict:
+        """Ile orzeczeń powołujących **ten akt** nie ma jeszcze przepisu głównego.
+
+        Pole `kolejka` z rozdz. 13.2 mówi agentowi, na ile komplet orzecznictwa
+        przy tym przepisie jest kompletny. Liczone są pozycje kolejki ręcznej
+        etapu `przepis-glowny`, które wskazały ELI tego aktu: orzeczenie powołało
+        przepis tego aktu, ale jednostki nie ma w `akty.jednostka`, więc przepisu
+        głównego nie dostało (`jednostka-poza-aktem`, 60 277 pozycji).
+
+        Pozycje z powodem `bez-przepisu-glownego` (868 296) do żadnego aktu nie
+        należą — mają `dane->>'eli'` puste, bo w orzeczeniu nie dało się rozwiązać
+        **żadnego** powołania. Do licznika „w akcie" nie wchodzą i wchodzić nie
+        mogą; poprzednia postać zapytania liczyła właśnie je, bez warunku na akt,
+        i zwracała tę samą globalną liczbę przy każdej odpowiedzi — 55–67 ms na
+        pełne przejście po `wspolne.kolejka_reczna` (1,69 mln wierszy).
+        """
         if wspolne.tryb() == "postgresql":
-            w = wspolne.schemat
-            wiersze = wspolne.postgres().pytaj(
-                f"""SELECT count(*) AS ile FROM {w('wspolne')}.kolejka_reczna k
-                    WHERE k.powod = 'bez-przepisu-glownego'""", {})
-            return {"orzeczen_bez_przepisu_glownego_w_akcie": int(wiersze[0]["ile"])}
+            if not eli:
+                return {"orzeczen_bez_przepisu_glownego_w_akcie": None,
+                        "powod_braku": "nie znam ELI aktu, więc nie ma po czym liczyć"}
+            if eli not in self._kolejka_aktu:
+                w = wspolne.schemat
+                wiersze = wspolne.postgres().pytaj(
+                    f"""SELECT count(*) AS ile FROM {w('wspolne')}.kolejka_reczna k
+                        WHERE k.etap = 'przepis-glowny'
+                          AND k.rozstrzygnieto IS NULL
+                          AND k.dane->>'eli' = %(eli)s""", {"eli": eli})
+                self._kolejka_aktu[eli] = int(wiersze[0]["ile"])
+            return {"orzeczen_bez_przepisu_glownego_w_akcie": self._kolejka_aktu[eli],
+                    "zrodlo_licznika": "wspolne.kolejka_reczna, etap przepis-glowny"}
         # Licznik pochodzi z metryki biegu indeksu, nie z liczenia przy odsłonie —
         # przejście po 2,87 mln orzeczeń kosztowałoby rząd 300 ms na każdą
         # złożoną odpowiedź.
@@ -688,16 +846,19 @@ def zloz(sklad: Sklad, klucz: KluczJednostki, stan_na: str | None = None,
         numer_norm=klucz.numer_norm
                    or rz.norm_jednostka(_numer_z_oznaczenia(przepis["numer_kanon"])),
         id=klucz.id,
+        eli=klucz.eli or przepis.get("akt", {}).get("eli"),
     )
     strona, razem = sklad.orzeczenia_po_przepisie(klucz_pelny, od_nr, orzeczen)
+    linie, linii_razem = sklad.linie(klucz_pelny)
     return {
         "przepis": przepis,
         "orzeczenia": strona,
         "orzeczen_razem": razem,
         "orzeczen_nastepna_strona": strona[-1]["nr"] if len(strona) == orzeczen else None,
-        "linie": sklad.linie(klucz_pelny),
+        "linie": linie,
+        "linii_razem": linii_razem,
         "komentarze": sklad.komentarze(klucz_pelny),
-        "kolejka": sklad.kolejka_aktu(klucz_pelny),
+        "kolejka": sklad.kolejka_aktu(klucz_pelny, przepis.get("akt", {}).get("eli")),
         "zrodlo_danych": wspolne.tryb(),
     }
 

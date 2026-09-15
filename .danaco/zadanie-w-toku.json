@@ -1,0 +1,279 @@
+{
+  "opis": "Kompletny plan wykonawczy domykajacy bledy, braki i luki bazy lex; nastepnie raport koncowy planujacy budowe komponentow silnikowych przy bazie lex: cotygodniowa aktualizacja (niedziela 24:00-6:00) do bazy roboczej z pewnych zrodel, wersjonowanie aktow i orzecznictwa, powiadomienie e-mail o zakresie, osobny skrypt testu sprawnosci i poprawnosci, automatyczna synchronizacja na produkcje po przejsciu testu, migawka produkcyjna do /kopie (jeden nadpisywany plik z data), cofniecie przy pogorszeniu i przeniesienie do /aktualizacje/cofniete, zrodla przyjete do /aktualizacje/dodane, pelne przygotowanie aktualizacji (indeksowanie, wektorowanie, powiazania), silniki wykonujace, testujace, zatwierdzajace i cofajace, samowystarczalnosc bez ingerencji przez miesiace, silniki wyszukiwania, generowania i ekstrakcji, generator PDF wg standardu Danaco Core dla kazdego aktu i orzeczenia w repozytorium lex, integracja z danaco-lex.pl, e-kancelaria.app, danaco-hub, eadmin, plugin danaco lexai, danaco core",
+  "rozpoczeto": "2026-09-15T14:53:15.885901+00:00",
+  "katalogProjektu": "/danaco/projekty/danaco-lex",
+  "prob": 0,
+  "kroki": [
+    {
+      "czas": "2026-09-15T14:55:50.268273+00:00",
+      "tekst": "Rejestr luk: kontrola/rejestr_luk.py mierzy 18 pozycji, 9 otwartych (3 krytyczne). Ustalenia: orzeczenia maja zerowa tresc w bazie (2,87 mln, 2,71 mln brak-u-zrodla), 43 120 aktow w mocy ma tekst ale nie ma rozbioru na jednostki, brak poziomu ustepu, agent #2 wstawil 135 313 jednostek pkt, agent #3 rozebral tylko 20 000 norm z 158 634."
+    },
+    {
+      "czas": "2026-09-15T14:58:33.479003+00:00",
+      "tekst": "Etap I dopisany do zlecenia: pelne domkniecie bazy instytucji przed pracami nad baza lex. Stan wejsciowy: zlozenie przeliczone 15.09 (3306 jednostek, 19030 urzedow, 7078 osob, repozytorium 22347 kart, 0 zerwanych odnosnikow). Do domkniecia: 838 rekordow bez wlasnej podmiotowosci do spiecia z jednostka nadrzedna, 591 rekordow Policji i strazy gminnej bez kanalu, S6 bez wynikow, S1 bez raportu, 4 sporne, infolinie KAS/ZUS."
+    },
+    {
+      "czas": "2026-09-15T14:59:25.269367+00:00",
+      "tekst": "Regresja #1 naprawiona u zrodla: warstwa rdzeni w uslugi/zapytania/skroty.py rozwiazuje skrot w przypadku zaleznym (ustawy o Policji, Konstytucji RP, ordynacji podatkowej, kodeksu karnego wykonawczego). Spor imiennikow rozstrzyga moc obowiazujaca. Test uslugi/zapytania/test_skroty.py: 21 prob, 0 bledow. Ustalenie: skrotow nie nadaje sie aktom nowelizujacym (tytul seryjny to standard) - naprawa idzie przez rozwiazywanie, nie przez dopisywanie skrotow."
+    },
+    {
+      "czas": "2026-09-15T15:01:25.749045+00:00",
+      "tekst": "Commit 0de847a: warstwa rdzeni skrotow + 31 skrotow prawniczych + rejestr luk. Pozycja krytyczna skrot-aktu-docelowego zamknieta (0). Usluga :8713 przeladowana, cztery zapytania kontrolne wracaja torem doslownym na wlasciwy akt."
+    },
+    {
+      "czas": "2026-09-15T15:03:28.047027+00:00",
+      "tekst": "Plan domkniecia bazy zapisany: dokumentacja/PLAN-DOMKNIECIA-BAZY.md, 9 etapow E1-E9, bramki akceptacji, kolejnosc z zaleznosciami, ryzyka. E1 domkniete."
+    },
+    {
+      "czas": "2026-09-15T15:06:43.524556+00:00",
+      "tekst": "S9: narzedzie spnij_podrzedne.py spina komorki bez podmiotowosci z jednostka nadrzedna. 796 powiazan (152+1 zespoly kuratorskie -> sad rejonowy, 69 opiniodawczych -> sad okregowy, 302 zespoly orzekania -> starostwo, 204 inspektoraty i 68 biur terenowych ZUS -> oddzial wprost z wykazu ZUS pobranego 15.09). Wszystkie 272 powiazania ZUS i wszystkie sadowe zweryfikowane niezaleznie: 0 bledow. Odrzucone pierwsze podejscie dopasowania po rdzeniach 3-znakowych - mylilo Legnice z Legionowem (43 blednych powiazan), zastapione dopasowaniem pelnym czlonem nazwy. Adresu nadrzednej NIE kopiuje do pol dziecka. Zostaly 2 przypadki: brak starostwa dla powiatu bialogardzkiego i dublet II Inspektorat ZUS w Lodzi."
+    },
+    {
+      "czas": "2026-09-15T15:10:38.405013+00:00",
+      "tekst": "E3 domkniety: poziom ustepu w bazie. baza/naprawy/15_ustepy_z_brzmien.py wstawil 106 578 ustepow z 26 566 artykulow (odrzuty nazwane, sklejenie kontrolowane). Tor doslowny czyta adres glebszy niz artykul (_numery_adresu), etykieta pokazuje 'Art. 59 ust. 4' zamiast klucza bazy. Usluga zapytan :8713 przeniesiona pod systemd (danaco-lex-zapytania.service) - wczesniej chodzila bez nadzoru i ginela razem z powloka."
+    },
+    {
+      "czas": "2026-09-15T15:11:49.476444+00:00",
+      "tekst": "Zlozenie z S9: 19022 urzedy (8 dubletow usunietych), 3070 powiazan z jednostka nadrzedna (kuratorzy, opiniodawcze, zespoly orzekania, ZUS, 2040 USC, 235 strazy gminnych). Do scal_sekcje.py dolozona obsluga S9 i usuniec dubletow (usuniecia.jsonl - rekord wychodzi z bazy razem z wierszami wskazujacymi na niego, zamiast klamliwego oznaczenia 'nieczynna'). zbuduj_repozytorium.py: karta komorki pokazuje teraz skrytke ePUAP/ADE jednostki nadrzednej, podpisana jej nazwa, zamiast 'brak w bazie'; katalogi wynikowe czyszczone przed budowa, bo po usunietym dublecie zostawala sierota. Repozytorium 22339 kart, 0 zerwanych odnosnikow, 0 sierot, kod 0. SQLite 58,9 MB."
+    },
+    {
+      "czas": "2026-09-15T15:15:10.282611+00:00",
+      "tekst": "Rozstrzygniete infolinie: Katalog Podmiotow Publicznych podaje te sama infolinie KIS przy 368 z 380 urzedow skarbowych, wiec numeru miejscowego nie ma skad wziac - numer zostaje, ale karta podpisuje go 'infolinia krajowa, nie numer tej jednostki' (403 karty). Rozstrzygniete braki kanalu Policji: 381 z 386 jednostek bez kanalu odnaleziono w Katalogu i zadna nie ma tam ani ADE, ani ESP - luka jest w zrodle urzedowym, nie w naszej bazie. Z Katalogu dobrane jeszcze 133 pola (128 telefonow, 2 ADE, 2 ePUAP, 1 www). Zlozenie: 19022 urzedy, 3203 uzupelnienia S9, repozytorium 22339 kart, kod 0."
+    },
+    {
+      "czas": "2026-09-15T15:18:04.094656+00:00",
+      "tekst": "Operator potwierdzil 7 dziur krytycznych i zlecil 7 orkiestracji po 4 agentow. Potwierdzone pomiarami na zywo: (1) 43 120 aktow w mocy z tekstem bez jednostek; (2) 2 855 295 orzeczen bez tresci z kluczem, ~93% dopasowalne do plikow zrodlowych; (3) 112 435 tez z norma bez rozbioru; (4) brak kolekcji lex_tezy - 887k tez poza wektorami; (5) brak kolekcji lex_orzeczenia; (6) wektory jednostek 90 043/450 289 w mocy, tytuly 9,6%; (7) powolania wskazuja 21 512 jednostek (4%), 928 573 orzeczen bez przepisu glownego. Commit 8fa9a85 utrwala prace wstepna."
+    },
+    {
+      "czas": "2026-09-15T15:19:19.033987+00:00",
+      "tekst": "S6 domknieta: zloz_wyniki.py na zachowanym materiale roboczym dal 272 poprawki, 1921 uzupelnien (1726 e-maili), 138 osob, 688 watpliwych. Do scal_sekcje.py dolozona stala bramka na adres jednostki macierzystej: odrzuca skrytke przypisana komorce bez podmiotowosci prawnej (165) oraz jeden adres u instytucji roznego rodzaju z roznych miejscowosci, ktorych nie laczy jednostka nadrzedna (44) - to wylapalo m.in. skrytke Sadu Rejonowego w Jeleniej Gorze wpisana czterem osrodkom kuratorskim i kancelaria@cyfra.gov.pl wpisany GOPS-owi w Gizalkach. Regula przepuszcza wspolna skrytke oddzialow jednego podmiotu (WIORiN, NIK) - pierwsza, ostrzejsza wersja odrzucala 346 wierszy, w tym prawidlowe; po zawezeniu 209. Delegatury organow centralnych spiete z organem (64)."
+    },
+    {
+      "czas": "2026-09-15T15:21:08.690392+00:00",
+      "tekst": "Uruchomiono workflow domkniecie-lex-7x4 (Run wf_8718f2a6-446): 7 orkiestracji po 4 agentow (badacz, wykonawca, testujacy, zatwierdzajacy), praca sucha bez zapisu na produkcje, wlasciwe wczytania sekwencjonuje koordynator z migawkami. Grupa G7 rozszerzona o metadane orzeczen (sad 506k, duplikaty 104k, galaz 60k, data 15k, sygnatura 651). Rownolegle rozpoczynam projekt warstwy silnikow automatyzacji."
+    },
+    {
+      "czas": "2026-09-15T15:22:50.536829+00:00",
+      "tekst": "Domkniete wszystkie 4 sporne i usterki punktowe. RDOS Olsztyn i Poznan oraz Lubelski UW rozstrzygniete pobraniem stron urzedowych; do scal_sekcje.py dolozona regula: przy rownej pewnosci rozstrzyga liczba niezaleznych sekcji za wartoscia. Baborow: kolizja byla pozorna - domena gminy obsluguje urzad miejski i USC, wiec domena rozpoznaje tozsamosc dopiero razem z rodzajem; urzad dopisany (86 nowych), nazwa poprawiona na 'w Baborowie'. Starostwo w Bialogradzie -> Bialogardzie wraz z miejscowoscia, powiatem i TERYT. Wycofane 131 telefonow z Katalogu Podmiotow Publicznych - okazaly sie numerami bez kierunkowego albo z doklejonym prefiksem, nie do wybrania. Stan: 19023 urzedy, 3306 jednostek, 7215 osob, 0 spornych, repozytorium 22340 kart, 0 zerwanych odnosnikow, 0 sierot, kod 0."
+    },
+    {
+      "czas": "2026-09-15T15:23:55.364133+00:00",
+      "tekst": "Projekt warstwy silnikow zapisany (dokumentacja/PLAN-SILNIKOW-LEX.md): dwie bazy, obieg /kopie i /aktualizacje, 6 silnikow (aktualizacja, przygotowanie, test, synchronizacja, cofanie, powiadomienie), harmonogram niedziela 24:00-6:00, wylacznik STOP, kolejnosc budowy od silnikow ochronnych. Zidentyfikowany istniejacy generator PDF :8796 (WeasyPrint, papeterie danaco-lex i e-kancelaria)."
+    },
+    {
+      "czas": "2026-09-15T15:26:11.466429+00:00",
+      "tekst": "Silnik migawki produkcyjnej gotowy (produkcja/silniki/migawka.py): pg_dump + migawki Qdrant do jednego nadpisywanego katalogu /danaco/projekty/danaco-lex/bazy-danych/lex-migawka, manifest z data i liczbami, podmiana atomowa, tryb pustej aktualizacji. Sciezki kontrolne i funkcja liczb sprawdzone. Obieg /danaco/projekty/danaco-lex/produkcja/aktualizacje zalozony z sudo."
+    },
+    {
+      "czas": "2026-09-15T15:27:49.950468+00:00",
+      "tekst": "Domkniete raporty i usterki postaci pol. S6 RAPORT.md wytworzony (metryka_raport.py + raport.py), S1 RAPORT.md napisany na podstawie METRYKA.json i plikow wyjsciowych sekcji. Wykryta i usunieta w S1 ta sama wada kierownictwa co w S8: szesc osob figurowalo przy jednej jednostce raz jako szef, raz jako wlasny zastepca - sprawdzenie strony Prokuratury Rejonowej w Chojnicach potwierdzilo, ze prawdziwy jest wpis szefa; scal_sekcje.py odrzuca teraz takie pary trwale. Dolozona kontrola postaci kodu pocztowego przy scalaniu. Wadliwe adresy www 30 -> 4, wadliwe kody pocztowe 0. E-mail 9023 -> 14007."
+    },
+    {
+      "czas": "2026-09-15T15:30:24.156829+00:00",
+      "tekst": "Warstwa ochronna silnikow zbudowana i przetestowana sucho: produkcja/silniki/{migawka,powiadomienie,obieg}.py + jednostki systemd (timer niedziela 00:00 Persistent + RandomizedDelaySec 6h = okno 24:00-6:00, service oneshot lancucha). Powiadomienie bierze SMTP z konfiguracji (serwer mail.danaco-group.pl istnieje - uzywa go usluga kont). Kroki danych (aktualizacja, przygotowanie, test, synchronizacja) czekaja na lex_robocza i narzedzia domkniecia z workflow."
+    },
+    {
+      "czas": "2026-09-15T15:30:27.173462+00:00",
+      "tekst": "Domknieta dokumentacja bazy instytucji: S9/RAPORT.md, README bazy podniesiony do wersji 2.0.0 ze stanem koncowym, KONTROLA-BAZY.md przeliczona i rozszerzona o kolumne 'bez kanalu' (e-mail, ePUAP albo ADE - wlasny albo jednostki nadrzednej), bo sama kolumna 'bez e-maila' mylila: OPS-y pokazywaly 1096 brakow, a bez jakiegokolwiek kanalu jest ich 8. Stan koncowy: 22329 instytucji, 7209 osob funkcyjnych, 0 spornych, 0 zerwanych powiazan, 2457 instytucji bez kanalu (1852 kancelarie notarialne i 386 jednostek Policji - luki w zrodlach urzedowych)."
+    },
+    {
+      "czas": "2026-09-15T15:32:22.870948+00:00",
+      "tekst": "ETAP I ZAMKNIETY. Narzedzia przeniesione do wersjonowanego katalogowanie/instytucje/ (11 plikow: cztery narzedzia skladania, kontrola_bazy, trzy narzedzia S9, stan.sh, UMOWA.md, S9-SKLADANIE.md), sciezki w README bazy i w zbuduj_s9.sh poprawione, caly lancuch przeliczony z nowego miejsca: 19023 urzedy, 3306 jednostek, 7209 osob, 0 spornych, repozytorium 22340 kart, kod 0. ruff: poprawione wlasne narzedzia, pozostale 18 zgloszen to styl w kodzie zastanym (B023 to falszywe trafienia - lambdy wolane natychmiast w pole()). Przechodze do Etapu II: plan wykonawczy bazy lex."
+    },
+    {
+      "czas": "2026-09-15T15:32:28.322723+00:00",
+      "tekst": "Zweryfikowano na skale zysk z rozszerzenia slownika o nazwy aktow: art. N ustawy o X dla aktow bez skrotu wraca torem doslownym na wlasciwy ELI w 88,4% (250 prob), tor doslowny 90,4%. Przed zmiana ta kategoria (343 647 jednostek) spadala w calosci na tor wektorowy. Niedopasowania to akty nowelizujace o tytule seryjnym - celowo niewymuszane. Sprawdzian: kontrola/adres_po_nazwie.py."
+    },
+    {
+      "czas": "2026-09-15T15:33:42.428351+00:00",
+      "tekst": "Silnik testujacy gotowy (produkcja/silniki/test_aktualizacji.py): stan-przed vs stan-po, werdykt zielony/czerwony/pusty, prog spadku wskaznika 1pp, spina wskaznik_trafien i rejestr_luk. Warstwa ochronna silnikow kompletna (migawka, test, obieg, powiadomienie, jednostki systemd). Silniki danych (aktualizacja/przygotowanie/synchronizacja) czekaja na lex_robocza po domknieciu."
+    },
+    {
+      "czas": "2026-09-15T15:37:51.642659+00:00",
+      "tekst": "Runbook wczytania domkniecia gotowy (produkcja/silniki/RUNBOOK-WCZYTANIE.md): 9 krokow na silnik (werdykt, suchy bieg, migawka, stan-przed, wczytanie partiami CONCURRENTLY, rejestr, wskaznik, decyzja, przeladowanie uslugi), kolejnosc wczytan G3->G1->G7->G2->G6->G4->G5. Pamiec zaktualizowana o 7 dziur i plan silnikow."
+    },
+    {
+      "czas": "2026-09-15T15:39:57.149380+00:00",
+      "tekst": "Silnik bazy roboczej gotowy (produkcja/silniki/baza_robocza.py): klon schematu lex->lex_robocza potokiem pg_dump|psql, weryfikacja liczby tablic (52=52), tryb usun. Mechanizm sprawdzony end-to-end i sprzatniety. Fundament pod silniki przygotowania i synchronizacji."
+    },
+    {
+      "czas": "2026-09-15T15:40:33.605487+00:00",
+      "tekst": "ETAP II start. Domknieta luka krytyczna E4 (rozbior normy tezy): poprzedni bieg stanal na 20000 norm (proba z --limit), pelny bieg 2026-09-15-b dal 194109 norm i 220239 przypiec (213673 do warstwy 1), 119935 orzeczen osiagalnych norma tezy. Poprawione dwie wady w kontroli: (1) rejestr_luk.py zlaczal norma_tezy.teza_id z teza.nr, a kolumna niesie teza.id - pozycja pokazywala pelna liczbe tez z norma niezaleznie od biegu i nie moglaby sie domknac nigdy; (2) normy_tez_wczytaj.py --sprawdzenia wywalal sie na 'NOT IN %s' (psycopg 3 nie rozwija krotki) i porownywal liczbe orzeczen do wartosci z proby 20000 w pasmie 1% - zamienione na dolna granice z pelnego biegu. Luk otwartych 12 -> 11. Zmierzone tempo wektorow BGE-M3 na tym serwerze: 45,5 etykiety/s przy 8 watkach (4 watki 27,4; 16 i 24 watki gorzej - skalowanie intra-op sie nasyca)."
+    },
+    {
+      "czas": "2026-09-15T15:43:08.338583+00:00",
+      "tekst": "Migawka bazowa produkcji zdjeta i zweryfikowana (produkcja/silniki/migawka.py na zywych danych): /danaco/kopie/lex/migawka = lex-dump (toc.dat + 49 plikow danych) + lex_akty.snapshot 758MB + lex_przepisy.snapshot 491MB + manifest z liczbami, 2,9GB, rc=0. Punkt odtworzenia przed faza wczytan gotowy. Poprawiono sciezke: /danaco/kopie/lex/ (katalog moj, bo /danaco/kopie/ nalezy do root)."
+    },
+    {
+      "czas": "2026-09-15T15:46:37.910010+00:00",
+      "tekst": "Pomiar E5 (25312 aktow w mocy bez tekstu): rozklad powodow to 15019 'brak-w-eli', 10209 'tylko-skan', 84 'ocr-nieuzyteczny'. Proba 30 aktow oznaczonych 'brak-w-eli': WSZYSTKIE 30 maja tekst do pobrania - 27 jako HTML powyzej 2 kB, 3 tylko jako PDF. Flaga jest falszywie ujemna: powod_braku() w akty_tekst.py wyprowadza ja z lokalnego pola 'postacie_w_rejestrze', a nie z odpytania ELI, i kazdy zestaw postaci inny niz {O} albo {O,W} laduje w 'brak-w-eli'. UWAGA metodyczna: pierwszy pomiar sprawdzal sam kod HTTP i dal 30/30 HTML - ELI zwraca 200 z pustym cialem, wiec liczyc trzeba rozmiar tresci. UWAGA srodowiskowa: na tej bazie pracuje rownolegla sesja (workflow wf_8718f2a6) - o 17:43 wykonala pg_dump i restart klastra; nie uruchamiam ciezkich zapisow na wspoldzielonej bazie."
+    },
+    {
+      "czas": "2026-09-15T15:51:19.415109+00:00",
+      "tekst": "Napisany PLAN-DOMKNIECIA-BAZY.md wydanie 2.0.0 (383 wiersze): 11 pozycji otwartych z miarami, rozklady ktorych rejestr nie pokazuje, zmierzony koszt czasowy kazdego biegu, bramki akceptacji rozszerzone o warunek sprawdzenia samego zapytania mierzacego, kolejnosc 12 krokow z zaleznosciami, ryzyka (w tym rownolegla sesja na tym samym klastrze) i piec spraw do decyzji Operatora. Wydanie pierwsze zachowane w scratchpadzie. Polszczyzna sprawdzona LanguageToolem na samej prozie (bez tabel, kotwic i bytow kodu): poprawione cudzyslowy zamykajace, zgoda liczebnika przy 1564 pozycjach i polpauza w 'wejsciem-wyjsciem'; zapis '98 %' ze spacja zostaje, bo tak pisze caly repozytoriumi. UWAGA: PLAN-SILNIKOW-LEX.md pisze rownolegla sesja (zmiana o 15:47) - nie dotykam go, zeby nie nadpisac jej pracy."
+    },
+    {
+      "czas": "2026-09-15T15:54:35.713951+00:00",
+      "tekst": "E5 krok 1 wykonany: rozdzielone 'brak w zrodle' od 'zaleglosci pobrania'. ELI deklaruje przy tych aktach postacie H,I,O i textHTML=true, a regula powod_braku() zwracala 'brak-w-eli' dla kazdego zbioru postaci innego niz {O} albo {O,W}. Dolozony czwarty powod 'nie-pobrano' (kod, schemat i CHECK w bazie), napisany baza/naprawy/19_powod_braku_tekstu.py z kopia cofniecia w naprawy.powod_braku_20260915. Przeklasyfikowane 24482 z 24612 aktow. Nowy rozklad dla 25312 aktow w mocy bez tekstu: nie-pobrano 14987, tylko-skan 10209, ocr-nieuzyteczny 84, brak-w-eli 32. Naprawde poza zasiegiem zrodla sa 32 akty, nie 15019."
+    },
+    {
+      "czas": "2026-09-15T15:56:21.278656+00:00",
+      "tekst": "E2 rozpoznane i czesciowo wykonane. Uruchomiony baza/naprawy/16_segmentacja_aktow_w_mocy.py: wstawione 200 jednostek w 70 aktach, 3789 do kolejki recznej z jawnym powodem; precyzja bramki 99,56% na 6392 aktach z prawda. Zmierzony prawdziwy ksztalt luki 43120: tylko 12454 akty sa typu majacego jednostki redakcyjne (rozporzadzenie, ustawa, dekret, zarzadzenie, uchwala) - pozostale 30666 to postanowienia, obwieszczenia, komunikaty i ogloszenia, ktore jednostek redakcyjnych nie maja, wiec nie ma tam czego rozbierac. Z tych 12454 az 12361 ma tekst w postaci 'O' albo 'O-ocr', czyli ze skanu. Sprawdzone w rejestrze ELI: lepsza postac tekstu (H/T/U) istnieje tylko dla 127 z nich, a 12234 sa w ELI wylacznie jako obraz. Waskim gardlem E2 nie jest wiec pobranie, tylko jakosc OCR - to zmienia kolejnosc w planie."
+    },
+    {
+      "czas": "2026-09-15T15:56:40.565677+00:00",
+      "tekst": "UWAGA zasieg: agenci workflow (brak izolacji worktree) edytowali moje scommitowane pliki - oba plany (PLAN-DOMKNIECIA przepisany +324/-146, PLAN-SILNIKOW sciezki zmienione na projektowe wbrew doslownym /kopie i /aktualizacje Operatora), rejestr_luk.py +24, pokrycie_tresci.py +45. Kod wyszukiwania (skroty, tory, 15_ustepy) NIETKNIETY. Produkcja bezpieczna (praca sucha, migawka jest, wszystko w gicie). Plan: po zakonczeniu workflow jedna rekonsyliacja - przywrocic sciezki Operatora, przejrzec przerobki, wykonac zatwierdzone wczytania."
+    },
+    {
+      "czas": "2026-09-15T15:59:11.749235+00:00",
+      "tekst": "NAJWAZNIEJSZE USTALENIE ETAPU II: treść orzeczen nie jest granica korpusu, tylko zalegloscia wczytania. Rozszerzylem kontrola/pokrycie_tresci_orzeczen.py o tor korpusu (8,5 GB, wszystkie organy) i zmierzylem: korpus sam pokrywa 2 424 022 z 2 555 612 orzeczen bez tresci, czyli 94,9%. Rozklad po organach: WSA 1 398 107, NSA 301 751, SN 199 920, SO 157 763, sady powszechne 143 348, SA 92 301, SR 36 781, KIO 22 075, TK 10 372, TSUE 3 588. Interpretacje (198 254) nie dopasowaly sie i tak ma byc - stoja poza szescioma komponentami. Srednia dlugosc tresci 23 413 znakow, czyli rzedu 57 GB tekstu surowego dla 2,42 mln orzeczen; baza urosnie z 20 GB do rzedu 40 GB, dysku jest 366 GB. Ladowacz ma gotowy tryb --tylko-tresc. NIE uruchamiam tego biegu: to najwiekszy pojedynczy zapis do produkcji w calym planie, a regula projektu mowi, ze taki zapis idzie dopiero po zdjeciu migawki produkcyjnej - ktora buduje rownolegla sesja."
+    },
+    {
+      "czas": "2026-09-15T16:04:37.964972+00:00",
+      "tekst": "Napisany dokumentacja/RAPORT-DOMKNIECIA-15-09.md (197 wierszy): co zamkniete, trzy wady pomiaru a nie danych, co zmierzone i co sie przez to zmienilo, co zostaje otwarte z miarami, czego warstwa silnikow potrzebuje zeby ruszyc, ryzyko nadrzedne braku kopii. Uzgodnione z rownolegla sesja danaco-lex-c2: ona prowadzi PLAN-SILNIKOW-LEX.md, ja PLAN-DOMKNIECIA-BAZY.md; potwierdzila moje ustalenie o tresci orzeczen i sprostowala wlasny raport dla Operatora. Dopisany do obu dokumentow krok 0: przycinanie archiwum WAL przed biegiem tresci (archiwum uroslo do 71 GB w 13 godzin, przycinania nie ma). Uruchomione liczenie wektorow tez: 894 268 etykiet, okolo 5,5 h."
+    },
+    {
+      "czas": "2026-09-15T16:33:06.133326+00:00",
+      "tekst": "E11 w toku i przyspieszone. Dolozony do licz_wektory_onnx.py podzial na plastry (czwarty argument N/i, osobny plik na plaster) i katalogowanie/scal_plastry.py sprawdzajacy, czy plastry razem daja dokladnie tyle wektorow, ile etykiet. Bieg tez przestawiony z jednego procesu na trzy: z 11,6 h na okolo 4 h; policzone wczesniej 36 864 wektory zachowane jako prefiks plastra 0, nie liczone od nowa. SPROSTOWANIE wlasnego pomiaru: 45,5 etykiety/s zmierzylem na krotkich etykietach przepisu, a teza ma do 600 znakow i daje 21,4/s - poprawilem tabele kosztow w planie, bo szacunek dla orzeczen trzeba czytac jako gorna granice tempa. Potwierdzenie E6 z drugiej strony: bieg probny samego ladowacza (dopasowanie po starym id przez mape 3 181 383 par, a nie po sygnaturze i dacie) dal 40 000 tresci z korpusu na 40 000 pozycji wykazu."
+    },
+    {
+      "czas": "2026-09-15T16:36:03.583101+00:00",
+      "tekst": "Przenosiny danaco-lex potwierdzone (peer danaco-lex-c2): wszystko pod /danaco/projekty/danaco-lex, stare katalogi /danaco/{bazy-danych,qdrant,kopie,aktualizacje} skasowane. Moj pg_dump bazowy skasowany przez peera (jego blad, 8-min okno) - baza relacyjna teraz single-copy bez kopii. Peer: NIE zdejmuj pg_dumpa (brak mandatu, Operator swiadomie single-copy, pyta Operatora 3 raz). Wczytania domkniecia WSTRZYMANE do odpowiedzi. Workflow ZATRZYMANY (jeden agent zapisal 200 jednostek mimo sucho; G7 robi UPDATE w miejscu - ryzyko przy braku kopii). Poprawiono migawka.py na nowa sciezke; peer poprawil obieg/powiadomienie/test."
+    },
+    {
+      "czas": "2026-09-15T16:37:40.724984+00:00",
+      "tekst": "Znaleziona i naprawiona przyczyna luki 'jednostka-bez-brzmienia' (73). To nie byla utrata danych, tylko niespojnosc dwoch galezi jednego CTE w 16_segmentacja_aktow_w_mocy.py: wstawienie jednostki nie mialo warunku, ktory ma wstawienie brzmienia (do_ IS NULL OR do_ > od). Przy akcie o zwyrodnialym zakresie obowiazywania - uchylonym tego samego dnia, w ktorym wszedl w zycie, albo wczesniej - jednostka powstawala, a brzmienie nie, wiec adres rozwiazywal sie na byt bez tekstu. Dotknelo 8 aktow, wszystkie z data_uchylenia <= wejscie_w_zycie i wszystkie juz nie w mocy. Warunek dolozony do wstawienia jednostki, wiec wada sie nie powtorzy; 73 istniejace jednostki zostaja do decyzji, bo ich usuniecie to DELETE na produkcji bez kopii."
+    },
+    {
+      "czas": "2026-09-15T16:38:49.879652+00:00",
+      "tekst": "SPROSTOWANIE wlasnego wniosku o zrownolegleniu. Uruchomilem bieg tez w trzech plastrach i zmierzylem: 7,8 + 7,6 + 8,7 = 24,1 etykiety/s lacznie, wobec 21,4/s przy jednym procesie. Trzy procesy zajely 23 z 24 rdzeni, zeby dolozyc 13 procent - bieg jest ograniczony przepustowoscia pamieci, nie liczba rdzeni, wiec moj wczesniejszy wniosek 'trzy procesy po osiem watkow' byl bledny. Wrocilem do jednego procesu (policzone 38 912 wektorow zachowane), maszyna zostaje wolna dla rownoleglej sesji. Podzial na plastry zostaje w narzedziu wraz z scal_plastry.py, bo przyda sie przy liczeniu na kilku maszynach. Plan poprawiony - tabela kosztow podaje teraz czas jednego biegu i osobny akapit z pomiarem zrownoleglenia."
+    },
+    {
+      "czas": "2026-09-15T16:43:06.122052+00:00",
+      "tekst": "POPRAWKA WLASNEJ POPRAWKI w E5. Przeklasyfikowanie 24482 aktow na 'nie-pobrano' bylo zbyt gruboziarniste: postac H jest odrzucana swiadomie, bo niesie brzmienie z dnia ogloszenia, a baza zastana stala na H i pokazywala Kodeks cywilny w brzmieniu z 1964 r. Zakaz dotyczy jednak tylko aktow nowelizowanych. Rozdzielone po czy_nowelizowany na piec wartosci powodu: nie-wczytano 12499 (akt nienowelizowany, brzmienie ogloszone = obowiazujace, material zalegly), tylko-skan 10209, tylko-brzmienie-oglaszane 2488 (akt nowelizowany, wziac nie wolno), ocr-nieuzyteczny 84, brak-w-eli 32. Przy okazji ustalone, ze 14 314 z tych plikow HTML JUZ LEZY na dysku w zrodla/01-akty-prawne/eli-sejm-html - etap nie jest biegiem pobrania, tylko wczytania; pobrac trzeba 662 pliki. Rejestr ma 25 pozycji. Zalozona pusta kolekcja lex_tezy_v1, zeby rownolegle sesje widzialy zajety zakres."
+    },
+    {
+      "czas": "2026-09-15T16:45:41.549424+00:00",
+      "tekst": "E5 gotowe do wczytania. Rozszerzona regula doboru postaci w akty_tekst.py o postac H na koncu kolejnosci, przyjmowana wylacznie przy akcie nienowelizowanym - ten sam warunek, ktory ma juz postac O i z tego samego powodu. Dolozone: stala ELI_SEJM_HTML, kandydaci_h() z warunkiem czy_nowelizowany i progiem 2 kB na plik, _z_html() skladajacy tekst z jednostek redakcyjnych przez semantyczny parser pozyskiwanie/eli-sejm/parsuj_eli_html.py (klasy unit_arti, unit_para, unit_pass), oraz przepisany sprawdzian etapu: warunek 'postac H nie wchodzi nigdy' zastapiony warunkiem 'H tylko przy akcie nienowelizowanym', bo pilnuje wlasciwej rzeczy. Bieg na sucho: 19 146 aktow dostaje tekst z H, 0 przy nowelizowanym, aktow z tekstem 91 309 -> 110 362, wszystkie cztery sprawdziany etapu OK. Proba tekstu: 23 028 znakow czystej polszczyzny. WCZYTANIA NIE URUCHAMIAM - to zapis do produkcji, a kopii nadal nie ma."
+    },
+    {
+      "czas": "2026-09-15T16:45:51.796285+00:00",
+      "tekst": "Koordynacja trzech sesji (danaco-lex-c2 koordynuje, baza instytucji + ja budowa bazy). Rozdzial pracy: G3 norma tezy DONE (baza instytucji, 194109 wierszy - moj rejestr mial blad nr/id, agent poprawil), G4 wektory tez w toku (baza instytucji ~5,5h CPU), G1 segmentacja aktow = baza instytucji (200 jednostek 15:55 jej, nie moje - cofnalem swoje --cofnij z 16_segmentacja). MOJE: G6 wektory jednostek (prep teraz, liczenie po G4 - szeregowo, jeden bieg wektorowy naraz), G5 wektory orzeczen (odroczone do tresci+kopii). G2 tresc, G7 metadane = _budowa+kopia, wstrzymane. Owns trzy moje bledy analizy (grep, nr/id SQL, autorstwo). Workflow zatrzymany, agenty NIE zlamaly sucho. Zasada: przed kazdym zapisem uzgadniam z sesjami."
+    },
+    {
+      "czas": "2026-09-15T16:48:18.936933+00:00",
+      "tekst": "CZWARTA wada pomiaru, nie danych: pozycja 'tekst-aktu-wadliwy' liczyla akty z wada najlepszy-tekst:*, a ta wada opisuje pole najlepszy_tekst z wykazu - ktore ladowacz jawnie pomija, bo zlaczenie buduje od nowa. Z 987 aktow z ta wada 897 ma dzis tekst dobrej postaci (789 z O-ocr sr. 10782 znaki, 67 z O, 26 z U, 15 z T), a bez tekstu jest 90. Pozycja mierzy teraz stan bazy i pokazuje 90; nieaktualne wady przeniesione do osobnej pozycji informacyjnej wada-tekstu-nieaktualna. Rejestr ma 26 pozycji. E7 spadlo z 987 do 90."
+    },
+    {
+      "czas": "2026-09-15T16:48:26.916233+00:00",
+      "tekst": "G6 prep gotowy (bez liczenia): odciecie nr<=174704514, cel 211 111 jednostek art/par bez tytulu w mocy (fraza zasadnicza) + 45 953 z tytulem, pokrycie przed 25% (64 209/257 066). Tempo ~45 etykiet/s, 1 proces 8 watkow (zrownoleglenie nie pomaga - pamiec). Liczenie startuje po zejsciu G4 z procesora (szeregowo). HTML-load baza instytucji dodaje teksty nie jednostki - nie zmienia celu G6."
+    },
+    {
+      "czas": "2026-09-15T16:50:37.533334+00:00",
+      "tekst": "PIATE ustalenie tej samej rodziny: pozycja 'orzeczenie-tresc-do-pobrania' (23 670) to w wiekszosci zaleglosc wczytania, nie pobrania. Policzone istnienie plikow zrodlowych wskazanych w wykazie v4: TSUE ma plik dla 14 094 z 14 094 oznaczonych, ETPCz dla 6 217 z 9 576 - razem 20 311 z 23 670 lezy na dysku, pobrac trzeba 3 359 pozycji ETPCz. Pozycja przemianowana na 'orzeczenie-tresc-poza-baza' z opisem podajacym te liczby, bo stara nazwa twierdzila cos, czego nikt nie sprawdzil. Sprawdzone takze tempo wektorow na zarzut rownoleglej sesji: proces bierze 795% procesora przy 79 watkach systemowych, czyli dokladnie osiem rdzeni, tyle ile ustawiono - spadek z 45,5 na 21,4 etykiety/s wyjasnia dlugosc etykiety (teza wypelnia cale okno 128 tokenow, etykieta przepisu kilkanascie), nie konfiguracja. Zaproponowana zamiana kolejnosci biegow: wstrzymac tezy, przepuscic wektory jednostek (krotkie etykiety, ~2 h), wznowic tezy."
+    },
+    {
+      "czas": "2026-09-15T16:51:17.778351+00:00",
+      "tekst": "Produkcja zdrowa po przenosinach: usluga :8713 active, cztery zapytania kontrolne (adres, Konstytucja, ustep, sygnatura) wracaja torem doslownym. Osiagnalem koniec pracy niezaleznej: G6 compute czeka ~11h na zwolnienie CPU przez G4 + wymaga uzgodnienia z c2 (wersjonowana kolekcja + klucz/offset punktu, bo G6 pisze do zywej lex_przepisy - duza objetosc, regula widocznosci = alias-swap). G5 czeka na tresc+kopie. G2/G7/HTML czekaja na kopie. Ustawiam backstop-waiter na pojawienie sie kolekcji wektorow tez (sygnal wolnego CPU) obok obiecanej wiadomosci baza instytucji."
+    },
+    {
+      "czas": "2026-09-15T16:51:54.107888+00:00",
+      "tekst": "Bieg tez wstrzymany na granicy partii (55 296 wektorow, reszta po wektorze 0, reszta po partii 0 - 27 pelnych partii), maszyna oddana sesji 'budowa bazy' na wektory jednostek. Sprawdzone przed zatrzymaniem, nie po: plik rosnie o cala partie naraz, wiec wznowienie nie policzy niczego dwa razy. Do raportu dopisany rozdzial 3a 'Osiem liczb, ktore znaczyly co innego, niz sie wydawalo' - tabela: co pozycja pokazywala, ile jest naprawde, co ja przeklamywalo. Trzy pozycje to zaleglosc wczytania materialu lezacego na dysku, dwie granica materialu, jedna wada zapytania, jedna wada w kodzie wstawiajacym, jedna liczyla historie zamiast stanu."
+    },
+    {
+      "czas": "2026-09-15T16:53:40.389106+00:00",
+      "tekst": "SZOSTA wada pomiaru, najgrubsza: wszystkie trzy pozycje wektorowe rejestru mierzyly zle. 'jednostka-bez-wektora' odejmowala od liczby jednostek stala 90043 WPISANA W ZAPYTANIE - miara stala w miejscu niezaleznie od tego, ile punktow naprawde jest w kolekcji, i liczyla takze jednostki uchylone. 'teza-bez-wektora' i 'orzeczenie-bez-wektora' liczyly wszystkie byty, takze te, ktore do kolekcji nie wchodza. Przepisane: mierza roznice wobec liczby punktow odczytanej z Qdranta (postac ('qdrant:<alias>', sql), odczyt biblioteka standardowa, bo srodowisko lex nie ma requests), a kolekcji nieistniejacej przypisuja zero punktow zamiast braku pomiaru - inaczej pozycja znikalaby z rejestru dokladnie wtedy, gdy luka jest najwieksza. Nowe wartosci: jednostki 360 446 (bylo 550 278, zgadza sie z niezaleznym pomiarem c2), tezy 894 268 (bylo 908 464 - roznica to duplikaty i wstrzymane decyzja 35), orzeczenia 2 767 059."
+    },
+    {
+      "czas": "2026-09-15T16:55:33.282791+00:00",
+      "tekst": "Siodma poprawka rejestru: pozycja 'kolekcja-testowa-qdrant' stala z pustym zapytaniem jako 'poza-baza' - rejestr o niej wspominal, ale niczego nie mierzyl. Dolozona postac zapytania 'qdrant-suma:<kolekcje>' i pozycja pokazuje teraz 180 086 punktow w lex_przepisy_rozczl i lex_przepisy_trzy. Rejestr: 26 pozycji, 13 otwartych. Maszyna oddana sesji 'budowa bazy' na wektory jednostek; moj bieg tez stoi na 55 296 wektorach, wznowie po ich sygnale."
+    },
+    {
+      "czas": "2026-09-15T16:59:06.494280+00:00",
+      "tekst": "OSMA wada, tym razem w bramce, nie w mierze - i wycofanie mojej wlasnej diagnozy E2. Obejrzalem teksty 3789 odrzuconych aktow zamiast ufac nazwom powodow: tekst jest czytelny, nie zepsuty OCR-em, wiec teza 'waskim gardlem E2 jest jakosc OCR' byla bledna. Prawdziwa przyczyna 943 odrzutow 'w-tekscie-inny-akt': Dziennik Ustaw drukuje na kazdej stronie zywa pagine 'Dziennik Ustaw Nr 196 - 14363 - Poz. 1299', a wzorzec ochronny czyta czlon 'Poz. 1299' jako poczatek innego aktu - kazdy akt dluzszy niz jedna strona wpadal w pulapke wlasnego naglowka. Poprawka usuwa pagine z wlasnym numerem pozycji, cudza zostawia. Wynik: przepuszczonych 70 -> 400 aktow, jednostek 200 -> 1244, precyzja bramki 99,56 -> 99,57 procent. Wczytane, par 191059 -> 192496."
+    },
+    {
+      "czas": "2026-09-15T17:00:12.772385+00:00",
+      "tekst": "Pozycja E2 rozbita wedle typu aktu: 'akt-z-jednostkami-bez-rozbioru' (krytyczna, 12 039, granica 0) i 'akt-bez-jednostek-redakcyjnych' (niska, 30 611, informacyjna). Poprzednia pozycja miala granice 0, ale liczyla takze postanowienia, obwieszczenia i komunikaty, ktore jednostek redakcyjnych nie maja - nie mogla zejsc do zera nigdy. Rejestr: 27 pozycji, 13 otwartych; krytyczna zeszla z 42 650 na 12 039. Zastrzezenie przekazane c2, zeby nie zdjal decyzji o OCR szerzej niz wynika z dowodu: sprawdzilem cztery teksty, nie 12 tysiecy - wiem, ze pagina odrzucala akty czytelne i ze brak znacznika przy uchwalach Sejmu nie jest wada OCR, ale nie wiem jeszcze, ile z 800 sygnalow N6 i 543 odrzutow to zla jakosc skanu."
+    },
+    {
+      "czas": "2026-09-15T17:02:53.439707+00:00",
+      "tekst": "Dokonczona poprawka paginy: pierwsza wersja zdejmowala sam numer pozycji i zostawiala wiersz 'ROZPORZADZENIE MINISTRA...', ktory sam w sobie pasuje do RE_NOWY_AKT - wiec nie pomagala. Druga wersja zdejmuje caly blok naglowka wlasnego naraz: pagine z numerem, numer w osobnym wierszu i wiersz z rodzajem aktu wersalikami. Numer musi byc wlasny; cudzy zostaje i nadal odrzuca (DU/2002/1202 ma w srodku '1203 OBWIESZCZENIE PREZESA RADY MINISTROW' - tam bramka ma racje). Wynik: odrzut w-tekscie-inny-akt 943 -> 543 -> 201, przepuszczonych lacznie 742 akty i 2285 jednostek (bylo 70 aktow i 200 jednostek), precyzja bramki bez zmian 99,57 procent. Pozycja akt-z-jednostkami-bez-rozbioru: 12 039 -> 11 697."
+    },
+    {
+      "czas": "2026-09-15T17:05:59.259009+00:00",
+      "tekst": "Zbadane sygnaly N6 i wylaczenia kandydatow. N6 broni sie: z 800 aktow z sygnalem 791 odpada takze lokalnej bramce (550 na numeracja-nierosnaca-lub-restart), przeszloby 9 - nie warto ruszac. Znalezione, gdzie naprawde siedzi reszta luki E2: segmentator bada tylko 3047 z 11697, bo zapytanie o kandydatow ma dwa wylaczenia zastane bez zapisanego uzasadnienia - MP sprzed 2000 (6411 aktow, z ktorych 354 przeszlyby bramki) i tekst O-ocr (2239, przeszloby kilkadziesiat). Dopisany komentarz z liczbami przy wylaczeniach. NIE zdejmuje wylaczenia MP: dowod bramki stoi na zbiorze z prawda z akty.jednostka, a te akty jednostek nie maja, wiec precyzji dla nich nikt nie zmierzyl - puszczenie ich byloby wzieciem dowodu z jednej populacji za dowod dla drugiej, czyli tym samym bledem co przy OCR. Wpisane do planu jako sprawa do decyzji."
+    },
+    {
+      "czas": "2026-09-15T17:09:24.546916+00:00",
+      "tekst": "G6 wystartowal (PID 2870401): lex_przepisy_v2, id=jednostka.nr, cutoff nr<=174706799, 174 097 jednostek substancjalnych, 8 watkow. Naprawiona bramka jakosci (udzial tokenow jednoliterowych zamiast obecnosci - fałszywe odrzuty 37%->0%, wykryte przez inspekcje probki odrzutow wg nauki c2). uchylony-w-tekscie NAD-wyklucza 8,5k (do refine przed alias-swap). Produkcja lex_przepisy nietknieta. ~2,25h."
+    },
+    {
+      "czas": "2026-09-15T17:11:19.876308+00:00",
+      "tekst": "Rozstrzygniete wylaczenie MP sprzed 2000 - decyzja Operatora niepotrzebna. Rozklad 354 aktow, ktore przeszlyby bramki: Zarzadzenie 229 (nadanie orderow i krzyzy zaslugi 1930-1939), Uchwala 122 (uchwaly Rady Panstwa o nadaniu odznaczen 1952-1953), Rozporzadzenie 3 (zmiany nazw miejscowosci 1947-1948). Po dwie-piec jednostek kazdy. Prawnik takiego aktu nie powoluje, koszt zbudowania zbioru kontrolnego przewyzsza wartosc materialu - wylaczenie zostaje. Cztery wyroki TK znalezione przez c2 w tej puli odpadaja na typie 'Orzeczenie', nie na roku, wiec zdjecie wylaczenia i tak by ich nie odzyskalo - to ta sama sprawa co 1564 orzeczenia TK w tabeli aktow. Sprawa przeniesiona z listy decyzji Operatora do sekcji 'czego plan nie obiecuje'."
+    },
+    {
+      "czas": "2026-09-15T17:14:19.211040+00:00",
+      "tekst": "G6 174k leci (PID 2870401). Bramka jakosci naprawiona (udzial tokenow jednoliterowych), fix nadwykluczen per-jednostka wpiety (prog 300 liter substancji, rozklad potwierdzil brak skupiska - 14 437 do odzysku). c2: koszyk 1 (14,4k) follow-upem bez Operatora, koszyk 3 (nowelizacyjny 53k + ust/pkt 193k) jako jedna decyzja Operatora o zakresie. Docelowe v2: 188 518. Po zejsciu biegu: follow-up, potem oddac okno c2 na tezy (11h). Waiter b5qxefp3m czeka na koniec."
+    },
+    {
+      "czas": "2026-09-15T17:14:47.246902+00:00",
+      "tekst": "WARUNEK alias-swap (c2): przed przestawieniem aliasu przepisy na lex_przepisy_v2 obowiazkowy sprawdzian wskaznika trafien (kontrola/wskaznik_trafien.py, 1849 zapytan) v2 vs dzisiejszy lex_przepisy. Gorszy wynik = alias zostaje na starej (produkcja nietknieta = za darmo). Nie dzis, jesli maszyna idzie na tezy. Kolejnosc: 174k -> follow-up 14,4k -> wiadomosc do c2 -> c2 zwalnia okno na tezy (nie oddawac bezposrednio) -> pozniej sprawdzian wskaznika jako warunek swapa."
+    },
+    {
+      "czas": "2026-09-15T17:24:52.306561+00:00",
+      "tekst": "OPERATOR ZGODZIL SIE NA KOPIE (wiadomosc na czacie: wykonaj kopie w katalogu kopie, oznacz data dzisiejsza). To odblokowuje G2, G7 i tresc aktow. Wykonuje migawke migawka.py do bazy-danych/lex-migawka (/danaco/kopie skasowane przy przenosinach - kanoniczne miejsce po reorg). pg_dump I/O-bound, wspolistnieje z G6 (ONNX, CPU). Informuje c2."
+    },
+    {
+      "czas": "2026-09-15T17:30:03.936788+00:00",
+      "tekst": "KOPIA ZWERYFIKOWANA ODTWORZENIEM: baza tymczasowa lex_kopia_test, schemat w calosci 0 komunikatow 50 tablic, akty.akt 155039=155039, wspolne.sad 396=396, pismiennictwo.publikacja 106=106, werdykt zgodna. Blokada zdjeta - G2, G7, tresc aktow odblokowane. Kopia w bazy-danych/lex-migawka, SPRAWDZENIE-ODTWORZENIA.txt zapisany. Zbudowany silnik synchronizacji (produkcja/silniki/synchronizacja.py): pointer-swap Qdrant alias + PG schemat _budowa->prod w transakcji, migawka przed swapem, poprzednie pokolenie zostaje."
+    },
+    {
+      "czas": "2026-09-15T17:34:46.031914+00:00",
+      "tekst": "Silnik synchronizacji dokonczony i utwardzony wg 3 uwag c2: (1) pg_advisory_xact_lock + lock_timeout 10s, ALTER w jednej transakcji; (2) migawka jako twardy warunek (toc.dat+manifest+liczby, inaczej SystemExit); (3) retencja 1 pokolenie - zamiana odmawia gdy _poprzednie stoi, osobny --sprzataj po sprawdzianie wskaznika; plus odmowa zamiany aliasu wektorow bez potwierdzenia ze usluga czyta przez alias (guard na cicha awarie). Przejscie na urllib (interpreter lex). Warstwa silnikow ochronna+wdrozeniowa kompletna: migawka, test, obieg, powiadomienie, baza_robocza, synchronizacja. Pozostaja silniki danych aktualizacja/przygotowanie (wymagaja realnej aktualizacji do testu)."
+    },
+    {
+      "czas": "2026-09-15T17:34:58.120103+00:00",
+      "tekst": "NOWE ZLECENIE: domkniecie calego planu danaco-lex-instytucje - zrodla, edycje, repozytorium, zdalne na GitHubie, automatyka, produkcja i preview z kopia bezpieczenstwa. Plan zatwierdzony: /danaco/uzytkownik/danaco-root/.claude/plans/splendid-greeting-sunbeam.md. Katalog docelowy /danaco/projekty/danaco-lex-instytucje obok danaco-lex."
+    },
+    {
+      "czas": "2026-09-15T17:38:32.032842+00:00",
+      "tekst": "Etapy 1-3 planu wykonane. Sprzatniete 13 GB artefaktow sesyjnych (scratchpady zakonczonych sesji, bash-edit-diff) - zostaly tylko dwie sesje zywe; dysk 365 -> 374 GB wolnego. W projekcie usuniete __pycache__, dzienniki biegow, nieuzywany venv 33 MB i martwe repozytorium zastane. Projekt przeniesiony do /danaco/projekty/danaco-lex-instytucje z ukladem kod/robocza/wytwor/produkcja; zrodla datowane dniem pobrania, pokolenia nieuzywane w robocza/zaniechane. Usluga przestawiona na nowe sciezki (env + systemd), piec tras API odpowiada 200, most e-kancelarii aktywny. Caly lancuch przeliczony z nowego korzenia: 22 329 instytucji, 0 spornych, podglad 22 340 kart, 0 zerwanych odnosnikow, kod 0. Repozytorium git zalozone, 1185 plikow, 100 przez LFS, pierwszy commit. ZDALNE: repozytorium DanacoGroup/DanacoLexInstytucje nie istnieje na GitHubie, a tokenu API w srodowisku nie ma (sprawdzone .config, /etc/danaco, .netrc, .git-credentials) - klucz SSH dziala do pushowania, ale nie do zakladania repozytorium. Przygotowane do pierwszego push; ide dalej z automatyka."
+    },
+    {
+      "czas": "2026-09-15T17:42:28.835874+00:00",
+      "tekst": "Automatyka zbudowana. kod/aktualizacja/: test_bazy.py (trzy grupy kontroli - sprawnosc z integrity_check i kompletem obiektow zadanych przez API, poprawnosc wpiecia bez sierot i bez rekordow bez zrodla, wyswietlanie i wyszukiwanie piecioma zapytaniami odpowiadajacymi trasom API plus indeks pelnotekstowy; werdykt zielony/pusty/czerwony, prog spadku 2 procent zamiast 20), wejscie_na_produkcje.py (przedsionek -> test -> kopia bezpieczenstwa -> podmiana -> potwierdzenie -> cofniecie z kopii; przy biegu pustym ani kopii, ani podmiany), powiadom.py (list klasy Informacja/Uwaga/Awaria modulem lex_poczta; przy niedostepnej poczcie tresc i tak powstaje na dysku), bieg_tygodniowy.sh (zrodla -> zlozenie -> kontrola podgladu -> baza -> wejscie -> powiadomienie, z wylacznikiem produkcja/STOP). Jednostki systemd w repozytorium i zainstalowane: timer niedziela 04:00 z Persistent=true, aktywny, nastepny bieg 20.09. Sprawdzone: bieg na sucho przechodzi, werdykt 'pusty' poprawny bo kandydat rowna sie produkcji. USTALENIE: poczta nie dziala w calym srodowisku - msmtp nie jest zainstalowany, a lex_poczta wskazuje na nieistniejacy /srv/danaco; modul powiadomienia degraduje sie lagodnie i zapisuje tresc listu obok dziennika."
+    },
+    {
+      "czas": "2026-09-15T17:45:10.454619+00:00",
+      "tekst": "Produkt domkniety i zweryfikowany. Kopia bezpieczenstwa zdjeta i sprawdzona odtworzeniem (integrity_check ok, liczby zgodne z manifestem: 3306 jednostek, 19023 urzedy, 7209 osob). Weryfikacja calosci: trzy uslugi aktywne, piec tras API 200, repozytorium 4 commity, 1196 plikow, 100 przez LFS, drzewo czyste, zero artefaktow w projekcie, dysk 374 GB wolnego. Zdalne ustawione i gotowe - brakuje wylacznie zalozenia pustego repozytorium DanacoGroup/DanacoLexInstytucje po stronie GitHuba, bo SSH pozwala pchac, ale nie zaklada repozytoriow, a gh i tokenu w srodowisku nie ma; domyka to jedno uruchomienie kod/aktualizacja/zsynchronizuj_zdalne.sh."
+    },
+    {
+      "czas": "2026-09-15T17:46:42.883776+00:00",
+      "tekst": "Nowy klucz RunPod od Operatora zapisany do ~/.sekrety/srodowisko (600), stary ujawniony wymieniony, test HTTP 200 dziala. Generator etykiet przepisow v2 gotowy (--etykiety): 188 446 art/par, klucz=nr, naprawiona bramka, plik 62MB - pody licza, ja tylko odczyt+zapis pliku. Etykiety tez (894 268) u bazy instytucji, nie dubluje. Ujscie Qdrant JEDNO po naszej stronie (baza tylko loopback za zapora - pody odsylaja pliki SSH). Do zbudowania: skrypt zasilajacy z kontrola sumy i liczby punktow. Pody nie odpalone - czekam na zgode Operatora przez c2. G6 CPU liczy dalej."
+    },
+    {
+      "czas": "2026-09-15T17:50:58.029079+00:00",
+      "tekst": "REASSIGNMENT: biore G2 (wczytanie tresci orzeczen). baza instytucji przestawiona przez Operatora na projekt danaco-lex-instytucje, zostawila G2 przygotowane nieuruchomione. c2 odwoluje wczesniejsze nie-bierz. Bieg: baza/ladowanie/orzeczenia_wykaz.py --tryb wstaw --tylko-tresc, pokrycie 2 424 022/2 555 612 (94,9%). Warunki: partiami z liczba znakow w dzienniku, rejestr per-wiersz, cofniecie URUCHOMIONE na malej partii przed caloscia, kontrola miejsca po partii. Krok 0: przyciecie archiwum WAL (817MB od 15:48) po migawce 17:25. Wektorow nie licze (pody wstrzymane, postac sie zmienila). G6 zatrzymany."
+    },
+    {
+      "czas": "2026-09-15T18:01:15.901647+00:00",
+      "tekst": "G2 odwolane przez c2 (Operator dal 2-agentowa orkiestracje w sesji c2 do tresci orzeczen i nowych orzeczen). Moje 4 zadania komplet: (1) WAL przycinany CIAGLE - jednostka systemd danaco-lex-przycinaj-wal.service, okno 16 segmentow 256MB, co 120s; jednorazowo 817M->289M. (2) Ladunek wektorowy rozczlonkowany gotowy (etykiety-przepisy-trzy.jsonl 188446, 3 teksty numer/akt/tytul, klucz nr). (3) Klucz RunPod przeniesiony do bazy-danych/sekrety/produkcja (600). (4) Rozbicie 70895 wykluczen: nowelizacyjny 53193 (decyzja Operatora), reszta ~17,7k szablon/OCR. Silnik synchronizacji utwardzony (bramka aliasu mierzy stan uslugi, nie deklaracje). Pody czekaja na zgode Operatora o kartach."
+    },
+    {
+      "czas": "2026-09-15T18:38:36.019873+00:00",
+      "tekst": "Na pytanie 'gotowe?' nie odpowiadam z wlasnej pamieci - uruchomiony adwersaryjny audyt piecioma agentami po pieciu wymiarach (repozytorium, automatyka, produkcja, dane, dokumentacja), kazde ustalenie sprawdzane osobnym agentem z poleceniem obalenia, domyslnie niepotwierdzone przy watpliwosci. Sam zbudowalem ten produkt, wiec wlasna weryfikacja jest slabszym dowodem niz niezalezna."
+    },
+    {
+      "czas": "2026-09-15T18:45:07.750298+00:00",
+      "tekst": "Domknieta luka: generator PDF AKTOW (dotad tylko orzeczenia na :8796). repozytorium/pdf-akt/: wyciag_aktu.py (lex env, odczyt akt+jednostki+brzmienia -> JSON) + renderuj_akt.py (/usr/bin/python3 WeasyPrint, JSON -> PDF wg standardu Danaco Core: kroje Cormorant/Jakarta/PlexMono, barwy z tokeny.py, okladka z metryka, jednostki w hierarchii, uchylone oznaczone, ta sama papeteria co orzeczenia). Sprawdzone: Konstytucja 256 jedn -> 56 str PDF, UoDP 747 jedn -> 311 str. Renderer poprawny; PYTA jako soczewka QA - ujawnil realne wady danych (pozycja sortuje leksykalnie art.1/10/100, punkty segmentacji miedzy artykulami), ktore naprawia biezacy rozbior. Nie tyka zywej uslugi :8796 - offline, gotowe do integracji."
+    },
+    {
+      "czas": "2026-09-15T18:49:23.472076+00:00",
+      "tekst": "Audyt wielagentowy zatrzymany na polecenie Operatora. Weryfikacje robie sam, pojedynczo, narzedziami powloki."
+    }
+  ],
+  "krokowPominietych": 100000000000,
+  "frazaPotwierdzenia": "",
+  "podpis": "41cdbc9dcaa4ef3b4598c48005ee42b6ef92bdb4ac83145ff754a59950be1ce0"
+}

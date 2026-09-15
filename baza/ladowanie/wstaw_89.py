@@ -1,6 +1,6 @@
 """Wstawienie wyników rozdz. 8–9 do bazy. Jeden silnik, trzy etapy.
 
-Wszystko, co liczone, jest już policzone na plikach w ``bazy/robocze/``. Ten
+Wszystko, co liczone, jest już policzone na plikach w ``baza/dane-posrednie/``. Ten
 skrypt tylko przenosi to do bazy i wiąże kluczami obcymi:
 
 * jednostkę adresujemy **kluczem naturalnym** ``(akt.eli, jednostka.numer_kanon)``,
@@ -229,11 +229,39 @@ def etap_graf(katalog: Path) -> dict:
         "SELECT zrodlo, count(*) AS ile FROM orzecznictwo.cytowanie GROUP BY 1"
     )
     pg.wykonaj("DROP TABLE IF EXISTS orzecznictwo.cytowanie_wsad")
+    # `orzeczenie.cytowan` jest licznikiem po biegu, nie przy odsłonie (rozdz. 14):
+    # trzeci klucz porządku orzeczeń z rozdz. 13.2 bierze się stąd, a nie
+    # z agregatu liczonego dla każdego orzeczenia przepisu przy każdej odpowiedzi.
+    # Tablica cytowań właśnie się zmieniła, więc licznik przepisujemy tu i teraz.
+    pg.wykonaj(
+        """
+        DROP TABLE IF EXISTS orzecznictwo.cytowan_wsad;
+        CREATE UNLOGGED TABLE orzecznictwo.cytowan_wsad AS
+        SELECT cytowane_nr AS nr, count(*)::integer AS cytowan
+          FROM orzecznictwo.cytowanie GROUP BY 1;
+        ALTER TABLE orzecznictwo.cytowan_wsad ADD PRIMARY KEY (nr);
+        ANALYZE orzecznictwo.cytowan_wsad;
+
+        UPDATE orzecznictwo.orzeczenie o SET cytowan = w.cytowan
+          FROM orzecznictwo.cytowan_wsad w
+         WHERE w.nr = o.nr AND o.cytowan IS DISTINCT FROM w.cytowan;
+
+        UPDATE orzecznictwo.orzeczenie o SET cytowan = 0
+         WHERE o.cytowan <> 0
+           AND NOT EXISTS (SELECT 1 FROM orzecznictwo.cytowan_wsad w WHERE w.nr = o.nr);
+
+        DROP TABLE IF EXISTS orzecznictwo.cytowan_wsad;
+        """,
+        timeout=7200,
+    )
+    suma_licznikow = pg.liczba("SELECT coalesce(sum(cytowan), 0) FROM orzecznictwo.orzeczenie")
     return {
         "wsad": wsad,
         "krawedzi_w_tabeli": weszlo,
         "odrzuconych_bo_brak_orzeczenia": wsad - weszlo,
         "wg_zrodla": wg_zrodla,
+        "suma_cytowan_na_orzeczeniach": suma_licznikow,
+        "licznik_zgodny_z_grafem": suma_licznikow == weszlo,
     }
 
 

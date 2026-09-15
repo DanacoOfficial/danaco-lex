@@ -12,7 +12,7 @@ cudzy akt:
    lokalnych (`art. N UPOL`) i ustawę o Policji (`art. N UPol`); obie serie trafiły do
    `DU/1991/31`;
 2. imiennik — skrót zbioru rozwiązany na akt o tym samym tytule z innego rocznika
-   (52 skróty z warstwy `katalogowanie/skroty/poprawka-skrotow.jsonl` i trzy nowe);
+   (52 skróty z warstwy `baza/segmentacja/skroty/poprawka-skrotow.jsonl` i trzy nowe);
 3. ogon innego aktu w zbiorze (`UPDOP` art. 41a–41e to ustawa o drogach publicznych);
 4. wstęp obwieszczenia tekstu jednolitego pocięty na artykuły (`DU/2018/1914`);
 5. cytaty nowelizacji w zbiorze aktu zmieniającego.
@@ -69,7 +69,7 @@ Cofnięcie grupy jednym poleceniem:
     $P baza/naprawy/11_przypiecie_jednostek.py --cofnij 'UPOL-UPol'
     $P baza/naprawy/11_przypiecie_jednostek.py --cofnij wszystkie
 
-(Qdrant cofa się z kopii `bazy/robocze/przypiecie-jednostek/qdrant-przed.jsonl`.)
+(Qdrant cofa się z kopii `baza/dane-posrednie/przypiecie-jednostek/qdrant-przed.jsonl`.)
 Bieg na sucho wykonuje wszystkie grupy w jednej transakcji, dla każdej sprawdza
 cofnięcie (odcisk wierszy po cofnięciu = odcisk przed zmianą) i na końcu wycofuje
 całość.
@@ -81,7 +81,7 @@ które zostały w bazie tylko z powodu zależności — treść jest aktu właś
 `eli`, `akt`, `oznaczenie` i etykietę „art. N · <nazwa aktu właściwego> · <tytuł>”.
 Wektor liczy się tylko dla etykiety, która się zmieniła: gdy identyczna etykieta
 jest już w kolekcji pod aktem właściwym, wektor jest kopiowany, inaczej liczony
-BGE-M3 w ONNX (okno 128, jak `katalogowanie/licz_wektory_onnx.py`) w procesie
+BGE-M3 w ONNX (okno 128, jak `baza/wektory/licz_wektory_onnx.py`) w procesie
 `srodowiska/wiedza`. Upsert z tymi samymi identyfikatorami punktów.
 
 Uruchomienie (wznawialne — grupa zapisana w `naprawy.przypiecie_grupa_20260915`
@@ -118,7 +118,7 @@ DATA = "20260915"
 GRUPY = KORZEN / "baza/naprawy/11_przypiecie_jednostek-grupy.json"
 METRYKA = KORZEN / "dzienniki/METRYKA-przypiecie-jednostek.json"
 METRYKA_SUCHO = KORZEN / "dzienniki/METRYKA-przypiecie-jednostek-na-sucho.json"
-ROBOCZE = KORZEN / "bazy/robocze/przypiecie-jednostek"
+ROBOCZE = KORZEN / "baza/dane-posrednie/przypiecie-jednostek"
 QDRANT = "http://127.0.0.1:6333"
 KOLEKCJA = "lex_przepisy"
 USLUGA = "http://127.0.0.1:8713"
@@ -817,7 +817,7 @@ def numer_punktu(oznaczenie: str | None) -> str | None:
 
 
 def nazwa_aktu(tytul: str, typ: str | None) -> str:
-    sys.path.insert(0, str(KORZEN / "katalogowanie"))
+    sys.path.insert(0, str(KORZEN / "baza" / "wektory"))
     import buduj_etykiety_v2 as be  # noqa: E402 — ta sama reguła co etykiety v2
     return be.nazwa_aktu(tytul or "", typ or "")
 

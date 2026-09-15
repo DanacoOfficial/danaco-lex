@@ -12,19 +12,19 @@ policzonych przez ``pismiennictwo_01_linie.py`` i **niczego cudzego nie rusza**:
 * komentarzy, publikacji i tez nie dotyka.
 
 Wejście
-  bazy/robocze/linia.tsv.zst             klucz, rodzaj, pochodzenie, tytul, autor,
+  baza/dane-posrednie/linia.tsv.zst             klucz, rodzaj, pochodzenie, tytul, autor,
                                          rok, status, dziedzina, artykul_id, eli,
                                          numer, orzeczenie_wiodace, orzeczen,
                                          cytowan, cytowan_rankingowych,
                                          wiazan_mocnych, ugruntowana, plik_tekstu
-  bazy/robocze/linia_orzeczenie.tsv.zst  klucz, orzeczenie_nr, pozycja, sposob,
+  baza/dane-posrednie/linia_orzeczenie.tsv.zst  klucz, orzeczenie_nr, pozycja, sposob,
                                          przeslanka, do_rankingu, miernik
 
 Wyjście
   pismiennictwo.linia             + 552 351 wierszy ``rodzaj = 'budowana'``
   pismiennictwo.linia_orzeczenie  + wiązania z miernikiem dopasowania
   wspolne.indeks                  numer DanacoLex dla każdej nowej linii
-  bazy/robocze/METRYKA-linie-baza.json
+  baza/dane-posrednie/METRYKA-linie-baza.json
 
 Numer DanacoLex nadajemy **od razu przy wstawieniu** — ``pismiennictwo.linia.nr``
 jest ``NOT NULL`` z kluczem obcym do ``wspolne.indeks`` (rozdz. 10 już domknięty),

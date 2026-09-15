@@ -1,1 +1,0 @@
-psm: 1 i 3 dały identyczny tekst na 3 stronach D19320018 (łamy czytane poprawnie) -> wybrano --psm 1

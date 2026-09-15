@@ -36,7 +36,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from uslugi import wspolne
 from uslugi.zapytania import rozbior as rz
-from uslugi.zapytania import rrf, tory, zlozenie
+from uslugi.zapytania import rrf, skroty, tory, zlozenie
 
 ADRES = "127.0.0.1"
 PORT = 8713
@@ -67,6 +67,12 @@ class Silnik:
         ono trafiłoby do dziennika czasów jako pomiar.
         """
         for nazwa, czynnosc in (
+            # Słownik skrótów idzie pierwszy: tor dosłowny pyta go przy każdym
+            # zapytaniu adresowanym, a wczytuje się z 964 wierszy `akty.akt`
+            # i dwóch plików warstwy skrótów.
+            ("słownik skrótów", lambda: print(
+                f"   skróty: {json.dumps(skroty.SLOWNIK.stan(), ensure_ascii=False)}",
+                flush=True)),
             ("indeks dosłowny", lambda: self.doslowny.szukaj(
                 rz.rozbierz("art. 1 kc"), 1)),
             ("indeks pełnotekstowy", lambda: self.pelnotekstowy.szukaj("rozgrzewka", 1)),
@@ -103,6 +109,17 @@ class Silnik:
             if czolo:
                 pominieto.append("wektorowy — trafienie adresowane zwarło obwód")
                 pominieto.append("pełnotekstowy — trafienie adresowane zwarło obwód")
+            elif r.rodzaj == "przepis" and r.akt_skrot and not r.eli:
+                # Zapytanie adresowane bez trafienia spada na tory opisowe,
+                # a te oddają **cudzy** przepis o tym samym numerze („art. 145
+                # ppsa" → art. 145 ustawy o pomocy społecznej). Prawnik musi
+                # wiedzieć, że pozycja 1 nie jest tym, o co pytał.
+                rozwiazany = skroty.rozwiaz(r.akt_skrot)
+                r.uwagi.append(
+                    (rozwiazany.powod if rozwiazany and rozwiazany.powod else
+                     f"skrót „{r.akt_skrot}” rozwiązał się, ale jednostki nie ma w akcie")
+                    + " — wynik pochodzi z torów opisowych i może wskazywać inny akt"
+                )
             elif r.rodzaj == "sygnatura":
                 # Sygnatury nie ma w bazie: tory opisowe liczą z samego tekstu
                 # i oddają przepis o tym samym numerze („II CSK 123/45" → art. 123
@@ -177,8 +194,18 @@ class Silnik:
         return odpowiedz
 
     def _klucz(self, trafienie: tory.Trafienie, r: rz.Rozbior) -> zlozenie.KluczJednostki:
-        """Z trafienia toru robi klucz jednostki — skrót aktu i numer po normalizacji."""
-        skrot = trafienie.akt_skrot or r.akt_skrot
+        """Z trafienia toru robi klucz jednostki — tożsamość aktu i numer po normalizacji.
+
+        Tor dosłowny rozstrzyga akt po ELI (rozwiązanie skrótu, `skroty.py`),
+        więc jego ELI jest tożsamością i wchodzi do klucza. Skrót z rozbioru
+        („kkw") dopisujemy tylko wtedy, gdy nie mamy nic pewniejszego: gdy
+        poprawka imienników skierowała skrót na inny akt, ten akt skrótu w
+        kolumnie `skrot` nie nosi i warunek po skrócie wyciąłby go z wyniku.
+        """
+        skrot = trafienie.akt_skrot
+        eli = trafienie.eli if trafienie.tor == "dosłowny" else None
+        if not skrot and not eli:
+            skrot = r.akt_skrot
         numer = None
         if trafienie.oznaczenie:
             numer = zlozenie._numer_z_oznaczenia(trafienie.oznaczenie)
@@ -186,7 +213,8 @@ class Silnik:
             numer = r.jednostka
         if not numer and trafienie.etykieta:
             numer = zlozenie._numer_z_oznaczenia(trafienie.etykieta.split("·")[0])
-        return zlozenie.KluczJednostki(skrot, rz.norm_jednostka(numer) if numer else None)
+        return zlozenie.KluczJednostki(skrot, rz.norm_jednostka(numer) if numer else None,
+                                       eli=eli)
 
     def _do_dziennika(self, odpowiedz: dict) -> None:
         """Dziennik czasów — z niego liczy się dotrzymanie progów z rozdz. 13.3."""
@@ -445,7 +473,7 @@ def _klucz_z_adresu(eli: str, jednostka: str) -> zlozenie.KluczJednostki | None:
         if not wiersze:
             return None
         return zlozenie.KluczJednostki(wiersze[0]["skrot"], numer,
-                                       id=wiersze[0]["id"])
+                                       id=wiersze[0]["id"], eli=eli)
     if not zlozenie.BAZA_INDEKSU.exists():
         return None
     db = sqlite3.connect(f"file:{zlozenie.BAZA_INDEKSU}?mode=ro", uri=True)

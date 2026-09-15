@@ -1,6 +1,0 @@
-7.6 mapa 3181383
-10.0 wykaz {'wierszy': 3027565, 'duplikatow': 300733, 'plik_zmienil_sie_w_trakcie': False, 'mtime': '2026-09-14 16:18:48'} populacja 2682396
-16.1 jednostki {'jednostek': 982284, 'kluczy_akt_numer': 976340}
-26.8 powiazania {'kluczy_lacznie_jak_B': 45987, 'kluczy_z_aktem_i_numerem': 44226, 'kluczy_bez_numeru_albo_bez_aktu': 1761, 'kluczy_z_numerem_obecnych_w_jednostkach_wyciagu': 25312} {'populacja': 2682396, 'z_dowolnym_powiazaniem': 2122929, 'bez_powiazania': 559467, 'bez_powiazania_udzial': 0.2086, 'z_powiazaniem_z_numerem_artykulu': 2121087, 'bez_tekstu_wejsciowego_zgodnego_z_pkt6': 561309, 'bez_tekstu_wejsciowego_udzial': 0.2093}
-33.5 zgodnosc {'cel_id_jako_id_pliku_tresci': {'sprawdzone': 4928528, 'zgodne': 4906294, 'udzial_zgodnych': 0.9955}, 'cel_id_jako_danaco_id': {'sprawdzone': 4869113, 'zgodne': 15, 'udzial_zgodnych': 0.0}}
-36.7 wieloznacznosc {'celow_roznych': 534453, 'celow_z_sygnatura': 534453, 'celow_sygnatura_w_co_najmniej_2_rekordach_wszystkie': 127210, 'udzial_celow_wszystkie': 0.238, 'celow_sygnatura_w_co_najmniej_2_rekordach_bez_duplikatow': 71906, 'udzial_celow_bez_duplikatow': 0.1345, 'krawedzi_do_celu_wieloznacznego_wszystkie': 1528563, 'udzial_krawedzi': 0.3101}

@@ -1,6 +1,6 @@
 """Wspólne narzędzia ładowania rozdz. 8–9 planu budowy.
 
-Nic tu nie pisze do ``zrodla/``. Wyniki pośrednie idą do ``bazy/robocze/``.
+Nic tu nie pisze do ``zrodla/``. Wyniki pośrednie idą do ``baza/dane-posrednie/``.
 """
 
 from __future__ import annotations

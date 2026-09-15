@@ -11,8 +11,12 @@ UNION ALL SELECT 'jednostka', count(*)
     FROM akty.jednostka t LEFT JOIN wspolne.indeks i ON i.nr = t.nr WHERE i.nr IS NULL
 UNION ALL SELECT 'teza', count(*)
     FROM pismiennictwo.teza t LEFT JOIN wspolne.indeks i ON i.nr = t.nr WHERE i.nr IS NULL
+-- Decyzja 35: 446 autotez wstrzymanych błędem gałęzi numeru nie ma i mieć nie
+-- może — nie są sierotami rejestru, tylko bytami świadomie poza publikacją.
 UNION ALL SELECT 'autoteza', count(*)
-    FROM pismiennictwo.autoteza t LEFT JOIN wspolne.indeks i ON i.nr = t.nr WHERE i.nr IS NULL
+    FROM pismiennictwo.autoteza t LEFT JOIN wspolne.indeks i ON i.nr = t.nr
+   WHERE i.nr IS NULL
+     AND t.powod_wstrzymania IS DISTINCT FROM 'blad-galezi-bez-zakotwiczenia'
 UNION ALL SELECT 'linia', count(*)
     FROM pismiennictwo.linia t LEFT JOIN wspolne.indeks i ON i.nr = t.nr WHERE i.nr IS NULL
 UNION ALL SELECT 'komentarz', count(*)

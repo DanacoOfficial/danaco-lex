@@ -44,3 +44,24 @@ CREATE INDEX IF NOT EXISTS orzeczenie_stan_tezy
 -- Rejestr → byt po adresie trwałym (wejście z repozytorium i z akt spraw klientów).
 CREATE INDEX IF NOT EXISTS indeks_rodzaj
   ON wspolne.indeks (rodzaj, nr);
+
+-- ── pod złożenie RAG z rozdz. 13.2 (budżet 20 ms na jednostkę) ───────────────
+
+-- Czołówka linii orzeczniczych jednostki (decyzja 45: do odpowiedzi idzie 10).
+-- Bez tego `art. 138 KPA` sortował wszystkie 17 839 linii, żeby oddać dziesięć.
+CREATE INDEX IF NOT EXISTS linia_jednostka_porzadek
+  ON pismiennictwo.linia
+     (jednostka_id, ugruntowana DESC, wiazan_mocnych DESC, orzeczen DESC, nr);
+
+-- Licznik kolejki ręcznej **na akt** (pole `kolejka` z rozdz. 13.2). Pozycje
+-- etapu `przepis-glowny` wskazują akt w `dane->>'eli'`; bez indeksu liczenie
+-- szło pełnym przejściem po 1,69 mln wierszy przy każdej odpowiedzi.
+CREATE INDEX IF NOT EXISTS kolejka_przepis_glowny_akt
+  ON wspolne.kolejka_reczna ((dane->>'eli'))
+  WHERE etap = 'przepis-glowny' AND rozstrzygnieto IS NULL;
+
+-- Trzeciego indeksu tej grupy — `orzeczenie_porzadek_13_2`, całego porządku
+-- orzeczeń przepisu — tutaj nie ma **celowo**: jego wyrażenia (ranga organu,
+-- kolejność stanu tezy) muszą być co do znaku takie same, jak `ORDER BY`
+-- w usłudze, więc zakłada go `baza/naprawy/10_budzet_zlozenia.py`, składając
+-- DDL z `uslugi/zapytania/zlozenie.py`. Jedno źródło prawdy, sprawdzane planem.

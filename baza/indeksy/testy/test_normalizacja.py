@@ -1,4 +1,4 @@
-"""Zgodność normalizacji numeru: baza/indeksy wobec katalogowanie/tor_doslowny.py.
+"""Zgodność normalizacji numeru: baza/indeksy wobec baza/segmentacja/tor_doslowny.py.
 
 Indeks w PostgreSQL ma zastąpić plik `indeks-doslowny.json`. Jeśli obie strony
 normalizują numer inaczej, wyniki się rozjadą i tego nie widać aż do zapytania

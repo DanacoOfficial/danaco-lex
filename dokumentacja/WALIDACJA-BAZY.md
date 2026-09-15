@@ -15,8 +15,8 @@ mark: dokument wynikowy — liczby zmierzone, nie przepisane
 | **Rodzaj** | Raport walidacji bazy (rozdz. 15 planu budowy) |
 | **Opis** | Cztery grupy kontroli: liczby wobec manifestu, integralność, reguły wiążące, braki policzone jawnie. |
 | **Producent** | Danaco Holding Group Sp. z o.o. |
-| **Status** | 5 kontroli czerwonych — publikacja wstrzymana |
-| **Data** | 2026-09-15 03:43 |
+| **Status** | wszystkie kontrole zielone — można publikować |
+| **Data** | 2026-09-15 14:03 |
 | **Wytworzył** | `kontrola/walidacja_budowy.py` |
 
 > **Ładowanie bazy trwa równolegle.** Kontrola, której nie dało się zmierzyć (brak tablicy, zamek, przekroczony czas), ma werdykt *w toku* — nie *czerwony*. Walidator niczego nie poprawia.
@@ -25,13 +25,12 @@ mark: dokument wynikowy — liczby zmierzone, nie przepisane
 
 | Werdykt | Kontroli |
 |---|---:|
-| **zielony** | 59 |
-| **CZERWONY** | 5 |
+| **zielony** | 65 |
 | *opisany* | 3 |
-| pomiar | 9 |
-| **razem** | **76** |
+| pomiar | 10 |
+| **razem** | **78** |
 
-**Warunek publikacji z planu 15:** NIESPEŁNIONY — 5 kontroli czerwonych
+**Warunek publikacji z planu 15:** SPEŁNIONY — wszystkie kontrole zielone, można zmieniać nazwy schematów
 
 ## 2. A. Liczby wobec manifestu
 
@@ -45,10 +44,10 @@ mark: dokument wynikowy — liczby zmierzone, nie przepisane
 | plik kanoniczny [6] Komentarze | 8 049 | 8 049 | **zielony** |  |
 | manifest — komponentów zgodnych | 6 | 6 | **zielony** | liczenie strumieniowe kanonicznych plików źródeł |
 | `akty.akt` | 155 039 | 155 039 | **zielony** |  |
-| `akty.jednostka` wobec 982 284 artykułów | 982 284 | 374 584 | *opisany* | rozbieżność opisana w STAN-BUDOWY rozdz. 5: 982 284 wiersze `artykuly` to jednostki powtórzone w każdym tekście jednolitym; nadmiar poszedł do `akty.brzmienie` (673751), bo w `akty.jednostka` łamałby `UNIQUE (akt_id, numer_kanon)` |
+| `akty.jednostka` wobec 982 284 artykułów | 982 284 | 533 743 | *opisany* | rozbieżność opisana w STAN-BUDOWY rozdz. 5: 982 284 wiersze `artykuly` to jednostki powtórzone w każdym tekście jednolitym; nadmiar poszedł do `akty.brzmienie` (832831), bo w `akty.jednostka` łamałby `UNIQUE (akt_id, numer_kanon)` |
 | `orzecznictwo.orzeczenie` | 2 871 304 | 2 871 304 | **zielony** |  |
-| `pismiennictwo.teza` — wczytane wg dziennika etapu 7 | 887 679 | 887 679 | **zielony** |  |
-| `pismiennictwo.teza` + kolejka ręczna = 1 107 478 | 1 107 478 | 887 679 | **CZERWONY** | w tablicy 887679, w kolejce ręcznej 0; dziennik etapu (`dzienniki/tezy-wczytanie.json`) zna 219799 odłożonych (21 559 teza bez orzeczenia + 198 240 pozycji interpretacyjnych spoza wykazu), ale ładowacz nie zapisał ich do `wspolne.kolejka_reczna` |
+| `pismiennictwo.teza` — wczytane wg dziennika etapu 7 | 908 464 | 908 464 | **zielony** |  |
+| `pismiennictwo.teza` + kolejka ręczna = 1 107 478 | 1 107 478 | 1 107 478 | **zielony** | w tablicy 908464, w kolejce ręcznej 199014; dziennik pierwszego biegu etapu 7 zna 219799 odłożonych, dziś odkład liczy 199014 — 20 785 tez Portalu wróciło do tablicy dowiązaniem po sygnaturze i dacie; kolejkę zasila `baza/naprawy/07_kolejka_tez_odlozonych.py` wobec stanu tablicy, nie wobec dziennika |
 | `pismiennictwo.linia` rodzaj `zrodlowa` | 1 115 | 1 115 | **zielony** |  |
 | `pismiennictwo.komentarz` | 8 049 | 8 049 | **zielony** |  |
 | `orzecznictwo.cytowanie` + krawędzie bez orzeczenia = wsad grafu | 4 365 942 | 4 365 942 | **zielony** | w tablicy 4266733; 99209 krawędzi odrzucił więz obcy — cel cytowania jest spoza wykazu v4 (`dzienniki/rozdz8-powiazania.json`) |
@@ -84,10 +83,10 @@ mark: dokument wynikowy — liczby zmierzone, nie przepisane
 | Kontrola | Oczekiwane | Zmierzone | Werdykt | Uwaga |
 |---|---:|---:|---|---|
 | tezy z bramki cytatu (`bramka = 'nie-przeszla'`) — raz, nie dwa | 33 840 | 33 840 | **zielony** | `tezy-odrzucone.jsonl` to proweniencja; wczytany osobno podwoiłby te wiersze |
-| dublety tez — każdy powtórzony klucz jest oznaczony | 0 nieoznaczonych | 0 | **zielony** | powtórzeń klucza `(pochodzenie, teza_id)`: 586; oznaczonych `duplikat_do`: 586 |
+| dublety tez — każdy powtórzony klucz jest oznaczony | 0 nieoznaczonych | 0 | **zielony** | powtórzeń klucza `(pochodzenie, teza_id)`: 1166; oznaczonych `duplikat_do`: 1166 |
 | autotezy wstrzymane decyzją 35 (`do_ponownej_ekstrakcji`) | 446 | 446 | **zielony** |  |
 | autotezy wstrzymane, a mimo to `do_publikacji` | 0 | 0 | **zielony** | decyzja 35 — zostają w komplecie, oznaczone, poza publikacją |
-| autotezy wstrzymane z nadanym numerem DanacoLex | 0 | 446 | **CZERWONY** | decyzja 35 — numeru nie dostają; kolumna zwrotna `pismiennictwo.autoteza.nr` ma zostać pusta |
+| autotezy wstrzymane z nadanym numerem DanacoLex | 0 | 0 | **zielony** | decyzja 35 — numeru nie dostają; kolumna zwrotna `pismiennictwo.autoteza.nr` ma zostać pusta |
 | `klauzula_orzeczenia` v1 nieużyta w budowie — tablice w bazie | 0 | 0 | **zielony** | błędna w 100 % (kontrola S5); materiał leży w `zrodla/90-poza-baza/klauzule` |
 | biegi ładujące klauzule w `wspolne.dziennik_biegow` | 0 | 0 | **zielony** |  |
 | fragmenty uzasadnienia w `pismiennictwo.teza` | 747 362 | 747 362 | **zielony** | liczone osobno, nie podnoszą stanu tezy (decyzja 43) |
@@ -95,22 +94,23 @@ mark: dokument wynikowy — liczby zmierzone, nie przepisane
 | graf — krawędzi ze źródła `surowe` | 4 203 185 | 4 203 185 | **zielony** | wobec metryki ładowacza etapu 8 (`dzienniki/rozdz8-powiazania.json`) |
 | graf — krawędzi ze źródła `graf-v3` | 63 548 | 63 548 | **zielony** | wobec metryki ładowacza etapu 8 (`dzienniki/rozdz8-powiazania.json`) |
 | graf — krawędzi o mocnej przesłance wg metryki etapu 9.1 | 80 640 | 80 640 | **zielony** | `data-pelna` + `rodzaj` + `jedyny-wyrok-lub-uchwala` |
-| graf — przesłanka krawędzi zapisana w bazie | kolumna `przeslanka` w `orzecznictwo.cytowanie` | brak kolumny | **CZERWONY** | reguły „do miar wpływu tylko 80 640 krawędzi" nie da się sprawdzić ani wymusić na bazie: tablica niesie `zrodlo` i `pewnosc`, nie przesłankę. Miara wpływu z `bazy/robocze/graf-wplyw.tsv` policzona na pełnym grafie (552351 orzeczeń cytowanych) |
-| gałęzie prawa niezatwierdzone (warunek publikacji z planu 15) | 0 | 10 | **CZERWONY** | publikacja odmawia zmiany nazw schematów, dopóki flaga `zatwierdzony` nie jest prawdziwa dla wszystkich gałęzi |
+| graf — przesłanka krawędzi zapisana w bazie | kolumna `przeslanka` | jest | **zielony** |  |
+| gałęzie prawa niezatwierdzone (warunek publikacji z planu 15) | 0 | 0 | **zielony** | publikacja odmawia zmiany nazw schematów, dopóki flaga `zatwierdzony` nie jest prawdziwa dla wszystkich gałęzi |
 | numer DanacoLex — rodzaj `akt` | 155 039 | 155 039 | **zielony** |  |
-| numer DanacoLex — rodzaj `jednostka` | 374 584 | 374 584 | **zielony** |  |
+| numer DanacoLex — rodzaj `jednostka` | 533 743 | 533 743 | **zielony** |  |
 | numer DanacoLex — rodzaj `orzeczenie` | 2 871 304 | 2 871 304 | **zielony** |  |
-| numer DanacoLex — rodzaj `teza` | 887 679 | 887 679 | **zielony** |  |
-| numer DanacoLex — rodzaj `autoteza` | 46 521 | 46 967 | **CZERWONY** | nadmiar 446 numerów |
+| numer DanacoLex — rodzaj `teza` | 908 464 | 908 464 | **zielony** |  |
+| numer DanacoLex — rodzaj `autoteza` | 46 521 | 46 521 | **zielony** |  |
 | numer DanacoLex — rodzaj `linia` | 553 466 | 553 466 | **zielony** |  |
 | numer DanacoLex — rodzaj `komentarz` | 8 049 | 8 049 | **zielony** |  |
+| adresy trwałe jednostek niezgodne z `(eli, numer_kanon)` | 0 | 0 | **zielony** | adres trwały jest tożsamością — rozdz. 4.2; naprawa: `baza/napraw_adresy_jednostek.py` |
 | pozycje kolejki ręcznej bez powodu (warunek publikacji) | 0 | 0 | **zielony** |  |
 
 ## 5. D. Braki policzone jawnie
 
 | Kontrola | Oczekiwane | Zmierzone | Werdykt | Uwaga |
 |---|---:|---:|---|---|
-| orzeczenia bez gałęzi prawa (`galaz IS NULL`) | 381 782 | 381 782 | **zielony** | naprawa N5 — gałąź przypisana tylko tam, gdzie da się ją wyprowadzić z kodu repertorium |
+| orzeczenia bez gałęzi prawa (`galaz IS NULL`) | 60 571 | 60 571 | **zielony** | naprawa N5 zamknięta słownikiem gałęzi v3 (decyzja 46): pokrycie 97,89 %; reszty nie da się wyprowadzić z metryki — kod spoza starej bazy albo brak sygnatury |
 | orzeczenia bez sądu (`sad_id IS NULL`) | 506 506 | 506 506 | **zielony** | każda pozycja ma wiersz w `wspolne.kolejka_reczna` |
 | orzeczenia bez wydziału (`wydzial_id IS NULL`) | 2 858 390 | 2 858 390 | **zielony** | wykaz v4 nie niesie wydziału |
 | orzeczenia bez treści (`tresc IS NULL`) | — | 2 871 304 | pomiar | ładowanie treści z korpusów to osobny bieg `orzeczenia_tresc.py` |
@@ -118,26 +118,21 @@ mark: dokument wynikowy — liczby zmierzone, nie przepisane
 | orzeczenia ze źródłem przepisu głównego `brak` | 868 296 | 868 296 | **zielony** | zgodne z metryką etapu 8.1 |
 | orzeczenia bez źródła przepisu głównego (`jednostka-poza-aktem`) | 60 277 | 60 277 | **zielony** | każda pozycja ma wiersz w `wspolne.kolejka_reczna`, etap `przepis-glowny` |
 | orzeczenia oznaczone jako duplikat | 104 245 | 104 245 | **zielony** | oznaczone, nie skasowane |
-| akty bez tekstu | 64 761 | 64 761 | **zielony** | 39 126 tylko skan · 25 550 brak w ELI · 85 OCR nieużyteczny |
-| akty bez gałęzi/dziedziny w drzewie | — | 154 075 | pomiar | dziedzina jest tylko przy aktach z treścią (rozdz. 4.3 / 5) |
-| jednostki bez brzmienia | — | 0 | pomiar |  |
-| komentarze bez jednostki (`jednostka_id IS NULL`) | — | 1 729 | pomiar | 927 skrótów aktów nie ma jeszcze odpowiednika w `akty.akt_oznaczenie`; komentarz zostaje z powodem w kolejce |
+| akty bez tekstu | 63 730 | 63 730 | **zielony** | 39 035 tylko skan · 24 611 brak w ELI · 84 OCR nieużyteczny |
+| akty bez gałęzi/dziedziny w drzewie | — | 154 044 | pomiar | dziedzina jest tylko przy aktach z treścią (rozdz. 4.3 / 5) |
+| jednostki bez brzmienia | — | 73 | pomiar |  |
+| komentarze bez jednostki (`jednostka_id IS NULL`) | — | 145 | pomiar | 927 skrótów aktów nie ma jeszcze odpowiednika w `akty.akt_oznaczenie`; komentarz zostaje z powodem w kolejce |
 | komentarze oznaczone jako duplikat starej bazy | 997 | 997 | **zielony** | oznaczone, nie usuwane (decyzja Operatora) |
 | linie bez przypiętej jednostki | — | 75 231 | pomiar | decyzja 44 zdejmuje wymóg wspólnego przepisu głównego |
-| tezy bez klasyfikacji postaci (`postac IS NULL`) | 112 448 | 112 448 | **zielony** | autotezy w tablicy `teza` — do rozstrzygnięcia przez agenta rozdz. 7 |
-| kolejka ręczna — pozycje z powodem (40 największych grup) | — | 1 489 882 | pomiar | przepis-glowny/bez-przepisu-glownego: 868296; orzecznictwo/sad-bez-dopasowania-do-rejestru: 506506; przepis-glowny/jednostka-poza-aktem: 60277; orzecznictwo/klucz-naturalny-powtorzony: 51955; akty/os-czasu-nierozstrzygalna: 790; komentarz-bez-przepisu/skrót aktu 'OrdPod' bez jednoznacznego oznaczenia w akty.akt_oznaczenie: 701 |
-| rozkład stanu tezy | suma = 2 871 304 | 2 871 304 | pomiar | bez-tezy: 2754439; z-autoteza: 89582; z-teza: 27283 |
+| tezy bez klasyfikacji postaci (`postac IS NULL`) | 0 | 0 | **zielony** | 112 448 autotez dostało `postac = 'teza'` 15.09 (`baza/naprawy/02-autotezy-postac.sql`), 43 887 tez Portalu tak samo — źródło nie niesie u nich `postac`; regułę ma dziś ładowacz (`POSTAC_DOMYSLNA`), proweniencję niesie `pochodzenie` |
+| kolejka ręczna — pozycje z powodem (40 największych grup) | — | 1 687 335 | pomiar | przepis-glowny/bez-przepisu-glownego: 868296; orzecznictwo/sad-bez-dopasowania-do-rejestru: 506506; pismiennictwo-tezy/pozycja-interpretacyjna-poza-wykazem-orzeczen: 198240; przepis-glowny/jednostka-poza-aktem: 60277; orzecznictwo/klucz-naturalny-powtorzony: 51955; akty/os-czasu-nierozstrzygalna: 790 |
+| postać tezy wobec pochodzenia (decyzja 43) | fragment uzasadnienia tylko w warstwie zastanej | poza nią: 0 | pomiar | fragment-uzasadnienia/baza-zastana: 747362; teza/autoteza-ai-baza: 89360; teza/portal-orzeczen: 43887; teza/autoteza-gpu: 23088; teza/baza-zastana: 4767 |
+| rozkład stanu tezy | suma = 2 871 304 | 2 871 304 | pomiar | bez-tezy: 2734495; z-autoteza: 89511; z-teza: 47298 |
 | klauzule niedozwolone bez wyroku (materiał poza bazą) | — | 5 770 | pomiar | 7463 klauzul w v2, 4126 sygnatur nadal bez odwzorowania; v1 wykluczona z budowy jako błędna w 100 % |
 
 ## 6. Co blokuje publikację
 
-| Kontrola | Oczekiwane | Zmierzone | Kto domyka |
-|---|---:|---:|---|
-| `pismiennictwo.teza` + kolejka ręczna = 1 107 478 | 1 107 478 | 887 679 | rozdz. 7 — `baza/ladowanie/tezy_wczytanie.py` ma zapisywać odkład do `wspolne.kolejka_reczna`, a nie tylko do metryki pliku |
-| autotezy wstrzymane z nadanym numerem DanacoLex | 0 | 446 | rozdz. 10 — rejestr DanacoLex pomija autotezy z `powod_wstrzymania = 'blad-galezi-bez-zakotwiczenia'` (decyzja 35) |
-| graf — przesłanka krawędzi zapisana w bazie | kolumna `przeslanka` w `orzecznictwo.cytowanie` | brak kolumny | rozdz. 9.1 — dołożyć kolumnę `przeslanka` do `orzecznictwo.cytowanie`, inaczej reguły 80 640 krawędzi nie da się wymusić w bazie ani sprawdzić |
-| gałęzie prawa niezatwierdzone (warunek publikacji z planu 15) | 0 | 10 | Operator — zatwierdzenie słownika gałęzi v3; do tego czasu plan 15 zakazuje zmiany nazw schematów |
-| numer DanacoLex — rodzaj `autoteza` | 46 521 | 46 967 | rozdz. 10 — ta sama przyczyna co wyżej: 446 numerów nadanych wbrew decyzji 35 |
+- Nic. Żadna kontrola nie wypadła czerwono.
 
 ## 7. Czego jeszcze nie da się zmierzyć
 

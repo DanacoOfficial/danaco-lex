@@ -22,7 +22,7 @@ Miernik dopasowania wiązania (decyzja 45)
   =========================  ====  ==========================================
   siła przesłanki krawędzi   0,40  ``przeslanka`` z grafu v3; tor surowy bierze
                                    własną ``pewnosc``
-  wspólny przepis główny     0,20  ``bazy/robocze/przepis_glowny.tsv.zst``
+  wspólny przepis główny     0,20  ``baza/dane-posrednie/przepis_glowny.tsv.zst``
   zgodność gałęzi prawa      0,15  ``galaz`` z wykazu v4
   ranga organu cytującego    0,15  ``organ`` z wykazu v4
   świeżość cytowania         0,10  ``data_wyroku`` cytującego
@@ -53,22 +53,22 @@ Co zakłada linię, a co ją tylko zasila (``SLABE_ZAKLADAJA_LINIE``)
   metryka podaje obie liczby niezależnie od jego ustawienia.
 
 Wejście
-  bazy/robocze/cytowanie.tsv.zst            graf rozdz. 9.1: tor surowy + mocne v3
+  baza/dane-posrednie/cytowanie.tsv.zst            graf rozdz. 9.1: tor surowy + mocne v3
   zrodla/wyciag/naprawa/graf-cytowan-v3/…   przesłanki krawędzi, w tym słabe
-  bazy/robocze/przepis_glowny.tsv.zst       przepis główny orzeczenia (opis + miernik)
+  baza/dane-posrednie/przepis_glowny.tsv.zst       przepis główny orzeczenia (opis + miernik)
   zrodla/wyciag/orzeczenia-wykaz-v4.jsonl   data, gałąź, organ, sygnatura
   zrodla/wyciag/pismiennictwo/linie…        1 115 linii źródłowych ze starej bazy
 
 Wyjście
-  bazy/robocze/linia.tsv.zst              klucz, rodzaj, pochodzenie, tytul, autor,
+  baza/dane-posrednie/linia.tsv.zst              klucz, rodzaj, pochodzenie, tytul, autor,
                                           rok, status, dziedzina, artykul_id, eli,
                                           numer, orzeczenie_wiodace, orzeczen,
                                           cytowan, cytowan_rankingowych,
                                           wiazan_mocnych, ugruntowana, plik_tekstu
-  bazy/robocze/linia_orzeczenie.tsv.zst   klucz, orzeczenie_nr, pozycja, sposob,
+  baza/dane-posrednie/linia_orzeczenie.tsv.zst   klucz, orzeczenie_nr, pozycja, sposob,
                                           przeslanka, do_rankingu, miernik
-  bazy/robocze/kolejka-linie.tsv
-  bazy/robocze/METRYKA-linie.json
+  baza/dane-posrednie/kolejka-linie.tsv
+  baza/dane-posrednie/METRYKA-linie.json
 """
 
 from __future__ import annotations

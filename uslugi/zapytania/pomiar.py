@@ -12,6 +12,7 @@ Wynik do `uslugi/zapytania/KONTROLA-ZAPYTAN.md`.
 """
 from __future__ import annotations
 
+import os
 import statistics
 import sys
 import time
@@ -21,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from uslugi import wspolne
 from uslugi.zapytania import rozbior as rz
+from uslugi.zapytania import skroty
 from uslugi.zapytania.usluga import Silnik
 
 WYNIK = Path(__file__).resolve().parent / "KONTROLA-ZAPYTAN.md"
@@ -49,6 +51,39 @@ ROZBIOR = [
     ("DU/1964/93 art. 415", "przepis"),
     ("ustawa o ochronie danych osobowych", "akt"),
     ("przedawnienie roszczeń majątkowych", "opisowe"),
+]
+# Skróty, którymi prawnik powołuje przepis w piśmie. Mierzymy nie samo
+# „czy coś wróciło", tylko **czy wrócił ten akt, o który pytał** — zapytanie
+# adresowane, które spadło na tor opisowy, oddaje cudzy przepis o tym samym
+# numerze i wprowadza w błąd. `None` w kolumnie ELI znaczy: aktu nie ma
+# w korpusie DU/MP i usługa ma to powiedzieć wprost, a nie zgadywać.
+SKROTY_PRAWNICZE = [
+    ("art. 415 kc", "DU/1964/93"),
+    ("art. 233 kpc", "DU/1964/296"),
+    ("art. 148 kk", "DU/1997/553"),
+    ("art. 7 kpk", "DU/1997/555"),
+    ("art. 7 kpa", "DU/1960/168"),
+    ("art. 145 ppsa", "DU/2002/1270"),
+    ("art. 201 ksh", "DU/2000/1037"),
+    ("art. 23 kro", "DU/1964/59"),
+    ("art. 52 kp", "DU/1974/141"),
+    ("art. 21 OrdPod", "DU/1997/926"),
+    ("art. 69 PrBank", "DU/1997/939"),
+    ("art. 4 kkw", "DU/1997/557"),
+    ("art. 51 kw", "DU/1971/114"),
+    ("art. 54 kks", "DU/1999/930"),
+    ("art. 11 PrUpad", "DU/2003/535"),
+    ("art. 1 PrSpółdz", "DU/1982/210"),
+    ("art. 1 UoDO", "DU/2018/1000"),
+    ("art. 6 RODO", None),
+]
+# Jednostki z osią czasu — punkt `…/brzmienia` ma oddać wszystkie brzmienia
+# w porządku czasowym, bez nachodzących zakresów i z jednym brzmieniem bieżącym.
+BRZMIENIA = [
+    ("DU/1964/93", "art-415"),      # art. 415 k.c.
+    ("DU/1997/741", "art-37"),      # ustawa o gospodarce nieruchomościami — 16 brzmień
+    ("DU/2002/1270", "art-145"),    # art. 145 p.p.s.a.
+    ("DU/2004/593", "art-145"),     # akt bez skrótu w `akty.akt`
 ]
 
 
@@ -83,6 +118,51 @@ class PrzezUsluge:
         return odpowiedz.json()
 
 
+def obciazenie() -> str:
+    """Średnie obciążenie z ostatniej minuty, pięciu i piętnastu."""
+    try:
+        return " · ".join(f"{x:.2f}" for x in os.getloadavg())
+    except OSError:
+        return "nieznane"
+
+
+def pobierz_brzmienia(adres: str, silnik: Silnik, eli: str, jednostka: str) -> list[dict]:
+    """Brzmienia jednostki punktem usługi, a gdy usługa nie stoi — wprost ze składu."""
+    import requests
+
+    try:
+        odpowiedz = requests.get(f"{adres}/akty/{eli}/{jednostka}/brzmienia", timeout=120)
+        if odpowiedz.status_code == 200:
+            return odpowiedz.json().get("brzmienia") or []
+        return []
+    except requests.RequestException:
+        pass
+    from uslugi.zapytania.usluga import _klucz_z_adresu
+
+    klucz = _klucz_z_adresu(eli, jednostka)
+    return silnik.sklad.brzmienia(klucz) if klucz else []
+
+
+def oś_czasu_spójna(brzmienia: list[dict]) -> tuple[bool, bool]:
+    """Czy brzmienia idą po czasie rosnąco i czy zakresy dat są rozłączne.
+
+    Zakres `obowiazuje` jest domknięty od dołu i otwarty od góry, więc koniec
+    poprzedniego brzmienia równy początkowi następnego to styk, nie nachodzenie.
+    """
+    rosnie = rozlaczne = True
+    poprzedni: tuple[str | None, str | None] | None = None
+    for b in brzmienia:
+        od, do = b.get("obowiazuje_od"), b.get("obowiazuje_do")
+        if poprzedni is not None:
+            poprz_od, poprz_do = poprzedni
+            if od is not None and poprz_od is not None and od < poprz_od:
+                rosnie = False
+            if poprz_do is None or (od is not None and od < poprz_do):
+                rozlaczne = False
+        poprzedni = (od, do)
+    return rosnie, rozlaczne
+
+
 def zrodlo_pomiaru(adres: str) -> tuple[object, str, Silnik]:
     """Zwraca to, czym mierzymy, i skąd wzięty jest stan torów."""
     import requests
@@ -106,6 +186,12 @@ def main() -> int:
         "",
         f"Pomiar z {time.strftime('%d.%m.%Y %H:%M')}. Skład danych: **{tryb}**. "
         f"Mierzone {skad}. Progu nie deklarujemy — zapisujemy wynik.",
+        "",
+        # Model zanurzeń liczy na procesorze, więc cudzy bieg (OCR, wektory)
+        # podnosi czas zapytań opisowych kilkakrotnie. Bez tej liczby nie
+        # wiadomo, czy pomiar mówi o warstwie, czy o obciążeniu maszyny.
+        f"Obciążenie maszyny w chwili pomiaru: **{obciazenie()}** "
+        f"(rdzeni: {os.cpu_count()}).",
         "",
         "## Rozbiór zapytania (13.1)",
         "",
@@ -135,7 +221,42 @@ def main() -> int:
                      f"{odpowiedz['czas_ms']['razem']:.1f} ms | "
                      f"{'tak' if trafione else 'NIE'} |")
 
-    linie += ["", "## Trafienie opisowe — RRF po torze pełnotekstowym i wektorowym", "",
+    linie += ["", "## Rozwiązywanie skrótów aktów (13.1)", ""]
+    stan_skrotow = skroty.SLOWNIK.stan()
+    linie += [
+        f"Słownik skrótów: **{stan_skrotow['kluczy']}** kluczy porównawczych "
+        f"({stan_skrotow['zrodla'].get('akty.akt', 0)} skrótów z `akty.akt`, "
+        f"{stan_skrotow['zrodla'].get('skrot-eli', 0)} z wykazu skróconego, "
+        f"{stan_skrotow['zrodla'].get('nazwa-potoczna', 0)} nazw potocznych, "
+        f"{stan_skrotow['aliasow']} aliasów), "
+        f"**{stan_skrotow['poprawek_v3']}** skróty przekierowane warstwą poprawki v3.",
+        "",
+        "| Zapytanie | Pozycja 1 | Tor | ELI | Oczekiwany ELI | Zgodne |",
+        "|---|---|---|---|---|---|",
+    ]
+    trafne_s = 0
+    for zapytanie, oczekiwany in SKROTY_PRAWNICZE:
+        odpowiedz = mierzony.zapytanie(zapytanie, limit=1, zloz_rag=False)
+        pierwszy = (odpowiedz.get("wyniki") or [{}])[0]
+        etykieta = pierwsza_etykieta(odpowiedz)
+        if oczekiwany is None:
+            # Akt spoza korpusu: poprawnie jest **nie** udawać trafienia
+            # adresowanego i powiedzieć o tym w uwagach rozbioru.
+            zgodne = (odpowiedz["tor"] != "dosłowny"
+                      and any("poza korpusem" in u
+                              for u in odpowiedz["rozbior"].get("uwagi") or []))
+            oczekiwany_opis = "poza korpusem"
+        else:
+            zgodne = (pierwszy.get("tor") == "dosłowny"
+                      and pierwszy.get("eli") == oczekiwany)
+            oczekiwany_opis = oczekiwany
+        trafne_s += zgodne
+        linie.append(f"| `{zapytanie}` | {etykieta[:52] or '—'} | {odpowiedz['tor']} | "
+                     f"{pierwszy.get('eli') or '—'} | {oczekiwany_opis} | "
+                     f"{'tak' if zgodne else 'NIE'} |")
+    linie += ["", f"**Skróty: {trafne_s}/{len(SKROTY_PRAWNICZE)}**", ""]
+
+    linie += ["## Trafienie opisowe — RRF po torze pełnotekstowym i wektorowym", "",
               "| Zapytanie | Pozycja 1 | Tory | Czas | Akt zgodny |",
               "|---|---|---|---|---|"]
     trafne_o = 0
@@ -171,6 +292,21 @@ def main() -> int:
             f"{len(pierwszy.get('komentarze') or [])} | "
             f"{odpowiedz['czas_ms'].get('zlozenie', 0):.1f} ms |"
         )
+
+    linie += ["", "## Oś czasu brzmień — `GET /akty/{eli}/{jednostka}/brzmienia`", "",
+              "| Adres | Brzmień | Porządek czasowy | Zakresy rozłączne | Bieżących |",
+              "|---|---:|---|---|---:|"]
+    brzmien_ok = 0
+    for eli, jednostka in BRZMIENIA:
+        lista = pobierz_brzmienia(adres, silnik, eli, jednostka)
+        rosnie, rozlaczne = oś_czasu_spójna(lista)
+        biezacych = sum(1 for b in lista if b.get("postac") == "bieżące")
+        dobre = bool(lista) and rosnie and rozlaczne and biezacych == 1
+        brzmien_ok += dobre
+        linie.append(f"| `/akty/{eli}/{jednostka}/brzmienia` | {len(lista)} | "
+                     f"{'rosnący' if rosnie else 'NIE'} | "
+                     f"{'tak' if rozlaczne else 'NIE'} | {biezacych} |")
+    linie += ["", f"**Oś czasu: {brzmien_ok}/{len(BRZMIENIA)}**", ""]
 
     def mediana(wartosci: list[float]) -> float:
         return round(statistics.median(wartosci), 1) if wartosci else 0.0

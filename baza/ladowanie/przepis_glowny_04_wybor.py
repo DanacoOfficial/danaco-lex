@@ -12,11 +12,11 @@ Orzeczenie dotyczące kilku przepisów pojawia się w wynikach wyłącznie pod
 przepisem głównym — skutek reguły przyjęty świadomie (plan 8.1).
 
 Wyjście
-  bazy/robocze/przepis_glowny.tsv.zst
+  baza/dane-posrednie/przepis_glowny.tsv.zst
       orzeczenie_nr, artykul_id, eli, numer, zrodlo, pewnosc
-  bazy/robocze/kolejka-przepis-glowny.tsv      orzeczenie_nr, powod
-  bazy/robocze/PROBKA-przepis-glowny-300.jsonl próbka do oceny ręcznej (8.2)
-  bazy/robocze/METRYKA-przepis-glowny.json
+  baza/dane-posrednie/kolejka-przepis-glowny.tsv      orzeczenie_nr, powod
+  baza/dane-posrednie/PROBKA-przepis-glowny-300.jsonl próbka do oceny ręcznej (8.2)
+  baza/dane-posrednie/METRYKA-przepis-glowny.json
 """
 
 from __future__ import annotations

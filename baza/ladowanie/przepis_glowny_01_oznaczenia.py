@@ -8,8 +8,8 @@ Wejście
   zrodla/01-akty-prawne/wykaz/akty-wykaz.jsonl 155 039 aktów rejestru ELI
 
 Wyjście
-  bazy/robocze/akt_oznaczenie.tsv   oznaczenie, rodzaj, eli
-  bazy/robocze/METRYKA-akt-oznaczenie.json
+  baza/dane-posrednie/akt_oznaczenie.tsv   oznaczenie, rodzaj, eli
+  baza/dane-posrednie/METRYKA-akt-oznaczenie.json
 """
 
 from __future__ import annotations

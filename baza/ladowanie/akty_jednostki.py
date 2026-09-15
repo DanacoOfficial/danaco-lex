@@ -16,7 +16,7 @@ którego wymaga sam plan.
 
 Akt jednostki wyznacza skrót zbioru, ale sam skrót nie zawsze wystarcza: nad
 `wczytaj_skroty()` stoi **warstwa poprawki zbiorów**
-(`katalogowanie/skroty/poprawka-zbiorow.jsonl`, `wczytaj_poprawke_zbiorow`), która
+(`baza/segmentacja/skroty/poprawka-zbiorow.jsonl`, `wczytaj_poprawke_zbiorow`), która
 rozstrzyga rekord po przyrostku oznaczenia i po numerze — bez niej `UPOL` wciąga
 ustawę o Policji pod ustawę o podatkach i opłatach lokalnych (wada z 15.09).
 
@@ -50,7 +50,7 @@ import akty_schemat
 import akty_wspolne as w
 
 # Warstwa poprawki zbiorów źródłowych — patrz `wczytaj_poprawke_zbiorow`.
-POPRAWKA_ZBIOROW = w.KORZEN / "katalogowanie/skroty/poprawka-zbiorow.jsonl"
+POPRAWKA_ZBIOROW = w.KORZEN / "baza/segmentacja/skroty/poprawka-zbiorow.jsonl"
 
 SUROWE = w.ROBOCZE / "brzmienia-surowe.tsv"
 POSORTOWANE = w.ROBOCZE / "brzmienia-posortowane.tsv"
@@ -70,7 +70,7 @@ def przyrostek_zbioru(oznaczenie: str | None) -> str:
 
 
 def wczytaj_poprawke_zbiorow() -> dict[str, list[dict]]:
-    """`akt_skrot` → reguły poprawki zbioru z `katalogowanie/skroty/poprawka-zbiorow.jsonl`.
+    """`akt_skrot` → reguły poprawki zbioru z `baza/segmentacja/skroty/poprawka-zbiorow.jsonl`.
 
     PO CO. `wczytaj_skroty()` rozwiązuje **skrót**, a nie zbiór. Jeden skrót bywa
     dwoma zbiorami (`UPOL` to i ustawa o podatkach i opłatach lokalnych, i ustawa

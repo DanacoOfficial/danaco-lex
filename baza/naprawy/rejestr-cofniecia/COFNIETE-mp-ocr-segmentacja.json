@@ -1,0 +1,1122 @@
+{
+ "biegi": [
+  "paczka0-20260915T180420",
+  "paczka0-formfeed-20260915T181500",
+  "paczka1-20260915T180259",
+  "paczka2-czysta-20260915",
+  "paczka2-czysta-fixpagina-20260915",
+  "20260915T180530-p3",
+  "20260915T180705-p4z5"
+ ],
+ "kryterium": "MP/ przed 2000 lub postac=O-ocr",
+ "aktow": 158,
+ "jednostek": 590,
+ "wykaz": [
+  {
+   "eli": "MP/1930/1",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1930,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1930/152",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1930,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1930/153",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1930,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1930/180",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1930,
+   "jednostek": 5
+  },
+  {
+   "eli": "MP/1930/204",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1930,
+   "jednostek": 9
+  },
+  {
+   "eli": "MP/1930/393",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1930,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1930/394",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1930,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1930/57",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1930,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1932/334",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1932,
+   "jednostek": 6
+  },
+  {
+   "eli": "MP/1932/80",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1932,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1933/309",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1933,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1934/124",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1934,
+   "jednostek": 6
+  },
+  {
+   "eli": "MP/1934/138",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1934,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1934/286",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1934,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1934/287",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1934,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1934/326",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1934,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1934/327",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1934,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1936/278",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1936,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1936/317",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1936,
+   "jednostek": 5
+  },
+  {
+   "eli": "MP/1936/363",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1936,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1937/153",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1937,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1937/194",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1937,
+   "jednostek": 5
+  },
+  {
+   "eli": "MP/1937/195",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1937,
+   "jednostek": 5
+  },
+  {
+   "eli": "MP/1937/230",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1937,
+   "jednostek": 7
+  },
+  {
+   "eli": "MP/1937/343",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1937,
+   "jednostek": 6
+  },
+  {
+   "eli": "MP/1937/61",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1937,
+   "jednostek": 4
+  },
+  {
+   "eli": "MP/1937/65",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1937,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1938/379",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1938,
+   "jednostek": 8
+  },
+  {
+   "eli": "MP/1938/391",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1938,
+   "jednostek": 20
+  },
+  {
+   "eli": "MP/1938/405",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1938,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1938/486",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1938,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1938/559",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1938,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1939/172",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1939,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1939/181",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1939,
+   "jednostek": 10
+  },
+  {
+   "eli": "MP/1939/2",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1939,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1939/339",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1939,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1939/398",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1939,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1939/400",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1939,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1939/465",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1939,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1939/70",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1939,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1946/154",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1946,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1950/53",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1950,
+   "jednostek": 11
+  },
+  {
+   "eli": "MP/1952/476",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1952,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1953/10",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1953,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1953/1232",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1953,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1953/1377",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1953,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1953/206",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1953,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1953/207",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1953,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1953/432",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1953,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1953/460",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1953,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1953/982",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1953,
+   "jednostek": 5
+  },
+  {
+   "eli": "MP/1954/1270",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1954,
+   "jednostek": 5
+  },
+  {
+   "eli": "MP/1954/292",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1954,
+   "jednostek": 4
+  },
+  {
+   "eli": "MP/1954/293",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1954,
+   "jednostek": 4
+  },
+  {
+   "eli": "MP/1954/298",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1954,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1954/373",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1954,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1954/441",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1954,
+   "jednostek": 4
+  },
+  {
+   "eli": "MP/1954/527",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1954,
+   "jednostek": 7
+  },
+  {
+   "eli": "MP/1954/789",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1954,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1955/1323",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1955,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1955/195",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1955,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1955/469",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1955,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1956/1004",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1956,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1956/18",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1956,
+   "jednostek": 7
+  },
+  {
+   "eli": "MP/1956/19",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1956,
+   "jednostek": 7
+  },
+  {
+   "eli": "MP/1956/383",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1956,
+   "jednostek": 4
+  },
+  {
+   "eli": "MP/1957/109",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1957,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1957/186",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1957,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1957/293",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1957,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1958/502",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1958,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1960/140",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1960,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1961/344",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1961,
+   "jednostek": 6
+  },
+  {
+   "eli": "MP/1962/363",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1962,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1963/136",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1963,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1963/196",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1963,
+   "jednostek": 5
+  },
+  {
+   "eli": "MP/1963/249",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1963,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1964/182",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1964,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1964/250",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1964,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1964/381",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1964,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1964/93",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1964,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1965/107",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1965,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1965/238",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1965,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1965/363",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1965,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1967/27",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1967,
+   "jednostek": 6
+  },
+  {
+   "eli": "MP/1968/180",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1968,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1969/15",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1969,
+   "jednostek": 6
+  },
+  {
+   "eli": "MP/1971/223",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1971,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1972/36",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1972,
+   "jednostek": 5
+  },
+  {
+   "eli": "MP/1973/175",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1973,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1976/210",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1976,
+   "jednostek": 7
+  },
+  {
+   "eli": "MP/1977/126",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1977,
+   "jednostek": 6
+  },
+  {
+   "eli": "MP/1980/14",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1980,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1980/15",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1980,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1980/67",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1980,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1980/9",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1980,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1982/188",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1982,
+   "jednostek": 10
+  },
+  {
+   "eli": "MP/1983/138",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1983,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1983/139",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1983,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1984/35",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1984,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1987/106",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1987,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1987/292",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1987,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1987/304",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1987,
+   "jednostek": 4
+  },
+  {
+   "eli": "MP/1989/312",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1989,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1990/111",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1990,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1990/161",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1990,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1993/283",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1993,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1994/178",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1994,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1994/192",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1994,
+   "jednostek": 12
+  },
+  {
+   "eli": "MP/1994/326",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1994,
+   "jednostek": 5
+  },
+  {
+   "eli": "MP/1994/411",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1994,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1994/412",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1994,
+   "jednostek": 4
+  },
+  {
+   "eli": "MP/1994/416",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1994,
+   "jednostek": 4
+  },
+  {
+   "eli": "MP/1994/417",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1994,
+   "jednostek": 4
+  },
+  {
+   "eli": "MP/1994/420",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1994,
+   "jednostek": 4
+  },
+  {
+   "eli": "MP/1994/421",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1994,
+   "jednostek": 4
+  },
+  {
+   "eli": "MP/1994/426",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1994,
+   "jednostek": 4
+  },
+  {
+   "eli": "MP/1994/461",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1994,
+   "jednostek": 25
+  },
+  {
+   "eli": "MP/1996/19",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1996,
+   "jednostek": 6
+  },
+  {
+   "eli": "MP/1996/375",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1996,
+   "jednostek": 6
+  },
+  {
+   "eli": "MP/1996/41",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1996,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1996/479",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1996,
+   "jednostek": 5
+  },
+  {
+   "eli": "MP/1996/672",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1996,
+   "jednostek": 6
+  },
+  {
+   "eli": "MP/1996/695",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1996,
+   "jednostek": 6
+  },
+  {
+   "eli": "MP/1996/734",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1996,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1996/74",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1996,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1996/90",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1996,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1997/1",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1997,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1997/455",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1997,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1997/654",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1997,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1997/734",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1997,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1997/757",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1997,
+   "jednostek": 7
+  },
+  {
+   "eli": "MP/1997/761",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1997,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1998/138",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1998,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1998/174",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1998,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1998/214",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1998,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1998/412",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1998,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1998/490",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1998,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1999/294",
+   "powod": "MP<2000",
+   "typ": "Uchwała",
+   "rok": 1999,
+   "jednostek": 2
+  },
+  {
+   "eli": "MP/1999/528",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1999,
+   "jednostek": 3
+  },
+  {
+   "eli": "MP/1999/541",
+   "powod": "MP<2000",
+   "typ": "Zarządzenie",
+   "rok": 1999,
+   "jednostek": 3
+  },
+  {
+   "eli": "DU/1924/1046",
+   "powod": "O-ocr",
+   "typ": "Rozporządzenie",
+   "rok": 1924,
+   "jednostek": 3
+  },
+  {
+   "eli": "DU/1924/886",
+   "powod": "O-ocr",
+   "typ": "Rozporządzenie",
+   "rok": 1924,
+   "jednostek": 3
+  },
+  {
+   "eli": "DU/1926/125",
+   "powod": "O-ocr",
+   "typ": "Rozporządzenie",
+   "rok": 1926,
+   "jednostek": 3
+  },
+  {
+   "eli": "DU/1927/706",
+   "powod": "O-ocr",
+   "typ": "Rozporządzenie",
+   "rok": 1927,
+   "jednostek": 2
+  },
+  {
+   "eli": "DU/1931/586",
+   "powod": "O-ocr",
+   "typ": "Rozporządzenie",
+   "rok": 1931,
+   "jednostek": 2
+  },
+  {
+   "eli": "DU/1931/641",
+   "powod": "O-ocr",
+   "typ": "Rozporządzenie",
+   "rok": 1931,
+   "jednostek": 5
+  },
+  {
+   "eli": "DU/1935/281",
+   "powod": "O-ocr",
+   "typ": "Rozporządzenie",
+   "rok": 1935,
+   "jednostek": 2
+  },
+  {
+   "eli": "DU/1935/44",
+   "powod": "O-ocr",
+   "typ": "Rozporządzenie",
+   "rok": 1935,
+   "jednostek": 2
+  },
+  {
+   "eli": "DU/1939/569",
+   "powod": "O-ocr",
+   "typ": "Dekret",
+   "rok": 1939,
+   "jednostek": 2
+  },
+  {
+   "eli": "DU/1952/169",
+   "powod": "O-ocr",
+   "typ": "Ustawa",
+   "rok": 1952,
+   "jednostek": 3
+  },
+  {
+   "eli": "DU/1969/220",
+   "powod": "O-ocr",
+   "typ": "Rozporządzenie",
+   "rok": 1969,
+   "jednostek": 2
+  },
+  {
+   "eli": "DU/1993/415",
+   "powod": "O-ocr",
+   "typ": "Rozporządzenie",
+   "rok": 1993,
+   "jednostek": 2
+  },
+  {
+   "eli": "DU/1994/618",
+   "powod": "O-ocr",
+   "typ": "Rozporządzenie",
+   "rok": 1994,
+   "jednostek": 2
+  },
+  {
+   "eli": "DU/1998/1021",
+   "powod": "O-ocr",
+   "typ": "Rozporządzenie",
+   "rok": 1998,
+   "jednostek": 2
+  },
+  {
+   "eli": "DU/1998/1090",
+   "powod": "O-ocr",
+   "typ": "Rozporządzenie",
+   "rok": 1998,
+   "jednostek": 6
+  },
+  {
+   "eli": "DU/2000/828",
+   "powod": "O-ocr",
+   "typ": "Rozporządzenie",
+   "rok": 2000,
+   "jednostek": 2
+  },
+  {
+   "eli": "DU/2001/1754",
+   "powod": "O-ocr",
+   "typ": "Rozporządzenie",
+   "rok": 2001,
+   "jednostek": 2
+  },
+  {
+   "eli": "DU/2001/89",
+   "powod": "O-ocr",
+   "typ": "Rozporządzenie",
+   "rok": 2001,
+   "jednostek": 2
+  }
+ ]
+}

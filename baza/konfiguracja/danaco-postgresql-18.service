@@ -2,13 +2,13 @@
 Description=PostgreSQL 18 — klaster lex (danaco-lex)
 Documentation=file:///danaco/projekty/danaco-lex/baza/POLACZENIE.md
 After=network.target
-RequiresMountsFor=/danaco/bazy-danych
+RequiresMountsFor=/danaco/projekty/danaco-lex/bazy-danych
 
 [Service]
 Type=notify
 User=danaco-root
 Group=danaco-root
-Environment=PGDATA=/danaco/bazy-danych/postgresql-18/lex
+Environment=PGDATA=/danaco/projekty/danaco-lex/bazy-danych/postgresql-18/lex
 Environment=LD_LIBRARY_PATH=/danaco/programy/postgresql-18/usr/lib/x86_64-linux-gnu
 ExecStart=/danaco/programy/postgresql-18/usr/lib/postgresql/18/bin/postgres -D ${PGDATA}
 ExecReload=/bin/kill -HUP $MAINPID

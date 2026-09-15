@@ -88,24 +88,40 @@ node_modules/
 /zrodla/wyciag/wektory/skrot-eli.json
 
 # Wyniki pośrednie ładowania rozdz. 8–9 — dane, nie kod. Metryki i próbki zostają.
-/bazy/robocze/*.tsv
-/bazy/robocze/*.tsv.zst
-/bazy/robocze/powolania/
-/bazy/robocze/powolania-czesci/
-!/bazy/robocze/METRYKA-*.json
-!/bazy/robocze/KONTROLA-*.json
-!/bazy/robocze/PROBKA-*.jsonl
+/baza/dane-posrednie/*.tsv
+/baza/dane-posrednie/*.tsv.zst
+/baza/dane-posrednie/powolania/
+/baza/dane-posrednie/powolania-czesci/
+!/baza/dane-posrednie/METRYKA-*.json
+!/baza/dane-posrednie/KONTROLA-*.json
+!/baza/dane-posrednie/PROBKA-*.jsonl
 
 # Wyniki pośrednie ładowania rozdz. 5 (akty) — pełne teksty i materiał brzmień.
 # To dane, nie kod: 3,2 GB odtwarzalne biegiem `baza/ladowanie/akty_tekst.py`
 # i `akty_jednostki.py`. Metryki biegów leżą w `dzienniki/`.
-/bazy/robocze/akty/
+/baza/dane-posrednie/akty/
 produkcja/
 
 # Wyniki pośrednie rozdz. 8 v2 — 578 MB TSV, odtwarzalne biegiem powołań.
-/bazy/robocze/powolania-v2/
+/baza/dane-posrednie/powolania-v2/
 
 # Zrzuty rejestru DanacoLex do COPY — dane, nie dziennik (293 MB).
 # Suma kontrolna obok zostaje, bo waży 87 bajtów i pozwala sprawdzić zrzut.
 /dzienniki/*.csv
 /dzienniki/*.tsv
+
+# ---- Porzadek katalogu (sprzatanie 15.09.2026) ----------------------------
+# Dane posrednie budowy: 5,1 GB TSV/JSONL odtwarzalne z `zrodla/`.
+/baza/dane-posrednie/
+# Wykazy OCR wczytywane przez ladowarki aktow (25 MB).
+/baza/ladowanie/ocr-wykazy/
+# Dzienniki biegow: artefakty uruchomieniowe, nie kod.
+/dzienniki/*
+!/dzienniki/.gitkeep
+# Dane produkcyjne i kopie — nigdy do repozytorium.
+/bazy-danych/
+# Cache narzedzi.
+__pycache__/
+*.pyc
+.ruff_cache/
+.pytest_cache/

@@ -232,7 +232,7 @@ RX_AKT = re.compile(
     re.IGNORECASE,
 )
 
-# Potoczne skróty kodeksów — wspólne z torem dosłownym z `katalogowanie/`.
+# Potoczne skróty kodeksów — wspólne z torem dosłownym z `baza/segmentacja/`.
 SKROTY = {
     "kc": "KC", "k.c.": "KC", "kpc": "KPC", "k.p.c.": "KPC", "kk": "KK", "k.k.": "KK",
     "kpk": "KPK", "k.p.k.": "KPK", "kp": "KP", "k.p.": "KP", "kro": "KRO",

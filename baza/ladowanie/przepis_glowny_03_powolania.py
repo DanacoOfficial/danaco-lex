@@ -9,8 +9,8 @@ Klucz orzeczenia: pole ``orzeczenie_id`` jest **starym id bazy zastanej**, nie
 numerem DanacoLex — odwzorowanie przez ``zrodla/wyciag/mapa-id-danaco.tsv``.
 
 Wyjście
-  bazy/robocze/powolania/wycinek-NN.tsv    danaco_id, artykul_id, zrodlo, pewnosc, kolejnosc
-  bazy/robocze/METRYKA-powolania.json
+  baza/dane-posrednie/powolania/wycinek-NN.tsv    danaco_id, artykul_id, zrodlo, pewnosc, kolejnosc
+  baza/dane-posrednie/METRYKA-powolania.json
 """
 
 from __future__ import annotations

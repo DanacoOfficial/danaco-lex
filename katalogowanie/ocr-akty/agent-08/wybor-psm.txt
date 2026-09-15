@@ -1,1 +1,0 @@
-Wybor --psm: porownanie psm 1 i psm 3 na 3 stronach (D19610308 s.1, D19680330 s.2 i s.3): wynik identyczny, lamy odczytane kolejno, bez przeplatania. Wybrano --psm 1.

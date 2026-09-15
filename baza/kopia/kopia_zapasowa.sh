@@ -6,7 +6,7 @@
 #   manifesty  — manifesty i metryki (osobno, do wglądu bez rozpakowania dużych archiwów)
 #   kod        — kod, dokumentacja, dzienniki, historia gita
 #   qdrant     — migawki kolekcji lex_przepisy i lex_akty przez HTTP
-#   zrodla     — materiał nieodtwarzalny ze `zrodla/` i produkty pośrednie `bazy/robocze/`
+#   zrodla     — materiał nieodtwarzalny ze `zrodla/` i produkty pośrednie `baza/dane-posrednie/`
 #   baza       — pg_dump katalogowy, równolegle, kompresja zstd (czeka na ciszę ładowania)
 #   sumy       — sumy kontrolne i metryka KOPIA.json
 #   wszystko   — wszystko po kolei
@@ -15,7 +15,7 @@
 set -uo pipefail
 
 PROJEKT=/danaco/projekty/danaco-lex
-KORZEN=${KOPIA_KORZEN:-/danaco/kopie/danaco-lex}
+KORZEN=${KOPIA_KORZEN:-/danaco/projekty/danaco-lex/bazy-danych/kopie}
 STEMPEL=${KOPIA_STEMPEL:-$(date -u +%Y%m%dT%H%M%SZ)}
 KOPIA="$KORZEN/$STEMPEL"
 # Minimalny zapas wolnego miejsca na /danaco, poniżej którego etap się nie zaczyna.
@@ -106,7 +106,7 @@ etap_kod() {
 	sprawdz_miejsce
 	# Całe repozytorium bez źródeł, bez produktów pośrednich i bez indeksu SQLite usługi.
 	spakuj "$KOPIA" "kod-i-dokumentacja.tar.zst" "$PROJEKT" \
-		--exclude='./zrodla' --exclude='./bazy/robocze' --exclude='./uslugi/indeksy' .
+		--exclude='./zrodla' --exclude='./baza/dane-posrednie' --exclude='./uslugi/indeksy' .
 }
 
 etap_qdrant() {
@@ -188,7 +188,7 @@ etap_zrodla() {
 
 	# 7. Produkty pośrednie budowy — wsad ładowaczy rozdz. 8–9.
 	spakuj "$Z" "07-produkty-posrednie-budowy.tar.zst" "$PROJEKT" \
-		bazy/robocze
+		baza/dane-posrednie
 
 	# 8. Reszta katalogów nieodtwarzalnych, których DRZEWO.md nie wymienia
 	#    (powstały później albo są wynikiem rozdzielenia eli-T regułą S4).

@@ -17,9 +17,9 @@ Sprawdzone na metryce v3: sumy po pierwszym członie dają dokładnie
 5 164 + 28 016 + 47 460 = 80 640.
 
 Wyjście
-  bazy/robocze/cytowanie.tsv.zst      cytujace_nr, cytowane_nr, pewnosc, zrodlo
-  bazy/robocze/graf-wplyw.tsv         orzeczenie_nr, cytowan_przychodzacych
-  bazy/robocze/METRYKA-graf.json
+  baza/dane-posrednie/cytowanie.tsv.zst      cytujace_nr, cytowane_nr, pewnosc, zrodlo
+  baza/dane-posrednie/graf-wplyw.tsv         orzeczenie_nr, cytowan_przychodzacych
+  baza/dane-posrednie/METRYKA-graf.json
 """
 
 from __future__ import annotations

@@ -57,7 +57,7 @@ def numer_z_oznaczenia(oznaczenie: str | None) -> str | None:
 
 
 # Formuła identyfikacyjna na początku tytułu aktu — ta sama reguła, którą
-# `katalogowanie/buduj_etykiety.py` składa etykiety wektorów, żeby wszystkie tory
+# `baza/wektory/buduj_etykiety_v2.py` składa etykiety wektorów, żeby wszystkie tory
 # pokazywały jednostkę jednakowo: „Art. 415 · Kodeks cywilny · …".
 RE_FORMULA_AKTU = re.compile(
     r"^(?:Ustawa|Rozporządzenie|Dekret|Obwieszczenie|Uchwała|Zarządzenie|Postanowienie)"
@@ -198,7 +198,7 @@ def liczebnik(n: int, jeden: str, kilka: str, wiele: str) -> str:
 class TorDoslowny:
     """Zapytania adresowane. Pomiar z `zrodla/wyciag/wektory/KONTROLA.md`: 4/4.
 
-    Indeks dosłowny buduje `katalogowanie/tor_doslowny.py --buduj` (55 164 klucze).
+    Indeks dosłowny buduje `uslugi/zapytania/tory.py --buduj` (55 164 klucze).
     Indeksy sygnatur i numerów DanacoLex buduje `uslugi/zapytania/buduj_indeksy.py`.
     """
 

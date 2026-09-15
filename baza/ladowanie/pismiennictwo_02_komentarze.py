@@ -16,12 +16,12 @@ Publikacja dostaje własny wiersz rejestru: klucz naturalny to
 źródłowej, bo to on oddziela księgi w materiale.
 
 Wyjście
-  bazy/robocze/komentarz.tsv.zst   id_zrodlowe, artykul_id, eli, numer, publikacja_id,
+  baza/dane-posrednie/komentarz.tsv.zst   id_zrodlowe, artykul_id, eli, numer, publikacja_id,
                                    kodeks, numer_artykulu, stan_prawny, kompletnosc,
                                    licencja, znakow, zrodlo
-  bazy/robocze/publikacja.tsv
-  bazy/robocze/kolejka-komentarz.tsv
-  bazy/robocze/METRYKA-komentarze.json
+  baza/dane-posrednie/publikacja.tsv
+  baza/dane-posrednie/kolejka-komentarz.tsv
+  baza/dane-posrednie/METRYKA-komentarze.json
 """
 
 from __future__ import annotations

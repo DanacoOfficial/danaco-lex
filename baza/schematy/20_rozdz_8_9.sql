@@ -45,6 +45,18 @@ COMMENT ON TABLE orzecznictwo.cytowanie IS
 
 CREATE INDEX IF NOT EXISTS cytowanie_cytowane_idx ON orzecznictwo.cytowanie (cytowane_nr);
 
+-- Liczba cytowań przychodzących, policzona **po biegu grafu**, nie przy odsłonie
+-- (rozdz. 14: „liczniki są policzone raz po biegu"). Trzeci klucz porządku
+-- orzeczeń z rozdz. 13.2 — liczony złączeniem bocznym kosztował 145 ms na jedną
+-- odpowiedź przy `art. 138 KPA` (49 764 przebiegi agregatu po 4,27 mln krawędzi).
+-- Wypełnia `wstaw_89.py` (etap `graf`) i `baza/naprawy/10_budzet_zlozenia.py`.
+ALTER TABLE orzecznictwo.orzeczenie
+  ADD COLUMN IF NOT EXISTS cytowan integer NOT NULL DEFAULT 0;
+
+COMMENT ON COLUMN orzecznictwo.orzeczenie.cytowan IS
+  'count(*) z orzecznictwo.cytowanie po cytowane_nr, przepisany po biegu grafu. '
+  'Więz spójności sprawdza etap graf: suma kolumny = liczba krawędzi w tablicy.';
+
 -- @blok: pismiennictwo
 CREATE TABLE IF NOT EXISTS pismiennictwo.publikacja (
   id          bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,

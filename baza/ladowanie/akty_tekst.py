@@ -12,31 +12,52 @@ Reguła doboru postaci, stosowana w tej kolejności dla każdego aktu:
                 gdy akt nienowelizowany albo nowelizowany ze stanem nieustalonym
   4. `O-ocr`  — OCR skanu, `eli-O-ocr`, `eli-O-ocr-strony`, `mapa-zastapien.jsonl`,
                 gdy jakość z metryki OCR nie niższa niż `dobra`
+  5. `H`      — tekst z HTML-a rejestru, `eli-sejm-html`, **wyłącznie gdy akt
+                nie był nowelizowany** i żadna wcześniejsza postać nie weszła
   —  brak     — akt bez tekstu z jawnym powodem w `akty.akt.brak_tekstu_powod`
 
-Postać `H` (brzmienie z dnia ogłoszenia z rejestru HTML) nie jest przyjmowana
-nigdy — baza zastana stała na `H` i pokazywała Kodeks cywilny w brzmieniu
-z 1964 r. Pole `najlepszy_tekst` z wykazu wskazuje `H` dla 14 954 aktów
-i `MD-CC0` dla 16 873, więc ładowacz go nie czyta: złączenie powstaje od nowa.
+Postać `H` (brzmienie z dnia ogłoszenia z rejestru HTML) stoi na końcu kolejności
+i wchodzi **tylko przy akcie nienowelizowanym**. Zakaz brania `H` bez tego
+warunku pochodzi z bazy zastanej, która stała na `H` i pokazywała Kodeks cywilny
+w brzmieniu z 1964 r. — ale przy akcie nienowelizowanym brzmienie ogłoszone
+i obowiązujące to ten sam tekst, więc zakaz nie ma wtedy przedmiotu. Warunek jest
+ten sam, co dla postaci `O`, i tak samo egzekwowany w `kandydaci_h()`.
+Pole `najlepszy_tekst` z wykazu wskazuje `H` dla 14 954 aktów i `MD-CC0` dla
+16 873, ale ładowacz go nie czyta: złączenie powstaje od nowa.
 
-Filtr S4: `eli-T` to nie same teksty jednolite — leży w nim 1 121 orzeczeń
-Trybunału Konstytucyjnego i 380 plików starej konwencji nazw. Nie wchodzą
-do aktów.
+Sprawdzian przynależności: nazwa pliku i adres pozycji nie dowodzą, że plik
+niesie brzmienie tego aktu. Pod `DU/2018/1693` — ustawą o zmianie ustawy
+o partnerstwie publiczno-prywatnym — rejestr wystawia pełny tekst Kodeksu
+postępowania cywilnego. Postać `U` i `T` przechodzi więc sprawdzian treści
+(`tekst_nalezy_do_aktu`): adres publikacyjny z nagłówka, data aktu, pokrycie
+tytułu. Tekst pewnie cudzy zostaje odpięty, reguła schodzi do następnej
+postaci, a akt dostaje wadę `tekst-cudzy-odpiety`.
 
-Wynik: `bazy/robocze/akty/akty-tekst.jsonl` (wiersz na akt z tekstem) oraz
-pamięć podręczna pełnych tekstów w `bazy/robocze/akty/tekst/`.
+Filtr `eli-T`: w zbiorze tekstów jednolitych leży 1 818 plików, które
+tekstami jednolitymi nie są — 1 725 orzeczeń Trybunału Konstytucyjnego
+i 93 pliki starej konwencji nazw (rozstrzygnięcie po rejestrze ELI,
+`S4-eli-t-klasyfikacja.jsonl`). Nie wchodzą do aktów jako teksty jednolite,
+ale plik stojący pod adresem pozycji, którą sam ogłasza, jest własnym tekstem
+swojego aktu i zostaje — z wadą `tekst-z-eli-T-nie-tekst-jednolity`.
+
+Wynik: `baza/dane-posrednie/akty/akty-tekst.jsonl` (wiersz na akt z tekstem),
+`akty-tekst-odpiete.jsonl` (wiersz na plik odpięty jako cudzy) oraz pamięć
+podręczna pełnych tekstów w `baza/dane-posrednie/akty/tekst/`.
 """
 
 from __future__ import annotations
 
 import csv
+import importlib.util
 import json
 import os
 import re
 import subprocess
 import sys
+import unicodedata
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
+from functools import lru_cache
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -60,54 +81,64 @@ PROG_OCR_WYRAZOW = 20
 # Nie dyskwalifikują aktu — kierują dobór do następnej postaci.
 WADY_BEZ_TEKSTU = {"pdf-bez-warstwy-tekstowej", "tekst-praktycznie-pusty", "brak-tresci"}
 
-POWODY_BRAKU = ("tylko-skan", "brak-w-eli", "ocr-nieuzyteczny")
+POWODY_BRAKU = ("tylko-skan", "brak-w-eli", "ocr-nieuzyteczny",
+                "nie-wczytano", "tylko-brzmienie-oglaszane")
+
+# Wada aktu, któremu odpięto cudzy tekst. Zasada projektu: wady się oznacza,
+# a nie kasuje po cichu — akt ma w bazie ślad, że plik pod jego adresem
+# niósł brzmienie innego aktu.
+WADA_TEKST_CUDZY = "tekst-cudzy-odpiety"
 
 
 # --------------------------------------------------------------- filtr S4
 
 
-def wczytaj_filtr_s4() -> tuple[set[str], Counter]:
-    """Nazwy plików `eli-T`, które nie są aktami: orzeczenia TK i stara konwencja.
+def wczytaj_filtr_eli_t() -> tuple[set[str], Counter]:
+    """Nazwy plików `eli-T`, które nie są tekstami jednolitymi.
 
-    Pierwszym źródłem jest produkt kontroli zbiorów S4: wada
-    `sufiks-postaci-nietypowy` przy sufiksie `TK` daje dokładnie 1 121 pozycji,
-    wada `nazwa-poza-konwencja` — dokładnie 380, tak jak mówi manifest.
+    Źródłem jest rozstrzygnięcie po rejestrze ELI (organ wydający + tytuł
+    pozycji), zapisane w `S4-eli-t-klasyfikacja.jsonl`: wiersz na każdy
+    z 13 444 plików, pole `do_wydzielenia`. Do wydzielenia idzie 1 818 plików —
+    1 725 orzeczeń Trybunału Konstytucyjnego i 93 pliki starej konwencji nazw.
 
-    Gdy produktu nie ma na dysku, ten sam podział odtwarzamy z nazw plików:
-    orzeczenie TK ma sufiks `TK` (`D19940264TK.pdf`), a stara konwencja nie
-    mieści się w postaci `D` + rocznik + czterocyfrowa pozycja
-    (`D9500125.pdf`). Sprawdzone: oba sposoby dają te same 1 501 plików.
+    Dlaczego nie po wadach S4 ani po sufiksie nazwy. Obie wcześniejsze metody
+    liczyły źle. Wady S4 (`sufiks-postaci-nietypowy` przy sufiksie `TK` oraz
+    `nazwa-poza-konwencja`) dawały 1 501 plików: nie znały 320 orzeczeń TK
+    o sufiksie `L` (m.in. `D19900158L.pdf`, `D19970981L.pdf`), a odsiewały
+    trzy teksty ujednolicone (`D20042533.zal.pdf`, `D20052104L.doc`,
+    `M20050556L.doc`). Sufiks nazwy nie rozstrzyga w ogóle — postać ELI
+    wszystkich 13 444 plików to `T`.
+
+    Gdy klasyfikacji nie ma na dysku, schodzimy do wad S4 i mówimy o tym
+    w metryce. Odtwarzanie podziału z samych nazw plików zostało usunięte:
+    dawało 1 515 plików, a nie „te same 1 501", jak twierdził dawny docstring.
     """
     odsiane: set[str] = set()
     licznik: Counter = Counter()
-    if w.S4_WADY.exists():
-        for rekord in w.wiersze_jsonl(w.S4_WADY):
-            wady = set(rekord.get("wady") or [])
-            nazwa = rekord.get("nazwa")
+    if w.ELI_T_KLASYFIKACJA.exists():
+        for rekord in w.wiersze_jsonl(w.ELI_T_KLASYFIKACJA):
+            if not rekord.get("do_wydzielenia"):
+                continue
+            nazwa = (rekord.get("plik") or "").rsplit("/", 1)[-1]
             if not nazwa:
                 continue
-            if rekord.get("sufiks") == "TK" and "sufiks-postaci-nietypowy" in wady:
-                odsiane.add(nazwa)
-                licznik["orzeczenie-TK"] += 1
-            elif "nazwa-poza-konwencja" in wady:
-                odsiane.add(nazwa)
-                licznik["stara-konwencja"] += 1
-        licznik["zrodlo:produkt-S4"] = 1
+            odsiane.add(nazwa)
+            licznik[rekord.get("klasa") or "nieokreslona"] += 1
+        licznik["zrodlo:klasyfikacja-ELI"] = 1
         return odsiane, licznik
 
-    for korzen, _, pliki in os.walk(w.ELI_T, followlinks=True):
-        for nazwa in pliki:
-            if nazwa.startswith("."):
-                continue
-            rdzen = re.sub(r"\.[A-Za-z0-9]+$", "", nazwa)
-            dop = w.RE_NAZWA_ELI.match(rdzen)
-            if dop is None:
-                odsiane.add(nazwa)
-                licznik["stara-konwencja"] += 1
-            elif dop.group(4) == "TK":
-                odsiane.add(nazwa)
-                licznik["orzeczenie-TK"] += 1
-    licznik["zrodlo:nazwy-plikow"] = 1
+    for rekord in w.wiersze_jsonl(w.S4_WADY):
+        wady = set(rekord.get("wady") or [])
+        nazwa = rekord.get("nazwa")
+        if not nazwa:
+            continue
+        if rekord.get("sufiks") == "TK" and "sufiks-postaci-nietypowy" in wady:
+            odsiane.add(nazwa)
+            licznik["orzeczenie-TK"] += 1
+        elif "nazwa-poza-konwencja" in wady:
+            odsiane.add(nazwa)
+            licznik["stara-konwencja"] += 1
+    licznik["zrodlo:wady-S4-zastepczo"] = 1
     return odsiane, licznik
 
 
@@ -142,6 +173,13 @@ def kandydaci_u_i_t(lancuchy: w.Lancuchy, odsiane: set[str]) -> tuple[dict, dict
     ma adres `DU/2026/236`), a akt ma tożsamość głowy łańcucha — stąd złączenie
     przez `pozycje_lancucha`. Gdy akt ma kilka tekstów jednolitych, bierzemy
     najpóźniej ogłoszony: to on niesie pełne brzmienie.
+
+    Odsiew `eli-T` (plik nie jest tekstem jednolitym) nie działa, gdy plik stoi
+    pod adresem tej samej pozycji, którą sam ogłasza — wtedy jest własnym
+    tekstem swojego aktu, a nie zanieczyszczeniem. Tak jest z 1 441 orzeczeniami
+    Trybunału Konstytucyjnego ogłoszonymi w Dzienniku Ustaw: to pozycje wykazu
+    i ich treścią jest właśnie to orzeczenie. Akt dostaje wtedy wadę
+    `tekst-z-eli-T-nie-tekst-jednolity`, bo postać `T` jest dla niego przybliżona.
     """
     nazwy = mapa_nazw_rejestru()
     data_pozycji: dict[str, str] = {}
@@ -162,9 +200,6 @@ def kandydaci_u_i_t(lancuchy: w.Lancuchy, odsiane: set[str]) -> tuple[dict, dict
                 if nazwa.startswith("."):
                     continue
                 licznik[f"{postac}:plikow"] += 1
-                if postac == "T" and nazwa in odsiane:
-                    licznik["T:odsiane-S4"] += 1
-                    continue
                 if not nazwa.lower().endswith(".pdf"):
                     # Plik Worda w zbiorze PDF — nie ma z niego brzmienia.
                     licznik[f"{postac}:nie-pdf"] += 1
@@ -176,11 +211,22 @@ def kandydaci_u_i_t(lancuchy: w.Lancuchy, odsiane: set[str]) -> tuple[dict, dict
                 if not glowa:
                     licznik[f"{postac}:pozycja-spoza-wykazu"] += 1
                     continue
+                wlasny_tekst = False
+                if postac == "T" and nazwa in odsiane:
+                    # Własny tekst swojej pozycji zostaje, reszta wypada.
+                    wlasny_tekst = glowa == w.eli_z_nazwy_pliku(nazwa)
+                    if not wlasny_tekst:
+                        licznik["T:odsiane-nie-tekst-jednolity"] += 1
+                        continue
+                    licznik["T:nie-tekst-jednolity-ale-wlasny"] += 1
                 kandydat = {
                     "postac": postac,
                     "plik": os.path.join(korzen, nazwa),
                     "eli_pozycji": eli_pozycji,
                     "stan_na": data_pozycji.get(eli_pozycji) or "",
+                    "wady": (
+                        ["tekst-z-eli-T-nie-tekst-jednolity"] if wlasny_tekst else []
+                    ),
                 }
                 poprzedni = wybor[postac].get(glowa)
                 if poprzedni is None or kandydat["stan_na"] > poprzedni["stan_na"]:
@@ -452,7 +498,38 @@ def wydobadz(kandydat: dict) -> str:
     sciezka = kandydat["plik"]
     if sciezka.lower().endswith(".pdf"):
         return _z_pdf(sciezka)
+    if sciezka.lower().endswith(".html"):
+        return _z_html(sciezka)
     return _z_txt(sciezka)
+
+
+def _z_html(sciezka: str) -> str:
+    """Tekst aktu z HTML-a rejestru, złożony z jednostek redakcyjnych.
+
+    Korzysta z parsera `pozyskiwanie/eli-sejm/parsuj_eli_html.py`, który czyta
+    semantykę wprost z klas znacznika (`unit_arti`, `unit_para`, `unit_pass`),
+    zamiast odgadywać ją z układu. Oznaczenie jednostki wraca na początek jej
+    akapitu, żeby złożony tekst czytało się tak, jak tekst ogłoszony.
+    """
+    jednostki = _parser_html().parsuj(sciezka)
+    akapity = []
+    for j in jednostki:
+        tresc = (j.get("tekst") or "").strip()
+        if not tresc:
+            continue
+        ozn = (j.get("oznaczenie") or "").strip()
+        akapity.append(f"{ozn} {tresc}".strip() if ozn else tresc)
+    return "\n\n".join(akapity)
+
+
+@lru_cache(maxsize=1)
+def _parser_html():
+    """Parser HTML-a ELI wczytany raz na proces — leży poza pakietem ładowania."""
+    sciezka = w.KORZEN / "pozyskiwanie" / "eli-sejm" / "parsuj_eli_html.py"
+    opis = importlib.util.spec_from_file_location("parsuj_eli_html", sciezka)
+    modul = importlib.util.module_from_spec(opis)
+    opis.loader.exec_module(modul)
+    return modul
 
 
 # Nagłówek tekstu ujednoliconego Kancelarii Sejmu niesie datę, na którą tekst
@@ -485,8 +562,14 @@ def sciezka_pamieci(eli: str, postac: str = "") -> Path:
     return w.TEKSTY / publikator / rok / f"{pozycja}{przyrostek}.txt"
 
 
-def _zadanie(zlecenie: tuple[str, dict]) -> tuple[str, int, str | None, str | None]:
-    """Wydobywa tekst jednego aktu do pamięci podręcznej. Zwraca liczbę znaków.
+def _zadanie(
+    zlecenie: tuple[str, dict],
+) -> tuple[str, int, str | None, str | None, str]:
+    """Wydobywa tekst jednego aktu do pamięci podręcznej.
+
+    Zwraca liczbę znaków oraz — dla postaci U i T — nagłówek tekstu, na którym
+    stoi sprawdzian przynależności. Nagłówek wraca z procesu roboczego, żeby
+    nie czytać tych samych plików drugi raz.
 
     Zapis atomowy przez `.part`, więc przerwany bieg nie zostawia obciętego
     pliku podanego potem jako pełne brzmienie. Bieg powtórzony czyta gotowe.
@@ -503,9 +586,158 @@ def _zadanie(zlecenie: tuple[str, dict]) -> tuple[str, int, str | None, str | No
             tymczasowy.write_text(tekst, encoding="utf-8")
             os.replace(tymczasowy, cel)
         stan = data_ujednolicenia(tekst) if kandydat["postac"] == "U" else None
-        return eli, len(tekst), None, stan
+        naglowek = tekst[:ZNAKOW_NAGLOWKA] if kandydat["postac"] in ("U", "T") else ""
+        return eli, len(tekst), None, stan, naglowek
     except Exception as blad:  # noqa: BLE001 - powód musi trafić do metryki
-        return eli, 0, f"{type(blad).__name__}: {blad}", None
+        return eli, 0, f"{type(blad).__name__}: {blad}", None, ""
+
+
+# ------------------------------------------- czy tekst należy do tego aktu
+
+# Nazwa pliku i adres pozycji nie dowodzą, że plik niesie brzmienie tego aktu.
+# Rejestr ELI wystawia pod adresem pozycji pliki sąsiednich pozycji i teksty
+# ujednolicone aktów, które dana pozycja tylko nowelizuje: pod
+# `DU/2018/1693` (ustawa o zmianie ustawy o partnerstwie publiczno-prywatnym)
+# leży pełny tekst Kodeksu postępowania cywilnego. Złączenie po samym adresie
+# wiązało taki plik z aktem i pokazywało użytkownikowi cudzą ustawę jako treść
+# tej, o którą pytał. Dlatego postać U i T przechodzi jeszcze sprawdzian treści.
+
+MIESIACE = {
+    "stycznia": 1, "lutego": 2, "marca": 3, "kwietnia": 4, "maja": 5, "czerwca": 6,
+    "lipca": 7, "sierpnia": 8, "września": 9, "wrzesnia": 9, "października": 10,
+    "pazdziernika": 10, "listopada": 11, "grudnia": 12,
+}
+# „z dnia13 kwietnia 1999 r." — w składzie Kancelarii Sejmu spacja po „dnia"
+# bywa zjedzona, więc jej nie wymagamy.
+RE_DATA_SLOWNA = re.compile(
+    r"z\s*dnia\s*(\d{1,2})\s+([a-ząćęłńóśźż]+)\s+(\d{4})\s*r", re.IGNORECASE
+)
+# Adres publikacyjny w nagłówku pliku. Rocznik i numer bywają rozdzielone
+# kropką („Dz.U. 1996. Nr 44 poz. 197"), a po 2012 r. numeru nie ma wcale.
+RE_ADRES_PUBL = re.compile(
+    r"(Dz\s*\.?\s*U|M\s*\.?\s*P)\s*\.?\s*(?:z\s+)?(\d{4})?\s*\.?\s*"
+    r"(?:(?:Nr|nr)\s*(\d+)\s*,?\s*)?poz\s*\.\s*(\d+)"
+)
+ZNAKOW_NAGLOWKA = 8000
+ZNAKOW_ADRESU = 400
+PROG_TYTULU = 0.60
+MIN_SLOW_TYTULU = 2
+# Słowa, które w tytule aktu niczego nie odróżniają.
+SLOWA_PUSTE = {
+    "ustawy", "ustawa", "rozporzadzenie", "rozporzadzenia", "sprawie", "zmianie",
+    "niektorych", "innych", "praw", "dnia", "roku", "tekst", "jednolity",
+    "obwieszczenie", "przez", "dla", "pod", "przy", "ktore", "ktorych",
+    "zmieniajace", "zmieniajaca", "ministra", "rady", "ministrow", "oraz",
+}
+
+
+def daty_z_naglowka(tekst: str) -> list[str]:
+    """Daty postaci „z dnia 17 listopada 1964 r." z początku tekstu."""
+    wynik = []
+    for dop in RE_DATA_SLOWNA.finditer(tekst[:ZNAKOW_NAGLOWKA]):
+        miesiac = MIESIACE.get(dop.group(2).lower())
+        if miesiac:
+            wynik.append(f"{dop.group(3)}-{miesiac:02d}-{int(dop.group(1)):02d}")
+    return wynik
+
+
+def _adres_kanon(dop: re.Match) -> tuple[str, str, str, str]:
+    surowy = dop.group(1).replace(" ", "").replace(".", "").upper()
+    return ("DU" if surowy == "DZU" else "MP", dop.group(2) or "",
+            dop.group(3) or "", dop.group(4))
+
+
+def adres_z_naglowka(tekst: str) -> tuple[str, str, str, str] | None:
+    dop = RE_ADRES_PUBL.search(tekst[:ZNAKOW_ADRESU])
+    return _adres_kanon(dop) if dop else None
+
+
+def adresy_aktu(akt: dict) -> list[tuple[str, str, str, str]]:
+    """Adres aktu i adresy wszystkich pozycji jego łańcucha — tekst jednolity
+    stoi pod adresem pozycji, nie głowy."""
+    wynik = []
+    surowe = [akt.get("adres_publikacyjny")]
+    surowe += [p.get("adres_publikacyjny") for p in akt.get("pozycje_lancucha") or []]
+    for adres in surowe:
+        if adres:
+            dop = RE_ADRES_PUBL.search(adres)
+            if dop:
+                wynik.append(_adres_kanon(dop))
+    return wynik
+
+
+def _zgodne_adresy(a: tuple, b: tuple) -> bool:
+    """Publikator i pozycja muszą się zgadzać; rocznik i numer zeszytu tylko
+    wtedy, gdy obie strony je podają — nagłówki po 2012 r. numeru nie niosą."""
+    if a[0] != b[0] or a[3] != b[3]:
+        return False
+    if a[1] and b[1] and a[1] != b[1]:
+        return False
+    return not (a[2] and b[2] and a[2] != b[2])
+
+
+def _bez_diakrytyki(tekst: str) -> str:
+    tekst = tekst.replace("ł", "l").replace("Ł", "L")
+    return "".join(
+        znak for znak in unicodedata.normalize("NFD", tekst)
+        if unicodedata.category(znak) != "Mn"
+    )
+
+
+def _slowa(tekst: str) -> list[str]:
+    return re.findall(r"[a-z0-9]+", _bez_diakrytyki(tekst).lower())
+
+
+RE_PREFIKS_TYTULU = re.compile(
+    r"^.*?z\s*dnia\s*\d{1,2}\s+\S+\s+\d{4}\s*r\.?\s*", re.IGNORECASE
+)
+
+
+def pokrycie_tytulu(tytul: str, naglowek: str) -> float | None:
+    """Jaka część rozpoznawalnych słów przedmiotu tytułu pada w nagłówku."""
+    reszta = RE_PREFIKS_TYTULU.sub("", tytul or "", count=1) or (tytul or "")
+    slowa = {s for s in _slowa(reszta) if len(s) >= 4 and s not in SLOWA_PUSTE}
+    if len(slowa) < MIN_SLOW_TYTULU:
+        return None
+    zbior = set(_slowa(naglowek))
+    return sum(1 for s in slowa if s in zbior) / len(slowa)
+
+
+def tekst_nalezy_do_aktu(akt: dict, tekst: str) -> tuple[bool, str]:
+    """Czy plik postaci U albo T niesie brzmienie tego aktu.
+
+    Trzy sygnały, w kolejności mocy: adres publikacyjny z nagłówka, data aktu
+    w nagłówku, pokrycie przedmiotu tytułu. Adres tylko potwierdza — w bloku
+    nagłówkowym stoją też odsyłacze do innych pozycji, więc jego rozjazd sam
+    w sobie niczego nie dowodzi. Brak wszystkich trzech sygnałów też nie
+    dowodzi rozjazdu: sprawdzian ma odpinać tekst pewnie cudzy, nie każdy,
+    którego nie umie potwierdzić.
+    """
+    naglowek = tekst[:ZNAKOW_NAGLOWKA]
+    adres = adres_z_naglowka(tekst)
+    adresy = adresy_aktu(akt)
+    if adres and adres[1] and adresy and any(_zgodne_adresy(adres, a) for a in adresy):
+        return True, "adres publikacyjny z nagłówka zgadza się z adresem aktu"
+
+    daty = daty_z_naglowka(naglowek)
+    oczekiwane = {akt.get("data_aktu"), akt.get("data_aktu_z_tytulu")}
+    oczekiwane.discard(None)
+    if oczekiwane and daty and (oczekiwane & set(daty)):
+        return True, "data aktu pada w nagłówku"
+
+    pokrycie = pokrycie_tytulu(akt.get("tytul") or "", naglowek)
+    if pokrycie is not None and pokrycie >= PROG_TYTULU:
+        return True, f"tytuł aktu pokryty nagłówkiem w {pokrycie:.0%}"
+    if not oczekiwane:
+        return True, "wykaz nie podaje daty aktu — nie ma czym rozstrzygnąć"
+    if not daty:
+        return True, "nagłówek bez daty i bez adresu — nie ma czym rozstrzygnąć"
+    return False, (
+        f"nagłówek mówi o akcie z {daty[:3]}, a ten akt jest z "
+        f"{sorted(oczekiwane)}"
+        + (f"; tytuł pokryty w {pokrycie:.0%}" if pokrycie is not None
+           else "; tytułu nie da się porównać")
+    )
 
 
 # ---------------------------------------------------------------- złączenie
@@ -539,42 +771,110 @@ def ocena_stanu(akt: dict, stan_na: str, postac: str) -> tuple[bool, str]:
     )
 
 
+# Postacie obrazowe rejestru ELI. Wszystko poza nimi niesie tekst do wzięcia:
+# `H` to HTML, `U` i `T` to teksty ujednolicone. Typ `I` odsiewa już wykaz jako
+# bajtowy duplikat `O`.
+POSTACIE_OBRAZOWE = frozenset({"O", "W"})
+
+
 def powod_braku(akt: dict, slaby_ocr: set[str]) -> str:
-    """Jawny powód braku tekstu — jedna z trzech wartości z 5.2.
+    """Jawny powód braku tekstu — jedna z pięciu wartości.
 
     `ocr-nieuzyteczny` — skan przeszedł OCR, ale udział wyrazów słownikowych
     nie sięgnął progu jakości `dobrej`.
     `tylko-skan` — rejestr zna wyłącznie postać obrazową, OCR-u nie ma.
-    `brak-w-eli` — rejestr nie wykazuje postaci tekstu, którą dałoby się wziąć.
+    `brak-w-eli` — rejestr nie wykazuje żadnej postaci tekstu.
+    `nie-wczytano` — rejestr ma postać `H`, a akt nie był nowelizowany, więc
+    brzmienie ogłoszone jest brzmieniem obowiązującym: tekst da się wziąć.
+    `tylko-brzmienie-oglaszane` — rejestr ma postać `H`, ale akt był
+    nowelizowany, więc `H` niesie brzmienie sprzed nowelizacji.
+
+    Rozdzielenie dwóch ostatnich wartości jest sednem tej funkcji. Reguła doboru
+    postaci **nie przyjmuje `H` nigdy** (patrz nagłówek modułu: baza zastana stała
+    na `H` i pokazywała Kodeks cywilny w brzmieniu z 1964 r.), ale powód tego
+    zakazu dotyczy wyłącznie aktów nowelizowanych. Przy akcie nienowelizowanym
+    brzmienie ogłoszone i obowiązujące to ten sam tekst — i wtedy `H` jest
+    materiałem zaległym, nie materiałem złym. Pomiar z 15.09.2026: z 14 988
+    aktów w mocy bez tekstu, przy których rejestr wykazuje postać tekstową,
+    12 499 nie było nowelizowanych.
     """
     if akt.get("eli") in slaby_ocr:
         return "ocr-nieuzyteczny"
     postacie = set(akt.get("postacie_w_rejestrze") or [])
     if not postacie:
         return "brak-w-eli"
-    if postacie <= {"O"} or postacie <= {"O", "W"}:
+    if postacie <= POSTACIE_OBRAZOWE:
         return "tylko-skan"
-    return "brak-w-eli"
+    if akt.get("czy_nowelizowany"):
+        return "tylko-brzmienie-oglaszane"
+    return "nie-wczytano"
+
+
+def kandydaci_h(lancuchy: w.Lancuchy) -> tuple[dict, Counter]:
+    """Akt → plik HTML rejestru, o ile akt nie był nowelizowany.
+
+    Warunek jest ten sam, co przy postaci `O`, i z tego samego powodu: `H` niesie
+    brzmienie z dnia ogłoszenia, więc przy akcie nowelizowanym byłoby brzmieniem
+    sprzed nowelizacji podanym jako bieżące. Przy akcie nienowelizowanym
+    brzmienie ogłoszone i obowiązujące to ten sam tekst.
+
+    Układ katalogu odtwarza rejestr: `<publikator>/<rok>/<pozycja>.html`.
+    """
+    w.wymagaj(w.ELI_SEJM_HTML)
+    wybor: dict[str, dict] = {}
+    licznik: Counter = Counter()
+    for korzen, _, pliki in os.walk(w.ELI_SEJM_HTML, followlinks=True):
+        for nazwa in pliki:
+            if not nazwa.lower().endswith(".html"):
+                continue
+            licznik["H:plikow"] += 1
+            czesci = Path(korzen).parts
+            if len(czesci) < 2 or not nazwa[:-5].isdigit():
+                licznik["H:nazwa-nierozpoznana"] += 1
+                continue
+            eli_pozycji = f"{czesci[-2]}/{czesci[-1]}/{nazwa[:-5]}"
+            glowa = lancuchy.do_glowy(eli_pozycji)
+            if not glowa:
+                licznik["H:pozycja-spoza-wykazu"] += 1
+                continue
+            if lancuchy.akt[glowa].get("czy_nowelizowany"):
+                licznik["H:akt-nowelizowany"] += 1
+                continue
+            sciezka = os.path.join(korzen, nazwa)
+            if os.path.getsize(sciezka) < 2000:
+                licznik["H:plik-bez-tresci"] += 1
+                continue
+            data = ""
+            for pozycja in lancuchy.akt[glowa].get("pozycje_lancucha") or []:
+                if pozycja.get("eli") == eli_pozycji:
+                    data = pozycja.get("data_ogloszenia") or ""
+            poprzedni = wybor.get(glowa)
+            if poprzedni is None or data > poprzedni["stan_na"]:
+                wybor[glowa] = {"postac": "H", "plik": sciezka,
+                                "eli_pozycji": eli_pozycji, "stan_na": data, "wady": []}
+    return wybor, licznik
 
 
 def zbuduj(lancuchy: w.Lancuchy, metryka: w.Metryka, procesow: int) -> dict:
     """Buduje złączenie akt → tekst i zwraca je jako słownik po ELI."""
-    odsiane, s4 = wczytaj_filtr_s4()
+    odsiane, s4 = wczytaj_filtr_eli_t()
     print(
-        f"filtr S4: odsiane {len(odsiane)} plików eli-T "
+        f"filtr eli-T: {len(odsiane)} plików nie jest tekstem jednolitym "
         f"({s4['orzeczenie-TK']} orzeczeń TK, {s4['stara-konwencja']} stara konwencja)",
         file=sys.stderr,
     )
     kand_u, kand_t, licz_ut = kandydaci_u_i_t(lancuchy, odsiane)
     kand_o, licz_o = kandydaci_o(lancuchy)
     kand_ocr, slaby_ocr, licz_ocr = kandydaci_ocr(lancuchy)
+    kand_h, licz_h = kandydaci_h(lancuchy)
     print(
         f"kandydaci: U {len(kand_u)}, T {len(kand_t)}, O {len(kand_o)}, "
         f"O-ocr {len(kand_ocr)}",
         file=sys.stderr,
     )
 
-    kolejnosc = (("U", kand_u), ("T", kand_t), ("O", kand_o), ("O-ocr", kand_ocr))
+    kolejnosc = (("U", kand_u), ("T", kand_t), ("O", kand_o), ("O-ocr", kand_ocr),
+                 ("H", kand_h))
     zlecenia: dict[str, dict] = {}
     poziom: dict[str, int] = {}
     proba: Counter = Counter()
@@ -592,10 +892,11 @@ def zbuduj(lancuchy: w.Lancuchy, metryka: w.Metryka, procesow: int) -> dict:
     dlugosci: dict[str, int] = {}
     bledy: dict[str, str] = {}
     stany: dict[str, str] = {}
+    naglowki: dict[str, str] = {}
     lista = list(zlecenia.items())
     print(f"wydobycie tekstu: {len(lista)} aktów, {procesow} procesów", file=sys.stderr)
     with ProcessPoolExecutor(max_workers=procesow) as pula:
-        for i, (eli, znakow, blad, stan) in enumerate(
+        for i, (eli, znakow, blad, stan, naglowek) in enumerate(
             pula.map(_zadanie, lista, chunksize=32), 1
         ):
             if blad:
@@ -604,28 +905,56 @@ def zbuduj(lancuchy: w.Lancuchy, metryka: w.Metryka, procesow: int) -> dict:
                 dlugosci[eli] = znakow
             if stan:
                 stany[eli] = stan
+            if naglowek:
+                naglowki[eli] = naglowek
             if i % 5000 == 0:
                 print(f"  {i}/{len(lista)}", file=sys.stderr)
 
-    # Postać przyjęta dopiero wtedy, gdy plik dał brzmienie. Poniżej progu
-    # reguła schodzi niżej — do bazy nie wchodzi pustka podana jako tekst.
+    # Postać przyjęta dopiero wtedy, gdy plik dał brzmienie i gdy to brzmienie
+    # jest brzmieniem tego aktu. Poniżej progu albo przy cudzym tekście reguła
+    # schodzi niżej — do bazy nie wchodzi ani pustka, ani cudza ustawa.
     zlaczenie: dict[str, dict] = {}
     zejscia: Counter = Counter()
+    odpiete: list[dict] = []
+
+    def przyjmij(eli: str, kandydat: dict, znakow: int, naglowek: str) -> str | None:
+        """Powód odrzucenia postaci albo `None`, gdy postać wolno przyjąć."""
+        if znakow < PROG_TRESCI:
+            return f"plik dał {znakow} znaków, próg to {PROG_TRESCI}"
+        if kandydat["postac"] not in ("U", "T"):
+            return None
+        nalezy, powod = tekst_nalezy_do_aktu(lancuchy.akt[eli], naglowek)
+        return None if nalezy else powod
+
     for eli, kandydat in zlecenia.items():
-        znakow = dlugosci.get(eli, 0)
-        if znakow >= PROG_TRESCI and eli not in bledy:
+        znakow = 0 if eli in bledy else dlugosci.get(eli, 0)
+        powod = bledy.get(eli) or przyjmij(eli, kandydat, znakow, naglowki.get(eli, ""))
+        if powod is None:
             zlaczenie[eli] = dict(kandydat, znakow=znakow)
             continue
-        zejscia[f"{kandydat['postac']}:ponizej-progu-albo-blad"] += 1
+        cudzy = eli not in bledy and znakow >= PROG_TRESCI
+        zejscia[
+            f"{kandydat['postac']}:" + ("tekst-cudzy" if cudzy else "ponizej-progu-albo-blad")
+        ] += 1
+        if cudzy:
+            odpiete.append({
+                "eli": eli, "postac": kandydat["postac"], "plik": kandydat["plik"],
+                "eli_pozycji": kandydat.get("eli_pozycji"), "znakow": znakow,
+                "powod": powod, "wada": WADA_TEKST_CUDZY,
+            })
         for nr in range(poziom[eli] + 1, len(kolejnosc)):
             postac, mapa = kolejnosc[nr]
             nastepny = mapa.get(eli)
             if nastepny is None:
                 continue
-            _, znakow_zapas, blad, stan_zapas = _zadanie((eli, nastepny))
-            if blad or znakow_zapas < PROG_TRESCI:
+            _, znakow_zapas, blad, stan_zapas, naglowek_zapas = _zadanie((eli, nastepny))
+            if blad or przyjmij(eli, nastepny, znakow_zapas, naglowek_zapas) is not None:
                 continue
             zlaczenie[eli] = dict(nastepny, znakow=znakow_zapas)
+            if cudzy:
+                zlaczenie[eli]["wady"] = [
+                    *(nastepny.get("wady") or []), WADA_TEKST_CUDZY,
+                ]
             if stan_zapas:
                 stany[eli] = stan_zapas
             zejscia[f"{kandydat['postac']}->{postac}"] += 1
@@ -646,7 +975,10 @@ def zbuduj(lancuchy: w.Lancuchy, metryka: w.Metryka, procesow: int) -> dict:
         pozycja["powod_oceny"] = powod
         pozycja["tekst_plik"] = str(sciezka_pamieci(eli, pozycja["postac"]))
 
-    metryka.dane["filtr_S4"] = dict(s4)
+    zapisz_odpiete(odpiete)
+    metryka.dane["filtr_eli_T"] = dict(s4)
+    metryka.dane["tekst_cudzy_odpiety"] = len(odpiete)
+    metryka.dane["odpiete"] = str(odpiete_sciezka())
     metryka.dane["kandydaci"] = {
         "U": len(kand_u),
         "T": len(kand_t),
@@ -665,6 +997,26 @@ def zbuduj(lancuchy: w.Lancuchy, metryka: w.Metryka, procesow: int) -> dict:
 
 def zlaczenie_sciezka() -> Path:
     return w.ROBOCZE / "akty-tekst.jsonl"
+
+
+def odpiete_sciezka() -> Path:
+    return w.ROBOCZE / "akty-tekst-odpiete.jsonl"
+
+
+def zapisz_odpiete(odpiete: list[dict]) -> Path:
+    """Wykaz plików odpiętych od aktów, bo niosły brzmienie innego aktu.
+
+    Pliku źródłowego nikt nie rusza — odpięcie dotyczy złączenia, nie treści.
+    Wykaz jest materiałem dowodowym i źródłem wady dla `akty_wykaz.py`.
+    """
+    w.ROBOCZE.mkdir(parents=True, exist_ok=True)
+    sciezka = odpiete_sciezka()
+    with open(sciezka, "w", encoding="utf-8") as plik:
+        plik.writelines(
+            json.dumps(pozycja, ensure_ascii=False) + "\n"
+            for pozycja in sorted(odpiete, key=lambda r: r["eli"])
+        )
+    return sciezka
 
 
 def zapisz_zlaczenie(zlaczenie: dict) -> Path:
@@ -729,10 +1081,20 @@ def main() -> None:
     metryka.dane["zlaczenie"] = str(sciezka)
     metryka.dane["braki"] = str(sciezka_braki)
 
+    # Sprawdzian zmieniony 15.09.2026 razem z regułą doboru: postać `H` wolno
+    # przyjąć, ale wyłącznie przy akcie nienowelizowanym. Warunek „H nie wchodzi
+    # nigdy" zastąpiono warunkiem, który pilnuje właściwej rzeczy — nie obecności
+    # postaci, tylko tego, czy nie pokazuje brzmienia sprzed nowelizacji.
+    h_przy_nowelizowanym = sorted(
+        eli for eli, poz in zlaczenie.items()
+        if poz["postac"] == "H" and lancuchy.akt[eli].get("czy_nowelizowany")
+    )
     metryka.sprawdz(
-        "postać H nie wchodzi",
-        "H" not in wg_postaci,
-        f"postacie przyjęte: {dict(wg_postaci)}",
+        "postać H tylko przy akcie nienowelizowanym",
+        not h_przy_nowelizowanym,
+        f"postacie przyjęte: {dict(wg_postaci)}; H przy nowelizowanym: "
+        f"{len(h_przy_nowelizowanym)}"
+        + (f", np. {h_przy_nowelizowanym[:3]}" if h_przy_nowelizowanym else ""),
     )
     metryka.sprawdz(
         "każdy akt ma tekst albo jawny powód braku",

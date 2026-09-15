@@ -14,7 +14,7 @@ import runpy
 import sys
 from pathlib import Path
 
-WALIDATOR = Path(__file__).resolve().parents[2] / "kontrola" / "walidacja_budowy.py"
+WALIDATOR = Path(__file__).resolve().parents[1] / "walidacja_budowy.py"
 
 if __name__ == "__main__":
     if not WALIDATOR.exists():
