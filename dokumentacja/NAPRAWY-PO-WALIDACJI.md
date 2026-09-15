@@ -75,32 +75,36 @@ Warunek `z-teza` wprost wyklucza pochodzenie autotez — bez tego, po nadaniu au
 
 ### 4. Etykiety wektorowe
 
-Materiał v2 (`buduj_etykiety_v2.py`) był policzony, ale nie zwektoryzowany. Rozwinięcie nazwy
-aktu przestało zależeć od słownika 287 skrótów: doszły `akty_zrodlo` i `akty_aliasy`
-(42 985 par) oraz mapa głów łańcucha tekstów jednolitych (164 434 klucze).
+**Zrobione — obie kolekcje stoją na etykietach v2.**
+
+| kolekcja | punktów | stan |
+|---|---:|---|
+| `lex_przepisy` | **90 043** | etykiety v2 + 37 odzyskanych po naprawie deduplikacji |
+| `lex_akty` | **155 039** | etykiety v2 **identyczne** z v1 dla wszystkich 155 039 aktów — wektory bez zmian |
+
+Rozwinięcie nazwy aktu przestało zależeć od słownika 287 skrótów: `buduj_etykiety_v2.py` dokłada
+`akty_zrodlo` i `akty_aliasy` (42 985 par) oraz mapę głów łańcucha tekstów jednolitych
+(164 434 klucze).
 
 | | v1 | v2 |
 |---|---:|---:|
-| etykiet przepisów | 62 358 | **90 006** |
+| etykiet przepisów | 62 358 | **90 043** |
 | różnych nazw aktu w członie 2 | 3 212 | **4 167** |
 
-Wektory liczone lokalnie na procesorze. Serwer nie ma karty graficznej, a pody zostały
-ubite, więc liczy się tym, co jest — z jedną zmianą silnika: **ONNX Runtime zamiast PyTorcha**.
-Pomiar przy czterech wątkach i pełnym obciążeniu maszyny: 7,1 wobec 18,6 etykiety/s, czyli
-2,6 raza. Wyjście jest to samo — cosinus wektora ONNX z wektorem PyTorcha wynosi 1,0 na próbie
-kontrolnej, bo `sentence_embedding` eksportu to ten sam CLS z normalizacją.
+Przepisy zwektoryzowała sesja sąsiednia: przeliczyła tylko etykiety nowe względem v1
+(39 195) i 37 odzyskanych, po tym jak znalazła wadę deduplikacji v2 — grupowanie po treści
+etykiety zderzało jednostki dwóch różnych rozporządzeń o tej samej nazwie „w sprawie …”.
 
-**Okno tokenów.** Kolekcja i tor zapytań (`tory.py`, `szukaj.py`, `kontrola_wektorow.py`)
-liczą w oknie **128**. Pierwsze biegi ruszyły z oknem 192 — dokument widziałby wtedy w etykiecie
-więcej, niż zapytanie kiedykolwiek zobaczy. Biegów nie zatrzymywano; ich wyjście odstawiono jako
-`wektory-*-v2-okno192-porzucone.f32`, a poprawiony bieg liczy od nowa w oknie 128.
+**Akty nie wymagały przeliczenia.** Porównanie etykieta po etykiecie: v2 różni się od v1
+wyłącznie polami metadanych, tekst etykiety jest ten sam we wszystkich 155 039 aktach.
+Bieg liczący je od nowa został zatrzymany po sprawdzeniu, zanim zjadł trzy godziny procesora.
 
-Podział pracy z sesją sąsiednią: ta sesja liczy **akty** (155 039 etykiet, po jednym ELI,
-bez kolizji). **Przepisy** zostają sesji, która znalazła i naprawiła wadę deduplikacji etykiet
-v2 (grupowanie po treści etykiety zderzało jednostki dwóch różnych rozporządzeń o tej samej
-nazwie) i liczy własny zbiór dopełniający.
+Dwie rzeczy z tego etapu warte zapamiętania:
 
-Zasilenie Qdranta: `zasil_qdrant.py --v2`.
+* **ONNX Runtime zamiast PyTorcha** na procesorze: 7,1 wobec 18,6 etykiety/s przy tych samych
+  czterech wątkach, wynik identyczny (cosinus 1,0) — `licz_wektory_onnx.py`;
+* **okno 128 tokenów** jest konwencją kolekcji i toru zapytań; biegi uruchomione z oknem 192
+  zatrzymano, a ich częściowe wyjście leży jako `wektory-*-okno192-porzucone.f32`.
 
 ### 5. GIN, naprawy N5/N6/N8/N9/S4/S5, rozdz. 15
 
