@@ -24,6 +24,8 @@ Każdy agent dopisuje **tylko swoją sekcję**. Kolejność wymuszona kluczami o
 | Kolekcja wektorów aktów | Qdrant `lex_akty` | 155 039 |
 | Tor dosłowny | `katalogowanie/tor_doslowny.py` | 55 164 klucze, adresowane 4/4 |
 | Warstwa zapytań | `katalogowanie/zapytaj.py` | trzy tory, opisowe 5/6 |
+| Komentarze — **dwa pliki** | `zrodla/06-komentarze/jednostki/komentarze.0001.jsonl.zst` + `komentarze-zakup-2026.jsonl.zst` | **8 049** = 3 378 stara baza + 4 671 z 12 zakupionych ksiąg (23 881 tez w polu `tezy`, 997 dubli oznaczonych, nowe kody aktów `OrdPod`, `UPOL`, `PrProk`, `UoOS`, `WarTechR`, `USkPrzewl`, `UDorE`, `PWKK`) |
+| Drzewo źródeł (decyzja 36) | `zrodla/01-…06-`, `90-poza-baza`, opis `zrodla/DRZEWO.md`; stare ścieżki `zrodla/wyciag/...` = dowiązania (0 zerwanych) | rozbieżności z planem: `dokumentacja/UZGODNIENIA-DRZEWO-A-PLAN-BUDOWY.md` |
 
 ## Reguły wiążące (decyzje Operatora)
 
@@ -35,3 +37,5 @@ Każdy agent dopisuje **tylko swoją sekcję**. Kolejność wymuszona kluczami o
 - Graf: do miar wpływu **tylko 80 640 krawędzi** o przesłankach `data-pelna`, `rodzaj`, `jedyny-wyrok-lub-uchwala`.
 - Autotezy z `do_ponownej_ekstrakcji: true` (446) **nie wchodzą do publikacji** (decyzja 35).
 - Nic na dysk systemowy (decyzja 18). Nic nie kasować w `zrodla/`.
+- **Tezy wczytywać tylko raz** (Operator, 15.09): 33 840 tez odrzuconych bramką jest już **wewnątrz** `tezy-zebrane.jsonl` (flaga `bramka-cytatu:nie-przeszla`, pewność `niska`) — `naprawa/tezy-odrzucone.jsonl` to proweniencja, **nie wczytywać** (plan 7.1 wymaga korekty).
+- Komentarze: rozdz. 9 ładuje **oba** pliki jednostek (8 049), nie tylko `komentarze.0001` (3 378).
