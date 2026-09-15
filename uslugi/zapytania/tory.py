@@ -19,7 +19,7 @@ import math
 import re
 import sys
 import threading
-from collections import defaultdict
+from collections import OrderedDict, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -29,6 +29,7 @@ import requests
 
 from uslugi import wspolne
 from uslugi.zapytania import rozbior as rz
+from uslugi.zapytania import skroty
 
 
 # Sprawy łączone w jednej sygnaturze: KIO rozdziela je kreską, TSUE spójnikiem
@@ -196,6 +197,18 @@ class TorDoslowny:
                 for x in wiersze
             ]
         if r.rodzaj == "przepis":
+            # Skrót z zapytania („ppsa") sprowadzamy do ELI, zanim spytamy bazę.
+            # `akty.akt.skrot` trzyma postać kodową („PPSA"), a porównanie w SQL
+            # jest wrażliwe na wielkość liter — bez rozwiązania małymi literami
+            # rozwiązywało się 15 skrótów z 964, a reszta spadała po cichu na
+            # tor wektorowy i oddawała cudzy przepis (rozdz. 13.1 § trafność).
+            eli, skrot = r.eli, r.akt_skrot
+            if not eli and skrot:
+                rozwiazany = skroty.rozwiaz(skrot)
+                if rozwiazany is not None and rozwiazany.eli:
+                    # ELI jest tożsamością; skrót już nie filtruje, bo akt
+                    # wskazany poprawką v3 skrótu w kolumnie `skrot` nie nosi.
+                    eli, skrot = rozwiazany.eli, None
             wiersze = pg.pytaj(
                 f"""SELECT j.id, j.nr, j.numer_kanon, j.tytul, j.poziom, a.eli, a.skrot,
                            a.tytul AS tytul_aktu, a.typ AS typ_aktu
@@ -205,7 +218,7 @@ class TorDoslowny:
                       AND (%(skrot)s::text IS NULL OR a.skrot = %(skrot)s)
                       AND j.numer_kanon = %(numer)s
                     LIMIT %(ile)s""",
-                {"eli": r.eli, "skrot": r.akt_skrot, "numer": r.jednostka, "ile": ile},
+                {"eli": eli, "skrot": skrot, "numer": r.jednostka, "ile": ile},
             )
             return [
                 Trafienie(x["id"], etykieta_jednostki(x),
@@ -326,16 +339,23 @@ class TorDoslowny:
                               eli=r.eli, akt_skrot=skrot)]
 
         if r.rodzaj == "przepis":
-            skroty: list[str] = []
+            kandydaci: list[str] = []
             if r.akt_skrot:
-                skroty.append(r.akt_skrot)
+                kandydaci.append(r.akt_skrot)
+                # Ta sama droga, co w PostgreSQL: „ppsa" → `PPSA`. Indeks
+                # plikowy trzyma klucze po skrócie, więc bierzemy stąd postać
+                # kodową, a nie ELI.
+                rozwiazany = skroty.rozwiaz(r.akt_skrot)
+                if (rozwiazany is not None and rozwiazany.skrot
+                        and rozwiazany.skrot not in kandydaci):
+                    kandydaci.append(rozwiazany.skrot)
             if r.eli:
                 assert self._eli_skrot is not None
                 z_eli = self._eli_skrot.get(r.eli)
-                if z_eli and z_eli not in skroty:
-                    skroty.append(z_eli)
+                if z_eli and z_eli not in kandydaci:
+                    kandydaci.append(z_eli)
             trafienia: list[Trafienie] = []
-            for skrot in skroty:
+            for skrot in kandydaci:
                 for t in self._indeks.get(f"{skrot.lower()}|{r.jednostka}", []):
                     trafienia.append(
                         Trafienie(t["id"], t["etykieta"], "dosłowny", 1.0,
@@ -486,6 +506,19 @@ class TorPelnotekstowy:
     def _szukaj_pg(self, zapytanie: str, ile: int) -> list[Trafienie]:
         """Brzmienia przepisów — GIN nad `akty.brzmienie.tsv` (rozdz. 11).
 
+        Kandydatów dobieramy w dwóch podejściach, bo pary słów łączone przez LUB
+        zarzucają za szeroką sieć przy zapytaniach z samych częstych słów.
+        Pomiar 15.09 dla „wypowiedzenie umowy o pracę bez wypowiedzenia":
+
+        * pary przez LUB — 6 640 brzmień do rankingu, **137 ms**; koszt siedzi
+          w odczycie sterty (39 tys. bloków) i rozpakowaniu tylu wektorów `tsv`,
+          nie w samym indeksie (skan indeksu to 6 ms);
+        * wszystkie słowa przez I — 466 brzmień, **16 ms**.
+
+        Idziemy więc najpierw ścieżką ścisłą i tylko wtedy, gdy nie starczyło
+        wyników, dobieramy parami. Jakości to nie psuje: zapytanie i tak dawało
+        dopasowaniu pełnemu premię ×4, więc pary i tak lądowały poniżej.
+
         Kolumny `akty.jednostka.szukajka`, o którą tor pytał wcześniej, w bazie
         nie ma — tor był martwy i wynik opisowy składał sam tor wektorowy.
 
@@ -504,11 +537,19 @@ class TorPelnotekstowy:
         „zasiedzenie") tor nie znajdzie — od tego jest tor wektorowy po tytułach.
         """
         pg = wspolne.postgres()
-        w = wspolne.schemat
         zap = self._zapytania_tsquery(pg, zapytanie)
         if zap is None:
             return []
         kandydaci_q, wszystkie_q = zap
+        wynik = self._ranking_pg(pg, wszystkie_q, wszystkie_q, ile)
+        if len(wynik) >= ile or kandydaci_q == wszystkie_q:
+            return wynik
+        # Ścisłe I dało za mało — dopiero teraz płacimy za szeroką sieć.
+        return self._ranking_pg(pg, kandydaci_q, wszystkie_q, ile)
+
+    def _ranking_pg(self, pg, kandydaci_q: str, wszystkie_q: str,
+                    ile: int) -> list[Trafienie]:
+        w = wspolne.schemat
         wiersze = pg.pytaj(
             f"""WITH zap AS (
                    SELECT %(kand)s::tsquery AS kand, %(wszystkie)s::tsquery AS wszystkie
@@ -602,16 +643,57 @@ class TorWektorowy:
     plan kieruje adresowane do toru dosłownego i wektor je pomija.
     """
 
+    # Pomiar 15.09: tor wektorowy zjadał 420–910 ms zapytania opisowego, z czego
+    # Qdrant tylko 6–10 ms — resztę brało zanurzenie zapytania na procesorze.
+    # Przyczyną było rozproszenie jednego krótkiego zdania na wszystkie 12 wątków
+    # obciążonej maszyny: 12 wątków 1 218–1 451 ms, 8 wątków 119 ms, 4 wątki 112 ms,
+    # 2 wątki 199 ms. Zapytanie ma 128 tokenów — synchronizacja kosztuje więcej
+    # niż sam rachunek, więc wątki ograniczamy do czterech.
+    WATKI_ZANURZENIA = 4
+    # Agent pyta seriami o to samo zagadnienie, a bufor zdejmuje z powtórek nawet
+    # te 112 ms.
+    POJEMNOSC_BUFORA = 512
+
     def __init__(self) -> None:
         self._model = None
         self._zamek = threading.Lock()
+        self._bufor: OrderedDict[str, list[float]] = OrderedDict()
+        self._zamek_bufora = threading.Lock()
+        self.trafien_bufora = 0
+        self.chybien_bufora = 0
+
+    def _zanurz(self, zapytanie: str) -> list[float]:
+        klucz = " ".join(zapytanie.lower().split())
+        with self._zamek_bufora:
+            if klucz in self._bufor:
+                self._bufor.move_to_end(klucz)
+                self.trafien_bufora += 1
+                return self._bufor[klucz]
+        model = self._zaladuj()
+        import torch
+
+        with torch.inference_mode():
+            wektor = model.encode([zapytanie],
+                                  normalize_embeddings=True)[0].tolist()
+        with self._zamek_bufora:
+            self.chybien_bufora += 1
+            self._bufor[klucz] = wektor
+            while len(self._bufor) > self.POJEMNOSC_BUFORA:
+                self._bufor.popitem(last=False)
+        return wektor
 
     def _zaladuj(self):
         if self._model is None:
             with self._zamek:
                 if self._model is None:
+                    import torch
                     from sentence_transformers import SentenceTransformer
 
+                    # Ograniczenie ustawiamy raz, przy wczytaniu modelu — patrz
+                    # komentarz przy `WATKI_ZANURZENIA`. Nie podnosimy go z powrotem:
+                    # usługa liczy pojedyncze zapytania, nie wsady.
+                    if torch.get_num_threads() > self.WATKI_ZANURZENIA:
+                        torch.set_num_threads(self.WATKI_ZANURZENIA)
                     model = SentenceTransformer(wspolne.MODEL_ZANURZEN, device="cpu")
                     model.max_seq_length = 128
                     self._model = model
@@ -627,7 +709,7 @@ class TorWektorowy:
 
     def szukaj(self, zapytanie: str, kolekcja: str = "lex_przepisy",
                ile: int = 10) -> list[Trafienie]:
-        wektor = self._zaladuj().encode([zapytanie], normalize_embeddings=True)[0].tolist()
+        wektor = self._zanurz(zapytanie)
         odpowiedz = requests.post(
             f"{wspolne.QDRANT}/collections/{kolekcja}/points/search",
             json={"vector": wektor, "limit": ile, "with_payload": True},
