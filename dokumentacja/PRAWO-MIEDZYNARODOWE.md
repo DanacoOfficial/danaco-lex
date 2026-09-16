@@ -136,6 +136,36 @@ francuskie `à travers` zostaje nietknięte, a polskie `wymagajà` staje się `w
 przeniesień wyrazowych. Uszkodzeń nie stwierdzono. W 25 aktach dwujęzycznych
 samodzielne francuskie `à` zachowało się w komplecie.
 
-Akt, w którym naprawa obniżałaby udział rozpoznanych słów polskich o więcej niż 0,02,
-jest odkładany jako wątpliwy i zostaje **nietknięty** — wykaz w
-`kontrola/kodowanie-watpliwe.tsv`.
+### Jak sprawdzana jest poprawność naprawy
+
+Pierwotny bezpiecznik mierzył udział rozpoznanych słów polskich w całym akcie i odkładał
+akt, w którym udział spadał. Miara okazała się zła: odrzuciła 922 naprawy **poprawne**.
+Spada ona bowiem przy dokumentach pełnych nazw obcych i nazwisk — załącznikach z wykazami
+miejsc, listach odznaczonych — choć sama naprawa jest bez zarzutu. Najniżej oceniony akt
+zawierał jedyną zmianę `Kaczyƒski` → `Kaczyński`, czyli naprawę wzorcową.
+
+Bezpiecznikiem są dziś **niezmienniki strukturalne**, bo przekształcenie podmienia znak
+na znak i nic poza tym:
+
+1. **długość tekstu musi zostać ta sama** — nic nie może zniknąć ani przybyć;
+2. **po naprawie nie może zostać żaden glif wadliwego kodowania**.
+
+Tekst, który któregoś z warunków nie spełnia, zostaje nietknięty, a jego oznaczenie trafia
+do `kontrola/kodowanie-watpliwe.tsv`. W biegu z 16.09.2026 oba warunki spełniły **wszystkie
+12 836 aktów** — odrzuconych nie było.
+
+### Wynik biegu
+
+| Miara | Wartość |
+|---|---:|
+| aktów z wadliwym kodowaniem przed biegiem | 12 836 |
+| aktów naprawionych w `akty.akt_tekst` | 12 836 |
+| plików składu naprawionych | 9 381 |
+| **pozostało z wadą — baza** | **0** |
+| **pozostało z wadą — skład** | **0** |
+
+Poprzednie brzmienie każdego zmienionego pliku leży w `baza/robocze/kodowanie-*-20260916`.
+
+Część aktów ma w `zrodlo_plik` ścieżkę sprzed przemianowania gałęzi (`DU/` zamiast `DzU/`),
+więc pliku nie da się odnaleźć po tej kolumnie. Dlatego skład naprawia osobny bieg idący
+od strony plików (`23_kodowanie_sklad.py`) — bez niego skład rozjechałby się z bazą.
