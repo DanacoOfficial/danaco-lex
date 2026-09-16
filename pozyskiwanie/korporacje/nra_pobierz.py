@@ -7,9 +7,13 @@ znaki, u radców zbiór jest za logowaniem, u notariuszy zakładka jest pusta.
 
 Zgodnie z zasadą składu: do repozytorium trafia wyłącznie tekst. PDF jest
 narzędziem przejściowym — ląduje w katalogu tymczasowym i ginie po wyciągnięciu
-treści. Nazwa pliku to nazwa nadana przez wydawcę (stem jego pliku), zmienione
-jest wyłącznie rozszerzenie. Podziału na działy nie wymyślamy — powielamy ten,
-który wydawca ma na stronie.
+treści — skan zostaje tylko tam, gdzie jest jedynym egzemplarzem obrazu, a tu
+wydawca daje warstwę tekstową, więc PDF nie jest potrzebny.
+
+Nazwa pliku to oznaczenie aktu odczytane z jego własnego nagłówka (rodzaj, organ,
+rok, numer), nie nazwa pliku z serwera wydawcy — ta niesie śmieci serwisu, z
+nazwiskiem odznaczanego włącznie. Gałąź `SamorzadZaw` obejmuje wszystkie samorządy
+zawodowe, samorząd jest podkatalogiem wzorem `DzUrzWoj/<wojewodztwo>`.
 
 Użycie:
     python3 pozyskiwanie/korporacje/nra_pobierz.py            # pobranie i wyciąg
@@ -29,7 +33,7 @@ import urllib.request
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[2]
-CEL = KORZEN / "zrodla" / "00-tekst-jednolity" / "NRA"
+CEL = KORZEN / "zrodla" / "00-tekst-jednolity" / "SamorzadZaw" / "nra"
 BAZA = "https://www.adwokatura.pl"
 SPIS = f"{BAZA}/regulaminy/"
 UA = {"User-Agent": "Mozilla/5.0 (DanacoLEX; archiwizacja zrodel publicznych)"}
@@ -37,6 +41,26 @@ ODSTEP = 0.3
 
 R_LINK = re.compile(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', re.S | re.I)
 R_ZNACZNIK = re.compile(r"<[^>]+>")
+
+# Oznaczenie aktu czytane z nagłówka samego dokumentu — wydawca podaje je tam
+# w pełnym brzmieniu, a nazwa pliku na jego serwerze jest przypadkowa.
+R_NUMER = re.compile(r"Uchwa[łl]a\s+Nr\s*(\d+)", re.I)
+R_ROK = re.compile(r"z\s+dnia\s+\d{1,2}\s+\S+\s+(\d{4})\s*r", re.I)
+ORGANY = (("Prezydium Naczelnej Rady Adwokackiej", "pnra"),
+          ("Krajowego Zjazdu Adwokatury", "kza"),
+          ("Naczelnej Rady Adwokackiej", "nra"))
+
+
+def oznaczenie(tekst: str) -> str | None:
+    """Nazwa pliku z nagłówka aktu. None, gdy nagłówek nie daje się odczytać."""
+    glowa = tekst[:1500]
+    numer, rok = R_NUMER.search(glowa), R_ROK.search(glowa)
+    if not (numer and rok):
+        return None
+    for etykieta, kod in ORGANY:
+        if etykieta.lower() in glowa.lower():
+            return f"SamorzadZaw-nra-{kod}_{rok.group(1)}_{int(numer.group(1))}.txt"
+    return None
 
 
 def pobierz(url: str) -> bytes:
@@ -103,15 +127,10 @@ def main() -> int:
     if a.spis:
         return 0
 
-    liczniki = {"tekst": 0, "pusty": 0, "blad": 0, "byly": 0}
+    liczniki = {"tekst": 0, "pusty": 0, "bez_oznaczenia": 0, "blad": 0, "byly": 0}
     with tempfile.TemporaryDirectory(prefix="nra-") as tmp:
-        for i, (stem, (adres, dzial)) in enumerate(sorted(zebrane.items()), 1):
-            kat = CEL / dzial
-            kat.mkdir(parents=True, exist_ok=True)
-            cel = kat / f"{stem}.txt"
-            if cel.exists():
-                liczniki["byly"] += 1
-                continue
+        CEL.mkdir(parents=True, exist_ok=True)
+        for i, (stem, (adres, _dzial)) in enumerate(sorted(zebrane.items()), 1):
             try:
                 surowy = pobierz(adres)
                 tymczasowy = Path(tmp) / f"{stem}.pdf"
@@ -125,6 +144,15 @@ def main() -> int:
             if len(tekst.strip()) < 200:
                 liczniki["pusty"] += 1
                 print(f"  bez warstwy tekstowej: {stem} ({len(tekst.strip())} zn.)", flush=True)
+                continue
+            nazwa = oznaczenie(tekst)
+            if nazwa is None:
+                liczniki["bez_oznaczenia"] += 1
+                print(f"  nagłówek nieczytelny, pomijam: {stem}", flush=True)
+                continue
+            cel = CEL / nazwa
+            if cel.exists():
+                liczniki["byly"] += 1
                 continue
             cel.write_text(tekst, encoding="utf-8")
             liczniki["tekst"] += 1
