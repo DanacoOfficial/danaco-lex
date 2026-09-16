@@ -174,15 +174,6 @@ def main() -> int:
     L.append("")
     L.append(f"Katalog składu: `{SKLAD}`\n")
 
-    L.append("## Poza składem źródłowym — wytwory wycofanych biegów\n")
-    L.append("Nie są wydaniami aktów i nie mają metryk publikacyjnych. Nie wliczają się"
-             " do składu powyżej.\n")
-    zlozone = KORZEN / "dzienniki" / "skladanie-bieg-66"
-    n = sum(1 for _ in zlozone.rglob("*.txt")) if zlozone.is_dir() else 0
-    L.append(f"- **Teksty złożone przez bieg 66** (wycofany, `dzienniki/skladanie-bieg-66/`):"
-             f" {n:,} plików".replace(",", " "))
-    L.append("")
-
     WYNIK.write_text("\n".join(L), encoding="utf-8")
     print(f"zapisano {WYNIK} ({WYNIK.stat().st_size} B)")
     return 0
