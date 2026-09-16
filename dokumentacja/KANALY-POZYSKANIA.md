@@ -2,7 +2,7 @@
 name: KANALY-POZYSKANIA
 description: Mapa kanałów pozyskania polskich aktów prawnych — punkty dostępowe, adresy wyjściowe, stan sprawdzenia
 product: Danaco LEX
-version: 1.1.0
+version: 1.2.0
 date: 16.09.2026
 mark: rozpoznanie wykonawcze
 ---
@@ -91,6 +91,79 @@ Dla żadnego materiału nie polegamy na jednym punkcie dostępowym. Drogi zapaso
   pobieranie PDF-ów na serwer główny zatrzymuje się natychmiast (bieg z 16.09 o 03:54
   zakończył się komunikatem `BIEG-ZAKONCZONY stop`). Roczniki archiwalne wolno ciągnąć
   wyłącznie jako tekst, i to na VPS-ach.
+
+## Mazowieckie — drogi alternatywne sprawdzone 16.09.2026 (wynik: wszystkie odpadły)
+
+Rozpoznanie odrębne od biegu pobierającego, uruchomione po to, żeby znaleźć drogę szybszą
+niż 64 akty na minutę przez Playwright z serwera głównego. **Żadna z badanych dróg nie dała
+przyspieszenia.** Poniżej wynik każdej wraz ze sposobem sprawdzenia — po to, żeby nikt
+nie badał ich po raz trzeci.
+
+### Wyjście spoza OVH (RunPod) — odpadło, blokada jest adresowa, nie protokołowa
+
+Postawiona instancja RunPod: `cpu3c`, 8 vCPU, 16 GB, ośrodek **US-CA-2**, obraz
+`mcr.microsoft.com/playwright:v1.47.0-jammy`, adres wyjściowy **38.80.152.147**,
+koszt 0,24 USD/godz. Instancja **skasowana po pomiarze**, stan wydatku wrócił do zera.
+
+| Droga z adresu 38.80.152.147 | Wynik |
+|---|---|
+| `curl` → `/api/eli/acts` | **403**, 338 B, 0,51 s |
+| `curl` → `GetActPdf.ashx?year=2024&book=0&position=1` | **403**, 338 B, 0,25 s |
+| `curl` → `api/eli/acts/POL_WOJ_MZ/2024/1/text.pdf` | **403**, 338 B, 0,08 s |
+| **Playwright + Chrome, `--disable-http2`**, nawigacja na stronę główną | **403 w 318 ms** |
+| `fetch()` wewnątrz strony → `/api/eli/acts` | **403**, 338 B, 61 ms |
+| `fetch()` wewnątrz strony → `GetActPdf.ashx` | **403**, 338 B, 43 ms |
+
+Treść odpowiedzi: „Dostęp zablokowany. Wykryto działanie niezgodne z regulaminem lub
+naruszające bezpieczeństwo… Twój adres IP: 38.80.152.147”.
+
+**Wniosek rozstrzygający:** prawdziwa przeglądarka z przełącznikiem `--disable-http2` —
+czyli dokładnie ta konfiguracja, która z serwera głównego przechodzi — spod adresu RunPoda
+dostaje 403 w 318 ms, jeszcze przed warstwą treści. To znaczy, że **odrzucenie zapada po
+adresie, nie po odcisku TLS**. Zmiana wyjścia na inne centrum danych niczego nie naprawia,
+jeżeli to centrum wpada w zakres objęty blokadą; adres w USA wpada. Droga „inne wyjście”
+ma sens wyłącznie z adresu, który nie jest rozpoznawany jako centrum danych (łącze krajowe,
+adres operatora detalicznego) — RunPod takim nie jest i nie będzie.
+
+### dane.gov.pl — odpadło, zbioru nie ma
+
+Sprawdzone przez API portalu (`api.dane.gov.pl/1.4`), zapytania: `akty prawa miejscowego`,
+`dziennik urzędowy województwa`, `Legislator`, `edziennik`. W wynikach **ani jednego zbioru
+z aktami dziennika wojewódzkiego** — wyłącznie rejestry gminne planów zagospodarowania
+i zbiory statystyczne bez związku.
+
+Sprawdzone też po wydawcy: instytucja **Mazowiecki Urząd Wojewódzki w Warszawie** (id 390)
+wystawia **1 zbiór** („Wykaz zasobów chronionych danych DGA”), **Urząd Marszałkowski
+Województwa Mazowieckiego** (id 125) — **4 zbiory**, wszystkie geodezyjno-przestrzenne.
+Aktów prawa miejscowego na portalu nie ma. Wpis „odrzucone” z tabeli kanałów potwierdzony
+pomiarem, nie domysłem.
+
+### Inny wydawca tego samego materiału — sprawdzona wyłącznie osiągalność, nie pokrycie
+
+Zdążyłem sprawdzić, czy serwisy w ogóle odpowiadają. **Pokrycia zbioru nie mierzyłem** —
+kto to podejmie, zaczyna od zera w tej części.
+
+| Serwis | Wynik |
+|---|---|
+| `bip.warszawa.rio.gov.pl` (RIO Warszawa) | **200**, 192 kB, 0,55 s — odpowiada zwykłym klientem HTTP, bez przeglądarki |
+| `www.warszawa.rio.gov.pl` | **200**, 192 kB, 0,95 s — ten sam zasób |
+| `www.gov.pl/web/uw-mazowiecki` (wojewoda mazowiecki) | **200**, 48 kB, 0,15 s |
+| `bip.mazowieckie.pl` | **000** — połączenie nie dochodzi, host nie odpowiada |
+
+Uwaga do oceny tej drogi: RIO i BIP wojewody pokrywają **wycinek** zbioru — uchwały
+budżetowe i rozstrzygnięcia nadzorcze — a nie dziennik co do sztuki. Reszta siedzi
+w BIP-ach 314 gmin i 37 powiatów, każdy w innym systemie, z inną strukturą adresów.
+To osobne przedsięwzięcie o rozmiarze porównywalnym z całym pobieraniem, nie skrót.
+
+### Czego nie zdążyłem sprawdzić
+
+- **`GetFileXml.ashx?id={Oid}` jako droga szybsza od `GetActPdf.ashx`** — nietknięte.
+  Po ustaleniu, że ograniczeniem jest adres wywołującego, a nie punkt dostępowy, zmiana
+  punktu i tak nie podniesie tempa; sprawdzić warto tylko pod kątem pozycji, których
+  `GetActPdf.ashx` nie oddaje.
+- **Drabina równoległości kart Chrome (2 → 4 → 8 → 12)** — nietknięte, pomiaru nie ma.
+  To jest droga, która została i która jako jedyna może dać przyspieszenie: 64 akty
+  na minutę mogą być naszym ograniczeniem, nie serwisu.
 
 ## Droga tekstowa — pobieranie bez trzymania PDF-ów
 

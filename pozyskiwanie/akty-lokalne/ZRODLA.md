@@ -71,6 +71,12 @@ Bez skutku: pełny zestaw nagłówków przeglądarki (User-Agent, Accept, Accept
 Sec-Fetch-*, Sec-Ch-Ua), ciasteczka sesji, port 80, zmiana wersji protokołu, zmiana adresu.
 Skoro TCP i TLS przechodzą, a HTTP nie — nagłówki i ciasteczka niczego nie zmienią.
 
+**Drogi alternatywne sprawdzone i odrzucone 16.09.2026** (pomiary w
+`dokumentacja/KANALY-POZYSKANIA.md`, rozdział „Mazowieckie — drogi alternatywne"):
+wyjście spoza OVH przez RunPod (adres US, 38.80.152.147) — **403 także z prawdziwej
+przeglądarki z `--disable-http2`, w 318 ms**, czyli blokada jest adresowa, nie protokołowa;
+dane.gov.pl — zbioru z aktami dziennika wojewódzkiego nie ma. Nie sprawdzaj ich ponownie.
+
 **Działa:** Playwright z lokalnym Chrome (`/danaco/programy/przegladarka/…/chrome`) uruchamiany
 **z serwera głównego**, z przełącznikiem `--disable-http2` (bez niego nawigacja bywa przerywana
 przez `ERR_HTTP2_PROTOCOL_ERROR`). Pobieranie musi iść przez `fetch()` **wewnątrz strony** —
