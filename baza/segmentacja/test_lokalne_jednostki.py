@@ -311,16 +311,69 @@ def test_powolanie_paragrafu_nie_jest_znacznikiem():
     assert j["§ 2"].tekst.startswith("Wykonanie uchwały powierza się")
 
 
-def test_luka_w_numeracji_zrodla_odklada_akt():
-    """Po § 8 przychodzi § 10 — dziewiątego nie ma. Nie zgadujemy, odkładamy."""
+def test_przeskok_numeru_bez_znacznika_w_korpusie_wchodzi():
+    """Po § 2 przychodzi § 4, a trójki nie ma nigdzie — numeracja źródła jest dziurawa.
+
+    Luka jest w numerach, nie w treści: skoro znacznika § 3 nie ma w akcie, nie ma
+    też przepisu, który mógłby przepaść. Akt wchodzi z numeracją taką, jaką nadał
+    mu wydawca.
+    """
     tekst = (
         "    § 1. Przedmiotem niniejszego Porozumienia jest utrzymanie grobów wojennych.\n"
         "    § 2. Przyjmujący przyjmuje do wykonania zadania wymienione w § 1 porozumienia.\n"
         "    § 4. Porozumienie sporządzono w wersji elektronicznej w trzech egzemplarzach.\n"
     )
     w = lj.segmentuj(tekst)
+    assert w.powod_odrzucenia is None
+    assert [j.oznaczenie for j in w.jednostki if j.poziom == "paragraf"] == ["1", "2", "4"]
+
+
+def test_przeskok_gdy_pominiety_numer_stoi_w_korpusie_nadal_odklada():
+    """Stary przypadek: § 3 stoi w akcie, tylko nie tam, gdzie go oczekiwano.
+
+    To wada kolejności czytania, nie dziura w numeracji źródła. Przeskoku nie wolno
+    przyjąć, bo znacznik istnieje — akt zostaje w kolejce.
+    """
+    tekst = (
+        "    § 1. Ustala się zasady udzielania dotacji celowej na wymianę pieców.\n"
+        "    § 3. Dotacja przysługuje po zawarciu umowy z Gminą.\n"
+        "    § 2. Wykonanie uchwały powierza się Wójtowi Gminy Szastarka.\n"
+        "    § 4. Uchwała wchodzi w życie po upływie 14 dni od dnia ogłoszenia.\n"
+    )
+    w = lj.segmentuj(tekst)
     assert w.jednostki == []
     assert "luka w numeracji" in w.powod_odrzucenia
+
+
+def test_przeskok_ponad_prog_nadal_odklada():
+    """Po § 1 przychodzi § 6 — to nie jest pomyłka redakcyjna, tylko urwany akt."""
+    tekst = (
+        "    § 1. Ustala się stawki opłaty targowej na terenie Gminy Czempiń dla osób\n"
+        "fizycznych, osób prawnych oraz jednostek organizacyjnych nieposiadających\n"
+        "osobowości prawnej, dokonujących sprzedaży na targowiskach gminnych.\n"
+        "    § 6. Uchwała wchodzi w życie po upływie 14 dni od dnia ogłoszenia\n"
+        "w Dzienniku Urzędowym Województwa Wielkopolskiego.\n"
+    )
+    w = lj.segmentuj(tekst)
+    assert w.jednostki == []
+    assert "luka w numeracji" in w.powod_odrzucenia
+
+
+def test_przeskok_nie_przykrywa_paragrafu_bez_znaku_paragrafu():
+    """Pominiętemu numerowi zginął znak §, a wiersz otwiera własną treść.
+
+    `30. Dla terenów oznaczonych…` to paragraf, któremu skład zjadł `§`. Przeskok
+    wchłonąłby go w treść paragrafu poprzedniego, czyli cicho zgubił przepis.
+    """
+    tekst = (
+        "    § 1. Dla terenu oznaczonego symbolem K.1 MN ustala się przeznaczenie.\n"
+        "    § 2. Dla terenu oznaczonego symbolem K.2 MN ustala się przeznaczenie.\n"
+        "    3. Dla terenów oznaczonych symbolami K.3 ZI, K.4 ZI ustala się zieleń izolacyjną.\n"
+        "    § 4. Uchwała wchodzi w życie po upływie 14 dni od dnia ogłoszenia.\n"
+    )
+    w = lj.segmentuj(tekst)
+    assert w.jednostki == []
+    assert "paragraf bez znaku" in w.powod_odrzucenia
 
 
 def test_przytoczenie_w_cudzyslowie_zostaje_w_paragrafie_zmieniajacym():
@@ -367,16 +420,16 @@ def test_przytoczenie_bez_cudzyslowu_po_zwrocie_zmieniajacym():
     assert [j.oznaczenie for j in w.jednostki if j.poziom == "paragraf"] == ["1", "2", "3"]
 
 
-def test_prawdziwa_luka_w_numeracji_nadal_odklada():
-    """Poprawka nie ma przykryć luki: po § 2 przychodzi § 4 bez żadnego zwrotu zmiany."""
+def test_przeskok_w_srodku_wiersza_tez_wchodzi():
+    """Znacznik po przeskoku bywa wpleciony w wiersz — sprawdzian ma być ten sam."""
     tekst = (
         "    § 1. Ustala się stawki podatku od nieruchomości na rok 2020.\n"
         "    § 2. Wykonanie uchwały powierza się Prezydentowi Miasta Legnicy. § 4. Traci moc\n"
         "uchwała nr XXVI/254/16 Rady Miejskiej Legnicy z dnia 28 listopada 2016 r.\n"
     )
     w = lj.segmentuj(tekst)
-    assert w.jednostki == []
-    assert "luka w numeracji" in w.powod_odrzucenia
+    assert w.powod_odrzucenia is None
+    assert [j.oznaczenie for j in w.jednostki if j.poziom == "paragraf"] == ["1", "2", "4"]
 
 
 def test_powtorzony_numer_paragrafu_nadal_odklada():

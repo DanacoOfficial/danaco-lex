@@ -69,6 +69,7 @@ DELETE FROM prawo_miejscowe_budowa.jednostka_redakcyjna WHERE bieg = '…'.
 from __future__ import annotations
 
 import dataclasses
+import itertools
 import re
 import unicodedata
 
@@ -83,6 +84,10 @@ MIN_POKRYCIE = 0.90
 DLUGOSC_PODEJRZANA = 2_000
 MAKS_UDZIAL_CYFR = 0.15
 MAKS_NUMER_JEDNOSTKI = 999  # wyżej zaczyna się klasyfikacja budżetowa
+# O ile numerów wolno przeskoczyć w numeracji paragrafów, gdy pominiętego znacznika
+# nie ma nigdzie w korpusie. Uchwała potrafi przejść z § 3 na § 5 — numeracja źródła
+# bywa dziurawa. Przeskok większy niż ten próg to już nie pomyłka redakcyjna.
+MAKS_PRZESKOK_NUMERU = 2
 
 # ── wzorce ─────────────────────────────────────────────────────────────────────
 
@@ -94,6 +99,17 @@ WZ_PARAGRAF = re.compile(r"^§\s*(\d{1,4})\s*([a-z])?\.(?=\s|$)")
 WZ_USTEP = re.compile(r"^(\d{1,4})\s*([a-z])?\.(?=\s|$)")
 WZ_PUNKT = re.compile(r"^(\d{1,4})\s*([a-z])?\)(?=\s|$)")
 WZ_LITERA = re.compile(r"^([a-ząćęłńóśźż]{1,2})\)(?=\s|$)")
+
+# Znacznik paragrafu gdziekolwiek w korpusie — do sprawdzenia, czy numer pominięty
+# przez numerację w ogóle w akcie występuje.
+WZ_PARAGRAF_W_KORPUSIE = re.compile(
+    r"(?:^|(?<=[.;:!?\)]))\s*§\s*(\d{1,4})\s*[a-z]?\.(?=\s|$)", re.MULTILINE)
+
+# Znacznik paragrafu, któremu skład albo OCR zjadł znak `§`: zostaje goły numer
+# z kropką (`30. Dla terenów oznaczonych…`) albo znak podmieniony na cyfrę czy literę.
+# Taki wiersz wygląda jak ustęp, więc przeskok numeru mógłby go cicho przykryć.
+WZ_PARAGRAF_BEZ_ZNAKU = re.compile(
+    r"(?m)^[ \t]*(?:[$8S5]\s*)?(\d{1,3})\s*\.\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ])")
 
 # Znacznik paragrafu wpleciony w środek wiersza. Skład PDF-a bywa ciasny i stawia
 # `§ 5.` tuż za kropką kończącą poprzedni przepis, bez przejścia do nowego wiersza.
@@ -362,7 +378,31 @@ def _nastepne_oznaczenie(biezace: str | None, poziom: str) -> set[str]:
     return dozwolone
 
 
-def _rozpoznaj(goly: str, oczekiwane: dict[str, str | None]) -> tuple[str, str, str] | None:
+def _wolno_przeskoczyc(biezace: str | None, oznaczenie: str, w_korpusie: frozenset[int]) -> bool:
+    """Czy wolno przyjąć numer paragrafu wyższy niż następny w ciągu.
+
+    Wolno tylko wtedy, gdy ŻADNEGO z pominiętych numerów nie ma w korpusie w postaci
+    znacznika. Numeracja źródła bywa dziurawa: uchwała przechodzi z § 3 na § 5, bo
+    redakcja pomyliła się przy składzie. Skoro pominiętego znacznika nigdzie nie ma,
+    nie ma też przepisu, który by przepadł — luka jest w numerach, nie w treści.
+
+    Gdy pominięty numer W KORPUSIE JEST, przeskok jest zabroniony: znacznik stoi gdzie
+    indziej i to kolejność czytania jest zepsuta, a tego zgadywać nie wolno.
+    """
+    if biezace is None or not oznaczenie.isdigit():
+        return False
+    liczba = int(re.match(r"\d+", biezace).group(0))
+    nowy = int(oznaczenie)
+    if not 1 < nowy - liczba <= MAKS_PRZESKOK_NUMERU + 1:
+        return False
+    return all(n not in w_korpusie for n in range(liczba + 1, nowy))
+
+
+def _rozpoznaj(
+    goly: str,
+    oczekiwane: dict[str, str | None],
+    w_korpusie: frozenset[int] = frozenset(),
+) -> tuple[str, str, str] | None:
     """Zwraca (poziom, oznaczenie, reszta wiersza) albo nic, gdy to zwykły tekst."""
     proby = (
         ("paragraf", WZ_PARAGRAF),
@@ -381,7 +421,9 @@ def _rozpoznaj(goly: str, oczekiwane: dict[str, str | None]) -> tuple[str, str, 
             if int(liczba) > MAKS_NUMER_JEDNOSTKI:
                 continue
             oznaczenie = f"{int(liczba)}{litera}"
-        if oznaczenie not in _nastepne_oznaczenie(oczekiwane.get(poziom), poziom):
+        if oznaczenie not in _nastepne_oznaczenie(oczekiwane.get(poziom), poziom) and not (
+                poziom == "paragraf"
+                and _wolno_przeskoczyc(oczekiwane.get(poziom), oznaczenie, w_korpusie)):
             continue
         return poziom, oznaczenie, goly[dop.end():].lstrip()
     return None
@@ -401,6 +443,7 @@ def segmentuj(tekst: str) -> Wynik:
     korpus_w, zalaczniki = podziel_na_korpus_i_zalaczniki(tekst)
     korpus_w = _obetnij_podpis(korpus_w)
     korpus = "\n".join(korpus_w)
+    w_korpusie = frozenset(int(n) for n in WZ_PARAGRAF_W_KORPUSIE.findall(korpus))
 
     jednostki: list[Jednostka] = []
     stos: list[Jednostka] = []          # otwarte jednostki, od paragrafu w dół
@@ -442,7 +485,7 @@ def segmentuj(tekst: str) -> Wynik:
         for glebiej in KOLEJNOSC_POZIOMOW[KOLEJNOSC_POZIOMOW.index(poziom) + 1:]:
             oczekiwane[glebiej] = None
         if reszta:
-            dalej = _rozpoznaj(reszta, oczekiwane)
+            dalej = _rozpoznaj(reszta, oczekiwane, w_korpusie)
             # `§ 1. 1. Gmina…` — ustęp pierwszy stoi w tym samym wierszu
             if dalej and KOLEJNOSC_POZIOMOW.index(dalej[0]) > KOLEJNOSC_POZIOMOW.index(poziom):
                 otworz(*dalej)
@@ -460,7 +503,8 @@ def segmentuj(tekst: str) -> Wynik:
         oczekiwany = _nastepne_oznaczenie(oczekiwane["paragraf"], "paragraf")
         for dop in WZ_PARAGRAF_W_WIERSZU.finditer(tekst_wiersza):
             znaleziony = f"{int(dop.group(1))}{dop.group(2) or ''}"
-            if znaleziony not in oczekiwany:
+            if znaleziony not in oczekiwany and not _wolno_przeskoczyc(
+                    oczekiwane["paragraf"], znaleziony, w_korpusie):
                 continue
             przed = tekst_wiersza[: dop.start()].strip()
             if przed:
@@ -471,7 +515,7 @@ def segmentuj(tekst: str) -> Wynik:
 
     def przetworz_wiersz(goly: str) -> None:
         nonlocal liczba_paragrafow, pierwszy_paragraf_w
-        rozpoznane = _rozpoznaj(goly, oczekiwane)
+        rozpoznane = _rozpoznaj(goly, oczekiwane, w_korpusie)
         if rozpoznane and (rozpoznane[0] == "paragraf" or stos):
             if rozpoznane[0] == "paragraf":
                 liczba_paragrafow += 1
@@ -519,6 +563,41 @@ def segmentuj(tekst: str) -> Wynik:
             udzial = sum(z.isdigit() for z in j.tekst) / len(j.tekst)
             if udzial > MAKS_UDZIAL_CYFR:
                 return Wynik([], "jednostka gęsta od cyfr — tabela bez nagłówka w treści przepisu", miara)
+
+    # Przeskok numeru wolno przyjąć tylko wtedy, gdy pominięty numer nie stoi w korpusie
+    # jako wiersz otwierający treść. Gdyby stał, byłby to paragraf, któremu zginął znak
+    # `§` — przeskok przykryłby go w treści paragrafu poprzedniego, czyli cicho zgubił
+    # przepis. Wiersz wzięty przez rozbiór za ustęp albo punkt jest w porządku: jego
+    # treść zaczyna wtedy którąś z jednostek.
+    numery_paragrafow = [
+        int(re.match(r"\d+", j.oznaczenie).group(0))
+        for j in jednostki
+        if j.poziom == "paragraf" and j.oznaczenie[0].isdigit()
+    ]
+    pominiete = {
+        n
+        for a, b in itertools.pairwise(numery_paragrafow)
+        for n in range(a + 1, b)
+    }
+    if pominiete:
+        for dopasowanie in WZ_PARAGRAF_BEZ_ZNAKU.finditer(korpus):
+            numer = dopasowanie.group(1)
+            if int(numer) not in pominiete:
+                continue
+            otwiera = _sklej([korpus[dopasowanie.end():].split("\n")[0]])[:60]
+            # Wiersz jest w porządku tylko wtedy, gdy rozbiór wziął go za jednostkę
+            # o TYM numerze. Sam zbieżny początek treści nie wystarcza: w planie
+            # zagospodarowania kilkanaście paragrafów zaczyna się tym samym zdaniem.
+            wzieta = any(
+                j.oznaczenie == numer and j.tekst.startswith(otwiera) for j in jednostki
+            )
+            if otwiera and not wzieta:
+                return Wynik(
+                    [],
+                    "pominięty numer stoi w korpusie jako wiersz treści — "
+                    "paragraf bez znaku §",
+                    miara,
+                )
 
     czesc_normatywna = _sklej(korpus_w[pierwszy_paragraf_w:])
     for j in jednostki:

@@ -184,3 +184,89 @@ Co z tego wynika dla następnego biegu:
    jest następnym miejscem do zmierzenia, nie kolejność czytania.
 3. `ciag-pelny` (3 072) w ogóle nie ma luki — znacznik odrzucono z innego powodu
    i powód w kolejce jest dla nich po prostu nieprawdziwy.
+
+## Przeskok w numeracji źródła — zmierzone i wdrożone
+
+Ustalone 2026-09-16. Piąty dziś przypadek bramki odrzucającej poprawny materiał
+i jedyny, w którym poprawka nie wymaga zgadywania: rozstrzyga sama treść aktu.
+
+### Co się okazało
+
+Grupa `jeden-brakujacy` z `numer_nieobecny` = prawda (5 049 pozycji) **nie jest grupą
+aktów uchylających**. Brakującego numeru nie ma w pliku w żadnej postaci — ani przy
+znaku `§`, ani w klauzuli uchylającej — więc sprawdzian „czy brakujący numer zgadza się
+z numerem uchylanym" jest dla tej grupy z definicji pusty: gdyby numer stał w klauzuli,
+`numer_nieobecny` byłoby fałszem i pozycji by tu nie było.
+
+Prawdziwa przyczyna: **numeracja źródła jest dziurawa**. Uchwała przechodzi z § 3 na § 5,
+bo redakcja pomyliła się przy składzie. Sprawdzone na surowym tekście: między § 6 a § 8
+w akcie 692616, między § 16 a § 18 w 960193, między § 1 a § 3 w 578908 i 1112034 stoi
+wyłącznie treść paragrafu poprzedniego — żadnego osieroconego nagłówka. Nic nie przepadło,
+luka jest w numerach, nie w treści.
+
+### Reguła
+
+`_wolno_przeskoczyc` w `lokalne_jednostki.py`: wolno przyjąć numer paragrafu wyższy niż
+następny w ciągu, **gdy żadnego z pominiętych numerów nie ma w korpusie jako znacznika**
+i gdy przeskok nie przekracza `MAKS_PRZESKOK_NUMERU` (2). Gdy pominięty numer w korpusie
+JEST, przeskok jest zabroniony — to wada kolejności czytania, a tego zgadywać nie wolno.
+
+Do tego druga bramka, dołożona po pomiarze: **`pominięty numer stoi w korpusie jako wiersz
+treści — paragraf bez znaku §`**. Wiersz `30. Dla terenów oznaczonych…` to paragraf,
+któremu skład zjadł `§`; przeskok wchłonąłby go w treść paragrafu poprzedniego i cicho
+zgubił przepis. Wiersz jest w porządku tylko wtedy, gdy rozbiór wziął go za jednostkę
+o **tym numerze** — sam zbieżny początek treści nie wystarcza, bo w planie zagospodarowania
+kilkanaście paragrafów zaczyna się tym samym zdaniem (akt 791996 przeszedł przez pierwszą,
+luźniejszą wersję tej bramki właśnie na zbieżności pierwszych czterdziestu znaków).
+
+### Pomiar
+
+Próbka losowa 800 pozycji z grupy, precyzja liczona **na materiale, który zmiana dokłada**:
+
+| wersja | przyjętych | podejrzenie połkniętego paragrafu | precyzja |
+|---|---:|---:|---:|
+| sama reguła przeskoku | 793 (99,1 %) | 20 | **0,975** |
+| + bramka „paragraf bez znaku §" (po prefiksie treści) | 740 (92,5 %) | 2 | 0,997 |
+| + bramka po numerze jednostki — **wdrożone** | **748 (93,5 %)** | **0** | **1,000** |
+
+Wpływ na całość bazy, próbka losowa 1 500 aktów, porównanie wprost ze stanem sprzed zmiany:
+**0 aktów zabranych, 0 jednostek zmienionych, 12 dołożonych (0,8 %)**. Zmiana jest
+wyłącznie addytywna.
+
+### Bieg
+
+`przeskok-numeracji-2026-09-16` (+ `-b`): **4 881 + 368 aktów pociętych, 205 041 jednostek**.
+Cofnięcie: `DELETE FROM prawo_miejscowe_budowa.jednostka_redakcyjna WHERE bieg LIKE
+'przeskok-numeracji-2026-09-16%'`.
+
+## Sprostowanie powodu: grupa `ciag-pelny`
+
+3 072 pozycje miały numerację 1..k bez dziur i powód „luka w numeracji". **Powód był
+nieprawdziwy.** `baza/segmentacja/powod_ciag_pelny.py`, bieg
+`sprostowanie-ciag-pelny-2026-09-16`, nadał im powód zgodny z treścią:
+
+| nowy powód | pozycji |
+|---|---:|
+| znacznik cudzej numeracji w akcie zmieniającym — numeracja własna pełna | 2 324 |
+| znacznik paragrafu w treści przy pełnym ciągu numeracji — powód nieustalony | 559 |
+| ponowiony po poprawce przeskoku numeracji (akt przeszedł) | 136 |
+| inny powód odrzucenia, ustalony rozbiorem | 53 |
+
+Akt zmieniający przytacza numerację aktu zmienianego; `WZ_JEDNOSTKA_ZMIENIAJACA` wyłącza
+ją tylko wtedy, gdy zwrot zmieniający stoi w TEJ SAMEJ jednostce, co przytoczony znacznik.
+Gdy stoi w jednostce wcześniejszej, znacznik przecieka. To następny cel, ale wymaga
+własnego pomiaru — rozszerzenie zwrotu na cały akt grozi dokładnie tym połykaniem
+paragrafów, które bramka „paragraf bez znaku §" właśnie zamyka.
+
+## Czego ten dzień uczy o zarzutach zastanych
+
+Dwa zarzuty zamykały dziś drogi, które zamknięte nie były:
+
+1. **„Źródłowych PDF-ów nie ma"** — prawda, ale za szeroka. Pas spacji między łamami
+   stoi w tekście, który jest w bazie, więc rozplot łamów dało się zbudować i zmierzyć
+   bez jednego pobrania. (Zmierzony i odrzucony z innego powodu — wyżej.)
+2. **„Luka w numeracji to wada"** — nieprawda dla 5 tysięcy aktów, w których numeracja
+   źródła po prostu przeskakuje.
+
+Wniosek ten sam, co w `SEGMENTACJA-AKTOW-CENTRALNYCH.md`: warunek zastany trzeba
+zmierzyć, zanim się go zdejmie i zanim się go obroni.

@@ -108,6 +108,12 @@ zostawia `1, 2`. **„Ostatni powrót do 1" zwykle należy do pozycji NASTĘPNEJ
 a warunek ciągłości spełnia byle dwuelementowy ogon. Skan strony niesie sąsiadów z obu stron,
 więc głowy nie da się odciąć bez wiedzy, gdzie akt się kończy.
 
+Ten sam kształt porażki wyszedł tego dnia na prawie miejscowym przy rozplataniu dwóch
+łamów: tekst czytany w poprzek łamów **bywa ciągły w numeracji**, więc bramka ciągłości
+przepuszcza go tak samo jak materiał poprawny (precyzja 0,6 na materiale dokładanym,
+opis i liczby w `WADA-ZYWA-PAGINA-OCR.md`). Oba przypadki mówią to samo: **warunek
+ciągłości numerów nie jest sprawdzianem poprawności treści.**
+
 Bieg z 16.09.2026 wczytał na tej fladze 9 410 aktów i 43 547 jednostek; po pomiarze na dużej
 próbce **cofnięto go w całości** (`16_cofniecie_segmentacji.py`, trzy biegi
 `20260916T191134-p{0,1,2}z3`).
