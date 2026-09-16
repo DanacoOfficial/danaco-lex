@@ -74,6 +74,12 @@ def przerob_partie(zadanie: tuple[int, int, str]) -> dict:
                 "FROM prawo_miejscowe_budowa.tekst_aktu t "
                 "JOIN prawo_miejscowe_budowa.akt_miejscowy a ON a.id = t.akt_id "
                 "WHERE t.akt_id >= %s AND t.akt_id < %s "
+                # Akt ponad 40 MB tekstu zabiera przy rozbiorze kilkanascie GB
+                # pamieci na proces — przy osmiu procesach naraz to wiecej, niz
+                # ma serwer. Takie akty (137 sztuk, najwiekszy 288 MB) sa uchwalami
+                # budzetowymi z zalacznikami tabelarycznymi; ida osobnym biegiem
+                # o malej rownoleglosci, nie w potoku.
+                "  AND length(t.tekst) <= 40000000 "
                 # Bieg jest wznawialny: akt raz pociety albo raz odlozony do kolejki
                 # nie wraca do rozbioru, nawet gdy zakres zostanie powtorzony.
                 "  AND NOT EXISTS (SELECT 1 FROM prawo_miejscowe_budowa.jednostka_redakcyjna j "
