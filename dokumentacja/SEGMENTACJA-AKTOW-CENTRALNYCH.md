@@ -2,7 +2,7 @@
 name: SEGMENTACJA-AKTOW-CENTRALNYCH
 description: Rozbiór aktów Dziennika Ustaw i Monitora Polskiego na jednostki redakcyjne — dwa tory, zasięg każdego, zmierzone granice
 product: Danaco LEX
-version: 1.0.0
+version: 1.1.0
 date: 16.09.2026
 mark: opracowanie wykonawcze
 ---
@@ -90,14 +90,37 @@ rzecz, którą da się o nim powiedzieć dobrego.
 
 ### Dwie hipotezy naprawcze sprawdzone i obalone
 
-**`pierwszy-znacznik-nie-jest-1` to nie ucięta preambuła.** Pomiar na 24 499 aktach z tym
-odrzutem: w **18 549 (75,7%) numery znaczników nie są monotoniczne** — `Art. 5` stoi
-w tekście przed `Art. 2`. To rozsypana kolejność czytania skanu dwułamowego: wydobycie leci
-w poprzek łamów. Przykład wprost: w DU/1945/57 tekst przed pierwszym znacznikiem zawiera już
-„Art. 5. Dekret niniejszy wchodzi w życie". Jedna poprawka rozpoznania początku tekstu
-zamyka co najwyżej pozostałe 5 950 aktów (numeracja rosnąca, ale start powyżej 1), a i tam akt
-jest prawdopodobnie urwany, więc przyjęcie go zapisałoby cichy niedomiar. Droga wiedzie przez
-ponowne wydobycie tekstu z rozpoznaniem łamów, nie przez segmentator.
+**`pierwszy-znacznik-nie-jest-1` to nie ucięta preambuła — to cudzy ogon na skanie.**
+Pomiar na 24 499 aktach z tym odrzutem: w 18 549 (75,7%) numery znaczników nie są
+monotoniczne, czyli `Art. 5` stoi w tekście przed `Art. 2`. Pierwsze rozpoznanie wskazywało
+na rozsypaną kolejność czytania skanu dwułamowego. Pomiar drugiego rzędu pokazał przyczynę
+ściślej: **plik niesie całą stronę Dziennika, a nie sam akt**, więc przed własnym `Art. 1`
+stoi koniec pozycji poprzedniej. Ciągi mają kształt `[28, 29, 31, 1, 2, 3]` — cudze numery
+rosnąco, potem restart i własny akt.
+
+W 6 346 aktach po ostatnim powrocie do numeru 1 leci ciąg 1..k bez dziur i bez liter. Dla nich
+zdjęcie głowy jest jednoznaczne i tyle właśnie robi flaga `--przytnij-glowe`: ucina wszystko
+przed ostatnim powrotem do 1, ale **wyłącznie wtedy**, gdy ogon jest ciągły — inaczej nie
+wiadomo, gdzie kończy się cudzy akt, a zgadywać nie wolno.
+
+Przy tej fladze przestaje obowiązywać tani pre-filtr N6 na wadzie numeracji: sygnał, który N6
+zobaczył, to właśnie ten cudzy ogon. Sam pre-filtr blokował 22 776 aktów, w tym prawie
+wszystkie ustawy.
+
+Bieg z 16.09.2026: **9 410 aktów, 43 547 jednostek**, precyzja na zbiorze z prawdą **0,9941**
+przy progu 0,98. Koszt jest widoczny na poziomie paragrafu — `par` schodzi z 0,9381 na 0,9245
+(próbka 106 aktów), `art` trzyma 0,9962.
+
+**Ponowne wydobycie z rozpoznaniem łamów nie jest drogą.** Sprawdzone pomiarem na 24 aktach
+z tej grupy, które mają na dysku skan (2 649 z 18 549; PDF-y nie mają warstwy tekstowej, więc
+`pdftotext -layout` odpada z definicji). Porównano OCR całej strony `--psm 3` z cięciem strony
+na dwa łamy przed OCR-em: cięcie wyprostowało **1 akt na 24**, nie zepsuło żadnego. To za mało,
+żeby uruchamiać ponowne wydobycie 18 tysięcy skanów na procesorze. Co więcej, świeży OCR bywa
+gorszy od tekstu już w bazie: w 12 z 24 aktów nie dał żadnego znacznika `Art.`/`§`.
+
+Pozostałe 5 950 aktów (numeracja rosnąca, ale start powyżej 1) zostaje w kolejce. Akt jest tam
+prawdopodobnie urwany, a przyjęcie go zapisałoby cichy niedomiar — to gorsze niż pozycja otwarta
+w kolejce.
 
 **`brak-znacznika` to nie podmiana `§` na `$`.** Reguła kontekstowa, która na aktach samorządów
 zawodowych odzyskała 13 062 paragrafy, na aktach centralnych nie ma czego odzyskiwać: z 16 528

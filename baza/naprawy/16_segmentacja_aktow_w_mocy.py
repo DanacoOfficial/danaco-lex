@@ -31,7 +31,19 @@ do `wspolne.kolejka_reczna` z jawnym powodem (nigdy „na siłę", nigdy NULL):
 
 Tani pre-filtr: akt, któremu N6 (`akty.jsonl`) nadał wadę numeracji albo powód
 „naglowki-tylko-w-cytatach", idzie do kolejki bez cięcia — bramka ciągłości i
-tak by go odrzuciła.
+tak by go odrzuciła. Wyjątek: przy `--przytnij-glowe` sygnał wady numeracji
+przestaje być pre-filtrem, bo tą wadą jest właśnie cudzy ogon na początku pliku.
+
+FLAGI OPT-IN (domyślnie wszystkie wyłączone, zachowanie bez zmiany):
+  * `--takze-nieobowiazujace` — bierz też akty uchylone; `w_mocy` było
+    kolejnością pracy, nie warunkiem poprawności.
+  * `--typy` — ogranicz bieg do wybranych typów aktu.
+  * `--przytnij-glowe` — zdejmij ogon poprzedniej pozycji Dziennika stojący
+    przed własnym `Art. 1` / `§ 1` (skan niesie całą stronę, nie sam akt).
+  * `--poziomy-nizsze` — dla aktu bez `Art.`/`§` tnij na `ust.`/`pkt`.
+    **Zmierzone i odrzucone** (16.09.2026): precyzja 0,4–0,6 przy progu 0,98,
+    bo znacznik ustępu ma ten sam kształt, co wyliczenie w treści. Opis
+    w `dokumentacja/SEGMENTACJA-AKTOW-CENTRALNYCH.md`. Nie włączać.
 
 Zapis (tryb --wczytaj): nowe wiersze do `akty.jednostka`, `wspolne.indeks`,
 `akty.brzmienie` jednym CTE, partiami po aktach (atomowo, wznawialnie — kandydat
@@ -70,7 +82,6 @@ PRIORYTET = ("Rozporządzenie", "Ustawa", "Dekret")
 # „Art. 1.". Grupa 2 łapie ewentualną literę (2a) do odrzutu.
 RE_PAR = re.compile(r"(?:(?<=\n)|(?<=\A))[ \t]*§[ \t]*(\d{1,4})([a-z]?)\.")
 RE_ART = re.compile(r"(?:(?<=\n)|(?<=\A))[ \t]*Art\.[ \t]*(\d{1,4})([a-z]?)\.")
-# Znacznik z indeksem górnym / daszkiem — pierwszy bieg takich aktów nie tnie.
 # Poziom najwyzszy z ustepow albo punktow — akt, ktoremu wydawca nie nadal ani
 # artykulu, ani paragrafu (krotkie rozporzadzenie zmieniajace, uchwala z sama
 # numeracja ustepow). Znacznik musi stac na poczatku wiersza i miec po sobie
@@ -80,6 +91,7 @@ RE_UST = re.compile(r"(?:(?<=\n)|(?<=\A))[ \t]*(\d{1,4})([a-z]?)\.[ \t]+(?=[^\d\
 RE_PKT = re.compile(r"(?:(?<=\n)|(?<=\A))[ \t]*(\d{1,4})([a-z]?)\)[ \t]+(?=\S)")
 RE_UST_GORNY = re.compile(r"(?:(?<=\n)|(?<=\A))[ \t]*\d{1,4}[⁰¹²³⁴⁵⁶⁷⁸⁹^]\.")
 RE_PKT_GORNY = re.compile(r"(?:(?<=\n)|(?<=\A))[ \t]*\d{1,4}[⁰¹²³⁴⁵⁶⁷⁸⁹^]\)")
+# Znacznik z indeksem górnym / daszkiem — pierwszy bieg takich aktów nie tnie.
 RE_PAR_GORNY = re.compile(r"(?:(?<=\n)|(?<=\A))[ \t]*§[ \t]*\d{1,4}[⁰¹²³⁴⁵⁶⁷⁸⁹^]")
 RE_ART_GORNY = re.compile(r"(?:(?<=\n)|(?<=\A))[ \t]*Art\.[ \t]*\d{1,4}[⁰¹²³⁴⁵⁶⁷⁸⁹^]")
 # Początek kolejnego aktu w treści jednostki — przeciek skanu strona-po-stronie
@@ -192,6 +204,32 @@ def poziom_aktu(typ: str, tekst: str) -> str:
     return wlasciwy
 
 
+def przytnij_glowe(kand: list[tuple], tekst: str) -> tuple[list[tuple], str]:
+    """Zdejmuje ogon pozycji poprzedniej, stojacy na tej samej stronie skanu.
+
+    Plik niesie cala strone Dziennika, wiec przed wlasnym aktem stoi koniec
+    poprzedniego ("Art. 28, 29, 31", a potem wlasne "Art. 1, 2, 3"). Ciecie
+    zapada TYLKO wtedy, gdy po ostatnim powrocie do numeru 1 leci ciag 1..k bez
+    dziur i bez liter — inaczej nie wiadomo, gdzie konczy sie cudzy akt, a
+    zgadywac nie wolno. Gdy warunek nie zachodzi, zwracamy wejscie bez zmiany
+    i akt odpada na zwyklej bramce.
+    """
+    starty = [i for i, (n, lit, _) in enumerate(kand) if n == 1 and not lit]
+    if not starty:
+        return kand, tekst
+    i = starty[-1]
+    ogon = kand[i:]
+    if len(ogon) < 2:
+        return kand, tekst
+    if any(lit for _, lit, _ in ogon):
+        return kand, tekst
+    if [n for n, _, _ in ogon] != list(range(1, len(ogon) + 1)):
+        return kand, tekst
+    przesuniecie = ogon[0][2]
+    return ([(n, lit, poz - przesuniecie) for n, lit, poz in ogon],
+            tekst[przesuniecie:])
+
+
 def potnij(poziom: str, tekst: str, wlasna_pozycja: int | None = None) -> list[tuple[int, str]]:
     """[(numer, fragment ze znacznikiem)] albo Odrzut(powod). Cięcie całego aktu."""
     # Wysuw strony (`\x0c`) na granicy stron zamiast znaku nowej linii — tak
@@ -213,6 +251,8 @@ def potnij(poziom: str, tekst: str, wlasna_pozycja: int | None = None) -> list[t
     kand = [(int(m.group(1)), m.group(2), m.start()) for m in re_znak.finditer(tekst)]
     if not kand:
         raise Odrzut("brak-znacznika")
+    if PRZYTNIJ_GLOWE and (kand[0][0] != 1 or kand[0][1]):
+        kand, tekst = przytnij_glowe(kand, tekst)
     # Pierwszy znacznik musi być numerem 1 bez litery; tekst przed nim to
     # preambuła i nie jest jednostką.
     if kand[0][0] != 1 or kand[0][1]:
@@ -286,6 +326,11 @@ TAKZE_NIEOBOWIAZUJACE = False
 # pomylki z wyliczeniem w tresci jest tu inne niz przy art./§ i mierzy sie je
 # osobno (dowod bramki rozbija precyzje na poziomy).
 POZIOMY_NIZSZE = False
+# Przyciecie glowy: tekst przed ostatnim powrotem do numeru 1. Skan strony
+# Dziennika niesie ogon pozycji poprzedniej, wiec plik zaczyna sie od cudzych
+# "Art. 28, 29, 31", a dopiero potem leci wlasne "Art. 1, 2, 3". Opt-in: zdjecie
+# glowy jest bezpieczne tylko wtedy, gdy po powrocie do 1 idzie ciag 1..k.
+PRZYTNIJ_GLOWE = False
 TYPY: tuple[str, ...] = ("Rozporządzenie", "Ustawa", "Dekret", "Zarządzenie", "Uchwała")
 PRZYROSTEK = ""
 
@@ -336,7 +381,11 @@ def wybrany_poziom(row: dict) -> str:
 def zbadaj(row: dict, n6: dict) -> tuple[list[tuple[int, str]] | None, str | None]:
     """Zwraca (fragmenty, None) gdy akt przechodzi bramkę, inaczej (None, powod)."""
     powod_n6 = n6.get(row["eli"])
-    if powod_n6:
+    # Tani pre-filtr N6 opieral sie na zdaniu "bramka ciaglosci i tak by ten akt
+    # odrzucila". Przy zdejmowaniu glowy zdanie przestaje byc prawdziwe: wada
+    # numeracji, ktora N6 zobaczyl, to wlasnie cudzy ogon na poczatku pliku.
+    # Sygnal o naglowkach w cytatach zostaje — mowi o czym innym.
+    if powod_n6 and not (PRZYTNIJ_GLOWE and powod_n6 == "n6-numeracja-nieciagla"):
         return None, powod_n6
     poziom = (poziom_aktu(row["typ"], row["tekst"] or "")
               if POZIOMY_NIZSZE else POZIOM[row["typ"]])
@@ -502,6 +551,7 @@ def na_sucho(pol, probka: int, dowod: bool) -> int:
         "pelny_zakres": PELNY_ZAKRES,
         "takze_nieobowiazujace": TAKZE_NIEOBOWIAZUJACE,
         "poziomy_nizsze": POZIOMY_NIZSZE,
+        "przytnij_glowe": PRZYTNIJ_GLOWE,
         "typy": list(TYPY),
         "probka_kandydatow": probka or "wszystkie",
         "kandydatow_zbadanych": licz["kandydatow"],
@@ -614,6 +664,7 @@ def wczytaj(pol, partia: int, maks_aktow: int = 0) -> int:
                                "pelny_zakres": PELNY_ZAKRES,
                                "takze_nieobowiazujace": TAKZE_NIEOBOWIAZUJACE,
                                "poziomy_nizsze": POZIOMY_NIZSZE,
+                               "przytnij_glowe": PRZYTNIJ_GLOWE,
                                "rejestr_cofniecia":
                                f"naprawy.podjednostki_wstawione WHERE bieg='{bieg}'"},
                               ensure_ascii=False)))
@@ -709,6 +760,8 @@ def main() -> int:
                     help="ogranicz bieg do N aktów (bieg próbny pod cofnięcie)")
     ap.add_argument("--pelny-zakres", action="store_true",
                     help="zdejmij wyłączenia OCR i 'MP/' sprzed 2000")
+    ap.add_argument("--przytnij-glowe", action="store_true",
+                    help="zdejmij ogon poprzedniej pozycji sprzed własnego Art./§ 1")
     ap.add_argument("--poziomy-nizsze", action="store_true",
                     help="dla aktów bez art./§ tnij na ust./pkt (poziom z treści)")
     ap.add_argument("--takze-nieobowiazujace", action="store_true",
@@ -716,10 +769,11 @@ def main() -> int:
     ap.add_argument("--typy", default="",
                     help="ogranicz do typów po przecinku, np. 'Ustawa'")
     a = ap.parse_args()
-    global RESZTA, MODUL, PELNY_ZAKRES, PRZYROSTEK, TAKZE_NIEOBOWIAZUJACE, TYPY, POZIOMY_NIZSZE
+    global RESZTA, MODUL, PELNY_ZAKRES, PRZYROSTEK, TAKZE_NIEOBOWIAZUJACE, TYPY, POZIOMY_NIZSZE, PRZYTNIJ_GLOWE
     RESZTA, MODUL, PELNY_ZAKRES = a.reszta, a.modul, a.pelny_zakres
     TAKZE_NIEOBOWIAZUJACE = a.takze_nieobowiazujace
     POZIOMY_NIZSZE = a.poziomy_nizsze
+    PRZYTNIJ_GLOWE = a.przytnij_glowe
     if a.typy:
         wybrane = tuple(t.strip() for t in a.typy.split(",") if t.strip())
         nieznane = [t for t in wybrane if t not in POZIOM]
