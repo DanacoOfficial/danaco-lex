@@ -4,7 +4,9 @@
 
 Materiał jest na dysku — brakuje wyłącznie wczytania. Postać urzędową rozstrzyga
 wykaz pochodzenia (zrodla/00-tekst-jednolity/POCHODZENIE.tsv) po katalogu źródłowym:
-eli-T → tekst jednolity, eli-U → tekst ujednolicony, reszta → tekst ogłoszony.
+eli-T → tekst jednolity, reszta → tekst ogłoszony. Materiał eli-U to tekst
+ujednolicony rejestru ELI — nikt go nie ogłosił, więc do `akty.akt_tekst` nie
+wchodzi (dokumentacja/POSTACIE-TEKSTU.md) i bieg go pomija.
 Gdy pliku nie ma w wykazie, przyjmowana jest postać domyślna pozycji dziennika,
 czyli tekst ogłoszony.
 
@@ -20,7 +22,9 @@ POCHODZENIE = f"{SKLAD}/POCHODZENIE.tsv"
 BIEG = "teksty-ze-skladu-2026-09-16"
 PARTIA = 300
 
-POSTAC_KATALOG = {"eli-T": "tekst jednolity", "eli-U": "tekst ujednolicony"}
+POSTAC_KATALOG = {"eli-T": "tekst jednolity"}
+# Materiał tych katalogów nie jest tekstem ogłoszonym pod pozycją dziennika.
+KATALOGI_POZA_SKLADEM = ("eli-U",)
 NARZEDZIE = {"kopia": "kopia gotowego tekstu z API ELI",
              "pandoc": "pandoc z postaci HTML API ELI",
              "pdftotext": "pdftotext z postaci PDF API ELI",
@@ -44,6 +48,9 @@ def wykaz_pochodzenia():
             if len(czesci) < 3 or not czesci[0].startswith(("DzU_", "MP_")):
                 continue
             nazwa, zrodlo, narzedzie = czesci[0], czesci[1], czesci[2]
+            if any(f"/{k}/" in zrodlo for k in KATALOGI_POZA_SKLADEM):
+                mapa[nazwa] = (None, None)
+                continue
             postac = "tekst ogloszony"
             sposob = NARZEDZIE.get(narzedzie, narzedzie or None)
             for znacznik, nazwa_postaci in POSTAC_KATALOG.items():
@@ -97,6 +104,7 @@ def main():
 
     wczytane = 0
     puste = 0
+    poza_skladem = 0
     for i in range(0, len(z_plikiem), PARTIA):
         wiersze = []
         for aid, eli, p in z_plikiem[i:i + PARTIA]:
@@ -109,6 +117,9 @@ def main():
                 puste += 1
                 continue
             postac, sposob = poch.get(os.path.basename(p), ("tekst ogloszony", None))
+            if postac is None:
+                poza_skladem += 1
+                continue
             wiersze.append((aid, postac, tresc, os.path.relpath(p, KOREN), False,
                             "tekst wydania ogloszonego — stan biezacy rozstrzyga lancuch nowelizacji",
                             sposob))

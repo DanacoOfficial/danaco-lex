@@ -24,13 +24,116 @@ Skrypt: `pozyskiwanie/korporacje/nra_pobierz.py`. Powtórne uruchomienie dobiera
 tylko to, czego nie ma — plików istniejących nie rusza. PDF-y wydawcy nie są
 przechowywane: mają natywną warstwę tekstową, więc obraz niczego nie dokłada.
 
-## Rozpoznanie pozostałych samorządów (2026-09-16, sprawdzone żądaniem)
+## Zakres gałęzi: wszystkie zawody zaufania publicznego
 
-* **radcowie prawni (KIRP)** — zbiór aktów samorządu stoi za logowaniem
-  (`bip.kirp.pl/kir/akty-prawne` przekierowuje na `bsrp.kirp.pl/login`).
-  Publicznie dostępne są pojedyncze dokumenty, nie zbiór.
+Rozstrzygnięcie Operatora z 16 września 2026: gałąź obejmuje **wszystkie zawody
+zaufania publicznego**, a nie trzy pierwsze samorządy, od których zaczęto.
+
+Zawód zaufania publicznego to ten, którego samorząd utworzono ustawą
+(art. 17 ust. 1 Konstytucji). Lista nie pochodzi z pamięci, tylko z ustaw
+ustrojowych stojących w `akty.akt` — zapytaniem po tytułach ustaw w mocy.
+
+| Kod | Samorząd | Ustawa ustrojowa |
+|---|---|---|
+| `nra` | adwokaci — Naczelna Rada Adwokacka | DU/1982/124 Prawo o adwokaturze |
+| `kirp` | radcowie prawni — Krajowa Izba Radców Prawnych | DU/1982/145 o radcach prawnych |
+| `krn` | notariusze — Krajowa Rada Notarialna | DU/1991/91 Prawo o notariacie |
+| `krk` | komornicy sądowi — Krajowa Rada Komornicza | DU/2018/771 o komornikach sądowych |
+| `kidp` | doradcy podatkowi — Krajowa Izba Doradców Podatkowych | DU/1996/475 o doradztwie podatkowym |
+| `pibr` | biegli rewidenci — Polska Izba Biegłych Rewidentów | DU/2017/1089 o biegłych rewidentach |
+| `iarp` | architekci — Izba Architektów RP | DU/2001/42 o samorządach zawodowych architektów oraz inżynierów budownictwa |
+| `piib` | inżynierowie budownictwa — Polska Izba Inżynierów Budownictwa | DU/2001/42 (ta sama ustawa) |
+| `nil` | lekarze i dentyści — Naczelna Izba Lekarska | DU/2009/1708 o izbach lekarskich |
+| `kilw` | lekarze weterynarii — Krajowa Izba Lekarsko-Weterynaryjna | DU/1991/27 o zawodzie lekarza weterynarii |
+| `nia` | farmaceuci — Naczelna Izba Aptekarska | DU/1991/179 o izbach aptekarskich |
+| `kidl` | diagności laboratoryjni — Krajowa Izba Diagnostów Laboratoryjnych | DU/2022/2280 o medycynie laboratoryjnej |
+| `pirp` | rzecznicy patentowi — Polska Izba Rzeczników Patentowych | DU/2001/509 o rzecznikach patentowych |
+| `nipip` | pielęgniarki i położne — Naczelna Izba Pielęgniarek i Położnych | DU/2011/1038 o samorządzie pielęgniarek i położnych |
+| `kif` | fizjoterapeuci — Krajowa Izba Fizjoterapeutów | DU/2015/1994 o zawodzie fizjoterapeuty |
+| `kirm` | ratownicy medyczni — Krajowa Izba Ratowników Medycznych | DU/2022/2705 o zawodzie ratownika medycznego |
+
+Ograniczenie `samorzady_budowa.akt.akt_samorzad_chk` dopuszcza dokładnie te
+szesnaście kodów (`baza/naprawy/18_samorzady_wszystkie_zawody.sql`).
+
+### Dwie pozycje, których na liście nie ma — i to jest rozstrzygnięcie
+
+**Urbaniści — samorządu nie ma.** Ustawa deregulacyjna DU/2014/768 wykreśliła
+urbanistów z ustawy z 15 grudnia 2000 r., izby zniesiono 10 sierpnia 2014 r.,
+a tytuł ustawy brzmi dziś „o samorządach zawodowych architektów **oraz**
+inżynierów budownictwa". To nie jest luka w zbiorze.
+
+**Psycholodzy — samorząd dopiero powstaje.** Ustawa DU/2026/187 z 23 stycznia
+2026 r. samorząd tworzy, ale Komitet Organizacyjny Izb Psychologów powołano
+8 maja 2026 r., I Krajowego Zjazdu jeszcze nie było i organów nie ma. Nie ma
+czego zbierać. Kod dopisać wtedy, gdy samorząd zacznie ogłaszać akty.
+
+## Rozpoznanie wydawców (2026-09-16, sprawdzone żądaniem, nie z pamięci)
+
+Dla każdego samorządu zmierzono to samo: czy publikuje akty własne, gdzie,
+ile ich jest i czy da się je wziąć maszynowo. Samorząd, który nic nie
+publikuje, nie jest luką — stoi niżej z powodem.
+
+| Samorząd | Zbiór wydawcy | Plików | Postać | Stan |
+|---|---|---:|---|---|
+| `kirm` | `kirm.org.pl/dokumenty/…` | 398 | PDF z warstwą tekstową | **pobrane** |
+| `pibr` | `pibr.org.pl/pl/uchwaly-krbr` i 4 dalsze działy | 1 233 | PDF z warstwą tekstową | **pobrane** |
+| `iarp` | `izbaarchitektow.pl/kategoria/x,17*/` | 1 449 | PDF, część skany | **pobrane** |
+| `kif` | `kif.info.pl/dokumenty-kategorie/…` | 525 | PDF z warstwą tekstową | **pobrane** |
+| `kilw` | `vetpol.org.pl/uchwaly-krlw/` i 3 dalsze | 673 | PDF, prawie same skany | **pobrane** |
+| `nra` | `adwokatura.pl/regulaminy/` | 48 | PDF z warstwą tekstową | w składzie |
+| `nil` | `nil.org.pl/dokumenty` | 8 301 | skany | w składzie (OCR) |
+| `nia` | `bip.nia.org.pl` | 177 | skany | w składzie (OCR) |
+| `nipip` | `nipip.pl/prawo/samorzadowe/…` | ~541 | **HTML z pełną treścią** | do wzięcia |
+| `kidl` | `kidl.org.pl/legislation-act/index` | ~2 060 wierszy | tabela HTML + PDF | do wzięcia |
+| `kidp` | `kidp.pl` + `kidp.pl/sitemap.xml` | ~8 PDF, ~570 HTML | mieszana | do wzięcia |
+| `pirp` | `rzecznikpatentowy.org.pl/bip/smodbip/` | kilkanaście | PDF z warstwą tekstową | do wzięcia |
+| `krk` | `komornik.pl/?page_id=15203` i `?page_id=187` | **1** | PDF | patrz niżej |
+| `krn` | `bip.krn.org.pl/akty-prawne` | **0** | — | nie publikuje |
+| `kirp` | `kirp.pl` (podstrony), `bip.kirp.pl` | ~15–20 | PDF z warstwą tekstową | patrz niżej |
+| `piib` | `piib.org.pl/akty-prawne` → Portal PIIB | **0 publicznie** | — | za logowaniem |
+
+### Samorządy, które nic nie publikują — z powodem
+
 * **notariusze (KRN)** — `bip.krn.org.pl/akty-prawne` odpowiada HTTP 200, ale
-  strona jest pusta: zero odnośników do dokumentów.
+  dział zawiera wyłącznie napis „Strona w przygotowaniu": zero odnośników do
+  dokumentów. Serwis główny `krn.org.pl` nie ma w ogóle działu aktów. Do tego
+  `krn.org.pl` ma niekompletny łańcuch certyfikatu TLS — to błąd konfiguracji
+  serwera, nie ochrona botowa. **Nie jest to luka: nie ma czego pobierać.**
+* **komornicy (KRK)** — `komornik.pl` publikuje pięć plików, z czego cztery to
+  przedruki ustaw z ISAP (te stoją u nas w `DzU`, nie w tej gałęzi). Jedynym
+  aktem własnym jest Kodeks Etyki Zawodowej z 2020 r. Uchwał Krajowej Rady
+  Komorniczej samorząd nie ogłasza.
+* **inżynierowie budownictwa (PIIB)** — strona BIP „Akty prawne, normy" zawiera
+  wyłącznie komunikat, że akty są w Portalu PIIB, a portal wymaga konta
+  członkowskiego. Publicznie dostępny jest sam statut. **Zbiór zamknięty.**
+* **radcowie prawni (KIRP)** — jednego zbioru uchwał Krajowej Rady Radców
+  Prawnych na stronie publicznej nie ma; dokumenty (kodeks etyki, regulamin
+  wykonywania zawodu, regulamin aplikacji) leżą rozrzucone po podstronach.
+  `bip.kirp.pl` nie odpowiada ani na port 80, ani na 443 — host martwy.
+
+### Wydawcy, u których treść stoi w HTML, nie w PDF
+
+`nipip`, `kidl` i `kidp` publikują akty jako strony, nie pliki. Pobieraczka
+`samorzady_pobierz.py` bierze dziś odnośniki do plików i tej drogi nie obejmuje.
+Drogi są zmierzone i czekają na osobny bieg:
+
+* **NIPiP** — `nipip.pl/wp-json/wp/v2/posts` odpowiada, nagłówki `X-WP-Total`
+  i `X-WP-TotalPages` działają, 541 wpisów pasuje do „uchwała". Treść uchwały
+  stoi w polu wpisu, z poprawnymi polskimi znakami. **Najwygodniejsze źródło
+  ze wszystkich szesnastu i jedyne z natywnym tekstem zamiast skanów.**
+* **KIDL** — `kidl.org.pl/legislation-act/index`, tabela serwerowa Yii bez JS,
+  paginacja `?page=N`, 103 strony po 20 wierszy; załączniki pod
+  `/file/file/download?id=NN`. Uwaga: część wierszy to odesłania do ISAP, nie
+  akty własne — trzeba je odsiać tak samo jak u komorników.
+* **KIDP** — `kidp.pl/sitemap.xml` ma 1 081 adresów z datami `lastmod`; uchwały
+  zjazdów i KRDP mają czytelne ścieżki.
+
+### Czego nie trzeba było obchodzić
+
+Żaden z jedenastu nowo sprawdzonych serwisów nie stawia ochrony botowej: ani
+jednego 403, żadnej Incapsuli, Akamaia ani Cloudflare. Zwykły `curl -4` z
+nagłówkiem przeglądarki wystarczył wszędzie; Chrome nie był potrzebny ani razu.
+
 * **lekarze (NIL)** — `nil.org.pl/dokumenty`, rzędu 8,5 tys. dokumentów z lat
   1989–2026, z numerem i datą. Warstwa tekstowa w PDF-ach wydawcy to skan z
   OCR-em gubiącym polskie znaki, więc treść powstaje z własnego OCR.

@@ -1,8 +1,11 @@
 -- ---------------------------------------------------------------------------
 -- danaco-lex · 51 · akty samorządów zawodowych
 --
--- Uchwały, stanowiska, apele, obwieszczenia i zarządzenia organów samorządu
--- adwokackiego (NRA), lekarskiego (NIL) i aptekarskiego (NIA). Do `akty.akt` nie
+-- Uchwały, stanowiska, apele, obwieszczenia i zarządzenia organów samorządów
+-- zawodów zaufania publicznego — tych, których samorząd utworzono ustawą
+-- (art. 17 ust. 1 Konstytucji). Wykaz kodów wraz z ustawą ustrojową każdego
+-- samorządu stoi w `baza/naprawy/18_samorzady_wszystkie_zawody.sql`.
+-- Do `akty.akt` nie
 -- są dokładane: inny publikator — a ściślej jego brak, bo te samorządy nie wydają
 -- dziennika urzędowego — inny organ i inny zasięg związania. Akty te wiążą
 -- członków samorządu i mają delegację ustawową, więc do zasobu należą.
@@ -29,7 +32,7 @@ SET lock_timeout = '5s';
 CREATE SCHEMA IF NOT EXISTS samorzady_budowa AUTHORIZATION lex_budowa;
 
 COMMENT ON SCHEMA samorzady_budowa IS
-  'Akty samorządów zawodowych: adwokackiego, lekarskiego i aptekarskiego. Oznaczenie wydawcy jako klucz, treść z warstwy tekstowej albo z OCR. Schemat budowy; publikacja przez przemianowanie na samorzady.';
+  'Akty samorządów zawodów zaufania publicznego. Oznaczenie wydawcy jako klucz, treść z warstwy tekstowej albo z OCR. Schemat budowy; publikacja przez przemianowanie na samorzady.';
 
 -- @blok: akt
 -- `nr` to numer DanacoLex z tej samej sekwencji, co akty i orzeczenia.
@@ -37,7 +40,7 @@ CREATE TABLE IF NOT EXISTS samorzady_budowa.akt (
   id             bigint      GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   nr             bigint      NOT NULL,
   oznaczenie     text        NOT NULL,       -- nazwa pliku składu, bez rozszerzenia
-  samorzad       text        NOT NULL,       -- nra | nil | nia
+  samorzad       text        NOT NULL,       -- skrót izby krajowej; wykaz w ograniczeniu akt_samorzad_chk
   organ          text        NOT NULL,       -- kza, nra, pnrl, nrl, kzl, prezes…
   kadencja       text,                       -- rzymska, jeżeli wydawca ją podaje
   rodzaj         text,                       -- uchwala | stanowisko | apel | …
@@ -48,7 +51,10 @@ CREATE TABLE IF NOT EXISTS samorzady_budowa.akt (
   plik_skladu    text        NOT NULL,
   bieg           text        NOT NULL,
   CONSTRAINT akt_oznaczenie_bieg UNIQUE (oznaczenie, bieg),
-  CONSTRAINT akt_samorzad_chk CHECK (samorzad IN ('nra', 'nil', 'nia'))
+  CONSTRAINT akt_samorzad_chk
+    CHECK (samorzad IN ('nra', 'kirp', 'krn', 'krk', 'kidp', 'pibr',
+                        'iarp', 'piib', 'nil', 'kilw', 'nia', 'kidl',
+                        'pirp', 'nipip', 'kif', 'kirm'))
 );
 
 CREATE INDEX IF NOT EXISTS samorzad_akt_nr_idx ON samorzady_budowa.akt (nr);

@@ -82,7 +82,10 @@ def main() -> int:
     L.append("|---|---:|")
     opis = {"tekst ogloszony": "brzmienie pierwotne z dziennika urzędowego",
             "tekst jednolity": "urzędowy tekst jednolity",
-            "tekst ujednolicony": "nieurzędowy tekst z naniesionymi zmianami"}
+            "tekst ujednolicony (rejestr ELI)":
+                "brzmienie nieurzędowe złożone przez rejestr ELI",
+            "tekst ujednolicony (sklad Danaco LEX)":
+                "brzmienie nieurzędowe złożone z brzmień w bazie"}
     for r in pyt("select postac, count(*) from akty.akt_tekst group by 1 order by 2 desc"):
         L.append(f"| {r[0]} — {opis.get(r[0], '')} | {int(r[1]):,}".replace(",", " ") + " |")
     L.append("")

@@ -1,0 +1,179 @@
+# Skład źródłem prawdy — naprawa aktów centralnych
+
+Stan na **16.09.2026**. Bieg `sklad-zrodlem-prawdy-2026-09-16`.
+Zakres: `zrodla/00-tekst-jednolity/{DzU,MP}` i `akty.akt_tekst`.
+
+Dokument domyka rozstrzygnięcie z `ROZJAZD-SKLAD-BAZA-20260916.md`. Tamten
+pomiar nazwał, która strona ma rację w każdym rozjeździe; Operator odwrócił
+kierunek naprawy: **skład jest źródłem prawdy, baza ma być z niego odtwarzalna**.
+Gdy plik składu i wiersz bazy niosą różny tekst, naprawiamy plik składu,
+a bazę odtwarzamy z niego.
+
+Zasób rusza się pod pomiarem: w czasie tego biegu skład urósł z 1 954 176 do
+1 954 746 plików (dokładały inne biegi). Każda liczba niżej ma godzinę.
+
+## 1. Naprawa składu tam, gdzie skład był urwany
+
+Materiał: 3 645 aktów z werdyktem „skład krótszy" w
+`kontrola/rozjazd-sklad-baza-20260916.tsv`.
+Skrypt: `baza/naprawy/36_sklad_z_wydawcy.py`.
+
+Kolejność źródeł: postać HTML rejestru ELI, bufor PDF wydawcy, wcześniejsze
+wydobycie (`eli-O-tekst`, `eli-O-ocr`), a dopiero na końcu treść z bazy.
+Kandydat z wydawcy wchodzi, gdy niesie więcej treści niż obecny plik składu —
+bez oglądania się na to, ile ma baza.
+
+| rozstrzygnięcie | aktów |
+|---|---:|
+| plik wzięty od wydawcy | **2 040** |
+| — `eli-sejm-html` | 1 973 |
+| — `eli-sejm-pdf` (bufor) | 67 |
+| plik odtworzony z `akty.akt_tekst` | **1 234** |
+| pominięte — nazwane | 369 |
+| **plików naprawionych** | **3 274** |
+
+Odtworzenia z bazy noszą w `POCHODZENIE-v2.tsv` pewność `odtworzone-z-bazy` —
+to wyjątek od zasady i ma być widoczny.
+
+### Czego z bazy odtworzyć nie wolno — 369 pozycji
+
+| powód | aktów |
+|---|---:|
+| `baza-niesie-tekst-jednolity` | 227 |
+| `tresc-bazy-nie-jest-trescia-tej-pozycji` (strona dziennika, tekst cudzy) | 125 |
+| `baza-niesie-tekst-ujednolicony` | 15 |
+| brak źródła obszerniejszego od składu | 2 |
+
+Wykaz: `kontrola/sklad-z-wydawcy-pominiete-20260916.tsv`.
+
+**Ustalenie, którego wcześniejszy pomiar nie miał.** Dla 3 066 z 3 645 aktów
+`akt_tekst.postac` to `tekst jednolity` albo `tekst ujednolicony`, a sam akt jest
+zwykłą ustawą albo rozporządzeniem, nie obwieszczeniem o ogłoszeniu tekstu
+jednolitego. Wiersz bazy niesie tam **późniejsze wydanie scalone**, podpięte pod
+pozycję wydania pierwotnego. Wniosek „pełny tekst stoi w bazie" jest prawdziwy
+co do objętości, ale nieprawdziwy co do wydania: przepisanie takiego wiersza do
+pliku nazwanego oznaczeniem pozycji złamałoby regułę „metryka oznacza konkretne
+wydanie". Przykład: **DU/2004/2135** — baza 715 666 znaków niebiałych w postaci
+ujednoliconej Kancelarii Sejmu na 2026-08-03, HTML rejestru 483 157 znaków
+tekstu ogłoszonego. Do pliku wszedł HTML.
+
+Dla 1 181 z tych aktów etykieta postaci jest po prostu błędna — niosą znacznik
+`tekst-z-eli-T-nie-tekst-jednolity` (w `eli-T` leżały orzeczenia TK, nie teksty
+jednolite). Tam odtworzenie z bazy jest na miejscu i zostało wykonane.
+
+### Nagłówek tytułowy
+
+Parser HTML-a rejestru składa tekst z samych jednostek redakcyjnych, więc plik
+wzięty od wydawcy zaczyna się od pierwszego przepisu i nie niesie tytułu aktu.
+Bez tytułu wyszukiwanie pełnotekstowe nie trafia aktu po nazwie. Krok
+`baza/naprawy/39_naglowek_tytulu_w_skladzie.py` dokłada tytuł wydawcy
+z `akty.akt.tytul` jako pierwszy wiersz tam, gdzie w treści go nie ma.
+
+## 2. Załączniki dołożone do plików składu
+
+Materiał: 2 124 akty z `kontrola/sklad-ubytek-objetosci-20260916.tsv`
+(plik ma 2 154 wiersze — 30 pozycji sparowano z dwoma buforami naraz) — plik
+składu mniejszy od materiału wydawcy, bo HTML rejestru urywa się na zapowiedzi
+załącznika. Pliki kończyły się dosłownie słowami „patrz oryginał / Pokaż całość".
+Skrypt: `baza/naprawy/37_zalaczniki_do_skladu.py`.
+
+Załącznik do rozporządzenia bywa całą jego treścią normatywną — tabelą stawek,
+wykazem, wzorem formularza — i w Dzienniku jest częścią tej samej pozycji.
+Dlatego wchodzi do tego samego pliku, pod tę samą nazwę, doklejony za korpusem
+i oddzielony znakiem wysuwu strony (`\f`), tak jak ładowarka składa części.
+
+| rozstrzygnięcie | aktów |
+|---|---:|
+| ogon załącznikowy wycięty z bufora i doklejony | 1 582 |
+| bufor w całości był osobnym dokumentem załącznikowym | 234 |
+| **domknięte** | **1 816** (85,5 %) |
+| bufor bez granicy załącznika — inna wada | 302 |
+| ogon za krótki, żeby był załącznikiem | 6 |
+
+Dołożono **58 293 175 znaków niebiałych**.
+
+Granicy szukamy od końca **korpusu**, nie od końca pliku: zapowiedź załącznika
+w postaci HTML potrafi być dłuższa od samej treści rozporządzenia, a próg
+liczony od całego pliku przeskakiwał wtedy początek załącznika. Drugi przebieg
+z poprawionym progiem domknął dalsze 88 pozycji. Bieg jest powtarzalny —
+pozycje domknięte wcześniej rozpoznaje po wykazie i nie dokleja im niczego
+drugi raz.
+
+Wykaz z rozstrzygnięciem dla każdej pozycji:
+`kontrola/zalaczniki-domkniecie-20260916.tsv`.
+
+**Co zostaje i dlaczego.** 302 bufory niesie korpus aktu, a granicy załącznika
+w nich nie ma. Ubytek objętości ma tam inną przyczynę niż brak załącznika —
+najpewniej różnicę wydobycia (układ kolumn, powtórzone nagłówki stron
+w `pdftotext -layout`). To osobna wada i wymaga własnego pomiaru, nie zgadywania.
+
+**Ostrzeżenie zostaje w mocy:** `zrodla/01-akty-prawne/eli-sejm-pdf` (696 MB)
+jest jedynym nośnikiem treści tych załączników dla aktów jeszcze niedomkniętych.
+Nie wolno go skasować.
+
+## 3. Odtworzenie bazy ze składu
+
+Skrypt: `baza/naprawy/38_baza_ze_skladu.py`. Przepisuje treść pliku kanonicznego
+do `akty.akt_tekst` wszędzie tam, gdzie odcisk md5 obu stron się rozchodzi.
+Jednym mechanizmem załatwione są trzy rzeczy naraz, bo wszystkie trzy to ten sam
+ruch — baza bierze to, co stoi w składzie:
+
+- wiersze wadliwe: baza urwana wobec składu (1 933 akty z pomiaru z 16.09),
+- różnica wyłącznie w białych znakach,
+- dwa przebiegi wydobycia tego samego dokumentu (rozbieżność poniżej 3 %).
+
+Poza zakresem, z podaniem powodu:
+
+- **369 aktów** z wykazu pominięć kroku 1 — tam plik składu został wadliwy,
+  a wiersz bazy niesie treść pełniejszą albo inne wydanie; przepisanie skróciłoby
+  bazę do zapowiedzi ELI;
+- **25 885 aktów** ze znacznikiem `tekst-strony-dziennika-nie-aktu` — materiał
+  biegu rozcinania stron dziennika na pozycje. Dwa biegi nie tną tego samego.
+
+## 4. Co zapisano, jak cofnąć
+
+Bieg `sklad-zrodlem-prawdy-2026-09-16`, cztery skrypty:
+
+| skrypt | co robi |
+|---|---|
+| `baza/naprawy/36_sklad_z_wydawcy.py` | naprawa plików składu urwanych wobec bazy |
+| `baza/naprawy/37_zalaczniki_do_skladu.py` | dołożenie załączników z bufora PDF wydawcy |
+| `baza/naprawy/38_baza_ze_skladu.py` | odtworzenie `akty.akt_tekst` ze składu |
+| `baza/naprawy/39_naglowek_tytulu_w_skladzie.py` | przywrócenie nagłówka tytułowego |
+
+Pomiar, którym się to sprawdza: `kontrola/rozjazd_sklad_baza.py` — liczy na
+całości `akty.akt_tekst`, w trzech klasach (zgodność bajtowa, same białe znaki,
+rozjazd treści).
+
+Drogi odwrotu:
+
+- **pliki składu** — poprzednie brzmienie w `baza/robocze/sklad-zrodlem-prawdy-2026-09-16/`,
+  z zachowaniem układu ścieżek; odtworzenie to skopiowanie drzewa z powrotem;
+- **wiersze bazy** — poprzednia treść w
+  `baza/robocze/sklad-zrodlem-prawdy-2026-09-16/baza-przed.jsonl.zst`
+  (po wierszu na akt: `akt_id`, `eli`, `tekst`), a odciski i długości sprzed
+  zapisu w rejestrze `naprawy.akt_tekst_przed_20260916`;
+- **pochodzenie** — wiersze dopisane do `POCHODZENIE-v2.tsv` noszą w kolumnie
+  `uwaga` nazwę biegu; cofnięcie to usunięcie wierszy z tą nazwą.
+
+Nazw plików bieg nie ruszał: naprawa zmienia treść, nigdy oznaczenie
+publikacyjne wydawcy. W `zrodla/` nic nie skasowano.
+
+## 5. Co zostaje i dlaczego
+
+| pozycja | wielkość | dlaczego zostaje |
+|---|---:|---|
+| pliki składu, których wydawca nie domyka, a baza niesie inne wydanie | 242 | przepisanie wiersza scalonego pod pozycję wydania pierwotnego złamałoby regułę metryki; potrzebny dociąg tekstu ogłoszonego od wydawcy |
+| pozycje z treścią cudzą albo strony dziennika | 125 | materiał biegu rozcinania stron dziennika na pozycje |
+| ubytek objętości bez granicy załącznika w buforze | 302 | inna wada niż brak załącznika — wymaga własnego pomiaru, nie zgadywania |
+| akty bez pliku kanonicznego w składzie | 7 | oznaczenie pozycji w ELI jest sklejeniem numeru dziennika z numerem pozycji (`MP/1946/0470090`); nazwy pliku nie da się z tego złożyć, dopóki notacja nie zostanie rozstrzygnięta |
+| akty ze znacznikiem `tekst-strony-dziennika-nie-aktu` | 25 885 | działka biegu równoległego |
+
+**Sprostowanie do poprzedniego pomiaru.** `ROZJAZD-SKLAD-BAZA-20260916.md`
+kończy punkt 4 zdaniem „Każdy akt centralny ma plik kanoniczny w składzie:
+sprawdzone dla wszystkich 164 285 wierszy, zero braków". Pomiar tego biegu
+znajduje **7 aktów bez pliku**, wszystkie w Monitorze Polskim i wszystkie
+z tą samą wadą notacji pozycji: `MP/2000/0230469`, `MP/1946/0280045`,
+`MP/1946/0470090`, `MP/1946/0490097`, `MP/1946/0520091`, `MP/1946/0530095`,
+`MP/1946/0560098`. Treść tych aktów stoi w bazie (1–5 kB) i nie jest zagrożona.
+

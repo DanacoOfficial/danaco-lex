@@ -143,10 +143,19 @@ def roznica(teksty: dict, wzorzec: dict, w_bazie: dict, id_po_eli: dict,
 
 # Planista operuje wlasnymi kodami doboru zrodla; w bazie postac to kategoria
 # prawna, a sposob wydobycia tekstu ma osobna kolumne.
-POSTAC_BAZY = {"U": "tekst ujednolicony", "T": "tekst jednolity",
+# Postaci `U` nie ma na tym wykazie celowo: tekst ujednolicony rejestru ELI nie
+# jest tekstem ogloszonym pod pozycja dziennika i do `akty.akt_tekst` nie wchodzi
+# (dokumentacja/POSTACIE-TEKSTU.md). Pozycje tej postaci bieg pomija.
+POSTAC_BAZY = {"T": "tekst jednolity",
                "O": "tekst ogloszony", "O-ocr": "tekst ogloszony",
                "H": "tekst ogloszony"}
+POSTACI_POZA_AKT_TEKST = ("U",)
 SPOSOB_BAZY = {"O-ocr": "ocr"}
+
+
+def poza_akt_tekst(pozycja: dict) -> bool:
+    """Czy pozycja niesie postac nieurzedowa, ktorej `akty.akt_tekst` nie przyjmie."""
+    return pozycja["postac"] in POSTACI_POZA_AKT_TEKST
 
 
 def wiersz_tekstu(eli: str, pozycja: dict, akt_id: int) -> tuple:
@@ -179,6 +188,9 @@ def nanies(polacz, plan: dict, teksty: dict, braki: dict, wady: dict,
             licznik["usuniete"] += 1
 
         for eli in plan["zmien"]:
+            if poza_akt_tekst(teksty[eli]):
+                licznik["poza-akt-tekst"] += 1
+                continue
             wiersz = wiersz_tekstu(eli, teksty[eli], id_po_eli[eli])
             kursor.execute(
                 "UPDATE akty.akt_tekst SET postac = %s, sposob_wydobycia = %s, "
@@ -194,6 +206,9 @@ def nanies(polacz, plan: dict, teksty: dict, braki: dict, wady: dict,
             licznik["zmienione"] += 1
 
         for eli in plan["wstaw"]:
+            if poza_akt_tekst(teksty[eli]):
+                licznik["poza-akt-tekst"] += 1
+                continue
             kursor.execute(
                 "INSERT INTO akty.akt_tekst (akt_id, postac, sposob_wydobycia, "
                 "stan_na, tekst, zrodlo_plik, odpowiada_stanowi_biezacemu, "

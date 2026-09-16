@@ -41,15 +41,22 @@ SKRYPT = "baza/ladowanie/samorzady_wczytaj.py"
 
 POLSKIE = "ąćęłńóśźżĄĆĘŁŃÓŚŹŻ"
 # SamorzadZaw-nil-pnrl-uchwala-ix_2024_35.txt — samorząd, człony organu, rok, numer.
-R_NAZWA = re.compile(r"^SamorzadZaw-(?P<samorzad>nra|nil|nia)-(?P<reszta>[a-z0-9-]+)"
+SAMORZADY = ("nra", "kirp", "krn", "krk", "kidp", "pibr", "iarp", "piib",
+             "nil", "kilw", "nia", "kidl", "pirp", "nipip", "kif", "kirm")
+R_NAZWA = re.compile(r"^SamorzadZaw-(?P<samorzad>" + "|".join(SAMORZADY) + r")"
+                     r"-(?P<reszta>[a-z0-9-]+)"
                      r"_(?P<rok>\d{4})_(?P<numer>\d+[a-z]?)\.txt$")
 R_KADENCJA = re.compile(r"^[ivxl]+$")
 RODZAJE = {"uchwala", "stanowisko", "apel", "obwieszczenie", "zarzadzenie",
-           "rezolucja", "oswiadczenie", "deklaracja"}
-# NRA i NIA mają warstwę tekstową u wydawcy; NIL i NIA — skany, stąd OCR.
-ZRODLO_TRESCI = {"nra": "warstwa-tekstowa-wydawcy",
-                 "nil": "ocr-tesseract-pol",
-                 "nia": "ocr-tesseract-pol"}
+           "rezolucja", "oswiadczenie", "deklaracja", "regulamin", "kodeks",
+           "postanowienie", "wskazowki"}
+# Skąd wzięła się treść. NIL i NIA wystawiają skany, więc tekst powstał z naszego
+# OCR; pozostali dają warstwę tekstową i ta wchodzi wprost. Samorząd, którego tu
+# nie ma, wczytuje się jako warstwa tekstowa — bo tylko taki tekst przechodzi
+# bramkę w `samorzady_pobierz.py`; skan idzie do OCR i wraca osobnym biegiem.
+ZRODLO_TRESCI: dict[str, str] = {"nil": "ocr-tesseract-pol",
+                                 "nia": "ocr-tesseract-pol"}
+ZRODLO_DOMYSLNE = "warstwa-tekstowa-wydawcy"
 
 
 def log(msg: str) -> None:
@@ -117,7 +124,7 @@ def wczytaj(pol, samorzad: str, bieg: str, partia: int) -> dict:
         return {"pliki": 0}
     opisy = wykaz(samorzad)
     pliki = sorted(kat.glob("*.txt"))
-    zrodlo = ZRODLO_TRESCI[samorzad]
+    zrodlo = ZRODLO_TRESCI.get(samorzad, ZRODLO_DOMYSLNE)
     liczniki = {"pliki": len(pliki), "wczytane": 0, "kolejka": 0}
     log(f"{samorzad}: {len(pliki)} plików, opisów wydawcy {len(opisy)}")
     with pol.cursor() as kur:

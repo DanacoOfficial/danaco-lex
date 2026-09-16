@@ -1,6 +1,6 @@
 # Prawo Unii Europejskiej w Danaco LEX
 
-Stan: 16 września 2026 · bieg `prawo-ue-2026-09-16`
+Stan: 16 września 2026 · biegi `prawo-ue-2026-09-16`, `prawo-ue-sektory-4E-2026-09-16`
 
 ## Co jest w zbiorze
 
@@ -15,11 +15,39 @@ przystąpienia — najstarsza pozycja pochodzi z 1951 r.
 | 0 | wersje skonsolidowane | 21 480 | 21 442 |
 | 2 | umowy międzynarodowe | 10 443 | 10 309 |
 | 1 | traktaty założycielskie i zmieniające | 4 847 | 3 813 |
-| | **razem** | **112 742** | **105 446** |
+| E | akty Europejskiego Obszaru Gospodarczego | 2 043 | 2 043 |
+| 4 | konwencje między państwami członkowskimi | 724 | 720 |
+| | **razem** | **115 509** | **108 209** |
 
-Różnica — 7 296 sygnatur — to akty, dla których CELLAR ma po polsku wyłącznie
-zawiadomienie metadanych, bez żadnej postaci treści. Wykaz stoi w
-`zrodla/01-akty-prawne/eurlex-wykazy/_bez-tresci-po-polsku.tsv`.
+Różnica — 7 300 sygnatur — to akty, dla których CELLAR ma po polsku wyłącznie
+zawiadomienie metadanych, bez żadnej postaci treści. Wykazy stoją w
+`zrodla/01-akty-prawne/eurlex-wykazy/`: `_bez-tresci-po-polsku.tsv` (7 296
+sygnatur sektorów 0–3) i `_bez-tresci-sektory-4E.tsv` (4 sygnatury sektora 4).
+
+## Sektory 4 i E — dociągnięte 16 września 2026
+
+Pierwszy bieg wziął sektory 0, 1, 2 i 3. Poza zbiorem zostały dwa sektory prawa
+wiążącego w Polsce, dociągnięte biegiem `prawo-ue-sektory-4E-2026-09-16`.
+
+**Sektor 4** — konwencje i umowy zawierane między państwami członkowskimi, wraz
+z aktami je przyjmującymi i protokołami. 724 sygnatury u wydawcy, 720 w składzie;
+4 nie mają w CELLAR żadnej postaci treści po polsku (404 na wszystkich trzech
+formatach). Rocznikowo 1967–2026. Najliczniejsze rodzaje wydawcy:
+`REG_ADOPT_INTERNATION` 330, `DEC` 225, `RES` 57, `CONVENTION` 21.
+
+**Sektor E** — dorobek Europejskiego Obszaru Gospodarczego: decyzje Wspólnego
+Komitetu EOG, akty Urzędu Nadzoru EFTA i orzeczenia Trybunału EFTA. 2 043
+sygnatury u wydawcy, 2 043 w składzie — komplet. Rocznikowo 2002–2026. Sektor
+jest niejednorodny i taki zostaje, bo taki jest u wydawcy: `INFO_JUDICIAL` 644,
+`NOTICE` 570, `COMMUNIC` 291, `DEC` 202.
+
+Wykaz sygnatur nie wymagał nowego zapytania SPARQL: `wykaz_celex_ue.py` pyta
+rocznikami po dacie dokumentu, więc oddaje **wszystkie** sektory naraz — sektory
+4 i E leżały w plikach `eurlex-wykazy/<rok>.tsv` od pierwszego biegu, wraz
+z metadanymi w `eurlex-metadane/`. Do dociągu wystarczyło wywołanie
+`pobierz_akty_ue.py --sektory 4E`.
+
+Pokrycie EuroVoc: sektor 4 — 717 z 720, sektor E — 2 043 z 2 043.
 
 Orzecznictwo TSUE (sektor 6) jest osobnym zbiorem, w
 `zrodla/03-orzecznictwo/tsue-cellar`, i tej dokumentacji nie dotyczy.
@@ -109,6 +137,8 @@ wydawca opisuje:
 | 2 umowy | 10 309 | 99,4 % |
 | 0 wersje skonsolidowane | 21 442 | 99,2 % |
 | 1 traktaty | 3 813 | 0,3 % |
+| E akty EOG | 2 043 | 100 % |
+| 4 konwencje między państwami członkowskimi | 720 | 99,6 % |
 
 Traktatów wydawca EuroVoc-iem nie opisuje. Wersji skonsolidowanych też nie —
 ale wskazuje, na którym akcie podstawowym każda stoi, predykatem
@@ -123,10 +153,10 @@ inny wydawca, inny publikator, inny identyfikator, inne życie prawne.
 
 | Tabela | Zawartość | Wierszy |
 |---|---|---:|
-| `akt_ue` | CELEX, sektor, rodzaj, data, tytuł, wersja skonsolidowana | 105 446 |
-| `tekst_aktu` | treść | 105 446 |
-| `deskryptor_eurovoc` | klasyfikacja wydawcy | 650 076 |
-| `powiazanie_ue` | zmienia, uchyla, przyjmuje, wersja skonsolidowana | 306 282 |
+| `akt_ue` | CELEX, sektor, rodzaj, data, tytuł, wersja skonsolidowana | 108 209 |
+| `tekst_aktu` | treść | 108 209 |
+| `deskryptor_eurovoc` | klasyfikacja wydawcy | 667 897 |
+| `powiazanie_ue` | zmienia, uchyla, przyjmuje, wersja skonsolidowana | 310 883 |
 | `odeslanie_polskie` | polski akt → wdrażana dyrektywa | 42 936 |
 
 Każdy akt ma numer DanacoLex i wpis w `wspolne.indeks` pod rodzajem `akt_ue`,
@@ -153,7 +183,7 @@ i podjąć bez strat.
 
 ## Co zostaje otwarte
 
-1. **7 296 aktów bez treści po polsku.** Sprawdzone, nie do pobrania z CELLAR:
+1. **7 300 aktów bez treści po polsku.** Sprawdzone, nie do pobrania z CELLAR:
    na każdym z trzech formatów odpowiada 404, zostaje samo zawiadomienie
    metadanych. W większości decyzje w sprawach koncentracji (`…M…`), których
    Urząd Publikacji po polsku nie ogłosił. Wykaz:

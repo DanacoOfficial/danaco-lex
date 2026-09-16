@@ -29,10 +29,17 @@ do `wspolne.kolejka_reczna` z jawnym powodem (nigdy „na siłę", nigdy NULL):
   * każdy fragment ma litery;
   * sklejenie fragmentów odtwarza dosłownie ogon oryginału.
 
-Tani pre-filtr: akt, któremu N6 (`akty.jsonl`) nadał wadę numeracji albo powód
-„naglowki-tylko-w-cytatach", idzie do kolejki bez cięcia — bramka ciągłości i
-tak by go odrzuciła. Wyjątek: przy `--przytnij-glowe` sygnał wady numeracji
-przestaje być pre-filtrem, bo tą wadą jest właśnie cudzy ogon na początku pliku.
+Pre-filtr: akt, któremu N6 (`akty.jsonl`) nadał wadę numeracji albo powód
+„naglowki-tylko-w-cytatach", idzie do kolejki bez cięcia.
+
+Zastane uzasadnienie brzmiało „bramka ciągłości i tak by go odrzuciła" i jest
+**liczbowo fałszywe** (pomiar 16.09.2026): bez pre-filtru bramka przepuszcza
+3 431 aktów zamiast 13, bo sama zdejmuje żywą paginę i ogon następnej pozycji,
+czego N6 nie robił. Pre-filtr zostaje z innego powodu: przepuszczone akty są
+błędne. Precyzja na materiale, który zdjęcie pre-filtru dokłada, to **0,75**
+(12 z 16 aktów z prawdą) — plik niesie głowę pozycji sąsiedniej i bramka bierze
+jej paragrafy za własne. Opis i liczby w
+`dokumentacja/SEGMENTACJA-AKTOW-CENTRALNYCH.md`. Nie zdejmować.
 
 FLAGI OPT-IN (domyślnie wszystkie wyłączone, zachowanie bez zmiany):
   * `--takze-nieobowiazujace` — bierz też akty uchylone; `w_mocy` było

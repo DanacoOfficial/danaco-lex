@@ -2,7 +2,7 @@
 name: SEGMENTACJA-AKTOW-CENTRALNYCH
 description: Rozbiór aktów Dziennika Ustaw i Monitora Polskiego na jednostki redakcyjne — dwa tory, zasięg każdego, zmierzone granice
 product: Danaco LEX
-version: 1.3.0
+version: 1.5.0
 date: 16.09.2026
 mark: opracowanie wykonawcze
 ---
@@ -272,6 +272,110 @@ to zdejmujemy" nie jest rozstrzygnięciem — rozstrzyga liczba na próbce z pra
 - Akt uchylony też się tnie. `w_mocy` było kolejnością pracy, nie warunkiem poprawności:
   uchylony akt ma przepisy i zakres czasowy w `akty.brzmienie` (flaga
   `--takze-nieobowiazujace`).
+
+### Tekst pozycji sąsiedniej jako źródło granic — zmierzone i odrzucone
+
+Najmocniejszy z rozważanych pomysłów: skoro plik pozycji 828 niesie treść pozycji 827, to ten
+sam fragment stoi też w pliku pozycji 827 jako jej treść własna. Granicę wyznacza więc
+porównanie dwóch sąsiadów, a nie kształt numeracji wewnątrz jednego aktu. Reguła nie zgaduje:
+ucina **wyłącznie** fragment, który dosłownie stoi u sąsiada.
+
+Zbudowano i zmierzono 16.09.2026. Dopasowanie na tekstach znormalizowanych (białe znaki
+zwinięte), najdłuższy wspólny prefiks nasz ↔ sufiks poprzednika i symetrycznie dla ogona,
+próg 200 znaków, dodatkowy warunek krawędziowy (dopasowanie musi kończyć się przy końcu
+poprzednika i zaczynać przy początku następnika).
+
+Zasięg na 62 437 aktach bez jednostek:
+
+| miara | aktów |
+|---|---:|
+| ma poprzednika z tekstem | 62 325 (99,8 %) |
+| głowa potwierdzona u poprzednika | 20 614 |
+| ogon potwierdzony u następnika | 15 948 |
+| bramka daje inny wynik niż bez reguły | 1 849 |
+| — nowo przepuszczonych | 864 |
+| — straconych | 788 |
+
+Na pojedynczych aktach reguła działa wzorowo: DU/2003/828 przechodzi z §§ 1–2 na §§ 1–16
+(prawda: 1–16), DU/2005/1864 z §§ 1–2 na §§ 1–11 (prawda: 1–11).
+
+**A mimo to wynik jest negatywny.** Precyzja policzona na materiale, który reguła rusza
+(39 aktów z prawdą), wynosi **0,5417**; te same akty bez reguły dają 0,9412. Z podziałem na
+kierunki:
+
+| kierunek | aktów ruszonych | precyzja po regule | precyzja przed |
+|---|---:|---:|---:|
+| ogon (u następnika) | 33 | **0,5652** | 0,9167 |
+| głowa (u poprzednika) | 6 | — (5 odrzuconych, 1 rozjazd) | 1,0 |
+
+Przyczyna jest jedna i przesądza o całym pomyśle: **plik sąsiada ma tę samą wadę, co nasz.**
+Gdy plik pozycji 991 przelewa się na pozycję 992, nasz własny początek stoi na końcu pliku 991
+— dokładnie tam, gdzie warunek krawędziowy go oczekuje. Widać to wprost: regule zdejmującej
+głowę aktu DU/2001/992 podlega fragment zaczynający się od `992 ROZPORZĄDZENIE KRAJOWEJ RADY
+RADIOFONII I TELEWIZJI` — czyli **własny nagłówek tego aktu**, znaleziony u poprzednika.
+
+Stąd wniosek ważniejszy od samej reguły: **„tekst ucięty stoi w całości u sąsiada" jest
+spełnione z konstrukcji i nie jest dowodem poprawności.** Nakładanie się dwóch plików dowodzi,
+że dzielą tekst; nie mówi, czyj on jest. Zanieczyszczenie jest symetryczne, więc sąsiad nie
+jest źródłem niezależnym.
+
+### Własny tytuł aktu jako kotwica początku — zmierzone i odrzucone
+
+Drugie źródło granicy, tym razem od wydawcy, nie ze skanu: `akty.akt.tytul` ma 62 564 z 62 565
+aktów bez jednostek. Reguła ucina wszystko przed pierwszym wystąpieniem własnego tytułu
+(dopasowanie bez białych znaków, bez dywizów przenoszenia, bez wielkości liter, klucz 50
+znaków).
+
+**Zmierzone — wynik negatywny.** Reguła rusza 206 aktów z prawdą, precyzja na nich **0,3611**
+wobec 0,97 przed zmianą; precyzja całej próbki spada z 0,9954 na 0,9896. Przyczyna jest
+odwrotna niż przy sąsiedzie: tytuł trafia się **za późno** — w załączniku, w przypisie
+o zmianach albo w cytacie aktu z siebie samego. DU/1974/327 traci 49 899 znaków, DU/1974/121
+11 641. Dopasowanie ścisłe łapie zbyt mało (4 akty z 6 w przeglądzie nie mają trafienia, bo
+OCR przekręca nagłówek), a rozluźnienie go do dopasowania przybliżonego byłoby zgadywaniem.
+
+Trzy źródła granic pozycji sprawdzono i trzy odpadły: numeracja jednostek (0,42–0,75), tekst
+sąsiada (0,54) i własny tytuł (0,36). Wspólny mianownik: **każde z nich odczytuje granicę
+z tego samego zanieczyszczonego skanu.** Granica pozycji jest w PDF-ie Dziennika jako układ
+strony, a nie w tekście, który z niego wypadł.
+
+### Czy wydawca ma dla tych aktów postać czystą — odpytany, nie ma
+
+Ostatnie źródło, jedyne spoza naszego skanu: postać HTML w rejestrze ELI, czyli tekst
+z granicami pozycji nadanymi przez wydawcę. Odpytano `api.sejm.gov.pl/eli/acts/{pub}/{rok}/{poz}`
+(16.09.2026), sprawdzając nie samą flagę `textHTML`, lecz objętość i zawartość pobranego pliku
+— zaślepka „patrz oryginał" ma kilkaset bajtów i tę pułapkę zmierzono już wcześniej na ustawach.
+
+Próbka losowa 1 000 aktów z 62 437 bez jednostek:
+
+| stan u wydawcy | aktów |
+|---|---:|
+| `textHTML: false` — HTML-a nie ma w ogóle | 990 |
+| zaślepka „patrz oryginał" (same ustawy) | 10 |
+| **HTML z treścią i znacznikami `unit_*`** | **0** |
+
+Zero trafień na tysiącu daje górne ograniczenie rzędu **0,3 % populacji (~190 aktów)**.
+
+Sprawdzono jeszcze warstwę najbardziej obiecującą — **wszystkie 1 649 aktów z lat 2012+**,
+gdzie pokrycie HTML-em u wydawcy jest zwykle pełne. Przemiał wyczerpujący, nie próbka:
+
+| stan u wydawcy | aktów |
+|---|---:|
+| `textHTML: false` | 1 627 |
+| HTML bez znaczników `unit_*` | 18 |
+| HTML krótszy niż 4 kB | 3 |
+| zaślepka „patrz oryginał" | 1 |
+| **nadający się do rozbioru** | **0** |
+
+Osiemnaście plików HTML z tej grupy to uchwały Sądu Najwyższego — proza ciągła w `pro-text`,
+bez jednostek redakcyjnych, bo ich nie mają (sprawdzone na DU/2024/1884). Nie są luką.
+
+**Wniosek: dla tych aktów wydawca nie wydał niczego poza skanem strony.** To stan faktyczny
+po stronie Dziennika, a nie nasza wada — i piąte, ostatnie sprawdzone źródło granic. Obszar
+zamknięty.
+
+Ta sama populacja nosi od 16.09.2026 znacznik `tekst-strony-dziennika-nie-aktu`: 25 885 aktów
+w całej bazie, z tego **15 108 to akty naszych pięciu typów bez jednostek**. Znacznik nazywa
+dokładnie tę wadę, którą opisuje ten rozdział, i zamyka ją po stronie metryki aktu.
 
 ## Stan kolejki po zawężeniu powodów
 

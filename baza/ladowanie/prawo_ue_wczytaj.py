@@ -144,10 +144,12 @@ def wczytaj_akty(pol, bieg: str, meta: dict[str, dict], sklad: dict[str, Path]) 
                         " VALUES (%s,%s,%s,%s) ON CONFLICT DO NOTHING",
                         (akt_id, predykat, cel, bieg))
                 wczytane += 1
-        # Rozjazd z indeksem przerywa bieg - patrz wspolne.sprawdz_indeks.
-        przed_partia = wsp.sprawdz_indeks(k, SCHEMAT, wczytane - przed_licznik,
-                                          przed_partia)
-        przed_licznik = wczytane
+            # Rozjazd z indeksem przerywa bieg - patrz wspolne.sprawdz_indeks.
+            # Sprawdzian stoi w bloku kursora: poza nim kursor jest juz zamkniety.
+            przed_partia = wsp.sprawdz_indeks(k, SCHEMAT,
+                                              wczytane - przed_licznik,
+                                              przed_partia)
+            przed_licznik = wczytane
         pol.commit()
         print(f"  {poczatek + len(partia)}/{len(doroboty)}  wczytanych {wczytane}",
               flush=True)

@@ -35,7 +35,9 @@ COMMENT ON SCHEMA prawo_ue_budowa IS
 -- Akt prawodawstwa UE w polskiej wersji językowej. `celex` jest kluczem
 -- naturalnym; `sektor` to pierwszy znak CELEX-u wedle podziału wydawcy:
 --   0 wersje skonsolidowane, 1 traktaty, 2 umowy międzynarodowe,
---   3 prawodawstwo wtórne (rozporządzenia, dyrektywy, decyzje, zalecenia, opinie).
+--   3 prawodawstwo wtórne (rozporządzenia, dyrektywy, decyzje, zalecenia, opinie),
+--   4 konwencje i umowy między państwami członkowskimi,
+--   E akty Europejskiego Obszaru Gospodarczego.
 CREATE TABLE IF NOT EXISTS prawo_ue_budowa.akt_ue (
   id             bigint      GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   nr             bigint,                     -- numer DanacoLex z wspolne.indeks
@@ -51,7 +53,7 @@ CREATE TABLE IF NOT EXISTS prawo_ue_budowa.akt_ue (
   plik_zrodlowy  text,                       -- ścieżka w zrodla/00-tekst-jednolity/DzUrzUE
   postac_zrodla  text,                       -- xhtml | html | pdf-wyciag
   bieg           text        NOT NULL,
-  CONSTRAINT akt_ue_sektor_chk CHECK (sektor IN ('0','1','2','3'))
+  CONSTRAINT akt_ue_sektor_chk CHECK (sektor IN ('0','1','2','3','4','E'))
 );
 
 CREATE UNIQUE INDEX IF NOT EXISTS akt_ue_celex_idx ON prawo_ue_budowa.akt_ue (celex);

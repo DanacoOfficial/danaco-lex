@@ -173,11 +173,12 @@ def partia(argumenty):
             sciezka = str(sciezka_pliku(akt["publikator"], akt["rok"], akt["pozycja"]))
             polaczenie.execute(
                 "INSERT INTO akty.akt_tekst_zlozony"
-                " (akt_id, postac, sposob_wydobycia, stan_na, tekst, zrodlo_plik,"
+                " (akt_id, postac, zlozyl, sposob_wydobycia, stan_na, tekst,"
+                "  zrodlo_plik,"
                 "  odpowiada_stanowi_biezacemu, powod_oceny, bieg_id)"
-                " VALUES (%s,'tekst ujednolicony','zlozenie z brzmien w bazie',"
-                "         %s,%s,%s,true,%s,%s)"
-                " ON CONFLICT (akt_id) DO UPDATE SET"
+                " VALUES (%s,'tekst ujednolicony (sklad Danaco LEX)','Danaco LEX',"
+                "         'zlozenie z brzmien w bazie',%s,%s,%s,true,%s,%s)"
+                " ON CONFLICT (akt_id, postac) DO UPDATE SET"
                 "  stan_na=EXCLUDED.stan_na, tekst=EXCLUDED.tekst,"
                 "  zrodlo_plik=EXCLUDED.zrodlo_plik, powod_oceny=EXCLUDED.powod_oceny,"
                 "  bieg_id=EXCLUDED.bieg_id",

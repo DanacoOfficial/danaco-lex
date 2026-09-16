@@ -59,7 +59,9 @@ CREATE INDEX IF NOT EXISTS akt_oznaczenie_akt ON akty.akt_oznaczenie (akt_id);
 -- 5.2 Pełny tekst aktu. Skrótów, wycinków i podsumowań nie ma w tej tablicy.
 CREATE TABLE IF NOT EXISTS akty.akt_tekst (
   akt_id        bigint PRIMARY KEY REFERENCES akty.akt(id),
-  postac        text NOT NULL CHECK (postac IN ('tekst ogloszony','tekst jednolity','tekst ujednolicony')),
+  -- Wylacznie postaci urzedowe. Tekst ujednolicony stoi w akty.akt_tekst_zlozony;
+  -- zasada: dokumentacja/POSTACIE-TEKSTU.md.
+  postac        text NOT NULL CHECK (postac IN ('tekst ogloszony','tekst jednolity')),
   sposob_wydobycia text,
   stan_na       date,
   tekst         text NOT NULL,
