@@ -321,3 +321,72 @@ def test_luka_w_numeracji_zrodla_odklada_akt():
     w = lj.segmentuj(tekst)
     assert w.jednostki == []
     assert "luka w numeracji" in w.powod_odrzucenia
+
+
+def test_przytoczenie_w_cudzyslowie_zostaje_w_paragrafie_zmieniajacym():
+    """Uchwała zmieniająca: `§ 4. otrzymuje brzmienie: „§ 4. …”` — przytoczenie nie tnie."""
+    tekst = (
+        "    § 1. W uchwale nr XI/94/2019 Rady Gminy Walim z dnia 29 października 2019 r.\n"
+        "wprowadza się następujące zmiany:\n"
+        "    1) § 4. otrzymuje brzmienie: „§ 4. 1. Stypendium za wyniki w nauce może być\n"
+        "przyznane uczniowi, który uzyskał średnią ocen co najmniej 4,75.”.\n"
+        "    § 2. Wykonanie uchwały powierza się Wójtowi Gminy Walim.\n"
+        "    § 3. Uchwała wchodzi w życie po upływie 14 dni od dnia ogłoszenia.\n"
+    )
+    w = lj.segmentuj(tekst)
+    assert w.powod_odrzucenia is None
+    assert [j.oznaczenie for j in w.jednostki if j.poziom == "paragraf"] == ["1", "2", "3"]
+    assert "Stypendium za wyniki w nauce" in _po_sciezce(w)["§ 1 pkt 1"].tekst
+
+
+def test_przytoczenie_w_cudzyslowie_prostym():
+    """Skład PDF-a bywa daje cudzysłów prosty — przytoczenie rozpoznajemy tak samo."""
+    tekst = (
+        "    § 1. W uchwale nr XIV/97/2020 wprowadza się zmianę:\n"
+        "    3) § 10. otrzymuje brzmienie \"§ 10. Ustala się dotacje udzielone z budżetu gminy\n"
+        "w wysokości 120 000 zł.\".\n"
+        "    § 2. Wykonanie uchwały powierza się Burmistrzowi.\n"
+        "    § 3. Uchwała wchodzi w życie po upływie 14 dni od dnia ogłoszenia.\n"
+    )
+    w = lj.segmentuj(tekst)
+    assert w.powod_odrzucenia is None
+    assert [j.oznaczenie for j in w.jednostki if j.poziom == "paragraf"] == ["1", "2", "3"]
+
+
+def test_przytoczenie_bez_cudzyslowu_po_zwrocie_zmieniajacym():
+    """`…który w pkt 3 otrzymuje brzmienie: § 6. Odpłatność…` — cytat bez cudzysłowu."""
+    tekst = (
+        "    § 1. Ustala się odpłatność za pobyt w mieszkaniu chronionym.\n"
+        "    § 2. Zmienia się § 6 uchwały nr XIX/120/2020 Rady Gminy Jemielno z dnia\n"
+        "23 września 2020 roku, który w pkt 3 otrzymuje brzmienie: § 6. Odpłatność za pobyt\n"
+        "w mieszkaniu chronionym ustala kierownik ośrodka pomocy społecznej.\n"
+        "    § 3. Uchwała wchodzi w życie po upływie 14 dni od dnia ogłoszenia.\n"
+    )
+    w = lj.segmentuj(tekst)
+    assert w.powod_odrzucenia is None
+    assert [j.oznaczenie for j in w.jednostki if j.poziom == "paragraf"] == ["1", "2", "3"]
+
+
+def test_prawdziwa_luka_w_numeracji_nadal_odklada():
+    """Poprawka nie ma przykryć luki: po § 2 przychodzi § 4 bez żadnego zwrotu zmiany."""
+    tekst = (
+        "    § 1. Ustala się stawki podatku od nieruchomości na rok 2020.\n"
+        "    § 2. Wykonanie uchwały powierza się Prezydentowi Miasta Legnicy. § 4. Traci moc\n"
+        "uchwała nr XXVI/254/16 Rady Miejskiej Legnicy z dnia 28 listopada 2016 r.\n"
+    )
+    w = lj.segmentuj(tekst)
+    assert w.jednostki == []
+    assert "luka w numeracji" in w.powod_odrzucenia
+
+
+def test_powtorzony_numer_paragrafu_nadal_odklada():
+    """Źródło ma dwa razy § 3 — to nadal wada materiału, nie przytoczenie."""
+    tekst = (
+        "    § 1. Podwyższa się kryterium dochodowe do 150 %.\n"
+        "    § 2. Zwalnia się z opłaty właścicieli nieruchomości zamieszkałych.\n"
+        "    § 3. Wykonanie uchwały powierza się Wójtowi Gminy Złotoryja. § 3. Uchwała wchodzi\n"
+        "w życie po upływie 14 dni od dnia ogłoszenia w Dzienniku Urzędowym.\n"
+    )
+    w = lj.segmentuj(tekst)
+    assert w.jednostki == []
+    assert "luka w numeracji" in w.powod_odrzucenia

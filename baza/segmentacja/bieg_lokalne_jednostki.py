@@ -73,7 +73,14 @@ def przerob_partie(zadanie: tuple[int, int, str]) -> dict:
                 "SELECT t.akt_id, a.klucz, a.plik_zrodlowy, t.tekst "
                 "FROM prawo_miejscowe_budowa.tekst_aktu t "
                 "JOIN prawo_miejscowe_budowa.akt_miejscowy a ON a.id = t.akt_id "
-                "WHERE t.akt_id >= %s AND t.akt_id < %s ORDER BY t.akt_id",
+                "WHERE t.akt_id >= %s AND t.akt_id < %s "
+                # Bieg jest wznawialny: akt raz pociety albo raz odlozony do kolejki
+                # nie wraca do rozbioru, nawet gdy zakres zostanie powtorzony.
+                "  AND NOT EXISTS (SELECT 1 FROM prawo_miejscowe_budowa.jednostka_redakcyjna j "
+                "                  WHERE j.akt_id = t.akt_id) "
+                "  AND NOT EXISTS (SELECT 1 FROM prawo_miejscowe_budowa.kolejka_reczna k "
+                "                  WHERE k.klucz = a.klucz AND k.powod LIKE 'segmentacja:%%') "
+                "ORDER BY t.akt_id",
                 (od, do),
             )
             for akt_id, klucz, plik, tekst in kursor:

@@ -9,6 +9,9 @@ const KOD = 'POL_WOJ_MZ';
 const CHROME = '/danaco/programy/przegladarka/linux-153.0.8010.36/chrome-linux64/chrome';
 const KARTY = parseInt(process.env.KARTY || '3', 10);
 const PORCJA = parseInt(process.env.PORCJA || '500', 10);
+// Odstep miedzy zadaniami. Serwis dlawi po adresie, gdy tempo rosnie - lepiej
+// jechac wolniej niz sciagnac na siebie ostrzejszy limit.
+const ODSTEP = parseInt(process.env.ODSTEP || '0', 10);
 const MIN_WOLNE_GIB = parseInt(process.env.DANACO_MIN_WOLNE_GIB || '30', 10);
 const LATA = (process.argv.slice(2).length ? process.argv.slice(2) : ['2026','2025','2024','2023']).map(Number);
 
@@ -102,6 +105,7 @@ async function pobierzPdf(p, rok, pos) {
     log(rok, 'przebieg', przebieg, '- pozycji:', items.length, '- do pobrania:', doroboty.length);
 
     let idx = 0, ok = 0, bled = 0;
+    const poczatek = Date.now();
     const robotnik = async (p, kres) => {
       while (!stop) {
         const i = idx++; if (i >= kres) return;
@@ -118,7 +122,10 @@ async function pobierzPdf(p, rok, pos) {
           bled++; log(rok, it.pos, 'BLAD', e.message.slice(0, 80));
           try { await p.goto('https://edziennik.mazowieckie.pl/', { waitUntil: 'domcontentloaded', timeout: 60000 }); } catch (_) {}
         }
-        if ((ok + bled) % 250 === 0) log(rok, 'postep:', ok + bled, '/', doroboty.length, 'pobrano:', ok, 'bledow:', bled, 'wolne:', wolneGiB(), 'GiB');
+        if (ODSTEP) await new Promise(r => setTimeout(r, ODSTEP));
+        if ((ok + bled) % 250 === 0) log(rok, 'postep:', ok + bled, '/', doroboty.length, 'pobrano:', ok, 'bledow:', bled,
+            'tempo:', Math.round((ok + bled) / ((Date.now() - poczatek) / 60000)), 'plikow/min',
+            'wolne:', wolneGiB(), 'GiB');
       }
     };
     while (idx < doroboty.length && !stop) {

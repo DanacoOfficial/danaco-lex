@@ -49,7 +49,7 @@ def na_tekst(surowe):
     t = BLOKOWE.sub("\n", t)
     t = ZNACZNIK.sub(" ", t)
     t = html.unescape(t)
-    t = t.replace("\xa0", " ")
+    t = t.replace("\xa0", " ").replace("\x00", "")
     t = "\n".join(PUSTE.sub(" ", w).strip() for w in t.split("\n"))
     return LINIE.sub("\n\n", t).strip()
 
@@ -64,7 +64,7 @@ def z_pdf(surowe):
 
 
 def siegnij(celex, format_, limit=120):
-    r = urllib.request.Request(REST + urllib.parse.quote(celex, safe="/"),
+    r = urllib.request.Request(REST + urllib.parse.quote(celex, safe=""),
                                headers={"User-Agent": UA,
                                         "Accept": format_,
                                         "Accept-Language": "pol"})
@@ -129,7 +129,7 @@ def wczytaj_wykaz(kat_wykazu, sektory):
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--wykaz", default="/danaco/projekty/danaco-lex/zrodla/"
-                                      "00-tekst-jednolity/DzUrzUE/wykaz")
+                                      "01-akty-prawne/eurlex-wykazy")
     a.add_argument("--sklad", default="/danaco/projekty/danaco-lex/zrodla/"
                                       "00-tekst-jednolity/DzUrzUE")
     a.add_argument("--sektory", default="0123")
@@ -145,7 +145,9 @@ def main():
     print(f"sygnatur w wykazie: {len(wszystkie)}   dla tej maszyny: {len(moje)}",
           flush=True)
 
-    bledy_plik = w.dziennik_bledow or os.path.join(w.sklad, f"_bledy-{w.czesc}.tsv")
+    bledy_plik = w.dziennik_bledow or (
+        "/danaco/projekty/danaco-lex/zrodla/01-akty-prawne/eurlex-wykazy/"
+        f"_bledy-{w.czesc}.tsv")
     t0 = time.time()
     ok = juz = zle = 0
     with open(bledy_plik, "a") as bl, ThreadPoolExecutor(w.watki) as pula:

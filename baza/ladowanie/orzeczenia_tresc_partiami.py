@@ -142,6 +142,24 @@ def pary_plikowe(pliki):
 # --- Zapis partii -----------------------------------------------------------
 
 
+def zawez_do_pustych(polacz, pliki: list) -> list:
+    """Zostawia z toru plikowego tylko numery bez treści — czytanie i przesyłanie
+    plików już wczytanych to sam koszt, bo UPDATE i tak ich nie ruszy."""
+    numery = [nr for nr, _ in pliki]
+    with polacz.cursor() as kursor:
+        kursor.execute("CREATE TEMP TABLE kandydat (nr bigint PRIMARY KEY) "
+                       "ON COMMIT DROP")
+        with kursor.copy("COPY kandydat (nr) FROM STDIN") as kopia:
+            for nr in numery:
+                kopia.write(f"{nr}\n")
+        kursor.execute(
+            f"SELECT k.nr FROM kandydat k JOIN {SCHEMAT}.{TABELA} o ON o.nr = k.nr"
+            f" WHERE o.tresc IS NULL")
+        puste = {w[0] for w in kursor.fetchall()}
+    polacz.commit()
+    return [(nr, plik) for nr, plik in pliki if nr in puste]
+
+
 def zapisz_partie(polacz, bieg_id: int, odciecie: int, sciezka: Path,
                   wierszy: int, znakow: int, tor: str, numer: int,
                   sucho: bool = False) -> dict:
@@ -288,6 +306,9 @@ def main() -> None:
     arg.add_argument("--partii", type=int, default=0,
                      help="zatrzymaj po N partiach (bieg próbny)")
     arg.add_argument("--tory", default="korpus,portal,sn,plikowe")
+    arg.add_argument("--tylko-puste", action="store_true",
+                     help="tor plikowy zawęź do wierszy, które nie mają jeszcze "
+                          "treści — bez czytania plików już wczytanych")
     arg.add_argument("--pomin", default="",
                      help="plik z numerami wyłączonymi decyzją Operatora "
                           "(JSONL z polem danaco_id/nr albo sam numer w wierszu)")
@@ -330,6 +351,10 @@ def main() -> None:
             if plik.split("/", 1)[0] in ("tk-ipo", "tsue-cellar",
                                          "etpcz-hudoc", "kio-uzp"):
                 pliki.append((nr, plik))
+    if opcje.tylko_puste and pliki:
+        pliki = zawez_do_pustych(polacz, pliki)
+        print(f"tor plikowy zawężony do pustych: {len(pliki)}",
+              file=sys.stderr, flush=True)
 
     mapa_id = wczytaj_mape_id() if "korpus" in tory else {}
     bieg_id = 0 if sucho else bieg_start(polacz, ETAP, SKRYPT)

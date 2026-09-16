@@ -30,6 +30,9 @@ Dla żadnego materiału nie polegamy na jednym punkcie dostępowym. Drogi zapaso
 
 | Kanał | Zakres | Format | Punkt dostępowy | Odpowiada z adresu | Stan | Co pokrywa | Sprawdzono |
 |---|---|---|---|---|---|---|---|
+| Dzienniki resortowe (Legislator, API ELI) — 10 instancji | 2009–2026, akty ministrów i urzędów centralnych | JSON + **HTML** | `https://<domena>/api/eli/acts/{KOD}/{rok}/{poz}/text.html` | wszystkie cztery poza CBA | działa | dzienniki MZ, MRiRW, MSWiA, KGP, KNF, UKE, KGSG, GDDKiA, UOKiK, CBA | 16.09.2026 |
+| — Centralne Biuro Antykorupcyjne | 2012–2026 | JSON + HTML | `edu.cba.gov.pl` | **wyłącznie danaco-system** | działa tylko stamtąd | dziura CBA | 16.09.2026 |
+| Wykaz publikatorów resortowych | 30 dzienników ministrów, 20 urzędów centralnych | HTML | `dziennikiurzedowe.gov.pl/dzienniki-ministerstw.html`, `…/dzienniki-urzedow.html` | wszystkie cztery | działa | rejestr adresów; sam nie oddaje treści | 16.09.2026 |
 | Dzienniki wojewódzkie (Legislator, API ELI) — 14 instancji | 1999–2026, prawo miejscowe | JSON + PDF | `https://<domena>/api/eli/acts/{KOD}/{rok}/{poz}/text.pdf` | wszystkie cztery | działa | roczniki 1999–2022 wszystkich 14 województw | 16.09.2026 |
 | — kujawsko-pomorskie | 2009–2026 | JSON + PDF | `edzienniki.bydgoszcz.uw.gov.pl` | **wyłącznie danaco-system** | działa tylko stamtąd | dziura kujawsko-pomorskie | 16.09.2026 |
 | — mazowieckie | 2009–2026 | JSON + PDF | `edziennik.mazowieckie.pl` | **żadnego** | **odrzuca** — Akamai WAF, HTTP 403 „Dostęp zablokowany" na wszystkie ścieżki po IPv6; po IPv4 (23.1.228.140/169) połączenie nie dochodzi | dziura mazowieckie — **nie zamknięta** | 16.09.2026 |
@@ -48,6 +51,18 @@ Dla żadnego materiału nie polegamy na jednym punkcie dostępowym. Drogi zapaso
 | MARCELL-PL, N-Lex, CLARIN-PL, ELRC-SHARE, dane.gov.pl | — | — | — | — | odrzucone: licencja NonCommercial albo serwis martwy | — | 14.09.2026 |
 
 ## Pułapki, które kosztują godzinę, jeżeli się ich nie zna
+
+- **Dzienniki resortowe oddają treść jako HTML, nie tylko PDF.** Punkt `text.html`
+  daje pełną warstwę tekstową aktu — PDF-a nie trzeba pobierać ani przerabiać.
+  Dzienniki wojewódzkie tego punktu nie mają; to różnica między instancjami.
+- **Certyfikaty serwerów resortowych nie mają pełnego łańcucha w naszym magazynie.**
+  Bez `-k` (`curl`) albo `CERT_NONE` (Python) połączenie schodzi na HTTP i oddaje 301,
+  co wygląda jak pętla przekierowań, a jest błędem TLS. To myli przy rozpoznaniu.
+- **Roczniki sprzed 2012 ogłaszano zeszytami.** Wpis wykazu ma wtedy `Volume` większe
+  od zera, a `text.html` oddaje 404 — warstwy tekstowej wydawca dla nich nie wystawia.
+  Granicą jest 1 stycznia 2012, od kiedy dzienniki ogłasza się wyłącznie elektronicznie.
+- **Rocznik potrafi deklarować pozycje, których nie ma.** CBA 2007 oddaje 72 rekordy
+  z samymi `null` — dziura po stronie wydawcy, nie błąd pobierania.
 
 - **Blokada mazowieckiego jest po adresie IPv6.** Treść odpowiedzi 403 podaje wprost nasz
   adres IPv6 i identyfikator zgłoszenia. Wymuszenie IPv4 (`curl -4`) nie pomaga — po IPv4

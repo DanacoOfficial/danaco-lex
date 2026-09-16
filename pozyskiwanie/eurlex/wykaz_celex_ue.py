@@ -21,7 +21,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 SPARQL = "https://publications.europa.eu/webapi/rdf/sparql"
 UA = "DanacoLEX/2.0 (kontakt: dnaharnowicz@danaco-group.pl)"
-KAT = "/danaco/projekty/danaco-lex/zrodla/00-tekst-jednolity/DzUrzUE/wykaz"
+KAT = "/danaco/projekty/danaco-lex/zrodla/01-akty-prawne/eurlex-wykazy"
 
 ZAP = """
 PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>

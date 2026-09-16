@@ -11,6 +11,7 @@ Partie po `--partia` aktów, każda w osobnej transakcji — bieg jest wznawialn
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
 import multiprocessing
 import os
@@ -141,6 +142,17 @@ def _uzupelnij(rekord: dict, wykaz: dict | None) -> None:
             rekord["organ"] = re.sub(r"\s+", " ", t.group(0)[: t.end("reszta") - t.start()]).strip()
 
 
+def _data(wartosc) -> str | None:
+    """Data z naglowka bywa niemozliwa (31 czerwca) - taka idzie do bazy jako pusta."""
+    if not wartosc:
+        return None
+    try:
+        datetime.date.fromisoformat(str(wartosc)[:10])
+    except ValueError:
+        return None
+    return str(wartosc)[:10]
+
+
 def _rodzaj_organu(organ: str) -> str | None:
     o = organ.upper()
     for wzorzec, rodzaj in (
@@ -250,6 +262,8 @@ class Ladowarka:
         woj = r["wojewodztwo_sciezki"]
         rok, poz = r["rok_sciezki"], r["pozycja_sciezki"]
         _uzupelnij(r, self.wykazy.get((woj, rok, poz)))
+        r["data_ogloszenia"] = _data(r.get("data_ogloszenia"))
+        r["data_podjecia"] = _data(r.get("data_podjecia"))
         przypiecie = self.drzewo.przypnij(r.get("organ"), woj)
         organ_id = None
         if r.get("organ"):
@@ -310,7 +324,7 @@ class Ladowarka:
                 " dzu_rok, dzu_pozycja, kolejnosc, bieg) "
                 "VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)",
                 (akt_id, "ustawa" if p.get("rodzaj") == "ustawa" else "rozporzadzenie",
-                 p.get("wydawca"), (p.get("tytul") or None), p.get("data_aktu"),
+                 p.get("wydawca"), (p.get("tytul") or None), _data(p.get("data_aktu")),
                  p.get("adres_surowy"), adres.get("dziennik"), adres.get("rok"),
                  adres.get("pozycja"), kolejnosc, self.bieg))
             self.liczniki["podstawy"] += 1

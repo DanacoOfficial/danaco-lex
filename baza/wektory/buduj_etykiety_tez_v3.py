@@ -29,7 +29,7 @@ from pathlib import Path
 
 import psycopg
 
-KORZEN = Path(__file__).resolve().parents[1]
+KORZEN = Path(__file__).resolve().parents[2]
 W = KORZEN / "zrodla" / "wyciag" / "wektory"
 WYJSCIE = W / "etykiety-tezy3-v2.jsonl"
 METRYKA = W / "METRYKA-etykiety-tezy3.json"

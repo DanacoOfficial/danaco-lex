@@ -128,6 +128,68 @@ WZ_PODPIS = re.compile(
 # przepisowi przez uchwałę zmieniającą — tam `„§ 1. Dochody budżetu…` jest cytatem.
 WZ_ZNACZNIK_ZOSTAL = re.compile(r"(?:^|(?<=[.;:!?\)]))\s*(?<![„\"])§\s*\d{1,3}\s*[a-z]?\.(?=\s)")
 
+# Uchwała zmieniająca powołuje przepis aktu zmienianego i zaraz przytacza jego nowe
+# brzmienie: `1) § 4. otrzymuje brzmienie: „§ 4. 1. Stypendium…”`. Ani powołanie, ani
+# przytoczenie nie jest jednostką aktu zmieniającego — oba zostają w treści paragrafu,
+# który zmianę wprowadza. Bez tego bramka `WZ_ZNACZNIK_ZOSTAL` widziała tam lukę w
+# numeracji i odsyłała cały akt do kolejki.
+WZ_ZWROT_ZMIANY = re.compile(
+    r"^[^.]{0,160}?(?:otrzymuj[eą]\s+(?:nowe\s+)?brzmienie"
+    r"|nadaje\s+si[ęe]\s+(?:nowe\s+)?brzmienie"
+    r"|w\s+brzmieniu)",
+    re.IGNORECASE,
+)
+# Zwrot zmieniający stojący PRZED znacznikiem: `…który otrzymuje brzmienie: § 6. Odpłatność…`
+# — przytoczenie bywa składane bez cudzysłowu i wtedy tylko ten zwrot je rozpoznaje.
+WZ_ZWROT_ZMIANY_PRZED = re.compile(
+    r"(?:otrzymuj[eą]\s+(?:nowe\s+)?brzmienie"
+    r"|nadaje\s+si[ęe]\s+(?:nowe\s+)?brzmienie"
+    r"|w\s+brzmieniu)[^.]{0,40}$",
+    re.IGNORECASE,
+)
+# Cudzysłowy polskie i proste; para otwierająca–zamykająca wyznacza przytoczenie.
+PARY_CUDZYSLOWU = (("„", "”"), ("„", '"'), ('"', '"'), ("»", "«"))
+
+
+def _bez_cytatow(tekst: str) -> str:
+    """Zastępuje treść w cudzysłowie spacjami, zachowując długość i pozycje."""
+    znaki = list(tekst)
+    otwarcia = {p[0] for p in PARY_CUDZYSLOWU}
+    zamkniecia = {p[0]: {q[1] for q in PARY_CUDZYSLOWU if q[0] == p[0]} for p in PARY_CUDZYSLOWU}
+    i = 0
+    while i < len(znaki):
+        z = znaki[i]
+        if z in otwarcia:
+            koniec = None
+            for j in range(i + 1, len(znaki)):
+                if znaki[j] in zamkniecia[z]:
+                    koniec = j
+                    break
+            if koniec is None:
+                koniec = len(znaki) - 1      # cudzysłów niezamknięty — do końca tekstu
+            for j in range(i, koniec + 1):
+                znaki[j] = " "
+            i = koniec + 1
+            continue
+        i += 1
+    return "".join(znaki)
+
+
+def _znacznik_zostal(tekst: str) -> bool:
+    """Czy w treści jednostki został znacznik paragrafu świadczący o luce w numeracji.
+
+    Znacznik w przytoczeniu i znacznik powołany przed zwrotem zmieniającym
+    (`§ 4. otrzymuje brzmienie`) luką nie są — to zdanie paragrafu zmieniającego.
+    """
+    poza_cytatem = _bez_cytatow(tekst)
+    for trafienie in WZ_ZNACZNIK_ZOSTAL.finditer(poza_cytatem):
+        if WZ_ZWROT_ZMIANY.match(poza_cytatem[trafienie.end():]):
+            continue
+        if WZ_ZWROT_ZMIANY_PRZED.search(poza_cytatem[: trafienie.start()]):
+            continue
+        return True
+    return False
+
 POZIOM_SKROT = {"paragraf": "§", "ustep": "ust.", "punkt": "pkt", "litera": "lit."}
 KOLEJNOSC_POZIOMOW = ["paragraf", "ustep", "punkt", "litera"]
 
@@ -421,7 +483,7 @@ def segmentuj(tekst: str) -> Wynik:
 
     czesc_normatywna = _sklej(korpus_w[pierwszy_paragraf_w:])
     for j in jednostki:
-        if WZ_ZNACZNIK_ZOSTAL.search(j.tekst):
+        if _znacznik_zostal(j.tekst):
             return Wynik([], "znacznik paragrafu został w treści jednostki — luka w numeracji", miara)
 
     pokrycie = sum(len(j.tekst) for j in jednostki) / max(len(czesc_normatywna), 1)

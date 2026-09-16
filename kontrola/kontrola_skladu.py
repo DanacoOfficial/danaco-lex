@@ -28,6 +28,12 @@ WZORY = {
     # skrót urzędowy publikatora (DzUrzMin-mz_2024_00001.txt).
     "DzUrzMin": re.compile(r"^DzUrzMin-[a-z0-9-]+_\d{4}_\d+\.txt$"),
     "DzUrzCentr": re.compile(r"^DzUrzCentr-[a-z0-9-]+_\d{4}_\d+\.txt$"),
+    # Akty samorządów zawodowych. Publikatora nie ma — te samorządy nie wydają
+    # dziennika urzędowego, więc gałąź nosi skrót zbioru, a samorząd jest
+    # podkatalogiem, wzorem DzUrzWoj/<wojewodztwo>. W nazwie pliku samorząd
+    # i organ, który akt podjął: SamorzadZaw-nra-kza_2025_44.txt to uchwała
+    # nr 44 Krajowego Zjazdu Adwokatury z 2025 r.
+    "SamorzadZaw": re.compile(r"^SamorzadZaw-[a-z0-9-]+_\d{4}_\d+\.txt$"),
 }
 TOWARZYSZACE = {"CZYTAJ-TO.md", "POCHODZENIE.tsv", "KWARANTANNA.tsv", "CZYSZCZENIE.tsv"}
 
