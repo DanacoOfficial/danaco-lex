@@ -164,30 +164,48 @@ def pozycje_sip_lista(publikator: dict, rok: int) -> list[dict]:
 
 
 def pozycje_gus(publikator: dict, rok: int) -> list[dict]:
-    """Tabela `nice-table`: kolumna `position` i odnośnik klasy `pdf`."""
-    tresc = strona(publikator["rocznik"].format(rok=rok))
-    zebrane = []
-    for wiersz in re.findall(r"(?is)<tr class=\"dziennik\">(.*?)</tr>", tresc):
-        numer = re.search(r'(?is)class="position"[^>]*>\s*(\d+)\s*<', wiersz)
-        plik = re.search(r'(?is)<a\s+class="pdf"\s+href="([^"]+)"', wiersz)
-        tytul = re.search(r'(?is)<div class="lato-bold">(.*?)</div>', wiersz)
-        if not numer or not plik:
-            continue
-        zebrane.append(
-            {
-                "poz": int(numer.group(1)),
-                "tytul": bez_znacznikow(tytul.group(1)) if tytul else "",
-                "pdf": publikator["korzen"] + plik.group(1),
-            }
-        )
-    return sorted(zebrane, key=lambda w: w["poz"])
+    """Tabela `nice-table`: kolumna `position` i odnośnik klasy `pdf`.
+
+    Rocznik idzie po dwadzieścia wierszy na stronę, a kolejne strony mają adres
+    `<rok>,<strona>,arch.html`. Roczniki sprzed 2012 nie mają kolumny pozycji —
+    ogłaszano je zeszytami, gdzie jeden PDF niesie kilka pozycji naraz, więc
+    wiersz bez numeru pozycji pomijamy zamiast zgadywać adres publikacyjny.
+    """
+    zebrane: dict[int, dict] = {}
+    for numer_strony in range(1, 60):
+        adres = publikator["rocznik"].format(rok=rok)
+        if numer_strony > 1:
+            adres = adres.replace(",arch.html", f",{numer_strony},arch.html")
+        tresc = strona(adres)
+        przed = len(zebrane)
+        for wiersz in re.findall(r"(?is)<tr class=\"dziennik\">(.*?)</tr>", tresc):
+            numer = re.search(r'(?is)class="position"[^>]*>\s*(\d+)\s*<', wiersz)
+            plik = re.search(r'(?is)<a\s+class="pdf"\s+href="([^"]+)"', wiersz)
+            tytul = re.search(r'(?is)<div class="lato-bold">(.*?)</div>', wiersz)
+            if not numer or not plik:
+                continue
+            zebrane.setdefault(
+                int(numer.group(1)),
+                {
+                    "poz": int(numer.group(1)),
+                    "tytul": bez_znacznikow(tytul.group(1)) if tytul else "",
+                    "pdf": publikator["korzen"] + plik.group(1),
+                },
+            )
+        if len(zebrane) == przed:
+            break
+    return sorted(zebrane.values(), key=lambda w: w["poz"])
 
 
 def pozycje_wug(publikator: dict, rok: int) -> list[dict]:
-    """Wykaz WUG nie ma stron aktów — PDF wisi pod stałym wzorem nazwy."""
+    """Wykaz WUG nie ma stron aktów — PDF wisi pod stałym wzorem nazwy.
+
+    Do rocznika 2019 wydawca nazywał pliki `DzU-<rok>-<poz>`, od 2020
+    `DU_WUG-<rok>-<poz>`; numer pozycji w obu postaciach stoi na końcu nazwy.
+    """
     tresc = strona(publikator["rocznik"].format(rok=rok))
     zebrane = {}
-    for plik in re.findall(r'href="(files/DU_WUG-(\d{4})-(\d+)\.pdf)"', tresc):
+    for plik in re.findall(r'href="(files/(?:DU_WUG|DzU)-(\d{4})-(\d+)\.pdf)"', tresc):
         if int(plik[1]) != rok:
             continue
         zebrane[int(plik[2])] = {
