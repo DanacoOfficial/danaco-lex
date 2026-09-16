@@ -30,6 +30,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -38,6 +39,8 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(KORZEN / "pozyskiwanie" / "eli-sejm" / "narzedzia-tekstu"))
+import kodowanie_cp1250 as kod                                      # noqa: E402
 ZRODLA = KORZEN / "zrodla" / "90-poza-baza" / "samorzady"
 SKLAD = KORZEN / "zrodla" / "00-tekst-jednolity" / "SamorzadZaw"
 
@@ -181,9 +184,17 @@ def przerob(zadanie: tuple[list[str], str]) -> dict:
         tekst = "\n".join(c for c in czesci if c).strip()
     except Exception as e:
         return {"klucz": klucz, "blad": f"{type(e).__name__}: {e}"[:200]}
+    # OCR bywa oddaje tekst z wada strony kodowej 1250. Naprawia to kodowanie_cp1250:
+    # mapa wyliczona z obu stron kodowych, z oslona jednostek miary - "m3" zapisane
+    # znakiem potegi jest poprawne i nie moze zamienic sie w "ml".
+    naprawione = False
+    if kod.dotkniety(tekst):
+        po = kod.napraw(tekst)
+        if kod.naprawa_bezpieczna(tekst, po):
+            tekst, naprawione = po, True
     dobry, powod, m = ocena(tekst)
     return {"klucz": klucz, "tekst": tekst if dobry else "", "dobry": dobry,
-            "powod": powod, "miary": m}
+            "powod": powod, "miary": m, "kodowanie": naprawione}
 
 
 def main() -> int:
@@ -191,6 +202,9 @@ def main() -> int:
     ap.add_argument("--samorzad", required=True, choices=sorted(NAZWY))
     ap.add_argument("--rownolegle", type=int, default=20)
     ap.add_argument("--limit", type=int, default=0, help="próbka, 0 = wszystko")
+    ap.add_argument("--wymus", action="store_true",
+                    help="przerób też akty, które już mają tekst — do powtórki po "
+                         "zmianie wariantu OCR; poprzednie brzmienie idzie do cofnięcia")
     a = ap.parse_args()
 
     wykaz_plik = ZRODLA / a.samorzad / "wykaz.jsonl"
@@ -215,9 +229,14 @@ def main() -> int:
         grupy.setdefault(nazwa, []).append(r)
 
     zadania, rekordy, kolizje = [], {}, []
+    cofniecie = ZRODLA / a.samorzad / "cofniecie-poprzedniego-ocr"
+    if a.wymus:
+        cofniecie.mkdir(parents=True, exist_ok=True)
     for nazwa, wpisy in grupy.items():
         if (cel / nazwa).exists():
-            continue
+            if not a.wymus:
+                continue
+            shutil.copy2(cel / nazwa, cofniecie / nazwa)
         if len(wpisy) > 1:
             czesci = [(R_CZESC.search(str(w.get("tytul", ""))), w) for w in wpisy]
             if all(m for m, _ in czesci):
@@ -233,7 +252,7 @@ def main() -> int:
 
     print(f"{a.samorzad}: {len(zadania)} plików do przerobienia, {pominiete} bez oznaczenia, "
           f"{len(kolizje)} kolizji nazw, {a.rownolegle} procesów", flush=True)
-    liczniki = {"tekst": 0, "do_przegladu": 0, "blad": 0}
+    liczniki = {"tekst": 0, "do_przegladu": 0, "blad": 0, "kodowanie": 0}
     start = time.time()
     with do_przegladu.open("a", encoding="utf-8") as przeglad, \
          ProcessPoolExecutor(max_workers=a.rownolegle) as pula:
@@ -256,6 +275,8 @@ def main() -> int:
             else:
                 (cel / nazwa).write_text(w["tekst"], encoding="utf-8")
                 liczniki["tekst"] += 1
+                if w.get("kodowanie"):
+                    liczniki["kodowanie"] += 1
             przeglad.flush()
             if i % 25 == 0:
                 tempo = i / max(time.time() - start, 1)
