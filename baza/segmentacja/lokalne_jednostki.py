@@ -70,8 +70,13 @@ from __future__ import annotations
 
 import dataclasses
 import itertools
+import os
 import re
+import sys
 import unicodedata
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "naprawy"))
+from dopasowanie_przyblizone import _bitap, znormalizuj
 
 # ── progi rozstrzygające, wszystkie w jednym miejscu ────────────────────────────
 
@@ -88,6 +93,12 @@ MAKS_NUMER_JEDNOSTKI = 999  # wyżej zaczyna się klasyfikacja budżetowa
 # nie ma nigdzie w korpusie. Uchwała potrafi przejść z § 3 na § 5 — numeracja źródła
 # bywa dziurawa. Przeskok większy niż ten próg to już nie pomyłka redakcyjna.
 MAKS_PRZESKOK_NUMERU = 2
+# Blok tabelaryczny wsunięty pod paragraf bez nagłówka załącznika: ciąg wierszy bez
+# osobowej formy czasownika, rozstawionych kolumnowo. Krótszy ciąg bywa złamanym
+# zdaniem przepisu, dlatego próg nie schodzi poniżej trzech wierszy.
+MIN_WIERSZY_BLOKU_TABELI = 3
+MIN_ODSTEPOW_KOLUMNOWYCH = 2
+MIN_ZNAKOW_WIERSZA_TABELI = 12
 
 # ── wzorce ─────────────────────────────────────────────────────────────────────
 
@@ -274,6 +285,90 @@ WZ_ZALACZNIK_OCR_POTWIERDZENIE = re.compile(
     r"(?i)(?:^|\s)(?:n\s?[ru]?\s*\d|do\s+uchwa|do\s+za[rz]|NR\s*\d)")
 
 
+# Odstęp kolumnowy składu `pdftotext -layout`: co najmniej trzy spacje między
+# znakami. Wiersz przepisu ma najwyżej jeden taki odstęp (wcięcie), wiersz tabeli
+# rozstawia nimi kolumny.
+WZ_ODSTEP_KOLUMNOWY = re.compile(r"\S {3,}\S")
+
+# Osobowa forma czasownika, po której poznaje się zdanie przepisu. Lista jest
+# zamknięta i celowo wąska: ma odróżnić zdanie od wiersza tabeli, nie opisać
+# polszczyzny. `się` stoi na niej, bo zwrot bezosobowy (`ustala się`) jest
+# w przepisie równie częsty, co forma osobowa.
+WZ_CZASOWNIK_OSOBOWY = re.compile(
+    r"(?i)\b(?:si[eę]|ustala|uchwala|okre[śs]la|wprowadza|traci|otrzymuje|powierza"
+    r"|wykonanie|wykonuje|wchodzi|obowi[ąa]zuje|przyznaje|zarz[ąa]dza|postanawia"
+    r"|zatwierdza|ustanawia|zmienia|dodaje|skre[śs]la|nadaje|udziela|mo[żz]e|nale[żz]y"
+    r"|podlega|stanowi|przys[łl]uguje|dokonuje|zobowi[ąa]zuje|upowa[żz]nia)\b")
+
+
+def _przedmiot_stoi(przedmiot: str, tekst: str) -> bool:
+    """Czy przedmiot aktu z metryki wydawcy stoi w podanym tekście.
+
+    Dopasowanie przybliżone, bo skan gubi litery. Przedmiot krótszy niż dwanaście
+    znaków nie rozstrzyga niczego — taki traktujemy jak brak metryki i bramy
+    nie stawiamy.
+    """
+    klucz, _ = znormalizuj(przedmiot or "")
+    klucz = klucz[:60]
+    if len(klucz) < 12:
+        return True
+    return bool(_bitap(znormalizuj(tekst)[0], klucz, max(1, len(klucz) // 8)))
+
+
+def _wiersz_tabelaryczny(wiersz: str) -> bool:
+    """Czy wiersz wygląda na wiersz tabeli, nie na zdanie przepisu."""
+    goly = wiersz.strip()
+    if len(goly) < MIN_ZNAKOW_WIERSZA_TABELI:
+        return False
+    if WZ_CZASOWNIK_OSOBOWY.search(goly):
+        return False
+    return len(WZ_ODSTEP_KOLUMNOWY.findall(wiersz)) >= MIN_ODSTEPOW_KOLUMNOWYCH
+
+
+def _bloki_tabelaryczne(wiersze: list[str]) -> list[tuple[int, int]]:
+    """Maksymalne ciągi wierszy tabelarycznych długości co najmniej progu."""
+    bloki: list[tuple[int, int]] = []
+    start: int | None = None
+    for i, w in enumerate(wiersze):
+        if w.strip() and _wiersz_tabelaryczny(w):
+            if start is None:
+                start = i
+        else:
+            if start is not None and i - start >= MIN_WIERSZY_BLOKU_TABELI:
+                bloki.append((start, i))
+            start = None
+    if start is not None and len(wiersze) - start >= MIN_WIERSZY_BLOKU_TABELI:
+        bloki.append((start, len(wiersze)))
+    return bloki
+
+
+def _wytnij_bloki_tabelaryczne(
+    wiersze: list[str], przedmiot: str | None
+) -> tuple[list[str], list[list[str]]]:
+    """Wyjmuje z korpusu bloki tabelaryczne i oddaje je osobno.
+
+    Blok wolno wyjąć tylko wtedy, gdy nie niesie ani jednego znacznika paragrafu —
+    inaczej wycięcie zabrałoby przepis, a nie tabelę. Gdy w metryce wydawcy stoi
+    przedmiot aktu, musi on zostać w części zachowanej: blok, w którym przedmiot
+    stoi, a poza nim go nie ma, jest początkiem aktu, nie tabelą.
+    """
+    kandydaci = _bloki_tabelaryczne(wiersze)
+    wyjete: list[tuple[int, int]] = []
+    for a, b in kandydaci:
+        blok = "\n".join(wiersze[a:b])
+        if WZ_PARAGRAF_W_KORPUSIE.search(blok):
+            continue
+        if any(WZ_PARAGRAF.match(w.strip()) for w in wiersze[a:b]):
+            continue
+        wyjete.append((a, b))
+    if not wyjete:
+        return wiersze, []
+    zostaje = [w for i, w in enumerate(wiersze) if not any(a <= i < b for a, b in wyjete)]
+    if przedmiot and not _przedmiot_stoi(przedmiot, "\n".join(zostaje)):
+        return wiersze, []
+    return zostaje, [wiersze[a:b] for a, b in wyjete]
+
+
 def _pagina(wiersz: str) -> bool:
     """Czy wiersz jest żywą paginą dziennika albo stopką ze stroną i pozycją."""
     goly = wiersz.strip()
@@ -437,11 +532,37 @@ def _sciezka(stos: list[Jednostka], poziom: str, oznaczenie: str) -> str:
     return " ".join(czesci)
 
 
-def segmentuj(tekst: str) -> Wynik:
-    """Dzieli tekst aktu na jednostki redakcyjne albo odmawia z podaniem powodu."""
+POWODY_TABELI = (
+    "jednostka dłuższa niż próg — tabela wzięta za treść przepisu",
+    "jednostka gęsta od cyfr — tabela bez nagłówka w treści przepisu",
+)
+
+
+def segmentuj(tekst: str, przedmiot: str | None = None) -> Wynik:
+    """Dzieli tekst aktu na jednostki redakcyjne albo odmawia z podaniem powodu.
+
+    Rozbiór idzie dwa razy tylko wtedy, gdy za pierwszym razem odrzuciła go bramka
+    długości albo gęstości cyfr: wtedy z korpusu wyjmuje się bloki tabelaryczne
+    i próbuje ponownie. Akt, który przechodzi za pierwszym razem, drugiego przebiegu
+    nie widzi — zmiana jest wyłącznie addytywna.
+    """
+    wynik = _rozbierz(tekst, przedmiot, wytnij_tabele=False)
+    if wynik.powod_odrzucenia in POWODY_TABELI:
+        drugi = _rozbierz(tekst, przedmiot, wytnij_tabele=True)
+        if drugi.powod_odrzucenia is None:
+            return drugi
+    return wynik
+
+
+def _rozbierz(tekst: str, przedmiot: str | None, wytnij_tabele: bool) -> Wynik:
+    """Jeden przebieg rozbioru."""
     tekst = _znormalizuj(tekst)
     korpus_w, zalaczniki = podziel_na_korpus_i_zalaczniki(tekst)
     korpus_w = _obetnij_podpis(korpus_w)
+    if wytnij_tabele:
+        korpus_w, bloki = _wytnij_bloki_tabelaryczne(korpus_w, przedmiot)
+        for numer, blok in enumerate(bloki, start=1):
+            zalaczniki.append((f"tabela bez nagłówka {numer}", blok))
     korpus = "\n".join(korpus_w)
     w_korpusie = frozenset(int(n) for n in WZ_PARAGRAF_W_KORPUSIE.findall(korpus))
 

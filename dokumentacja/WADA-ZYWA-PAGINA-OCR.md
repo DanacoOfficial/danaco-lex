@@ -388,3 +388,99 @@ Co czwartemu aktowi tej kolejki bramy własnego przedmiotu nie da się postawić
 niezależnie od jakości wydobycia. Dla porównania cała baza prawa miejscowego (1 647 246
 aktów) ma braki znacznie mniejsze: bez przedmiotu 3,1 %, bez daty podjęcia 1,1 % — cienka
 metryka jest właściwością tej grupy, nie zasobu.
+
+## Tabela bez nagłówka wsunięta pod paragraf — zmierzone i wdrożone 16.09.2026
+
+Bieg `tabela-bez-naglowka-2026-09-16`
+(`baza/naprawy/41_tabela_bez_naglowka_prawo_miejscowe.py`) wziął dwie grupy kolejki
+tekstowej prawa miejscowego: „jednostka dłuższa niż próg" (20 818) i „jednostka gęsta
+od cyfr" (13 725), razem **34 543** pozycje.
+
+### Granica załącznika w metryce wydawcy — droga zamknięta
+
+Metryka wymienia załączniki w **90 z 34 543** aktów (**0,26 %**). Wykaz z platformy
+Legislator (`api/eli/acts/{KOD}/{rok}`) nie ma w ogóle pola o załącznikach: niesie
+`title`, `type`, `pos`, `announcementDate`, `status`, `eli` — nic więcej. Przedmiot
+z metryki (`akt_miejscowy.przedmiot`) jest jedynym zapisem treściowym i granicy
+materiału dołączonego nie wskazuje. **Wydawca tej granicy nie podaje.**
+
+### Nagłówka załącznika nie ma w korpusie także w postaci nadgryzionej
+
+Próbka losowa 1 200 aktów z całości obu grup, dopasowanie przybliżone (bitap, do
+3 błędów, `baza/naprawy/dopasowanie_przyblizone.py`) wyrazu `załącznik` w wierszach
+korpusu: **ani jednego nagłówka, którego dzisiejsze reguły by nie wzięły**. Wszystkie
+581 trafień przybliżonych to powołania w zdaniu przepisu („zgodnie z załącznikiem
+nr 1 do niniejszej uchwały"), nie nagłówki. Rozpoznawanie nagłówka nie ma tu czego
+poprawiać — **nagłówka po prostu nie ma**, tekst przechodzi wprost w tabelę.
+
+### Nazwa powodu w tej grupie jest prawdziwa
+
+W **820 z 1 190** aktów próbki (68,9 %) jednostka przerośnięta **nie jest ostatnia**
+w akcie — za nią stoją kolejne paragrafy. To nie jest przepis końcowy, który wchłonął
+załącznik; to tabela wsunięta w środek aktu. Wniosek z rozdziału o żywej paginie
+(„przyczyną nie jest tabela") **dla tych dwóch grup nie obowiązuje**.
+
+### Trzy cechy kształtu, zmierzone osobno
+
+Materiał: 1 187 aktów próbki, które rozbiór odrzuca. Blok wycinany jest z korpusu
+i odkładany jako jednostka `zalacznik`, więc nic z tekstu nie ginie.
+
+| cecha rozpoznająca wiersz tabeli | aktów przechodzi | zysk |
+|---|---:|---:|
+| gęstość cyfr powyżej 30 % | 99 | 8,3 % |
+| co najmniej dwa odstępy kolumnowe (3 spacje) | 133 | 11,2 % |
+| brak osobowej formy czasownika | 272 | 22,9 % |
+| brak czasownika **i** (cyfry albo kolumny) | 181 | 15,2 % |
+
+Sam brak czasownika daje najwięcej, ale przegląd ręczny 25 aktów dołożonych tą regułą
+wykazał **3 wycięcia w środku zdania**: ciąg powołań („zmienioną zarządzeniami Nr
+3014/3/10 z dnia 26 lutego 2010 r., …") i historię publikacyjną z podstawy prawnej
+(„Nr 17, poz. 141, Nr 94, poz. 788…") są gęste od cyfr i bezczasownikowe, a przepisem
+być nie przestają. Precyzja około **0,86**, poniżej progu.
+
+**Wdrożono regułę węższą: brak czasownika ORAZ co najmniej dwa odstępy kolumnowe.**
+Powołanie w zdaniu odstępów kolumnowych nie ma — składa się ciągiem. Przegląd ręczny
+25 aktów dołożonych tą regułą: **25 tabel, zero wycięć w zdaniu**.
+
+### Cztery warunki twarde, liczone na każdym akcie
+
+1. **Blok nie niesie znacznika paragrafu** — ani na początku wiersza, ani w środku.
+   Złapał 3 akty próbki, w tym takie, z których wycięcie zabrałoby §§ 8, 9 i 10.
+2. **Suma długości części równa się długości korpusu** — nic nie ginie po drodze.
+3. **Przedmiot aktu z metryki zostaje w części zachowanej** (dopasowanie przybliżone).
+   Złapał 2 akty próbki, w których blok „tabelaryczny" był początkiem aktu.
+4. **Rozbiór idzie drugi raz wyłącznie po odrzuceniu bramką tabelaryczną.** Akt, który
+   przechodzi za pierwszym razem, drugiego przebiegu nie widzi.
+
+Warunek 1 zadziałał tam, gdzie ocena precyzji by nie zdążyła: numery paragrafów po
+wycięciu muszą być tym samym zbiorem, co znaczniki `§` w korpusie przed wycięciem.
+
+### Addytywność zmierzona wprost
+
+Próbka losowa 1 500 aktów z całego prawa miejscowego, rozbiór przed zmianą i po niej:
+**0 aktów zabranych, 0 jednostek zmienionych, 2 akty dołożone (0,13 %)**.
+
+### Bieg
+
+`tabela-bez-naglowka-2026-09-16`: wejście **34 382** akty (bez 161 aktów ponad 40 MB
+tekstu, które idą osobnym biegiem o małej równoległości), **3 989 aktów pociętych
+(11,6 %)**, **236 787 jednostek**, z tego **49 149 jednostek `zalacznik`**;
+41 129 bloków tabelarycznych, 18,1 mln znaków wyjętych z korpusu do załączników.
+Cztery procesy, 9 minut.
+
+Sprawdziany po biegu: żaden akt biegu nie ma jednostek z innego biegu (0), każdy akt
+biegu ma co najmniej jeden paragraf (0 bez), wpisy kolejki tylko własne (3 989),
+ślady poprzednich biegów nietknięte — 34 543 pozycje obu grup nadal otwarte.
+
+Cofnięcie:
+
+    DELETE FROM prawo_miejscowe_budowa.jednostka_redakcyjna WHERE bieg LIKE 'tabela-bez-naglowka-2026-09-16%';
+    DELETE FROM prawo_miejscowe_budowa.kolejka_reczna       WHERE bieg LIKE 'tabela-bez-naglowka-2026-09-16%';
+
+### Co zostaje w kolejce
+
+Z 34 382 aktów wejścia dalej odrzuconych **30 444**: jednostka dłuższa niż próg 18 872,
+gęsta od cyfr 10 975, pominięty numer bez znaku § 479, luka w numeracji 110, reszta 8.
+Powód dla tych 29 847 zawęża się do: **tabela bez nagłówka, której wierszy nie
+rozstawiono kolumnowo** — skład ciasny albo jednokolumnowy. Odstępu kolumnowego tam
+nie ma, więc rozpoznanie wymaga innej cechy niż kształt wiersza i jest osobną robotą.

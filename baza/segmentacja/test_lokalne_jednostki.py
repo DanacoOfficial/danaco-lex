@@ -485,3 +485,70 @@ def test_zywa_pagina_dziennika_nie_jest_trescia():
     w = lj.segmentuj(tekst)
     assert w.powod_odrzucenia is None
     assert "Dz enn k" not in " ".join(j.tekst for j in w.jednostki)
+
+
+# ── blok tabelaryczny wsunięty pod paragraf bez nagłówka załącznika ─────────────
+
+def _akt_z_tabela(wiersze_tabeli: str) -> str:
+    return (
+        "    § 1. Ustala się zmiany w planie dochodów budżetu gminy na rok 2020 zgodnie\n"
+        "z poniższym zestawieniem.\n"
+        + wiersze_tabeli +
+        "    § 2. Wykonanie uchwały powierza się Wójtowi Gminy.\n"
+        "    § 3. Uchwała wchodzi w życie z dniem podjęcia.\n"
+    )
+
+
+TABELA = (
+    "    Dział   Rozdział     §        Nazwa                       Zwiększenia\n"
+    "    600                           Transport i łączność           15 000,00\n"
+    "            60016                 Drogi publiczne gminne         15 000,00\n"
+    "                        4300      Zakup usług pozostałych        15 000,00\n"
+)
+
+
+def test_blok_tabelaryczny_idzie_do_zalacznika_a_akt_przechodzi():
+    """Tabela bez nagłówka nie jest treścią przepisu — wychodzi z korpusu osobno."""
+    tekst = _akt_z_tabela(TABELA * 30)
+    w = lj.segmentuj(tekst, "zmiany w planie dochodów budżetu gminy na rok 2020")
+    assert w.powod_odrzucenia is None
+    assert [j.oznaczenie for j in w.jednostki if j.poziom == "paragraf"] == ["1", "2", "3"]
+    tabele = [j for j in w.jednostki
+              if j.poziom == "zalacznik" and j.oznaczenie.startswith("tabela bez nagłówka")]
+    assert len(tabele) == 1
+    assert "Drogi publiczne gminne" in tabele[0].tekst
+    assert "Drogi publiczne gminne" not in " ".join(
+        j.tekst for j in w.jednostki if j.poziom == "paragraf")
+
+
+def test_blok_ze_znacznikiem_paragrafu_nie_jest_wycinany():
+    """Warunek twardy: blok niosący znacznik paragrafu zostaje w korpusie."""
+    tabela = TABELA.replace("    600  ", "    § 7. ")
+    w = lj.segmentuj(_akt_z_tabela(tabela * 30), None)
+    assert w.powod_odrzucenia in lj.POWODY_TABELI
+
+
+def test_wyciecie_nie_rusza_aktu_ktory_i_tak_przechodzi():
+    """Rozbiór idzie drugi raz wyłącznie po odrzuceniu bramką tabelaryczną."""
+    tekst = _akt_z_tabela(TABELA)
+    w = lj.segmentuj(tekst, None)
+    assert w.powod_odrzucenia is None
+    assert not [j for j in w.jednostki if str(j.oznaczenie).startswith("tabela bez")]
+    assert "Drogi publiczne gminne" in " ".join(
+        j.tekst for j in w.jednostki if j.poziom == "paragraf")
+
+
+def test_stary_przypadek_nadal_trafia_do_kolejki():
+    """Jednostka przerośnięta tekstem, który nie jest tabelą, nadal idzie do kolejki."""
+    zdanie = ("Na terenie oznaczonym symbolem MN dopuszcza się zabudowę mieszkaniową "
+              "jednorodzinną wraz z niezbędną infrastrukturą techniczną. ")
+    w = lj.segmentuj(_akt_z_tabela(zdanie * 200 + "\n"), None)
+    assert w.jednostki == []
+    assert w.powod_odrzucenia in lj.POWODY_TABELI
+
+
+def test_przedmiot_aktu_musi_zostac_w_czesci_zachowanej():
+    """Bramka metryki: blok niosący przedmiot aktu nie jest tabelą do wycięcia."""
+    tekst = _akt_z_tabela(TABELA * 30)
+    w = lj.segmentuj(tekst, "Drogi publiczne gminne zestawienie zwiększeń 60016 4300")
+    assert w.powod_odrzucenia in lj.POWODY_TABELI
