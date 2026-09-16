@@ -71,12 +71,37 @@ LIMIT_CZASU_PDF = 180
 WATKI = [8]
 
 
+SOCKS = [""]
+
+
+def przez_curl(adres: str, limit_czasu: int) -> bytes:
+    """Pobranie tunelem SOCKS — urllib nie zna tego protokołu, curl zna."""
+    polecenie = [
+        "curl", "-sS", "-k", "-L", "--compressed",
+        "--socks5-hostname", SOCKS[0],
+        "-m", str(limit_czasu),
+        "-A", NAGLOWKI["User-Agent"],
+        "-H", f"Accept-Language: {NAGLOWKI['Accept-Language']}",
+        adres,
+    ]
+    wynik = subprocess.run(polecenie, capture_output=True, timeout=limit_czasu + 30)
+    if wynik.returncode != 0:
+        raise OSError(f"curl {wynik.returncode}: {wynik.stderr.decode(errors='replace')[:200]}")
+    return wynik.stdout
+
+
 def siec(adres: str, limit_czasu: int = LIMIT_CZASU) -> bytes:
-    """Treść spod adresu, z ponowieniami i rozpakowaniem kompresji."""
+    """Treść spod adresu, z ponowieniami i rozpakowaniem kompresji.
+
+    Część serwisów odpowiada tylko części adresów wyjściowych — wtedy ruch idzie
+    tunelem SOCKS na inny adres (klucz `--socks`).
+    """
     adres = urllib.parse.quote(adres, safe=":/?&=#%+,~@!$'()*;[]")
     ostatni: Exception | None = None
     for proba in range(PROBY):
         try:
+            if SOCKS[0]:
+                return przez_curl(adres, limit_czasu)
             zadanie = urllib.request.Request(adres, headers=NAGLOWKI)
             with urllib.request.urlopen(zadanie, timeout=limit_czasu, context=KONTEKST) as odp:
                 dane = odp.read()
@@ -391,8 +416,10 @@ def main() -> int:
         "--tylko-wykazy", action="store_true", help="samo rozpoznanie liczby pozycji"
     )
     parser.add_argument("--watki", type=int, default=WATKI[0])
+    parser.add_argument("--socks", default="", help="tunel SOCKS, np. 127.0.0.1:18081")
     args = parser.parse_args()
     WATKI[0] = args.watki
+    SOCKS[0] = args.socks
     wybrane = {s.strip().lower() for s in args.publikatory.split(",")} if args.publikatory else None
     bieg(wybrane, args.tylko_wykazy, args.watki)
     return 0
