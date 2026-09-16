@@ -59,7 +59,8 @@ def main() -> int:
     def na_liczbe(x: str) -> int:
         return int(x.replace(" ", "")) if x != "—" else 0
 
-    razem = na_liczbe(akty_c) + na_liczbe(akty_m) + na_liczbe(akty_ue)
+    akty_res = licz("select count(*) from dzienniki_resortowe_budowa.akt_resortowy")
+    razem = na_liczbe(akty_c) + na_liczbe(akty_m) + na_liczbe(akty_ue) + na_liczbe(akty_res)
 
     L.append("## Akty prawne\n")
     L.append("| Zbiór | Aktów |")
@@ -68,6 +69,7 @@ def main() -> int:
     L.append(f"| Dziennik Ustaw i Monitor Polski | {akty_c} |")
     L.append(f"| Prawo miejscowe | {akty_m} |")
     L.append(f"| Prawo Unii Europejskiej | {akty_ue} |")
+    L.append(f"| Dzienniki urzędowe ministrów i urzędów | {akty_res} |")
     L.append("")
     L.append(f"Poza tym w bazie: interpretacje podatkowe — {inter}.")
     L.append("")
@@ -152,6 +154,17 @@ def main() -> int:
         ("Powiązania między aktami UE", "select count(*) from prawo_ue_budowa.powiazanie_ue"),
         ("Odesłania polskich aktów do dyrektyw", "select count(*) from prawo_ue_budowa.odeslanie_polskie"),
         ("Deskryptory EuroVoc", "select count(*) from prawo_ue_budowa.deskryptor_eurovoc"),
+    ]:
+        L.append(f"| {nazwa} | {licz(sql)} |")
+    L.append("")
+
+    L.append("### Dzienniki resortowe w bazie\n")
+    L.append("| Zasób | Pozycji |")
+    L.append("|---|---:|")
+    for nazwa, sql in [
+        ("Publikatory", "select count(*) from dzienniki_resortowe_budowa.publikator"),
+        ("Akty resortowe", "select count(*) from dzienniki_resortowe_budowa.akt_resortowy"),
+        ("— z treścią", "select count(*) from dzienniki_resortowe_budowa.tekst_aktu"),
     ]:
         L.append(f"| {nazwa} | {licz(sql)} |")
     L.append("")
