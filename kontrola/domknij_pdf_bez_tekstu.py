@@ -40,8 +40,16 @@ R_PODKR = re.compile(r"^(?P<pub>DU|MP)_(?P<rok>\d{4})_(?P<poz>\d+)$")
 
 
 def cel_w_skladzie(pdf: Path) -> Path | None:
-    """Nazwa pliku w skladzie wedle oznaczenia wydawcy — nigdy naszego."""
+    """Nazwa pliku w skladzie wedle oznaczenia wydawcy — nigdy naszego.
+
+    `eli-U` zostaje poza skladem: to tekst ujednolicony, czyli brzmienie zlozone
+    na dany dzien, a nie wydanie ogloszone przez wydawce. Wpisanie go pod pozycje
+    dziennika podmienialoby tekst ogloszony tekstem, ktorego wydawca pod ta
+    pozycja nie oglosil — blad popelniony juz raz w tym projekcie i wycofany.
+    """
     czesci = pdf.parts
+    if "eli-U" in czesci:
+        return None
     m = R_PODKR.match(pdf.stem)
     if m:
         galaz = "DzU" if m.group("pub") == "DU" else "MP"
@@ -54,6 +62,15 @@ def cel_w_skladzie(pdf: Path) -> Path | None:
         if kandydat.exists():
             return kandydat
         return SKLAD / galaz / rok / f"{galaz}_{rok}_{reszta}.txt"
+    # <galaz>/<rok>/<pozycja>.pdf — pozycja gola (38.pdf) albo siedmiocyfrowa
+    if len(czesci) >= 3 and czesci[-3] in ("DU", "MP") and czesci[-2].isdigit():
+        galaz = "DzU" if czesci[-3] == "DU" else "MP"
+        rok, trzon = czesci[-2], re.sub(r"[-_].*$", "", pdf.stem)
+        if trzon.isdigit():
+            kandydat = SKLAD / galaz / rok / f"{galaz}_{rok}_{int(trzon)}.txt"
+            if kandydat.exists():
+                return kandydat
+            return SKLAD / galaz / rok / f"{galaz}_{rok}_{trzon}.txt"
     if "lokalne" in czesci or "prawo-miejscowe-skany" in czesci:
         klucz = "lokalne" if "lokalne" in czesci else "prawo-miejscowe-skany"
         i = czesci.index(klucz)

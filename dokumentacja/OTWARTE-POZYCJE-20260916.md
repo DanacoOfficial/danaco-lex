@@ -17,3 +17,10 @@
 11. 214 aktów centralnych bez tekstu — sprawdzić, czy wydawca naprawdę nie ma
 12. Kontrola składu na całości — zero naruszeń
 13. Sprzątanie: artefakty, pliki tymczasowe, katalogi robocze
+
+## Błąd biegu do cofnięcia (20:42)
+Bieg `dzienniki-resortowe-domkniecie-20260916` wczytuje CAŁY skład ponownie, nie
+różnicę — ładowarka nie pomija aktów już wczytanych pod innym znacznikiem biegu.
+Baza urosła 27 790 → 41 158 przy składzie 28 409, czyli same duplikaty.
+Cofnięcie: `dzienniki_resortowe_wczytaj.py --cofnij dzienniki-resortowe-domkniecie-20260916`.
+Potem wczytać wyłącznie różnicę 619 aktów (GDDKiA po OCR).

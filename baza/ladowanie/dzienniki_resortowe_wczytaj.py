@@ -16,6 +16,7 @@ Użycie:
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import sys
 from pathlib import Path
@@ -34,7 +35,7 @@ PARTIA = 500
 
 
 def polaczenie() -> psycopg.Connection:
-    return psycopg.connect("dbname=lex", autocommit=False)
+    return psycopg.connect(os.environ.get("DANACO_LEX_DSN", "dbname=lex"), autocommit=False)
 
 
 def publikatory_ze_skladu() -> list[dict]:
