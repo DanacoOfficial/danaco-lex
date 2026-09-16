@@ -14,6 +14,10 @@ rozbite na samorządy, a nie podane sumą.
 Samorząd, który nic nie ogłasza, NIE jest luką. Stoi w wykazie z powodem, żeby
 następna sesja nie szukała go po raz drugi.
 
+`kontrola/zgodnosc_galezi.py` liczy to samo dla pięciu gałęzi naraz, ale gałąź
+`SamorzadZaw` widzi jako jeden wiersz. Ten skrypt rozbija ją na samorządy —
+bo tu różnica „wydawca — skład" bierze się z innego powodu u każdego wydawcy.
+
 Użycie:
     DANACO_LEX_DSN=… python-lex kontrola/rozjazd_samorzady.py
 """

@@ -80,6 +80,11 @@ R_ROK = re.compile(r"z\s+dnia\s+\d{1,2}\s+\S+\s+(\d{4})\s*r", re.I)
 KRESKA = r"\s*[-\u2010-\u2015]\s*"
 R_NUMER_IARP = re.compile(r"\bO" + KRESKA + r"0*(\d+)[A-Za-z]?" + KRESKA
                           + r"([IVXL]+)" + KRESKA + r"(\d{4})\b", re.I)
+# KILW numeruje „Nr 28/2010/V": rok stoi w samym oznaczeniu. Brac go z daty
+# slownej nie wolno — u tego wydawcy tekst powstaje z OCR, a rozpoznana data
+# bywa uszkodzona („z dnia 9 grudnia 20160 r."), przez co wzor wspolny siegal
+# po rok z powolanej ustawy i akt z 2010 r. ladowal w skladzie jako akt z 1990 r.
+R_NUMER_KILW = re.compile(r"\bNr\s*(\d+[a-zA-Z]?)\s*/\s*(\d{4})\s*/\s*([IVXL]+)", re.I)
 
 # Nastawy wydawców. `organy` to etykieta z nagłówka aktu -> człon nazwy pliku;
 # kolejność ma znaczenie, bo nazwa prezydium zawiera nazwę rady.
@@ -117,6 +122,7 @@ WYDAWCY: dict[str, dict] = {
         "organy": (("Prezydium Krajowej Rady Lekarsko-Weterynaryjnej", "pkrlw"),
                    ("Krajowej Rady Lekarsko-Weterynaryjnej", "krlw"),
                    ("Krajowego Zjazdu Lekarzy Weterynarii", "kzlw")),
+        "numer": "kilw",
     },
     "iarp": {
         "nazwa": "Izba Architektów Rzeczypospolitej Polskiej",
@@ -198,6 +204,11 @@ def oznaczenie(samorzad: str, organy: tuple, tekst: str,
         if m is None:
             return None
         numer_txt, kadencja, rok_txt = m.group(1), m.group(2), m.group(3)
+    elif wzor_numeru == "kilw":
+        m = R_NUMER_KILW.search(glowa)
+        if m is None:
+            return None
+        numer_txt, rok_txt, kadencja = m.group(1), m.group(2), m.group(3)
     else:
         numer = R_NUMER.search(glowa) or R_NUMER_PROSTY.search(glowa)
         rok = R_ROK.search(glowa)

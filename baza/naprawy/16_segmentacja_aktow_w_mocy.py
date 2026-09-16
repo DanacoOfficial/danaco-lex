@@ -70,6 +70,7 @@ gdy tekst odpowiada stanowi bieżącemu, inaczej 'historyczne'; pewnosc
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import os
 import random
@@ -304,6 +305,29 @@ def potnij(poziom: str, tekst: str, wlasna_pozycja: int | None = None) -> list[t
     return fragmenty
 
 
+_N6_ROZBIOR = None
+
+
+def rozbior_n6(tekst: str, poziom: str):
+    """Zbior numerow poziomu najwyzszego wg niezaleznego rozbioru N6 (`segmentuj_przepisy`).
+
+    Druga, starsza implementacja cieca: inny tokenizator, wlasna obsluga cudzyslowow,
+    przypisow i indeksow gornych. Sluzy za miare zastepcza tam, gdzie zbioru z prawda
+    nie ma — regule bez wlasnej miary mierzy sie regula juz dowiedziona.
+    """
+    global _N6_ROZBIOR
+    if _N6_ROZBIOR is None:
+        sp = importlib.util.spec_from_file_location(
+            "segmentuj_przepisy", KORZEN / "baza/segmentacja/segmentuj_przepisy.py")
+        _N6_ROZBIOR = importlib.util.module_from_spec(sp)
+        sp.loader.exec_module(_N6_ROZBIOR)
+    try:
+        jedn = _N6_ROZBIOR.segmentuj(tekst or "")
+    except (AttributeError, IndexError, KeyError, TypeError, ValueError, re.error):
+        return None
+    return {j["numer"] for j in jedn if j["typ"] == poziom}
+
+
 def sygnaly_n6() -> dict[str, str]:
     """eli → powód odrzutu z N6 (`akty.jsonl`): wada numeracji albo cytaty."""
     plik = N6 / "akty.jsonl"
@@ -327,6 +351,12 @@ def sygnaly_n6() -> dict[str, str]:
 # gwarantuje, że dwie paczki nie sięgną po ten sam akt.
 RESZTA: int | None = None
 MODUL = 5
+# Rejestr aktow, ktorym bieg rozciecia stron dziennika podmienil tekst. Dla nich
+# zapisany sygnal N6 opisuje tekst, ktorego juz nie ma — liczy sie od nowa.
+REJESTR_ROZCIECIA = ""
+IDY_ROZCIECIA: set[int] = set()
+# Dwa akty ze sladem sasiada w tresci — do przegladu recznego, nie przez bramke.
+SLAD_SASIADA = {"MP/1947/759", "MP/1946/104"}
 # Zdjęcie dwóch zastanych wyłączeń (`O-ocr`, `MP/` sprzed 2000) — patrz komentarz
 # w zapytaniu niżej. Domyślnie wyłączone: to decyzja, nie zmiana cicha.
 PELNY_ZAKRES = False
@@ -392,12 +422,20 @@ def wybrany_poziom(row: dict) -> str:
 
 def zbadaj(row: dict, n6: dict) -> tuple[list[tuple[int, str]] | None, str | None]:
     """Zwraca (fragmenty, None) gdy akt przechodzi bramkę, inaczej (None, powod)."""
+    if row["eli"] in SLAD_SASIADA:
+        return None, "slad-sasiada-do-przegladu"
     powod_n6 = n6.get(row["eli"])
+    # Akt z rejestru rozciecia ma inny tekst niz ten, na ktorym N6 liczyl swoj
+    # sygnal — zapisany powod opisuje plik, ktorego juz nie ma. Liczymy od nowa:
+    # pre-filtr pomijamy, a poprawnosc ciecia sprawdzamy zgodnoscia z niezaleznym
+    # rozbiorem N6 na tekscie biezacym.
+    po_rozcieciu = row["id"] in IDY_ROZCIECIA
     # Tani pre-filtr N6 opieral sie na zdaniu "bramka ciaglosci i tak by ten akt
     # odrzucila". Przy zdejmowaniu glowy zdanie przestaje byc prawdziwe: wada
     # numeracji, ktora N6 zobaczyl, to wlasnie cudzy ogon na poczatku pliku.
     # Sygnal o naglowkach w cytatach zostaje — mowi o czym innym.
-    if powod_n6 and not (PRZYTNIJ_GLOWE and powod_n6 == "n6-numeracja-nieciagla"):
+    if powod_n6 and not po_rozcieciu and not (
+            PRZYTNIJ_GLOWE and powod_n6 == "n6-numeracja-nieciagla"):
         return None, powod_n6
     poziom = (poziom_aktu(row["typ"], row["tekst"] or "")
               if POZIOMY_NIZSZE else POZIOM[row["typ"]])
@@ -405,6 +443,15 @@ def zbadaj(row: dict, n6: dict) -> tuple[list[tuple[int, str]] | None, str | Non
         frag = potnij(poziom, row["tekst"] or "", row.get("pozycja"))
     except Odrzut as o:
         return None, o.powod
+    if po_rozcieciu and powod_n6:
+        # Miara zastepcza dla materialu bez zbioru z prawdą: rozbior N6 na tym samym
+        # tekscie nie moze widziec wiecej jednostek poziomu najwyzszego niz bramka.
+        # Gdy widzi — akt jest podciety i idzie do kolejki, nie do bazy.
+        zbior_n6 = rozbior_n6(row["tekst"], poziom)
+        if zbior_n6 is None:
+            return None, "n6-biezacy-blad-rozbioru"
+        if zbior_n6 and not zbior_n6 <= {str(n) for n, _ in frag}:
+            return None, "n6-biezacy-widzi-wiecej-jednostek"
     od, do_ = row["od"], row["do_"]
     if od is not None and do_ is not None and do_ <= od:
         # Cały akt uchylony nie później, niż wszedł w życie — zakres pusty dla
@@ -564,6 +611,7 @@ def na_sucho(pol, probka: int, dowod: bool) -> int:
         "takze_nieobowiazujace": TAKZE_NIEOBOWIAZUJACE,
         "poziomy_nizsze": POZIOMY_NIZSZE,
         "przytnij_glowe": PRZYTNIJ_GLOWE,
+        "rejestr_rozciecia": REJESTR_ROZCIECIA,
         "typy": list(TYPY),
         "probka_kandydatow": probka or "wszystkie",
         "kandydatow_zbadanych": licz["kandydatow"],
@@ -677,6 +725,8 @@ def wczytaj(pol, partia: int, maks_aktow: int = 0) -> int:
                                "takze_nieobowiazujace": TAKZE_NIEOBOWIAZUJACE,
                                "poziomy_nizsze": POZIOMY_NIZSZE,
                                "przytnij_glowe": PRZYTNIJ_GLOWE,
+                               "rejestr_rozciecia": REJESTR_ROZCIECIA,
+                               "aktow_w_rejestrze_rozciecia": len(IDY_ROZCIECIA),
                                "rejestr_cofniecia":
                                f"naprawy.podjednostki_wstawione WHERE bieg='{bieg}'"},
                               ensure_ascii=False)))
@@ -778,14 +828,18 @@ def main() -> int:
                     help="dla aktów bez art./§ tnij na ust./pkt (poziom z treści)")
     ap.add_argument("--takze-nieobowiazujace", action="store_true",
                     help="bierz też akty uchylone (domyślnie tylko w mocy)")
+    ap.add_argument("--rejestr-rozciecia", default="",
+                    help="tabela rejestru rozciecia stron; dla jej aktow zapisany "
+                         "sygnal N6 zastapiony rozbiorem na tekscie biezacym")
     ap.add_argument("--typy", default="",
                     help="ogranicz do typów po przecinku, np. 'Ustawa'")
     a = ap.parse_args()
-    global RESZTA, MODUL, PELNY_ZAKRES, PRZYROSTEK, TAKZE_NIEOBOWIAZUJACE, TYPY, POZIOMY_NIZSZE, PRZYTNIJ_GLOWE
+    global RESZTA, MODUL, PELNY_ZAKRES, PRZYROSTEK, TAKZE_NIEOBOWIAZUJACE, TYPY, POZIOMY_NIZSZE, PRZYTNIJ_GLOWE, REJESTR_ROZCIECIA, IDY_ROZCIECIA
     RESZTA, MODUL, PELNY_ZAKRES = a.reszta, a.modul, a.pelny_zakres
     TAKZE_NIEOBOWIAZUJACE = a.takze_nieobowiazujace
     POZIOMY_NIZSZE = a.poziomy_nizsze
     PRZYTNIJ_GLOWE = a.przytnij_glowe
+    REJESTR_ROZCIECIA = a.rejestr_rozciecia
     if a.typy:
         wybrane = tuple(t.strip() for t in a.typy.split(",") if t.strip())
         nieznane = [t for t in wybrane if t not in POZIOM]
@@ -798,6 +852,12 @@ def main() -> int:
     random.seed(16)
     pol = psycopg.connect(DSN)
     pol.execute("SET statement_timeout = 0")
+    if REJESTR_ROZCIECIA:
+        if not re.fullmatch(r"[a-z_]+\.[a-z0-9_]+", REJESTR_ROZCIECIA):
+            ap.error("--rejestr-rozciecia: nazwa postaci schemat.tabela")
+        with pol.cursor() as k:
+            k.execute(f"SELECT akt_id FROM {REJESTR_ROZCIECIA}")
+            IDY_ROZCIECIA = {r[0] for r in k.fetchall()}
     if a.wczytaj:
         return wczytaj(pol, a.partia, a.maks_aktow)
     return na_sucho(pol, a.probka, not a.bez_dowodu)

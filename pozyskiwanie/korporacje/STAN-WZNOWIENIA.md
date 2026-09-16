@@ -53,12 +53,17 @@ Bieg `samorzady_pobierz.py` odkłada PDF bez warstwy tekstowej do
 `do-przegladu.tsv`. Skany zostają na dysku na stałe — to jedyny egzemplarz
 obrazu.
 
-**Czego brakuje, żeby puścić na nich OCR.** `ocr_skanow.py` pracuje na parze
-`wykaz.jsonl` wydawcy plus reguła nazw z tablicy `NAZWY`, a nowi wydawcy wykazu
-nie mają: `samorzady_pobierz.py` czyta oznaczenie z nagłówka aktu, nie z wykazu.
-Przed OCR-em trzeba więc albo dołożyć do `NAZWY` regułę czytającą oznaczenie
-z samego rozpoznanego tekstu, albo zbudować `wykaz.jsonl` z listy wydawcy.
-Zanim to powstanie, skany czekają — i to jest stan jawny, nie luka po cichu.
+**Czym je rozpoznać.** `ocr_skanow.py` pracuje na parze `wykaz.jsonl` wydawcy
+plus reguła nazw z tablicy `NAZWY`, a nowi wydawcy wykazu nie mają. Dlatego stoi
+obok osobny bieg — `ocr_nowych_samorzadow.py` — który oznaczenie aktu czyta
+z **rozpoznanego tekstu**, tą samą funkcją i tą samą bramką jakości, których
+używa `samorzady_pobierz.py`:
 
-Najwięcej skanów mają architekci (IARP) i lekarze weterynarii (KILW); u KILW
-warstwy tekstowej nie ma praktycznie wcale.
+    OMP_THREAD_LIMIT=1 python3 pozyskiwanie/korporacje/ocr_nowych_samorzadow.py \
+        --samorzad kilw --rownolegle 6
+
+Bieg jest wznawialny: skan odnotowany w `skany/_ocr-zrobione.tsv` jest pomijany
+razem z powodem, dla którego nie wszedł do składu.
+
+Najwięcej skanów mają architekci (IARP, 866) i lekarze weterynarii (KILW, 362);
+u KILW warstwy tekstowej nie ma praktycznie wcale i cały zbiór powstał z OCR.

@@ -90,13 +90,23 @@ są trzy i każdy ma swoje miejsce na dysku:
 
 Dwa samorządy dały po dwa akty i te dwie dwójki znaczą co innego.
 
-**KILW — 673 pozycje u wydawcy, 2 w składzie. To nie znaczy, że samorząd ogłasza
-dwa akty.** Rozkład zmierzony: **362 skany** bez warstwy tekstowej (sprawdzone:
-jednostronicowe PDF-y, zero znaków warstwy tekstowej, 28 MB — leżą w `skany/`
-i czekają na OCR), **186 martwych odnośników** wydawcy (stare adresy `docman`,
-404 także po przejściu przekierowania — sprawdzone osobnym żądaniem), 72 akty
-z nieczytelnym nagłówkiem, 51 załączników. Bramkę jakości przeszły 2. Materiał
-**jest** i **jest na naszym dysku** — brakuje mu rozpoznania obrazu, nie pobrania.
+**KILW — 673 pozycje u wydawcy. Po pobraniu w składzie stały 2, po OCR stoi 245.**
+Pierwszy pomiar mówił „2" i byłby fałszywym wnioskiem, gdyby go zostawić bez
+rozbioru. Rozkład zmierzony: **362 skany** bez warstwy tekstowej (jednostronicowe
+PDF-y, zero znaków warstwy tekstowej, 28 MB), **186 martwych odnośników** wydawcy
+(stare adresy `docman`, 404 także po przejściu przekierowania — sprawdzone osobnym
+żądaniem), 72 akty z nieczytelnym nagłówkiem, 51 załączników.
+
+Skany poszły przez `ocr_nowych_samorzadow.py` i dały 172 teksty oraz 73
+załączniki; 106 nie dało rozpoznać oznaczenia, 4 nie przeszły progu — jedne
+i drugie stoją z powodem w `skany/_ocr-zrobione.tsv`. **Cały zbiór KILW w składzie
+pochodzi z naszego OCR**: wydawca warstwy tekstowej nie daje praktycznie wcale.
+
+Uwaga dla następnego biegu: **rok aktu KILW bierze się z oznaczenia**
+(`Nr 28/2010/V`), nie z daty słownej w tekście. Data rozpoznana z obrazu bywa
+uszkodzona („z dnia 9 grudnia 20160 r."), przez co wspólny wzór sięgał po rok
+z powołanej ustawy i akt z 2010 r. lądował jako akt z 1990 r. Reguła wydawcy stoi
+w `samorzady_pobierz.py` jako `R_NUMER_KILW`.
 
 **PIRP — 6 plików u wydawcy, 2 w składzie. Tu dwójka znaczy, co mówi.** Izba
 ogłasza w swoim BIP statut, kodeks etyki i zasady reklamy — i nic ponadto.

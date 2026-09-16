@@ -38,3 +38,31 @@ informacyjnie — ich domknięcie wymaga decyzji o zakresie, nie samej naprawy.
 | niska | wektory | Punkty w kolekcjach testowych Qdranta (`lex_przepisy_rozczl`, `lex_przepisy_trzy`) — do skasowania po decyzji o postaci wektora | 180086 | 0 | otwarte |
 
 Danaco Core CRS v1.1.0 / © Danaco Holding Group
+## Brzmienia zaczynające się po dacie uchylenia aktu — 240 aktów
+
+**Stan: 16.09.2026. Wada segmentacji, do przejęcia przez obszar `akty.jednostka`/segmentacja.**
+
+Przy domykaniu górnych granic brzmień aktów nieobowiązujących (bieg
+`granica-brzmien-20260916`, skrypt `baza/naprawy/36_granica_brzmien_nieobowiazujacych.py`)
+wyszło na jaw, że **11 233 brzmienia w 240 aktach mają dolną granicę późniejszą albo
+równą dacie uchylenia aktu podanej przez wydawcę**. Takie brzmienie nie mogło nigdy
+obowiązywać: przepis zaczyna się w dniu, w którym aktu już nie ma.
+
+Przykład: `DU/1919/235`, uchylony 28.08.1924, ma brzmienia otwarte od 01.04.1929.
+
+Tych brzmień **nie ruszono** — domknięcie ich datą uchylenia dałoby zakres pusty albo
+odwrócony, a data z wydawcy jest tu wiarygodniejsza od dolnej granicy pochodzącej
+z cięcia tekstu. Akty noszą znacznik `granica-brzmien-sprzeczna-z-data` w `akty.akt.wady`.
+
+Do rozstrzygnięcia przez obszar segmentacji: skąd wzięła się dolna granica tych brzmień
+i czy nie jest to ślad przypięcia cudzego tekstu do aktu. Wykaz:
+
+```sql
+select a.eli, a.data_uchylenia, count(*)
+from akty.akt a
+join akty.jednostka j on j.akt_id = a.id
+join akty.brzmienie b on b.jednostka_id = j.id
+where a.wady @> array['granica-brzmien-sprzeczna-z-data']
+  and lower(b.obowiazuje) >= a.data_uchylenia
+group by 1, 2 order by 3 desc;
+```
