@@ -18,8 +18,12 @@ from __future__ import annotations
 
 import argparse
 import sys
+from pathlib import Path
 
 import psycopg
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ladowanie"))
+import wspolne as wsp                                               # noqa: E402
 
 SCHEMAT = "dzienniki_resortowe_budowa"
 PARTIA = 500
@@ -75,8 +79,16 @@ def sprawdz(bieg: str) -> int:
             (bieg,),
         )
         w_indeksie = kur.fetchone()[0]
+        # Sama rownosc trzech liczb nie mowi, ktory stan zaszedl. Akt bez numeru to
+        # KOLEJKA - ladowacz jeszcze pracuje i nic zlego sie nie dzieje. Akt
+        # z numerem i bez wiersza rejestru to UBYTEK: adres trwaly zajal inny wiersz,
+        # a ON CONFLICT DO NOTHING to przemilczal. Pomylenie tych dwoch stanow
+        # kosztowalo dwie pomylki w jednym dniu.
+        stan = wsp.rozjazd_numerowania(kur, SCHEMAT, "akt_resortowy",
+                                       "akt_resortowy", "danacolex_nr")
     print(f"akty: {aktow}, z numerem: {z_numerem}, w rejestrze: {w_indeksie}")
-    return 0 if aktow == z_numerem == w_indeksie else 1
+    print(wsp.opisz_rozjazd(stan, SCHEMAT), flush=True)
+    return 1 if stan["ubytek"] else 0
 
 
 def main() -> int:

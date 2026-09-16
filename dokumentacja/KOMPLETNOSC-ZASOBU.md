@@ -271,3 +271,60 @@ Stan bieżący zawsze w `zrodla/METRYKA-BAZY.md`; poniżej zmiany wobec pomiaru.
 Niezmienione pozostaje główne ustalenie: **największa dziura to roczniki 1999–2015 prawa
 miejscowego**, ok. 1,19 mln aktów, których nie ma wcale. Pobieranie idzie z czterech adresów,
 rocznik po roczniku wstecz.
+
+---
+
+## Jak sprawdzać kompletność — reguła dnia 16.09.2026
+
+**Sprawdzianem jest porównanie deklarowanego z pobranym i składu z bazą, nie brak komunikatu
+o błędzie.** Bieg, który kończy się bez wyjątku, nie dowodzi niczego — tego dnia cztery razy
+okazało się, że narzędzie melduje sukces, nie zrobiwszy tego, co miało.
+
+Cztery przypadki z jednego dnia, dla przykładu:
+
+* Ładowacz samorządów zawodowych wstawił **7 690 aktów bez wiersza w `wspolne.indeks`**.
+  Wpis do rejestru robi się z `ON CONFLICT DO NOTHING`, bo to chroni przy wznowieniu; przy
+  dwóch biegach naraz ta sama klauzula przemilczała zajęty adres trwały. Akty nie miały numeru
+  DanacoLex i były niewyszukiwalne, a bieg zameldował sukces. Wyszło z porównania liczby
+  wierszy w tabeli z liczbą plików w składzie.
+* OCR skanów NIL zameldował **8 177 aktów „do przeglądu"**, nie przerobiwszy żadnego: ścieżki
+  skanów nie było tam, gdzie jej szukał, OCR dostawał pusty plik, a bramka jakości uczciwie
+  odrzucała pustkę. Wyłapało to **tempo 211 plików na sekundę** — niemożliwe dla OCR.
+  Liczba zbyt dobra jest sygnałem tak samo jak liczba zbyt zła.
+* Bieg OCR prawa miejscowego **milczał dwadzieścia minut**, choć zapisał w tym czasie 10 104
+  pliki: `ProcessPoolExecutor.map` oddaje wyniki w kolejności zgłoszenia, więc jeden akt na
+  68 stron wstrzymał meldunki o wszystkich gotowych po nim. Postęp mierzy się liczbą plików
+  na dysku, nie ostatnią linią dziennika.
+* Wykaz braków prawa miejscowego pokazywał jako „nie pobrane" **2 285 aktów, których pobierać
+  nie ma czego** — PDF jest obrazem, `pdftotext` zwraca zero znaków. Braku nie da się ocenić
+  bez zajrzenia w treść.
+
+### Kolejka to nie ubytek
+
+Dwa stany wyglądają tak samo w prostym zliczeniu, a znaczą co innego:
+
+| stan | rozpoznanie | co to znaczy |
+|---|---|---|
+| **kolejka** | akt ma pustą kolumnę numeru | ładowacz jeszcze pracuje, przebieg numerujący to domknie — **nie jest to ubytek** |
+| **ubytek** | akt ma numer, ale nie ma wiersza w `wspolne.indeks` | adres trwały zajął inny wiersz, akt jest niewyszukiwalny |
+
+Pomylenie ich kosztowało tego dnia dwie pomyłki w przeciwne strony: raz wzięto kolejkę za
+ubytek (508 aktów resortowych, które po chwili same się ponumerowały), raz ubytek za sukces
+(te 7 690). Rozróżnia je `wspolne.rozjazd_numerowania`, a `wspolne.opisz_rozjazd` pisze
+komunikat mówiący wprost, który stan zaszedł.
+
+**Pomiar w trakcie biegu jest migawką.** Liczba aktów miejscowych bez wpisu w rejestrze wynosiła
+119 w chwili, gdy ładowacz wstawiał kolejną partię, i zero minutę później. Każdy pomiar robiony
+przy pracującym biegu trzeba oznaczyć godziną albo powtórzyć po jego zakończeniu.
+
+### Gdzie stoją kontrole
+
+* `baza/ladowanie/wspolne.sprawdz_indeks` — w ładowaczach, które **same** piszą do rejestru
+  (`samorzady_wczytaj`, `interpretacje_wczytaj`, `prawo_ue_wczytaj`). Rozjazd po partii przerywa
+  bieg i podaje adres trwały konfliktu.
+* `baza/ladowanie/wspolne.rozjazd_numerowania` — w przebiegach numerujących
+  (`baza/indeksy/prawo_miejscowe_indeks.py`, `baza/indeksy/dzienniki_resortowe_nr.py`).
+  Ładowacze `prawo_miejscowe_wczytaj` i `dzienniki_resortowe_wczytaj` do rejestru **nie piszą** —
+  wstawienie kontroli do nich zgłaszałoby rozjazd przy każdej partii.
+* `kontrola/kontrola_skladu.py` — reguły składu; jego próg 200 bajtów przepuszcza pliki z samą
+  żywą paginą, więc obok potrzebny jest sprawdzian treści, nie tylko rozmiaru.
