@@ -36,3 +36,27 @@ Bez pierwszego pomiaru drugi nic nie znaczy.
   poza kodeksami. To pozycja otwarta, nie wada zbioru.
 - Akty miejscowe, samorządowe, resortowe i unijne nie są tu reprezentowane —
   zbiór dotyczy prawa powszechnego krajowego.
+
+## Pomiar pierwszy — stan przed wektorowaniem produkcyjnym
+
+Wykonany `kontrola/pomiar_odniesienia.py` na usłudze zapytań (:8713, tor
+pełnotekstowy + wektorowy, złożenie wyłączone), wynik w
+`kontrola/pomiar-odniesienia.json`:
+
+| miara | wartość |
+|---|---|
+| trafienie@10 | 0,919 (193 z 210) |
+| średnie miejsce trafienia | 1,32 |
+| udział wyników z obcego działu prawa | 0,1121 |
+
+Wedle działów: budowlane, handlowe i podatkowe 1,00; karne 0,952; pracy
+i wykroczenia 0,929; cywilne 0,893; administracyjne i drogowe 0,857; ochrona
+zabytków i środowiskowe 0,786.
+
+Dwa wnioski:
+
+1. **Trafienie jest wysokie, bo zapytanie jest dosłownym fragmentem przepisu.**
+   Ta liczba to punkt odniesienia dla kolejnego pomiaru, nie ocena wyszukiwania.
+2. **Co dziewiąty wynik pochodzi z innego działu prawa.** To jest dokładnie ta
+   wada, którą kaskada filtrów ma zamknąć — i dziś nie ma czym, bo przypisania
+   aktów do działów w bazie nie ma. Pomiar daje jej wartość wyjściową: 11,21 %.
