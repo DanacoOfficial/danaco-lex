@@ -32,7 +32,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[1]
@@ -50,6 +50,7 @@ from odzysk_kwarantanny import (DOMENY, R_NAZWA, kod_publikatora,   # noqa: E402
 
 POWOD_OCR = "tresc-aktu-jest-obrazem-wymaga-ocr-pdf-sprawdzony-ponownym-pobraniem"
 LOKALNE = KORZEN / "zrodla" / "01-akty-prawne" / "lokalne"
+NARUSZENIA = KORZEN / "kontrola" / "naruszenia-skladu.txt"
 
 # Reguly odzysku znaku paragrafu - te same, ktorych uzywa bieg samorzadow,
 # czyli wzorce biegu 123 bez tego na cyfre 8.
@@ -152,6 +153,25 @@ def przerob(sciezka_txt: str) -> dict:
             "miary": mm, "kodowanie": naprawione}
 
 
+def wejscie_ponizej_progu() -> list[str]:
+    """Pliki, ktore kontrola skladu zglasza jako krotsze niz 200 bajtow.
+
+    To ten sam rodzaj wady, co puste skorupy: w pliku stoi sam naglowek albo
+    oznaczenie zalacznika, a wlasciwa tresc jest w PDF obrazem. Czesc ma przy tym
+    zepsute kodowanie strony 1250, ktorego dyzur kodowania nie naprawi, bo omija
+    pliki ponizej progu.
+    """
+    if not NARUSZENIA.exists():
+        return []
+    pliki = []
+    for linia in NARUSZENIA.read_text(encoding="utf-8").split("\n"):
+        if "tresc ponizej 200 B:" in linia:
+            wzgledna = linia.split("tresc ponizej 200 B:", 1)[1].strip()
+            if wzgledna.startswith("DzUrzWoj/"):
+                pliki.append(str(SKLAD / wzgledna))
+    return pliki
+
+
 def wejscie_puste() -> list[str]:
     """Pozycje z `_puste.txt`: akty, z ktorych pdftotext nie wyciagnal nic, bo PDF
     jest obrazem. Plik skladu dla nich nie powstal wcale, wiec trzeba go utworzyc.
@@ -186,11 +206,17 @@ def main() -> int:
     ap.add_argument("--sucho", action="store_true")
     ap.add_argument("--procesy", type=int, default=4)
     ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--zrodlo", choices=["kwarantanna", "puste"], default="kwarantanna")
+    ap.add_argument("--zrodlo", choices=["kwarantanna", "puste", "ponizej-progu"],
+                    default="kwarantanna")
     a = ap.parse_args()
 
-    pliki = wejscie_puste() if a.zrodlo == "puste" else wejscie()
-    pliki = [x for x in pliki if not Path(x).exists()] if a.zrodlo == "puste" else pliki
+    if a.zrodlo == "puste":
+        # Tu plik skladu jeszcze nie istnieje - bierzemy tylko te, ktorych brak.
+        pliki = [x for x in wejscie_puste() if not Path(x).exists()]
+    elif a.zrodlo == "ponizej-progu":
+        pliki = wejscie_ponizej_progu()
+    else:
+        pliki = wejscie()
     if a.limit:
         pliki = pliki[:a.limit]
     print(f"{time.strftime('%F %T')} do OCR: {len(pliki)} aktów, {a.procesy} procesów",
@@ -198,11 +224,18 @@ def main() -> int:
     COFNIECIE.mkdir(parents=True, exist_ok=True)
 
     liczniki: dict[str, int] = {}
+    do_kwarantanny: list[tuple[str, str]] = []
     kodowania = 0
     start = time.time()
     with ProcessPoolExecutor(a.procesy) as pula, RAPORT.open("w", encoding="utf-8") as raport:
         raport.write("plik\tstan\tznakow\tudzial_liter\tudzial_diakrytyki\tkodowanie\n")
-        for i, w in enumerate(pula.map(przerob, pliki), 1):
+        # as_completed, nie map: map oddaje wyniki w kolejnosci zgloszenia, wiec
+        # jeden akt olbrzymi (malopolskie 2020 poz. 3769 - 80 MB, 68 stron)
+        # wstrzymywal meldunki o wszystkich gotowych po nim. Log milczal 20 minut,
+        # choc bieg pracowal. Teraz kazdy gotowy akt melduje sie od razu.
+        biegi = {pula.submit(przerob, x): x for x in pliki}
+        for i, gotowe in enumerate(as_completed(biegi), 1):
+            w = gotowe.result()
             stan = w["stan"]
             liczniki[stan] = liczniki.get(stan, 0) + 1
             if w.get("kodowanie"):
@@ -213,13 +246,32 @@ def main() -> int:
                     shutil.copy2(cel, COFNIECIE / cel.name)
                 cel.parent.mkdir(parents=True, exist_ok=True)
                 cel.write_text(w["tekst"], encoding="utf-8")
+            elif not a.sucho and stan.startswith(("ocr-", "pdf-", "blad-")):
+                # Tekstu nie da sie odzyskac. Plik skladu, jezeli istnieje, zostaje
+                # pusta skorupa - wiec wpisujemy go do kwarantanny z powodem, zeby
+                # nie udawal pokrycia. Skan zostaje na dysku do kolejnego podejscia.
+                do_kwarantanny.append((w["plik"], stan))
             mm = w.get("miary") or {}
             raport.write(f"{w['plik']}\t{stan}\t{mm.get('znakow', '')}\t"
                          f"{mm.get('udzial_liter', '')}\t{mm.get('udzial_diakrytyki', '')}\t"
                          f"{int(bool(w.get('kodowanie')))}\n")
-            if i % 20 == 0:
+            if i % 20 == 0 or (time.time() - start) > 60 * (i // 20 + 1):
                 print(f"{time.strftime('%F %T')}   {i}/{len(pliki)} · {liczniki} · "
                       f"{i / max(time.time() - start, 1) * 60:.0f}/min", flush=True)
+
+    if do_kwarantanny and not a.sucho:
+        znane = set()
+        if KWARANTANNA.exists():
+            znane = {w.split("\t")[0] for w in KWARANTANNA.read_text(encoding="utf-8").split("\n")}
+        with KWARANTANNA.open("a", encoding="utf-8") as kw:
+            for sciezka, powod in do_kwarantanny:
+                wzgledna = str(Path(sciezka).relative_to(SKLAD)) \
+                    if str(sciezka).startswith(str(SKLAD)) else sciezka
+                if wzgledna in znane:
+                    continue
+                bajty = Path(sciezka).stat().st_size if Path(sciezka).exists() else 0
+                kw.write(f"{wzgledna}\t{powod}\t{bajty}\n")
+        print(f"do kwarantanny dopisane: {len(do_kwarantanny)}", flush=True)
 
     print(f"{time.strftime('%F %T')} koniec · {liczniki} · naprawa kodowania: {kodowania}",
           flush=True)
