@@ -60,7 +60,9 @@ def main() -> int:
         return int(x.replace(" ", "")) if x != "—" else 0
 
     akty_res = licz("select count(*) from dzienniki_resortowe_budowa.akt_resortowy")
-    razem = na_liczbe(akty_c) + na_liczbe(akty_m) + na_liczbe(akty_ue) + na_liczbe(akty_res)
+    akty_sam = licz("select count(*) from samorzady_budowa.akt")
+    razem = (na_liczbe(akty_c) + na_liczbe(akty_m) + na_liczbe(akty_ue)
+             + na_liczbe(akty_res) + na_liczbe(akty_sam))
 
     L.append("## Akty prawne\n")
     L.append("| Zbiór | Aktów |")
@@ -70,6 +72,7 @@ def main() -> int:
     L.append(f"| Prawo miejscowe | {akty_m} |")
     L.append(f"| Prawo Unii Europejskiej | {akty_ue} |")
     L.append(f"| Dzienniki urzędowe ministrów i urzędów | {akty_res} |")
+    L.append(f"| Akty samorządów zawodowych | {akty_sam} |")
     L.append("")
     L.append(f"Poza tym w bazie: interpretacje podatkowe — {inter}.")
     L.append("")
