@@ -67,11 +67,14 @@ def grupy():
 # stoja w dokumentacji/ROZCIECIE-STRON-DZIENNIKA.md. Drugie przejscie doklada
 # strone bez paginy do sasiadki, ktora ja ma.
 WARSTWY = (
-    ("pagina-i-naglowek", "rozetnij", False),
-    ("luka-naglowka", "rozetnij_luki", False),
-    ("krawedz-pliku", "rozetnij_krawedz", False),
-    ("pagina-sasiedniej-strony", "rozetnij", True),
-    ("pagina-sasiedniej-strony-luka", "rozetnij_luki", True),
+    ("pagina-i-naglowek", "rozetnij", {}),
+    ("luka-naglowka", "rozetnij_luki", {}),
+    ("krawedz-pliku", "rozetnij_krawedz", {}),
+    ("pagina-sasiedniej-strony", "rozetnij", {"scal_bez_paginy": True}),
+    ("pagina-sasiedniej-strony-luka", "rozetnij_luki", {"scal_bez_paginy": True}),
+    ("male-pagina", "rozetnij", {"male_litery": True}),
+    ("male-pagina-luka", "rozetnij_luki", {"male_litery": True}),
+    ("male-pagina-krawedz", "rozetnij_krawedz", {"male_litery": True}),
 )
 
 
@@ -82,16 +85,17 @@ def niesie_wlasny_znacznik(tekst, pozycja):
     ani nie niesie swojego samodzielnego naglowka, jest bledem ciecia i nie
     wolno jej zapisac — niezaleznie od tego, ktora warstwa ja wyliczyla.
     """
-    if any(pozycja in numery for _, numery in rozbior.znaczniki(tekst[:400])):
-        return True
+    for male in (False, True):
+        if any(pozycja in numery for _, numery in rozbior.znaczniki(tekst[:400], male_litery=male)):
+            return True
     return any(n == pozycja for _, n in rozbior._naglowki(tekst, 0, len(tekst)))
 
 
 def rozetnij_grupe(tekst, czlonkowie):
     """({pozycja: tekst}, warstwa) albo (None, powod odrzutu)."""
     pierwszy_powod = None
-    for nazwa, funkcja, scalanie in WARSTWY:
-        czesci, powod = getattr(rozbior, funkcja)(tekst, czlonkowie, scal_bez_paginy=scalanie)
+    for nazwa, funkcja, nastawy in WARSTWY:
+        czesci, powod = getattr(rozbior, funkcja)(tekst, czlonkowie, **nastawy)
         if czesci:
             czesci = {k: v for k, v in czesci.items() if niesie_wlasny_znacznik(v, k)}
             if czesci:

@@ -48,7 +48,13 @@ R_TYTUL_ORGAN = re.compile(
     r"(?P<reszta>.+?)\s+z\s+dnia\b", re.IGNORECASE)
 
 PROG_ZNAKOW = 200
-LIMIT_TEKSTU = 40_000_000  # ponad to tekst nie jest wczytywany — akt idzie do kolejki
+# Ponad ten rozmiar tekst nie jest wczytywany — akt idzie do kolejki z powodem.
+# Limit jest nasz, nie bazy: PostgreSQL przyjmuje w polu tekstowym do 1 GB.
+# Chroni pamięć przy wielu procesach naraz, więc przy podnoszeniu go trzeba
+# zejść z równoległością. Zmierzone 16.09.2026: 137 aktów prawa miejscowego
+# przekracza 40 MB — to uchwały budżetowe z załącznikami tabelarycznymi,
+# materiał prawdziwy, nie śmieć. Podnosi się zmienną DANACO_LIMIT_TEKSTU.
+LIMIT_TEKSTU = int(os.environ.get("DANACO_LIMIT_TEKSTU", "40000000"))
 
 
 def _pliki() -> list[Path]:

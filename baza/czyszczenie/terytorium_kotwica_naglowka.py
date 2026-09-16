@@ -27,7 +27,8 @@ import os
 import re
 import sys
 
-sys.path.insert(0, "/danaco/projekty/danaco-lex/baza/segmentacja")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__))), "segmentacja"))
 import lokalne_naglowek as ln
 
 GORNE_WIERSZE = 80

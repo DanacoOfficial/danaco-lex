@@ -13,22 +13,24 @@ zostawia pozycję otwartą.
 """
 from __future__ import annotations
 
+import os
 import re
 import sys
 
-sys.path.insert(0, "/danaco/projekty/danaco-lex/baza/segmentacja")
-sys.path.insert(0, "/danaco/projekty/danaco-lex/baza/czyszczenie")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__))), "segmentacja"))
 
 import lokalne_terytorium as lt
-import terytorium_nazwy_odmiana as tno
 from lokalne_naglowek import bez_znakow
 
 # Powiat dopisany w nawiasie przy nazwie organu.
 WZ_POWIAT_W_NAWIASIE = re.compile(r"\(\s*(?:pow\.?|powiat)\s*(?P<nazwa>[^)]{3,40})\)", re.IGNORECASE)
 # Powiat wskazany w treści aktu.
+# `powiat\w*` obejmuje wszystkie formy odmiany (powiatu, powiatem, powiatach),
+# bo pominiecie jednej z nich robi pozorna jednomyslnosc: w zdaniu
+# „porozumienie powiatu debickiego z powiatem lancuckim" widac wtedy sam Debica.
 WZ_POWIAT_W_TRESCI = re.compile(
-    r"(?i)\b(?:w\s+powiecie|powiat[uie]?|Starostwo\s+Powiatowe\s+w)\s+"
-    r"(?P<nazwa>[A-ZĄĆĘŁŃÓŚŹŻa-ząćęłńóśźż]{4,30}(?:m|im|ym)?)\b")
+    r"(?i)\bpowiat\w*\s+(?P<nazwa>[A-ZĄĆĘŁŃÓŚŹŻa-ząćęłńóśźż]{4,30})\b")
 
 KANDYDACI = re.compile(r"(?P<nazwa>[^,(]+)\s*\((?P<teryt>\d{7})\)")
 
