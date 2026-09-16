@@ -1,6 +1,47 @@
-# Stan źródeł aktów prawnych — 16.09.2026, godz. 21:00
+# Stan źródeł aktów prawnych — 16.09.2026, godz. 22:40
 
 Dokument roboczy: co jest domknięte, co biegnie, co zostaje i dlaczego.
+
+## Zasób na tę godzinę
+
+| zbiór | aktów w bazie | plików w składzie |
+|---|---:|---:|
+| Prawo miejscowe | 1 647 984 | 1 647 690 |
+| Dziennik Ustaw i Monitor Polski | 164 434 | 164 410 |
+| Prawo Unii Europejskiej | 108 209 | 108 209 |
+| Dzienniki resortowe | 28 409 | 28 409 |
+| Samorządy zawodowe | 8 607 | 8 747 |
+| **Razem** | **1 957 643** | **1 957 465** |
+
+Poza tym interpretacje podatkowe — 29 176.
+
+## Co domknięto po godz. 21:00
+
+- **Prawo UE, sektory 4 i E** — 2 763 akty dociągnięte (724 + 2 043 u wydawcy,
+  4 bez treści po polsku). Materiał leżał w naszych plikach od pierwszego biegu;
+  nie wczytywał się, bo więz w bazie go nie wpuszczał.
+- **Rozcięcie stron dziennika** — 4 387 aktów odzyskanych w 2 786 grupach,
+  precyzja 0,9953, trzy sprawdziany maszynowe na całości bez usterki.
+- **Postacie tekstu rozdzielone** — 1 862 teksty ujednolicone zeszły z tabeli
+  tekstów urzędowych; więz `CHECK` nie wpuszcza tam już niczego poza tekstem
+  ogłoszonym i urzędowym tekstem jednolitym.
+- **Skład źródłem prawdy** — 3 274 pliki naprawione, rozjazd treści
+  12 822 → 3 665; 1 816 aktów dostało brakujące załączniki (+58,3 mln znaków).
+- **101 plików pod niemożliwym rocznikiem** (`DzU/9500`, `MP/9980`) scalonych.
+- **Kontrola składu** — wzorzec nauczony sygnatur CELEX sektorów 4 i E;
+  naruszeń 2 383 → 349, z czego 347 to teksty poniżej progu.
+- **Zbiorczy wykaz kwarantanny** — 4 526 pozycji ze wszystkich gałęzi naraz;
+  dotąd każda gałąź odkładała odrzuty do własnego rejestru i nikt nie widział całości.
+
+## Dwie rzeczy warte zapamiętania
+
+**„Pełny tekst stoi w bazie" bywa prawdą co do objętości i fałszem co do wydania.**
+Dla 3 066 z 3 645 aktów baza niosła późniejsze wydanie scalone pod pozycją wydania
+pierwotnego. Objętość się zgadzała, treść należała do innego wydania.
+
+**Materiał bywa u nas, choć go nie widać.** Sektory 4 i E prawa UE leżały w plikach
+od pierwszego biegu — nie wczytywały się, bo więz w bazie ich nie przyjmował, a nikt
+nie porównał liczby plików z liczbą wierszy.
 
 ## Domknięte
 
