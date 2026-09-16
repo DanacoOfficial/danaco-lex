@@ -65,13 +65,17 @@ NAGLOWKI = {
     "Accept-Language": "pl-PL,pl;q=0.9",
     "Accept-Encoding": "gzip, deflate",
 }
-PROBY = 5
-LIMIT_CZASU = 90
+PROBY = 8
+LIMIT_CZASU = 45
 LIMIT_CZASU_PDF = 180
 WATKI = [8]
 
 
 SOCKS = [""]
+# Tunel zakładamy pod serwis, który nie odpowiada z adresu serwera głównego.
+# gov.pl odpowiada stamtąd bez zarzutu, a przez tunel bywa nieosiągalny, więc
+# archiwalne roczniki ciągniemy wprost niezależnie od klucza `--socks`.
+BEZ_TUNELU = ("www.gov.pl",)
 
 
 def przez_curl(adres: str, limit_czasu: int) -> bytes:
@@ -100,7 +104,11 @@ def siec(adres: str, limit_czasu: int = LIMIT_CZASU) -> bytes:
     ostatni: Exception | None = None
     for proba in range(PROBY):
         try:
-            if SOCKS[0]:
+            # Serwisy resortowe rwą połączenia nierówno: raz nie odpowiadają
+            # serwerowi głównemu, raz adresowi z tunelu. Kolejne próby idą więc
+            # na przemian obiema drogami.
+            tunelem = bool(SOCKS[0]) and not any(h in adres for h in BEZ_TUNELU)
+            if tunelem and proba % 2 == 0:
                 return przez_curl(adres, limit_czasu)
             zadanie = urllib.request.Request(adres, headers=NAGLOWKI)
             with urllib.request.urlopen(zadanie, timeout=limit_czasu, context=KONTEKST) as odp:
