@@ -382,7 +382,9 @@ def bieg(wybrane: set[str] | None, tylko_wykazy: bool, watki: int) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--publikatory", help="skróty po przecinku, np. me,mein")
-    parser.add_argument("--tylko-wykazy", action="store_true", help="samo rozpoznanie liczby pozycji")
+    parser.add_argument(
+        "--tylko-wykazy", action="store_true", help="samo rozpoznanie liczby pozycji"
+    )
     parser.add_argument("--watki", type=int, default=WATKI)
     args = parser.parse_args()
     wybrane = {s.strip().lower() for s in args.publikatory.split(",")} if args.publikatory else None

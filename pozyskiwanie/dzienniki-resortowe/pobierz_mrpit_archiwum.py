@@ -39,7 +39,7 @@ CDX = (
 )
 GALAZ, SKROT = "DzUrzMin", "mrpit"
 KATALOG = "ministra-rozwoju-pracy-i-technologii"
-WATKI = 6
+WATKI = 2
 PROBY_ARCHIWUM = 6
 
 

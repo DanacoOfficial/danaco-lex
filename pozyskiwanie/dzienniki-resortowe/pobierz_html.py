@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import os
 import re
 import subprocess
 import sys
@@ -70,8 +71,27 @@ def czytaj_rejestr() -> list[dict]:
     return publikatory
 
 
+TUNEL = os.environ.get("DANACO_SOCKS", "")
+PROBY_TUNELU = 3
+
+
+def pobierz_zasob(adres: str) -> bytes:
+    """Część witryn resortowych odcina nasz adres po kilkudziesięciu pobraniach.
+    Ustawienie DANACO_SOCKS=127.0.0.1:18082 przepuszcza wtedy ruch tunelem na
+    VPS-ie (ssh -i ~/.ssh/id_ed25519_vps -N -D 18082 danaco-data)."""
+    if not TUNEL:
+        return pobierz(adres)
+    polecenie = ["curl", "-sk", "-m", "180", "-L", "--socks5-hostname", TUNEL, adres]
+    for proba in range(PROBY_TUNELU):
+        wynik = subprocess.run(polecenie, capture_output=True, check=False)
+        if wynik.returncode == 0 and wynik.stdout:
+            return wynik.stdout
+        time.sleep(3 * (proba + 1))
+    raise RuntimeError(f"nieudane pobranie tunelem {adres}")
+
+
 def strona(adres: str) -> str:
-    return pobierz(adres).decode("utf-8", errors="replace")
+    return pobierz_zasob(adres).decode("utf-8", errors="replace")
 
 
 def bez_znacznikow(fragment: str) -> str:
@@ -314,7 +334,7 @@ def adres_z_tekstu(tekst: str) -> tuple[int | None, int | None]:
 def jeden_akt(
     galaz: str, katalog: str, skrot: str, rok_strony: int, kolejny: int, wpis: dict
 ) -> tuple[str, dict]:
-    tekst = tekst_z_pdf(pobierz(wpis["plik"]))
+    tekst = tekst_z_pdf(pobierz_zasob(wpis["plik"]))
     if len(tekst) < PROG_ZNAKOW:
         return "pusty", {}
     rok_pdf, poz_pdf = adres_z_tekstu(tekst)

@@ -11,7 +11,8 @@ klientowi z pełnym zestawem nagłówków przeglądarki i kompresją, a przy nat
 żądań podmienia treść na stronę z zagadką — także prawdziwej przeglądarce, i to
 na długo. Dlatego: pobranie idzie przez `curl` ze wspólnym słojem ciasteczek,
 najwyżej kilka wątków, z przerwą między żądaniami, a ruch można przełożyć na inny
-adres wyjściowy tunelem SOCKS (`--socks 127.0.0.1:18081`). Stronę-zagadkę
+adres wyjściowy tunelem SOCKS (`--socks 127.0.0.1:18081`), a odstęp między żądaniami
+dobrać kluczem `--odstep`. Stronę-zagadkę
 rozpoznajemy po `bobcmn` i traktujemy jak błąd, nie jak pustą listę.
 
 Użycie:
@@ -47,7 +48,7 @@ PRZEGLADARKA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
 )
-ODSTEP = 0.6
+ODSTEP = [0.6]
 PROBY = 4
 LIMIT_CZASU = 60
 
@@ -71,12 +72,23 @@ def _ciasteczka() -> str:
 def siec(adres: str, socks: str | None) -> bytes:
     """Treść spod adresu przez curl — z ciasteczkami, kompresją i odstępem."""
     polecenie = [
-        "curl", "-sS", "-k", "--compressed", "--http1.1",
-        "-m", str(LIMIT_CZASU),
-        "-A", PRZEGLADARKA,
-        "-H", "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-        "-H", "Accept-Language: pl-PL,pl;q=0.9",
-        "-c", _ciasteczka(), "-b", _ciasteczka(),
+        "curl",
+        "-sS",
+        "-k",
+        "--compressed",
+        "--http1.1",
+        "-m",
+        str(LIMIT_CZASU),
+        "-A",
+        PRZEGLADARKA,
+        "-H",
+        "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "-H",
+        "Accept-Language: pl-PL,pl;q=0.9",
+        "-c",
+        _ciasteczka(),
+        "-b",
+        _ciasteczka(),
         adres,
     ]
     if socks:
@@ -84,7 +96,7 @@ def siec(adres: str, socks: str | None) -> bytes:
     ostatni: Exception | None = None
     for proba in range(PROBY):
         with _zwloka:
-            przerwa = ODSTEP - (time.monotonic() - _ostatnie[0])
+            przerwa = ODSTEP[0] - (time.monotonic() - _ostatnie[0])
             if przerwa > 0:
                 time.sleep(przerwa)
             _ostatnie[0] = time.monotonic()
@@ -102,9 +114,9 @@ def rozgrzej(socks: str | None) -> None:
 
 
 WIERSZ = re.compile(
-    r'(?is)<tr[^>]*>\s*<td[^>]*>\s*(\d+)\.?\s*</td>.*?'
+    r"(?is)<tr[^>]*>\s*<td[^>]*>\s*(\d+)\.?\s*</td>.*?"
     r'hx-get="(/dziennik/pozycja/[^"]+)"[^>]*>\s*(.*?)\s*</div>\s*</td>\s*'
-    r'<td[^>]*>\s*(.*?)\s*</td>\s*<td[^>]*>\s*([0-9.]+)\s*</td>'
+    r"<td[^>]*>\s*(.*?)\s*</td>\s*<td[^>]*>\s*([0-9.]+)\s*</td>"
 )
 
 
@@ -204,7 +216,14 @@ def main() -> int:
     parser.add_argument("--tylko-wykazy", action="store_true")
     parser.add_argument("--watki", type=int, default=3)
     parser.add_argument("--socks", help="adres tunelu SOCKS, np. 127.0.0.1:18081")
+    parser.add_argument(
+        "--odstep",
+        type=float,
+        default=ODSTEP[0],
+        help="przerwa miedzy zadaniami w sekundach",
+    )
     args = parser.parse_args()
+    ODSTEP[0] = args.odstep
     bieg(args.od_roku, args.do_roku, args.tylko_wykazy, args.watki, args.socks)
     return 0
 
