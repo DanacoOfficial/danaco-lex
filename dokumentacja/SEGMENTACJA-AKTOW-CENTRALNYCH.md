@@ -2,7 +2,7 @@
 name: SEGMENTACJA-AKTOW-CENTRALNYCH
 description: Rozbiór aktów Dziennika Ustaw i Monitora Polskiego na jednostki redakcyjne — dwa tory, zasięg każdego, zmierzone granice
 product: Danaco LEX
-version: 1.1.0
+version: 1.2.0
 date: 16.09.2026
 mark: opracowanie wykonawcze
 ---
@@ -90,43 +90,104 @@ rzecz, którą da się o nim powiedzieć dobrego.
 
 ### Dwie hipotezy naprawcze sprawdzone i obalone
 
-**`pierwszy-znacznik-nie-jest-1` to nie ucięta preambuła — to cudzy ogon na skanie.**
+**`pierwszy-znacznik-nie-jest-1` to cudzy ogon na skanie — ale zdjąć go nie umiemy.**
 Pomiar na 24 499 aktach z tym odrzutem: w 18 549 (75,7%) numery znaczników nie są
-monotoniczne, czyli `Art. 5` stoi w tekście przed `Art. 2`. Pierwsze rozpoznanie wskazywało
-na rozsypaną kolejność czytania skanu dwułamowego. Pomiar drugiego rzędu pokazał przyczynę
-ściślej: **plik niesie całą stronę Dziennika, a nie sam akt**, więc przed własnym `Art. 1`
-stoi koniec pozycji poprzedniej. Ciągi mają kształt `[28, 29, 31, 1, 2, 3]` — cudze numery
-rosnąco, potem restart i własny akt.
+monotoniczne, czyli `Art. 5` stoi w tekście przed `Art. 2`. Przyczyna: **plik niesie całą
+stronę Dziennika, a nie sam akt**, więc przed własnym `Art. 1` stoi koniec pozycji
+poprzedniej. Ciągi mają kształt `[28, 29, 31, 1, 2, 3]` — cudze numery rosnąco, potem
+restart i własny akt.
 
-W 6 346 aktach po ostatnim powrocie do numeru 1 leci ciąg 1..k bez dziur i bez liter. Dla nich
-zdjęcie głowy jest jednoznaczne i tyle właśnie robi flaga `--przytnij-glowe`: ucina wszystko
-przed ostatnim powrotem do 1, ale **wyłącznie wtedy**, gdy ogon jest ciągły — inaczej nie
-wiadomo, gdzie kończy się cudzy akt, a zgadywać nie wolno.
+Zbudowano zdjęcie głowy (flaga `--przytnij-glowe`): ucięcie tekstu przed **ostatnim** powrotem
+do numeru 1, dozwolone tylko wtedy, gdy po tym powrocie leci ciąg 1..k bez dziur i bez liter.
+Warunek spełniało 6 346 aktów. **Zmierzone i wycofane — nie włączać.**
 
-Przy tej fladze przestaje obowiązywać tani pre-filtr N6 na wadzie numeracji: sygnał, który N6
-zobaczył, to właśnie ten cudzy ogon. Sam pre-filtr blokował 22 776 aktów, w tym prawie
-wszystkie ustawy.
+Precyzja policzona wyłącznie na aktach, które ta flaga dokłada (329 aktów z prawdą):
+**0,4195** — `par` 0,3649, `art` 0,7727. Rozkład: 141 podciętych, 50 rozjazdów, 138 poprawnych.
+Wada reguły jest widoczna w przykładach: DU/1964/304 ma w prawdzie §§ 1–8, a zdjęcie głowy
+zostawia `1, 2`. **„Ostatni powrót do 1" zwykle należy do pozycji NASTĘPNEJ**, nie do naszej,
+a warunek ciągłości spełnia byle dwuelementowy ogon. Skan strony niesie sąsiadów z obu stron,
+więc głowy nie da się odciąć bez wiedzy, gdzie akt się kończy.
 
-Bieg z 16.09.2026: **9 410 aktów, 43 547 jednostek**, precyzja na zbiorze z prawdą **0,9941**
-przy progu 0,98. Koszt jest widoczny na poziomie paragrafu — `par` schodzi z 0,9381 na 0,9245
-(próbka 106 aktów), `art` trzyma 0,9962.
-
-**Ponowne wydobycie z rozpoznaniem łamów nie jest drogą.** Sprawdzone pomiarem na 24 aktach
-z tej grupy, które mają na dysku skan (2 649 z 18 549; PDF-y nie mają warstwy tekstowej, więc
-`pdftotext -layout` odpada z definicji). Porównano OCR całej strony `--psm 3` z cięciem strony
-na dwa łamy przed OCR-em: cięcie wyprostowało **1 akt na 24**, nie zepsuło żadnego. To za mało,
-żeby uruchamiać ponowne wydobycie 18 tysięcy skanów na procesorze. Co więcej, świeży OCR bywa
-gorszy od tekstu już w bazie: w 12 z 24 aktów nie dał żadnego znacznika `Art.`/`§`.
+Bieg z 16.09.2026 wczytał na tej fladze 9 410 aktów i 43 547 jednostek; po pomiarze na dużej
+próbce **cofnięto go w całości** (`16_cofniecie_segmentacji.py`, trzy biegi
+`20260916T191134-p{0,1,2}z3`).
 
 Pozostałe 5 950 aktów (numeracja rosnąca, ale start powyżej 1) zostaje w kolejce. Akt jest tam
 prawdopodobnie urwany, a przyjęcie go zapisałoby cichy niedomiar — to gorsze niż pozycja otwarta
 w kolejce.
+
+### Ponowne wydobycie z rozpoznaniem łamów — odrzucone pomiarem
+
+**Dotyczy też innych obszarów. Zanim ktokolwiek uruchomi ponowne pobranie i OCR tysięcy
+PDF-ów pod naprawę układu tekstu, niech przeczyta te trzy liczby.**
+
+Pomiar z 16.09.2026 na aktach centralnych, dla których tekst ma rozsypaną kolejność:
+
+1. **Skan jest na dysku tylko dla 14% zasięgu** — 2 649 plików z 18 549 aktów. Dla pozostałych
+   ponowne wydobycie wymaga najpierw ponownego pobrania.
+2. **`pdftotext -layout` odpada z definicji.** PDF-y tej grupy nie mają warstwy tekstowej
+   (20 z 20 w próbce) — to czyste skany, więc zostaje wyłącznie OCR.
+3. **Cięcie strony na dwa łamy przed OCR-em prostuje 1 akt na 24.** Porównano OCR całej strony
+   `tesseract --psm 3` (tak powstał tekst zastany) z cięciem na łamy z zakładką, 300 dpi,
+   `-l pol`, sprawdzianem była monotoniczność numeracji. Cięcie wyprostowało 1 akt, nie zepsuło
+   żadnego. Reszta pozostała niemonotoniczna, bo przyczyną nie są łamy, tylko **sąsiednie
+   pozycje Dziennika na tej samej stronie** — a tego układ kolumn nie rozstrzyga.
+4. **Świeży OCR bywa gorszy od tekstu już w bazie.** W 12 z 24 aktów nie dał ani jednego
+   znacznika `Art.`/`§`, choć tekst zastany je ma.
+
+Wniosek: na procesorze bez karty graficznej ponowne wydobycie 18 tysięcy skanów kosztuje dni
+pracy i zwraca kilka procent. Materiał, którego strona niesie kilka pozycji, domyka się
+wiedzą o granicach aktu, a nie lepszym OCR-em.
+
+### Dowód bramki: mała próbka zawyżała precyzję
+
+Zastany dowód liczy się na `porownanie-artykuly.jsonl` — 6 397 aktów, z czego poziom `par` to
+około stu. Sto aktów nie rozstrzyga niczego o poziomie, a wynik łączny maskował to, bo `art`
+dominuje liczebnością.
+
+Próbka wzięta wprost z bazy jest trzykrotnie większa: akty, których jednostki poziomu najwyższego
+pochodzą od wydawcy (tor HTML albo ładowacz), z wyłączeniem aktów, którym jednostki dołożyły
+biegi cięcia tekstu — nie wolno mierzyć cięcia jego własnym wynikiem. Daje 38 808 aktów z prawdą,
+z tego 11 tysięcy przechodzi bramkę.
+
+| Konfiguracja | `art` | `par` | łącznie | aktów |
+|---|---:|---:|---:|---:|
+| bez zdjęcia głowy | 0,9961 | 0,9943 | **0,9949** | 11 014 |
+| ze zdjęciem głowy | 0,9936 | 0,9702 | **0,9782** | 11 343 |
+
+Bramka bez zdjęcia głowy trzyma próg z zapasem na obu poziomach. Ze zdjęciem głowy schodzi
+poniżej 0,98 — i schodzi przez `par`. **Dowód bramki liczyć na próbce z bazy, nie na
+`porownanie-artykuly.jsonl`**; stara próbka pokazywała dla tej samej zmiany 0,9941 i przepuściła
+zmianę, która psuła co drugi dokładany akt.
 
 **`brak-znacznika` to nie podmiana `§` na `$`.** Reguła kontekstowa, która na aktach samorządów
 zawodowych odzyskała 13 062 paragrafy, na aktach centralnych nie ma czego odzyskiwać: z 16 528
 aktów bez znacznika tylko **454 (2,7%)** mają co najmniej dwa znaczniki `$` albo `8` na początku
 wiersza, a ciągły bieg 1..k daje z nich **8 aktów**. Przegląd próbki pokazuje, że i te trafienia
 są pozorne — to numerowane wykazy nazwisk („8. Andrych Stanisław"), nie źle rozpoznany paragraf.
+
+## Bramki odrzucające poprawny materiał
+
+Cztery przypadki z 16.09.2026, w których warunek postawiony na wcześniejszym etapie odcinał
+materiał dobry. Wspólny kształt: **warunek opisywał kolejność pracy albo skrót obliczeniowy,
+a z czasem był czytany jako warunek poprawności.**
+
+| Bramka | Blokowała | Czym naprawdę była |
+|---|---:|---|
+| `a.w_mocy` w torze tekstowym | akty uchylone | kolejnością pracy; akt uchylony ma przepisy i zakres czasowy w `akty.brzmienie` |
+| wyłączenie `sposob_wydobycia = 'ocr'` | 2 239 aktów | zastane, bez zapisanego uzasadnienia |
+| wyłączenie `MP/` sprzed 2000 | 6 411 aktów | jw.; pomiar mówi, że przeszłyby 354 |
+| pre-filtr N6 `numeracja-nieciagla` | 22 776 aktów, w tym prawie wszystkie ustawy | skrótem opartym na zdaniu „bramka ciągłości i tak by to odrzuciła" |
+
+Pierwsze trzy zdjęto flagami opt-in i materiał wszedł do bazy. Czwarty przypadek jest
+pouczający inaczej: **wada numeracji, którą N6 zobaczył, faktycznie była cudzym ogonem na
+skanie — ale zdjęcie pre-filtru nie miało sensu, bo samego ogona odciąć nie umiemy**
+(precyzja 0,42, opis wyżej). Pre-filtr blokował materiał z właściwego powodu, choć uzasadnienie
+miał inne, niż zapisano.
+
+Wniosek dla następnych biegów: warunek zastany trzeba **zmierzyć, zanim się go zdejmie i zanim
+się go obroni**. Ani „skoro tak stoi, to widocznie trzeba", ani „skoro uzasadnienie jest słabe,
+to zdejmujemy" nie jest rozstrzygnięciem — rozstrzyga liczba na próbce z prawdą.
 
 ## Reguły biegu
 

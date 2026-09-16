@@ -40,6 +40,11 @@ FLAGI OPT-IN (domyślnie wszystkie wyłączone, zachowanie bez zmiany):
   * `--typy` — ogranicz bieg do wybranych typów aktu.
   * `--przytnij-glowe` — zdejmij ogon poprzedniej pozycji Dziennika stojący
     przed własnym `Art. 1` / `§ 1` (skan niesie całą stronę, nie sam akt).
+    **Zmierzone i wycofane** (16.09.2026): precyzja na aktach, które ta flaga
+    dokłada, to 0,4195 (`par` 0,3649) na 329 aktach z prawdą. „Ostatni powrót
+    do 1" zwykle należy do pozycji NASTĘPNEJ, a warunek ciągłości spełnia byle
+    dwuelementowy ogon, więc cięcie zabiera początek własnego aktu. Bieg z tą
+    flagą (9 410 aktów) cofnięto w całości. Nie włączać.
   * `--poziomy-nizsze` — dla aktu bez `Art.`/`§` tnij na `ust.`/`pkt`.
     **Zmierzone i odrzucone** (16.09.2026): precyzja 0,4–0,6 przy progu 0,98,
     bo znacznik ustępu ma ten sam kształt, co wyliczenie w treści. Opis
