@@ -169,3 +169,29 @@ Pomiar na całości 164 285 wierszy, nie na próbce:
 
 **Nie kasować `zrodla/01-akty-prawne/eli-sejm-pdf`** — jedyny nośnik załączników
 1 133 aktów.
+
+## Dopisek z 17 września, godz. 01:50 — rozbiór aktów w mocy domknięty maszynowo
+
+Dwa tory rozbioru przepuszczono jeszcze raz na całym zbiorze aktów w mocy bez
+jednostek (49 518 aktów):
+
+- tor HTML-a ELI (`baza/segmentacja/akty_centralne_jednostki.py --wczytaj`):
+  0 aktów do wstawienia, 3 422 do kolejki,
+- tor własnego cięcia tekstu (`baza/naprawy/16_segmentacja_aktow_w_mocy.py --wczytaj`):
+  0 aktów do wstawienia, 2 791 do kolejki.
+
+Oba tory nie mają już czego dołożyć. Reszta dzieli się na dwie grupy i żadna nie
+jest wadą zasobu:
+
+1. **Rodzaje aktów, które jednostek nie mają.** Postanowienie 16 405,
+   Obwieszczenie 8 146, Oświadczenie rządowe 6 408, Komunikat 3 294,
+   Orzeczenie 1 813, Ogłoszenie 412. Te akty nie dzielą się na artykuły ani
+   paragrafy — cięcie ich na siłę byłoby wymysłem, nie strukturą.
+2. **Akty odrzucone przez bramki** i stojące w `wspolne.kolejka_reczna` z jawnym
+   powodem: `pierwszy-znacznik-nie-jest-1` 20 539, `brak-znacznika` 18 901,
+   `numeracja-nieciagla` 7 410, `numeracja-nierosnaca-lub-restart` 7 362 i dalsze.
+   Bramka woli zostawić akt bez jednostek niż wpisać zmyśloną numerację.
+
+Rozporządzeń, zarządzeń i uchwał w mocy bez jednostek zostaje 10 844, z czego
+10 813 ma pobrany tekst — to jest właściwy zapas na rozszerzenie bramek
+(znaczniki z literą, indeksy górne), nie na kolejny bieg tą samą metodą.
