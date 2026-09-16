@@ -264,10 +264,30 @@ Domykający przebieg kroku 38 zamknął rzecz do zera:
 | różnica wyłącznie w białych znakach | 6 940 | 4 584 | **0** |
 | rozjazd treści | 12 822 | 3 665 | **0** |
 
-**W zakresie biegu skład i baza niosą dziś to samo.** Poza zakresem zostaje to,
-co nazwane: 127 pozycji z wykazu pominięć, 7 aktów bez pliku kanonicznego,
-25 885 aktów biegu rozcinania stron dziennika i wiersze o postaci innej niż
-`tekst ogloszony`.
+**W zakresie biegu skład i baza niosą dziś to samo.**
+
+Sprawdzone pomiarem na całości `akty.akt_tekst` po biegu — 162 423 wiersze,
+bez żadnego filtru zakresu:
+
+| klasa | wierszy | udział |
+|---|---:|---:|
+| tekst zgodny bajtowo | 153 739 | 94,7 % |
+| różnica wyłącznie w białych znakach | 2 466 | 1,5 % |
+| rozjazd treści | 6 211 | 3,8 % |
+| akt bez pliku kanonicznego | 7 | 0,0 % |
+
+Zgodność bajtowa podniosła się z **88,0 % do 94,7 %**. Pozostałe 8 677 niezgodności
+rozebrane co do wiersza — **żadna nie leży w zakresie tego biegu**:
+
+| co to jest | wierszy |
+|---|---:|
+| postać `tekst jednolity` bez znacznika błędnej etykiety — wydanie scalone, wyłączone filtrem | 5 547 |
+| znacznik `tekst-strony-dziennika-nie-aktu` — działka biegu rozcinania | 2 466 białych + 537 rozjazdów |
+| wykaz pominięć kroku 36 | 127 |
+| **w zakresie biegu, niedomknięte** | **0** |
+
+Tak wygląda sprawdzian, o który chodzi w regule metody: nie brak komunikatu
+o błędzie, tylko rozbiór każdej pozostałej niezgodności na nazwaną przyczynę.
 
 Tempo zapisu pod sześcioma równoległymi biegami to około 20 wierszy na minutę,
 bo wiersz tej tabeli niesie cały tekst aktu. Stan biegu czyta się z rejestru:
