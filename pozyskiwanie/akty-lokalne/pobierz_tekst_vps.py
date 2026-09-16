@@ -35,15 +35,28 @@ def norm(o):
     if isinstance(o, list): return [norm(x) for x in o]
     return o
 
+# Kody, przy ktorych ponawianie nie ma sensu - odpowiedz jest ostateczna.
+# 406 oddaje czesc dziennikow zamiast 404, gdy akt nie ma postaci text.pdf;
+# takiego aktu nie ma co dobijac, trzeba siegnac po niego druga droga.
+BEZ_PONOWIEN = (404, 406, 410)
+
 def get(url, proby=4):
     for i in range(proby):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=120, context=CTX) as r:
                 return r.read()
         except Exception as e:
-            if getattr(e, "code", None) == 404: raise
+            if getattr(e, "code", None) in BEZ_PONOWIEN: raise
             if i == proby - 1: raise
             time.sleep(5 * (i + 1))
+
+
+def get_albo_nic(url):
+    """Zwraca pusty ciag zamiast wyjatku - do proby, po ktorej jest droga odwrotu."""
+    try:
+        return get(url)
+    except Exception:
+        return b""
 
 def na_tekst(dane):
     """pdftotext z bufora; zwraca tekst albo pusty ciag, gdy PDF nie ma warstwy tekstowej."""
@@ -84,7 +97,9 @@ def wojewodztwo(woj, rocz, watki):
             cel = f"{kat}/DzUrzWoj-{woj}_{rok}_{klucz}.txt"
             if os.path.exists(cel) or klucz in puste: return
             try:
-                dane = get(f"{base}api/eli/acts/{code}/{rok}/{pos}/text.pdf")
+                # Pierwsza droga bez wyjatku, zeby 406 nie ubijal odwrotu na GetActPdf:
+                # to wlasnie na nim stoi pobranie aktow bez postaci text.pdf.
+                dane = get_albo_nic(f"{base}api/eli/acts/{code}/{rok}/{pos}/text.pdf")
                 if not dane.startswith(b"%PDF"):
                     dane = get(f"{base}GetActPdf.ashx?year={rok}&book={vol}&position={pos}")
                 if not dane.startswith(b"%PDF"):
