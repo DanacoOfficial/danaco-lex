@@ -77,6 +77,22 @@ Dla żadnego materiału nie polegamy na jednym punkcie dostępowym. Drogi zapaso
      plus `--disable-ipv6`; działa każda krawędź Akamai (23.1.228.169, 23.222.250.33, 95.101.29.193).
      Wcześniejszy wniosek, że „po IPv4 połączenie nie dochodzi", pochodził z pomiaru curlem —
      to była warstwa pierwsza, nie adresowa.
+- **Równoległość, nie dławienie.** Wcześniejszy wniosek, że serwis dławi nas po adresie IP,
+  **nie potwierdził się**. Spadek tempa ze 145 do 20 plików/min wywołało nasze własne ustawienie
+  (dwie karty z odstępem). Zmierzone: 2 karty → 12/min, 8 kart → 46/min, 22 karty → 119/min,
+  w każdym przypadku **zero błędów**. Daje to ok. **5,4 pliku/min na kartę** i skaluje się liniowo.
+  Granicą jest pamięć maszyny, nie serwis: każda karta trzyma PDF plus jego kopię w base64,
+  więc przy 16 kartach na VPS-ie z zajętą pamięcią Chrome pada na `Target crashed`.
+  Stabilnie: 22 karty na serwerze głównym, 8 na `danaco-web`, 4 na `danaco-data`.
+- **Pobieracz z VPS-a musi pytać serwer główny, co już zrobione** — bo PDF-y znikają po
+  przeniesieniu tekstu do składu, więc sam brak pliku nie znaczy „do pobrania". Pytanie idzie
+  przez `ssh ls`, i to miejsce ma dwie pułapki, obie napotkane: złapany wyjątek zwracający pustą
+  listę każe pobrać rocznik od nowa, a `ls` na nieistniejącym katalogu kończy się **kodem 2**,
+  co wygląda jak zerwane połączenie i każe rocznik pominąć. Polecenie musi kończyć się zerem
+  (`{ … ; } 2>/dev/null; exit 0`), a prawdziwa awaria ma być ponawiana, nie pomijana.
+- **Bieg na VPS-ie ginie po zamknięciu sesji SSH bez śladu w logu**, dopóki nie włączy się
+  `loginctl enable-linger`. Uruchamiać skryptem startowym przez `setsid`, nie `nohup … &` w ssh.
+- **Chrome na VPS trzeba skopiować, nie pobrać** — `cdn.playwright.dev` nie odpowiada z OVH.
 - **Z VPS-ów PDF-y schodzą tylko przez `GetActPdf.ashx`.** Punkt `api/eli/acts/.../text.pdf`
   odpowiada spod adresów VPS **504 po ~26 s**, podczas gdy `GetActPdf.ashx?year=&book=&position=`
   oddaje ten sam plik w ~1,4 s. Z serwera głównego działają oba. Pobieracz VPS

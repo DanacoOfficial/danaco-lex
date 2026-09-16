@@ -161,3 +161,10 @@ __pycache__/
 !/produkcja/**/*.env.wzor
 /produkcja/aktualizacje/dodane/
 /produkcja/aktualizacje/cofniete/
+
+# Wykazy robocze kontroli — dane biegów, nie kod
+kontrola/*.lst
+kontrola/naruszenia-skladu.txt
+
+# Katalogi cofnięcia biegów naprawczych — dane, nie kod
+/baza/robocze/

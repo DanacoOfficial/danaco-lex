@@ -27,7 +27,9 @@ from __future__ import annotations
 
 import argparse
 import html as modul_html
+import os
 import re
+import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -41,6 +43,9 @@ from pobierz_govpl import tekst_z_pdf  # noqa: E402
 GALAZ = "DzUrzCentr"
 DZIENNIK = Path(__file__).resolve().parents[2] / "dzienniki" / "urzedy-centralne-pobranie.log"
 WATKI = 8
+KLIENT = "Mozilla/5.0 (X11; Linux x86_64)"
+# Adres tunelu SOCKS, gdy ruch ma iść przez VPS zamiast serwera głównego.
+SOCKS = os.environ.get("DANACO_SOCKS", "")
 
 PUBLIKATORY = {
     "abw": {
@@ -63,6 +68,7 @@ PUBLIKATORY = {
     },
     "gum": {
         "rodzaj": "sip",
+        "watki": 2,  # serwis odcina adres po serii równoległych zapytań
         "katalog": "glownego-urzedu-miar",
         "nazwa": "Dziennik Urzędowy Głównego Urzędu Miar",
         "korzen": "https://www.gum.gov.pl",
@@ -100,8 +106,26 @@ PUBLIKATORY = {
 }
 
 
+def przez_gniazdo(adres: str) -> bytes:
+    """Pobranie przez tunel SOCKS na VPS-ie — dla serwisów, które odcinają
+    adres serwera głównego po serii zapytań (GUM). Tunel podnosi się poleceniem
+    `ssh -i ~/.ssh/id_ed25519_vps -N -D <port> danaco-data`."""
+    wynik = subprocess.run(
+        ["curl", "-sk", "-L", "--socks5-hostname", SOCKS, "--max-time", "90", "-A", KLIENT, adres],
+        capture_output=True,
+        timeout=120,
+    )
+    if wynik.returncode or not wynik.stdout:
+        raise RuntimeError(f"nieudane pobranie przez tunel {adres}: kod {wynik.returncode}")
+    return wynik.stdout
+
+
+def sciagnij(adres: str) -> bytes:
+    return przez_gniazdo(adres) if SOCKS else pobierz(adres)
+
+
 def strona(adres: str) -> str:
-    return pobierz(adres).decode("utf-8", errors="replace")
+    return sciagnij(adres).decode("utf-8", errors="replace")
 
 
 def bez_znacznikow(surowy: str) -> str:
@@ -232,7 +256,7 @@ def jeden_akt(skrot: str, katalog: str, rok: int, wpis: dict) -> str:
     cel = sciezka_aktu(GALAZ, katalog, skrot, rok, str(wpis["poz"]))
     if cel.exists() and cel.stat().st_size > PROG_ZNAKOW:
         return "byl"
-    tekst = tekst_z_pdf(pobierz(wpis["pdf"]))
+    tekst = tekst_z_pdf(sciagnij(wpis["pdf"]))
     if len(tekst) < PROG_ZNAKOW:
         return "pusty"
     cel.parent.mkdir(parents=True, exist_ok=True)
@@ -285,7 +309,7 @@ def bieg(wybrane: set[str], tylko_licz: bool) -> None:
                 continue
             zapisz_wykaz(katalog, skrot, rok, wpisy)
             licznik = {"nowy": 0, "byl": 0, "pusty": 0, "blad": 0}
-            with ThreadPoolExecutor(max_workers=WATKI) as pula:
+            with ThreadPoolExecutor(max_workers=publikator.get("watki", WATKI)) as pula:
                 zlecenia = [pula.submit(jeden_akt, skrot, katalog, rok, w) for w in wpisy]
                 for zlecenie in as_completed(zlecenia):
                     try:
