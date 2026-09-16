@@ -18,7 +18,6 @@ import json
 import os
 import sys
 import time
-from datetime import datetime
 
 import psycopg
 
@@ -89,6 +88,15 @@ def wczytaj_strony(sciezka: str) -> set[tuple]:
 
 def main() -> int:
     S = sys.argv[1]
+    # Zakres zapisu w `akty.akt_tekst`. Wiersz tej tabeli niesie cały tekst aktu,
+    # więc przepisanie samej ścieżki kosztuje tyle, co przepisanie aktu; przy
+    # jednoczesnym autovacuum partia 5 tys. wierszy nie domyka się w kwadrans.
+    # Dlatego bieg domyślnie zapisuje wyłącznie wady (tabela `akty.akt`, wiersze
+    # krótkie), a ścieżki idą osobno, w oknie bez autovacuum i bez sześciu biegów:
+    #   wady     — tylko znaczniki wad (domyślnie)
+    #   martwe   — wady oraz wskaźniki, które nie prowadzą do pliku
+    #   wszystko — jak wyżej plus ujednolicenie notacji pozostałych ścieżek
+    zakres = sys.argv[2] if len(sys.argv) > 2 else "wady"
     start = time.time()
     pol = psycopg.connect(DSN)
     zaloz_rejestry(pol)
@@ -128,21 +136,34 @@ def main() -> int:
             poprawione.append((akt_id, przed, po, powod))
     do_sciezek = [w for w in poprawione if w[1] != w[2] or w[3].startswith("wskaznik-martwy")]
 
-    metryka = {"bieg": BIEG, "sciezek": 0, "wad": 0, "powody": {}}
+    metryka = {"bieg": BIEG, "zakres": zakres, "sciezek": 0, "wad": 0, "powody": {}}
+    for _, _, _, d in do_sciezek:
+        metryka["powody"][d] = metryka["powody"].get(d, 0) + 1
+    if zakres == "wady":
+        do_sciezek = []
+    elif zakres == "martwe":
+        do_sciezek = [w for w in do_sciezek if w[3] != "konwencja-wzgledna"]
+    zrobione = {r[0] for r in pol.execute(
+        "select akt_id from naprawy.zrodlo_plik_przed_20260916 where bieg=%s", (BIEG,)).fetchall()}
+    do_sciezek = [w for w in do_sciezek if w[0] not in zrobione]
+    metryka["wznowienie_pominieto"] = len(zrobione)
     with pol.cursor() as cur:
         for i in range(0, len(do_sciezek), PARTIA):
             partia = do_sciezek[i:i + PARTIA]
-            cur.executemany("""insert into naprawy.zrodlo_plik_przed_20260916
-                               (akt_id, zrodlo_plik_przed, zrodlo_plik_po, powod, bieg)
-                               values (%s,%s,%s,%s,%s) on conflict (akt_id) do nothing""",
-                            [(a, b, c, d, BIEG) for a, b, c, d in partia])
-            zmiany = [(c, a) for a, b, c, d in partia if b != c]
-            if zmiany:
-                cur.executemany("update akty.akt_tekst set zrodlo_plik=%s where akt_id=%s", zmiany)
-            pol.commit()
-            metryka["sciezek"] += len(zmiany)
-            for _, _, _, d in partia:
-                metryka["powody"][d] = metryka["powody"].get(d, 0) + 1
+            with pol.transaction():
+                cur.executemany("""insert into naprawy.zrodlo_plik_przed_20260916
+                                   (akt_id, zrodlo_plik_przed, zrodlo_plik_po, powod, bieg)
+                                   values (%s,%s,%s,%s,%s) on conflict (akt_id) do nothing""",
+                                [(a, b, c, d, BIEG) for a, b, c, d in partia])
+                zmiany = [(a, c) for a, b, c, d in partia if b != c]
+                if zmiany:
+                    cur.execute("""update akty.akt_tekst t set zrodlo_plik = z.sciezka
+                                   from (select * from unnest(%s::bigint[], %s::text[])
+                                         as u(akt_id, sciezka)) z
+                                   where z.akt_id = t.akt_id""",
+                                ([a for a, _ in zmiany], [c for _, c in zmiany]))
+                    metryka["sciezek"] += len(zmiany)
+            print(f"  sciezki {i + len(partia)}/{len(do_sciezek)}", flush=True)
 
     # wady — dopisujemy tylko brakujące znaczniki
     klucz_id = {(pub, rok, poz): akt_id for akt_id, _, pub, rok, poz in rows}
@@ -156,15 +177,26 @@ def main() -> int:
     with pol.cursor() as cur:
         for i in range(0, len(do_wad), PARTIA):
             partia = do_wad[i:i + PARTIA]
-            cur.executemany("""insert into naprawy.wady_przed_20260916 (akt_id, wada, bieg)
-                               values (%s,%s,%s) on conflict do nothing""",
-                            [(a, w, BIEG) for a, w in partia])
-            cur.executemany("""update akty.akt set wady =
-                                 (select array_agg(distinct x) from unnest(coalesce(wady,'{}') || %s::text[]) x)
-                               where id=%s and not (coalesce(wady,'{}') @> array[%s]::text[])""",
-                            [([w], a, w) for a, w in partia])
-            pol.commit()
-            metryka["wad"] += len(partia)
+            with pol.transaction():
+                cur.execute("""insert into naprawy.wady_przed_20260916 (akt_id, wada, bieg)
+                               select u.akt_id, u.wada, %s
+                               from (select * from unnest(%s::bigint[], %s::text[])
+                                     as u(akt_id, wada)) u
+                               join akty.akt a on a.id = u.akt_id
+                               where not (coalesce(a.wady,'{}') @> array[u.wada])
+                               on conflict do nothing""",
+                            (BIEG, [a for a, _ in partia], [w for _, w in partia]))
+                cur.execute("""update akty.akt a set wady = (
+                                 select array_agg(distinct x)
+                                 from unnest(coalesce(a.wady,'{}') || z.dodane) x)
+                               from (select u.akt_id, array_agg(distinct u.wada) dodane
+                                     from (select * from unnest(%s::bigint[], %s::text[])
+                                           as u(akt_id, wada)) u
+                                     group by u.akt_id) z
+                               where z.akt_id = a.id""",
+                            ([a for a, _ in partia], [w for _, w in partia]))
+                metryka["wad"] += len(partia)
+            print(f"  wady {i + len(partia)}/{len(do_wad)}", flush=True)
 
     cofniecie = (f"UPDATE akty.akt_tekst t SET zrodlo_plik = r.zrodlo_plik_przed "
                  f"FROM naprawy.zrodlo_plik_przed_20260916 r "

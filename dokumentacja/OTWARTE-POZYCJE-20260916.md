@@ -96,3 +96,21 @@ w ciszy, znacznik postępu pomijający akty bez tekstu w chwili przebiegu,
 **Drugie zdanie tej samej reguły:** dowód bramki licz na materiale, który zmiana
 dokłada, nie na całej próbce. Zmiana o precyzji łącznej 0,978 psuła co drugi akt,
 który wnosiła — masa nietkniętych aktów to rozcieńczyła.
+
+## Rozjazd skład–baza aktów centralnych — rozstrzygnięty
+
+Pomiar na całości 164 285 wierszy, nie na próbce:
+`dokumentacja/ROZJAZD-SKLAD-BAZA-20260916.md`.
+
+- rozjazd rzeczywisty 12 845 (7,8 %), z czego **do naprawy 5 578** — reszta to dwa
+  przebiegi wydobycia tego samego dokumentu; kierunek dwa do jednego na korzyść bazy;
+- 26 638 duplikatów treści to **tekst całej strony dziennika zapisany pod każdą
+  pozycją z tej strony** — wada wydobycia sprzed 2002 r., ta sama w składzie i w bazie;
+- 9 504 martwe ścieżki to skasowane PDF-y `eli-T` i `eli-U`; dla 8 550 z nich skład
+  niesie **inny, krótszy** tekst, więc wskaźnik zostaje jako zapis pochodzenia;
+- pochodzenie aktów centralnych pokryte w całości: 129 576 zapisów z chwili
+  wytworzenia, 213 odtworzonych, 34 621 luk **nazwanych** (bufory skasowane);
+- 33 722 znaczniki wad zapisane addytywnie, rejestr cofnięcia w `naprawy`.
+
+**Nie kasować `zrodla/01-akty-prawne/eli-sejm-pdf`** — jedyny nośnik załączników
+1 133 aktów.

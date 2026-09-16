@@ -2,7 +2,7 @@
 name: SEGMENTACJA-AKTOW-CENTRALNYCH
 description: Rozbiór aktów Dziennika Ustaw i Monitora Polskiego na jednostki redakcyjne — dwa tory, zasięg każdego, zmierzone granice
 product: Danaco LEX
-version: 1.2.0
+version: 1.3.0
 date: 16.09.2026
 mark: opracowanie wykonawcze
 ---
@@ -172,6 +172,71 @@ aktów bez znacznika tylko **454 (2,7%)** mają co najmniej dwa znaczniki `$` al
 wiersza, a ciągły bieg 1..k daje z nich **8 aktów**. Przegląd próbki pokazuje, że i te trafienia
 są pozorne — to numerowane wykazy nazwisk („8. Andrych Stanisław"), nie źle rozpoznany paragraf.
 
+### Pre-filtr N6: blokuje 3 418 aktów, które bramka przepuszcza — i słusznie
+
+Pomiar z 16.09.2026 wieczorem rozstrzygnął zdanie zapisane w skrypcie 16: „akt z sygnałem N6
+i tak odpadłby na bramce ciągłości". **Zdanie jest nieprawdziwe.** Puszczenie wszystkich
+62 437 kandydatów przez prawdziwą bramkę bez pre-filtru daje 3 431 aktów przepuszczonych
+zamiast 13 — bo sama bramka zdejmuje żywą paginę (`bez_wlasnego_naglowka`) i ogon następnej
+pozycji (`bez_ogona_kolejnej_pozycji`), czego N6 nie robił.
+
+| Konfiguracja | przepuszczonych | `pierwszy-znacznik-nie-jest-1` | `brak-znacznika` |
+|---|---:|---:|---:|
+| pre-filtr N6 włączony (stan zastany) | 13 | 13 544 | 14 469 |
+| pre-filtr N6 zdjęty | 3 431 | 24 509 | 16 542 |
+
+**Pre-filtr mimo to zostaje.** Precyzja policzona **wyłącznie na aktach, które zdjęcie
+pre-filtru dokłada**, wynosi **0,75** (12 poprawnych z 16 aktów z prawdą) — zero rozjazdów,
+ale cztery akty podcięte, i podcięte co do treści fatalnie: DU/2003/828 dostaje §§ 1–2 przy
+prawdzie 1–16, DU/2005/1864 §§ 1–2 przy prawdzie 1–11.
+
+Przyczyna jest ta sama, co przy `--przytnij-glowe`, tylko widać ją wyraźniej. Plik aktu
+DU/2003/828 niesie kolejno: **treść pozycji 827**, potem nagłówek pozycji 827, a dopiero potem
+własne §§ 1–16. Bramka bierze cudze §§ 1–2 i kończy, bo `bez_ogona_kolejnej_pozycji` ucina
+tekst na pierwszym nagłówku o numerze innym niż własny — także wtedy, gdy numer jest
+**niższy** od własnego, czyli gdy nagłówek nie otwiera pozycji następnej, lecz zamyka głowę
+poprzedniej.
+
+Zbudowano i zmierzono poprawkę tej asymetrii — zdjęcie głowy do ostatniego nagłówka pozycji
+o numerze niższym od własnego oraz ucinanie ogona dopiero na numerze wyższym. **Zysk netto
+około 265 aktów** (390 dokładanych, 125 traconych), a próbka z prawdą dla materiału
+dokładanego liczy 14 aktów. Czternaście aktów nie wykazuje progu 0,98 — i nie wykaże go żadna
+reguła w tej grupie, bo **materiał, który zostaje do pocięcia, to dokładnie ten materiał, dla
+którego prawdy maszynowej nie ma**: z 22 816 aktów z sygnałem N6 tylko 132 mają w bazie
+jednostki od wydawcy.
+
+Zysk 265 aktów przy niemożliwym dowodzie to zła wymiana. Reguła nie weszła do skryptu.
+
+### Akt jednoparagrafowy — zmierzone i odrzucone
+
+Bramka wymaga co najmniej dwóch znaczników (`mniej-niz-dwa-znaczniki`, 3 205 aktów w kolejce).
+Kuszące jest przyjęcie aktu z samym `§ 1.`: rozporządzenie zmieniające bywa jednoparagrafowe,
+a warunek k≥2 wygląda na ostrożność bez uzasadnienia.
+
+**Zmierzone 16.09.2026 — wynik negatywny.** Zasięg reguły to 3 035 aktów, z tego 55 ma prawdę
+od wydawcy. Precyzja na tych 55: **0,2182** (12 poprawnych, 43 podcięte). W 43 przypadkach akt
+ma u wydawcy 2–4 paragrafy, a w tekście ocalał tylko jeden znacznik — czyli **pojedynczy
+znacznik jest sygnałem, że reszta znaczników przepadła**, nie że akt jest jednoparagrafowy.
+Trzy akty z próbki (DU/2010/537, DU/2010/212, DU/2002/778) mają w prawdzie sam `§ 2`, a cięcie
+daje `§ 1` — jednostka nie tylko urwana, ale i błędnie ponumerowana. Warunek k≥2 zostaje.
+
+### `brak-znacznika` — wyczerpane także po stronie kształtu znacznika
+
+Sprawdzono 16.09.2026, czy odrzut `brak-znacznika` (16 542) bierze się z kształtu znacznika,
+którego wyrażenie nie łapie. Nie bierze się:
+
+| wariant znacznika | aktów z ≥2 wystąpieniami | z tego ciąg 1..k |
+|---|---:|---:|
+| żaden wariant | 15 236 | — |
+| `§ N.` w środku wiersza | 1 196 | 264 |
+| `§ N` bez kropki | 96 | 3 |
+| `Art. N.` w środku wiersza | 42 | 4 |
+
+92 % tej grupy nie ma w tekście ani jednego kształtu paragrafu czy artykułu. Jedyny wariant
+o niezerowym zasięgu — `§` w środku wiersza — to akty międzywojenne, którym wydobycie zlepiło
+wiersze; daje 264 akty przy ryzyku wzięcia cytatu (`…w rozumieniu § 3 rozporządzenia…`) za
+znacznik. Tor tekstowy jest dla tej grupy zamknięty.
+
 ## Bramki odrzucające poprawny materiał
 
 Cztery przypadki z 16.09.2026, w których warunek postawiony na wcześniejszym etapie odcinał
@@ -188,8 +253,10 @@ a z czasem był czytany jako warunek poprawności.**
 Pierwsze trzy zdjęto flagami opt-in i materiał wszedł do bazy. Czwarty przypadek jest
 pouczający inaczej: **wada numeracji, którą N6 zobaczył, faktycznie była cudzym ogonem na
 skanie — ale zdjęcie pre-filtru nie miało sensu, bo samego ogona odciąć nie umiemy**
-(precyzja 0,42, opis wyżej). Pre-filtr blokował materiał z właściwego powodu, choć uzasadnienie
-miał inne, niż zapisano.
+(precyzja 0,42 dla `--przytnij-glowe`, 0,75 dla samego zdjęcia pre-filtru; opis wyżej).
+Pre-filtr blokował materiał z właściwego powodu, choć uzasadnienie miał inne, niż zapisano —
+i zdanie, którym go uzasadniono, jest liczbowo fałszywe: bramka przepuszcza z tej grupy
+3 418 aktów, tyle że błędnie.
 
 Wniosek dla następnych biegów: warunek zastany trzeba **zmierzyć, zanim się go zdejmie i zanim
 się go obroni**. Ani „skoro tak stoi, to widocznie trzeba", ani „skoro uzasadnienie jest słabe,
@@ -205,3 +272,33 @@ to zdejmujemy" nie jest rozstrzygnięciem — rozstrzyga liczba na próbce z pra
 - Akt uchylony też się tnie. `w_mocy` było kolejnością pracy, nie warunkiem poprawności:
   uchylony akt ma przepisy i zakres czasowy w `akty.brzmienie` (flaga
   `--takze-nieobowiazujace`).
+
+## Stan kolejki po zawężeniu powodów
+
+Tor tekstowy jest w obecnej postaci **wyczerpany**: z 62 437 aktów bez jednostek bramka
+przepuszcza jeszcze 13. Wszystko, co dało się pociąć przy precyzji 0,9955, leży już w bazie
+(7 648 aktów). Reszta stoi w `wspolne.kolejka_reczna` z powodem opisującym wadę materiału.
+
+Powód `n6-numeracja-nieciagla` nazywał pre-filtr, nie wadę aktu, więc 22 816 pozycji stało
+w kolejce bez informacji, czego naprawdę brakuje. Bieg
+`baza/naprawy/26_zawezenie_powodow_kolejki.py` z 16.09.2026 dołożył każdej z nich drugi wpis
+z powodem `n6-prefiltr/<powód bramki>` (zapis addytywny, wpis zastany nietknięty; cofnięcie:
+`DELETE FROM wspolne.kolejka_reczna WHERE etap='segmentacja-aktow' AND powod LIKE 'n6-prefiltr/%'`):
+
+| zawężony powód | aktów |
+|---|---:|
+| `n6-prefiltr/pierwszy-znacznik-nie-jest-1` | 10 885 |
+| `n6-prefiltr/numeracja-nierosnaca-lub-restart` | 3 973 |
+| `n6-prefiltr/bramka-przepuszcza-glowa-nieodcieta` | 3 441 |
+| `n6-prefiltr/numeracja-nieciagla` | 2 174 |
+| `n6-prefiltr/brak-znacznika` | 2 069 |
+| pozostałe (mniej niż dwa znaczniki, litera, cudzy akt, pusty zakres) | 274 |
+
+Ostatni wiersz wymaga komentarza: `bramka-przepuszcza-glowa-nieodcieta` to akty, dla których
+bramka **daje wynik**, a mimo to nie wolno go wczytać — plik niesie głowę pozycji sąsiedniej,
+a bramka bierze jej paragrafy za własne. To najgorszy możliwy kształt odrzutu, bo wygląda
+jak sukces, i dlatego dostał własną nazwę.
+
+Domknięcie tej grupy wymaga wiedzy, **gdzie akt się zaczyna i kończy na stronie Dziennika**.
+Ani numeracja jednostek (0,42–0,75), ani ponowny OCR (1 akt na 24), ani kształt znacznika
+(264 akty) tej wiedzy nie dają.
