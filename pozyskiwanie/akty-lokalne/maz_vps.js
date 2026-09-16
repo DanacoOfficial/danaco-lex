@@ -37,7 +37,9 @@ const wolneMB = () => parseInt(execFileSync('sh', ['-c', `df -BM --output=avail 
 const zdalnie = (c, proby = 1) => {
   for (let i = 0; i < proby; i++) {
     try { return execFileSync('ssh', ['-o','BatchMode=yes','-o','ConnectTimeout=20',
-      `danaco-root@${ZDALNY}`, c], {maxBuffer: 1<<28}).toString(); }
+      // "; exit 0" jest konieczne: ls na nieistniejacym katalogu konczy sie kodem 2,
+      // co bez tego wygladalo jak zerwane polaczenie i blokowalo caly rocznik.
+      `danaco-root@${ZDALNY}`, `{ ${c} ; } 2>/dev/null; exit 0`], {maxBuffer: 1<<28}).toString(); }
     catch (e) { if (i === proby - 1) return null; execFileSync('sleep', [String(Math.min(5 * (i + 1), 30))]); }
   }
   return null;
