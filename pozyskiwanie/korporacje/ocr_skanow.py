@@ -42,7 +42,25 @@ PROG_ZNAKOW = 200
 PROG_LITER = 0.60          # udział liter wśród znaków niebiałych
 PROG_DIAKRYTYKI = 0.010    # udział polskich znaków wśród liter
 
-R_NUMER_NIL = re.compile(r"^\s*(\d+)\s*/\s*(\d{2})\s*/\s*([IVXL]+)\s*$", re.I)
+# Numeracja NIL: „039/19/VIII" w NRL, „35/24/P-IX" w Prezydium, samo „011"
+# na Krajowym Zjeździe. Litera przy numerze („030a") to oznaczenie wydawcy —
+# zostaje, bo odróżnia załącznik od uchwały głównej.
+R_NUMER_NIL = re.compile(r"(\d+[a-z]?)\s*/\s*(\d{2})\s*/\s*(P-)?([IVXL]+)", re.I)
+R_NUMER_GOLY = re.compile(r"^\s*(\d+[a-z]?)\s*$", re.I)
+# Skan jednego aktu bywa rozbity na kilka plików: „cz. 1", „cz.2". To jeden akt,
+# więc i jeden plik w składzie — części łączymy w kolejności wydawcy.
+R_CZESC = re.compile(r"cz(?:\.|ęść|esc)\s*(\d+)", re.I)
+# Rodzaj aktu otwiera tytuł u wydawcy. Uchwała, apel i stanowisko numerowane są
+# u NIL niezależnie, więc bez rodzaju numer nie jest jednoznaczny.
+RODZAJE = ("Uchwała", "Stanowisko", "Apel", "Obwieszczenie", "Zarządzenie",
+           "Rezolucja", "Oświadczenie", "Deklaracja")
+BEZ_OGONKOW = str.maketrans("ąćęłńóśźż", "acelnoszz")
+# Organ wydawcy -> człon nazwy pliku.
+ORGAN_NIL = {"nrl": "nrl", "prezydium-nrl": "pnrl",
+             "krajowy-zjazd-lekarzy": "kzl",
+             "obwieszczenia-zarzadzenia-prezesa-nrl": "prezes"}
+# Postacie, z których tekst bierze się wprost — to nie skany, OCR byłby stratą.
+TEKSTOWE = {".rtf", ".doc", ".docx", ".odt"}
 
 
 def miary(tekst: str) -> dict:
@@ -75,20 +93,52 @@ def nazwa_nia(r: dict) -> str | None:
             f"_{r['rok']}_{r['numer_w_kadencji']}.txt")
 
 
+def _numer_bez_zer(s: str) -> str:
+    """„030a" -> „30a". Zera wiodące są zapisem wydawcy, nie częścią numeru."""
+    cyfry = re.match(r"0*(\d+)([a-z]?)", s, re.I)
+    return f"{cyfry.group(1)}{cyfry.group(2).lower()}" if cyfry else s
+
+
+def _rodzaj(tytul: str) -> str | None:
+    poczatek = str(tytul or "").strip().lower()
+    for r in RODZAJE:
+        if poczatek.startswith(r.lower()):
+            return r.lower().translate(BEZ_OGONKOW)
+    return None
+
+
 def nazwa_nil(r: dict) -> str | None:
-    """Wydawca numeruje „035/26/X": numer, dwie cyfry roku, kadencja."""
-    m = R_NUMER_NIL.match(str(r.get("numer", "")))
-    if not m:
+    """Rok bierzemy z daty aktu, nie z dwucyfrowego skrótu w numerze."""
+    organ = ORGAN_NIL.get(r.get("organ", ""))
+    data = str(r.get("data") or "")
+    rodzaj = _rodzaj(r.get("tytul"))
+    if not organ or not rodzaj or not data[:4].isdigit():
         return None
-    numer, rok2, kadencja = int(m.group(1)), int(m.group(2)), m.group(3).lower()
-    rok = 2000 + rok2 if rok2 < 80 else 1900 + rok2
-    if r.get("data", "")[:4].isdigit():
-        rok = int(r["data"][:4])
-    organ = r.get("organ") or "nrl"
-    return f"SamorzadZaw-nil-{organ}-{kadencja}_{rok}_{numer}.txt"
+    rok = int(data[:4])
+    surowy = str(r.get("numer", ""))
+    m = R_NUMER_NIL.search(surowy)
+    if m:
+        return (f"SamorzadZaw-nil-{organ}-{rodzaj}-{m.group(4).lower()}"
+                f"_{rok}_{_numer_bez_zer(m.group(1))}.txt")
+    g = R_NUMER_GOLY.match(surowy)
+    if g:                       # Krajowy Zjazd numeruje bez roku i kadencji
+        return f"SamorzadZaw-nil-{organ}-{rodzaj}_{rok}_{_numer_bez_zer(g.group(1))}.txt"
+    return None
 
 
 NAZWY = {"nia": nazwa_nia, "nil": nazwa_nil}
+
+
+def z_postaci_tekstowej(plik: Path) -> str:
+    """RTF, DOC, DOCX — wydawca dał tekst, nie obraz. OCR byłby tu stratą jakości."""
+    with tempfile.TemporaryDirectory(prefix="konw-") as tmp:
+        subprocess.run(["soffice", "--headless", "--convert-to", "txt:Text (encoded):UTF8",
+                        "--outdir", tmp, str(plik)], capture_output=True, timeout=600,
+                       check=False)
+        wynik = list(Path(tmp).glob("*.txt"))
+        if not wynik:
+            return ""
+        return wynik[0].read_text(encoding="utf-8", errors="replace").replace("\x00", "").strip()
 
 
 def ocr(pdf: Path) -> str:
@@ -105,11 +155,20 @@ def ocr(pdf: Path) -> str:
     return "\n".join(czesci).replace("\x00", "").strip()
 
 
-def przerob(zadanie: tuple[str, str]) -> dict:
-    """Uruchamiane w osobnym procesie: sam OCR i pomiar, bez zapisu."""
-    plik, klucz = zadanie
+def przerob(zadanie: tuple[list[str], str]) -> dict:
+    """Uruchamiane w osobnym procesie: sam odczyt treści i pomiar, bez zapisu."""
+    pliki, klucz = zadanie
+    czesci = []
     try:
-        tekst = ocr(KORZEN / plik)
+        for plik in pliki:
+            sciezka = KORZEN / plik
+            if sciezka.suffix.lower() in TEKSTOWE:
+                czesci.append(z_postaci_tekstowej(sciezka))
+            elif sciezka.suffix.lower() == ".pdf":
+                czesci.append(ocr(sciezka))
+            else:
+                return {"klucz": klucz, "blad": f"postać nieobsługiwana: {sciezka.suffix}"}
+        tekst = "\n".join(c for c in czesci if c).strip()
     except Exception as e:
         return {"klucz": klucz, "blad": f"{type(e).__name__}: {e}"[:200]}
     dobry, powod, m = ocena(tekst)
@@ -133,7 +192,8 @@ def main() -> int:
     cel.mkdir(parents=True, exist_ok=True)
     do_przegladu = ZRODLA / a.samorzad / "do-przegladu.tsv"
 
-    zadania, pominiete, rekordy = [], 0, {}
+    grupy: dict[str, list[dict]] = {}
+    pominiete = 0
     for linia in wykaz_plik.read_text(encoding="utf-8").splitlines():
         if not linia.strip():
             continue
@@ -142,19 +202,34 @@ def main() -> int:
         if nazwa is None:
             pominiete += 1
             continue
+        grupy.setdefault(nazwa, []).append(r)
+
+    zadania, rekordy, kolizje = [], {}, []
+    for nazwa, wpisy in grupy.items():
         if (cel / nazwa).exists():
             continue
-        rekordy[nazwa] = r
-        zadania.append((r["plik"], nazwa))
+        if len(wpisy) > 1:
+            czesci = [(R_CZESC.search(str(w.get("tytul", ""))), w) for w in wpisy]
+            if all(m for m, _ in czesci):
+                # Jeden akt rozbity na części — łączymy w kolejności wydawcy.
+                wpisy = [w for _, w in sorted(czesci, key=lambda x: int(x[0].group(1)))]
+            else:
+                kolizje.append((nazwa, [w["plik"] for w in wpisy]))
+                continue
+        rekordy[nazwa] = wpisy[0]
+        zadania.append(([w["plik"] for w in wpisy], nazwa))
     if a.limit:
         zadania = zadania[:a.limit]
 
-    print(f"{a.samorzad}: {len(zadania)} skanów do OCR, {pominiete} bez oznaczenia, "
-          f"{a.rownolegle} procesów", flush=True)
+    print(f"{a.samorzad}: {len(zadania)} plików do przerobienia, {pominiete} bez oznaczenia, "
+          f"{len(kolizje)} kolizji nazw, {a.rownolegle} procesów", flush=True)
     liczniki = {"tekst": 0, "do_przegladu": 0, "blad": 0}
     start = time.time()
     with do_przegladu.open("a", encoding="utf-8") as przeglad, \
          ProcessPoolExecutor(max_workers=a.rownolegle) as pula:
+        for nazwa, pliki in kolizje:
+            przeglad.write(f"{nazwa}\t{';'.join(pliki)}\tkolizja nazwy\t"
+                           f"{len(pliki)} wpisy wydawcy o tym samym oznaczeniu\n")
         biegi = {pula.submit(przerob, z): z[1] for z in zadania}
         for i, gotowe in enumerate(as_completed(biegi), 1):
             w = gotowe.result()

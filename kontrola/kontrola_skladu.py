@@ -33,7 +33,7 @@ WZORY = {
     # podkatalogiem, wzorem DzUrzWoj/<wojewodztwo>. W nazwie pliku samorząd
     # i organ, który akt podjął: SamorzadZaw-nra-kza_2025_44.txt to uchwała
     # nr 44 Krajowego Zjazdu Adwokatury z 2025 r.
-    "SamorzadZaw": re.compile(r"^SamorzadZaw-[a-z0-9-]+_\d{4}_\d+\.txt$"),
+    "SamorzadZaw": re.compile(r"^SamorzadZaw-[a-z0-9-]+_\d{4}_\d+[a-z]?\.txt$"),
 }
 TOWARZYSZACE = {"CZYTAJ-TO.md", "POCHODZENIE.tsv", "KWARANTANNA.tsv", "CZYSZCZENIE.tsv"}
 
