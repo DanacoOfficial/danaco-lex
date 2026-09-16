@@ -168,13 +168,26 @@ def ocr(pdf: Path) -> str:
     return "\n".join(czesci).replace("\x00", "").strip()
 
 
-def przerob(zadanie: tuple[list[str], str]) -> dict:
+def sciezka_skanu(plik: str, samorzad: str) -> Path:
+    """Wykazy wydawców zapisują ścieżkę różnie: NIA względem korzenia projektu,
+    NIL względem własnego katalogu. Bez tego NIL-owi nie znajdował się ani jeden
+    skan, OCR dostawał pusty plik, a bramka odrzucała wszystko jako tekst krótszy
+    niż 200 znaków — bieg wyglądałby na wykonany, nie robiąc niczego."""
+    pod_korzeniem = KORZEN / plik
+    if pod_korzeniem.exists():
+        return pod_korzeniem
+    return ZRODLA / samorzad / plik
+
+
+def przerob(zadanie: tuple[list[str], str, str]) -> dict:
     """Uruchamiane w osobnym procesie: sam odczyt treści i pomiar, bez zapisu."""
-    pliki, klucz = zadanie
+    pliki, klucz, samorzad = zadanie
     czesci = []
     try:
         for plik in pliki:
-            sciezka = KORZEN / plik
+            sciezka = sciezka_skanu(plik, samorzad)
+            if not sciezka.exists():
+                return {"klucz": klucz, "blad": f"skan nieodnaleziony: {plik}"}
             if sciezka.suffix.lower() in TEKSTOWE:
                 czesci.append(z_postaci_tekstowej(sciezka))
             elif sciezka.suffix.lower() == ".pdf":
@@ -218,7 +231,10 @@ def main() -> int:
 
     grupy: dict[str, list[dict]] = {}
     pominiete = 0
-    for linia in wykaz_plik.read_text(encoding="utf-8").splitlines():
+    # split("\n"), nie splitlines(): to drugie dzieli takze na separatorach
+    # Unicode (U+2028 i pokrewne), a wykaz wydawcy je w tytulach zawiera -
+    # rekord rozpadal sie wtedy na dwa i bieg padal na niedomknietym JSON-ie.
+    for linia in wykaz_plik.read_text(encoding="utf-8").split("\n"):
         if not linia.strip():
             continue
         r = json.loads(linia)
@@ -246,7 +262,7 @@ def main() -> int:
                 kolizje.append((nazwa, [w["plik"] for w in wpisy]))
                 continue
         rekordy[nazwa] = wpisy[0]
-        zadania.append(([w["plik"] for w in wpisy], nazwa))
+        zadania.append(([w["plik"] for w in wpisy], nazwa, a.samorzad))
     if a.limit:
         zadania = zadania[:a.limit]
 

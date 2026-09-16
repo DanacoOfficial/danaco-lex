@@ -84,7 +84,9 @@ def wykaz(samorzad: str) -> dict[str, dict]:
     from ocr_skanow import NAZWY                                     # noqa: E402
     nazwij = NAZWY.get(samorzad)
     wynik: dict[str, dict] = {}
-    for linia in plik.read_text(encoding="utf-8").splitlines():
+    # split("\n"), nie splitlines() - patrz ocr_skanow: separatory Unicode
+    # w tytulach wydawcy rozbijaly rekord JSON na dwa.
+    for linia in plik.read_text(encoding="utf-8").split("\n"):
         if not linia.strip():
             continue
         r = json.loads(linia)
