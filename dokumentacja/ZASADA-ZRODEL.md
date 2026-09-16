@@ -57,3 +57,34 @@ czego w źródłach nie ma.
 Każde przeniesienie materiału źródłowego do `zrodla/` odnotowuje się w pliku
 `zrodla/ODZYSK-<data>.tsv`: skąd, dokąd, rozmiar, suma SHA-256, sposób (przeniesienie,
 dowiązanie, kopia), powód.
+
+## Skład jest dopisywalny, nie przepisywalny
+
+16.09.2026 ze składu zniknęło 1 144 plików pięciu publikatorów: ABW (486), UTK (333),
+NDAP (195), GDOŚ (108) i GUM (22). Nie skasował ich żaden pobieracz — żaden nie ma
+kroku kasującego. Zniknęły od `rm -rf` wydanego z wiersza poleceń na katalogach
+publikatorów: dwa polecenia, o 15:32 i 15:54, każde obejmujące kilka katalogów naraz.
+Powód był porządkowy — poprawienie własnej wcześniejszej nazwy katalogu przez
+skasowanie go i pobranie od nowa.
+
+Uratowało je wyłącznie podstawienie `rm` z `/danaco/programy/bin/rm`, które przenosi
+kasowane pliki do `/danaco/kosz` zamiast je usuwać. Gdyby bieg wołał `/bin/rm` wprost
+albo `shutil.rmtree`, przepadłyby tak jak PDF-y zachodniopomorskiego.
+
+Stąd reguła, obowiązująca każdy bieg i każdego agenta:
+
+1. **Do składu wyłącznie się dopisuje.** Żadnego `rm`, `rmtree`, `shutil.move` ani
+   „sprzątania katalogu" na ścieżkach pod `zrodla/00-tekst-jednolity` — także wtedy,
+   gdy celem jest poprawienie własnej wcześniejszej nazwy pliku albo katalogu.
+   Zła nazwa jest wadą do naprawienia przemianowaniem pod nadzorem, nie powodem
+   do skasowania katalogu i pobrania go od nowa.
+2. **Pliki robocze leżą poza składem** — w katalogu tymczasowym albo roboczym sesji.
+   Kasuje się wyłącznie je, po pełnej ścieżce, nigdy wzorcem obejmującym skład.
+3. **Przed każdym kasowaniem** uruchamia się `python3 kontrola/straznik_zrodel.py`.
+4. **Dwa biegi nie pracują nad tym samym publikatorem.** Tu zbiegły się dwa i drugi
+   zastał katalog założony przez pierwszy — stąd pomysł, żeby go „wyczyścić".
+   Zakres dzieli się przed startem, nie po kolizji.
+
+Ubytek widać najszybciej po liczbie plików w gałęzi: `kontrola/kontrola_skladu.py`
+wypisuje ją dla każdej gałęzi przy każdym uruchomieniu. Liczba, która spadła między
+dwoma biegami, oznacza stratę i wymaga zajrzenia do `/danaco/kosz`.
