@@ -244,6 +244,11 @@ MODUL = 5
 # Zdjęcie dwóch zastanych wyłączeń (`O-ocr`, `MP/` sprzed 2000) — patrz komentarz
 # w zapytaniu niżej. Domyślnie wyłączone: to decyzja, nie zmiana cicha.
 PELNY_ZAKRES = False
+# Akt uchylony nadal ma przepisy i zakres obowiazywania w `akty.brzmienie`;
+# zastane `a.w_mocy` bylo kolejnoscia pracy, nie warunkiem poprawnosci.
+# Domyslnie bez zmiany — zdejmuje sie jawnie flaga.
+TAKZE_NIEOBOWIAZUJACE = False
+TYPY: tuple[str, ...] = ("Rozporządzenie", "Ustawa", "Dekret", "Zarządzenie", "Uchwała")
 PRZYROSTEK = ""
 
 
@@ -251,6 +256,7 @@ def kandydaci(pol, probka: int = 0):
     """Akty w mocy z tekstem non-OCR i zerem jednostek; priorytet art./§-typów."""
     limit = f"LIMIT {int(probka)}" if probka else ""
     paczka = "" if RESZTA is None else f"AND a.id %% {MODUL} = {RESZTA}"
+    warunek_mocy = "true" if TAKZE_NIEOBOWIAZUJACE else "a.w_mocy"
     wylaczenia = "" if PELNY_ZAKRES else (
         "AND coalesce(t.sposob_wydobycia, '') <> 'ocr'\n"
         "               AND NOT (left(a.eli, 3) = 'MP/' AND a.rok < 2000)")
@@ -271,14 +277,14 @@ def kandydaci(pol, probka: int = 0):
              -- więc realną wartością — ale dowód bramki stoi na zbiorze z prawdą
              -- z `akty.jednostka`, a te akty jednostek nie mają, więc precyzji
              -- dla nich nikt nie zmierzył. Do decyzji, nie do cichej zmiany.
-             WHERE a.w_mocy
+             WHERE {warunek_mocy}
                {wylaczenia}
                AND NOT EXISTS (SELECT 1 FROM akty.jednostka j WHERE j.akt_id = a.id)
-               AND a.typ IN ('Rozporządzenie', 'Ustawa', 'Dekret', 'Zarządzenie', 'Uchwała')
+               AND a.typ = ANY(%s)
                {paczka}
              ORDER BY (a.typ = ANY(%s)) DESC, a.typ, a.id
              {limit}
-        """, (list(PRIORYTET),))
+        """, (list(TYPY), list(PRIORYTET)))
         kolumny = [c.name for c in k.description]
         for r in k:
             yield dict(zip(kolumny, r))
@@ -431,6 +437,8 @@ def na_sucho(pol, probka: int, dowod: bool) -> int:
         "tryb": "na-sucho",
         "paczka": "wszystkie" if RESZTA is None else f"id %% {MODUL} = {RESZTA}",
         "pelny_zakres": PELNY_ZAKRES,
+        "takze_nieobowiazujace": TAKZE_NIEOBOWIAZUJACE,
+        "typy": list(TYPY),
         "probka_kandydatow": probka or "wszystkie",
         "kandydatow_zbadanych": licz["kandydatow"],
         "aktow_przepuszczonych": licz["przepuszczonych"],
@@ -531,6 +539,18 @@ def wczytaj(pol, partia: int, maks_aktow: int = 0) -> int:
         log.write(x + "\n"); log.flush(); print(x, flush=True)
 
     przygotuj_rejestr(pol)
+    with pol.cursor() as k:
+        k.execute("""INSERT INTO wspolne.dziennik_biegow (etap, skrypt, start, metryka)
+                     VALUES ('segmentacja-aktow', %s, now(), %s) RETURNING id""",
+                  ("baza/naprawy/16_segmentacja_aktow_w_mocy.py",
+                   json.dumps({"bieg": bieg, "typy": list(TYPY),
+                               "pelny_zakres": PELNY_ZAKRES,
+                               "takze_nieobowiazujace": TAKZE_NIEOBOWIAZUJACE,
+                               "rejestr_cofniecia":
+                               f"naprawy.podjednostki_wstawione WHERE bieg='{bieg}'"},
+                              ensure_ascii=False)))
+        bieg_id = k.fetchone()[0]
+    pol.commit()
     n6 = sygnaly_n6()
 
     # Kandydatów i cięcie liczymy raz do pamięci — akt trzyma wszystkie swoje
@@ -587,8 +607,17 @@ def wczytaj(pol, partia: int, maks_aktow: int = 0) -> int:
                       (akt_id, powod, json.dumps(dane, ensure_ascii=False), akt_id, powod))
     pol.commit()
 
-    dane = {"bieg": bieg, "jednostek_wstawionych": wstawionych,
+    dane = {"bieg": bieg, "bieg_id": bieg_id, "jednostek_wstawionych": wstawionych,
             "aktow_wstawionych": len(zebrane), "aktow_do_kolejki": len(do_kolejki)}
+    with pol.cursor() as k:
+        k.execute("""UPDATE wspolne.dziennik_biegow
+                        SET koniec = now(), wejscie = %s, wyjscie = %s,
+                            odrzucone = %s, wynik = 'ok',
+                            metryka = metryka || %s::jsonb
+                      WHERE id = %s""",
+                  (len(zebrane) + len(do_kolejki), wstawionych, len(do_kolejki),
+                   json.dumps(dane, ensure_ascii=False), bieg_id))
+    pol.commit()
     (DZIENNIK / f"METRYKA-segmentacja-aktow{PRZYROSTEK}.json").write_text(
         json.dumps(dane, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     wpisz(json.dumps(dane, ensure_ascii=False))
@@ -612,9 +641,20 @@ def main() -> int:
                     help="ogranicz bieg do N aktów (bieg próbny pod cofnięcie)")
     ap.add_argument("--pelny-zakres", action="store_true",
                     help="zdejmij wyłączenia OCR i 'MP/' sprzed 2000")
+    ap.add_argument("--takze-nieobowiazujace", action="store_true",
+                    help="bierz też akty uchylone (domyślnie tylko w mocy)")
+    ap.add_argument("--typy", default="",
+                    help="ogranicz do typów po przecinku, np. 'Ustawa'")
     a = ap.parse_args()
-    global RESZTA, MODUL, PELNY_ZAKRES, PRZYROSTEK
+    global RESZTA, MODUL, PELNY_ZAKRES, PRZYROSTEK, TAKZE_NIEOBOWIAZUJACE, TYPY
     RESZTA, MODUL, PELNY_ZAKRES = a.reszta, a.modul, a.pelny_zakres
+    TAKZE_NIEOBOWIAZUJACE = a.takze_nieobowiazujace
+    if a.typy:
+        wybrane = tuple(t.strip() for t in a.typy.split(",") if t.strip())
+        nieznane = [t for t in wybrane if t not in POZIOM]
+        if nieznane:
+            ap.error("typy spoza obsługiwanych: " + ", ".join(nieznane))
+        TYPY = wybrane
     PRZYROSTEK = "" if RESZTA is None else f"-p{RESZTA}z{MODUL}"
     if RESZTA is not None and not 0 <= RESZTA < MODUL:
         ap.error("--reszta musi mieścić się w [0, --modul)")
