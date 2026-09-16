@@ -1,5 +1,23 @@
 #!/usr/bin/env python
-"""Przypisanie aktow prawnych do dziedzin prawa na podstawie przedmiotu tytulu.
+"""PORZUCONE. Nie uruchamiac tego pliku.
+
+Metoda opisana nizej - przypisywanie aktu do wlasnej dziedziny prawa regulami
+dopasowanymi do tytulu - zostala zarzucona 16 wrzesnia 2026 r. Klasyfikacja
+aktow pochodzi wylacznie od wydawcy: urzedowe hasla przedmiotowe ELI Sejmu
+leza w ``wspolne.haslo_przedmiotowe``, a ich przypisanie do aktow w
+``akty.akt_haslo`` (ladowarka: ``baza/ladowanie/hasla_wydawcy.py``). Wlasnego
+podzialu na dziedziny nie wolno odtwarzac ani rozszerzac; zasada w
+``dokumentacja/KLASYFIKACJA-AKTOW.md``. Wszystkie 40 999 przypisan tego biegu
+zostalo wycofane, a kolumna ``akty.akt.drzewo_dziedzina_kod`` wyzerowana.
+
+Plik zostaje wylacznie jako slad po biegach 64 i v2 - bez niego nie da sie
+odczytac, ktora regula wpisala ktory rekord w rejestrach cofniecia
+``naprawy.przypiecie_dziedzina_20260916``, ``naprawy.przypiecie_dziedzina_v2_20260916``,
+``naprawy.wycofanie_dziedzina_20260916`` i ``naprawy.wycofanie_podzialu_wlasnego_20260916``.
+
+Ponizszy opis dotyczy stanu sprzed porzucenia i zachowany jest bez zmian.
+
+Przypisanie aktow prawnych do dziedzin prawa na podstawie przedmiotu tytulu.
 
 Zasada naczelna
 ---------------
@@ -565,6 +583,11 @@ def tryb_kolejka(cur, con):
 
 
 def main():
+    raise SystemExit(
+        "klasyfikacja_dziedzin.py jest porzucona - klasyfikacje aktow bierzemy od "
+        "wydawcy; patrz baza/ladowanie/hasla_wydawcy.py i "
+        "dokumentacja/KLASYFIKACJA-AKTOW.md"
+    )
     tryb = sys.argv[1] if len(sys.argv) > 1 else "policz"
     con = psycopg.connect(DSN)
     cur = con.cursor()

@@ -259,27 +259,13 @@ def main():
     con.commit()
     print(f"krawędzi z treści: {len(kraw)}, z brzmienia: {len(kraw_brz)}")
 
-    # ==== DZIEDZINA: macierzyste z sygnałów, satelity dziedziczą ====
-    print("przypisanie dziedziny...", file=sys.stderr)
-    with con.transaction():
-        # macierzyste po sygnale (dziedzina_akt_sygnal.akt_skrot = akt.skrot)
-        cur.execute("""
-            UPDATE akty.akt a SET drzewo_dziedzina_kod = s.dziedzina_kod
-            FROM (SELECT DISTINCT ON (akt_skrot) akt_skrot, dziedzina_kod
-                  FROM wspolne.dziedzina_akt_sygnal
-                  ORDER BY akt_skrot, orzeczen_powolujacych DESC NULLS LAST) s
-            WHERE a.skrot = s.akt_skrot AND a.drzewo_klasa='macierzysty'
-              AND a.drzewo_dziedzina_kod IS NULL""")
-        n_syg = cur.rowcount
-        # satelity dziedziczą po macierzystym (najpewniejsza krawędź)
-        cur.execute("""
-            UPDATE akty.akt sat SET drzewo_dziedzina_kod = m.drzewo_dziedzina_kod
-            FROM akty.powiazanie_aktu p JOIN akty.akt m ON m.id=p.akt_macierzysty_id
-            WHERE sat.id = p.akt_id AND m.drzewo_dziedzina_kod IS NOT NULL
-              AND sat.drzewo_dziedzina_kod IS NULL""")
-        n_dz = cur.rowcount
-    con.commit()
-    print(f"dziedzina: macierzystym z sygnału={n_syg}, satelitom odziedziczono={n_dz}")
+    # ==== DZIEDZINA: krok wycofany 2026-09-16 ====
+    # Przypisywanie dziedziny po sygnale i dziedziczenie jej po akcie
+    # macierzystym dawalo bledy (3 360 przypisan wycofano rejestrem
+    # naprawy.wycofanie_dziedzina_20260916). Klasyfikacja aktow pochodzi
+    # od wydawcy - patrz baza/ladowanie/hasla_wydawcy.py. Kolumny
+    # akty.akt.drzewo_dziedzina_kod nie wolno juz wypelniac.
+    print("dziedzina: krok wycofany - klasyfikacje bierzemy od wydawcy", file=sys.stderr)
     con.close()
 
 
