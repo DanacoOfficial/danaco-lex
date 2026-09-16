@@ -38,7 +38,7 @@ w **61,7 %** pozycji. Przeglad reczny 16 aktow, ktore ta droga DOKLADA:
 Dwa ksztalty porazki, oba nieusuwalne sprawdzianem zgodnosci wzmianek:
 
 * **pozorna jednomyslnosc.** Odsiew po wojewodztwie publikatora milczaco gubi
-  wzmianke spoza wojewodztwa. Porozumienie powiatu plonskiego z wschowskim
+  wzmianke spoza wojewodztwa. Porozumienie powiatu plonskiego ze wschowskim
   wskazywalo sam Plonsk, bo Wschowa lezy w lubuskim.
 * **plik niosacy cala strone dziennika.** Przy kilku pozycjach na stronie
   (`Poz. 570, 571, 572`) wzmianki mieszaja sie miedzy sasiednimi aktami.

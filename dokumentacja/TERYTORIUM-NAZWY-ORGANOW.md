@@ -97,6 +97,151 @@ administracyjnych uchylające akty prawa miejscowego — nie akty organu samorz�
 
 Żadna z tych pozycji nie została zamknięta na siłę.
 
+---
+
+# Wada wydobycia nagłówka — przyczyna ustalona pomiarem
+
+Ustalone: 2026-09-16. Bieg `terytorium-kotwica-2026-09-16`.
+Kod: `baza/czyszczenie/terytorium_kotwica_naglowka.py`,
+`baza/czyszczenie/terytorium_powiat_rozstrzyga.py`,
+`baza/naprawy/44_terytorium_wada_naglowka.py`.
+Sprawdziany: `baza/czyszczenie/test_terytorium_kotwica_naglowka.py`.
+
+## Przyczyna nie była żadną z podejrzewanych
+
+Sprawdzano cztery podejrzenia: żywą paginę po OCR, czytanie w poprzek dwóch łamów,
+nagłówek na poprzedniej stronie skanu, akt zaczynający się preambułą. Żadne nie jest
+przyczyną. Przyczyną jest **kotwica bloku tytułowego**.
+
+`lokalne_naglowek` szuka początku bloku tytułowego wyrażeniem `\bPoz\.\s*(\d+)`
+bez rozróżnienia wielkości liter i bierze trafienie pierwsze. Gdy tekst aktu nie
+niesie żywej paginy dziennika — a tak jest wszędzie tam, gdzie plik zaczyna się
+wprost od `UCHWAŁA Nr …` — pierwsze `poz.` wypada w podstawie prawnej:
+
+```
+Na podstawie art. 18 ust. 2 pkt 8 ustawy z dnia 8 marca 1990 r. o samorządzie
+gminnym (Dz. U. z 2001 r. Nr 142, poz. 1591, z późn. zm.) uchwala się, co następuje:
+```
+
+Blok tytułowy zostaje wtedy PRZED kotwicą, a rozbiór czyta środek akapitu z podstawami
+prawnymi. Wypada z tego nie tylko organ, ale i typ aktu, data podjęcia i województwo.
+Adres `Dz. U. z 2001 r. Nr 142, poz. 1591` to ustawa o samorządzie gminnym, powoływana
+w co drugiej uchwale rady gminy — stąd skala.
+
+Próbki losowe po 600 pozycji, udział pozycji, w których kotwica trafiła w cytat:
+
+| grupa | udział | w tym `poz. 1591` |
+|---|---:|---:|
+| brak nazwy organu w nagłówku | **62,8 %** | 136 |
+| nagłówek nie jest nazwą organu | 39,8 % | 1 |
+| napis nie pasuje do wzorca | 7,0 % | 4 |
+
+Ponowny rozbiór tym samym kodem — na tekście z bazy i na pliku źródłowym — dawał
+organ w **0 na 600** pozycji. Plik nie niesie więcej niż baza; wada jest w kotwicy.
+
+## Kotwica sprawdzona numerem pozycji
+
+Numer pozycji publikacyjnej znany jest z adresu aktu, nie z treści, więc kotwicę da się
+**sprawdzić zamiast zgadywać**: kotwicą jest wyłącznie wiersz niosący TEN numer —
+`Poz. N` wielką literą albo samotny `N` nad blokiem tytułowym. Gdy takiego wiersza
+nie ma, blok tytułowy zaczyna się od pierwszego wiersza pliku.
+
+Zysk na próbce 600 pozycji grupy „brak nazwy organu": organ odzyskany z nagłówka
+w 34,2 %, z tego przypięte do TERC 22,3 %, zamknięte rodzajem organu 7,5 %.
+
+Precyzja liczona **na materiale, który zmiana dokłada** — przegląd ręczny 14 pozycji
+przyjętych tą drogą: **14 / 14 poprawnych**. Sprawdzian wsteczny na 1 500 aktach JUŻ
+przypiętych: 619 razy ta sama jednostka, **2 razy inna (0,13 %)**, reszta bez
+rozstrzygnięcia z tej drogi. Oba rozjazdy to strony dziennika z kilkoma pozycjami.
+
+## Odczyt nazwy organu z korpusu — zmierzone i odrzucone
+
+Nazwa organu stoi w treści aktu: w zwrocie wiążącym („Rada Gminy X uchwala,
+co następuje") i w podpisie przewodniczącego. Na próbce 600 pozycji grupy „brak nazwy
+organu" korpus wskazywał **jedną jednostkę zgodnie w 61,7 %** pozycji (gmina 315,
+powiat 40, województwo 15). Liczba kusząca — i nieprawdziwa jako miara.
+
+Przegląd ręczny 16 aktów, które ta droga DOKŁADA: **około 10 poprawnych na 16**,
+czyli precyzja ~0,63 wobec progu 0,98. Dwa kształty porażki:
+
+1. **Pozorna jednomyślność.** Odsiew po województwie publikatora milcząco gubi
+   wzmiankę spoza województwa. Porozumienie powiatu płońskiego ze wschowskim wskazywało
+   sam Płońsk, bo Wschowa leży w lubuskim — jednomyślność z jednego głosu.
+2. **Plik niosący całą stronę dziennika.** Przy kilku pozycjach na stronie
+   (`Poz. 570, 571, 572`) wzmianki mieszają się między sąsiednimi aktami.
+   `pomorskie-2001-571` dostałoby gminę Rumia przy nagłówku Rady Miasta w Kościerzynie.
+
+Po zawężeniu — wszystkie wzmianki muszą się przypiąć, co najmniej trzy, bez stron
+zbiorczych i bez aktów dwustronnych — zysk spadł do **3,7 %** i **0,2 %**, czyli poniżej
+progu, przy którym zmiana wchodzi. Droga odrzucona; jej rozpoznanie służy już tylko
+do zawężenia powodu w kolejce.
+
+To ten sam kształt porażki, co rozplot łamów w `WADA-ZYWA-PAGINA-OCR.md`: warunek
+zgodności jest spełniany przez materiał uszkodzony równie łatwo, jak przez poprawny.
+
+## Gmina niejednoznaczna — rozstrzyga powiat z treści
+
+Grupa „nazwa wskazuje kilka gmin" (6 480) ma inną naturę: nazwa odczytana poprawnie,
+tylko niejednoznaczna (Czarna w trzech powiatach, Spytkowice w dwóch, Rogowo, Adamów,
+Bolesław, Biskupiec, Świętajno). Przyjmowane jest wskazanie powiatu pasujące do
+DOKŁADNIE JEDNEGO kandydata — z nawiasu przy nazwie organu (`(pow. bieszczadzki)`)
+albo z treści aktu (`Powiatu Dębickiego`).
+
+Zysk **4,1 %**, precyzja przeglądu ręcznego **12 / 12**, każde trafienie poparte
+jawnym nazwaniem powiatu. Reszta jest nieusuwalna tym rejestrem: wśród pozycji
+nierozstrzygniętych tylko **19 %** zawiera w ogóle wyraz „powiat", a w typowej uchwale
+podatkowej gminy Spytkowice powiat nie pada ani razu.
+
+**Czego brakuje, żeby domknąć resztę:** rejestru miejscowości SIMC. Tabela
+`prawo_miejscowe_budowa.miejscowosc` istnieje i jest **pusta** (0 wierszy). Sołectwa,
+obręby i ulice wymienione w uchwale wskazują gminę jednoznacznie. To jedyna droga,
+która tę grupę rusza — nie kolejne wzorce tekstowe.
+
+## Wynik biegu
+
+| miara | przed | po |
+|---|---:|---:|
+| kolejka `terytorium` otwarta | 90 304 | **76 993** |
+| kolejka `terytorium` rozstrzygnięta | 129 004 | **142 315** |
+| akty prawa miejscowego z jednostką | 89,12 % | **89,72 %** |
+
+Przypiętych do jednostki: **9 767** (gmina 8 477, powiat 913, województwo 152,
+gmina rozstrzygnięta powiatem 225). Zamkniętych rodzajem organu: **3 544**.
+Razem rozstrzygniętych **13 311**.
+
+Zawężonych i pozostawionych otwartymi — **39 188**:
+
+| powód zawężony | pozycji |
+|---|---:|
+| akt dwóch organów (porozumienie, aneks) | 19 512 |
+| plik niesie całą stronę dziennika z kilkoma pozycjami — wada rozcięcia stron | 7 383 |
+| podejrzenie organu spoza samorządu — nazwa organu poza nagłówkiem | 6 038 |
+| nazwa wskazuje kilka gmin, powiatu nie ma w treści aktu | 5 943 |
+| nazwa wskazuje kilka gmin, powód sprzed biegu nie wymienia kandydatów | 312 |
+
+Pozostałe 13 954 pozycje zostały **z powodem bez zmiany** — kotwica nie odzyskała
+organu i nic pewnego o akcie nie wiadomo. Powtórzenie tego samego zdania innymi
+słowami nie jest zawężeniem.
+
+## Co z tego wynika dla następnego biegu
+
+1. **Największa grupa otwarta to teraz akt dwóch organów (37 256).** Nie jest to wada
+   wydobycia — porozumienie i aneks mają dwie strony i jedno terytorium w nich nie
+   istnieje. Potrzebny jest model wielu jednostek na akt, nie lepszy rozbiór nagłówka.
+2. **Strona dziennika z kilkoma pozycjami (7 383) należy do rozcinania stron**, nie do
+   terytorium. Dopóki plik niesie sąsiednie akty, żadna droga po treści nie rozstrzyga,
+   który fragment jest czyj.
+3. **Rejestr SIMC rusza 5 943 pozycje** grupy niejednoznacznej i nic innego ich nie ruszy.
+
+## Droga odwrotu
+
+Zapisy addytywne. Ślad biegu v2 (`szczegoly.bieg_v2`, `powod_przed`) **nie jest
+nadpisany** — sprawdzone, zachowany na wszystkich 66 453 dotkniętych wierszach.
+Ten bieg dokłada własne klucze `bieg_v3`, `powod_przed_v3`, `droga_v3`, a organy
+zakłada z własnym znacznikiem `bieg`. Cofnięcie w całości — dwa `UPDATE`, nic
+do skasowania — stoi w `baza/naprawy/rejestr-cofniecia/COFNIECIE-terytorium-kotwica-2026-09-16.json`
+i w `wspolne.dziennik_biegow` (wpis 381).
+
 ## Rejestr TERC z historią — po co i na ile
 
 `zrodla/90-poza-baza/teryt` zawiera **wyłącznie stan bieżący** (`TERC_Urzedowy_2026-09-16`).
