@@ -20,7 +20,9 @@ PROG_ZNAKOW = 200
 WZORY = {
     "DzU": re.compile(r"^DzU_\d{4}_\d+\.txt$"),
     "MP": re.compile(r"^MP_\d{4}_\d+\.txt$"),
-    "DzUrzWoj": re.compile(r"^DzUrzWoj-[a-z-]+_\d{4}_\d+\.txt$"),
+    # Do 2011 r. dzienniki wojewódzkie ogłaszano zeszytami, więc oznaczenie
+    # pozycji ma postać <zeszyt>-<pozycja>; od 2012 sama pozycja.
+    "DzUrzWoj": re.compile(r"^DzUrzWoj-[a-z-]+_\d{4}_\d+(-\d+)?\.txt$"),
     # Prawo UE: nazwa to sygnatura CELEX wydawcy. Ukośnik, którego nie przyjmuje
     # system plików (11957E/TXT), zapisujemy podkreśleniem: 11957E_TXT.txt.
     "DzUrzUE": re.compile(r"^[0-9][0-9]{4}[A-Z][A-Z0-9_()-]*\.txt$"),
@@ -73,11 +75,18 @@ def main() -> int:
         print(f"  {galaz}: {ile}")
 
     if wady:
+        from collections import Counter
+
+        rodzaje = Counter(w.split(":", 1)[0] for w in wady)
         print(f"\nNARUSZENIA: {len(wady)}")
-        for w in wady[:40]:
+        for rodzaj, ile in rodzaje.most_common():
+            print(f"  {ile:>7}  {rodzaj}")
+        print("\nPrzykłady:")
+        for w in wady[:10]:
             print(f"  {w}")
-        if len(wady) > 40:
-            print(f"  ... i {len(wady) - 40} dalszych")
+        wykaz = KORZEN / "kontrola" / "naruszenia-skladu.txt"
+        wykaz.write_text("\n".join(wady), encoding="utf-8")
+        print(f"\nPełny wykaz: {wykaz}")
         return 1
 
     print("\nCzysto — reguły składu zachowane.")
