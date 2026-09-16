@@ -49,6 +49,12 @@ from odzysk_kwarantanny import (DOMENY, R_NAZWA, kod_publikatora,   # noqa: E402
                                 pobierz, sama_pagina)
 
 POWOD_OCR = "tresc-aktu-jest-obrazem-wymaga-ocr-pdf-sprawdzony-ponownym-pobraniem"
+LOKALNE = KORZEN / "zrodla" / "01-akty-prawne" / "lokalne"
+
+# Reguly odzysku znaku paragrafu - te same, ktorych uzywa bieg samorzadow,
+# czyli wzorce biegu 123 bez tego na cyfre 8.
+sys.path.insert(0, str(KORZEN / "baza" / "czyszczenie"))
+from paragraf_z_dolara import PODMIANY                              # noqa: E402
 BIEG = os.environ.get("BIEG", "ocr-pustych-skorup-20260916")
 COFNIECIE = KORZEN / "baza" / "robocze" / BIEG
 
@@ -128,6 +134,8 @@ def przerob(sciezka_txt: str) -> dict:
     except Exception as e:
         return {"plik": sciezka_txt, "stan": f"blad-ocr:{type(e).__name__}"}
 
+    for wzor, znak in PODMIANY:
+        tekst = wzor.sub(znak, tekst)
     naprawione = False
     if kod.dotkniety(tekst):
         po = kod.napraw(tekst)
@@ -142,6 +150,21 @@ def przerob(sciezka_txt: str) -> dict:
         return {"plik": sciezka_txt, "stan": "ocr-nie-dluzszy-niz-obecny", "miary": mm}
     return {"plik": sciezka_txt, "stan": "odzyskany", "tekst": tekst,
             "miary": mm, "kodowanie": naprawione}
+
+
+def wejscie_puste() -> list[str]:
+    """Pozycje z `_puste.txt`: akty, z ktorych pdftotext nie wyciagnal nic, bo PDF
+    jest obrazem. Plik skladu dla nich nie powstal wcale, wiec trzeba go utworzyc.
+    Sam PDF tez nie zostal - bieg pobierajacy odrzuca go, gdy nie ma z niego tekstu.
+    """
+    pliki: list[str] = []
+    for wykaz in sorted(LOKALNE.glob("*/*/_puste.txt")):
+        woj, rok = wykaz.parent.parent.name, wykaz.parent.name
+        for klucz in wykaz.read_text(encoding="utf-8").split():
+            if klucz.strip():
+                pliki.append(str(SKLAD / "DzUrzWoj" / woj / rok /
+                                 f"DzUrzWoj-{woj}_{rok}_{klucz.strip()}.txt"))
+    return pliki
 
 
 def wejscie() -> list[str]:
@@ -163,9 +186,11 @@ def main() -> int:
     ap.add_argument("--sucho", action="store_true")
     ap.add_argument("--procesy", type=int, default=4)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--zrodlo", choices=["kwarantanna", "puste"], default="kwarantanna")
     a = ap.parse_args()
 
-    pliki = wejscie()
+    pliki = wejscie_puste() if a.zrodlo == "puste" else wejscie()
+    pliki = [x for x in pliki if not Path(x).exists()] if a.zrodlo == "puste" else pliki
     if a.limit:
         pliki = pliki[:a.limit]
     print(f"{time.strftime('%F %T')} do OCR: {len(pliki)} aktów, {a.procesy} procesów",
