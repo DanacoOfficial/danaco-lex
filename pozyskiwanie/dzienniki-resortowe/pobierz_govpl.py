@@ -79,10 +79,18 @@ def wartosc_listy(surowa: str) -> str:
 
 
 def pole(rekord: dict, *nazwy: str) -> str:
-    for nazwa in nazwy:
-        for istniejaca, wartosc in rekord.items():
-            if istniejaca.strip().lower() == nazwa.lower():
-                return wartosc_listy(str(wartosc or ""))
+    """Wartość kolumny rejestru. Dopasowanie luźne, bo każdy wydawca nazywa
+    kolumny po swojemu: „Pozycja" i „Poz.", „Status aktu" z dodatkową spacją."""
+    szukane = [n.strip().lower().rstrip(".") for n in nazwy]
+    klucze = {k: k.strip().lower().rstrip(".") for k in rekord}
+    for nazwa in szukane:
+        for surowy, znormalizowany in klucze.items():
+            if znormalizowany == nazwa:
+                return wartosc_listy(str(rekord[surowy] or ""))
+    for nazwa in szukane:
+        for surowy, znormalizowany in klucze.items():
+            if znormalizowany.startswith(nazwa) or nazwa.startswith(znormalizowany):
+                return wartosc_listy(str(rekord[surowy] or ""))
     return ""
 
 
@@ -108,7 +116,7 @@ def tekst_z_pdf(surowy: bytes) -> str:
 
 
 def rok_i_pozycja(rekord: dict) -> tuple[int, int] | None:
-    rok, pozycja = pole(rekord, "Rok"), pole(rekord, "Pozycja")
+    rok, pozycja = pole(rekord, "Rok"), pole(rekord, "Pozycja", "Poz")
     cyfry_roku = re.search(r"\d{4}", rok)
     cyfry_pozycji = re.search(r"\d+", pozycja)
     if not cyfry_roku or not cyfry_pozycji:
