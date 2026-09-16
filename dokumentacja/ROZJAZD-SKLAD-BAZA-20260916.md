@@ -269,7 +269,7 @@ W `zrodla/` nic nie skasowano.
 
 | pozycja | wielkość | dlaczego zostaje |
 |---|---:|---|
-| rozbiór stron dziennika na pozycje | 21 499 aktów | **rozcięte 17.09.2026: 4 387 aktów w 2 786 grupach, precyzja 0,9953** (`ROZCIECIE-STRON-DZIENNIKA.md`); reszcie granicy pozycji wydawca nie wydrukował |
+| rozbiór stron dziennika na pozycje | 20 351 aktów | **rozcięte 17.09.2026: 5 534 akty w 3 061 grupach, precyzja 0,9953** (`ROZCIECIE-STRON-DZIENNIKA.md`); reszcie granicy pozycji wydawca nie wydrukował |
 | naprawa 3 645 aktów, gdzie skład jest urwany | 3 645 | tekst pełny stoi w bazie; przepisanie do składu to osobny bieg z pomiarem na materiale, który rusza |
 | naprawa 1 933 aktów, gdzie baza jest urwana | 1 933 | tekst pełny stoi w składzie; wczytanie różnicy, nie całości |
 | dołożenie załączników z bufora PDF | 2 154 | wymaga rozstrzygnięcia, czy doklejać pdftotext do czystego HTML-a, czy składać akt od nowa |
@@ -286,7 +286,7 @@ W `zrodla/` nic nie skasowano.
 - **Wyszukiwanie, wektory i tezowanie mają pomijać akty ze znacznikiem
   `tekst-strony-dziennika-nie-aktu`.** Pod nimi nie leży ich treść; wektor z takiego
   tekstu opisuje cudzą pozycję. Po biegu `rozciecie-stron-dziennika-2026-09-17`
-  znacznik niesie **21 499 aktów** zamiast 25 885 — 4 387 wróciło do użytku.
+  znacznik niesie **20 351 aktów** zamiast 25 885 — 5 534 wróciły do użytku.
 - **Bieg rozbioru aktów centralnych** dostał wykaz materiału do rozcięcia:
   `kontrola/sklad-strony-dziennika-20260916.tsv`, 25 886 aktów w 10 531 grupach.
   Wykonany 17.09.2026; co zostało i dlaczego —

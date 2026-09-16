@@ -2,7 +2,7 @@
 name: ROZCIECIE-STRON-DZIENNIKA
 description: Rozbiór stron Dziennika Ustaw i Monitora Polskiego na pozycje — znacznik wydawcy jako jedyne źródło granicy, zmierzony zasięg i co zostaje
 product: Danaco LEX
-version: 1.0.0
+version: 2.0.0
 date: 17.09.2026
 mark: opracowanie wykonawcze
 ---
@@ -13,8 +13,9 @@ Pod 25 885 aktami centralnymi leżał tekst całej strony dziennika, a nie treś
 pozycji — wada `tekst-strony-dziennika-nie-aktu` nazwana biegiem
 `zrodlo-plik-i-wady-skladu-2026-09-16` i opisana w
 `ROZJAZD-SKLAD-BAZA-20260916.md`, rozdział 3. Ten dokument opisuje bieg
-`rozciecie-stron-dziennika-2026-09-17`, który rozciął z nich **4 387 aktów**
-w **2 786 grupach**.
+`rozciecie-stron-dziennika-2026-09-17`, który rozciął z nich **5 534 akty**
+w **3 061 grupach** — dwoma przejściami, drugie opisane w rozdziale
+„Niezgodność nagłówków z paginą".
 
 Pięć wcześniej sprawdzonych dróg odczytania granicy pozycji opisuje
 `SEGMENTACJA-AKTOW-CENTRALNYCH.md`. Wszystkie odczytywały granicę z tego samego
@@ -75,14 +76,56 @@ i daje granicę strony wprost; w pozostałych granicą jest sam wiersz paginy.
 
 ## Zysk każdej warstwy — mierzony osobno
 
-| Warstwa | Aktów | Przyrost |
-|---|---:|---:|
-| pagina i nagłówek zgodne | 2 979 | — |
-| pagina wymienia pozycję bez nagłówka | +1 408 | +47,3 % |
-| warianty OCR znacznika `Poz.` (`Poi.`, `PO,z.`, `Póz.`) | +18 | **+0,41 %** |
+| Warstwa | Aktów | Przyrost | Precyzja ostrożna |
+|---|---:|---:|---:|
+| pagina i nagłówek zgodne | 2 979 | — | 0,9954 |
+| pagina wymienia pozycję bez nagłówka | +1 408 | +47,3 % | 0,9950 |
+| krawędź pliku — brak nagłówka tylko na początku | +766 | +17,4 % | 1,0000 |
+| pagina sąsiedniej strony (dwa kształty) | +381 | +7,4 % | 0,9841 |
+| warianty OCR znacznika `Poz.` (`Poi.`, `PO,z.`, `Póz.`) | +18 | **+0,41 %** | — |
+| pagina sąsiedniej strony na krawędzi pliku | +22 | +0,4 % | **cofnięta** |
 
 **Warstwa wariantów OCR nie weszła.** Przyrost 0,41 % przy rozszerzeniu
 wyrażenia o kształty, które łapią też słowa z treści, jest złą wymianą.
+
+**Warstwa „pagina sąsiedniej strony na krawędzi pliku" weszła i została
+cofnięta.** Dwa rozluźnienia naraz — pagina brana z sąsiedniej strony i początek
+pozycji brany z początku pliku — dały 22 akty, z czego **5 nie zaczynało się od
+własnego znacznika**: część otwierająca niosła winietę gazety. Cofnięte w całości
+wraz z jednym aktem warstwy krawędziowej, który wpadł w tę samą pułapkę
+(23 akty, wpis w `wspolne.dziennik_biegow`).
+
+## Niezgodność nagłówków z paginą — drugie przejście
+
+Największą grupą odrzutu po pierwszym przejściu było 6 983 akty, w których oba
+elementy druku są obecne, tylko się nie zgadzają. Rozkład niezgodności na
+3 114 grupach:
+
+| Kształt niezgodności | Grup | Aktów |
+|---|---:|---:|
+| brakuje wielu nagłówków | 1 003 | 2 457 |
+| brakuje dwóch nagłówków | 566 | 1 370 |
+| brakuje jednego nagłówka | 453 | 936 |
+| inna kolejność niż w paginie | 319 | 776 |
+| brak nagłówka + nagłówek spoza paginy | 549 | 1 319 |
+| pozostałe kształty (pomieszane) | 224 | 1 025 |
+
+**Przyjęty został jeden kształt: brak nagłówka wyłącznie na początku wykazu.**
+Pagina jest wtedy stroną rozstrzygającą — początek pierwszej pozycji jest
+początkiem pliku, koniec ostatniej końcem pliku, więc **liczba części zgadza się
+z liczbą pozycji wymienionych w paginie** i podział pokrywa plik bez reszty.
+To czwarty sprawdzian, wprost w regule, a nie po fakcie.
+
+Brak nagłówka w środku wykazu **zlałby dwie pozycje w jedną** — odrzucony
+(4 300 aktów). Inna kolejność niż w paginie oznacza, że OCR pomieszał kolejność
+czytania, więc przesunięcia nagłówków nie są wiarygodne — odrzucona (1 051).
+
+### Strona bez paginy — pagina sąsiadki
+
+Wydawca drukuje paginę naprzemiennie, a OCR gubi ją na pojedynczej stronie.
+Strona bez paginy zostaje dołączona do sąsiadki, która ją ma (pierwsza — do
+następczyni). Warstwa dokłada **381 aktów** przy precyzji ostrożnej 0,9841
+(ścisłej 1,0000). Po niej `strona-bez-paginy` spada z 1 811 na 1 123 akty.
 
 ## Precyzja — na materiale, który zmiana rusza
 
@@ -117,24 +160,35 @@ Trzy, każdy na całości rozciętego materiału, nie na próbce:
 
 | Sprawdzian | Wynik |
 |---|---|
-| suma długości części równa długości strony | 4 387 z 4 387 |
-| część zaczyna się od znacznika własnej pozycji | 4 387 z 4 387, zero bez znacznika |
-| akt rozcięty przestaje być bajtowo identyczny z sąsiadem z grupy | 4 387 z 4 387, zero pozostałych |
-| tekst w `akty.akt_tekst` zgodny bajtowo z plikiem składu | 4 387 z 4 387, zero rozjazdów |
+| suma długości części równa długości strony | 5 534 z 5 534 |
+| liczba części równa liczbie pozycji z paginy | warunek reguły, nie pomiar po fakcie |
+| część zaczyna się od znacznika własnej pozycji | 5 534 z 5 534, zero bez znacznika |
+| akt rozcięty przestaje być bajtowo identyczny z sąsiadem z grupy | 5 534 z 5 534, zero pozostałych |
+| tekst w `akty.akt_tekst` zgodny bajtowo z plikiem składu | 5 520 z 5 534 |
+
+Czternaście rozjazdów skład–baza **nie pochodzi z tego biegu**: pliki składu
+nadpisał po nim równoległy bieg naprawy rozjazdu skład–baza (md5 pliku nie
+zgadza się z `md5_po` w rejestrze cofnięcia). Wykaz przez porównanie
+`naprawy.sklad_strony_przed_20260917.md5_po` z plikiem.
+
+Sprawdzian „część zaczyna się od własnego znacznika" jest od drugiego przejścia
+**bramką w skrypcie** (`niesie_wlasny_znacznik`), a nie pomiarem po fakcie:
+część bez własnego znacznika nie zostaje zapisana, niezależnie od tego, która
+warstwa ją wyliczyła.
 
 ## Co zostaje i dlaczego
 
-**21 499 aktów** zachowuje znacznik `tekst-strony-dziennika-nie-aktu`. Powód
+**20 351 aktów** zachowuje znacznik `tekst-strony-dziennika-nie-aktu`. Powód
 zawężony, wykaz w `kontrola/sklad-strony-dziennika-pozostaje-20260917.tsv`:
 
 | Powód | Aktów |
 |---|---:|
-| brak znacznika `Poz.` w tekście — granicy nie podaje wydawca | 9 585 |
-| nagłówki numerów nie zgadzają się z wykazem z paginy | 6 983 |
+| brak znacznika `Poz.` w tekście — granicy nie podaje wydawca | 8 782 |
+| nagłówki numerów nie zgadzają się z wykazem z paginy | 6 529 |
 | międzywojenny Monitor Polski — precyzja 0,9196 | 2 361 |
-| strona bez paginy — nie wiadomo, które pozycje na niej stoją | 1 811 |
-| pozycja urwana na krawędzi pliku (przeniesiona albo ostatnia) | 580 |
-| żadna pozycja pliku nie ma dowiedzionego początku i końca | 168 |
+| pozycja urwana na krawędzi pliku (przeniesiona albo ostatnia) | 1 386 |
+| strona bez paginy, także po scaleniu z sąsiadką | 1 123 |
+| żadna pozycja pliku nie ma dowiedzionego początku i końca | 159 |
 | ten sam numer stoi w pliku dwa razy jako nagłówek | 11 |
 
 Dwie pierwsze pozycje to trzy czwarte reszty i obie mówią to samo: **na tym
@@ -153,10 +207,11 @@ a nie wyprzedza bazy.
 
 | Co | Ile |
 |---|---:|
-| plików składu przepisanych | 4 387 |
-| wierszy `akty.akt_tekst` przepisanych z pliku | 4 387 |
-| znaczników `tekst-strony-dziennika-nie-aktu` zdjętych | 4 387 |
-| kopii poprzedniego brzmienia w `baza/robocze/rozciecie-stron-dziennika-2026-09-17` | 4 387 |
+| plików składu przepisanych | 5 534 |
+| wierszy `akty.akt_tekst` przepisanych z pliku | 5 534 |
+| znaczników `tekst-strony-dziennika-nie-aktu` zdjętych | 5 534 |
+| kopii poprzedniego brzmienia w `baza/robocze/rozciecie-stron-dziennika-2026-09-17` | 5 557 |
+| aktów cofniętych po bramce własnego znacznika | 23 |
 
 Rejestr cofnięcia: `naprawy.sklad_strony_przed_20260917` — dla każdego aktu
 ścieżka pliku, ścieżka kopii, md5 i długość przed i po, warstwa.
@@ -175,10 +230,18 @@ wyłącznie skład kanoniczny w `zrodla/00-tekst-jednolity`.
 
 ## Co przekazać dalej
 
-- **4 387 aktów wraca do wyszukiwania, wektorów i tezowania.** Pod nimi leży
-  już ich własna treść. Pozostałe 21 499 nadal trzeba pomijać.
+- **5 534 akty wracają do wyszukiwania, wektorów i tezowania.** Pod nimi leży
+  już ich własna treść. Pozostałe 20 351 nadal trzeba pomijać.
+- **Uzgodnienie zakresu z biegiem naprawy rozjazdu skład–baza.** Ten bieg nadpisał
+  14 plików składu już rozciętych. Rejestr `naprawy.sklad_strony_przed_20260917`
+  trzyma `md5_po`, więc kolizję widać wprost; przed dalszą pracą na tych plikach
+  trzeba rozstrzygnąć, która treść zostaje.
 - Nazwy plików się nie zmieniły — oznaczenie publikacyjne wydawcy zostaje.
 - Bieg nie wchodził w `akty.jednostka`. Akty rozcięte są teraz **nowym materiałem
   dla toru tekstowego segmentacji**: odrzut `pierwszy-znacznik-nie-jest-1` brał
-  się właśnie z cudzego ogona na skanie, a te 4 387 aktów cudzego ogona już nie
+  się właśnie z cudzego ogona na skanie, a te 5 534 akty cudzego ogona już nie
   niosą.
+- **Wniosek na przyszłość: dwa rozluźnienia naraz to jedno za dużo.** Obie warstwy
+  krawędziowe osobno trzymają próg; złożone ze sobą dały część otwierającą się
+  winietą gazety. Bramka twardego sprawdzianu w skrypcie wychwyciła to szybciej
+  niż pomiar precyzji, bo działa na każdym akcie, nie na próbce z prawdą.

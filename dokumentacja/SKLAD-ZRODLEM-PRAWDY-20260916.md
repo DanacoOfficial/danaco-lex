@@ -72,6 +72,22 @@ Bez tytułu wyszukiwanie pełnotekstowe nie trafia aktu po nazwie. Krok
 `baza/naprawy/39_naglowek_tytulu_w_skladzie.py` dokłada tytuł wydawcy
 z `akty.akt.tytul` jako pierwszy wiersz tam, gdzie w treści go nie ma.
 
+### Pliki niosące sam tytuł aktu — 87
+
+Wada wychodzi inną drogą niż rozjazd: potok wydobycia zapisał sam nagłówek
+i urwał, więc **obie strony są krótkie naraz** i porównanie md5 nie odróżnia ich
+od zgodności. Dlatego pomiar rozjazdu ich nie widzi — znalazła je kontrola
+składu (`kontrola/sklad-centralne-ponizej-progu-20260916.txt`).
+
+Wszystkie 87 miało pełny tekst w `eli-O-tekst` i wszystkie 87 zostało
+naprawionych (`baza/naprawy/42_sklad_sam_tytul.py`). Przykład: `DzU_2002_1621.txt`
+— 163 B tytułu zastąpione 3 779 B treści rozporządzenia. Wykaz:
+`kontrola/sklad-sam-tytul-20260916.tsv`.
+
+**Wniosek do metody:** porównanie dwóch stron wykrywa tylko rozjazd między nimi.
+Wada, która dotknęła obie strony tym samym cięciem, jest dla takiego pomiaru
+niewidzialna — trzeba jej szukać progiem objętości, nie różnicą.
+
 ## 2. Załączniki dołożone do plików składu
 
 Materiał: 2 124 akty z `kontrola/sklad-ubytek-objetosci-20260916.tsv`
