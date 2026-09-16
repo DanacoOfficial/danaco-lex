@@ -121,6 +121,19 @@ def main() -> int:
         L.append(f"| {nazwa} | {b:,} | {plikow:,} |".replace(",", " "))
     L.append("")
 
+    L.append("## Prawo Unii Europejskiej i akty resortowe\n")
+    L.append("| Gałąź składu | Plików |")
+    L.append("|---|---:|")
+    for etykieta, pod in [
+        ("Dziennik Urzędowy UE", "DzUrzUE"),
+        ("Dzienniki urzędowe ministrów", "DzUrzMin"),
+        ("Dzienniki urzędowe urzędów centralnych", "DzUrzCentr"),
+    ]:
+        d = SKLAD / pod
+        n = sum(1 for _ in d.rglob("*.txt")) if d.is_dir() else 0
+        L.append(f"| {etykieta} (`{pod}/`) | {n:,} |".replace(",", " "))
+    L.append("")
+
     L.append("## Interpretacje podatkowe\n")
     L.append("| Zasób | Pozycji |")
     L.append("|---|---:|")
@@ -150,7 +163,9 @@ def main() -> int:
     L.append("")
 
     L.append("## Skład plikowy\n")
-    for etykieta, pod in [("Prawo miejscowe", "DzUrzWoj"), ("Dziennik Ustaw", "DzU"), ("Monitor Polski", "MP")]:
+    for etykieta, pod in [("Prawo miejscowe", "DzUrzWoj"), ("Dziennik Ustaw", "DzU"),
+                          ("Monitor Polski", "MP"), ("Dziennik Urzędowy UE", "DzUrzUE"),
+                          ("Dzienniki ministrów", "DzUrzMin"), ("Urzędy centralne", "DzUrzCentr")]:
         d = SKLAD / pod
         n = sum(1 for _ in d.rglob("*.txt")) if d.is_dir() else 0
         L.append(f"- **{etykieta}** (`{pod}/`): {n:,} plików".replace(",", " "))
