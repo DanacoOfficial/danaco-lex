@@ -139,3 +139,62 @@ w bazie. Trzy liczby muszą się zgadzać; różnica jest wadą do wyjaśnienia,
 gdy bieg zakończył się czysto. Przy nowym publikatorze sprawdza się dodatkowo
 pierwszy pobrany plik — czy zaczyna się od oznaczenia i tytułu aktu, a nie od
 nazwy serwisu.
+
+## Dowód poprawki liczy się na materiale, który poprawka rusza
+
+Reguła powyżej mówi, **kiedy** bieg jest podejrzany. Ta mówi, **jak** sprawdzić
+poprawkę, zanim wejdzie.
+
+16.09.2026 zmiana o precyzji łącznej **0,978** została wdrożona i cofnięta tego
+samego dnia. Precyzja policzona **wyłącznie na aktach, które zmiana dokładała**,
+wyniosła **0,4195** — psuła co drugi akt, który wnosiła. Liczba łączna była
+prawdziwa i bezużyteczna: rozcieńczyła wadę masą aktów, których reguła w ogóle
+nie dotyczyła.
+
+Stąd:
+
+1. **Precyzję liczy się na delcie**, nie na populacji. Materiał nietknięty przez
+   zmianę nie jest dowodem jej poprawności.
+2. **Próbka losowa z całości**, nigdy z początku porządku identyfikatorów.
+   Roczniki bywają ułożone chronologicznie, a wady mają rozkład dekadowy —
+   próbka z początku mierzy inną epokę niż reszta zbioru.
+3. **Zysk rzędu dwóch procent nie wchodzi.** Zamiast wdrażać, zawęża się powód
+   w kolejce i idzie dalej. Tego dnia siedem „oczywistych" hipotez upadło po
+   zmierzeniu i to jest normalny wynik pracy, nie porażka.
+
+## Sprawdzian wbudowany bije próbkę
+
+Najlepszy sprawdzian nie jest pomiarem po fakcie, tylko warunkiem w kodzie,
+który da się policzyć **na każdym akcie**, nie na próbce z prawdą.
+
+Przy rozcinaniu stron dziennika na pozycje warstwa złożona z dwóch rozluźnień
+naraz przeszła ocenę precyzji, a mimo to pięć aktów nie zaczynało się od własnego
+znacznika — część otwierająca niosła winietę gazety. Bramka „część musi zaczynać
+się od znacznika własnej pozycji" złapała to **szybciej niż precyzja** i zamknęła
+całą klasę wady zamiast jednego przypadku.
+
+Sprawdziany tego rodzaju, użyte w tym projekcie:
+
+- suma długości części po rozcięciu równa się długości strony;
+- liczba części równa się liczbie pozycji wymienionych w paginie;
+- część zaczyna się od znacznika własnej pozycji;
+- akt rozcięty przestaje być bajtowo identyczny z sąsiadem;
+- tekst ucięty musi w całości występować u sąsiada.
+
+Ostatni z nich okazał się przy tym pouczający inaczej: **spełniony z konstrukcji,
+a mimo to nie jest dowodem** — plik sąsiada ma tę samą wadę co nasz, więc
+zanieczyszczenie jest symetryczne i sąsiad nie jest źródłem niezależnym.
+Sprawdzian musi pochodzić spoza badanego materiału.
+
+## Porównanie dwóch stron nie wykrywa wady wspólnej
+
+Zestawienie składu z bazą pokazuje wyłącznie **rozjazd między nimi**. Wada, która
+ucięła obie strony tym samym cięciem, jest dla takiego pomiaru niewidzialna.
+
+16.09.2026: 87 aktów centralnych miało w składzie i w bazie ten sam urwany tekst —
+sam tytuł aktu, bez treści. Pomiar rozjazdu ich nie zobaczył, bo obie strony były
+tak samo niepełne. Znalazła je dopiero kontrola składu progiem objętości.
+
+Stąd: **kompletność mierzy się progiem objętości i porównaniem ze źródłem u
+wydawcy, a zgodność — porównaniem stron.** To dwa różne pomiary i żaden nie
+zastępuje drugiego.
