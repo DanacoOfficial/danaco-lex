@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Nakładka na walidator rozdz. 15.
 
-Kod właściwy leży w `kontrola/walidacja_budowy.py` — tak nazywa go plan
+Kod właściwy leży w `baza/walidacja/walidacja_budowy.py` — tak nazywa go plan
 (`dokumentacja/PLAN-BUDOWY-I-INDEKSACJI.md`, rozdz. 15, wiersz „Walidacja").
 Ten plik istnieje, bo zlecenie i część notatek zespołu wskazują ścieżkę
 `baza/walidacja/waliduj.py`; obie prowadzą do tego samego biegu.

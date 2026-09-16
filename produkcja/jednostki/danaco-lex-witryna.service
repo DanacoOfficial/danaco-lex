@@ -1,0 +1,22 @@
+[Unit]
+Description=danaco-lex.pl — witryna (Next.js standalone, 127.0.0.1:3300) · Danaco Core CRS
+After=network-online.target danaco-lex-api.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=danaco-lex
+Group=danaco-user
+WorkingDirectory=/danaco/projekty/danaco-lex-pl/danaco-web/serwis/releases/2026-09-07-p9-drzewo-prezentacja
+EnvironmentFile=/etc/danaco/lex-witryna.env
+ExecStart=/danaco/programy/node/bin/node /danaco/projekty/danaco-lex-pl/danaco-web/serwis/releases/2026-09-07-p9-drzewo-prezentacja/server.js
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/danaco/projekty/danaco-lex-pl
+
+[Install]
+WantedBy=multi-user.target

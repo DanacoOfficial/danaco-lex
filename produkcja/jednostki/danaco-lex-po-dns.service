@@ -1,0 +1,6 @@
+[Unit]
+Description=danaco-lex.pl — włączenie witryny w Caddy po przełączeniu DNS w OVH
+
+[Service]
+Type=oneshot
+ExecStart=/danaco/projekty/danaco-lex/produkcja/skrypty/wlacz-danaco-lex-po-dns.sh

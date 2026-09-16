@@ -13,7 +13,7 @@ Skrypt robi dwie rzeczy, w jednej transakcji:
 
 1. **Zatwierdza dziesięć gałęzi** — `wspolne.galaz.zatwierdzony = true`,
    pole źródłowe i metryka słownika wskazują decyzję 46 oraz słownik v3.
-   To zdejmuje warunek publikacji C6 z `kontrola/walidacja_budowy.py`.
+   To zdejmuje warunek publikacji C6 z `baza/walidacja/walidacja_budowy.py`.
 
 2. **Wczytuje przypisania gałęzi** z
    `zrodla/03-orzecznictwo/pomocnicze/orzeczenia-galezie-v3.jsonl`

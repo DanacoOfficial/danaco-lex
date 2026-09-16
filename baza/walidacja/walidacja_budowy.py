@@ -35,9 +35,9 @@ Wyjście:
 Uruchomienie:
 
     P=/danaco/programy/srodowiska/lex/bin/python3
-    $P kontrola/walidacja_budowy.py                 # pełny bieg
-    $P kontrola/walidacja_budowy.py --bez-policz    # bez liczenia plików źródłowych
-    $P kontrola/walidacja_budowy.py --bez-mapy      # bez wczytania mapy id do tablicy tymczasowej
+    $P baza/walidacja/walidacja_budowy.py                 # pełny bieg
+    $P baza/walidacja/walidacja_budowy.py --bez-policz    # bez liczenia plików źródłowych
+    $P baza/walidacja/walidacja_budowy.py --bez-mapy      # bez wczytania mapy id do tablicy tymczasowej
 """
 from __future__ import annotations
 
@@ -1160,7 +1160,7 @@ def zapisz_md(raport: Raport, wynik: dict) -> None:
     linie.append("| **Producent** | Danaco Holding Group Sp. z o.o. |")
     linie.append(f"| **Status** | {wynik['status_slownie']} |")
     linie.append(f"| **Data** | {teraz:%Y-%m-%d %H:%M} |")
-    linie.append(f"| **Wytworzył** | `kontrola/walidacja_budowy.py` |")
+    linie.append(f"| **Wytworzył** | `baza/walidacja/walidacja_budowy.py` |")
     linie.append("")
     linie.append("> **Ładowanie bazy trwa równolegle.** Kontrola, której nie dało się "
                  "zmierzyć (brak tablicy, zamek, przekroczony czas), ma werdykt "
@@ -1237,7 +1237,7 @@ def zapisz_md(raport: Raport, wynik: dict) -> None:
     linie.append("")
     linie.append("```bash")
     linie.append("P=/danaco/programy/srodowiska/lex/bin/python3")
-    linie.append("$P kontrola/walidacja_budowy.py")
+    linie.append("$P baza/walidacja/walidacja_budowy.py")
     linie.append("```")
     linie.append("")
     WYNIK_MD.parent.mkdir(parents=True, exist_ok=True)
@@ -1260,7 +1260,7 @@ def zapisz_dziennik(baza: Baza, wynik: dict, start: datetime) -> str | None:
         """INSERT INTO wspolne.dziennik_biegow
              (etap, skrypt, start, koniec, wejscie, wyjscie, odrzucone, metryka, wynik)
            VALUES (%s, %s, %s, now(), %s, %s, %s, %s, %s)""",
-        (ETAP, "kontrola/walidacja_budowy.py", start,
+        (ETAP, "baza/walidacja/walidacja_budowy.py", start,
          len(wynik["kontrole"]), licznik.get(ZIELONY, 0), licznik.get(CZERWONY, 0),
          json.dumps(metryka, ensure_ascii=False),
          "ok" if not licznik.get(CZERWONY) else "blad"))
@@ -1293,7 +1293,7 @@ def main() -> int:
     raport = Raport()
     wynik: dict[str, object] = {
         "etap": ETAP,
-        "skrypt": "kontrola/walidacja_budowy.py",
+        "skrypt": "baza/walidacja/walidacja_budowy.py",
         "start": start.isoformat(),
         "dsn": DSN,
         "rozdzial_planu": 15,

@@ -1,0 +1,1627 @@
+=== FILE chronyd.service
+[Unit]
+Description=chrony, an NTP client/server
+Documentation=man:chronyd(8) man:chronyc(1) man:chrony.conf(5)
+Conflicts=openntpd.service ntp.service ntpsec.service
+ConditionVirtualization=|!container
+ConditionVirtualization=|wsl
+
+[Service]
+Type=notify
+PIDFile=/run/chrony/chronyd.pid
+EnvironmentFile=-/etc/default/chrony
+User=_chrony
+# Daemon is started as root, but still sandboxed
+ExecStart=!/usr/lib/systemd/scripts/chronyd-starter.sh -n $DAEMON_OPTS
+# Allow real chronyd to notify "READY=1" for chronyd-starter.sh
+NotifyAccess=all
+
+CapabilityBoundingSet=~CAP_AUDIT_CONTROL CAP_AUDIT_READ CAP_AUDIT_WRITE
+CapabilityBoundingSet=~CAP_BLOCK_SUSPEND CAP_KILL CAP_LEASE CAP_LINUX_IMMUTABLE
+CapabilityBoundingSet=~CAP_MAC_ADMIN CAP_MAC_OVERRIDE CAP_MKNOD CAP_SYS_ADMIN
+CapabilityBoundingSet=~CAP_SYS_BOOT CAP_SYS_CHROOT CAP_SYS_MODULE CAP_SYS_PACCT
+CapabilityBoundingSet=~CAP_SYS_PTRACE CAP_SYS_RAWIO CAP_SYS_TTY_CONFIG CAP_WAKE_ALARM
+DeviceAllow=char-pps rw
+DeviceAllow=char-ptp rw
+DeviceAllow=char-rtc rw
+DevicePolicy=closed
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProcSubset=pid
+ProtectControlGroups=yes
+ProtectHome=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectProc=invisible
+ProtectSystem=strict
+# Used for gps refclocks
+ReadWritePaths=/run
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+SystemCallArchitectures=native
+SystemCallFilter=~@cpu-emulation @debug @module @mount @obsolete @raw-io @reboot @swap
+
+ConfigurationDirectory=chrony
+RuntimeDirectory=chrony
+RuntimeDirectoryMode=0700
+# See dumpdir in chrony.conf(5)
+RuntimeDirectoryPreserve=restart
+StateDirectory=chrony
+StateDirectoryMode=0750
+LogsDirectory=chrony
+LogsDirectoryMode=0750
+
+# Adjust restrictions for /usr/sbin/sendmail (mailonchange directive)
+NoNewPrivileges=no
+ReadWritePaths=-/var/spool
+RestrictAddressFamilies=AF_NETLINK
+
+[Install]
+Alias=chronyd.service
+WantedBy=multi-user.target
+=== FILE danaco-backup-ekancelaria.service
+[Unit]
+Description=e-kancelaria.app — kopia zapasowa aplikacji i konfiguracji · Danaco Core CRS
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+ExecStart=/usr/local/bin/danaco-backup-ekancelaria.sh
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=1800
+=== FILE danaco-backup.service
+[Unit]
+Description=Danaco — backup środowiska group
+After=docker.service
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/danaco-backup.sh
+# z6 (30.07.2026): oszczędny bieg — niski priorytet CPU/I-O; MemoryHigh zamiast
+# twardego MemoryMax: dławi i odzyskuje page cache, nie zabija procesu.
+Nice=19
+IOSchedulingClass=idle
+MemoryHigh=8G
+=== FILE danaco-ekancelaria-alarm.service
+[Unit]
+Description=e-kancelaria.app — strażnik stanu (alarm przy problemie) · Danaco Core CRS
+Documentation=file:/srv/danaco/wspolne/monitoring/ekancelaria/alarm_ekancelaria.sh
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+ExecStart=/srv/danaco/wspolne/monitoring/ekancelaria/alarm_ekancelaria.sh
+Nice=10
+TimeoutStartSec=300
+=== FILE danaco-ekancelaria-indeksacja.service
+[Unit]
+Description=e-kancelaria.app — obserwator indeksacji (czy Googlebot wraca) · Danaco Core CRS
+Documentation=file:/srv/danaco/wspolne/monitoring/ekancelaria/obserwator-indeksacji.sh
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+ExecStart=/srv/danaco/wspolne/monitoring/ekancelaria/obserwator-indeksacji.sh 26
+Nice=10
+TimeoutStartSec=600
+=== FILE danaco-instytucje-api.service
+# Usługa systemd API Repozytorium Instytucji (danaco-data) — nasłuch wyłącznie w sieci prywatnej.
+# Instalacja: sudo install -m644 danaco-instytucje-api.service /etc/systemd/system/
+#             sudo install -d /etc/systemd/system/danaco-instytucje-api.service.d
+#             sudo install -m644 danaco-instytucje-api.service.d/pamiec.conf /etc/systemd/system/danaco-instytucje-api.service.d/
+#             sudo systemctl daemon-reload && sudo systemctl enable --now danaco-instytucje-api
+# Cofnięcie: sudo systemctl disable --now danaco-instytucje-api && sudo rm -r /etc/systemd/system/danaco-instytucje-api.service{,.d}
+
+[Unit]
+Description=Repozytorium instytucji — API sądów, prokuratur i komorników (łącze prywatne) · Danaco Core CRS
+After=network-online.target wg-quick@wg0.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/srv/danaco/danaco-instytucje
+Environment=DANACO_INSTYTUCJE_DB=/srv/danaco/danaco-instytucje/instytucje.db
+Environment=DANACO_INSTYTUCJE_ADRES=10.66.0.2
+Environment=DANACO_INSTYTUCJE_PORT=8772
+# Sekret wspólny (DANACO_INSTYTUCJE_TOKEN) — wyłącznie w pliku .env; plik OBOWIĄZKOWY (fail-closed).
+EnvironmentFile=/srv/danaco/danaco-instytucje/.env
+ExecStart=/usr/bin/python3 -u /srv/danaco/danaco-instytucje/api_instytucje.py
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+# Utwardzenie jak danaco-lex-api
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictRealtime=true
+
+[Install]
+WantedBy=multi-user.target
+=== FILE danaco-instytucje.service
+# Repozytorium Instytucji — bieg miesięczny aktualizacji (sądy, prokuratury, komornicy).
+# Instalacja: sudo install -m644 danaco-instytucje.service danaco-instytucje.timer /etc/systemd/system/
+#             sudo systemctl daemon-reload && sudo systemctl enable --now danaco-instytucje.timer
+# Ręczne uruchomienie: sudo systemctl start danaco-instytucje.service
+# Cofnięcie: sudo systemctl disable --now danaco-instytucje.timer && sudo rm /etc/systemd/system/danaco-instytucje.{service,timer}
+[Unit]
+Description=Repozytorium instytucji — bieg miesięczny aktualizacji (sądy, prokuratury, komornicy) · Danaco Core CRS
+After=network-online.target wg-quick@wg0.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/srv/danaco/danaco-instytucje
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/srv/danaco/danaco-instytucje/venv/bin/python /srv/danaco/danaco-instytucje/aktualizuj_instytucje.py
+TimeoutStartSec=8h
+Nice=10
+IOSchedulingClass=idle
+# Baza prawa zajmuje większość z 22,9 GiB hosta — bieg ma być tani i ustępować pierwszy.
+MemoryMax=2G
+OOMScoreAdjust=500
+StandardOutput=append:/srv/danaco/konsolidacja-lex/instytucje/aktualizacja.log
+StandardError=inherit
+NoNewPrivileges=false
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+=== FILE danaco-lex-akty-zaleglosc.service
+[Unit]
+Description=Danaco LEX — bieg masowy zaległości aktów Dz.U. (wznawialny po kursorze) · Danaco Core CRS
+Documentation=file:/srv/danaco/baza-lex/dane/dograj_akty_masowo.py
+After=network-online.target
+# Nie zaczyna, gdy trwa nocne zasilanie — obie prace piszą do lex.db przez ten sam rygiel.
+After=danaco-lex-import.service
+
+[Service]
+Type=oneshot
+User=ubuntu
+WorkingDirectory=/srv/danaco/baza-lex/dane
+Environment=DANACO_LEX_RYGIEL_CZEKAJ_S=3600
+# Bieg chodzi godzinami i czyta ISAP — ma ustępować zapytaniom użytkowników.
+Nice=15
+IOSchedulingClass=idle
+# `flock -n` zamiast kolejkowania: jeżeli poprzedni bieg jeszcze trwa, nowy
+# wyzwolony zegarem po prostu nie startuje (kod 75 = EX_TEMPFAIL, nie awaria).
+ExecStart=/usr/bin/flock -n -E 75 /srv/danaco/baza-lex/dane/akty-zaleglosc.lock \
+    /srv/danaco/baza-lex/dane/.venv/bin/python -u dograj_akty_masowo.py --zakres zaleglosc
+SuccessExitStatus=75
+TimeoutStartSec=infinity
+StandardOutput=append:/srv/danaco/baza-lex/dane/akty-zaleglosc.log
+StandardError=inherit
+
+[Install]
+WantedBy=multi-user.target
+=== FILE danaco-lex-api.service
+# Usługa systemd API LEX (danaco-data) — nasłuch wyłącznie w sieci prywatnej.
+# Instalacja: /etc/systemd/system/danaco-lex-api.service
+
+[Unit]
+Description=Danaco LEX — API kolekcji źródeł prawa (łącze prywatne) · Danaco Core CRS
+After=network-online.target wg-quick@wg0.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/srv/danaco/baza-lex/api
+Environment=DANACO_LEX_SILNIK=/srv/danaco/baza-lex/dane
+Environment=DANACO_LEX_DB=/srv/danaco/baza-lex/dane/lex.db
+Environment=DANACO_LEX_ADRES=10.66.0.2
+Environment=DANACO_LEX_PORT=8761
+# Sekret wspólny (DANACO_LEX_TOKEN) — wyłącznie w pliku .env poza jednostką.
+# Plik jest OBOWIĄZKOWY (bez myślnika): brak pliku = odmowa startu; nadto
+# api_lex.py odmawia startu przy pustym DANACO_LEX_TOKEN (fail-closed).
+EnvironmentFile=/srv/danaco/baza-lex/api/.env
+ExecStart=/srv/danaco/baza-lex/dane/.venv/bin/python -u api_lex.py
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+NoNewPrivileges=true
+
+# Utwardzenie usługi (nie łamie soffice/claude — bez ProtectHome tam, gdzie
+# potrzebny katalog domowy: profil LibreOffice, autoryzacja Claude Code).
+PrivateTmp=true
+ProtectSystem=full
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictRealtime=true
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
+=== FILE danaco-lex-czat.service
+[Unit]
+Description=Danaco LEX — serwer /czat asystenta (RAG + Pan Paragraf) · Danaco Core CRS
+After=network-online.target danaco-lex-most-pp.service
+Wants=network-online.target
+
+[Service]
+EnvironmentFile=/srv/danaco/baza-lex/dane/pan-paragraf/.env-token
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/srv/danaco/baza-lex/dane/pan-paragraf
+ExecStart=/usr/bin/python3 /srv/danaco/baza-lex/dane/pan-paragraf/serwer_czat.py
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+=== FILE danaco-lex-import.service
+# Danaco LEX — bieg dobowy zasilania bazy (Etap 1 d wniosku, 05.09.2026).
+# Zastępuje wpis crona `15 0 * * * flock -n … aktualizacja_tygodniowa.sh`:
+# systemd daje limit pamięci (cron nie dawał żadnego — 04.09.2026 lawina 89
+# zdarzeń braku pamięci), znacznik czasu, kod wyjścia w `systemctl status`
+# i nadrobienie biegu po restarcie maszyny (Persistent w timerze).
+# Kopia jednostki w katalogu kodu: /srv/danaco/baza-lex/dane/jednostki/.
+[Unit]
+Description=Danaco LEX — bieg dobowy zasilania bazy (akty, orzecznictwo, indeksy) · Danaco Core CRS
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/srv/danaco/baza-lex/dane
+# flock -n: gdy poprzedni bieg jeszcze trwa, ten kończy się bez pracy
+# (ta sama blokada, której używał wpis crona — biegi z obu torów się wykluczają).
+ExecStart=/usr/bin/flock -n /srv/danaco/baza-lex/dane/aktualizacja.lock /bin/bash /srv/danaco/baza-lex/dane/aktualizacja_tygodniowa.sh
+# Warunek odbioru etapu: bieg < 30 min. Limit 2 h jest bezpiecznikiem na
+# zawieszone źródło, nie planem — strażnik alarmuje już po 4 h braku biegu.
+TimeoutStartSec=7200
+# Limit pamięci importerów wg wniosku (2 GB). MemoryHigh uruchamia odzysk
+# stron ZANIM cgroup dobije do ściany — bufor stron SQLite jest odzyskiwalny,
+# więc bieg zwalnia, zamiast ginąć od braku pamięci.
+MemoryHigh=1500M
+MemoryMax=2G
+# Bieg ma ustępować usługom odpytywanym na żywo (lex-api, mosty, witryna).
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=6
+CPUWeight=40
+IOWeight=40
+# Skrypt sam kieruje swoje wyjście do aktualizacja_tygodniowa.log (`exec > >(tee -a …)`).
+# Gdyby jednostka dopisywała do tego samego pliku, każdy wiersz stałby w logu dwa
+# razy (sprawdzone biegiem próbnym 05.09.2026 05:59). Do dziennika systemd trafia
+# więc tylko to, co powstaje PRZED przekierowaniem — np. błąd rozruchu.
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+=== FILE danaco-lex-jakosc-dobowa.service
+[Unit]
+Description=Danaco LEX — dobowe przeliczenie warstw pochodnych (eureka, graf KIO/TSUE, tezy, autorytet, linie) · Danaco Core CRS
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/srv/danaco/baza-lex/dane
+ExecStart=/usr/bin/flock -n /srv/danaco/baza-lex/dane/jakosc_dobowa.lock /bin/bash /srv/danaco/baza-lex/dane/jakosc_dobowa.sh
+TimeoutStartSec=7200
+MemoryMax=3G
+Nice=15
+IOSchedulingClass=idle
+=== FILE danaco-lex-jakosc-dograj.service
+# Danaco LEX — dogrywka kanonu indeksu górnego (artykuly.numer_kanon) i tabeli rang orzeczeń
+# (orzeczenia_ranga) dla wierszy dopisanych przez zasilanie; audyt bazy etap 3, 05.09.2026.
+# Kopia jednostki: /srv/danaco/baza-lex/dane/jakosc-jednostki/. Skrypt: /srv/danaco/baza-lex/dane/jakosc_dograj.sh.
+[Unit]
+Description=Danaco LEX — dogrywka numer_kanon i orzeczenia_ranga (co godzinę) · Danaco Core CRS
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/srv/danaco/baza-lex/dane
+ExecStart=/bin/bash /srv/danaco/baza-lex/dane/jakosc_dograj.sh
+TimeoutStartSec=1800
+MemoryMax=512M
+Nice=10
+IOSchedulingClass=idle
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+=== FILE danaco-lex-kontrola-pelna.service
+# Danaco LEX — siatka bezpieczeństwa toru aktów (Etap 1 a wniosku, 05.09.2026).
+# Bieg dobowy pyta o JEDEN kanał zmian ELI. Gdyby kanał przemilczał zmianę
+# (awaria po stronie źródła, pozycja opublikowana wstecz poza nakładką 2 dni),
+# raz w tygodniu cały rejestr subskrypcji jest sprawdzany aktem po akcie.
+# Osobna jednostka, nie etap biegu dobowego — bieg dobowy ma się mieścić
+# w 30 minutach KAŻDEGO dnia, także w niedzielę.
+[Unit]
+Description=Danaco LEX — pełna kontrola rejestru aktów (siatka tygodniowa) · Danaco Core CRS
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/srv/danaco/baza-lex/dane
+# Ta sama blokada co bieg dobowy: dwa tory nie piszą do bazy równocześnie.
+ExecStart=/usr/bin/flock -w 3600 /srv/danaco/baza-lex/dane/aktualizacja.lock /srv/danaco/baza-lex/dane/.venv/bin/python aktualizuj_akty.py --db /srv/danaco/baza-lex/dane/lex.db --pelna
+# 11 164 żądania przy odstępie 1 s to ok. 3,2 h; limit z zapasem.
+TimeoutStartSec=21600
+MemoryHigh=1500M
+MemoryMax=2G
+Nice=15
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+CPUWeight=30
+IOWeight=30
+StandardOutput=append:/srv/danaco/baza-lex/dane/kontrola-pelna.log
+StandardError=append:/srv/danaco/baza-lex/dane/kontrola-pelna.log
+
+[Install]
+WantedBy=multi-user.target
+=== FILE danaco-lex-kopia-bazy.service
+[Unit]
+Description=danaco-lex — pelna kopia bezpieczenstwa bazy lex.db (tygodniowo) · Danaco Core CRS
+Documentation=file:/srv/danaco/konsolidacja-lex/jakosc-bazy/kopia-bazy-wynik.md
+After=network-online.target
+# Nie zaczynaj, gdy trwa nocny bieg importu — kopia i import biją się o ten sam dysk.
+After=danaco-lex-import.service
+
+[Service]
+Type=oneshot
+User=ubuntu
+Group=ubuntu
+ExecStart=/srv/danaco/baza-lex/dane/kopia_bazy_pelna.sh
+# Bieg trwa 1,5–3 h (102 GiB przez VACUUM INTO + zstd na dysku 117 MB/s).
+TimeoutStartSec=6h
+Nice=10
+IOSchedulingClass=idle
+# MemoryMax w cgroup v2 liczy TAKZE bufor stron, a ten bieg czyta i pisze ~200 GB.
+# Ustawiona 1-2 GB zabilaby kopie w polowie. Wartosc dobrana wg reguly „anon + 6-8 GB":
+# anon (sqlite3 + zstd -T4 + sha256sum) to ponizej 1 GB, wiec 8 GB daje zapas,
+# a jednoczesnie chroni lex-api przed wyparciem jego stron przez kopie.
+MemoryMax=8G
+IOWeight=10
+Restart=no
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+=== FILE danaco-lex-most-ekancelaria.service
+[Unit]
+Description=Danaco LEX — most MCP dla silnika e-kancelaria (baza prawa, bez akt) · Danaco Core CRS
+After=network-online.target danaco-lex-api.service wg-quick@wg0.service
+Wants=network-online.target danaco-lex-api.service
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/srv/danaco/baza-lex/dane/pan-paragraf
+# Token TYLKO-ODCZYT API LEX (bez /subskrypcje) — osobny plik (4.5, 05.09.2026)
+EnvironmentFile=/srv/danaco/baza-lex/api/.env-odczyt
+Environment=MOST_NAZWA=most-ekancelaria
+Environment=MOST_HOST=10.66.0.2
+Environment=MOST_PORT=8013
+ExecStart=/srv/danaco/baza-lex/dane/.venv/bin/python /srv/danaco/baza-lex/dane/pan-paragraf/most_lex.py
+Restart=on-failure
+RestartSec=5
+Nice=5
+StandardOutput=journal
+StandardError=journal
+
+# Utwardzenie jak w danaco-lex-api (naprawy po audycie 05.09.2026, poz. 4.6):
+# klient nie potrzebuje katalogu domowego do zapisu ani uprawnień ponad swoje;
+# kod, bufory i .env leżą w /srv (ProtectSystem=full nie obejmuje /srv).
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictRealtime=true
+
+[Install]
+WantedBy=multi-user.target
+=== FILE danaco-lex-most-pp.service
+[Unit]
+Description=Danaco LEX — most MCP Pana Paragrafa (baza prawa LEX, bez akt) · Danaco Core CRS
+After=network-online.target danaco-lex-api.service wg-quick@wg0.service
+Wants=network-online.target danaco-lex-api.service
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/srv/danaco/baza-lex/dane/pan-paragraf
+# Token TYLKO-ODCZYT API LEX (bez /subskrypcje) — osobny plik (4.5, 05.09.2026)
+EnvironmentFile=/srv/danaco/baza-lex/api/.env-odczyt
+Environment=MOST_NAZWA=most-pp
+ExecStart=/srv/danaco/baza-lex/dane/.venv/bin/python /srv/danaco/baza-lex/dane/pan-paragraf/most_lex.py
+Nice=5
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+# Utwardzenie jak w danaco-lex-api (naprawy po audycie 05.09.2026, poz. 4.6):
+# klient nie potrzebuje katalogu domowego do zapisu ani uprawnień ponad swoje;
+# kod, bufory i .env leżą w /srv (ProtectSystem=full nie obejmuje /srv).
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictRealtime=true
+
+[Install]
+WantedBy=multi-user.target
+=== FILE danaco-lex-most-witryna.service
+[Unit]
+Description=Danaco LEX — most MCP dla wyszukiwarki danaco-lex.pl (baza prawa, tylko odczyt) · Danaco Core CRS
+After=network-online.target danaco-lex-api.service wg-quick@wg0.service
+Wants=network-online.target danaco-lex-api.service
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/srv/danaco/baza-lex/dane/pan-paragraf
+# Token TYLKO-ODCZYT API LEX (bez /subskrypcje) — osobny plik (4.5, 05.09.2026)
+EnvironmentFile=/srv/danaco/baza-lex/api/.env-odczyt
+Environment=MOST_NAZWA=most-witryna
+Environment=MOST_HOST=10.66.0.2
+Environment=MOST_PORT=8014
+ExecStart=/srv/danaco/baza-lex/dane/.venv/bin/python /srv/danaco/baza-lex/dane/pan-paragraf/most_lex_witryna.py
+Restart=on-failure
+RestartSec=5
+Nice=5
+StandardOutput=journal
+StandardError=journal
+
+# Utwardzenie jak w danaco-lex-api (naprawy po audycie 05.09.2026, poz. 4.6):
+# klient nie potrzebuje katalogu domowego do zapisu ani uprawnień ponad swoje;
+# kod, bufory i .env leżą w /srv (ProtectSystem=full nie obejmuje /srv).
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictRealtime=true
+
+[Install]
+WantedBy=multi-user.target
+=== FILE danaco-lex-porownanie-eli.service
+# Danaco LEX — cotygodniowe porównanie treści aktów z tekstem urzędowym ELI
+# (pozycja P-10, wada W-31). Treść aktów rozjeżdżała się ze źródłem po cichu:
+# audyt z 07.09.2026 zastał 0,6358 udziału artykułów zgodnych na kodeksach.
+# Bez stałego pomiaru rozjazd wraca przy każdej zmianie parsera i przy każdym
+# nowym tekście jednolitym. Kod wyjścia 1 przy wyniku poniżej progu.
+[Unit]
+Description=Danaco LEX — porównanie aktów z tekstem urzędowym ELI (bieg tygodniowy) · Danaco Core CRS
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/srv/danaco/baza-lex/dane
+ExecStart=/srv/danaco/baza-lex/dane/.venv/bin/python porownaj_eli.py --zakres kodeksy --wynik /srv/danaco/baza-lex/dane/plan/porownanie-eli-tygodniowe.json --raport /srv/danaco/baza-lex/dane/plan/porownanie-eli-tygodniowe.md
+TimeoutStartSec=3600
+MemoryHigh=1G
+MemoryMax=2G
+Nice=15
+IOSchedulingClass=idle
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+=== FILE danaco-lex-raport.service
+[Unit]
+Description=Danaco LEX — raport stanu środowiska (monitoring) · Danaco Core CRS
+Documentation=file:/srv/danaco/baza-lex/dane/monitoring/raport_stanu.sh
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/srv/danaco/baza-lex/dane/monitoring/raport_stanu.sh
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=600
+=== FILE danaco-lex-repo.service
+[Unit]
+Description=danaco-lex.pl — odczyt repozytorium prawa (lex.db tylko do odczytu, JSON dla witryny) · Danaco Core CRS
+After=network-online.target wg-quick@wg0.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=danaco-lex-repo
+Group=danaco-lex-repo
+WorkingDirectory=/srv/danaco/danaco-mcp/mosty/serwer-repozytorium-prawa
+EnvironmentFile=/srv/danaco/danaco-mcp/mosty/serwer-repozytorium-prawa/konfiguracja.env
+ExecStart=/usr/bin/python3 /srv/danaco/danaco-mcp/mosty/serwer-repozytorium-prawa/serwer_repo.py
+Restart=always
+RestartSec=5
+Nice=5
+StandardOutput=journal
+StandardError=journal
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+ProtectProc=invisible
+RestrictSUIDSGID=true
+RestrictRealtime=true
+RestrictNamespaces=true
+LockPersonality=true
+SystemCallArchitectures=native
+UMask=0077
+ReadOnlyPaths=/srv/danaco/danaco-mcp/mosty/serwer-repozytorium-prawa /srv/danaco/baza-lex/dane
+ReadWritePaths=/var/lib/danaco-lex-repo
+
+[Install]
+WantedBy=multi-user.target
+=== FILE danaco-lex-rozgrzewka-linii.service
+[Unit]
+Description=Danaco LEX — rozgrzewka bufora linii orzeczniczych (po przeliczeniu warstw) · Danaco Core CRS
+After=danaco-lex-jakosc-dobowa.service danaco-lex-api.service
+[Service]
+Type=oneshot
+User=ubuntu
+WorkingDirectory=/srv/danaco/baza-lex/dane
+Nice=10
+ExecStart=/srv/danaco/baza-lex/dane/.venv/bin/python rozgrzej_linie.py --przerwa 1.0
+StandardOutput=append:/srv/danaco/baza-lex/dane/rozgrzewka-linii.log
+=== FILE danaco-lex-subskrypcje.service
+# Danaco LEX — codzienny bieg subskrypcji i alertów (zadanie 12, v1).
+# Instalacja: /etc/systemd/system/danaco-lex-subskrypcje.service
+# Wyzwalanie: danaco-lex-subskrypcje.timer (07:30 Europe/Warsaw).
+
+[Unit]
+Description=Danaco LEX — bieg subskrypcji i alertów · Danaco Core CRS
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/srv/danaco/baza-lex/dane
+ExecStart=/srv/danaco/baza-lex/dane/.venv/bin/python -u /srv/danaco/baza-lex/dane/subskrypcje_sprawdz.py
+# Zapisy do lex.db ograniczone do tabel subskrypcji (busy_timeout=120000);
+# poczta: msmtp z konfiguracją roota przez sudo -n (droga wyslij_raport.sh).
+StandardOutput=journal
+StandardError=journal
+=== FILE danaco-lex-web.service
+[Unit]
+Description=Danaco LEX — platforma webowa
+After=network.target danaco-lex-api.service wg-quick@wg0.service
+
+[Service]
+Type=exec
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/srv/danaco/baza-lex/web
+ExecStart=/srv/danaco/baza-lex/dane/.venv/bin/uvicorn app:app --host 10.66.0.2 --port 8770 --workers 2
+Restart=always
+RestartSec=5
+Environment=DANACO_LEX_DB=/srv/danaco/baza-lex/dane/lex.db
+# Token TYLKO-ODCZYT API LEX (bez /subskrypcje) — osobny plik (4.5, 05.09.2026)
+EnvironmentFile=/srv/danaco/baza-lex/api/.env-odczyt
+Environment=DANACO_LEX_SILNIK=/srv/danaco/baza-lex/dane
+
+# Utwardzenie jak w danaco-lex-api (naprawy po audycie 05.09.2026, poz. 4.6):
+# klient nie potrzebuje katalogu domowego do zapisu ani uprawnień ponad swoje;
+# kod, bufory i .env leżą w /srv (ProtectSystem=full nie obejmuje /srv).
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictRealtime=true
+
+[Install]
+WantedBy=multi-user.target
+=== FILE danaco-lex-wektory.service
+[Unit]
+Description=Danaco LEX — budowa wektorow (e5-small-int8)
+After=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/srv/danaco/baza-lex/dane
+ExecStart=/srv/danaco/baza-lex/dane/.venv/bin/python -u lex_wektory.py --db lex.db --buduj --model e5-small-int8 --modele /srv/danaco/baza-lex/dane/modele --watki 4 --partia 64 --kolejnosc data
+Nice=19
+IOSchedulingClass=idle
+CPUWeight=20
+IOWeight=20
+Restart=on-failure
+RestartSec=15
+StandardOutput=append:/srv/danaco/baza-lex/dane/wektory.log
+StandardError=append:/srv/danaco/baza-lex/dane/wektory.log
+
+[Install]
+WantedBy=multi-user.target
+=== FILE danaco-lex-zestaw-kontrolny.service
+# Danaco LEX — zestaw kontrolny trafności (bramka jakości, audyt bazy etap 2, 05.09.2026).
+# ~145 zapytań przez API lex-api, P@5/MRR per kategoria, porównanie z biegiem
+# odniesienia; e-mail tylko przy spadku. Kopia jednostki: /srv/danaco/baza-lex/dane/zestaw-kontrolny/jednostki/.
+#
+# Zmiana 07.09.2026 (wada W-29): bieg rusza po faktycznym zakończeniu importu
+# (OnSuccess= w jednostce danaco-lex-import), a przed pomiarem czeka na oddanie
+# rygla zapisu i na spadek obciążenia (ExecStartPre). Wyzwalacz czasowy zostaje
+# wyłącznie jako zabezpieczenie na dobę, w której import się nie powiódł.
+[Unit]
+Description=Danaco LEX — nocny bieg zestawu kontrolnego trafności · Danaco Core CRS
+After=network-online.target danaco-lex-import.service danaco-lex-api.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/srv/danaco/baza-lex/dane/zestaw-kontrolny
+# Limit czekania na spokój hosta, próg obciążenia (loadavg 1 min, host ma 8 rdzeni)
+# i odstęp między próbami. Strojenie bez ruszania skryptu.
+Environment=ZESTAW_LIMIT_CZEKANIA_S=10800
+Environment=ZESTAW_PROG_OBCIAZENIA=2.5
+Environment=ZESTAW_ODSTEP_S=60
+# Kod 4 = nie doczekano spokoju w limicie. Pomiar wtedy NIE rusza — lepiej brak
+# wyniku niż fałszywa regresja z pomiaru pod obciążeniem.
+ExecStartPre=/srv/danaco/baza-lex/dane/zestaw-kontrolny/czekaj_na_spokoj.sh
+ExecStart=/bin/bash /srv/danaco/baza-lex/dane/zestaw-kontrolny/bieg_nocny.sh
+# 3 h czekania + do 1 h pomiaru.
+TimeoutStartSec=14400
+MemoryMax=512M
+Nice=10
+IOSchedulingClass=idle
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+=== FILE danaco-lustra-repo.service
+[Unit]
+Description=Danaco — odświeżenie luster repozytoriów produktów (trzy hosty) · Danaco Core CRS
+[Service]
+Type=oneshot
+User=ubuntu
+ExecStart=/srv/danaco/wspolne/narzedzia/lustra-repozytoriow/odswiez-lustra.sh
+=== FILE danaco-mcp.service
+# Danaco Core LexAI Pro — serwer MCP (transport HTTP) jako usluga systemd.
+[Unit]
+Description=Danaco Core LexAI Pro — serwer MCP (HTTP)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=danaco-system
+Group=ubuntu
+WorkingDirectory=/srv/danaco/danaco-mcp/mosty/serwer-lexai-pro
+EnvironmentFile=/srv/danaco/danaco-mcp/mosty/serwer-lexai-pro/bridge/.env
+ExecStart=/srv/danaco/danaco-mcp/mosty/serwer-lexai-pro/.danaco-venv/bin/python /srv/danaco/danaco-mcp/mosty/serwer-lexai-pro/bootstrap.py
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=120
+StandardOutput=journal
+StandardError=journal
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
+=== FILE dbus-fi.w1.wpa_supplicant1.service
+[Unit]
+Description=WPA supplicant
+Before=network.target
+After=dbus.service
+Wants=network.target
+IgnoreOnIsolate=true
+
+[Service]
+Type=dbus
+BusName=fi.w1.wpa_supplicant1
+ExecStart=/usr/sbin/wpa_supplicant -u -s -O "DIR=/run/wpa_supplicant GROUP=netdev"
+ExecReload=/bin/kill -HUP $MAINPID
+Group=netdev
+RuntimeDirectory=wpa_supplicant
+RuntimeDirectoryMode=0750
+
+[Install]
+WantedBy=multi-user.target
+Alias=dbus-fi.w1.wpa_supplicant1.service
+=== FILE dbus-org.freedesktop.ModemManager1.service
+[Unit]
+Description=Modem Manager
+After=polkit.service
+Requires=polkit.service
+ConditionVirtualization=!container
+
+[Service]
+Type=dbus
+BusName=org.freedesktop.ModemManager1
+ExecStart=/usr/sbin/ModemManager
+StandardError=null
+Restart=on-abort
+CapabilityBoundingSet=CAP_SYS_ADMIN CAP_NET_ADMIN
+ProtectSystem=true
+ProtectHome=true
+PrivateTmp=true
+RestrictAddressFamilies=AF_NETLINK AF_UNIX AF_QIPCRTR
+NoNewPrivileges=true
+User=root
+
+[Install]
+WantedBy=multi-user.target
+Alias=dbus-org.freedesktop.ModemManager1.service
+=== FILE dbus-org.freedesktop.nm-dispatcher.service
+[Unit]
+Description=Network Manager Script Dispatcher Service
+Documentation=man:NetworkManager-dispatcher.service(8)
+
+[Service]
+Type=dbus
+BusName=org.freedesktop.nm_dispatcher
+ExecStart=/usr/libexec/nm-dispatcher
+NotifyAccess=main
+
+# Enable debug logging in dispatcher service. Note that dispatcher
+# also honors debug logging requests from NetworkManager, so you
+# can also control logging requests with
+# `nmcli general logging domain DISPATCHER level TRACE`.
+#Environment=NM_DISPATCHER_DEBUG_LOG=1
+
+# We want to allow scripts to spawn long-running daemons, so tell
+# systemd to not clean up when nm-dispatcher exits
+KillMode=process
+
+[Install]
+Alias=dbus-org.freedesktop.nm-dispatcher.service
+
+=== FILE dbus-org.freedesktop.resolve1.service
+#  SPDX-License-Identifier: LGPL-2.1-or-later
+#
+#  This file is part of systemd.
+#
+#  systemd is free software; you can redistribute it and/or modify it
+#  under the terms of the GNU Lesser General Public License as published by
+#  the Free Software Foundation; either version 2.1 of the License, or
+#  (at your option) any later version.
+
+[Unit]
+Description=Network Name Resolution
+Documentation=man:systemd-resolved.service(8)
+Documentation=man:org.freedesktop.resolve1(5)
+Documentation=https://systemd.io/WRITING_NETWORK_CONFIGURATION_MANAGERS
+Documentation=https://systemd.io/WRITING_RESOLVER_CLIENTS
+
+DefaultDependencies=no
+After=systemd-sysctl.service systemd-sysusers.service
+Before=sysinit.target network.target nss-lookup.target shutdown.target initrd-switch-root.target
+Conflicts=shutdown.target initrd-switch-root.target
+Wants=nss-lookup.target
+
+[Service]
+AmbientCapabilities=CAP_SETPCAP CAP_NET_RAW CAP_NET_BIND_SERVICE
+BusName=org.freedesktop.resolve1
+CapabilityBoundingSet=CAP_SETPCAP CAP_NET_RAW CAP_NET_BIND_SERVICE
+ExecStart=/usr/lib/systemd/systemd-resolved
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+NoNewPrivileges=yes
+PrivateDevices=yes
+PrivateTmp=disconnected
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHome=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectSystem=strict
+Restart=always
+RestartSec=0
+RestrictAddressFamilies=AF_UNIX AF_NETLINK AF_INET AF_INET6
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+RuntimeDirectory=systemd/resolve
+RuntimeDirectoryPreserve=yes
+Sockets=systemd-resolved-varlink.socket systemd-resolved-monitor.socket
+SystemCallArchitectures=native
+SystemCallErrorNumber=EPERM
+SystemCallFilter=@system-service
+Type=notify-reload
+User=systemd-resolve
+ImportCredential=network.dns
+ImportCredential=network.search_domains
+WatchdogSec=3min
+
+[Install]
+WantedBy=sysinit.target
+Alias=dbus-org.freedesktop.resolve1.service
+Also=systemd-resolved-varlink.socket systemd-resolved-monitor.socket
+=== FILE iscsi.service
+[Unit]
+Description=Login to default iSCSI targets
+Documentation=man:iscsiadm(8) man:iscsid(8)
+Wants=network-online.target remote-fs-pre.target
+After=network-online.target iscsid.service
+Before=remote-fs-pre.target
+DefaultDependencies=no
+Conflicts=shutdown.target
+Before=shutdown.target
+# Must have some pre-defined targets to login to
+ConditionDirectoryNotEmpty=|/var/lib/iscsi/nodes
+# or have a session to use via iscsid
+ConditionDirectoryNotEmpty=|/sys/class/iscsi_session
+
+[Service]
+Type=oneshot
+RemainAfterExit=true
+# iscsiadm --login will return 21 if no nodes are configured,
+# and 15 if a session is alread logged in (which we do not
+# consider an error)
+SuccessExitStatus=15 21
+# Note: iscsid will be socket activated by iscsiadm
+ExecStart=/usr/sbin/iscsiadm -m node --loginall=automatic
+ExecStart=/usr/lib/open-iscsi/activate-storage.sh
+ExecStop=/usr/lib/open-iscsi/umountiscsi.sh
+ExecStop=/bin/sync
+ExecStop=/usr/lib/open-iscsi/logout-all.sh
+
+[Install]
+WantedBy=sysinit.target
+Alias=iscsi.service
+=== FILE syslog.service
+[Unit]
+Description=System Logging Service
+Requires=syslog.socket
+Documentation=man:rsyslogd(8)
+Documentation=man:rsyslog.conf(5)
+Documentation=https://www.rsyslog.com/doc/
+
+[Service]
+Type=notify
+ExecStartPre=/usr/lib/rsyslog/reload-apparmor-profile
+ExecStart=/usr/sbin/rsyslogd -n -iNONE
+StandardOutput=null
+StandardError=journal
+Restart=on-failure
+
+# Increase the default a bit in order to allow many simultaneous
+# files to be monitored, we might need a lot of fds.
+LimitNOFILE=16384
+
+CapabilityBoundingSet=CAP_BLOCK_SUSPEND CAP_CHOWN CAP_DAC_OVERRIDE CAP_LEASE CAP_NET_ADMIN CAP_NET_BIND_SERVICE CAP_SYS_ADMIN CAP_SYS_RESOURCE CAP_SYSLOG CAP_MAC_ADMIN CAP_SETGID CAP_SETUID
+SystemCallFilter=@system-service
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+NoNewPrivileges=yes
+ProtectHome=no
+ProtectClock=yes
+ProtectHostname=yes
+
+[Install]
+WantedBy=multi-user.target
+Alias=syslog.service
+=== FILE vmtoolsd.service
+[Unit]
+Description=Service for virtual machines hosted on VMware
+Documentation=http://open-vm-tools.sourceforge.net/about.php
+ConditionVirtualization=vmware
+DefaultDependencies=no
+Before=cloud-init-local.service
+After=vgauth.service
+After=apparmor.service
+RequiresMountsFor=/tmp
+After=systemd-remount-fs.service systemd-tmpfiles-setup.service systemd-modules-load.service
+
+[Service]
+ExecStart=/usr/bin/vmtoolsd
+TimeoutStopSec=5
+
+[Install]
+WantedBy=multi-user.target
+Alias=vmtoolsd.service
+=== FILE danaco-backup-ekancelaria.timer
+[Unit]
+Description=e-kancelaria.app — kopia zapasowa codziennie 03:10 · Danaco Core CRS
+
+[Timer]
+OnCalendar=*-*-* 03:10:00
+RandomizedDelaySec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+=== FILE danaco-backup.timer
+[Unit]
+Description=Danaco backup — codziennie 03:30
+[Timer]
+OnCalendar=*-*-* 03:30:00
+RandomizedDelaySec=300
+Persistent=true
+[Install]
+WantedBy=timers.target
+=== FILE danaco-ekancelaria-alarm.timer
+[Unit]
+Description=e-kancelaria.app — kontrola stanu co 30 minut · Danaco Core CRS
+
+[Timer]
+OnBootSec=10min
+OnUnitActiveSec=30min
+RandomizedDelaySec=2min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+=== FILE danaco-ekancelaria-indeksacja.timer
+[Unit]
+Description=e-kancelaria.app — obserwator indeksacji, raz na dobę · Danaco Core CRS
+
+[Timer]
+OnCalendar=*-*-* 06:20:00
+RandomizedDelaySec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+=== FILE danaco-instytucje.timer
+# Repozytorium Instytucji — raz w miesiącu, pierwszy dzień miesiąca w nocy (UTC).
+[Unit]
+Description=Repozytorium instytucji — aktualizacja pierwszego dnia miesiąca 02:30 UTC · Danaco Core CRS
+
+[Timer]
+OnCalendar=*-*-01 02:30:00 UTC
+Persistent=true
+RandomizedDelaySec=1h
+Unit=danaco-instytucje.service
+
+[Install]
+WantedBy=timers.target
+=== FILE danaco-lex-akty-zaleglosc.timer
+[Unit]
+Description=Danaco LEX — zaległość Dz.U.: wznowienie codziennie 01:30 UTC (po zasilaniu 00:15) · Danaco Core CRS
+
+[Timer]
+OnCalendar=*-*-* 01:30:00 UTC
+Persistent=true
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target
+=== FILE danaco-lex-import.timer
+# Danaco LEX — wyzwalacz biegu dobowego. Godzina 00:15 UTC zachowana z crona.
+[Unit]
+Description=Danaco LEX — bieg dobowy zasilania codziennie 00:15 UTC · Danaco Core CRS
+
+[Timer]
+OnCalendar=*-*-* 00:15:00
+# Nadrobienie biegu opuszczonego przez wyłączoną maszynę (cron tego nie umiał).
+Persistent=true
+# Rozrzut startu, żeby bieg nie zderzał się co do sekundy z innymi timerami.
+RandomizedDelaySec=120
+Unit=danaco-lex-import.service
+
+[Install]
+WantedBy=timers.target
+=== FILE danaco-lex-jakosc-dobowa.timer
+[Unit]
+Description=Danaco LEX — dobowe przeliczenie warstw pochodnych, 04:30 UTC · Danaco Core CRS
+
+[Timer]
+OnCalendar=*-*-* 04:30:00 UTC
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target
+=== FILE danaco-lex-jakosc-dograj.timer
+# Danaco LEX — wyzwalacz dogrywki kanonu jednostek i rang orzeczeń: co godzinę o :40 (po biegach importu i wektorów).
+[Unit]
+Description=Danaco LEX — dogrywka numer_kanon/orzeczenia_ranga co godzinę · Danaco Core CRS
+
+[Timer]
+OnCalendar=*-*-* *:40:00 UTC
+Persistent=true
+RandomizedDelaySec=120
+Unit=danaco-lex-jakosc-dograj.service
+
+[Install]
+WantedBy=timers.target
+=== FILE danaco-lex-kontrola-pelna.timer
+# Danaco LEX — wyzwalacz siatki tygodniowej. Niedziela 02:00 UTC: bieg dobowy
+# (00:15) jest już dawno po wszystkim, a kopia zapasowa startuje o 03:40.
+[Unit]
+Description=Danaco LEX — pełna kontrola rejestru aktów, niedziela 02:00 UTC · Danaco Core CRS
+
+[Timer]
+OnCalendar=Sun *-*-* 02:00:00
+Persistent=true
+RandomizedDelaySec=300
+Unit=danaco-lex-kontrola-pelna.service
+
+[Install]
+WantedBy=timers.target
+=== FILE danaco-lex-kopia-bazy.timer
+[Unit]
+Description=danaco-lex — pelna kopia bazy raz w tygodniu (niedziela 20:00 UTC) · Danaco Core CRS
+
+[Timer]
+# Okno nocne wybrane tak, by nie nakladac sie na zajete godziny:
+#   19:00 raport dobowy, 00:16 import, 02:02 kontrola pelna, 03:30 zestaw kontrolny,
+#   03:40 kopia zrodel, 03:44 kopia pozahostowa. Od 20:00 do 00:16 sa cztery wolne godziny.
+OnCalendar=Sun *-*-* 20:00:00
+RandomizedDelaySec=600
+Persistent=true
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target
+=== FILE danaco-lex-porownanie-eli.timer
+# Niedziela 06:20 UTC — po nocnym zasilaniu i po bramce złotego zestawu,
+# przed poniedziałkowym ruchem.
+[Unit]
+Description=Danaco LEX — wyzwalacz tygodniowego porównania z ELI · Danaco Core CRS
+
+[Timer]
+OnCalendar=Sun *-*-* 06:20:00 UTC
+Persistent=true
+RandomizedDelaySec=600
+Unit=danaco-lex-porownanie-eli.service
+
+[Install]
+WantedBy=timers.target
+=== FILE danaco-lex-raport.timer
+[Unit]
+Description=Danaco LEX — raport stanu 2×dziennie (10:00 i 21:00 Europe/Warsaw)
+
+[Timer]
+OnCalendar=*-*-* 10:00:00 Europe/Warsaw
+OnCalendar=*-*-* 21:00:00 Europe/Warsaw
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+=== FILE danaco-lex-rozgrzewka-linii.timer
+[Unit]
+Description=Danaco LEX — rozgrzewka bufora linii codziennie 05:00 UTC · Danaco Core CRS
+[Timer]
+OnCalendar=*-*-* 05:00:00 UTC
+Persistent=true
+[Install]
+WantedBy=timers.target
+=== FILE danaco-lex-subskrypcje.timer
+# Danaco LEX — wyzwalacz codziennego biegu subskrypcji (zadanie 12, v1).
+# Instalacja: /etc/systemd/system/danaco-lex-subskrypcje.timer
+
+[Unit]
+Description=Danaco LEX — subskrypcje codziennie 07:30 (Europe/Warsaw)
+
+[Timer]
+OnCalendar=*-*-* 07:30:00 Europe/Warsaw
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+=== FILE danaco-lex-wektory.timer
+# Danaco LEX — cykliczne wznowienie wektoryzacji (Etap 1 c wniosku o zasilanie,
+# 05.09.2026).
+#
+# Dlaczego istnieje: `danaco-lex-wektory.service` ma `Restart=on-failure`, więc
+# po opróżnieniu kolejki wychodzi kodem 0 i zostaje w stanie inactive. Skrypt
+# dobowy `aktualizacja_tygodniowa.sh` wznawia usługę WYŁĄCZNIE wtedy, gdy sam ją
+# wcześniej zapauzował albo zatrzymał — czyli tylko gdy w chwili importu biegła.
+# Bez tego zegara fragmenty dopisane do `kolejka_wektorow` przez importery
+# czekałyby na wektor do najbliższego ręcznego startu, co łamie warunek
+# „nowy fragment z importu zwektoryzowany tego samego dnia".
+#
+# Dlaczego to bezpieczne: podwójny bieg jest twardo wykluczony przez
+# `ExecStartPre` (kontrola wektory.pid) i `flock -n -E 75` w nadpisaniu
+# jednostki — start przy biegnącej wektoryzacji kończy się kodem 75, którego
+# `RestartPreventExitStatus=75` nie zamienia w pętlę restartów. Start przy
+# pustej kolejce to wczytanie modelu i czyste wyjście (kod 0).
+#
+# Godziny dobrane poza oknem biegu dobowego (crontab 00:15) i poza jego
+# typowym ogonem (import SAOS bywa czynny do ~03:00).
+
+[Unit]
+Description=Danaco LEX — cykliczne wznowienie wektoryzacji (kolejka wektorow)
+
+[Timer]
+OnCalendar=*-*-* 04,10,16,22:05:00
+# Nadrobienie po wyłączeniu maszyny w porze wyzwolenia.
+Persistent=true
+# Rozrzut, żeby start nie zbiegał się co do sekundy z innymi zegarami LEX.
+RandomizedDelaySec=180
+Unit=danaco-lex-wektory.service
+
+[Install]
+WantedBy=timers.target
+=== FILE danaco-lex-zestaw-kontrolny.timer
+# Danaco LEX — wyzwalacz zapasowy zestawu kontrolnego (wada W-29, 07.09.2026).
+#
+# Bieg właściwy startuje zdarzeniem: OnSuccess= w danaco-lex-import.service, po
+# faktycznym zakończeniu zasilania. Ten wyzwalacz zostaje wyłącznie na dobę,
+# w której import się nie powiódł (OnSuccess nie zadziała) — inaczej bramka
+# milczałaby dokładnie wtedy, gdy najbardziej się przydaje.
+#
+# Godzina 05:30 UTC, nie 03:30: po budowie wektorów (04:05) i po dobowym
+# przeliczeniu warstw pochodnych (04:33). ExecStartPre i tak sprawdza spokój,
+# a jednostka jest Type=oneshot, więc drugi start tej samej doby nic nie robi,
+# dopóki bieg z OnSuccess trwa.
+[Unit]
+Description=Danaco LEX — zapasowy wyzwalacz zestawu kontrolnego 05:30 UTC · Danaco Core CRS
+
+[Timer]
+OnCalendar=*-*-* 05:30:00 UTC
+Persistent=true
+RandomizedDelaySec=300
+Unit=danaco-lex-zestaw-kontrolny.service
+
+[Install]
+WantedBy=timers.target
+=== FILE danaco-lustra-repo.timer
+[Unit]
+Description=Danaco — lustra repozytoriów codziennie 05:10 UTC · Danaco Core CRS
+[Timer]
+OnCalendar=*-*-* 05:10:00 UTC
+Persistent=true
+[Install]
+WantedBy=timers.target
+=== FILE danaco-instytucje-api.service.d/pamiec.conf
+# 05.09.2026 — Repozytorium Instytucji: sufit pamięci usługi API. Host ma 22,9 GiB,
+# większość zajmuje baza prawa (danaco-lex-api, MemoryMax=11G); tej usłudze
+# (SQLite 10 MB + wątki HTTP) wystarczy 512M. Przy braku pamięci jądro ma
+# zabijać ją PRZED usługami bazy prawa. Cofnięcie: usunąć plik + daemon-reload.
+[Service]
+MemoryMax=512M
+MemoryHigh=384M
+OOMScoreAdjust=300
+=== FILE danaco-lex-akty-zaleglosc.service.d/zzzz-blokada-przebudowy.conf
+# Blokada na czas przebudowy bazy LEX — 10.09.2026, polecenie Operatora.
+# Jednostka pracuje na starych zasadach; nie uruchamiać przed zamknięciem przebudowy.
+# Zapis, lista i warunek zdjęcia: /srv/danaco/baza-lex/BLOKADA-PRZEBUDOWY.md
+[Unit]
+AssertPathExists=!/srv/danaco/baza-lex/BLOKADA-PRZEBUDOWY.md
+=== FILE danaco-lex-api.service.d/ekspansja.conf
+# 08.09.2026: wyłącznik awaryjny ZDJĘTY — wada W-45 naprawiona u źródła.
+#
+# Wpis z 07.09.2026 kazał zdjąć go „dopiero po naprawie wątkowości i po biegu
+# złotego zestawu w obu stanach". Oba warunki są spełnione:
+#
+#   naprawa  commity 2d03340, 01ca8eb (silnik) i 9c41a3b (interfejs): ekspansja
+#            liczy się w OSOBNYCH procesach (`lex_ekspansja_robotnik`), z którymi
+#            `lex_ekspansja_most` rozmawia potokiem. Układ, który padał przy
+#            czterech wątkach, przechodzi 4, 8, 16 i 64 wątki bez wyjątku,
+#            a ubicie robotnika sygnałem KILL nie dociera do procesu wołającego.
+#   pomiar   złoty zestaw w obu stanach, 132 oceniane zapytania razy dwa —
+#            pełne wyniki w WADY-ETAP2.md, sekcja W-45.
+#
+# Rozpoznanie zapisane w rejestrze („zamek nie obejmuje wszystkich wywołań")
+# było błędne: wszystkie cztery miejsca wywołania były pod zamkiem, a zamek
+# globalny nie pomagał. Przyczyną było współistnienie dwóch bibliotek natywnych
+# w jednej przestrzeni adresowej.
+#
+# UWAGA CO DO WŁĄCZANIA WARSTWY. Naprawa znaczy „już nie wywraca usługi", nie
+# „warto włączyć". Pomiar w obu stanach: P@5 bez zmian w KAŻDEJ z czternastu
+# kategorii, MRR o 0,0038 niżej, mediana czasu odpowiedzi wyżej o 36 % w całości
+# i o 255 % w kategorii `potoczne`, dla której warstwę zbudowano. Dlatego flaga
+# `ekspansja.wlaczona` w `lex_konfig` zostaje na '0', a jej podniesienie jest
+# decyzją Operatora, nie następstwem naprawy.
+#
+# Wyłącznik awaryjny zostaje jako narzędzie, nie jako stan: żeby go użyć,
+# wystarczy odkomentować wiersz poniżej i zrestartować usługę. Wyciszenie
+# ekspansji bezpiecznikiem mostu widać z zewnątrz — /zdrowie ma sekcję
+# `ekspansja` z licznikami awarii i stanem bezpiecznika.
+[Service]
+# Environment=DANACO_LEX_EKSPANSJA=0
+Environment=DANACO_LEX_EKSPANSJA_TRYB=proces
+Environment=DANACO_LEX_EKSPANSJA_ROBOTNIKOW=4
+=== FILE danaco-lex-api.service.d/malloc.conf
+# 05.09.2026 — naprawy po audycie, etap 2.5: glibc zakłada osobną arenę malloc
+# na każdy wątek ThreadingHTTPServer (audyt: 6 aren × 128 MB tymczasowych
+# tablic numpy, które nie wracają do systemu). Dwie areny = ~0,5 GB mniej anon.
+# Instalacja: /etc/systemd/system/danaco-lex-api.service.d/malloc.conf
+# Cofnięcie: usunąć plik + daemon-reload + restart.
+[Service]
+Environment=MALLOC_ARENA_MAX=2
+=== FILE danaco-lex-api.service.d/oom.conf
+# 04.09.2026 — analizy e-kancelaria.app zaleza od tej uslugi; przy braku pamieci
+# jadro ma zabijac ja jako ostatnia (odwracalne: usunac ten plik i daemon-reload).
+[Service]
+OOMScoreAdjust=-800
+=== FILE danaco-lex-api.service.d/pamiec.conf
+# Pomiar 07.09.2026: pamięć anonimowa API to 2,1 GB, reszta to bufor stron nad
+# bazą 110 GB. Sufit 13 GB na hoście o 23 GB był ustawiony powyżej tego, co host
+# ma do oddania — cgroupa dobijała do niego (memory.events max 997) i 719 MB
+# procesu wylądowało w swapie. Próg miękki 5 GB oddaje bufor stron zawczasu,
+# twardy 6 GB zostawia miejsce witrynie, wektorom i importowi.
+#
+# MemorySwapMax=0: odzysk przy progu miękkim wypychał do swapu pamięć anonimową
+# żywego API (0,85 GB w 20 minut po nastawieniu progu), zamiast oddać bufor
+# stron. Bufor odczytuje się z dysku bez kosztu dla żądania, pamięć anonimowa
+# API — nie. Z zerowym swapem odzysk sięga wyłącznie po bufor.
+[Service]
+MemoryHigh=5G
+MemoryMax=6G
+MemorySwapMax=0
+=== FILE danaco-lex-import.service.d/bramka-jakosci.conf
+# Docelowo: /etc/systemd/system/danaco-lex-import.service.d/bramka-jakosci.conf
+#
+# Wyzwolenie zestawu kontrolnego zdarzeniem, nie godziną (wada W-29). Import jest
+# Type=oneshot, więc systemd zna moment jego zakończenia; OnSuccess= (systemd
+# >= 249, na hoście 259) startuje bramkę dopiero wtedy. Stała godzina 03:30 UTC
+# nie ma z tym momentem żadnego związku: limit importu to 2 h, a bieg tygodniowy
+# 05.09.2026 skończył się 02:55.
+#
+# Dotychczasowe `After=danaco-lex-import.service` w jednostce bramki NIE dawało
+# oczekiwania — After porządkuje jednostki w obrębie jednej transakcji, a start
+# z wyzwalacza czasowego to transakcja osobna.
+[Unit]
+OnSuccess=danaco-lex-zestaw-kontrolny.service
+=== FILE danaco-lex-import.service.d/bramka-wsadowa.conf
+# PLAN A KROK A-4 (08.09.2026): bramka rownoczesnosci zadan wsadowych.
+# Stan zastany: jedynym ograniczeniem rownoczesnosci na maszynie bylo okno
+# wstrzymania biegu masowego 00:10-03:00 UTC (dograj_akty_masowo.py:250).
+# Poza nim cztery zadania wsadowe moglyby pracowac naraz o lacznym szczycie
+# 5,00 + 3,22 + 1,57 + 0,50 = 10,29 GiB, obok interfejsu 6 GiB i repozytorium
+# 4 GiB, na maszynie o 22,9 GiB.
+# Rygiel wspolny /srv/danaco/baza-lex/dane/wsadowe.lock: najwyzej jedno zadanie naraz,
+# pozostale koncza sie kodem 75 i wracaja przy nastepnym zadzialaniu zegara.
+# Cofniecie: usunac ten plik i wykonac daemon-reload.
+[Service]
+ExecStart=
+ExecStart=/usr/bin/flock -n -E 75 /srv/danaco/baza-lex/dane/wsadowe.lock /usr/bin/flock -n /srv/danaco/baza-lex/dane/aktualizacja.lock /bin/bash /srv/danaco/baza-lex/dane/aktualizacja_tygodniowa.sh
+=== FILE danaco-lex-import.service.d/zzzz-blokada-przebudowy.conf
+# Blokada na czas przebudowy bazy LEX — 10.09.2026, polecenie Operatora.
+# Jednostka pracuje na starych zasadach; nie uruchamiać przed zamknięciem przebudowy.
+# Zapis, lista i warunek zdjęcia: /srv/danaco/baza-lex/BLOKADA-PRZEBUDOWY.md
+[Unit]
+AssertPathExists=!/srv/danaco/baza-lex/BLOKADA-PRZEBUDOWY.md
+=== FILE danaco-lex-jakosc-dobowa.service.d/bramka-wsadowa.conf
+# PLAN A KROK A-4 (08.09.2026): bramka rownoczesnosci zadan wsadowych.
+# Stan zastany: jedynym ograniczeniem rownoczesnosci na maszynie bylo okno
+# wstrzymania biegu masowego 00:10-03:00 UTC (dograj_akty_masowo.py:250).
+# Poza nim cztery zadania wsadowe moglyby pracowac naraz o lacznym szczycie
+# 5,00 + 3,22 + 1,57 + 0,50 = 10,29 GiB, obok interfejsu 6 GiB i repozytorium
+# 4 GiB, na maszynie o 22,9 GiB.
+# Rygiel wspolny /srv/danaco/baza-lex/dane/wsadowe.lock: najwyzej jedno zadanie naraz,
+# pozostale koncza sie kodem 75 i wracaja przy nastepnym zadzialaniu zegara.
+# Cofniecie: usunac ten plik i wykonac daemon-reload.
+[Service]
+ExecStart=
+ExecStart=/usr/bin/flock -n -E 75 /srv/danaco/baza-lex/dane/wsadowe.lock /usr/bin/flock -n /srv/danaco/baza-lex/dane/jakosc_dobowa.lock /bin/bash /srv/danaco/baza-lex/dane/jakosc_dobowa.sh
+=== FILE danaco-lex-jakosc-dobowa.service.d/zzzz-blokada-przebudowy.conf
+# Blokada na czas przebudowy bazy LEX — 10.09.2026, polecenie Operatora.
+# Jednostka pracuje na starych zasadach; nie uruchamiać przed zamknięciem przebudowy.
+# Zapis, lista i warunek zdjęcia: /srv/danaco/baza-lex/BLOKADA-PRZEBUDOWY.md
+[Unit]
+AssertPathExists=!/srv/danaco/baza-lex/BLOKADA-PRZEBUDOWY.md
+=== FILE danaco-lex-jakosc-dograj.service.d/bramka-wsadowa.conf
+# PLAN A KROK A-4 (08.09.2026): bramka rownoczesnosci zadan wsadowych.
+# Stan zastany: jedynym ograniczeniem rownoczesnosci na maszynie bylo okno
+# wstrzymania biegu masowego 00:10-03:00 UTC (dograj_akty_masowo.py:250).
+# Poza nim cztery zadania wsadowe moglyby pracowac naraz o lacznym szczycie
+# 5,00 + 3,22 + 1,57 + 0,50 = 10,29 GiB, obok interfejsu 6 GiB i repozytorium
+# 4 GiB, na maszynie o 22,9 GiB.
+# Rygiel wspolny /srv/danaco/baza-lex/dane/wsadowe.lock: najwyzej jedno zadanie naraz,
+# pozostale koncza sie kodem 75 i wracaja przy nastepnym zadzialaniu zegara.
+# Cofniecie: usunac ten plik i wykonac daemon-reload.
+[Service]
+ExecStart=
+ExecStart=/usr/bin/flock -n -E 75 /srv/danaco/baza-lex/dane/wsadowe.lock /bin/bash /srv/danaco/baza-lex/dane/jakosc_dograj.sh
+=== FILE danaco-lex-jakosc-dograj.service.d/zzzz-blokada-przebudowy.conf
+# Blokada na czas przebudowy bazy LEX — 10.09.2026, polecenie Operatora.
+# Jednostka pracuje na starych zasadach; nie uruchamiać przed zamknięciem przebudowy.
+# Zapis, lista i warunek zdjęcia: /srv/danaco/baza-lex/BLOKADA-PRZEBUDOWY.md
+[Unit]
+AssertPathExists=!/srv/danaco/baza-lex/BLOKADA-PRZEBUDOWY.md
+=== FILE danaco-lex-kontrola-pelna.service.d/rygiel-czekanie.conf
+# Danaco LEX — czekanie na rygiel zapisu w kontroli pelnej (07.09.2026).
+# Objaw: bieg 06.09 padl po 10 minutach na RygielZajety, choc jednostka daje
+# flock -w 3600. Powod: lex_pisarz czeka domyslnie 600 s, wiec twardy limit
+# jednostki nigdy nie byl osiagany. Rownamy oba czekania do godziny.
+# Cofniecie: usunac ten plik, daemon-reload.
+[Service]
+Environment=DANACO_LEX_RYGIEL_CZEKAJ_S=3600
+=== FILE danaco-lex-kontrola-pelna.service.d/zzzz-blokada-przebudowy.conf
+# Blokada na czas przebudowy bazy LEX — 10.09.2026, polecenie Operatora.
+# Jednostka pracuje na starych zasadach; nie uruchamiać przed zamknięciem przebudowy.
+# Zapis, lista i warunek zdjęcia: /srv/danaco/baza-lex/BLOKADA-PRZEBUDOWY.md
+[Unit]
+AssertPathExists=!/srv/danaco/baza-lex/BLOKADA-PRZEBUDOWY.md
+=== FILE danaco-lex-kopia-bazy.service.d/zzzz-blokada-przebudowy.conf
+# Blokada na czas przebudowy bazy LEX — 10.09.2026, polecenie Operatora.
+# Jednostka pracuje na starych zasadach; nie uruchamiać przed zamknięciem przebudowy.
+# Zapis, lista i warunek zdjęcia: /srv/danaco/baza-lex/BLOKADA-PRZEBUDOWY.md
+[Unit]
+AssertPathExists=!/srv/danaco/baza-lex/BLOKADA-PRZEBUDOWY.md
+=== FILE danaco-lex-most-ekancelaria.service.d/oom.conf
+# 04.09.2026 — analizy e-kancelaria.app zaleza od tej uslugi; przy braku pamieci
+# jadro ma zabijac ja jako ostatnia (odwracalne: usunac ten plik i daemon-reload).
+[Service]
+OOMScoreAdjust=-800
+=== FILE danaco-lex-most-ekancelaria.service.d/pamiec.conf
+# 05.09.2026 — konsolidacja LEX, etap 0: sufit pamięci, aby rozdęcie jednej usługi
+# nie uruchamiało OOM-killera na całym hoście (04.09: 89 zabitych procesów).
+# 05.09.2026 etap 2: most jest cienkim klientem API (~100 MB), 512M to sufit docelowy. Cofnięcie: usunąć plik + daemon-reload.
+[Service]
+MemoryMax=512M
+=== FILE danaco-lex-most-pp.service.d/pamiec.conf
+# 05.09.2026 — konsolidacja LEX, etap 0: sufit pamięci, aby rozdęcie jednej usługi
+# nie uruchamiało OOM-killera na całym hoście (04.09: 89 zabitych procesów).
+# 05.09.2026 etap 2: most jest cienkim klientem API (~100 MB), 512M to sufit docelowy. Cofnięcie: usunąć plik + daemon-reload.
+[Service]
+MemoryMax=512M
+=== FILE danaco-lex-most-witryna.service.d/pamiec.conf
+# 05.09.2026 — konsolidacja LEX, etap 0: sufit pamięci, aby rozdęcie jednej usługi
+# nie uruchamiało OOM-killera na całym hoście (04.09: 89 zabitych procesów).
+# 05.09.2026 etap 2: most jest cienkim klientem API (~100 MB), 512M to sufit docelowy. Cofnięcie: usunąć plik + daemon-reload.
+[Service]
+MemoryMax=512M
+=== FILE danaco-lex-porownanie-eli.service.d/zzzz-blokada-przebudowy.conf
+# Blokada na czas przebudowy bazy LEX — 10.09.2026, polecenie Operatora.
+# Jednostka pracuje na starych zasadach; nie uruchamiać przed zamknięciem przebudowy.
+# Zapis, lista i warunek zdjęcia: /srv/danaco/baza-lex/BLOKADA-PRZEBUDOWY.md
+[Unit]
+AssertPathExists=!/srv/danaco/baza-lex/BLOKADA-PRZEBUDOWY.md
+=== FILE danaco-lex-repo.service.d/pamiec.conf
+# PLAN A KROK A-2 (08.09.2026): usluga repozytorium prawa nie miala zadnego
+# limitu pamieci — ani miekkiego, ani twardego, ani na przestrzen wymiany.
+# Zmierzone szczyty 07.09.2026 z dziennika jednostki: 11,7 GiB o 20:01:10,
+# 8,5 GiB o 23:16:10, 8,1 GiB o 21:45:31, 5,7 GiB o 22:59:37. Na maszynie
+# o 22,9 GiB, obok interfejsu programistycznego trzymajacego 5 GiB, byl to
+# najwiekszy pojedynczy konsument i jedyny bez sufitu.
+#
+# Wiekszosc tej zajetosci to bufor stron nad baza 103 GB, odzyskiwalny bez
+# kosztu dla zadania. Prog miekki 3 GiB oddaje bufor zawczasu, twardy 4 GiB
+# zostawia miejsce interfejsowi, wektorom i importowi.
+# MemorySwapMax=0 jak w interfejsie: odzysk ma siegac po bufor stron,
+# nie wypychac do wymiany pamieci anonimowej zywej uslugi.
+# Cofniecie: usunac ten plik i wykonac daemon-reload.
+[Service]
+MemoryHigh=3G
+MemoryMax=4G
+MemorySwapMax=0
+=== FILE danaco-lex-rozgrzewka-linii.service.d/zzzz-blokada-przebudowy.conf
+# Blokada na czas przebudowy bazy LEX — 10.09.2026, polecenie Operatora.
+# Jednostka pracuje na starych zasadach; nie uruchamiać przed zamknięciem przebudowy.
+# Zapis, lista i warunek zdjęcia: /srv/danaco/baza-lex/BLOKADA-PRZEBUDOWY.md
+[Unit]
+AssertPathExists=!/srv/danaco/baza-lex/BLOKADA-PRZEBUDOWY.md
+=== FILE danaco-lex-subskrypcje.service.d/zzzz-blokada-przebudowy.conf
+# Blokada na czas przebudowy bazy LEX — 10.09.2026, polecenie Operatora.
+# Jednostka pracuje na starych zasadach; nie uruchamiać przed zamknięciem przebudowy.
+# Zapis, lista i warunek zdjęcia: /srv/danaco/baza-lex/BLOKADA-PRZEBUDOWY.md
+[Unit]
+AssertPathExists=!/srv/danaco/baza-lex/BLOKADA-PRZEBUDOWY.md
+=== FILE danaco-lex-web.service.d/pamiec.conf
+# Sufit 1 GB był za niski: cgroupa uderzyła w niego 326 344 razy i trzykrotnie
+# zginęła od OOM (05.09.2026), mimo że w spoczynku zajmuje 0,14 GB. Uvicorn
+# z dwoma procesami roboczymi potrzebuje zapasu na szczyty żądań.
+[Service]
+MemoryHigh=1536M
+MemoryMax=2560M
+# Ten sam powód co w danaco-lex-api: odzysk ma sięgać po bufor stron, nie po
+# pamięć anonimową obsługującą żądania użytkownika.
+MemorySwapMax=0
+=== FILE danaco-lex-web.service.d/workery.conf
+# 2026-09-05 E10 (wdrozenie danaco-lex.pl) — jeden worker zamiast dwoch.
+# Powod: host danaco-data ma obciazenie ~10,5 i rownolegle biegi zapisu do lex.db
+# (wektoryzacja, odsiew). Drugi worker to drugi komplet buforow i drugi zestaw
+# deskryptorow do API — bez korzysci przy tym ruchu.
+# Cofniecie: rm /etc/systemd/system/danaco-lex-web.service.d/workery.conf
+#            && systemctl daemon-reload && systemctl restart danaco-lex-web
+[Service]
+ExecStart=
+ExecStart=/srv/danaco/baza-lex/dane/.venv/bin/uvicorn app:app --host 10.66.0.2 --port 8770 --workers 1
+=== FILE danaco-lex-wektory.service.d/cierpliwosc.conf
+# 05.09.2026 12:42 — wektoryzacja przestaje padać na zajętym ryglu zapisu.
+# Powód: domyślne czekanie to 600 s, a odsiew kopii tekstów jednolitych
+# (etap4-fragmenty) trzyma rygiel partiami dłużej. Wektory padały co kilka
+# minut z RygielZajety i traciły rozgrzany model, choć postęp w bazie zostaje.
+# Czekanie jest tanie: to praca w tle, nikt na nią nie czeka.
+# Cofnięcie: usunąć ten plik, daemon-reload, restart.
+[Service]
+Environment=DANACO_LEX_RYGIEL_CZEKAJ_S=3600
+=== FILE danaco-lex-wektory.service.d/override.conf
+# Danaco LEX — nadpisanie jednostki wektoryzacji (przebudowa nr 6, 15.07.2026).
+# Cel: twarda blokada podwójnego biegu (kontrola PID + flock), ograniczenie
+# nieudanych startów bez pętli restartów oraz utrzymanie pliku wektory.pid
+# w zgodzie z orkiestratorem niedzielnym (aktualizacja_tygodniowa.sh pauzuje
+# bieg sygnałem SIGSTOP na PID odczytany z tego pliku).
+
+[Unit]
+# Nieudane starty nie mogą wpadać w pętlę restartów: najwyżej 3 próby
+# w oknie 10 minut, następnie stan failed do ręcznego `systemctl reset-failed`.
+StartLimitIntervalSec=600
+StartLimitBurst=3
+
+[Service]
+# (a) Odmowa startu, gdy proces wskazany w wektory.pid żyje (bieg użytkownika
+# uruchomiony skryptem wznow_wektory.sh albo wcześniejszy bieg usługi).
+# Kod wyjścia 75 (EX_TEMPFAIL) — powiązany z RestartPreventExitStatus poniżej.
+ExecStartPre=/bin/sh -c 'PID_PLIK=/srv/danaco/baza-lex/dane/wektory.pid; if [ -f "$PID_PLIK" ] && kill -0 "$(cat "$PID_PLIK")" 2>/dev/null; then echo "ODMOWA STARTU: wektoryzacja juz biegnie (PID $(cat "$PID_PLIK"))."; exit 75; fi'
+# (b) Bieg wyłącznie pod blokadą pliku: flock -n odmawia natychmiast przy
+# zajętej blokadzie (kod 75 przez -E), a -F wykonuje polecenie przez exec(2),
+# dzięki czemu MainPID wskazuje bezpośrednio proces python — SIGSTOP/SIGCONT
+# orkiestratora niedzielnego trafia więc we właściwy proces.
+ExecStart=
+ExecStart=/usr/bin/flock -n -E 75 -F /srv/danaco/baza-lex/dane/wektory.lock /srv/danaco/baza-lex/dane/.venv/bin/python -u lex_wektory.py --db lex.db --buduj --model e5-small-int8 --modele /srv/danaco/baza-lex/dane/modele --watki 8 --partia 48 --kolejnosc data
+# (d) Zgodność z orkiestratorem niedzielnym: po udanym starcie MainPID trafia
+# do wektory.pid…
+ExecStartPost=/bin/sh -c 'echo "$MAINPID" > /srv/danaco/baza-lex/dane/wektory.pid'
+# …a po zatrzymaniu plik PID jest usuwany wyłącznie wtedy, gdy wskazuje
+# zakończony proces (żywego biegu użytkownika nie wolno naruszyć).
+ExecStopPost=/bin/sh -c 'PID_PLIK=/srv/danaco/baza-lex/dane/wektory.pid; p="$(cat "$PID_PLIK" 2>/dev/null)"; if [ -n "$p" ] && ! kill -0 "$p" 2>/dev/null; then rm -f "$PID_PLIK"; fi'
+# (c) Odmowa blokady flock (kod 75 procesu głównego) nie uruchamia restartu.
+RestartPreventExitStatus=75
+# ZASILANIE 05.09.2026 (Etap 1 c): kod 75 to ODMOWA startu (bieg juz trwa),
+# a nie awaria. Bez tej linii kazde zbedne wyzwolenie zegara
+# `danaco-lex-wektory.timer` zostawialoby jednostke w stanie `failed`, co
+# (a) zapalaloby monitoring bez powodu i (b) zliczaloby sie do
+# StartLimitBurst=3/600 s, blokujac pozniejszy PRAWDZIWY start az do recznego
+# `systemctl reset-failed`. Dla kanalu, ktory ma dzialac bezobslugowo, to
+# niedopuszczalne: odmowa musi byc zdarzeniem czystym.
+SuccessExitStatus=75
+# ZASILANIE 05.09.2026 (Etap 1 c) — ograniczenie przyrostu pamięci.
+# Objaw: 05:58 UTC jądro ubiło jednostkę (oom-kill, szczyt 8,1 GB) po 7 min
+# biegu, przy limicie MemoryMax=8G z drop-inu `zasilanie-pamiec.conf`.
+# Pomiar: RSS rośnie liniowo ~0,7 GB/min przy stałej pracy (4,05 GB po 5,5 min),
+# a MemoryCurrent ≈ RSS — to przyrost pamięci anonimowej, NIE bufor stron bazy.
+# Pętla `buduj_wektory` niczego nie gromadzi między partiami (sprawdzone
+# w kodzie), więc źródłem jest fragmentacja aren glibc: każdy wątek
+# onnxruntime dostaje własną arenę, a zwolnione bloki nie wracają do systemu.
+# Pomiar 06:04–06:06 UTC obalił hipotezę powolnego wycieku: RSS jest PŁASKI
+# na 4,04 GB już 8 s po starcie (to sam model plus areny) i nie rośnie.
+# Szczyt 8,1 GB był więc SKOKIEM w obrębie jednej partii, nie narastaniem.
+# Źródło skoku: `teksty_chunkow` robi `substr(tekst, …)` na tabeli `orzeczenia`
+# (66 GB), a SQLite musi wczytać CAŁY wiersz, żeby wyciąć fragment. Partia 128
+# fragmentów z długich uzasadnień to 128 wielomegabajtowych wierszy naraz.
+# Dlatego lekarstwem jest mniejsza partia, a nie strojenie alokatora:
+# `MALLOC_ARENA_MAX=2` zdławił 8 wątków (tempo 8,6/s → 1,4/s) i został cofnięty.
+# `MALLOC_TRIM_THRESHOLD_` zostaje — oddaje zwolnione bloki jądru, nie szkodzi.
+Environment=MALLOC_TRIM_THRESHOLD_=131072
+
+# Parametry wydajności przejęte z poprzedniego nadpisania (bieg turbo).
+Nice=0
+CPUWeight=100
+IOWeight=100
+IOSchedulingClass=best-effort
+IOSchedulingPriority=0
+=== FILE danaco-lex-wektory.service.d/uprzejmosc.conf
+# 05.09.2026 12:00 — wektoryzacja ma ustepowac obsludze klienta.
+# Powod: przy 8 watkach (371% procesora) i rownoczesnej sumie kontrolnej kopii
+# maszyna byla nasycona, a most e-kancelarii dostawal 114 przekroczen czasu
+# na szesc minut (limity klienta to 8 s i 25 s). Wektoryzacja jest praca
+# w tle — ma czekac na uzytkownika, nie odwrotnie.
+# 12:28 — sufit podniesiony 400% -> 650%. Nasycenie brala suma kontrolna kopii
+# (zatrzymana) i zdublowane biegi (zatrzymane); obciazenie spadlo do 2,8/8.
+# Pierwszenstwo klienta trzyma Nice=10 i CPUWeight=25, nie sam sufit — przy
+# powrocie ruchu wektory i tak ustapia. Tempo bylo 2,7 frag/s (ETA 13 h).
+# Cofniecie: usunac ten plik i systemctl daemon-reload + restart.
+[Service]
+Nice=10
+CPUWeight=25
+IOWeight=25
+CPUQuota=650%
+=== FILE danaco-lex-wektory.service.d/zasilanie-pamiec.conf
+# Danaco LEX — limit pamieci i bramka rownoczesnosci uslugi wektoryzacji.
+#
+# 04.09.2026 wektoryzacja bez limitu wspoltworzyla lawine 89 zdarzen braku
+# pamieci na maszynie o 22 GB (08:34-11:02); wtedy powstal sufit 4 GB.
+# 07.09.2026 prog miekki stal POWYZEJ twardego (MemoryHigh=7G przy
+# MemoryMax=4G), wiec jadro nie mialo gdzie przyhamowac i przechodzilo od razu
+# do zabicia procesu.
+#
+# PLAN A KROK A-1 (08.09.2026): sufit 3 GB lezal PONIZEJ zbioru roboczego
+# zadania. Trzy zabicia 07.09 (10:58:27, 19:34:15, 20:09:08) przy pamieci
+# anonimowej 4 184 716, 4 184 312 i 4 183 140 kB — rozrzut ponizej 0,04 %,
+# co wyklucza narastanie i wskazuje staly szczyt okolo 4,0 GiB.
+# Sufit 5 GiB, prog miekki 4,5 GiB, mniejsza partia zostaje.
+#
+# PLAN A KROK A-4 (08.09.2026): rygiel wspolny $D/wsadowe.lock. Cztery
+# zadania wsadowe moglyby pracowac naraz o lacznym szczycie 10,29 GiB obok
+# interfejsu 6 GiB i repozytorium 4 GiB, na maszynie o 22,9 GiB. Kod 75 przy
+# zajetym ryglu oznacza: wroc przy nastepnym zadzialaniu zegara.
+# Rygiel siedzi TUTAJ, a nie w osobnym pliku, bo drop-iny wczytuja sie
+# alfabetycznie, a ten plik jest ostatni i resetuje ExecStart.
+#
+# Cofniecie: MemoryHigh=2500M / MemoryMax=3G, ExecStart bez flock.
+[Service]
+MemoryHigh=4608M
+MemoryMax=5G
+ExecStart=
+ExecStart=/usr/bin/flock -n -E 75 /srv/danaco/baza-lex/dane/wsadowe.lock /srv/danaco/baza-lex/dane/.venv/bin/python -u lex_wektory.py --db lex.db --buduj --model e5-small-int8 --modele /srv/danaco/baza-lex/dane/modele --watki 4 --partia 24 --kolejnosc data
+=== FILE danaco-lex-wektory.service.d/zzz-rygiel-wektorow.conf
+# Danaco LEX — rygiel wlasny wektoryzacji zamiast rygla wsadowego (09.09.2026).
+#
+# Stan zastany: krok A-4 z 08.09.2026 wpiął wektoryzację pod wspólny rygiel
+# `wsadowe.lock`. Dla zadania OGRANICZONEGO w czasie to działa. Wektoryzacja
+# ograniczona nie jest: kolejka liczy 850 tys. fragmentów, tempo 8 frag./s,
+# czyli jeden bieg trzyma rygiel około 30 h. Przez ten czas kodem 75 kończą się
+# bieg dobowy zasilania, dobowe przeliczenie warstw i dogrywka godzinowa —
+# baza przestaje się aktualizować dokładnie wtedy, gdy nadrabia wektory.
+# Pomiar 09.09.2026 07:58: `systemctl start danaco-lex-import` → status 75.
+#
+# Rygiel zostaje, ale własny: `wektory.lock` broni podwójnego biegu, a nie
+# blokuje zasilania. Wraca też `-F` (exec) z pliku `override.conf`, zgubione
+# przy A-4: bez niego MainPID wskazuje `flock`, więc SIGSTOP orkiestratora
+# dobowego zatrzymywał pośrednika, a nie proces liczący wektory.
+# Sufit pamięci (MemoryMax=5G z `zasilanie-pamiec.conf`) zostaje bez zmian —
+# to on, a nie rygiel, chroni maszynę przed brakiem pamięci.
+#
+# Cofniecie: usunąć ten plik, `systemctl daemon-reload`, restart usługi.
+[Service]
+ExecStart=
+ExecStart=/usr/bin/flock -n -E 75 -F /srv/danaco/baza-lex/dane/wektory.lock /srv/danaco/baza-lex/dane/.venv/bin/python -u lex_wektory.py --db lex.db --buduj --model e5-small-int8 --modele /srv/danaco/baza-lex/dane/modele --watki 4 --partia 24 --kolejnosc data
+=== FILE danaco-lex-wektory.service.d/zzzz-blokada-przebudowy.conf
+# Blokada na czas przebudowy bazy LEX — 10.09.2026, polecenie Operatora.
+# Jednostka pracuje na starych zasadach; nie uruchamiać przed zamknięciem przebudowy.
+# Zapis, lista i warunek zdjęcia: /srv/danaco/baza-lex/BLOKADA-PRZEBUDOWY.md
+[Unit]
+AssertPathExists=!/srv/danaco/baza-lex/BLOKADA-PRZEBUDOWY.md
+=== FILE danaco-lex-zestaw-kontrolny.service.d/zzzz-blokada-przebudowy.conf
+# Blokada na czas przebudowy bazy LEX — 10.09.2026, polecenie Operatora.
+# Jednostka pracuje na starych zasadach; nie uruchamiać przed zamknięciem przebudowy.
+# Zapis, lista i warunek zdjęcia: /srv/danaco/baza-lex/BLOKADA-PRZEBUDOWY.md
+[Unit]
+AssertPathExists=!/srv/danaco/baza-lex/BLOKADA-PRZEBUDOWY.md

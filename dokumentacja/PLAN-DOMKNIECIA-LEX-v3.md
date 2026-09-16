@@ -243,7 +243,7 @@ Etap jest domknięty, gdy łącznie:
 1. pozycja rejestru luk osiąga granicę albo każdy pozostały byt ma nazwany powód;
 2. zapytanie mierzące pozycję sprawdzono na znanym przypadku;
 3. wskaźnik trafień (`kontrola/wskaznik_trafien.py`) nie spada o więcej niż 1 pp w żadnym zestawie;
-4. `kontrola/walidacja_budowy.py` nie zgłasza nowego werdyktu czerwonego;
+4. `baza/walidacja/walidacja_budowy.py` nie zgłasza nowego werdyktu czerwonego;
 5. **nowe albo zmienione źródło ma wpis w manifeście źródeł z sumą kontrolną i skryptem pobrania** — warunek dopisany w tym wydaniu;
 6. pomiar spełnia reguły jakości Z30, a wynik nie narusza żadnego zalecenia z rozdz. 1.5.
 

@@ -1,0 +1,22 @@
+[Unit]
+Description=Danaco LEX — most MCP (pp) nad API LEX v2 · Danaco Core CRS
+After=network.target danaco-lex-api.service
+Wants=danaco-lex-api.service
+
+[Service]
+Type=simple
+User=danaco-serwis
+Group=danaco-user
+WorkingDirectory=/danaco/projekty/danaco-lex/most
+EnvironmentFile=/etc/danaco/most-pp.env
+ExecStart=/danaco/projekty/danaco-core/.venv-most/bin/python /danaco/projekty/danaco-lex/most/most_lex.py
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/danaco/projekty/danaco-lex/most /danaco/projekty/danaco-core/.venv-most
+
+[Install]
+WantedBy=multi-user.target

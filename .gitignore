@@ -13,15 +13,9 @@
 /weryfikacja/**/*.zst
 !/weryfikacja/**/konfiguracja*.json
 
-# Wytwory: pliki baz, indeksy, wektory, bufory pobierania.
-/bazy/**/*.db
-/bazy/**/*.db-shm
-/bazy/**/*.db-wal
-/bazy/**/*.sql
-/bazy/**/*.sql.zst
-/bazy/**/*.npz
-/bazy/**/*.faiss
-/bazy/**/*.parquet
+# Wytwory: indeksy, wektory, bufory pobierania.
+# (Blok /bazy/** usuniety 16.09.2026 — katalog nie istnieje, dane produkcyjne
+#  leza w /bazy-danych/, ignorowanym nizej.)
 /pobrane/
 /tmp/
 # Indeks przejściowy usługi zapytań (rozdz. 13) — odtwarzalny z zrodla/
@@ -100,7 +94,6 @@ node_modules/
 # To dane, nie kod: 3,2 GB odtwarzalne biegiem `baza/ladowanie/akty_tekst.py`
 # i `akty_jednostki.py`. Metryki biegów leżą w `dzienniki/`.
 /baza/dane-posrednie/akty/
-produkcja/
 
 # Wyniki pośrednie rozdz. 8 v2 — 578 MB TSV, odtwarzalne biegiem powołań.
 /baza/dane-posrednie/powolania-v2/
@@ -125,3 +118,46 @@ __pycache__/
 *.pyc
 .ruff_cache/
 .pytest_cache/
+
+# ---- Wciagniecie kodu katalogowanie/ weryfikacja/ kontrola/ (16.09.2026) ----
+# Zasada: do repozytorium wchodzi KOD (.py .sh .ts .sql), SCHEMATY, TESTY
+# i DOKUMENTACJA (.md). Wyniki biegow — teksty tez, wykazy, oceny, bufory
+# postepu, wyciagi OCR — sa danymi odtwarzalnymi z `zrodla/` i zostaja poza.
+/katalogowanie/**/*.jsonl
+/katalogowanie/**/*.json
+/katalogowanie/**/*.tsv
+/katalogowanie/**/*.txt
+/katalogowanie/**/*.sha256
+/katalogowanie/**/*.zst
+/katalogowanie/**/*.err
+/katalogowanie/ocr-akty/*/metody/
+/katalogowanie/ocr-akty/*/wiersze/
+/katalogowanie/autotezy/reczne/
+/katalogowanie/autotezy/*/wyniki/
+/katalogowanie/autotezy/*/paczki/
+/kontrola/**/*.jsonl
+/kontrola/**/*.json
+/kontrola/**/*.tsv
+/kontrola/**/*.txt
+/kontrola/**/*.sha256
+/weryfikacja/**/*.tsv
+/weryfikacja/**/*.txt
+/weryfikacja/**/*.sha256
+/dokumentacja/architektura-docelowa/**/*.txt
+/dokumentacja/architektura-docelowa/**/*.jsonl
+/dokumentacja/architektura-docelowa/**/*.tsv
+
+# Znaczniki biegow (pliki bez rozszerzenia, stan uruchomienia).
+/katalogowanie/autotezy/**/STOP
+/katalogowanie/autotezy/**/ZAREZERWOWANE-DO
+/katalogowanie/ocr-akty/*/start
+# Bufor postepu pobierania TK — stan biegu, nie kod (byl omylkowo sledzony).
+/pozyskiwanie/tk/postep-pelny.json
+
+# Warstwa produkcyjna: kod silnikow, skrypty i ODPISY jednostek systemd naleza
+# do repozytorium (sa jedynym opisem tego, co stoi na produkcji). Poza gitem
+# zostaja tylko sekrety i stan biegow aktualizacji.
+/produkcja/**/*.env
+!/produkcja/**/*.env.wzor
+/produkcja/aktualizacje/dodane/
+/produkcja/aktualizacje/cofniete/

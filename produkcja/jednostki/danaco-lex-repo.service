@@ -1,0 +1,22 @@
+[Unit]
+Description=danaco-lex — repozytorium prawa v2 (JSON dla e-kancelaria.app i PDF, 127.0.0.1:8015) · Danaco Core CRS
+After=network.target danaco-postgresql-18.service
+Wants=danaco-postgresql-18.service
+
+[Service]
+Type=simple
+User=danaco-lex-repo
+Group=danaco-user
+WorkingDirectory=/danaco/projekty/danaco-lex/most
+EnvironmentFile=/etc/danaco/lex-repo.env
+ExecStart=/danaco/projekty/danaco-core/.venv-most/bin/python /danaco/projekty/danaco-lex/most/repo_prawa_v2.py
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/danaco/projekty/danaco-lex/most /danaco/projekty/danaco-core/.venv-most
+
+[Install]
+WantedBy=multi-user.target

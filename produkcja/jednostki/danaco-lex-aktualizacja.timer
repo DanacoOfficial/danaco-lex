@@ -1,0 +1,14 @@
+# JEDNOSTKA PRZYGOTOWANA, LECZ NIEZAINSTALOWANA — nie ma jej w /etc/systemd/system.
+[Unit]
+Description=Danaco LEX — cotygodniowa aktualizacja bazy (niedziela 24:00–6:00) · Danaco Core CRS
+
+[Timer]
+# Niedziela o północy. Persistent: bieg pominięty przy wyłączonym serwerze
+# wykona się po starcie, żeby tydzień bez aktualizacji nie przepadł.
+OnCalendar=Sun *-*-* 00:00:00
+Persistent=true
+# Losowe opóźnienie w oknie 24:00–6:00 rozkłada obciążenie źródeł.
+RandomizedDelaySec=6h
+
+[Install]
+WantedBy=timers.target

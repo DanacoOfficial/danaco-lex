@@ -1,0 +1,396 @@
+=== FILE /etc/caddy/Caddyfile
+# ════════ MTA-STS — polityka serwowana przez Stalwart (dodane 2026-09-05) ════════
+mta-sts.danaco-group.pl, mta-sts.danaco-core.pl, mta-sts.danacogroup.com.pl, mta-sts.danaco-lex.pl, mta-sts.naharnowcz.pl, mta-sts.naharnowicz.com.pl {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		-Server
+	}
+	reverse_proxy 127.0.0.1:2580
+}
+
+# ════════ ACME (webroot) dla poczty — dodane 2026-09-05 ════════
+http://mail.danaco-group.pl, http://mail.danaco-core.pl {
+	handle /.well-known/acme-challenge/* {
+		root * /var/www/acme
+		file_server
+	}
+	handle {
+		redir https://{host}{uri} permanent
+	}
+}
+
+mcp.danaco-core.pl {
+	encode gzip
+	# ── Utwardzenie (fala D, 2026-07-30): nagłówki bezpieczeństwa wg planu 06 (etap 6.5)
+	#    i /srv/danaco/danaco-hub/aplikacja/aplikacja/caddy-hardening.snippet (wzorzec: blok mcp na danaco-data).
+	#    Bez nagłówków CORS — te zostają po stronie aplikacji (bramka Bearer).
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		-Server
+	}
+	reverse_proxy 127.0.0.1:8766
+}
+
+hub.danaco-core.pl {
+	# Pobrania dla Operatora (dodane 2026-07-30): instalatory Lynx/APK + konfigi WG
+	redir /wydania /wydania/ 308
+	handle_path /wydania/* {
+		basic_auth {
+			operator $2a$14$Q4T/IGw5XBaiEYnen2Gb6.mXVbdYhNULQsxDsvwwP09PoxzQaFUcS
+		}
+		root * /srv/danaco/danaco-lynx/wydania-publiczne
+		file_server browse
+	}
+
+	encode gzip
+	# ── Utwardzenie (fala D, 2026-07-30) wg caddy-hardening.snippet (U-5, U-6).
+	#    CSP wdrożony DWUETAPOWO zgodnie ze snippetem: najpierw Report-Only;
+	#    po przeklikaniu aplikacji przez Operatora (czysta konsola przeglądarki)
+	#    zamienić nazwę nagłówka na Content-Security-Policy (egzekwujący).
+	header {
+		# U-5: nie ujawniaj serwera aplikacyjnego.
+		-Server
+		# HSTS (backend go nie wysyłał — dodany na proxy).
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		# Do czasu egzekwowania CSP (frame-ancestors) — ochrona przed clickjackingiem:
+		X-Frame-Options "SAMEORIGIN"
+		# U-6: CSP — etap 1 (Report-Only), treść ze snippetu:
+		Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'"
+		# U-6: Referrer-Policy.
+		Referrer-Policy "no-referrer"
+		# U-6: Permissions-Policy — WebAuthn (passkey) MUSI zostać dozwolony dla self.
+		Permissions-Policy "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(self), payment=(), usb=(), publickey-credentials-get=(self), publickey-credentials-create=(self)"
+	}
+	reverse_proxy 127.0.0.1:18765 {
+		header_up -X-Danaco-Service
+	}
+}
+
+# ════════ test.danaco-lex.pl — makieta próbna platformy Danaco LEX ════════
+# Statyka + API: /api/asystent → asystent AI (8771), /api/konto,/api/limit → konta (8772).
+# Podgląd deweloperski — bez cache'owania.
+test.danaco-lex.pl, www.test.danaco-lex.pl {
+	encode zstd gzip
+	header {
+		X-Robots-Tag "noindex, nofollow"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Cache-Control "no-store, must-revalidate"
+		# Utwardzenie (fala D, 2026-07-30):
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+	handle /api/asystent* {
+		reverse_proxy 127.0.0.1:8771
+	}
+	handle /api/konto* {
+		reverse_proxy 127.0.0.1:8772
+	}
+	handle /api/limit* {
+		reverse_proxy 127.0.0.1:8772
+	}
+	handle {
+		root * /srv/danaco-lex-test
+		try_files {path} {path}.html
+		file_server
+	}
+}
+
+# ════════ Poczta — awaryjne dual-serving (dodane 2026-07-16) ════════
+# Migracja z2 (2026-07-30): aplikacje pocztowe biegna teraz LOKALNIE na danaco-system
+# (127.0.0.1:8090 grupa / :8095 core) — proxy poniżej wskazuje na petle zwrotna.
+# Historycznie: poczta zyla na danaco-data (10.66.0.2), a ten blok byl awaryjnym
+# dual-servingiem dla klientow ze zwleczonym DNS. TLS wciaz terminowany skopiowanym certem.
+# Utwardzenie (fala D, 2026-07-30): nagłówki jak w blokach mail na danaco-data.
+mail.danaco-group.pl {
+	encode zstd gzip
+	tls /etc/caddy/certs/mail.danaco-group.pl.crt /etc/caddy/certs/mail.danaco-group.pl.key
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		-Server
+	}
+	reverse_proxy 127.0.0.1:8090
+}
+mail.danaco-core.pl {
+	encode zstd gzip
+	tls /etc/caddy/certs/mail.danaco-core.pl.crt /etc/caddy/certs/mail.danaco-core.pl.key
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		-Server
+	}
+	reverse_proxy 127.0.0.1:8095
+}
+
+# ════════ www.danaco-group.pl — statyka (migracja z2, 2026-07-30) ════════
+# Pliki zmigrowane z danaco-data; serwowane wylacznie dla proxy z danaco-data
+# (wiazanie tylko na petli zwrotnej i interfejsie WireGuard). Naglowki
+# bezpieczenstwa i TLS pozostaja na vhoscie publicznym na danaco-data.
+http://:8093 {
+	bind 127.0.0.1 10.66.0.1
+	encode zstd gzip
+	root * /srv/danaco/danaco-group-pl/produkcja
+	try_files {path} {path}.html
+	file_server {
+		hide .htaccess _headers _redirects .gitignore .editorconfig
+	}
+	@cache0 path *.html /
+	header @cache0 Cache-Control "public, max-age=0, must-revalidate"
+	@fonts path /assets/fonts/*
+	header @fonts Cache-Control "public, max-age=31536000, immutable"
+	@cssjs path /assets/css/* /assets/js/*
+	header @cssjs Cache-Control "public, max-age=604800"
+	@img path /assets/img/*
+	header @img Cache-Control "public, max-age=2592000"
+	handle_errors {
+		rewrite * /404.html
+		file_server
+	}
+}
+
+# ════════ panel Grupy — przeniesiony z danaco-data 2026-08-01 ════════
+admin.danaco-group.pl, login.danaco-group.pl {
+    tls /etc/letsencrypt/live/panel-danaco-group/fullchain.pem /etc/letsencrypt/live/panel-danaco-group/privkey.pem
+    encode zstd gzip
+    request_body {
+        max_size 30MB
+    }
+    header {
+        Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+        X-Frame-Options "DENY"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+        Cross-Origin-Opener-Policy "same-origin"
+        Cross-Origin-Resource-Policy "same-origin"
+        -Server
+        -X-Powered-By
+    }
+    reverse_proxy 127.0.0.1:8091 {
+        header_up X-Forwarded-Proto {scheme}
+        header_up X-Forwarded-Host {host}
+        header_up X-Real-IP {remote_host}
+    }
+}
+
+aio.danaco-group.pl {
+    tls /etc/letsencrypt/live/panel-danaco-group/fullchain.pem /etc/letsencrypt/live/panel-danaco-group/privkey.pem
+    redir https://admin.danaco-group.pl{uri} permanent
+}
+
+# ════════ wersja robocza witryny Grupy — przeniesiona z danaco-data 2026-08-01 ════════
+test.danaco-group.pl {
+    tls /etc/letsencrypt/live/test.danaco-group.pl/fullchain.pem /etc/letsencrypt/live/test.danaco-group.pl/privkey.pem
+    encode zstd gzip
+    header {
+        X-Robots-Tag "noindex, nofollow"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "SAMEORIGIN"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+        Permissions-Policy "accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=(), xr-spatial-tracking=()"
+        -Server
+    }
+    root * /srv/danaco/danaco-group-pl/test
+    try_files {path} {path}.html
+    file_server {
+        hide .htaccess _headers _redirects .gitignore .editorconfig
+    }
+    @cache0 path *.html /
+    header @cache0 Cache-Control "public, max-age=0, must-revalidate"
+    @fonts path /assets/fonts/*
+    header @fonts Cache-Control "public, max-age=31536000, immutable"
+    @cssjs path /assets/css/* /assets/js/*
+    header @cssjs Cache-Control "public, max-age=604800"
+    @img path /assets/img/*
+    header @img Cache-Control "public, max-age=2592000"
+    handle_errors {
+        rewrite * /404.html
+        file_server
+    }
+}
+
+# ════════ chmura Grupy i Collabora — przeniesione z danaco-data 2026-08-01 ════════
+cloud.danaco-group.pl {
+    tls /etc/letsencrypt/live/chmura-danaco-group/fullchain.pem /etc/letsencrypt/live/chmura-danaco-group/privkey.pem
+    encode zstd gzip
+    redir /.well-known/carddav /remote.php/dav 301
+    redir /.well-known/caldav /remote.php/dav 301
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        -Server
+    }
+    reverse_proxy 127.0.0.1:8200
+}
+
+# Bez X-Frame-Options — Collabora MUSI dac sie osadzic w ramce chmury Grupy;
+# polityke ramek kontroluje sama Collabora.
+office.danaco-group.pl {
+    tls /etc/letsencrypt/live/chmura-danaco-group/fullchain.pem /etc/letsencrypt/live/chmura-danaco-group/privkey.pem
+    encode zstd gzip
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        -Server
+    }
+    reverse_proxy 127.0.0.1:9980
+}
+
+# ── Utwardzenie wydań Danaco Console (2026-09-07) ────────────────────────────
+# Trzy gospodarze console.* stały bez jednego nagłówka utwardzenia, choć pozostałe
+# na tym samym Caddy mają je od fali D. Argument snippetu to nazwa gospodarza —
+# wchodzi do `connect-src`, bo kanał rdzenia idzie gniazdem WebSocket pod tym
+# samym adresem. Politykę wdraża się dwuetapowo: najpierw Report-Only, po czystym
+# przebiegu nazwa nagłówka zmienia się na egzekwującą.
+(utwardzenie-console) {
+	header {
+		-Server
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		Cross-Origin-Opener-Policy "same-origin"
+		Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' wss://{args[0]}; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; frame-src 'none'; frame-ancestors 'none'; form-action 'none'"
+	}
+}
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Danaco Console — rdzeń platformy (osobny produkt, /srv/danaco/danaco-console/aplikacja).
+# console.* wystawia rdzeń nasłuchujący lokalnie na 17870; pobierz.* serwuje
+# portal wydań (strona otwarta) i pliki instalek (/wydania/* za hasłem).
+# Pliki NIE stoją na danaco-web — leżą tu, na danaco-system.
+# ─────────────────────────────────────────────────────────────────────────────
+console.danaco-group.pl {
+	encode zstd gzip
+
+	# Strona wejsciowa NIE moze byc trzymana przez przegladarke. Nazwy paczek
+	# niosa odcisk tresci, wiec same sie odswiezaja — ale tylko wtedy, gdy
+	# przegladarka pobierze NOWY index.html. Bez tego naglowka trzymala stara
+	# strone wedle wlasnego uznania i wskazywala paczki sprzed wdrozenia:
+	# wdrozenie szlo na serwer, a Operator ogladal wersje poprzednia i nie mial
+	# jak tego rozpoznac.
+	@strona path / /index.html
+	header @strona Cache-Control "no-cache, must-revalidate"
+
+	# Paczki z odciskiem tresci w nazwie sa niezmienne — nowa tresc to nowa nazwa,
+	# wiec trzymanie ich w pamieci przegladarki niczego nie przeterminuje.
+	@paczki path /assets/*
+	header @paczki Cache-Control "public, max-age=31536000, immutable"
+
+	import utwardzenie-console console.danaco-group.pl
+
+	reverse_proxy 127.0.0.1:17870
+}
+
+pobierz.danaco-group.pl {
+	encode zstd gzip
+	root * /srv/danaco/danaco-console/aplikacja/portal
+	@wydania path /wydania/*
+	basic_auth @wydania {
+		wlasciciel $2a$14$kfczxOQ36JSofiRS7uo9Ku7JSeh3A56TsKNj9gixpsRjLxaoWqByK
+	}
+	header @wydania Content-Disposition attachment
+	file_server
+}
+
+# Rdzeń wydania Studio stoi obok rdzenia głównego jako osobna aplikacja: własny
+# katalog, własna baza i własny port. Nazwa druga, bo console.danaco-group.pl
+# niesie rdzeń sprzed tego wydania i ma działać dalej bez zmian.
+console2.danaco-group.pl {
+	encode zstd gzip
+
+	# Strona wejściowa nie może być trzymana przez przeglądarkę — paczki niosą
+	# odcisk treści w nazwie, ale odświeżą się dopiero wraz z nowym index.html.
+	@strona path / /index.html
+	header @strona Cache-Control "no-cache, must-revalidate"
+
+	@paczki path /assets/*
+	header @paczki Cache-Control "public, max-age=31536000, immutable"
+
+	import utwardzenie-console console2.danaco-group.pl
+
+	reverse_proxy 127.0.0.1:17871
+}
+
+# Wydanie podglądu Operatora: rdzeń zbudowany z repozytorium /home/ubuntu/budowa,
+# osobny port, osobna baza i osobny sejf. Stoi obok dwóch poprzednich wydań, żeby
+# tamte działały bez zmian.
+console3.danaco-group.pl {
+	encode zstd gzip
+
+	# Wydanie podglądu stoi w internecie i przyjmuje rejestrację, a instalacja
+	# bez poczty wpuszcza konto założone bez potwierdzenia adresu — bez tej bramy
+	# wystarczyłaby znajomość adresu, żeby wejść na stanowisko Operatora. Brama
+	# stoi przed rdzeniem: żądanie bez poświadczenia nie dochodzi do powitania.
+	# Hasło zmienia się skrótem z `caddy hash-password`.
+	basic_auth {
+		operator $2a$14$sd/Fozw.xTm2cll5HO51OOpj170LLHHgt4MpNTz8pSohkee9TtryS
+	}
+
+	@strona path / /index.html
+	header @strona Cache-Control "no-cache, must-revalidate"
+
+	@paczki path /assets/*
+	header @paczki Cache-Control "public, max-age=31536000, immutable"
+
+	import utwardzenie-console console3.danaco-group.pl
+
+	reverse_proxy 127.0.0.1:17872
+}
+=== VERSIONS
+v22.22.1
+9.2.0
+Python 3.14.4
+go version go1.26.0 linux/amd64
+v2.11.4 h1:XKxkMTgNSizEvKG6QHue6cAsFOteU2qA61w2tKkCWi0=
+bash: line 1: nginx: command not found
+=== USERS
+eadmin:x:994:981:Danaco e-Administrator (Faza D — konto docelowe, NIEAKTYWNE):/home/eadmin:/usr/sbin/nologin
+danaco-core:x:993:980::/opt/danaco/core-mail:/usr/sbin/nologin
+ekancelaria-silnik:x:992:979::/var/lib/ekancelaria-silnik:/bin/bash
+danaco-lex-silnik:x:991:978::/var/lib/danaco-lex-silnik:/bin/bash
+danaco-lex-konta:x:990:977::/var/lib/danaco-lex-konta:/usr/sbin/nologin
+danaco-lex-pdf:x:982:976::/var/lib/danaco-lex-pdf:/usr/sbin/nologin
+danaco-root:x:1001:1001::/danaco-root:/bin/bash
+danaco-user:x:1002:1002::/home/danaco-user:/bin/bash
+=== ENV FILES
+/srv/danaco/danaco-mail/_budowa/audyt-runtime/srodowisko-boot-core.log
+/srv/danaco/danaco-mail/_budowa/audyt-runtime/srodowisko-boot-core.png
+/srv/danaco/danaco-mail/_budowa/audyt-runtime/srodowisko-boot-group.png
+/srv/danaco/danaco-mail/_budowa/audyt-runtime/srodowisko-boot-group.json
+/srv/danaco/danaco-mail/_budowa/audyt-runtime/srodowisko-boot-group.log
+/srv/danaco/danaco-mail/_budowa/audyt-runtime/srodowisko-boot-core.json
+/srv/danaco/danaco-mail/aplikacja/server/.env.example
+/srv/danaco/danaco-mail/aplikacja/server/.env
+/srv/danaco/danaco-mail/aplikacja/server/.env.bak-operatorzy-20260730
+/srv/danaco/danaco-mail/aplikacja/server/.env.bak-z2-migracja-20260730
+/srv/danaco/danaco-mail/aplikacja/server/.env.bak-hotmail-20260730-122654
+/srv/danaco/danaco-mail/aplikacja/server/.env.bak-eadmin-20260730-142836
+/srv/danaco/danaco-hub/aplikacja/.env
+/srv/danaco/danaco-hub/aplikacja/danaco-pilot/srodowisko-eadmin-mail-WDROZONE-2026-07-31.md
+/srv/danaco/danaco-hub/aplikacja/_backups_env_20260716-011651.env
+/srv/danaco/e-kancelaria/silnik/konfiguracja.env
+/srv/danaco/danaco-lex-pl/silnik/konfiguracja.env
+/srv/danaco/danaco-lex-pl/konta/.env
+/srv/danaco/danaco-lex-pl/konta-witryna/konfiguracja.env
+/srv/danaco/baza-lex/asystent/.env
+/srv/danaco/baza-lex/pdf/konfiguracja.env
+/srv/danaco/baza-lex/lexai-pro/bridge/.env
+/srv/danaco/baza-lex/lexai-pro/bridge/.env.przed-katalog-akt-20260915-021110
+/srv/danaco/danaco-mcp/.env
+/srv/danaco/danaco-mcp/serwer/narzedzia/srodowisko
+=== WG
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens3    inet 57.128.253.74/32 metric 100 scope global dynamic ens3\       valid_lft 55670sec preferred_lft 55670sec
+3: wg0    inet 10.66.0.1/24 scope global wg0\       valid_lft forever preferred_lft forever
+4: br-ec09bc30cc87    inet 172.19.0.1/16 brd 172.19.255.255 scope global br-ec09bc30cc87\       valid_lft forever preferred_lft forever
+5: docker0    inet 172.17.0.1/16 brd 172.17.255.255 scope global docker0\       valid_lft forever preferred_lft forever
+6: br-dbe997063bac    inet 172.18.0.1/16 brd 172.18.255.255 scope global br-dbe997063bac\       valid_lft forever preferred_lft forever

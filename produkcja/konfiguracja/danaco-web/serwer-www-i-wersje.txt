@@ -1,0 +1,546 @@
+=== FILE /etc/nginx/sites-enabled/cloud-danaco-core
+# cloud.danaco-core.pl — chmura kancelaryjna Danaco Core (Nextcloud, lokalnie w Dockerze)
+server {
+    listen 80; listen [::]:80;
+    server_name cloud.danaco-core.pl;
+    return 301 https://$host$request_uri;
+}
+server {
+    listen 443 ssl; listen [::]:443 ssl; http2 on;
+    server_name cloud.danaco-core.pl;
+
+    ssl_certificate     /etc/letsencrypt/live/cloud.danaco-core.pl/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/cloud.danaco-core.pl/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    add_header Strict-Transport-Security "max-age=63072000; includeSubDomains" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "no-referrer" always;
+    server_tokens off;
+
+    client_max_body_size 0;
+    client_body_timeout 300s;
+    fastcgi_buffers 64 4K;
+
+    location = /.well-known/carddav { return 301 $scheme://$host/remote.php/dav; }
+    location = /.well-known/caldav  { return 301 $scheme://$host/remote.php/dav; }
+
+    location / {
+        proxy_pass http://127.0.0.1:8201;
+        proxy_http_version 1.1;
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade           $http_upgrade;
+        proxy_set_header Connection        "upgrade";
+        proxy_request_buffering off;
+        proxy_buffering off;
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
+    }
+}
+=== FILE /etc/nginx/sites-enabled/danaco-group
+# danaco-group.pl — witryna Grupy. Statyka na danaco-system, przez tunel.
+server {
+    listen 80; listen [::]:80;
+    server_name danaco-group.pl www.danaco-group.pl danacogroup.com.pl www.danacogroup.com.pl;
+    return 301 https://www.danaco-group.pl$request_uri;
+}
+server {
+    listen 443 ssl; listen [::]:443 ssl; http2 on;
+    server_name danaco-group.pl danacogroup.com.pl www.danacogroup.com.pl;
+    ssl_certificate     /etc/letsencrypt/live/danaco-group.pl/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/danaco-group.pl/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+    return 301 https://www.danaco-group.pl$request_uri;
+}
+server {
+    listen 443 ssl; listen [::]:443 ssl; http2 on;
+    server_name www.danaco-group.pl;
+    ssl_certificate     /etc/letsencrypt/live/danaco-group.pl/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/danaco-group.pl/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    server_tokens off;
+    gzip on;
+    gzip_types text/plain text/css application/json application/javascript text/xml application/xml image/svg+xml;
+
+    location / {
+        proxy_pass http://10.66.0.1:8093;
+        proxy_http_version 1.1;
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 60s;
+    }
+}
+=== FILE /etc/nginx/sites-enabled/danaco-lex
+# danaco-lex.pl — witryna Danaco LEX.
+# Witryna stoi na TYM serwerze (danaco-web) zgodnie z podzialem: danaco-web
+# serwuje to, co otwarte na siec. Silnik wyszukiwarki jest na danaco-system
+# (10.66.0.1:8793), baza prawa na danaco-data — obie osiagalne wylacznie
+# tunelem WireGuard, nigdy z sieci publicznej.
+# Poprzednia odslona (platforma na 10.66.0.2:8770) zostaje nietknieta jako
+# droga odwrotu; kopia tego pliku sprzed zmiany: /root/danaco-lex.vhost.przed-*
+limit_req_zone $binary_remote_addr zone=danaco_lex_szukaj:10m rate=6r/m;
+limit_req_zone $binary_remote_addr zone=danaco_lex_strony:10m rate=30r/s;
+# Prosby o link logowania: kazda wysyla list, wiec adres nie moze ich generowac bez konca.
+limit_req_zone $binary_remote_addr zone=danaco_lex_konto:10m rate=10r/m;
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name danaco-lex.pl www.danaco-lex.pl;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name danaco-lex.pl www.danaco-lex.pl;
+
+    ssl_certificate     /etc/letsencrypt/live/danaco-lex.pl/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/danaco-lex.pl/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=()" always;
+    server_tokens off;
+
+    gzip on;
+    gzip_vary on;
+    gzip_types text/plain text/css application/json application/javascript application/manifest+json text/xml application/xml image/svg+xml;
+    client_max_body_size 4m;
+
+    access_log /var/log/nginx/danaco-lex.access.log;
+    error_log  /var/log/nginx/danaco-lex.error.log;
+
+    # Jedno wyszukanie to bieg modelu i kilka zapytan do bazy liczacej ponad
+    # trzy miliony orzeczen. Limit jest tu po to, zeby jeden klient nie zajal
+    # calej przepustowosci silnika; czas oczekiwania musi zmiescic caly bieg.
+    location /api/szukaj {
+        limit_req zone=danaco_lex_szukaj burst=3 nodelay;
+        proxy_pass http://127.0.0.1:3300;
+        proxy_http_version 1.1;
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 300s;
+        proxy_send_timeout 300s;
+        proxy_buffering off;
+    }
+
+    location /api/konto/ {
+        limit_req zone=danaco_lex_konto burst=5 nodelay;
+        proxy_pass http://127.0.0.1:3300;
+        proxy_http_version 1.1;
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 30s;
+    }
+
+    # Repozytorium instytucji (05.09.2026): sekcja serwowana przez platforme lex-web
+    # na danaco-data (10.66.0.2:8770, ufw: 8770 z 10.66.0.3). Witryna Next (3300) jest
+    # w trakcie prac innej orkiestracji, wiec sekcja nie jest w niej wbudowana;
+    # /static/ to arkusze i skrypty lex-web (witryna nie ma takiej sciezki).
+    location /instytucje {
+        limit_req zone=danaco_lex_strony burst=60 nodelay;
+        proxy_pass http://10.66.0.2:8770;
+        proxy_http_version 1.1;
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 30s;
+    }
+    location /api/instytucje/ {
+        limit_req zone=danaco_lex_strony burst=30 nodelay;
+        proxy_pass http://10.66.0.2:8770;
+        proxy_http_version 1.1;
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_read_timeout 30s;
+    }
+    location /static/ {
+        proxy_pass http://10.66.0.2:8770;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        add_header Cache-Control "public, max-age=86400";
+    }
+    location /_next/static/ {
+        proxy_pass http://127.0.0.1:3300;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+    }
+
+    location / {
+        limit_req zone=danaco_lex_strony burst=60 nodelay;
+        proxy_pass http://127.0.0.1:3300;
+        proxy_http_version 1.1;
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host  $host;
+        proxy_read_timeout 120s;
+    }
+}
+=== FILE /etc/nginx/sites-enabled/domeny-zaparkowane
+# Domeny zachowane, bez witryny — 08.09.2026.
+# Zwracaja 404 zamiast przekierowania na inna witryne. Katalog ACME zostaje
+# otwarty, bo bez niego nie da sie odnowic certyfikatu.
+server {
+    listen 80; listen [::]:80;
+    server_name naharnowicz.com.pl www.naharnowicz.com.pl
+                naharnowicz.online www.naharnowicz.online
+                sip-lex.pl www.sip-lex.pl
+                e-kancelaria.online www.e-kancelaria.online;
+
+    location ^~ /.well-known/acme-challenge/ {
+        root /var/www/acme;
+        default_type "text/plain";
+    }
+    location / {
+        return 404;
+    }
+}
+server {
+    listen 443 ssl; listen [::]:443 ssl; http2 on;
+    server_name naharnowicz.com.pl www.naharnowicz.com.pl
+                naharnowicz.online www.naharnowicz.online
+                sip-lex.pl www.sip-lex.pl
+                e-kancelaria.online www.e-kancelaria.online;
+
+    ssl_certificate     /etc/letsencrypt/live/domeny-zaparkowane/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/domeny-zaparkowane/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    server_tokens off;
+    return 404;
+}
+=== FILE /etc/nginx/sites-enabled/e-kancelaria
+# HTML nie moze byc trzymany przez rok w pamieci podreczej posrednika ani przegladarki
+# (Next wysyla s-maxage=31536000 dla stron prerenderowanych); zasoby /_next/static maja wlasny blok.
+map $upstream_http_content_type $ekan_cc_html {
+    ~^text/html  "public, max-age=0, must-revalidate";
+    default      $upstream_http_cache_control;
+}
+# e-kancelaria.app — Next.js 16 standalone (127.0.0.1:3000) za nginx.
+# Certyfikat: certbot --nginx -d e-kancelaria.app -d www.e-kancelaria.app
+# Wspolne mapy, format dziennika i strefy limitow: /etc/nginx/conf.d/e-kancelaria-wspolne.conf
+
+server {
+    server_name e-kancelaria.app www.e-kancelaria.app;
+
+    access_log /var/log/nginx/e-kancelaria.access.log ekancelaria;
+    error_log  /var/log/nginx/e-kancelaria.error.log;
+
+    # Jedno zrodlo naglowka HSTS — nginx. Aplikacja ma go ukryty nizej,
+    # dzieki czemu naglowek jest rowniez na przekierowaniach.
+    add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+
+    # Adresy z parametrem wdrozenia Vercela nie istnieja na tej infrastrukturze.
+    # Dopoki oddaja 200, Google trzyma je w raporcie indeksowania.
+    if ($args ~ "dpl=dpl_") { return 410; }
+
+    # Ikona iOS. Trasa aplikacji /apple-icon zwracala 502 (generator obrazu).
+    location = /apple-icon {
+        alias /srv/danaco/e-kancelaria/infrastruktura/statyczne/apple-icon.png;
+        default_type image/png;
+        add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+        add_header Cache-Control "public, max-age=2592000";
+        add_header X-Robots-Tag "noindex, nofollow" always;
+    }
+
+    # Ikona SVG idzie z aplikacji, ale blok headers() w next.config.ts jej nie obejmuje.
+    # Wlasny add_header zrywa dziedziczenie z poziomu server, wiec HSTS powtorzony jawnie.
+    location = /icon.svg {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_hide_header Strict-Transport-Security;
+        add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+        add_header X-Robots-Tag "noindex, nofollow" always;
+    }
+
+    # Tla stron — wersja WebP dla przegladarek, ktore ja przyjmuja.
+    location = /hero-bg.jpg {
+        root /srv/danaco/e-kancelaria/infrastruktura/statyczne;
+        try_files /hero-bg$ekancelaria_webp /hero-bg.jpg =404;
+        add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+        add_header Cache-Control "public, max-age=2592000";
+        add_header Vary "Accept";
+    }
+    location = /subpage-bg.jpg {
+        root /srv/danaco/e-kancelaria/infrastruktura/statyczne;
+        try_files /subpage-bg$ekancelaria_webp /subpage-bg.jpg =404;
+        add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+        add_header Cache-Control "public, max-age=2592000";
+        add_header Vary "Accept";
+    }
+
+    # Roboty pytaja o adres domyslny; mapy sa pod indeksem.
+    location = /sitemap.xml {
+        return 301 https://e-kancelaria.app/sitemap-index.xml;
+    }
+
+    # robots.txt szedl z max-age=0 i Googlebot pobieral go po kilka razy dziennie
+    # (37 pobran na 185 zadan w dniach 02-07.09.2026 — okolo 20% budzetu indeksowania).
+    # Doba wystarczy; przy zmianie pliku wystarczy odczekac tyle samo.
+    location = /robots.txt {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_hide_header Cache-Control;
+        proxy_hide_header Strict-Transport-Security;
+        add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+        add_header Cache-Control "public, max-age=86400" always;
+    }
+
+    # Most do silnika Claude Code CLI (danaco-system przez WireGuard).
+    location /silnik/ {
+        limit_req zone=ekancelaria_silnik burst=5 nodelay;
+        proxy_pass http://127.0.0.1:3100;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 980s;
+        proxy_send_timeout 980s;
+        client_max_body_size 2m;
+        add_header X-Robots-Tag "noindex, nofollow" always;
+    }
+
+    # Sciezki uslugowe aplikacji — limit zadan na adres.
+    location /api/ {
+        limit_req zone=ekancelaria_api burst=20 nodelay;
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_hide_header Strict-Transport-Security;
+        proxy_read_timeout 60s;
+        client_max_body_size 10m;
+    }
+
+    # Zasoby budowane — naglowki pamieci podrecznej pochodza z aplikacji.
+    location /_next/static/ {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_hide_header Strict-Transport-Security;
+    }
+
+    location /przepisy {
+        limit_req zone=ekancelaria_lex burst=30 nodelay;
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_hide_header Strict-Transport-Security;
+        proxy_hide_header Cache-Control;
+        add_header Cache-Control $ekan_cc_html always;
+        add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+        proxy_read_timeout 15s;
+    }
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_hide_header Strict-Transport-Security;
+        proxy_hide_header Cache-Control;
+        add_header Cache-Control $ekan_cc_html always;
+        add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+        proxy_read_timeout 60s;
+        client_max_body_size 10m;
+    }
+
+    listen [::]:443 ssl ipv6only=on; # managed by Certbot
+    listen 443 ssl; # managed by Certbot
+    http2 on;
+    ssl_certificate /etc/letsencrypt/live/e-kancelaria.app/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/e-kancelaria.app/privkey.pem; # managed by Certbot
+    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+}
+
+server {
+    if ($host = www.e-kancelaria.app) {
+        return 301 https://e-kancelaria.app$request_uri;
+    } # managed by Certbot
+
+    if ($host = e-kancelaria.app) {
+        return 301 https://e-kancelaria.app$request_uri;
+    } # managed by Certbot
+
+    listen 80;
+    listen [::]:80;
+    server_name e-kancelaria.app www.e-kancelaria.app;
+    return 404; # managed by Certbot
+}
+=== FILE /etc/nginx/nginx.conf
+user www-data;
+worker_processes auto;
+worker_cpu_affinity auto;
+pid /run/nginx.pid;
+error_log /var/log/nginx/error.log;
+include /etc/nginx/modules-enabled/*.conf;
+
+events {
+	worker_connections 768;
+	# multi_accept on;
+}
+
+http {
+
+	##
+	# Basic Settings
+	##
+
+	sendfile on;
+	tcp_nopush on;
+	types_hash_max_size 2048;
+	server_tokens off;
+
+	# server_names_hash_bucket_size 64;
+	# server_name_in_redirect off;
+
+	include /etc/nginx/mime.types;
+	default_type application/octet-stream;
+
+	##
+	# SSL Settings
+	##
+
+	ssl_protocols TLSv1.2 TLSv1.3; # Dropping SSLv3 (POODLE), TLS 1.0, 1.1
+	ssl_prefer_server_ciphers off; # Don't force server cipher order.
+
+	##
+	# Logging Settings
+	##
+
+	access_log /var/log/nginx/access.log;
+
+	##
+	# Gzip Settings
+	##
+
+	gzip on;
+	gzip_vary on;
+	gzip_proxied any;
+	gzip_comp_level 5;
+	gzip_min_length 1024;
+	gzip_types text/plain text/css text/xml application/json application/javascript application/xml application/xml+rss application/rss+xml image/svg+xml text/javascript;
+
+	# gzip_vary on;
+	# gzip_proxied any;
+	# gzip_comp_level 6;
+	# gzip_buffers 16 8k;
+	# gzip_http_version 1.1;
+	# gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript;
+
+	##
+	# Virtual Host Configs
+	##
+
+	include /etc/nginx/conf.d/*.conf;
+	include /etc/nginx/sites-enabled/*;
+}
+
+
+#mail {
+#	# See sample authentication script at:
+#	# http://wiki.nginx.org/ImapAuthenticateWithApachePhpScript
+#
+#	# auth_http localhost/auth.php;
+#	# pop3_capabilities "TOP" "USER";
+#	# imap_capabilities "IMAP4rev1" "UIDPLUS";
+#
+#	server {
+#		listen     localhost:110;
+#		protocol   pop3;
+#		proxy      on;
+#	}
+#
+#	server {
+#		listen     localhost:143;
+#		protocol   imap;
+#		proxy      on;
+#	}
+#}
+=== FILE /etc/nginx/conf.d/e-kancelaria-wspolne.conf
+# Wspolne definicje dla vhosta e-kancelaria.app. Danaco Core CRS.
+
+# Wybor wersji obrazu tla po naglowku Accept.
+map $http_accept $ekancelaria_webp {
+    default        "";
+    "~*image/webp" ".webp";
+}
+
+# Format dziennika z czasem odpowiedzi zaplecza.
+log_format ekancelaria "$remote_addr - $remote_user [$time_local] "
+                       "\"$request\" $status $body_bytes_sent "
+                       "\"$http_referer\" \"$http_user_agent\" "
+                       "rt=$request_time urt=\"$upstream_response_time\"";
+
+# Limity zadan dla sciezek uslugowych witryny.
+limit_req_zone $binary_remote_addr zone=ekancelaria_api:10m rate=10r/s;
+limit_req_zone $binary_remote_addr zone=ekancelaria_silnik:1m rate=1r/s;
+limit_req_status 429;
+limit_req_zone $binary_remote_addr zone=ekancelaria_lex:10m rate=5r/s;
+=== VERSIONS
+v24.18.0
+11.16.0
+Python 3.14.4
+bash: line 1: go: command not found
+bash: line 1: caddy: command not found
+nginx version: nginx/1.28.3 (Ubuntu)
+=== USERS
+ekancelaria:x:104:109::/srv/e-kancelaria:/usr/sbin/nologin
+danaco-lex:x:997:986::/home/danaco-lex:/usr/sbin/nologin
+danaco-root:x:1001:1001::/danaco-root:/bin/bash
+danaco-user:x:1002:1002::/home/danaco-user:/bin/bash
+=== ENV FILES
+/srv/danaco/e-kancelaria/aplikacja/.env.example
+/srv/danaco/e-kancelaria/aplikacja/.env.production
+/srv/danaco/e-kancelaria/infrastruktura/most-przepisy/konfiguracja.przyklad.env
+/srv/danaco/e-kancelaria/infrastruktura/most/konfiguracja.przyklad.env
+/srv/danaco/e-kancelaria/infrastruktura/silnik/konfiguracja.przyklad.env
+/srv/danaco/danaco-lex-pl/serwis/.env.production
+=== WG
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens3    inet 137.74.41.149/32 metric 100 scope global dynamic ens3\       valid_lft 53166sec preferred_lft 53166sec
+3: wg0    inet 10.66.0.3/24 scope global wg0\       valid_lft forever preferred_lft forever
+4: br-dbac196874d7    inet 172.18.0.1/16 brd 172.18.255.255 scope global br-dbac196874d7\       valid_lft forever preferred_lft forever
+5: docker0    inet 172.17.0.1/16 brd 172.17.255.255 scope global docker0\       valid_lft forever preferred_lft forever

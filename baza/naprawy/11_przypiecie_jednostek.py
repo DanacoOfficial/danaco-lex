@@ -999,7 +999,7 @@ def zapytaj_usluge(tekst: str) -> dict:
 
 
 def liczby_kontrolne(kur) -> dict:
-    """Te liczby walidator (kontrola/walidacja_budowy.py) wiąże — nie mogą się rozjechać."""
+    """Te liczby walidator (baza/walidacja/walidacja_budowy.py) wiąże — nie mogą się rozjechać."""
     zap = {
         "powolan": "SELECT count(*) FROM orzecznictwo.powolanie",
         "orzeczen_bez_przepisu_glownego": "SELECT count(*) FROM orzecznictwo.orzeczenie WHERE przepis_glowny_id IS NULL",

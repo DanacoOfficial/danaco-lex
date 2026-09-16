@@ -1,0 +1,18 @@
+[Unit]
+Description=Danaco LEX — usługa zapytań (tor dosłowny, pełnotekstowy i wektorowy, 127.0.0.1:8713) · Danaco Core CRS
+After=network.target danaco-postgresql-18.service
+Wants=danaco-postgresql-18.service
+
+[Service]
+Type=simple
+User=danaco-root
+Group=danaco-user
+WorkingDirectory=/danaco/projekty/danaco-lex
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/danaco/programy/srodowiska/wiedza/bin/python -m uslugi.zapytania.usluga --adres 127.0.0.1 --port 8713
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

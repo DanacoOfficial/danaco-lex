@@ -1,0 +1,17 @@
+[Unit]
+Description=Danaco LEX — usługa zapytań (rozdz. 13–14 planu; 127.0.0.1:8713) · Danaco Core CRS
+# NIEWŁĄCZONA celowo: w czasie budowy usługę prowadzi sesja budowy (nohup). Włączyć po zakończeniu budowy:
+#   systemctl enable --now danaco-lex-usluga-zapytan
+After=network.target danaco-postgresql-18.service
+Wants=danaco-postgresql-18.service
+
+[Service]
+Type=simple
+User=danaco-root
+WorkingDirectory=/danaco/projekty/danaco-lex
+ExecStart=/danaco/programy/srodowiska/wiedza/bin/python -m uslugi.zapytania.usluga
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

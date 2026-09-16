@@ -1,0 +1,22 @@
+[Unit]
+Description=danaco-lex.pl — silnik wyszukiwarki (Claude Code CLI + most MCP 8014) (127.0.0.1:8793) · Danaco Core CRS
+After=network.target
+
+[Service]
+Type=simple
+User=danaco-lex-silnik
+Group=danaco-user
+WorkingDirectory=/danaco/projekty/danaco-lex-pl/danaco-system/silnik
+EnvironmentFile=/etc/danaco/lex-silnik.env
+ExecStart=/usr/bin/python3 -u /danaco/projekty/danaco-lex-pl/danaco-system/silnik/serwer.py
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/danaco-lex-silnik
+ReadOnlyPaths=/danaco/projekty/danaco-lex-pl
+
+[Install]
+WantedBy=multi-user.target

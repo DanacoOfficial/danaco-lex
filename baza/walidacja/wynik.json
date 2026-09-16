@@ -1,6 +1,6 @@
 {
  "etap": "walidacja-budowy",
- "skrypt": "kontrola/walidacja_budowy.py",
+ "skrypt": "baza/walidacja/walidacja_budowy.py",
  "start": "2026-09-15T14:02:45.066641+00:00",
  "dsn": "host=127.0.0.1 dbname=lex user=lex_budowa",
  "rozdzial_planu": 15,

@@ -1,0 +1,22 @@
+[Unit]
+Description=danaco-lex.pl — usługa kont witryny: sesje, okres bezpłatny, kredyty (127.0.0.1:8794) · Danaco Core CRS
+After=network.target
+
+[Service]
+Type=simple
+User=danaco-lex-konta
+Group=danaco-user
+WorkingDirectory=/danaco/projekty/danaco-lex-pl/danaco-system/konta-witryna
+EnvironmentFile=/etc/danaco/lex-konta-witryna.env
+ExecStart=/usr/bin/python3 -u /danaco/projekty/danaco-lex-pl/danaco-system/konta-witryna/serwer.py
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/danaco-lex-konta
+ReadOnlyPaths=/danaco/projekty/danaco-lex-pl
+
+[Install]
+WantedBy=multi-user.target

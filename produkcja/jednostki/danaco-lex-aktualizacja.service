@@ -1,0 +1,21 @@
+# JEDNOSTKA PRZYGOTOWANA, LECZ NIEZAINSTALOWANA — nie ma jej w /etc/systemd/system.
+[Unit]
+Description=Danaco LEX — obieg aktualizacji bazy: pobranie, przygotowanie, test, migawka, synchronizacja, powiadomienie · Danaco Core CRS
+After=danaco-postgresql-18.service
+Wants=danaco-postgresql-18.service
+
+[Service]
+Type=oneshot
+User=danaco-root
+Group=danaco-user
+WorkingDirectory=/danaco/projekty/danaco-lex
+# Konfiguracja SMTP powiadomienia i ewentualnego odbiorcy.
+EnvironmentFile=-/etc/danaco/lex-aktualizacja.env
+# Okno biegu: nie dłużej niż do 6:00 (6 godzin od północy plus zapas).
+TimeoutStartSec=7h
+ExecStart=/danaco/programy/srodowiska/lex/bin/python3 produkcja/silniki/obieg.py
+Nice=10
+IOSchedulingClass=idle
+
+[Install]
+WantedBy=multi-user.target

@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS orzecznictwo.powolanie (
 );
 COMMENT ON TABLE orzecznictwo.powolanie IS
   'Powołanie przepisu w orzeczeniu. Jednostka wiązana kluczem naturalnym '
-  '(akt.eli, jednostka.numer_kanon) przez indeks bazy/robocze/jednostka_klucz.tsv; '
+  '(akt.eli, jednostka.numer_kanon) przez indeks baza/dane-posrednie/jednostka_klucz.tsv; '
   'orzeczenie — numerem DanacoLex z mapy stare id → danaco_id.';
 
 CREATE INDEX IF NOT EXISTS powolanie_jednostka_idx ON orzecznictwo.powolanie (jednostka_id);

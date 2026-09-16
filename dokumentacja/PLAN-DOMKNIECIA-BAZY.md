@@ -523,7 +523,7 @@ gdy spełnione są łącznie cztery warunki:
 3. wskaźnik trafień nie spada w żadnym zestawie o więcej niż punkt procentowy
    wobec pomiaru z 15.09 (`kontrola/wskaznik_trafien.py`),
 4. walidacja budowy nie zgłasza nowego werdyktu czerwonego
-   (`kontrola/walidacja_budowy.py`).
+   (`baza/walidacja/walidacja_budowy.py`).
 
 Warunek trzeci jest bramką odwrotu: etap, który domyka lukę i psuje wyszukiwanie,
 jest cofany, a nie tłumaczony.

@@ -253,7 +253,7 @@ def wczytaj(pol, partia):
         ON CONFLICT (akt_id,numer_kanon) DO NOTHING
         RETURNING id,nr,akt_id,numer_kanon
       ), adresy AS (
-        -- adres kanoniczny jak w kontrola/walidacja_budowy.py: /akty/<eli>/<segment>
+        -- adres kanoniczny jak w baza/walidacja/walidacja_budowy.py: /akty/<eli>/<segment>
         SELECT n.id,n.nr,w.eli,w.od,w.do_,w.tekst,w.zrodlo,
                '/akty/'||w.eli||'/'||wspolne.adres_segment('pkt',n.numer_kanon) AS podstawa
           FROM nowe n JOIN wsad w ON w.akt_id=n.akt_id AND w.numer_kanon=n.numer_kanon

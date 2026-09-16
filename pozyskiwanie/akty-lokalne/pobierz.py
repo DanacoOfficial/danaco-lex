@@ -17,6 +17,8 @@ DOMENY = {
     "warminsko-mazurskie": "edzienniki.olsztyn.uw.gov.pl", "wielkopolskie": "edziennik.poznan.uw.gov.pl",
     "zachodniopomorskie": "e-dziennik.szczecin.uw.gov.pl",
 }
+ODSTEPY_WYDAWCY = (5, 15, 45)
+ROCZNIKI = None
 STOP = threading.Event()
 LOCK = threading.Lock()
 CTX = ssl.create_default_context(); CTX.check_hostname = False; CTX.verify_mode = ssl.CERT_NONE
@@ -51,17 +53,31 @@ def wolne_ok():
         STOP.set()
     return not STOP.is_set()
 
+def wydawcy(woj, base):
+    """Wykaz wydawcow z ponowieniem — pojedynczy timeout nie moze wyciac calego wojewodztwa."""
+    for odstep in ODSTEPY_WYDAWCY + (None,):
+        try:
+            return norm(json.loads(get(base + "api/eli/acts", proby=1)[0]))
+        except Exception as e:
+            if odstep is None: raise
+            log(woj, "wykaz wydawcow nieudany", type(e).__name__, str(e)[:120], "- ponowienie za", odstep, "s")
+            time.sleep(odstep)
+
 def wojewodztwo(woj, dom):
     base = f"https://{dom}/"
     try:
-        wyd = norm(json.loads(get(base + "api/eli/acts")[0]))
+        wyd = wydawcy(woj, base)
     except Exception as e:
         log(woj, "BLAD wykazu wydawcow", type(e).__name__, str(e)[:150]); return
     os.makedirs(f"{CEL}/{woj}", exist_ok=True)
     zapisz(f"{CEL}/{woj}/_wydawcy.json", json.dumps(wyd, ensure_ascii=False, indent=1).encode())
     code, lata = wyd[0]["code"], sorted(wyd[0]["years"], reverse=True)
     log(woj, code, "aktow wg serwisu:", wyd[0].get("deedsCount"), "lata:", lata[-1], "-", lata[0])
-    with ThreadPoolExecutor(2) as ex:
+    biezacy = lata[0]
+    if ROCZNIKI:
+        lata = [r for r in lata if r in ROCZNIKI]
+        log(woj, "roczniki do pobrania:", ", ".join(str(r) for r in lata) or "brak")
+    with ThreadPoolExecutor(4) as ex:
         for rok in lata:
             if STOP.is_set(): return
             kat = f"{CEL}/{woj}/{rok}"; os.makedirs(kat, exist_ok=True)
@@ -74,7 +90,7 @@ def wojewodztwo(woj, dom):
                     items = d["items"]
                     if d.get("totalCount") and d["totalCount"] > len(items):
                         log(woj, rok, "UWAGA niepelny wykaz", len(items), "/", d["totalCount"])
-                    if rok != lata[0]: zapisz(wykaz, json.dumps(d, ensure_ascii=False).encode())
+                    if rok != biezacy: zapisz(wykaz, json.dumps(d, ensure_ascii=False).encode())
                     else: zapisz(f"{kat}/_wykaz-{time.strftime('%Y%m%d')}.json", json.dumps(d, ensure_ascii=False).encode())
             except Exception as e:
                 log(woj, rok, "BLAD wykazu", type(e).__name__, str(e)[:150]); continue
@@ -96,8 +112,21 @@ def wojewodztwo(woj, dom):
             log(woj, rok, "rocznik zakonczony")
     log(woj, "KONIEC")
 
+def argumenty(argv):
+    """--wojewodztwa a,b i --roczniki 2024,2025 zawezaja zakres; bez nich caly zbior."""
+    wybrane, lata, biez = [], None, None
+    for a in argv:
+        if a in ("--wojewodztwa", "--roczniki"): biez = a; continue
+        if biez == "--roczniki": lata = [int(r) for r in a.replace(",", " ").split()]
+        elif biez == "--wojewodztwa": wybrane += a.replace(",", " ").split()
+        else: wybrane.append(a)
+        biez = None
+    nieznane = [w for w in wybrane if w not in DOMENY]
+    if nieznane: sys.exit("nieznane wojewodztwa: " + ", ".join(nieznane))
+    return wybrane or list(DOMENY), lata
+
 if __name__ == "__main__":
-    wybrane = sys.argv[1:] or list(DOMENY)
+    wybrane, ROCZNIKI = argumenty(sys.argv[1:])
     os.makedirs(CEL, exist_ok=True)
     wolne_ok()
     ts = [threading.Thread(target=wojewodztwo, args=(w, DOMENY[w])) for w in wybrane]

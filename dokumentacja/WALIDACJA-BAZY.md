@@ -17,7 +17,7 @@ mark: dokument wynikowy — liczby zmierzone, nie przepisane
 | **Producent** | Danaco Holding Group Sp. z o.o. |
 | **Status** | wszystkie kontrole zielone — można publikować |
 | **Data** | 2026-09-15 14:03 |
-| **Wytworzył** | `kontrola/walidacja_budowy.py` |
+| **Wytworzył** | `baza/walidacja/walidacja_budowy.py` |
 
 > **Ładowanie bazy trwa równolegle.** Kontrola, której nie dało się zmierzyć (brak tablicy, zamek, przekroczony czas), ma werdykt *w toku* — nie *czerwony*. Walidator niczego nie poprawia.
 
@@ -144,5 +144,5 @@ Pełne liczby maszynowo: `baza/walidacja/wynik.json` i `bazy/WALIDACJA-20260915.
 
 ```bash
 P=/danaco/programy/srodowiska/lex/bin/python3
-$P kontrola/walidacja_budowy.py
+$P baza/walidacja/walidacja_budowy.py
 ```
