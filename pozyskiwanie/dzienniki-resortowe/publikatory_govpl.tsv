@@ -1,0 +1,13 @@
+# Publikatory resortowe prowadzone na portalu gov.pl, nie na Legislatorze.
+# Wykaz aktów jest tam „rejestrem": strona nosi identyfikator `registerVue-<pageId>`,
+# a rekordy oddaje `https://www.gov.pl/api/data/registers/search?pageId=<pageId>`.
+# Treść aktu leży w załączniku PDF podpiętym pod stronę rekordu (`pageUrl`).
+# grupa	skrot	katalog	pageId	adres_rejestru	nazwa
+min	ms	ministra-sprawiedliwosci	20259291	https://www.gov.pl/web/sprawiedliwosc/du-ms	Dziennik Urzędowy Ministra Sprawiedliwości
+min	mi	ministra-infrastruktury	20467562	https://www.gov.pl/web/infrastruktura/du-mi	Dziennik Urzędowy Ministra Infrastruktury
+min	mf	ministra-finansow	20389907	https://www.gov.pl/web/finanse/du-mffipr	Dziennik Urzędowy Ministra Finansów
+min	mc	ministra-cyfryzacji	20423896	https://www.gov.pl/web/cyfryzacja/du-mc	Dziennik Urzędowy Ministra Cyfryzacji
+min	msz	ministra-spraw-zagranicznych	20343435	https://www.gov.pl/web/dyplomacja/du-msz	Dziennik Urzędowy Ministra Spraw Zagranicznych
+min	map	ministra-aktywow-panstwowych	20457209	https://dziennikurzedowy.map.gov.pl/dzienniki	Dziennik Urzędowy Ministra Aktywów Państwowych
+min	mprzem	ministra-przemyslu	20969183	https://www.gov.pl/web/przemysl/du-mp	Dziennik Urzędowy Ministra Przemysłu
+centr	gitd	glownego-inspektoratu-transportu-drogowego	20379623	https://www.gov.pl/web/gitd/du-gitd	Dziennik Urzędowy Głównego Inspektoratu Transportu Drogowego
