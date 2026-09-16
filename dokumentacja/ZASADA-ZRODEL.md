@@ -198,3 +198,41 @@ tak samo niepełne. Znalazła je dopiero kontrola składu progiem objętości.
 Stąd: **kompletność mierzy się progiem objętości i porównaniem ze źródłem u
 wydawcy, a zgodność — porównaniem stron.** To dwa różne pomiary i żaden nie
 zastępuje drugiego.
+
+## Miara mierzy to, co mierzy — i nic ponadto
+
+Reguła cięcia ma dwa niezależne wymiary: **gdzie przebiega granica** i **czy tekst
+po jednej jej stronie jest czytelny**. Miara zbudowana na jednym nie mówi nic
+o drugim.
+
+16.09.2026 reguła przyjmująca jednostki z niezależnego rozbioru miała precyzję
+**0,9920** mierzoną zgodnością zbiorów numerów z prawdą od wydawcy. Przegląd
+wyniku pokazał, że w **36 %** przyjętych aktów treść jednostki jest zlepiona
+z dwóch łamów: *„Nadzwyczajną daninę maiątkową obli-    4) O wysok"*. Numeracja
+poprawna, zbiór potwierdzony, a do bazy weszłaby sieczka.
+
+**Zgodność zbiorów numerów mierzy podział, nie treść.** Reguła cięcia potrzebuje
+bramki na jedno i na drugie — tam doszła trzecia bramka licząca gęstość śladu
+przeplecionych łamów w treści, i zdjęła 182 akty z 374.
+
+Ta sama pułapka w innym miejscu: reguła cięcia tytułem z metryki miała po dacie
+podjęcia precyzję 0,9947, bo **data nie rozróżnia pozycji z jednej strony**.
+Zmierzona regułą już dowiedzioną — 0,8133.
+
+Przed przyjęciem miary trzeba więc powiedzieć wprost, **czego ona nie mierzy**.
+Jeżeli odpowiedź brzmi „treści", potrzebna jest druga.
+
+## Kiedy miary się kończą
+
+Obszar wolno zamknąć, gdy nie ma już czym mierzyć — ale trzeba to powiedzieć
+wprost, a nie przyjąć reguły na ostatniej dostępnej mierze.
+
+Przy rozcinaniu stron prawa miejscowego wydobycie po współrzędnych słów dało zysk
+**24 %** — daleko powyżej progu odrzucenia. Miara niezależna od bramki (czy tekst
+sąsiada zniknął z części) dała jednak **0,9182**: co dziewiąta część nadal niosła
+cudzą pozycję. Pozostałe miary były wyczerpane: data podjęcia nie rozróżnia pozycji
+z jednej strony, przedmiot własny zużywa bramka, a przedmiot sąsiada dałby
+czystość 1,0 **z konstrukcji** — czyli mierzyłby własną bramkę, nie regułę.
+
+Reguła nie weszła. **Brak miary jest powodem odrzucenia, nie powodem przyjęcia
+na wiarę.**
