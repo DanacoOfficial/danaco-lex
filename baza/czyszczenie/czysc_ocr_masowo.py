@@ -28,12 +28,23 @@ def main():
     with psycopg.connect("dbname=lex") as pol, \
          open(cofn, "a", encoding="utf-8") as cof, \
          open(PRZEGLAD, "a", encoding="utf-8") as prz:
-        czytaj = pol.cursor(name="ocr_teksty")
-        czytaj.itersize = PACZKA
-        czytaj.execute("select akt_id, tekst, zrodlo_plik from akty.akt_tekst "
-                       "where sposob_wydobycia like 'ocr%%'")
+        # Wykaz identyfikatorow pobierany z gory: kursor serwerowy nie przezylby
+        # zatwierdzania paczek w trakcie petli.
+        with pol.cursor() as spis:
+            spis.execute("select akt_id from akty.akt_tekst "
+                         "where sposob_wydobycia like 'ocr%%' order by akt_id")
+            identyfikatory = [w[0] for w in spis.fetchall()]
         zapis = pol.cursor()
-        for akt_id, tekst, plik in czytaj:
+
+        def porcje():
+            for i in range(0, len(identyfikatory), PACZKA):
+                with pol.cursor() as k:
+                    k.execute("select akt_id, tekst, zrodlo_plik from akty.akt_tekst "
+                              "where akt_id = any(%s) order by akt_id",
+                              (identyfikatory[i:i + PACZKA],))
+                    yield from k.fetchall()
+
+        for akt_id, tekst, plik in porcje():
             licz["obejrzano"] += 1
             po, _ = czysc(tekst)
             ok, utrata = ocen(tekst, po)

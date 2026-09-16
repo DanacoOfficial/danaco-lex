@@ -9,7 +9,14 @@ PROG=${DANACO_PROG_BRAKU:-20}
 
 while true; do
   python3 "$KORZEN/pozyskiwanie/akty-lokalne/przelicz_braki.py" >> "$DZIENNIK" 2>&1
-  BRAK=$(awk -F'\t' 'NR>1 {s+=$5} END {print s+0}' "$KORZEN/dzienniki/prawo-miejscowe-braki-swieze.tsv")
+  WYKAZ_SW=$KORZEN/dzienniki/prawo-miejscowe-braki-swieze.tsv
+  if [ ! -s "$WYKAZ_SW" ]; then
+    # Pusty albo nieodczytany wykaz to blad przeliczenia, nie komplet.
+    echo "$(date '+%F %T') BLAD: brak wykazu swiezego, ponawiam za 60 s" >> "$DZIENNIK"
+    sleep 60
+    continue
+  fi
+  BRAK=$(awk -F'\t' 'NR>1 {s+=$5} END {print s+0}' "$WYKAZ_SW")
   BIEGI=$(pgrep -cf pobierz_tekst_vps.py || true)
   echo "$(date '+%F %T') brakuje=$BRAK biegow=$BIEGI" >> "$DZIENNIK"
   if [ "$BRAK" -le 0 ]; then
