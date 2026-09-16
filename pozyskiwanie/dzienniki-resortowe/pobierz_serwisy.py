@@ -65,10 +65,10 @@ NAGLOWKI = {
     "Accept-Language": "pl-PL,pl;q=0.9",
     "Accept-Encoding": "gzip, deflate",
 }
-PROBY = 3
+PROBY = 5
 LIMIT_CZASU = 90
 LIMIT_CZASU_PDF = 180
-WATKI = 8
+WATKI = [8]
 
 
 def siec(adres: str, limit_czasu: int = LIMIT_CZASU) -> bytes:
@@ -88,7 +88,10 @@ def siec(adres: str, limit_czasu: int = LIMIT_CZASU) -> bytes:
             return dane
         except (urllib.error.URLError, OSError, zlib.error) as blad:
             ostatni = blad
-            time.sleep(2 * (proba + 1))
+            # Odmowa 403 i 429 to przytkanie serwisu nadmiarem żądań — wtedy
+            # czekamy dłużej, zamiast dobijać się co dwie sekundy.
+            kod = getattr(blad, "code", None)
+            time.sleep(15 * (proba + 1) if kod in (403, 429) else 2 * (proba + 1))
     raise RuntimeError(f"nieudane pobranie {adres}: {ostatni}")
 
 
@@ -247,19 +250,22 @@ def wykaz_mos(adres: str) -> list[dict]:
             return None
         rok = int(rocznik.group(1)) if rocznik else int(data.group(1)[:4])
         tytul = re.search(r"\(Poz\.\s*\d+\)\s*(.+?)(?:\s*Data publikacji|\s*$)", naglowek)
+        nazwa = tytul.group(1).strip()[:600] if tytul else ""
         return {
             "rok": rok,
             "poz": int(oznaczenie.group(1)),
-            "typ": adres_aktu.rsplit("/", 3)[-3].capitalize(),
+            # Katalog wydawcy nie rozróżnia rodzajów aktu (obwieszczenia leżą pod
+            # „zarzadzenie"), więc rodzaj bierzemy z pierwszego słowa tytułu.
+            "typ": nazwa.split(" ", 1)[0],
             "status": "",
             "adres_publikacyjny": "",
             "ogloszenie": data.group(1) if data else "",
-            "tytul": tytul.group(1).strip()[:600] if tytul else "",
+            "tytul": nazwa,
             "pdf": urllib.parse.urljoin(adres_aktu, html.unescape(plik.group(1))),
         }
 
     zebrane: dict[tuple[int, int], dict] = {}
-    with ThreadPoolExecutor(max_workers=WATKI) as pula:
+    with ThreadPoolExecutor(max_workers=WATKI[0]) as pula:
         for zlecenie in as_completed([pula.submit(jedna, p) for p in strony_aktow]):
             try:
                 wpis = zlecenie.result()
@@ -384,8 +390,9 @@ def main() -> int:
     parser.add_argument(
         "--tylko-wykazy", action="store_true", help="samo rozpoznanie liczby pozycji"
     )
-    parser.add_argument("--watki", type=int, default=WATKI)
+    parser.add_argument("--watki", type=int, default=WATKI[0])
     args = parser.parse_args()
+    WATKI[0] = args.watki
     wybrane = {s.strip().lower() for s in args.publikatory.split(",")} if args.publikatory else None
     bieg(wybrane, args.tylko_wykazy, args.watki)
     return 0

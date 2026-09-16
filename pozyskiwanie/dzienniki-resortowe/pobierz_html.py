@@ -410,7 +410,12 @@ def typ_aktu(tytul: str) -> str:
 # ---------------------------------------------------------------- bieg
 
 
-def bieg(wybrane: set[str] | None, tylko_rozpoznanie: bool, watki: int = WATKI) -> None:
+def bieg(
+    wybrane: set[str] | None,
+    tylko_rozpoznanie: bool,
+    watki: int = WATKI,
+    lata: tuple[int, int] = (0, 9999),
+) -> None:
     DZIENNIK.parent.mkdir(parents=True, exist_ok=True)
     dziennik = DZIENNIK.open("a", encoding="utf-8")
 
@@ -434,6 +439,8 @@ def bieg(wybrane: set[str] | None, tylko_rozpoznanie: bool, watki: int = WATKI) 
         zapisz(f"{skrot} roczniki: {sorted(r for r in roczniki if r)}")
 
         for rok in sorted(roczniki):
+            if rok and not lata[0] <= rok <= lata[1]:
+                continue
             try:
                 pozycje = czytaj_pozycje(roczniki[rok])
             except Exception as blad:
@@ -475,9 +482,11 @@ def main() -> int:
     parser.add_argument(
         "--watki", type=int, default=WATKI, help="jednoczesne pobrania; część serwisów dławi ruch"
     )
+    parser.add_argument("--od-roku", type=int, default=0)
+    parser.add_argument("--do-roku", type=int, default=9999)
     args = parser.parse_args()
     wybrane = {s.strip().lower() for s in args.publikatory.split(",")} if args.publikatory else None
-    bieg(wybrane, args.rozpoznanie, args.watki)
+    bieg(wybrane, args.rozpoznanie, args.watki, (args.od_roku, args.do_roku))
     return 0
 
 
