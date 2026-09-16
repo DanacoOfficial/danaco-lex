@@ -22,9 +22,10 @@ from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from pobierz import PROG_ZNAKOW, pobierz, sciezka_aktu  # noqa: E402
+from pobierz import PROG_ZNAKOW, sciezka_aktu  # noqa: E402
 from pobierz_html import (  # noqa: E402
     adres_z_tekstu,
+    pobierz_zasob,
     pozycje_wordpress_z_tresci,
     strona,
     tekst_z_pdf,
@@ -41,6 +42,7 @@ GALAZ, SKROT = "DzUrzMin", "mrpit"
 KATALOG = "ministra-rozwoju-pracy-i-technologii"
 WATKI = 2
 PROBY_ARCHIWUM = 6
+PRZERWA = 2.0
 
 
 def wiersze_cdx(wzorzec: str) -> list[tuple[str, str]]:
@@ -48,7 +50,7 @@ def wiersze_cdx(wzorzec: str) -> list[tuple[str, str]]:
     wykazu — ponawiamy, dopóki nie przyjdą wiersze CDX."""
     for proba in range(PROBY_ARCHIWUM):
         try:
-            tresc = pobierz(CDX.format(quote(wzorzec, safe=""))).decode("utf-8", errors="replace")
+            tresc = pobierz_zasob(CDX.format(quote(wzorzec, safe=""))).decode("utf-8", errors="replace")
         except RuntimeError:  # 503 znaczy tu przerwę w pracy archiwum, nie brak zasobu
             tresc = "<html>"
         if "<html" not in tresc.lower():
@@ -75,7 +77,8 @@ def na_archiwum(adres: str, stempel: str) -> str:
 
 
 def jeden_akt(adres_pliku: str, tytul: str, ogloszenie: str) -> tuple[str, dict]:
-    tekst = tekst_z_pdf(pobierz(adres_pliku))
+    time.sleep(PRZERWA)  # archiwum dławi ruch — wolniej znaczy tu szybciej
+    tekst = tekst_z_pdf(pobierz_zasob(adres_pliku))
     if len(tekst) < PROG_ZNAKOW:
         return "pusty", {}
     rok, poz = adres_z_tekstu(tekst)
