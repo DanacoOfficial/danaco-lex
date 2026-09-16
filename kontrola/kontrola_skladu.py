@@ -25,7 +25,9 @@ WZORY = {
     "DzUrzWoj": re.compile(r"^DzUrzWoj-[a-z-]+_\d{4}_\d+(-\d+)?\.txt$"),
     # Prawo UE: nazwa to sygnatura CELEX wydawcy. Ukośnik, którego nie przyjmuje
     # system plików (11957E/TXT), zapisujemy podkreśleniem: 11957E_TXT.txt.
-    "DzUrzUE": re.compile(r"^[0-9][0-9]{4}[A-Z][A-Z0-9_()-]*\.txt$"),
+    # Sygnatura CELEX: sektory 1-9 zaczynaja sie cyfra (32020R0852), sektory 4 i E
+    # — konwencje miedzy panstwami czlonkowskimi oraz akty EOG — litera (E2020G0917(03)).
+    "DzUrzUE": re.compile(r"^[0-9A-Z][0-9]{4}[A-Z][A-Z0-9_()-]*\.txt$"),
     # Dzienniki resortowe: katalog publikatora jak w DzUrzWoj, w nazwie pliku
     # skrót urzędowy publikatora (DzUrzMin-mz_2024_00001.txt).
     "DzUrzMin": re.compile(r"^DzUrzMin-[a-z0-9-]+_\d{4}_\d+\.txt$"),
@@ -37,7 +39,8 @@ WZORY = {
     # nr 44 Krajowego Zjazdu Adwokatury z 2025 r.
     "SamorzadZaw": re.compile(r"^SamorzadZaw-[a-z0-9-]+_\d{4}_\d+[a-z]?\.txt$"),
 }
-TOWARZYSZACE = {"CZYTAJ-TO.md", "POCHODZENIE.tsv", "KWARANTANNA.tsv", "CZYSZCZENIE.tsv"}
+TOWARZYSZACE = {"CZYTAJ-TO.md", "POCHODZENIE.tsv", "POCHODZENIE-v2.tsv",
+                "KWARANTANNA.tsv", "CZYSZCZENIE.tsv"}
 
 
 def main() -> int:
