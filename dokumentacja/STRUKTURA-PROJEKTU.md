@@ -28,12 +28,24 @@ Stan: 16.09.2026. Dokument opisowy — przy zmianie układu katalogów popraw go
 | `dzienniki/` | Dzienniki biegów i metryki uruchomień. 295 MB | wszystko, co biegnie | nie (poza `.gitkeep`) | artefakt uruchomieniowy |
 | `.narzedzia/` | Lokalne środowiska i binaria pomocnicze (mamba, OCR) | instalacja | nie | odtwarzalny |
 
-## Nowy skład źródłowy: `zrodla/00-tekst-jednolity/`
+## Skład źródłowy: `zrodla/00-tekst-jednolity/`
 
-Powstaje docelowy skład materiału źródłowego: **jednolite pliki tekstowe aktów,
-jeden akt = jeden plik**, ułożone po dziennikach publikacyjnych (`DU`, `DUW`, `MP`).
-Obok leżą `POCHODZENIE.tsv` — skąd wzięto każdy plik — i `KWARANTANNA-DUW.tsv`,
-wykaz pozycji odłożonych do rozstrzygnięcia.
+Majątek źródłowy projektu: **treść aktów w plikach tekstowych, jeden akt w jednym
+wydaniu = jeden plik w jednym miejscu**, ułożona po publikatorach:
+
+| Gałąź | Publikator | Nazwa pliku |
+|---|---|---|
+| `DzU/` | Dziennik Ustaw | `DzU_1997_553.txt` |
+| `MP/` | Monitor Polski | `MP_2020_586.txt` |
+| `DzUrzWoj/` | dzienniki urzędowe województw | `DzUrzWoj-zachodniopomorskie_2025_01853.txt` |
+| `DzUrzUE/` | Dziennik Urzędowy UE | identyfikator CELEX |
+| `DzUrzMin/` | dzienniki urzędowe ministrów | skrót publikatora |
+| `DzUrzCentr/` | dzienniki urzędów centralnych | skrót publikatora |
+
+Nazwa pliku to oznaczenie publikacyjne nadane przez wydawcę — nigdy nasze. Obok
+leżą `POCHODZENIE.tsv` (skąd wzięto każdy plik) i `KWARANTANNA.tsv` (pozycje
+odłożone do rozstrzygnięcia). Reguł pilnuje `kontrola/kontrola_skladu.py`.
+Pełny opis: `dokumentacja/REPOZYTORIUM-PRAWA.md`.
 
 Docelowo ma to być **jedyny majątek źródłowy**, na którym opiera się baza: wszystko
 w `baza/` i `bazy-danych/` staje się wtedy wytworem odtwarzalnym z tego składu.
