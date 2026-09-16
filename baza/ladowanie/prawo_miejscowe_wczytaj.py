@@ -26,7 +26,7 @@ sys.path.insert(0, str(KORZEN / "baza" / "segmentacja"))
 import lokalne_naglowek as ln
 import lokalne_terytorium as lt
 
-TEKSTY = KORZEN / "zrodla" / "00-tekst-jednolity" / "DUW"
+TEKSTY = KORZEN / "zrodla" / "00-tekst-jednolity" / "DzUrzWoj"
 WYKAZY = KORZEN / "zrodla" / "01-akty-prawne" / "lokalne"
 DSN = os.environ.get("DANACO_LEX_DSN", "postgresql://lex_budowa@127.0.0.1:5432/lex")
 SCHEMAT = "prawo_miejscowe_budowa"
@@ -34,7 +34,9 @@ SCHEMAT = "prawo_miejscowe_budowa"
 # Nazwa katalogu (bez znaków diakrytycznych) -> nazwa województwa.
 WOJEWODZTWA = {ln.bez_znakow(n): n for n in ln.WOJEWODZTWA.values()}
 
-R_PLIK = re.compile(r"^DUW-[A-Z0-9]+_(?P<rok>\d{4})_(?P<poz>\d+)\.txt$")
+R_PLIK = re.compile(
+    r"^(?:DzUrzWoj|DUW)-(?P<woj>[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż0-9-]+)"
+    r"_(?P<rok>\d{4})_(?P<poz>\d+)\.txt$")
 R_TYTUL_NR = re.compile(r"\bNr\s+(\S+)", re.IGNORECASE)
 R_TYTUL_SPRAWA = re.compile(r"\bw\s+sprawie\b\s*:?\s*(?P<p>.+)$", re.IGNORECASE | re.DOTALL)
 R_TYTUL_ORGAN = re.compile(
@@ -54,6 +56,17 @@ def _pliki() -> list[Path]:
             if kat_rok.is_dir():
                 wynik.extend(sorted(kat_rok.glob("*.txt")))
     return wynik
+
+
+def _adres(sciezka: Path) -> tuple[str, int, int] | None:
+    """Trojka wojewodztwo-rok-pozycja wyprowadzona z nazwy pliku i sciezki."""
+    t = R_PLIK.match(sciezka.name)
+    if not t:
+        return None
+    woj = WOJEWODZTWA.get(sciezka.parent.parent.name)
+    if not woj:
+        return None
+    return (woj, int(t.group("rok")), int(t.group("poz")))
 
 
 def _wykazy() -> dict[tuple[str, int, int], dict]:
@@ -84,7 +97,7 @@ def _rozbierz(sciezka_txt: str) -> dict | None:
     sciezka = Path(sciezka_txt)
     trafienie = R_PLIK.match(sciezka.name)
     if not trafienie:
-        return {"plik": sciezka_txt, "odrzut": "nazwa pliku niezgodna z wzorcem DUW"}
+        return {"plik": sciezka_txt, "odrzut": "nazwa pliku niezgodna z wzorcem DzUrzWoj"}
     rozmiar = sciezka.stat().st_size
     woj = WOJEWODZTWA.get(sciezka.parent.parent.name)
     if not woj:
@@ -193,7 +206,8 @@ class Ladowarka:
         with self.pol.cursor() as kur:
             kur.execute(f"SELECT teryt FROM {SCHEMAT}.jednostka_terytorialna")
             self.teryt = {w[0] for w in kur.fetchall()}
-            kur.execute(f"SELECT nazwa_klucz, id FROM {SCHEMAT}.organ WHERE bieg = %s", (bieg,))
+            # Organy z wszystkich biegow - nowy bieg korzysta z juz zapisanych, nie dubluje ich.
+            kur.execute(f"SELECT nazwa_klucz, id FROM {SCHEMAT}.organ ORDER BY id DESC")
             self.organy = dict(kur.fetchall())
 
     def _organ_id(self, kur, organ: str, przypiecie) -> int:
@@ -279,6 +293,8 @@ class Ladowarka:
             self.liczniki["kolejka"] += 1
 
         tekst = Path(r["plik"]).read_text(encoding="utf-8", errors="replace")
+        # PostgreSQL odrzuca bajt NUL w polu text; wyciag z PDF potrafi go przyniesc.
+        tekst = tekst.replace("\x00", "")
         if tekst.strip():
             kur.execute(
                 f"INSERT INTO {SCHEMAT}.tekst_aktu "
@@ -322,13 +338,13 @@ def main(argv: list[str] | None = None) -> int:
         nowe_teryt = wczytaj_teryt(pol, drzewo, a.bieg)
         with pol.cursor() as kur:
             kur.execute(
-                f"SELECT plik_zrodlowy FROM {SCHEMAT}.akt_miejscowy WHERE bieg = %s", (a.bieg,))
-            zrobione = {w[0] for w in kur.fetchall()}
+                f"SELECT wojewodztwo, rok, pozycja FROM {SCHEMAT}.akt_miejscowy")
+            zrobione = {(w[0], w[1], w[2]) for w in kur.fetchall()}
             kur.execute(
-                f"SELECT plik_zrodlowy FROM {SCHEMAT}.kolejka_reczna "
-                "WHERE bieg = %s AND obszar = 'tekst'", (a.bieg,))
-            zrobione |= {w[0] for w in kur.fetchall()}
-        do_zrobienia = [str(x) for x in pliki if str(x) not in zrobione]
+                f"SELECT plik_zrodlowy FROM {SCHEMAT}.kolejka_reczna WHERE obszar = 'tekst'")
+            odrzucone = {w[0] for w in kur.fetchall()}
+        do_zrobienia = [str(x) for x in pliki
+                        if str(x) not in odrzucone and _adres(x) not in zrobione]
         print(f"plików {len(pliki)}, do zrobienia {len(do_zrobienia)}, "
               f"nowych jednostek TERC {nowe_teryt}", flush=True)
 

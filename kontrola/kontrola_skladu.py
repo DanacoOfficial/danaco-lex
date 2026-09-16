@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Kontrola składu tekstowego aktów prawnych.
+
+Sprawdza reguły, na których stoi repozytorium: jeden akt w jednym wydaniu to
+jeden plik w jednym miejscu, nazwany oznaczeniem publikacyjnym wydawcy, bez
+dowiązań, bez plików obcych i bez pustych treści.
+
+Kod wyjścia 1, gdy cokolwiek narusza regułę — nadaje się do biegu kontrolnego.
+"""
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+KORZEN = Path(__file__).resolve().parents[1]
+SKLAD = KORZEN / "zrodla" / "00-tekst-jednolity"
+PROG_ZNAKOW = 200
+
+WZORY = {
+    "DzU": re.compile(r"^DzU_\d{4}_\d+\.txt$"),
+    "MP": re.compile(r"^MP_\d{4}_\d+\.txt$"),
+    "DzUrzWoj": re.compile(r"^DzUrzWoj-[a-z-]+_\d{4}_\d+\.txt$"),
+    # Prawo UE: nazwa to sygnatura CELEX wydawcy. Ukośnik, którego nie przyjmuje
+    # system plików (11957E/TXT), zapisujemy podkreśleniem: 11957E_TXT.txt.
+    "DzUrzUE": re.compile(r"^[0-9][0-9]{4}[A-Z][A-Z0-9_()-]*\.txt$"),
+}
+TOWARZYSZACE = {"CZYTAJ-TO.md", "POCHODZENIE.tsv", "KWARANTANNA.tsv", "CZYSZCZENIE.tsv"}
+
+
+def main() -> int:
+    wady: list[str] = []
+    plikow = 0
+
+    for sciezka in SKLAD.rglob("*"):
+        if sciezka.is_dir():
+            continue
+        wzgledna = sciezka.relative_to(SKLAD)
+        if sciezka.name in TOWARZYSZACE or wzgledna.parts[0] in TOWARZYSZACE:
+            continue
+        if sciezka.is_symlink():
+            wady.append(f"dowiazanie symboliczne: {wzgledna}")
+            continue
+        if sciezka.suffix != ".txt":
+            wady.append(f"plik obcy w skladzie: {wzgledna}")
+            continue
+        plikow += 1
+        if sciezka.stat().st_nlink > 1:
+            wady.append(f"dowiazanie twarde: {wzgledna}")
+        if sciezka.stat().st_size < PROG_ZNAKOW:
+            wady.append(f"tresc ponizej {PROG_ZNAKOW} B: {wzgledna}")
+        galaz = wzgledna.parts[0]
+        wzor = WZORY.get(galaz)
+        if wzor and not wzor.match(sciezka.name):
+            wady.append(f"nazwa niezgodna z konwencja {galaz}: {wzgledna}")
+
+    print(f"Skład: {plikow} plików w {SKLAD}")
+    for galaz in sorted(k.name for k in SKLAD.iterdir() if k.is_dir()):
+        ile = sum(1 for _ in (SKLAD / galaz).rglob("*.txt"))
+        print(f"  {galaz}: {ile}")
+
+    if wady:
+        print(f"\nNARUSZENIA: {len(wady)}")
+        for w in wady[:40]:
+            print(f"  {w}")
+        if len(wady) > 40:
+            print(f"  ... i {len(wady) - 40} dalszych")
+        return 1
+
+    print("\nCzysto — reguły składu zachowane.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
