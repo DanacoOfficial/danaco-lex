@@ -137,10 +137,14 @@ def wykaz_wordpress(adres: str) -> list[dict]:
             plik = str(meta.get("dziennik_new_pdf") or "")
             if not (rok and poz and plik.startswith("http")):
                 continue
+            # Metryka wpisu bywa przekłamana (u wydawcy trafiają się dwa akty pod
+            # tą samą pozycją), a nazwa pliku niesie prawdziwy adres publikacyjny.
+            z_nazwy = re.search(r"poz\.?[-_ ]?(\d+)\.pdf$", urllib.parse.unquote(plik))
+            numer_pozycji = int(z_nazwy.group(1)) if z_nazwy else int(poz.group())
             zebrane.append(
                 {
                     "rok": int(rok.group()),
-                    "poz": int(poz.group()),
+                    "poz": numer_pozycji,
                     "typ": str(meta.get("dziennik_doc_type") or ""),
                     "status": "",
                     "adres_publikacyjny": "",
@@ -151,11 +155,6 @@ def wykaz_wordpress(adres: str) -> list[dict]:
             )
         numer += 1
     return zebrane
-
-
-WIERSZ_NAUKA = re.compile(
-    r"(?is)<tr[^>]*>\s*<td[^>]*>\s*(\d+)\s*</td>(.*?)</tr>",
-)
 
 
 def wykaz_nauka(adres: str) -> list[dict]:
