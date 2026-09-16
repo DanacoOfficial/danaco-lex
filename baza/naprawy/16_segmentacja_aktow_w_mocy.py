@@ -71,6 +71,15 @@ PRIORYTET = ("Rozporządzenie", "Ustawa", "Dekret")
 RE_PAR = re.compile(r"(?:(?<=\n)|(?<=\A))[ \t]*§[ \t]*(\d{1,4})([a-z]?)\.")
 RE_ART = re.compile(r"(?:(?<=\n)|(?<=\A))[ \t]*Art\.[ \t]*(\d{1,4})([a-z]?)\.")
 # Znacznik z indeksem górnym / daszkiem — pierwszy bieg takich aktów nie tnie.
+# Poziom najwyzszy z ustepow albo punktow — akt, ktoremu wydawca nie nadal ani
+# artykulu, ani paragrafu (krotkie rozporzadzenie zmieniajace, uchwala z sama
+# numeracja ustepow). Znacznik musi stac na poczatku wiersza i miec po sobie
+# odstep, a przed soba nic procz odstepu — inaczej wyliczenie w srodku zdania
+# ("...spelnia warunki: 1) ...") udawaloby poziom najwyzszy.
+RE_UST = re.compile(r"(?:(?<=\n)|(?<=\A))[ \t]*(\d{1,4})([a-z]?)\.[ \t]+(?=[^\d\s])")
+RE_PKT = re.compile(r"(?:(?<=\n)|(?<=\A))[ \t]*(\d{1,4})([a-z]?)\)[ \t]+(?=\S)")
+RE_UST_GORNY = re.compile(r"(?:(?<=\n)|(?<=\A))[ \t]*\d{1,4}[⁰¹²³⁴⁵⁶⁷⁸⁹^]\.")
+RE_PKT_GORNY = re.compile(r"(?:(?<=\n)|(?<=\A))[ \t]*\d{1,4}[⁰¹²³⁴⁵⁶⁷⁸⁹^]\)")
 RE_PAR_GORNY = re.compile(r"(?:(?<=\n)|(?<=\A))[ \t]*§[ \t]*\d{1,4}[⁰¹²³⁴⁵⁶⁷⁸⁹^]")
 RE_ART_GORNY = re.compile(r"(?:(?<=\n)|(?<=\A))[ \t]*Art\.[ \t]*\d{1,4}[⁰¹²³⁴⁵⁶⁷⁸⁹^]")
 # Początek kolejnego aktu w treści jednostki — przeciek skanu strona-po-stronie
@@ -159,6 +168,30 @@ def bez_ogona_kolejnej_pozycji(tekst: str, wlasna_pozycja: int | None) -> str:
     return tekst
 
 
+def poziom_aktu(typ: str, tekst: str) -> str:
+    """Poziom najwyzszy aktu: znacznik wlasciwy typowi, a gdy go brak — ust/pkt.
+
+    Struktura pochodzi od wydawcy. Gdy wydawca nie oznaczyl ani artykulu, ani
+    paragrafu, poziomem najwyzszym jest ta numeracja, ktora oznaczyl: ustepy,
+    a gdy i ich nie ma — punkty. Kolejnosc jest hierarchiczna, nigdy odwrotna:
+    akt z paragrafami nie zostanie pociety na ustepy.
+    """
+    wlasciwy = POZIOM[typ]
+    re_wlasciwy = RE_PAR if wlasciwy == "par" else RE_ART
+    if re_wlasciwy.search(tekst):
+        return wlasciwy
+    # Drugi znacznik wlasciwego poziomu tez sie liczy: akt z jednym "§ 1."
+    # i reszta w ustepach nadal jest aktem paragrafowym.
+    inny = RE_ART if wlasciwy == "par" else RE_PAR
+    if inny.search(tekst):
+        return "art" if wlasciwy == "par" else "par"
+    if len(RE_UST.findall(tekst)) >= 2:
+        return "ust"
+    if len(RE_PKT.findall(tekst)) >= 2:
+        return "pkt"
+    return wlasciwy
+
+
 def potnij(poziom: str, tekst: str, wlasna_pozycja: int | None = None) -> list[tuple[int, str]]:
     """[(numer, fragment ze znacznikiem)] albo Odrzut(powod). Cięcie całego aktu."""
     # Wysuw strony (`\x0c`) na granicy stron zamiast znaku nowej linii — tak
@@ -172,8 +205,9 @@ def potnij(poziom: str, tekst: str, wlasna_pozycja: int | None = None) -> list[t
     # Po zdjęciu własnej paginy ucinamy sklejony ogon następnej pozycji dziennika
     # (podpis numerowy). Kotwiczy na `\n`, więc musi iść po normalizacji `\x0c`.
     tekst = bez_ogona_kolejnej_pozycji(tekst, wlasna_pozycja)
-    re_znak = RE_PAR if poziom == "par" else RE_ART
-    re_gorny = RE_PAR_GORNY if poziom == "par" else RE_ART_GORNY
+    re_znak = {"par": RE_PAR, "art": RE_ART, "ust": RE_UST, "pkt": RE_PKT}[poziom]
+    re_gorny = {"par": RE_PAR_GORNY, "art": RE_ART_GORNY,
+                "ust": RE_UST_GORNY, "pkt": RE_PKT_GORNY}[poziom]
     if re_gorny.search(tekst):
         raise Odrzut("znacznik-indeks-gorny")
     kand = [(int(m.group(1)), m.group(2), m.start()) for m in re_znak.finditer(tekst)]
@@ -248,6 +282,10 @@ PELNY_ZAKRES = False
 # zastane `a.w_mocy` bylo kolejnoscia pracy, nie warunkiem poprawnosci.
 # Domyslnie bez zmiany — zdejmuje sie jawnie flaga.
 TAKZE_NIEOBOWIAZUJACE = False
+# Poziom najwyzszy z ustepow albo punktow dla aktow bez art./§. Opt-in: ryzyko
+# pomylki z wyliczeniem w tresci jest tu inne niz przy art./§ i mierzy sie je
+# osobno (dowod bramki rozbija precyzje na poziomy).
+POZIOMY_NIZSZE = False
 TYPY: tuple[str, ...] = ("Rozporządzenie", "Ustawa", "Dekret", "Zarządzenie", "Uchwała")
 PRZYROSTEK = ""
 
@@ -290,12 +328,18 @@ def kandydaci(pol, probka: int = 0):
             yield dict(zip(kolumny, r))
 
 
+def wybrany_poziom(row: dict) -> str:
+    return (poziom_aktu(row["typ"], row["tekst"] or "")
+            if POZIOMY_NIZSZE else POZIOM[row["typ"]])
+
+
 def zbadaj(row: dict, n6: dict) -> tuple[list[tuple[int, str]] | None, str | None]:
     """Zwraca (fragmenty, None) gdy akt przechodzi bramkę, inaczej (None, powod)."""
     powod_n6 = n6.get(row["eli"])
     if powod_n6:
         return None, powod_n6
-    poziom = POZIOM[row["typ"]]
+    poziom = (poziom_aktu(row["typ"], row["tekst"] or "")
+              if POZIOMY_NIZSZE else POZIOM[row["typ"]])
     try:
         frag = potnij(poziom, row["tekst"] or "", row.get("pozycja"))
     except Odrzut as o:
@@ -311,7 +355,7 @@ def zbadaj(row: dict, n6: dict) -> tuple[list[tuple[int, str]] | None, str | Non
 def analiza(pol, probka: int, n6: dict):
     licz = {"kandydatow": 0, "przepuszczonych": 0, "jednostek": 0}
     odrzuty: dict[str, int] = {}
-    per_poziom = {"par": 0, "art": 0}
+    per_poziom = {"par": 0, "art": 0, "ust": 0, "pkt": 0}
     per_typ: dict[str, int] = {}
     przyklady: list[dict] = []
     zebrane: list[dict] = []
@@ -323,7 +367,7 @@ def analiza(pol, probka: int, n6: dict):
             continue
         licz["przepuszczonych"] += 1
         licz["jednostek"] += len(frag)
-        poziom = POZIOM[row["typ"]]
+        poziom = wybrany_poziom(row)
         per_poziom[poziom] += 1
         per_typ[row["typ"]] = per_typ.get(row["typ"], 0) + 1
         row["_frag"] = frag
@@ -378,14 +422,22 @@ def dowod_bramki(pol, n6: dict) -> dict:
         kolumny = [c.name for c in k.description]
         wiersze = [dict(zip(kolumny, r)) for r in k.fetchall()]
         ident = [w["id"] for w in wiersze]
+        # Poziom najwyzszy prawdy to jednostka bez rodzica w numerze kanonicznym,
+        # a nie z gory ustalone art/par — inaczej akt, ktorego wydawca oznaczyl
+        # sam ustep, mialby prawde pusta i nie dalby sie ocenic.
         k.execute("SELECT akt_id, numer_kanon FROM akty.jednostka "
-                  "WHERE akt_id = ANY(%s) AND poziom IN ('art', 'par')", (ident,))
+                  "WHERE akt_id = ANY(%s) AND numer_kanon NOT LIKE %s "
+                  "AND poziom IN ('art', 'par', 'ust', 'pkt')",
+                  (ident, r"%\_%"))
         autor: dict[int, set] = {}
         for aid, kanon in k.fetchall():
             autor.setdefault(aid, set()).add(kanon)
 
     ocenionych = przepuszczonych = 0
     kat = {"dokladny": 0, "pelny": 0, "podciety": 0, "rozjazd": 0}
+    # Ryzyko pomylki jest inne na kazdym poziomie: wyliczenie "1) ..." w tresci
+    # wyglada jak punkt, a "1." jak ustep — dlatego precyzja liczona osobno.
+    wg_poziomu: dict[str, dict[str, int]] = {}
     surowo_perfekcyjnych = sum(
         1 for e in prawda if not prawda[e]["tylko_nowe"] and not prawda[e]["tylko_obecne"])
     rozjazd_przyklady: list[dict] = []
@@ -395,18 +447,26 @@ def dowod_bramki(pol, n6: dict) -> dict:
         if frag is None:
             continue
         przepuszczonych += 1
+        p_akt = wybrany_poziom(row)
+        w = wg_poziomu.setdefault(p_akt, {"przepuszczonych": 0, "poprawnych": 0,
+                                          "rozjazd": 0, "podciety": 0})
+        w["przepuszczonych"] += 1
         moje = {str(n) for n, _ in frag}
         # tylko numeryczne znaczniki najwyższego poziomu; '0' i nazwy załączników
         # to artefakty wykazu, których cutter (słusznie) nie tworzy
         a = {x for x in autor.get(row["id"], set()) if x.isdigit() and x != "0"}
         if moje == a:
             kat["dokladny"] += 1
+            w["poprawnych"] += 1
         elif a <= moje:
             kat["pelny"] += 1
+            w["poprawnych"] += 1
         elif moje < a:
             kat["podciety"] += 1
+            w["podciety"] += 1
         else:
             kat["rozjazd"] += 1
+            w["rozjazd"] += 1
             if len(rozjazd_przyklady) < 20:
                 rozjazd_przyklady.append({
                     "eli": row["eli"], "typ": row["typ"],
@@ -424,6 +484,9 @@ def dowod_bramki(pol, n6: dict) -> dict:
             (przepuszczonych - kat["rozjazd"]) / przepuszczonych, 4) if przepuszczonych else None,
         "surowa_precyzja_bez_bramki": round(surowo_perfekcyjnych / len(prawda), 4),
         "bar": 0.98,
+        "precyzja_per_poziom": {
+            p: {**w, "precyzja": round(w["poprawnych"] / w["przepuszczonych"], 4)}
+            for p, w in sorted(wg_poziomu.items()) if w["przepuszczonych"]},
         "rozjazd_przyklady": rozjazd_przyklady,
     }
 
@@ -438,6 +501,7 @@ def na_sucho(pol, probka: int, dowod: bool) -> int:
         "paczka": "wszystkie" if RESZTA is None else f"id %% {MODUL} = {RESZTA}",
         "pelny_zakres": PELNY_ZAKRES,
         "takze_nieobowiazujace": TAKZE_NIEOBOWIAZUJACE,
+        "poziomy_nizsze": POZIOMY_NIZSZE,
         "typy": list(TYPY),
         "probka_kandydatow": probka or "wszystkie",
         "kandydatow_zbadanych": licz["kandydatow"],
@@ -518,14 +582,17 @@ CTE = """
 """
 
 
+# Oznaczenie jednostki — ta sama postac, co w torze HTML i w zastanej bazie.
+OZNACZENIE = {"art": "art. {}", "par": "§ {}", "ust": "ust. {}", "pkt": "pkt {}"}
+
+
 def wiersze_aktu(row: dict) -> list[tuple]:
-    poziom = POZIOM[row["typ"]]
-    znak = "§" if poziom == "par" else "art."
+    poziom = wybrany_poziom(row)
     zrodlo = "biezace" if row["biez"] else "historyczne"
     out = []
     for pozycja, (num, frag) in enumerate(row["_frag"], start=1):
         kanon = str(num)
-        out.append((row["id"], kanon, f"{znak} {num}", f"{poziom}.{kanon}",
+        out.append((row["id"], kanon, OZNACZENIE[poziom].format(num), f"{poziom}.{kanon}",
                     False, poziom, pozycja, row["eli"], row["od"], row["do_"],
                     frag, zrodlo))
     return out
@@ -546,6 +613,7 @@ def wczytaj(pol, partia: int, maks_aktow: int = 0) -> int:
                    json.dumps({"bieg": bieg, "typy": list(TYPY),
                                "pelny_zakres": PELNY_ZAKRES,
                                "takze_nieobowiazujace": TAKZE_NIEOBOWIAZUJACE,
+                               "poziomy_nizsze": POZIOMY_NIZSZE,
                                "rejestr_cofniecia":
                                f"naprawy.podjednostki_wstawione WHERE bieg='{bieg}'"},
                               ensure_ascii=False)))
@@ -641,14 +709,17 @@ def main() -> int:
                     help="ogranicz bieg do N aktów (bieg próbny pod cofnięcie)")
     ap.add_argument("--pelny-zakres", action="store_true",
                     help="zdejmij wyłączenia OCR i 'MP/' sprzed 2000")
+    ap.add_argument("--poziomy-nizsze", action="store_true",
+                    help="dla aktów bez art./§ tnij na ust./pkt (poziom z treści)")
     ap.add_argument("--takze-nieobowiazujace", action="store_true",
                     help="bierz też akty uchylone (domyślnie tylko w mocy)")
     ap.add_argument("--typy", default="",
                     help="ogranicz do typów po przecinku, np. 'Ustawa'")
     a = ap.parse_args()
-    global RESZTA, MODUL, PELNY_ZAKRES, PRZYROSTEK, TAKZE_NIEOBOWIAZUJACE, TYPY
+    global RESZTA, MODUL, PELNY_ZAKRES, PRZYROSTEK, TAKZE_NIEOBOWIAZUJACE, TYPY, POZIOMY_NIZSZE
     RESZTA, MODUL, PELNY_ZAKRES = a.reszta, a.modul, a.pelny_zakres
     TAKZE_NIEOBOWIAZUJACE = a.takze_nieobowiazujace
+    POZIOMY_NIZSZE = a.poziomy_nizsze
     if a.typy:
         wybrane = tuple(t.strip() for t in a.typy.split(",") if t.strip())
         nieznane = [t for t in wybrane if t not in POZIOM]
