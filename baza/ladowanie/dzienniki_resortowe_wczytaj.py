@@ -37,6 +37,40 @@ def polaczenie() -> psycopg.Connection:
     return psycopg.connect("dbname=lex", autocommit=False)
 
 
+def publikatory_ze_skladu() -> list[dict]:
+    """Publikatory wykryte w składzie, wzbogacone o nazwę z rejestru.
+
+    Rejestr bywa w tyle za składem — dokłada go kilka biegów naraz. Prawdą jest
+    to, co leży w składzie: katalog publikatora i skrót z nazwy pliku. Rejestr
+    daje tylko pełną nazwę urzędową i kod wydawcy, gdy wpis już w nim jest.
+    """
+    z_rejestru = {wpis["katalog"]: wpis for wpis in czytaj_rejestr()}
+    wykryte: list[dict] = []
+    for grupa, galaz in GALEZIE.items():
+        korzen = SKLAD / galaz
+        if not korzen.is_dir():
+            continue
+        for katalog in sorted(korzen.iterdir()):
+            if not katalog.is_dir():
+                continue
+            pierwszy = next(katalog.rglob("*.txt"), None)
+            if pierwszy is None:
+                continue
+            skrot = pierwszy.name.split("_")[0].split("-", 1)[-1]
+            wpis = z_rejestru.get(katalog.name)
+            wykryte.append(
+                {
+                    "grupa": grupa,
+                    "kod": wpis["kod"] if wpis else f"SKLAD_{skrot.upper()}",
+                    "host": wpis["host"] if wpis else "",
+                    "skrot": skrot,
+                    "katalog": katalog.name,
+                    "nazwa": wpis["nazwa"] if wpis else katalog.name.replace("-", " "),
+                }
+            )
+    return wykryte
+
+
 def czytaj_rejestr() -> list[dict]:
     publikatory = []
     for wiersz in REJESTR.read_text(encoding="utf-8").splitlines():
@@ -239,7 +273,7 @@ def main() -> int:
     wybrane = {s.strip().lower() for s in args.publikatory.split(",")} if args.publikatory else None
     razem_wczytane = razem_pominiete = 0
     with polaczenie() as polaczenie_bazy:
-        for publikator in czytaj_rejestr():
+        for publikator in publikatory_ze_skladu():
             if wybrane and publikator["skrot"] not in wybrane:
                 continue
             wczytane, pominiete = wczytaj_akty(polaczenie_bazy, publikator, args.bieg)
