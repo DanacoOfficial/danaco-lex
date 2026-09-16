@@ -63,3 +63,30 @@ Dwa wnioski:
 2. **Co dziewiąty wynik pochodzi z innego działu prawa.** To jest dokładnie ta
    wada, którą kaskada filtrów ma zamknąć — i dziś nie ma czym, bo przypisania
    aktów do działów w bazie nie ma. Pomiar daje jej wartość wyjściową: 11,21 %.
+
+## Czy hasła wydawcy udźwigną filtr działu prawa
+
+Pomiar `kontrola/kaskada_po_haslach.py`, wynik w `kontrola/kaskada-po-haslach.json`.
+Warunek badany: wynik przechodzi filtr, gdy dzieli z aktem pytania choć jedno
+urzędowe hasło przedmiotowe.
+
+| | |
+|---|---|
+| zapytań bez haseł u wydawcy | 0 z 210 |
+| wyników z obcego działu | 224, odciętych 102 (45,5 %) |
+| wyników ze swojego działu | 1 683, odciętych 641 (38,1 %) |
+| **odpowiedzi prawidłowych odciętych** | **0** |
+
+Trzy wnioski:
+
+1. **Filtr niczego nie psuje.** Żadna z 210 prawidłowych odpowiedzi nie wypadła —
+   przepis zawsze dzieli hasło z własnym aktem.
+2. **Filtr jest za słaby jako jedyne sito.** Odcina niecałą połowę wyników obcych;
+   reszta przechodzi, bo hasła wydawcy bywają szerokie („dokumenty", „opłaty")
+   i łączą akty z odległych działów.
+3. **I jest za ostry jako sito całościowe.** Odcina 38 % wyników z własnego działu —
+   pokrewny przepis z innej ustawy tego samego działu często nie ma wspólnego hasła.
+
+Wniosek dla kaskady: wspólne hasło nadaje się na **premię w porządkowaniu wyników**,
+nie na twarde odcięcie. Twarde odcięcie działem prawa wymagałoby klasyfikacji,
+której wydawca nie prowadzi, a której sami zakładać nie wolno.
