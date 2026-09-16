@@ -17,6 +17,7 @@ Użycie:
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -31,7 +32,7 @@ PARTIA = 500
 
 def nadaj(bieg: str) -> int:
     nadane = 0
-    with psycopg.connect("dbname=lex") as polaczenie:
+    with psycopg.connect(os.environ.get("DANACO_LEX_DSN", "dbname=lex")) as polaczenie:
         while True:
             with polaczenie.cursor() as kur:
                 kur.execute(
@@ -66,7 +67,7 @@ def nadaj(bieg: str) -> int:
 
 
 def sprawdz(bieg: str) -> int:
-    with psycopg.connect("dbname=lex") as polaczenie, polaczenie.cursor() as kur:
+    with psycopg.connect(os.environ.get("DANACO_LEX_DSN", "dbname=lex")) as polaczenie, polaczenie.cursor() as kur:
         kur.execute(
             f"SELECT count(*), count(danacolex_nr) FROM {SCHEMAT}.akt_resortowy WHERE bieg = %s",
             (bieg,),

@@ -17,6 +17,11 @@ POZ_A = re.compile(rf'(?<![{_LIT}])P[Oo][Zz]\s*[.,]?\s*(?=\d)')
 # warstwa B: warianty OCR (Poi., Poz , Póz., PO,z., P0z., Poż.)
 POZ_B = re.compile(rf'(?<![{_LIT}])[PĘ][OoÓó0Qq][,. ]{{0,2}}[zZżŹźiIіlj1]\s*[.,]?\s*(?=\d)')
 
+# warstwa C: pagina zlozona malymi literami albo z zerem zamiast O — `poz. 1498`,
+# `p0z. 517`. Ryzyko powolania w tresci (`(Dz. U. Nr 8, poz. 180)`) zdejmuje
+# warunek ksztaltu paginy: krotki wiersz, bez nawiasu i bez `Dz.U` przed.
+POZ_C = re.compile(rf'(?<![{_LIT}])[Pp][Oo0][Zz]\s*[.,]?\s*(?=\d)')
+
 NUMERY = re.compile(r'\d+')
 NAGLOWEK = re.compile(r'^[ \t]{0,24}(\d{1,4})[.,)]?[ \t]*$')
 
@@ -53,10 +58,11 @@ def _jest_pagina(tekst, poczatek, start):
     return not ogolony.endswith('dzu')
 
 
-def znaczniki(tekst, warstwa_b=False):
+def znaczniki(tekst, warstwa_b=False, male_litery=False):
     """[(poczatek wiersza paginy, [numery pozycji])] w kolejnosci wystapienia."""
+    wzor = POZ_C if male_litery else (POZ_B if warstwa_b else POZ_A)
     wyn = []
-    for m in (POZ_B if warstwa_b else POZ_A).finditer(tekst):
+    for m in wzor.finditer(tekst):
         n = _numery(tekst[m.end():m.end() + 48])
         if not n:
             continue
@@ -67,13 +73,13 @@ def znaczniki(tekst, warstwa_b=False):
     return wyn
 
 
-def strony(tekst, warstwa_b=False, scal_bez_paginy=False):
+def strony(tekst, warstwa_b=False, scal_bez_paginy=False, male_litery=False):
     """[(poczatek, koniec, [numery pozycji z paginy])] — podzial na strony.
 
     `scal_bez_paginy` dolacza strone bez paginy do sasiadki, ktora ja ma —
     wydawca drukuje pagine naprzemiennie, a OCR gubi ja na pojedynczej stronie.
     """
-    zn = znaczniki(tekst, warstwa_b)
+    zn = znaczniki(tekst, warstwa_b, male_litery)
     if not zn:
         return []
     if '\f' in tekst:
@@ -129,7 +135,7 @@ def _naglowki(tekst, a, b):
     return wyn
 
 
-def podzial(tekst, warstwa_b=False, scal_bez_paginy=False):
+def podzial(tekst, warstwa_b=False, scal_bez_paginy=False, male_litery=False):
     """Podziel tekst na (numer pozycji, poczatek, koniec) albo zwroc (None, powod).
 
     Warunki przyjecia, wszystkie z zapisu wydawcy:
@@ -139,7 +145,7 @@ def podzial(tekst, warstwa_b=False, scal_bez_paginy=False):
       - ta kolejnosc zgadza sie co do joty z wykazem z paginy;
       - pozycja ma na stronie najwyzej jeden naglowek, a jej strony stoja ciagiem.
     """
-    st = strony(tekst, warstwa_b, scal_bez_paginy)
+    st = strony(tekst, warstwa_b, scal_bez_paginy, male_litery)
     if not st:
         return None, 'brak-znacznika-poz'
     czesci = []
@@ -191,9 +197,9 @@ def domkniete(czesci, tekst):
     return {k for k in kolejnosc[:-1] if k in z_naglowkiem}
 
 
-def rozetnij(tekst, czlonkowie, warstwa_b=False, scal_bez_paginy=False):
+def rozetnij(tekst, czlonkowie, warstwa_b=False, scal_bez_paginy=False, male_litery=False):
     """{numer pozycji: tekst} albo (None, powod). Podzial pokrywa caly plik."""
-    cz, powod = podzial(tekst, warstwa_b, scal_bez_paginy)
+    cz, powod = podzial(tekst, warstwa_b, scal_bez_paginy, male_litery)
     if cz is None:
         return None, powod
     wyn = {}
@@ -213,7 +219,7 @@ def _podciag(a, b):
     return all(x in it for x in a)
 
 
-def rozetnij_luki(tekst, czlonkowie, warstwa_b=False, scal_bez_paginy=False):
+def rozetnij_luki(tekst, czlonkowie, warstwa_b=False, scal_bez_paginy=False, male_litery=False):
     """Warstwa dokladana: pagina wymienia pozycje, ktorej naglowek zzarl OCR.
 
     Granice bierzemy wylacznie z samodzielnych naglowkow; pozycja wymieniona
@@ -222,7 +228,7 @@ def rozetnij_luki(tekst, czlonkowie, warstwa_b=False, scal_bez_paginy=False):
     wlasnym i naglowkiem nastepniczki z paginy - reszta byłaby zanieczyszczona
     tekstem pozycji, ktorej naglowka nie widac.
     """
-    st = strony(tekst, warstwa_b, scal_bez_paginy)
+    st = strony(tekst, warstwa_b, scal_bez_paginy, male_litery)
     if not st:
         return None, 'brak-znacznika-poz'
     porzadek, naglowki = [], []
@@ -254,7 +260,7 @@ def rozetnij_luki(tekst, czlonkowie, warstwa_b=False, scal_bez_paginy=False):
     return wyn, None
 
 
-def rozetnij_krawedz(tekst, czlonkowie, warstwa_b=False, scal_bez_paginy=False):
+def rozetnij_krawedz(tekst, czlonkowie, warstwa_b=False, scal_bez_paginy=False, male_litery=False):
     """Warstwa dokladana: pagina rozstrzyga, gdzie naglowka brakuje na krawedzi.
 
     Pagina jest strona pewniejsza niz naglowki — OCR rzadziej psuje wiersz
@@ -265,7 +271,7 @@ def rozetnij_krawedz(tekst, czlonkowie, warstwa_b=False, scal_bez_paginy=False):
     pokrywa plik bez reszty. Brak naglowka w srodku wykazu zlewalby dwie
     pozycje w jedna i tego nie przyjmujemy.
     """
-    st = strony(tekst, warstwa_b, scal_bez_paginy)
+    st = strony(tekst, warstwa_b, scal_bez_paginy, male_litery)
     if not st:
         return None, 'brak-znacznika-poz'
     porzadek, naglowki = [], []
