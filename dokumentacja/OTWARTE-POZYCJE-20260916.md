@@ -24,6 +24,21 @@ Skład jest wyłącznie tekstowy (`.txt`) plus dwa rejestry: `POCHODZENIE.tsv`
 - orzecznictwo (`zrodla/03-orzecznictwo`, 27 tys. PDF-ów) **poza zakresem** tej pracy
 - kasowanie szło przez kosz, z dziennikiem każdej pary PDF → tekst
 
+## PDF-y bez tekstu — domknięte pomiarem
+
+597 PDF-ów, które nie miały odpowiednika tekstowego w składzie, przepuszczono
+przez wyciąg tekstu i OCR. Wynik:
+
+| rozstrzygnięcie | plików |
+|---|---:|
+| OCR daje poniżej 200 znaków niebiałych — treść jest obrazem (mapa, załącznik graficzny) | 420 |
+| tekst nie dłuższy niż ten, który już stoi w składzie | 175 |
+| nazwa nierozpoznana (załącznik, część pliku) | 2 |
+| **zapisanych do składu** | **0** |
+
+Czyli w tych plikach nie ma już nic do odzyskania. Zostają na dysku jako jedyne
+egzemplarze obrazu — gdyby kiedyś pojawił się lepszy silnik OCR.
+
 ## Niedostępne u wydawcy — zamknięte z przyczyną
 
 | publikator | przyczyna |
