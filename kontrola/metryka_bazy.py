@@ -53,7 +53,13 @@ def main() -> int:
 
     akty_c = licz("select count(*) from akty.akt")
     akty_m = licz("select count(*) from prawo_miejscowe_budowa.akt_miejscowy")
-    razem = int(akty_c.replace(" ", "")) + int(akty_m.replace(" ", "")) if akty_c != "—" and akty_m != "—" else 0
+    akty_ue = licz("select count(*) from prawo_ue_budowa.akt_ue")
+    inter = licz("select count(*) from interpretacje_budowa.interpretacja")
+
+    def na_liczbe(x: str) -> int:
+        return int(x.replace(" ", "")) if x != "—" else 0
+
+    razem = na_liczbe(akty_c) + na_liczbe(akty_m) + na_liczbe(akty_ue)
 
     L.append("## Akty prawne\n")
     L.append("| Zbiór | Aktów |")
@@ -61,6 +67,9 @@ def main() -> int:
     L.append(f"| **Razem** | **{razem:,}**".replace(",", " ") + " |")
     L.append(f"| Dziennik Ustaw i Monitor Polski | {akty_c} |")
     L.append(f"| Prawo miejscowe | {akty_m} |")
+    L.append(f"| Prawo Unii Europejskiej | {akty_ue} |")
+    L.append("")
+    L.append(f"Poza tym w bazie: interpretacje podatkowe — {inter}.")
     L.append("")
 
     L.append("### Postać tekstu aktów centralnych\n")
