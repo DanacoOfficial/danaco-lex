@@ -250,6 +250,7 @@ def pozycje_mkidn_zeszyty(tresc: str) -> list[dict]:
             {
                 "plik": html.unescape(odsylacz.group(1)),
                 "poz_ze_strony": None,
+                "bez_pozycji_wydawcy": True,
                 "tytul": f"{zeszyt}: {bez_znacznikow(opis.group(1))}" if opis else zeszyt,
                 "ogloszenie": data.group(1) if data else "",
             }
@@ -349,8 +350,13 @@ def jeden_akt(
         return "bez_roku", {}
     # Na stronie rocznika pozycję podaje sam wydawca; tam, gdzie rocznika nie ma
     # (jedna strona na wszystkie lata), zostaje nagłówek PDF-u.
-    poz = (wpis.get("poz_ze_strony") if rok_strony else None) or poz_pdf
-    poz = poz or wpis.get("poz_ze_strony") or kolejny
+    if wpis.get("bez_pozycji_wydawcy"):
+        # Zeszyty sprzed 2012 r. nie mają pozycji, a „Poz." w treści bywa
+        # odwołaniem do innego dziennika — numerujemy kolejnością w roczniku.
+        poz = kolejny
+    else:
+        poz = (wpis.get("poz_ze_strony") if rok_strony else None) or poz_pdf
+        poz = poz or wpis.get("poz_ze_strony") or kolejny
     cel = sciezka_aktu(galaz, katalog, skrot, rok, str(poz))
     metryka = {**wpis, "rok": rok, "poz": poz}
     if cel.exists() and cel.stat().st_size > PROG_ZNAKOW:
