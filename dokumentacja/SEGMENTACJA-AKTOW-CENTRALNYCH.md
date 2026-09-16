@@ -406,3 +406,21 @@ jak sukces, i dlatego dostał własną nazwę.
 Domknięcie tej grupy wymaga wiedzy, **gdzie akt się zaczyna i kończy na stronie Dziennika**.
 Ani numeracja jednostek (0,42–0,75), ani ponowny OCR (1 akt na 24), ani kształt znacznika
 (264 akty) tej wiedzy nie dają.
+
+**Dla 5 780 aktów ta wiedza już jest.** Bieg `rozciecie-stron-dziennika-2026-09-17`
+(`ROZCIECIE-STRON-DZIENNIKA.md`) rozciął strony na pozycje tam, gdzie granicę wydrukował
+wydawca — pagina strony i samodzielny numer pozycji muszą powiedzieć to samo. Te akty nie
+niosą już cudzego ogona, więc wracają do toru tekstowego jako materiał, a nie jako odrzut
+`pierwszy-znacznik-nie-jest-1`. Pre-filtr N6 policzony na tekście sprzed rozcięcia ich nie
+dotyczy: zawężony do rejestru `naprawy.sklad_strony_przed_20260917` przepuszcza 791 aktów
+zamiast 18.
+
+**Dwie zasady z tego biegu, ważne dla wszystkich:**
+
+1. **Sprawdzian, który da się policzyć na każdym akcie, bije próbkę z prawdą.** Bramka
+   „część zaczyna się od własnego znacznika" wychwyciła wadliwą warstwę na 5 aktach z 22,
+   zanim pomiar precyzji zdążył cokolwiek pokazać — bo działa na całości, nie na próbce.
+2. **Regułę, dla której nie ma dobrej miary własnej, mierzy się regułą już dowiedzioną.**
+   Cięcie tytułem z metryki miało po dacie aktu precyzję 0,9947, a porównane z regułą
+   znacznikową na 225 stronach, gdzie obie działają, dało zgodność **0,8133**. Miara własna
+   przepuściłaby zmianę mylącą co piąty podział.
