@@ -111,3 +111,31 @@ Dlatego przy nowym publikatorze sprawdza się nie tylko to, czy plik powstał, a
 niesie akt: czy zaczyna się od oznaczenia i tytułu aktu, a nie od nazwy serwisu
 i daty wydruku. Plik, który okazał się wydrukiem strony, usuwa się wraz z jego
 wierszem w bazie — inaczej zostaje jako fałszywe pokrycie.
+
+## Cisza nie jest dowodem powodzenia
+
+Przy dziennikach resortowych wyszły tego samego dnia cztery wady i żadna nie dała
+komunikatu o błędzie. Bieg kończył się bez ostrzeżenia, dziennik nie miał ani
+jednej linii z wyjątkiem, a materiału nie było albo był bezwartościowy:
+
+- **wydruk strony zamiast aktu** — 728 plików ABW, GUM i UTK miało nagłówek
+  serwisu i datę wydruku zamiast treści; przeszły próg 200 bajtów, więc kontrola
+  składu ich nie zatrzymała, a pobieracz pomijał te pozycje jako „już zapisane";
+- **nazwa kolumny** — rejestr GITD ma `Poz.` zamiast `Pozycja`, więc ścisłe
+  dopasowanie po nazwie pomijało cały publikator: 192 pozycje, zero plików,
+  zero błędów; przy okazji wyszło, że Ministra Sprawiedliwości nigdy nie został
+  domknięty (583 z 2 388);
+- **duplikat w drugim biegu** — więz unikalności działa w obrębie znacznika biegu,
+  więc ten sam akt wczytany przez dwa biegi przechodzi bez alarmu: 508 par;
+- **błędnie nadany numer pozycji** — MKiDN w rocznikach z zeszytami brał „Poz."
+  z treści PDF-u, gdzie bywa to odwołanie do innego dziennika; dwa różne akty
+  trafiały pod jeden adres, drugi ginął jako „już zapisany". Rocznik 2002:
+  120 pozycji u wydawcy, 82 zapisane.
+
+Stąd reguła obszaru: **sprawdzianem jest porównanie deklarowanego z pobranym
+i składu z bazą, nie brak komunikatu o błędzie.** Po każdym publikatorze zestawia
+się liczbę pozycji u wydawcy z liczbą plików w składzie i z liczbą wierszy
+w bazie. Trzy liczby muszą się zgadzać; różnica jest wadą do wyjaśnienia, nawet
+gdy bieg zakończył się czysto. Przy nowym publikatorze sprawdza się dodatkowo
+pierwszy pobrany plik — czy zaczyna się od oznaczenia i tytułu aktu, a nie od
+nazwy serwisu.
