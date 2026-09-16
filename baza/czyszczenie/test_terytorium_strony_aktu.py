@@ -16,9 +16,9 @@ KORZEN = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file_
 sys.path.insert(0, os.path.join(KORZEN, "baza", "segmentacja"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-import lokalne_terytorium as lt  # noqa: E402
-import terytorium_nazwy_odmiana as tno  # noqa: E402
-import terytorium_strony_aktu as tsa  # noqa: E402
+import lokalne_terytorium as lt
+import terytorium_nazwy_odmiana as tno
+import terytorium_strony_aktu as tsa
 
 
 @pytest.fixture(scope="module")
@@ -73,7 +73,7 @@ def test_miasto_i_gmina_o_tej_samej_nazwie_to_dwie_jednostki(rejestr):
 def test_wersaliki_i_powiat_mala_litera(rejestr):
     tekst = ("POROZUMIENIE zawarte pomiędzy powiatem bieruńsko-lędzińskim reprezentowanym przez "
              "Zarząd Powiatu a MIASTEM GLIWICE reprezentowanym przez Prezydenta Miasta")
-    jednostki, nie, _ = nazwy(rejestr, tekst, "śląskie")
+    jednostki, _nie, _ = nazwy(rejestr, tekst, "śląskie")
     assert jednostki == {("powiat", "bieruńsko-lędziński"), ("gmina", "Gliwice")}
 
 

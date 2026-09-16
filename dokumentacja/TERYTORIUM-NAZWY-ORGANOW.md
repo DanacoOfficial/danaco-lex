@@ -1,3 +1,167 @@
+# Akt dwóch organów — model wielu jednostek na akt
+
+Ustalone: 2026-09-16. Biegi `terytorium-akt-dwustronny-2026-09-16`, `terytorium-simc-2026-09-16`.
+Kod: `baza/czyszczenie/terytorium_strony_aktu.py`, `baza/czyszczenie/terytorium_akt_dwustronny.py`,
+`baza/czyszczenie/terytorium_simc_rejestr.py`.
+Sprawdziany: `baza/czyszczenie/test_terytorium_strony_aktu.py`.
+
+## Czym jest ta grupa
+
+37 256 pozycji, największa grupa otwarta. Porozumienia i aneksy między jednostkami
+samorządu. Poprzedni bieg postawił wniosek: potrzebny model wielu jednostek na akt,
+nie lepszy rozbiór nagłówka. Pomiar ten wniosek potwierdził i doprecyzował.
+
+Kształt na próbce losowej 600 pozycji z całości:
+
+| liczba jednostek odczytanych z aktu | pozycji |
+|---|---:|
+| dwie | 361 |
+| trzy | 9 |
+| cztery i więcej | 7 |
+| jedna | 148 |
+| żadna | 75 |
+
+Poziomy stron: gmina 673, powiat 226, województwo 51. Strony nie zawsze są jednostkami
+samorządu — 14,8 % aktów wiąże jednostkę z organem bez własnego terytorium (wojewoda,
+związek międzygminny, nadleśnictwo, komenda policji, urząd pracy). To rozstrzygnięcie,
+nie odrzucenie.
+
+**Ról nie da się odczytać z komparycji.** Strony nazywają się w akcie „Powierzającym"
+i „Przejmującym", „Liderem" i „Partnerem", „Organizatorem" i „Gminą" — nazwy umowne,
+nadawane w treści, nie wynikające z podziału terytorialnego. Wszystkie strony zapisane
+są więc z rolą `strona`; rola rzeczywista wymaga czytania przedmiotu aktu, nie komparycji.
+
+## Schemat: `akt_miejscowosc` się nie nadaje
+
+`prawo_miejscowe_budowa.akt_miejscowosc` wiąże akt z **miejscowością** rejestru SIMC
+(klucz obcy do `miejscowosc.sym`), a nie z jednostką podziału terytorialnego. Do wielu
+gmin i powiatów na akcie nie nadaje się wcale.
+
+Założona została nowa tabela `prawo_miejscowe_budowa.akt_jednostka`
+(`akt_id`, `teryt`, `poziom`, `rola`, `zrodlo`, `bieg`). Tabela jest nowa i pusta,
+więc jej założenie niczego nie przepisuje i niczego nie blokuje; indeksy powstały razem
+z nią, na zbiorze pustym. `akt_miejscowy.jednostka_teryt` zostaje nietknięta — akt
+dwustronny nie ma jednej jednostki i wpisanie tam którejkolwiek byłoby półprawdą.
+
+## Skąd brane są strony
+
+Z komparycji: fragmentu od słowa wiążącego („zawarte **pomiędzy** X **a** Y") do części
+normatywnej. Komparycja dzielona jest na bloki stron, a każdy blok ucinany przed danymi
+reprezentanta (`reprezentowaną przez`, `w imieniu którego`, `przy kontrasygnacie`, NIP).
+Bez tego cięcia nazwisko reprezentanta trafia na miejsce nazwy jednostki
+(`Gminą Krzeszowice-Wacława Gregorczyka`).
+
+Rozstrzyga rejestr, nie słownik własny:
+
+* **nadmiar obcina rejestr** — brana jest najdłuższa postać nazwy, którą rejestr zna,
+  od pełnej ku krótszej, po wyrazach i po członach łącznika;
+* **postać wzmianki wskazuje rodzaj gminy** — `Miastem Rypin` to gmina miejska (1),
+  `Gminą Rypin` wiejska (2), `Gminą i Miastem Szadek` miejsko-wiejska (3). To dwie różne
+  jednostki o tej samej nazwie i bez tego rozróżnienia jedna z nich ginie;
+* **strona bywa spoza województwa publikatora** — po nietrafieniu w województwie
+  publikatora szukane jest trafienie jednoznaczne w całym kraju, ale już bez skracania
+  nazwy: skrót trafia w obcą jednostkę zbyt łatwo (`Bielska-Białej` → `Bielsk`).
+
+Trzy postacie materiału zostały wyłączone, bo nie są aktem dwustronnym: plik z kilkoma
+pozycjami dziennika (cudza działka — bieg rozcinania stron), tekst bez komparycji oraz
+wyraz „pomiędzy" w sprawozdaniu budżetowym, przy którym nie stoi słowo o zawarciu.
+
+## Zysk i precyzja
+
+Na próbce losowej 600 pozycji:
+
+| wynik odczytu | udział |
+|---|---:|
+| wszystkie strony rozstrzygnięte, co najmniej dwie jednostki | 61,8 % |
+| jedna jednostka i strona bez własnego terytorium | 14,8 % |
+| rozpoznana tylko jedna strona | 6,3 % |
+| część stron nierozstrzygnięta | 4,5 % |
+| brak komparycji | 10,3 % |
+
+Precyzja liczona na materiale, który zmiana dokłada — przegląd ręczny 22 aktów
+zamkniętych tą drogą, każdy porównany z komparycją: **22 / 22 poprawne**, łącznie
+z aktami wiążącymi gminę miejską i wiejską o tej samej nazwie (Rypin, Tomaszów Lubelski).
+
+## Wynik biegu
+
+| miara | przed | po |
+|---|---:|---:|
+| kolejka `terytorium` otwarta | 76 993 | **48 277** |
+| kolejka `terytorium` rozstrzygnięta | 142 315 | **171 031** |
+
+Grupa „akt dwóch organów" — 37 256 pozycji:
+
+| rozstrzygnięcie | pozycji |
+|---|---:|
+| zamknięte, wszystkie strony przypięte | **27 847** |
+| otwarte: rozpoznana tylko jedna strona | 3 682 |
+| otwarte: brak komparycji wymieniającej strony | 2 507 |
+| otwarte: część stron nierozstrzygnięta | 1 706 |
+| otwarte: plik niesie całą stronę dziennika | 1 514 |
+
+Powiązań w `akt_jednostka`: **52 325** na 27 847 aktów — gmina 36 470, powiat 13 065,
+województwo 2 790.
+
+**Pozycja połowiczna zostaje otwarta.** Akt, w którym jedna strona przypięła się do
+rejestru, a druga nie, nie jest zamykany — przypisanie połowiczne wygląda na kompletne
+i jest gorsze niż żadne. Powód takiej pozycji mówi wprost, ile stron przypięto.
+
+---
+
+# Rejestr SIMC — gmina niejednoznaczna rozstrzygnięta treścią aktu
+
+Rejestr SIMC leżał już w `zrodla/90-poza-baza/teryt` razem z TERC-em; pobierać nie było
+czego. Tabela `prawo_miejscowe_budowa.miejscowosc` była pusta — teraz ma **101 242**
+miejscowości. Rejestr rozróżnia w gminie miejsko-wiejskiej część miejską (4) i wiejską (5),
+a tabela jednostek zna samą gminę (3); miejscowość idzie wtedy do gminy.
+
+Reguła rozstrzygania: liczy się wyłącznie miejscowość **rozróżniająca** — należąca do
+dokładnie jednej gminy z kandydatów i o nazwie innej niż sama nazwa gminy. Miejscowość
+o nazwie gminy nie rozstrzyga niczego, bo tę nazwę niesie już nagłówek aktu; jej użycie
+podnosiło pozorny zysk z 22 % do 33 % i było rozumowaniem w kółko.
+
+Wymagane są **dwie** różne miejscowości rozróżniające wskazujące tę samą gminę. Pomiar
+progu przeglądem ręcznym:
+
+| próg | zysk na próbce 400 | precyzja przeglądu ręcznego |
+|---|---:|---|
+| jedna miejscowość | 20,8 % | 13 / 14 — `Źródła finansowania` wzięte za miejscowość Źródła |
+| dwie miejscowości | 14,2 % | **12 / 12** |
+| trzy miejscowości | 10,8 % | — |
+
+Przyjęto próg dwóch. Zysk zmierzony przed wdrożeniem, nie po.
+
+| miara | wynik |
+|---|---:|
+| pozycji w grupie | 5 943 |
+| rozstrzygniętych gminą | **869** (14,6 %) |
+| otwartych z zawężonym powodem | 5 074 |
+| powiązań `akt_miejscowosc` | 7 753 |
+
+Pozycje otwarte mają powód zawężony do tego, co ustalono: w treści aktu **nie ma dwóch
+miejscowości rejestru SIMC rozróżniających kandydatów**. To nie jest to samo zdanie co
+przedtem — przedtem brakowało rejestru, teraz rejestr jest, a materiału w akcie nie ma.
+
+## Droga odwrotu
+
+Zapisy addytywne. Ślady biegów v2 i v3 (`bieg_v2`, `powod_przed`, `bieg_v3`,
+`powod_przed_v3`, `droga_v3`) nie są nadpisane. Te biegi dokładają własne klucze
+`bieg_v4` i `bieg_v5` wraz z powodem sprzed biegu. Cofnięcie w całości opisują
+`baza/naprawy/rejestr-cofniecia/COFNIECIE-terytorium-akt-dwustronny-2026-09-16.json`
+i `COFNIECIE-terytorium-simc-2026-09-16.json`; wpisy w `wspolne.dziennik_biegow`.
+
+## Co z tego wynika dla następnego biegu
+
+1. **Największa grupa otwarta to znów wydobycie nagłówka** (8 932 + 6 038 + 4 445 + 577).
+   Terytorium nie ma tu już czego poprawiać — rozstrzyga rozbiór tekstu.
+2. **Strona dziennika z kilkoma pozycjami urosła do 8 897** o akty dwustronne w takich
+   plikach. To działka biegu rozcinania stron.
+3. **Grupa „jedna strona rozpoznana" (3 682)** to jedyna reszta aktów dwustronnych warta
+   pracy: druga strona jest w akcie, ale zapisana postacią, której komparycja nie niesie
+   (organ zamiast jednostki, nazwa w załączniku). Miara istnieje — przegląd ręczny.
+
+---
+
 # Kolejka `terytorium` prawa miejscowego — czym naprawdę jest i co ją domyka
 
 Ustalone: 2026-09-16. Bieg `terytorium-odmiana-2026-09-16`.

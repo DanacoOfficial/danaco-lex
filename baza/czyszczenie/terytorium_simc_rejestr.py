@@ -84,6 +84,10 @@ def wczytaj_simc(baza, sciezka: str) -> int:
         for r in csv.DictReader(f, delimiter=";"):
             gmina = r["WOJ"] + r["POW"] + r["GMI"] + r["RODZ_GMI"]
             if gmina not in gminy:
+                # Rejestr rozroznia w gminie miejsko-wiejskiej czesc miejska (4) i wiejska (5),
+                # a tabela jednostek zna tylko sama gmine (3). Miejscowosc idzie do gminy.
+                gmina = gmina[:6] + "3" if r["RODZ_GMI"] in ("4", "5") else gmina
+            if gmina not in gminy:
                 pominiete += 1
                 continue
             wiersze.append((r["SYM"], r["SYMPOD"] or None, gmina, r["NAZWA"],

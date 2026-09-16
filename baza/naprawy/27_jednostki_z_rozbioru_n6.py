@@ -42,6 +42,7 @@ import collections
 import importlib.util
 import json
 import os
+import re
 import time
 from pathlib import Path
 
@@ -101,13 +102,35 @@ def zbadaj(row: dict) -> tuple[list[dict] | None, str]:
     if len(jedn) < 2:
         return None, "n6-mniej-niz-dwie-jednostki"
     numery = [j["numer"] for j in jedn]
-    if numery != [str(i) for i in range(1, len(numery) + 1)]:
+    if set(numery) != {str(i) for i in range(1, len(numery) + 1)} or len(set(numery)) != len(numery):
         # Każdy kształt inny niż ciąg 1..k to precyzja 0,5103 — nie wchodzi.
         return None, "n6-nie-ciag-1..k"
+    if numery != [str(i) for i in range(1, len(numery) + 1)]:
+        # Zbiór jest ciągiem, ale w tekście numery stoją w innej kolejności — akt ma
+        # rozsypany układ strony i nie wiadomo, gdzie kończy się która jednostka.
+        return None, "n6-ciag-w-zlej-kolejnosci"
+    if przeplot_lamow(jedn):
+        # Numeracja bywa poprawna, a treść i tak zlepiona z dwóch łamów: „Nadzwyczajną
+        # daninę obli-    4) O wysok". Zbiór numerów tego nie widzi, bo mierzy numery,
+        # nie tekst. Taka jednostka wchodziłaby do `akty.brzmienie` jako sieczka.
+        return None, "przeplot-lamow-w-tresci"
     od, do_ = row["od"], row["do_"]
     if od is not None and do_ is not None and do_ <= od:
         return None, "uchylenie-nie-pozniej-niz-wejscie"
     return jedn, ""
+
+
+# Ślad przeplecionych łamów: słowo, kilka spacji, słowo — w wydobyciu jednołamowym
+# takie odstępy nie występują, w dwułamowym są w każdym wierszu.
+RE_LUKA_LAMU = re.compile(r"\S {3,}\S")
+PROG_PRZEPLOTU = 1.0     # trafień na 1 000 znaków
+
+
+def przeplot_lamow(jedn: list[dict]) -> bool:
+    tekst = " ".join(j["tekst"] for j in jedn)
+    if not tekst:
+        return False
+    return len(RE_LUKA_LAMU.findall(tekst)) / (len(tekst) / 1000) >= PROG_PRZEPLOTU
 
 
 def _jednostki_n6(tekst: str, poziom: str) -> list[dict] | None:

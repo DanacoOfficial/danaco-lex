@@ -86,6 +86,35 @@ są trzy i każdy ma swoje miejsce na dysku:
 2. **martwy odnośnik u wydawcy** — 404 zapisany w `do-przegladu.tsv`;
 3. **nagłówek, z którego nie da się odczytać oznaczenia** — też `do-przegladu.tsv`.
 
+### Trzy wady nazywania, które nie dają komunikatu o błędzie
+
+Każda z nich wpuszcza akt do składu pod **cudzym oznaczeniem** i milczy. Wychodzą
+tylko z porównania nazwy z treścią, nie z kodu wyjścia biegu.
+
+1. **Rok z daty zamiast z oznaczenia.** U wydawców, u których tekst powstaje
+   z OCR, rozpoznana data bywa uszkodzona („z dnia 9 grudnia 20160 r.”); wzór
+   sięgał wtedy po rok z powołanej ustawy i akt z 2010 r. lądował jako akt
+   z 1990 r. Gdzie rok stoi w samym oznaczeniu (KILW `Nr 28/2010/V`, KIDL
+   `179/V/2022`, IARP `O-119-VI-2023`), bierzemy go stamtąd. Do tego bezpiecznik:
+   rok spoza zakresu 1989–2027 odrzuca akt do kolejki.
+2. **Organ z przedmiotu uchwały.** „w sprawie programu działania Krajowej Izby…”
+   robiło z uchwały Krajowego Zjazdu uchwałę Krajowej Rady. Organ stoi w nagłówku
+   **przed datą** i tylko tam wolno go szukać. Wada dotknęła 55 plików w sześciu
+   samorządach — poprawione przemianowaniem, wiersze wycofane i wczytane na nowo.
+3. **Numer z „Załącznik nr 1”.** Numer załącznika nie jest numerem aktu:
+   „Załącznik nr 1 do Uchwały 10-P/III/2011” to akt nr 10. Wzór numeru rusza
+   dopiero od powołania uchwały.
+
+**Czego nie robić: nie przeliczać oznaczeń z treści leżącej w składzie.**
+Wygląda to na tani sposób naprawy po poprawce reguły, ale nim nie jest. Plik, do
+którego dopisano załącznik, niesie więcej niż jeden nagłówek, a w treści stoją
+oznaczenia aktów powołanych — przeliczenie trafia wtedy w cudze oznaczenie.
+Próba na zbiorze IARP dała 619 przemianowań, w tym dwa różne akty wskazujące
+jedną nazwę i kadencje „LII” oraz „ILL” wzięte z rozpoznanego tekstu. Poprawiona
+reguła obowiązuje **następne pobranie**, a nie materiał już złożony; materiał
+złożony poprawia się tylko tam, gdzie zmiana dotyczy jednego, dającego się
+sprawdzić członu nazwy — tak zrobiono z organem.
+
 ### Czym naprawdę jest „dwa akty" u weterynarzy i rzeczników
 
 Dwa samorządy dały po dwa akty i te dwie dwójki znaczą co innego.

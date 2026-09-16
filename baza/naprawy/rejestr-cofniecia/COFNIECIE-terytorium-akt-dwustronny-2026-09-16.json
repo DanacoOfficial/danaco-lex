@@ -1,0 +1,16 @@
+{
+  "bieg": "terytorium-akt-dwustronny-2026-09-16",
+  "data": "2026-09-16",
+  "skrypt": "baza/czyszczenie/terytorium_akt_dwustronny.py",
+  "co_zmienione": [
+    "nowa tabela prawo_miejscowe_budowa.akt_jednostka — 52 325 wierszy, 27 847 aktów",
+    "kolejka_reczna obszaru terytorium, grupa 'akt dwóch organów' — 37 256 pozycji: 27 847 zamkniętych, 9 409 zawężonych i pozostawionych otwartymi"
+  ],
+  "slady_dolozone": ["bieg_v4", "powod_przed_v4", "droga_v4", "jednostki_v4", "poza_podzialem_v4", "strony_v4"],
+  "slady_nienaruszone": ["bieg_v2", "powod_przed", "bieg_v3", "powod_przed_v3", "droga_v3"],
+  "cofniecie": [
+    "DELETE FROM prawo_miejscowe_budowa.akt_jednostka WHERE bieg = 'terytorium-akt-dwustronny-2026-09-16';",
+    "UPDATE prawo_miejscowe_budowa.kolejka_reczna SET stan = 'otwarte', powod = szczegoly->>'powod_przed_v4', szczegoly = szczegoly - 'bieg_v4' - 'powod_przed_v4' - 'droga_v4' - 'jednostki_v4' - 'poza_podzialem_v4' - 'strony_v4' WHERE szczegoly->>'bieg_v4' = 'terytorium-akt-dwustronny-2026-09-16';",
+    "DROP TABLE prawo_miejscowe_budowa.akt_jednostka;  -- tylko gdy tabela ma zostać zniesiona w całości"
+  ]
+}
