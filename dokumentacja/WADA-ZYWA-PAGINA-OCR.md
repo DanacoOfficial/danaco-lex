@@ -270,3 +270,50 @@ Dwa zarzuty zamykały dziś drogi, które zamknięte nie były:
 
 Wniosek ten sam, co w `SEGMENTACJA-AKTOW-CENTRALNYCH.md`: warunek zastany trzeba
 zmierzyć, zanim się go zdejmie i zanim się go obroni.
+
+
+## Przycięcie stron dziennika wojewódzkiego — wykonane 17.09.2026
+
+Bieg `przyciecie-stron-prawa-miejscowego-2026-09-17`
+(`baza/naprawy/33_przyciecie_stron_prawa_miejscowego.py`) wziął kolejkę „plik niesie całą
+stronę dziennika z kilkoma pozycjami" (7 383 akty) narzędziem zbudowanym na gałęzi
+centralnej (`ROZCIECIE-STRON-DZIENNIKA.md`). **Przycięto 618 aktów**, mediana tekstu po
+przycięciu 0,64 objętości.
+
+**Wada ma tu inny kształt niż w Dz.U. i M.P.** Pliki sąsiednich pozycji **nie są** bajtowo
+identyczne — każdy niesie własne wydobycie, przelewające się na strony sąsiadów. Nie ma
+więc jednej strony do podziału między pozycje; jest plik, z którego trzeba **odciąć całe
+strony, których pagina nie wymienia własnej pozycji**.
+
+**Cięcie idzie wyłącznie po granicy strony, więc nie dotyka układu dwułamowego.** Rozplatanie
+łamów zostało zmierzone i odrzucone (precyzja 0,6, rozdział wyżej) i ten bieg go nie wskrzesza:
+78 % plików kolejki jest dwułamowych, ale granica strony leży poza łamami.
+
+**Pagina wojewódzka wymaga kotwicy nazwą publikatora.** Sam warunek kształtu wiersza
+z gałęzi centralnej tutaj nie wystarcza: w treści aktu prawa miejscowego roi się od powołań
+`poz. 1504`, a wiersz z nimi bywa krótki i bez nawiasu. Kotwicą jest `województwa`
+dopasowane przybliżenie (bitap, do 3 błędów), co znosi paginę pozbawioną liter przez OCR —
+`Wo ewódz wa Do noś ąsk ego`. Kotwicy szukamy w wierszu paginy i w poprzednim, bo pagina
+bywa dwuwierszowa. Znaleziono ją w 97 % plików kolejki.
+
+**Bramka własnego przedmiotu rozstrzygnęła o wejściu biegu.** Bez niej przycięcie ma
+precyzję **0,8715** wobec przedmiotu z metryki i **0,8159** wobec daty podjęcia — w 93
+przypadkach na 724 przedmiot aktu stał **wyłącznie w odciętej części**, czyli reguła
+usuwała własny początek aktu. Z bramką („przedmiot z metryki zostaje w tekście zachowanym
+i nie ma go w usuniętym", liczoną na każdym akcie) precyzja mierzona **datą podjęcia**,
+której bramka nie używa, wynosi **0,9966** (294 z 295).
+
+Sprawdziany po biegu, na całości 618 aktów: zero plików zmienionych poza biegiem, zero
+rozjazdów skład–baza, zero stron bez własnej pozycji w paginie, zero aktów, w których
+przedmiot nie ocalał.
+
+**Powód w kolejce zostaje** — akt wciąż dzieli stronę brzegową z sąsiednią pozycją, a tego
+bez rozplatania łamów odciąć się nie da. Bieg dopisuje drugi wpis z powodem zawężonym:
+„strony obce odcięte; zostaje strona brzegowa dzielona z sąsiednią pozycją". Cofnięcie:
+przywrócić pliki z `naprawy.sklad_pm_strony_przed_20260917`, przepisać z nich
+`prawo_miejscowe_budowa.tekst_aktu`, skasować wpisy kolejki po biegu.
+
+Co zostaje z 7 383: plik niesie już tylko własne strony 5 394 · strony pozycji nie stoją
+ciągiem 660 · przedmiot nie zostaje po przycięciu 213 · brak paginy wojewódzkiej 197 ·
+brak przedmiotu w metryce 177 · strona bez paginy 72 · przedmiot także w usuniętym 34 ·
+żadna strona nie nazywa tej pozycji 18.

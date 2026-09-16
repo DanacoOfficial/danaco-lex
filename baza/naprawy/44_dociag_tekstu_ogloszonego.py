@@ -46,6 +46,13 @@ WYKAZ = f"{KORZEN}/kontrola/dociag-tekstu-ogloszonego-20260917.tsv"
 WADA_ETYKIETY_ELI_T = "tekst-z-eli-T-nie-tekst-jednolity"
 API = "https://api.sejm.gov.pl/eli/acts"
 WATKI = 3
+# skany ponad ten próg to zszyte tomy załączników — pojedyncze pozycje mają
+# po 200-300 MB. Dla nich tekst aktu bierzemy z postaci HTML rejestru.
+LIMIT_SKANU = 80 * 1024 * 1024
+# postać HTML rejestru urywa się na zapowiedzi załącznika tymi słowami —
+# wtedy tekstu aktu szukamy w skanie pozycji, mimo jego kosztu
+ZAPOWIEDZ_ZALACZNIKA = ("patrz oryginał", "patrz oryginal", "Pokaż całość",
+                        "Pokaz calosc")
 
 _parser = None
 
@@ -77,8 +84,28 @@ def z_pdf(sciezka: str) -> str:
                           capture_output=True, text=True, timeout=900).stdout
 
 
+def wydobyte(cache: str, zrob) -> str:
+    """Odczyt wydobycia z pliku obok źródła — pdftotext na zszytym tomie
+    potrafi liczyć minuty, a bieg bywa wznawiany."""
+    if os.path.exists(cache) and os.path.getsize(cache) > 0:
+        with open(cache, encoding="utf-8", errors="replace") as f:
+            return f.read()
+    tresc = zrob()
+    with open(cache, "w", encoding="utf-8") as f:
+        f.write(tresc)
+    return tresc
+
+
 def niebiale(tekst: str) -> int:
     return sum(1 for znak in tekst if not znak.isspace())
+
+
+def objetosc(url: str) -> int:
+    """Rozmiar pliku u wydawcy — bez pobierania go."""
+    zadanie = urllib.request.Request(url, method="HEAD",
+                                     headers={"User-Agent": "danaco-lex/1.0"})
+    with urllib.request.urlopen(zadanie, timeout=120) as odp:
+        return int(odp.headers.get("Content-Length") or 0)
 
 
 def pobierz(url: str) -> bytes:
@@ -170,23 +197,6 @@ def jeden(wiersz: tuple) -> dict:
 
     kandydaci = []
 
-    if "O" in postacie:
-        cel = f"{kat}/{poz}-O.pdf"
-        zrodlo_o = bufor_wydawcy(pub, rok, poz)
-        try:
-            if zrodlo_o:
-                sciezka = zrodlo_o
-                skad = "bufor-wydawcy"
-            else:
-                if not os.path.exists(cel) or os.path.getsize(cel) < 100:
-                    with open(cel, "wb") as f:
-                        f.write(pobierz(f"{API}/{pub}/{rok}/{poz}/text/O/{postacie['O']}"))
-                sciezka = cel
-                skad = "pobrane-O"
-            kandydaci.append(("O", skad, sciezka, z_pdf(sciezka)))
-        except Exception as blad:
-            wynik["blad_O"] = str(blad)[:120]
-
     if "H" in postacie:
         cel = f"{kat}/{poz}-H.html"
         try:
@@ -198,9 +208,52 @@ def jeden(wiersz: tuple) -> dict:
                     with open(cel, "wb") as f:
                         f.write(pobierz(f"{API}/{pub}/{rok}/{poz}/text.html"))
                 sciezka, skad = cel, "pobrane-H"
-            kandydaci.append(("H", skad, sciezka, z_html(sciezka)))
+            kandydaci.append(("H", skad, sciezka,
+                              wydobyte(f"{kat}/{poz}-H.wydobyte.txt",
+                                       lambda: z_html(sciezka))))
         except Exception as blad:
             wynik["blad_H"] = str(blad)[:120]
+
+    # skan pozycji ściągamy dopiero wtedy, gdy postać HTML nie wystarcza:
+    # nie ma jej, jest zaślepką, mówi o cudzej pozycji albo urywa się na
+    # zapowiedzi załącznika. Skany bywają zszytymi tomami po kilkaset MB.
+    tekst_h = kandydaci[0][3] if kandydaci else ""
+    html_wystarcza = (
+        bool(kandydaci)
+        and niebiale(tekst_h) >= 300
+        and zgodnosc_tytulu(tytul, tekst_h) >= 0.3
+        and pozycja_dokumentu(tekst_h, str(poz))[0] != "obca-pozycja-przewaza"
+        and not any(z in tekst_h[-400:] for z in ZAPOWIEDZ_ZALACZNIKA)
+    )
+    wynik["html_wystarcza"] = html_wystarcza
+
+    if not html_wystarcza:
+        if "O" in postacie:
+            cel = f"{kat}/{poz}-O.pdf"
+            zrodlo_o = bufor_wydawcy(pub, rok, poz)
+            try:
+                if zrodlo_o:
+                    sciezka = zrodlo_o
+                    skad = "bufor-wydawcy"
+                else:
+                    adres = f"{API}/{pub}/{rok}/{poz}/text/O/{postacie['O']}"
+                    if not os.path.exists(cel) or os.path.getsize(cel) < 100:
+                        rozmiar = objetosc(adres)
+                        if rozmiar > LIMIT_SKANU:
+                            wynik["skan_bajtow"] = rozmiar
+                            wynik["skan_pominiety"] = "ponad-limitem"
+                            raise StopIteration("skan ponad limitem")
+                        with open(cel, "wb") as f:
+                            f.write(pobierz(adres))
+                    sciezka = cel
+                    skad = "pobrane-O"
+                kandydaci.append(("O", skad, sciezka,
+                                  wydobyte(f"{kat}/{poz}-O.wydobyte.txt",
+                                           lambda: z_pdf(sciezka))))
+            except StopIteration:
+                pass
+            except Exception as blad:
+                wynik["blad_O"] = str(blad)[:120]
 
     oceny = []
     for postac, skad, sciezka, tresc in kandydaci:
@@ -231,12 +284,17 @@ def jeden(wiersz: tuple) -> dict:
         wynik["powod"] = ";".join(powody) or "brak-postaci-ogloszonej"
         return wynik
 
-    # postać HTML jest czystsza (bez nagłówków bieżących stron); skan wchodzi,
-    # gdy niesie istotnie więcej treści
-    najlepszy = max(oceny, key=lambda o: o[0])
-    html = [o for o in oceny if o[1] == "H"]
-    if html and html[0][0] >= najlepszy[0] * 0.9:
-        najlepszy = html[0]
+    # postać HTML jest czystsza — nie niesie nagłówków bieżących stron ani
+    # szumu odczytu skanu — więc wygrywa wszędzie tam, gdzie wystarcza.
+    # Gdy nie wystarcza, pierwszeństwo ma skan pozycji, choćby był krótszy:
+    # to on niesie załącznik, na którego zapowiedzi HTML się urywa.
+    skany = [o for o in oceny if o[1] == "O"]
+    if html_wystarcza:
+        najlepszy = next(o for o in oceny if o[1] == "H")
+    elif skany:
+        najlepszy = skany[0]
+    else:
+        najlepszy = max(oceny, key=lambda o: o[0])
     znakow, postac, skad, sciezka, tresc = najlepszy
 
     plik_tekstu = f"{kat}/{poz}-ogloszony.txt"
@@ -283,7 +341,8 @@ def main() -> None:
     kolumny = ["akt_id", "eli", "typ", "stan", "wybrana_postac", "postacie",
                "znakow_bazy", "znakow_ogloszony", "znakow_O", "znakow_H",
                "tytul_O", "tytul_H", "pozycja_O", "pozycja_H", "stan_na",
-               "zrodlo", "plik_tekstu", "powod", "blad", "blad_O", "blad_H"]
+               "zrodlo", "plik_tekstu", "powod", "blad", "blad_O", "blad_H",
+               "skan_pominiety", "skan_bajtow", "html_wystarcza"]
     with open(nazwa_wykazu, "w", encoding="utf-8") as f:
         f.write("\t".join(kolumny + ["obwieszczenia"]) + "\n")
         for w in wyniki:
