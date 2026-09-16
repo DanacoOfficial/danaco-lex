@@ -111,58 +111,68 @@ to rząd **390 GB**. Dlatego po każdym roczniku uruchamiany jest wyciąg tekstu
 w składzie jest i ma treść. Bezpiecznik 250 GiB w `pobierz.py` odnosi się do wolnego miejsca,
 nie do rozmiaru pobrania — przy 235 GB wolnego zatrzymywał bieg na starcie.
 
-## Droga hurtowa zamiast pliku po pliku (rozpoznanie 2026-09-16)
+## Droga hurtowa zamiast pliku po pliku (rozpoznanie 2026-09-16, ze sprostowaniem)
 
 Pytanie brzmiało, czy jest paczka za miesiąc albo rocznik. **Paczki nie ma** — sprawdzone
 na dolnośląskim: `/api/eli/acts/{KOD}/{rok}/zip` → 400, `GetActsZip.ashx` → 404,
 `GetBookPdf.ashx` → 404, `GetActPdf.ashx` bez pozycji → 404, `/oai` → 404, brak Swaggera.
-Systemu OAI-PMH ani zrzutu rocznika te instancje nie wystawiają.
+OAI-PMH ani zrzutu rocznika te instancje nie wystawiają.
 
-Są za to dwie rzeczy, które zmieniają rachunek mocniej niż paczka.
-
-### 1. Metryka hurtem: jedno żądanie na miesiąc
+### Co z tego zostaje: metryka hurtem, jedno żądanie na miesiąc
 
 `GET /api/positions?year=RRRR&month=M&isList=true` oddaje **komplet metryki całego miesiąca**
 w jednym żądaniu — dolnośląskie, styczeń 2024: 815 pozycji, 870 KB JSON. Każda pozycja niesie
 `Oid`, `Title`, `Subject`, `CaseNumber`, `ActDate`, `PublicationDate`, `LegalActType`,
 `Publisher`/`PublishersList`, `HasExpired`, `Position`, `JournalNumber` oraz `PdfUrl`
 i `PdfBookUrlList`. To **12 żądań na województwo-rocznik** zamiast jednego żądania metryki
-na akt. Dla 16 województw i ok. 20 roczników: rząd **4 tysięcy żądań** na całą metrykę kraju.
+na akt; dla 16 województw i ok. 20 roczników rząd 4 tysięcy żądań na metrykę całego kraju.
+**Ta droga jest dobra i warta użycia przy budowaniu wykazów.**
 
-### 2. Tekst zamiast PDF: `text.html`
+### OSTRZEŻENIE: `text.html` NIE zastępuje PDF-a. Nie przestawiać na niego biegu
 
-`GET /api/eli/acts/{KOD}/{rok}/{poz}/text.html` oddaje **osnowę aktu jako czysty HTML**.
-Sprawdzone na ośmiu instancjach, w tym na rocznikach najstarszych — wszędzie 200 z treścią:
+`GET /api/eli/acts/{KOD}/{rok}/{poz}/text.html` odpowiada 200 i oddaje tekst, więc na pierwszy
+rzut oka wygląda na sto razy tańszy zamiennik PDF-a. **Jest to złudzenie i kosztowałoby utratę
+treści w całym zbiorze prawa miejscowego.**
 
-| instancja | kod | rocznik | znaków tekstu |
-|---|---|---:|---:|
-| edzienniki.duw.pl | POL_WOJ_DS | 2024 | 2 739 |
-| edziennik.lublin.uw.gov.pl | POL_WOJ_LB | 2024 | 2 122 |
-| edziennik.gdansk.uw.gov.pl | POL_WOJ_PM | 2024 | 1 531 |
-| dzienniki.slask.eu | POL_WOJ_SL | 2024 | 1 280 |
-| edziennik.poznan.uw.gov.pl | POL_WOJ_WP | 2024 | 2 343 |
-| edziennik.malopolska.uw.gov.pl | POL_WOJ_MP | **1999** | 2 343 |
-| duwo.opole.uw.gov.pl | POL_WOJ_OP | **2001** | 3 101 |
-| edziennik.rzeszow.uw.gov.pl | POL_WOJ_PK | **2005** | 5 234 |
+`text.html` oddaje **samą osnowę**: podstawę prawną i formułę „uchwala się, co następuje".
+Treść normatywna — tabele budżetowe, wykazy, plany, wzory — siedzi w **załącznikach, których
+HTML nie niesie**. Dla uchwał budżetowych i planów zagospodarowania **załącznik jest aktem**;
+osnowa bez niego to kilka zdań o niczym.
 
-Próba dziesięciu pozycji rozrzuconych po roczniku 2024 dolnośląskiego: **zero pustych**,
-mediana 1 667 znaków. Te same akty w PDF: 216 KB, 499 KB, 751 KB.
+Pomiar, śląskie 2024 (`dzienniki.slask.eu`, `POL_WOJ_SL`):
 
-**Rachunek.** PDF-y kraju to rząd 390 GB (pomiar mazowieckiego: 1,8 MB na akt) plus wyciąg
-tekstu plus OCR tam, gdzie warstwy tekstowej nie ma. Tekst z `text.html` to rząd **2 GB**
-na cały kraj, gotowy do składu, bez wyciągu i bez OCR. To dwa rzędy wielkości, a przy
-tym znika bezpiecznik miejsca i kasowanie PDF-ów po każdym roczniku.
+| pozycja | `text.html` | `text.pdf` przez `pdftotext` | PDF |
+|---|---:|---:|---:|
+| 50 (zmiana uchwały budżetowej, Rada Gminy Brenna) | **313 słów** | **4 850 słów** | 2,2 MB |
+| 100 | **238 słów** | **10 636 słów** | 3,2 MB |
 
-### Czego to nie załatwia — do sprawdzenia przed przestawieniem biegu
+Różnica piętnasto- i czterdziestokrotna, nie zaokrąglenie. PDF-y mają warstwę tekstową,
+więc `pdftotext` bierze z nich komplet bez OCR.
 
-* **Załączniki.** `text.html` oddaje osnowę aktu. Pozycja 3000/2024 dolnośląskiego ma PDF
-  751 KB przy 1 411 znakach tekstu — nadwyżka to niemal na pewno załączniki (tabele, mapy,
-  wzory formularzy) jako obrazy. Dla aktów budżetowych i planów zagospodarowania załącznik
-  bywa istotą aktu. **Zmierzyć udział takich aktów**, zanim PDF zostanie odpuszczony.
-* Sprawdzone osiem instancji z szesnastu. Zanim bieg się przestawi — sprawdzić pozostałe,
-  w tym dwie trudne (mazowieckie przez przeglądarkę, kujawsko-pomorskie z `danaco-system`).
-* Zapis podpisany (`GetFileXml.ashx?signature=true&id={Oid}`, ok. 7 KB) to **wiza aktu**,
-  czyli koperta podpisu, nie treść — jako źródło tekstu nie służy.
+**Wniosek: droga PDF + `pdftotext`, którą biegi idą teraz, jest właściwa i zostaje.**
 
-**Zalecenie:** pobierać `text.html` dla wszystkiego, a PDF **tylko** dla aktów, w których
-pomiar wykaże załącznik istotny. Metrykę brać z `/api/positions`, nie z metryki per akt.
+### Skąd wzięło się błędne zalecenie — żeby nikt nie powtórzył tej drogi
+
+Pierwsza wersja tego rozdziału zalecała pobieranie `text.html` dla wszystkiego i PDF tylko
+tam, gdzie załącznik jest istotny, powołując się na rachunek „390 GB kontra 2 GB". Rachunek
+co do objętości był prawdziwy, a zalecenie mimo to złe, bo pomiar mierzył nie to, co trzeba:
+sprawdzał, **czy `text.html` w ogóle coś oddaje** (dziesięć pozycji, zero pustych, mediana
+1 667 znaków), i zestawiał to z **rozmiarem PDF-a w bajtach**. Rozmiar PDF-a nie mówi nic
+o tym, ile tekstu w nim jest. Wystarczyło raz uruchomić `pdftotext` i porównać tekst z tekstem —
+wtedy różnica 313 do 4 850 słów byłaby widoczna od razu.
+
+Zastrzeżenie o załącznikach stało już w pierwszej wersji („dla aktów budżetowych i planów
+zagospodarowania załącznik bywa istotą aktu — zmierzyć udział takich aktów"), ale zalecenie
+zostało postawione **przed** tym pomiarem, zamiast po nim. Reguła na przyszłość: przy
+porównywaniu dwóch kanałów tekstu **mierzyć tekst wydobyty z obu**, nigdy tekstu z jednego
+wobec bajtów z drugiego, i nie zalecać przestawienia biegu, dopóki pomiar rozstrzygający
+nie jest wykonany.
+
+### Do czego `text.html` bywa przydatny
+
+Osnowa bez załączników nadaje się do rozpoznania i do kontroli — na przykład do szybkiego
+sprawdzenia podstawy prawnej albo do porównania z tym, co wyszło z PDF-a. Jako **jedyne**
+źródło treści aktu nie służy.
+
+Zapis podpisany (`GetFileXml.ashx?signature=true&id={Oid}`, ok. 7 KB) to **wiza aktu**,
+czyli koperta podpisu, nie treść — jako źródło tekstu też nie służy.
