@@ -88,6 +88,64 @@ przeciwko Polsce.
 | **data.europa.eu, Zenodo, Hugging Face** | brak korpusu polskiego; jedyny zbiór TSUE jest anglojęzyczny |
 | **SAOS jako źródło sądów administracyjnych** | `courtType=ADMINISTRATIVE` zwraca **zero** |
 
+## HUDOC — kanał zamknięty dla automatu przedstawiającego się uczciwie
+
+Sprawdzone 16.09.2026 przy próbie dociągnięcia treści **3 359 spraw ETPCz**, które
+stoją w bazie bez treści i nie mają pliku na dysku (`zrodla/03-orzecznictwo/etpcz-hudoc`).
+
+| identyfikator w `User-Agent` | odpowiedź `hudoc.echr.coe.int` |
+|---|---|
+| `DanacoLexBot/1.0 (+support@danaco-group.pl)` | **403** — przesłona Cloudflare „Just a moment…" |
+| `ClaudeBot/1.0` | **204** — puste ciało, zero treści |
+| strona główna, identyfikator własny | **403** |
+
+`robots.txt` nie rozstrzyga sprawy w żadną stronę: `hudoc.echr.coe.int/robots.txt`
+**nie istnieje** — adres oddaje powłokę aplikacji jednostronicowej z kodem 200, nie plik
+reguł. `www.echr.coe.int/robots.txt` istnieje, ma wyłącznie sekcję `User-Agent: *`
+i zakazuje tras wyszukiwania; **sekcji dla ClaudeBota ani żadnego innego automatu
+w nim nie ma**. Wcześniejsze ustne ustalenie o zapisie „ClaudeBot Disallow: /"
+nie potwierdziło się w pliku.
+
+Rozstrzyga zachowanie serwisu, nie plik reguł: **pod każdym uczciwie zadeklarowanym
+identyfikatorem automatu HUDOC treści nie wydaje.** Treść wychodzi dopiero po podaniu
+się za przeglądarkę — tak działa zastany `pozyskiwanie/hudoc/pobierz_etpcz_pol.py`
+(`UA = "Mozilla/5.0"`), i tak powstało 6 217 plików leżących dziś na dysku.
+
+**Kanał uznany za zamknięty. Przesłony nie obchodzimy** — ani podszyciem się pod
+przeglądarkę, ani rozwiązywaniem wyzwania JavaScript (zasada Z22 z `PLAN-DOMKNIECIA-LEX-v3.md`:
+`robots.txt` i regulaminów nie obchodzimy, tylko legalny kanał). Skutek dla bazy:
+3 359 spraw ETPCz zostaje bez treści, wykaz w `kontrola/etpcz-do-pobrania.jsonl`
+(numer Danaco, `itemid` HUDOC, sygnatura skargi, język).
+
+Drogi wyjścia, każda wymaga decyzji Operatora, nie biegu agenta:
+zapytanie do ECHR o dostęp maszynowy albo o zrzut zbioru; sprawdzenie, czy sprawy
+te są w zbiorach pochodnych (CLIN, zbiory uczelniane); odpuszczenie warstwy —
+5 635 spraw ETPCz z treścią w bazie zostaje nietknięte.
+
+### Do decyzji Operatora: metoda, którą pobrano materiał zastany
+
+`pozyskiwanie/hudoc/pobierz_etpcz_pol.py` przedstawia się jako `Mozilla/5.0`, czyli
+**podaje się za przeglądarkę**. Tą drogą powstało 6 217 plików leżących dziś
+w `zrodla/03-orzecznictwo/etpcz-hudoc` i treść 5 635 spraw stojących w bazie.
+
+Rozstrzygnięcie koordynatora z 16.09.2026: **materiał zostaje, metoda ma być opisana,
+a nie powtarzana.** Skrypt nie jest uruchamiany ponownie. Zmiana identyfikatora
+na uczciwy sprawia, że serwis nie wydaje treści (403 albo 204), więc skrypt w obecnej
+postaci jest albo nieskuteczny, albo działa przez podszycie — trzeciej możliwości nie ma.
+
+Do rozstrzygnięcia przez Operatora, poza zakresem biegów agenta:
+
+* czy materiał pobrany tą metodą zostaje w bazie produkcyjnej,
+* czy występujemy do ECHR o zgodę albo o dostęp maszynowy, co zalegalizowałoby
+  zarówno materiał zastany, jak i brakujące 3 359 spraw,
+* czy skrypt zostaje w repozytorium jako zapis historii, czy jest wycofany.
+
+Do czasu rozstrzygnięcia skrypt traktować jako **nieczynny**.
+
+Ta sama uwaga dotyczy każdego innego kanału, w którym `User-Agent` nie mówi prawdy —
+przy dopisywaniu nowego źródła sprawdzać to na równi z `robots.txt`.
+
+
 ## Luka czasowa w CELLAR
 
 Metadane są niemal bieżące — najnowszy wpis polski nosi datę sprzed czterech dni.

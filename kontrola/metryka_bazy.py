@@ -188,8 +188,23 @@ def main() -> int:
         ("— w tym obowiązujące dziś", "select count(*) from akty.brzmienie where upper_inf(obowiazuje)"),
         ("Orzeczenia", "select count(*) from orzecznictwo.orzeczenie"),
         ("Powołania przepisów w orzeczeniach", "select count(*) from orzecznictwo.powolanie"),
-        ("Tezy", "select count(*) from pismiennictwo.teza"),
+        ("Tezy — łącznie", "select count(*) from pismiennictwo.teza"),
+        # Rozdzielenie wymuszone tym, że sama liczba tez wprowadzała w błąd:
+        # 82 % pozycji tabeli to fragmenty uzasadnień, które normy tezy nie mają
+        # z natury. Patrz dokumentacja/TEZY-I-FRAGMENTY-UZASADNIEN.md.
+        ("— w tym tezy właściwe", "select count(*) from pismiennictwo.teza"
+                                  " where postac = 'teza'"),
+        ("— w tym fragmenty uzasadnień (bez normy z natury)",
+         "select count(*) from pismiennictwo.teza"
+         " where postac = 'fragment-uzasadnienia'"),
+        ("— tezy właściwe z przypisaną normą",
+         "select count(distinct t.id) from pismiennictwo.teza t"
+         " join pismiennictwo.norma_tezy n on n.teza_id = t.id"
+         " where t.postac = 'teza'"),
         ("Autotezy", "select count(*) from pismiennictwo.autoteza"),
+        ("— autotezy z przypisaną normą",
+         "select count(distinct autoteza_id) from pismiennictwo.norma_tezy"
+         " where autoteza_id is not null"),
         ("Linie orzecznicze", "select count(*) from pismiennictwo.linia"),
         ("Komentarze", "select count(*) from pismiennictwo.komentarz"),
         ("**Indeks Danaco LEX — wszystkie byty**", "select count(*) from wspolne.indeks"),
