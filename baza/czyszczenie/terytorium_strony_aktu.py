@@ -26,6 +26,8 @@ NAZWA = (r"[A-ZŁŚŻŹĆÓĄĘŃ][\w-]*"
          r"|\s+[A-ZŁŚŻŹĆÓĄĘŃ][\w-]*){0,3}")
 # Nazwa powiatu i wojewodztwa jest przymiotnikowa, bywa dwuczlonowa ("warszawskim zachodnim").
 PRZYMIOTNIK = r"[A-ZŁŚŻŹĆÓĄĘŃ][\w-]*(?:\s+[A-Za-zŁŚŻŹĆÓĄĘŃ][\w-]*(?:skim|skiego|ski|nim|nie))?"
+# Nazwa powiatu i wojewodztwa bywa w komparycji pisana mala litera ("powiatem goldapskim").
+PRZYMIOTNIK_MALA = r"[A-Za-zŁŚŻŹĆÓĄĘŃ][\w-]*(?:\s+[A-Za-zŁŚŻŹĆÓĄĘŃ][\w-]*(?:skim|skiego|ski|nim|nie))?"
 
 
 def _obie_wielkosci(rdzen: str) -> str:
@@ -35,10 +37,12 @@ def _obie_wielkosci(rdzen: str) -> str:
 
 G = _obie_wielkosci("Gmin") + r"[ąayęĄAYĘ]"
 WZORCE = [
-    ("wojewodztwo", re.compile(_obie_wielkosci("Wojewódz")
-                               + r"(?:twem|twa|twu|two|TWEM|TWA|TWU|TWO)\s+(" + PRZYMIOTNIK + r")")),
-    ("powiat", re.compile(_obie_wielkosci("Powiat")
-                          + r"(?:em|u|owi|a|EM|U|OWI|A|)\s+(?:[ZzŻż]iemskim\s+)?(" + PRZYMIOTNIK + r")")),
+    ("wojewodztwo", re.compile(r"(?i)\bwojewódz(?:twem|twa|twu|two)\s+(" + PRZYMIOTNIK_MALA + r")")),
+    ("powiat", re.compile(r"(?i)\bpowiat(?:em|u|owi|a|)\s+(?:ziemskim\s+)?(" + PRZYMIOTNIK_MALA + r")")),
+    ("powiat_organ", re.compile(r"(?i)\bstarost[ąa]\s+(" + PRZYMIOTNIK_MALA + r")")),
+    ("gmina_organ", re.compile(
+        r"(?i)\b(?:wójtem|burmistrzem|prezydentem)\s+(?:miasta\s+i\s+gminy\s+|gminy\s+i\s+miasta\s+"
+        r"|gminy\s+|miasta\s+)?(" + NAZWA + r")")),
     ("powiat_siedziba", re.compile(_obie_wielkosci("Powiat")
                                    + r"(?:em|u|owi|a|EM|U|OWI|A|)\s+[Ww](?:e)?\s+(" + NAZWA + r")")),
     ("gmina_miejska", re.compile(
@@ -75,6 +79,11 @@ STOP = re.compile(
     r"|Dalej|Strona|Stron|Lider|Partner|Ul|Nr|Województw|Powiat|Gmin|Miast)", re.IGNORECASE)
 
 WZ_POMIEDZY = re.compile(r"\b(?:pomiędzy|pomiedzy|między|miedzy)\b", re.IGNORECASE)
+# Slowo wiazace strony musi stac przy zawarciu aktu dwustronnego. W sprawozdaniu budzetowym
+# "pomiedzy" tez pada, a stojace za nim nazwy stronami porozumienia nie sa.
+WZ_ZAWARCIE = re.compile(r"(?i)\bzawart|\bzawiera|\bporozumieni|\baneks|\bumow[ayę]\b|\bstronami\b")
+# Plik niosacy cala strone dziennika z kilkoma pozycjami: wada rozciecia stron, cudza dzialka.
+WZ_STRONA_ZBIORCZA = re.compile(r"Poz\.\s*\d+\s*,\s*\d+")
 # Komparycja konczy sie przed czescia normatywna albo przed formula zamykajaca strony.
 WZ_KONIEC = re.compile(r"§\s*1\b|\bNa\s+podstawie\b|\bo\s+następującej\s+treści\b")
 OKNO = 3000
@@ -88,6 +97,7 @@ WZ_OGON_BLOKU = re.compile(
     r"|\bktór[aey]\w*\s+reprezentuje\b")
 
 POZIOM_JEDNOSTKI = {"wojewodztwo": "wojewodztwo", "powiat": "powiat", "powiat_siedziba": "powiat",
+                    "powiat_organ": "powiat", "gmina_organ": "gmina",
                     "miasto": "gmina", "miasto_gmina": "gmina", "gmina": "gmina",
                     "gmina_miejska": "gmina", "gmina_wiejska": "gmina"}
 # Rodzaj gminy wskazany postacia wzmianki. Rejestr rozroznia gmine miejska (1), wiejska (2)
@@ -103,8 +113,15 @@ def komparycja(tekst: str) -> str:
     t = re.sub(r"\s+", " ", tekst)
     # Nazwa dwuczlonowa bywa rozstrzelona spacjami wokol lacznika ("Czechowice - Dziedzice").
     t = re.sub(r"(?<=[a-ząćęłńóśźż])\s*[-–]\s*(?=[A-ZŁŚŻŹĆÓĄĘŃ])", "-", t)
-    m = WZ_POMIEDZY.search(t)
-    okno = t[m.end():m.end() + OKNO] if m else t[:OKNO]
+    if WZ_STRONA_ZBIORCZA.search(t[:3000]):
+        return ""
+    # Bez slowa wiazacego strony nie ma komparycji. Poczatek pliku to naglowek dziennika,
+    # a nazwa wojewodztwa z winiety nie jest strona aktu.
+    m = next((m for m in WZ_POMIEDZY.finditer(t)
+              if WZ_ZAWARCIE.search(t[max(0, m.start() - 400):m.start()])), None)
+    if not m:
+        return ""
+    okno = t[m.end():m.end() + OKNO]
     k = WZ_KONIEC.search(okno)
     return okno[:k.start()] if k else okno
 
@@ -128,11 +145,16 @@ def wzmianki(blok: str) -> list[tuple[str, str]]:
             nazwa = m.group(1).strip(" .,;-–—")
             if not nazwa or STOP.match(nazwa):
                 continue
-            if rodzaj in ("powiat", "wojewodztwo") and not WZ_PRZYMIOTNIK.search(nazwa.split()[0]):
+            if (rodzaj in ("powiat", "powiat_organ", "wojewodztwo")
+                    and not WZ_PRZYMIOTNIK.search(nazwa.split()[0])):
                 continue
             trafienia.append((m.start(), rodzaj, nazwa))
     trafienia.sort()
-    return [(r, n) for _, r, n in trafienia]
+    wynik = [(r, n) for _, r, n in trafienia]
+    # Wojewodztwo bywa czescia adresu strony ("Plac Wolnosci 17, wojewodztwo dolnoslaskie").
+    # Strona aktu stoi na poczatku bloku, adres dalej, wiec wojewodztwo liczy sie tylko
+    # jako wzmianka pierwsza.
+    return [wynik[0]] + [(r, n) for r, n in wynik[1:] if r != "wojewodztwo"] if wynik else []
 
 
 def _skroc(nazwa: str) -> list[str]:

@@ -164,3 +164,41 @@ były kompletne. Deklaracje można trzymać, ale stronę składu **przeliczaj pr
 | `przyjmij_z_vps.sh` | przerzut tekstu z VPS-ów do składu głównego |
 
 Danaco Core CRS v1.1.0 / © Danaco Holding Group
+
+## Stan prawny aktu miejscowego — słownik i sposób ustalania
+
+Stan: 16.09.2026. Biegi `stan-miejscowy-20260916`, `-v2-`, `-v3-`.
+Skrypty: `baza/naprawy/37` … `41`.
+
+### Wartości `akt_miejscowy.stan_prawny`
+
+| Wartość | Znaczenie | `stan_pewnosc` |
+|---|---|---|
+| `uchylony` | akt utracił moc | `fakt` albo `wnioskowanie` |
+| `zmieniony` | stwierdzono nieważność albo uchylono **część** aktu | `fakt` |
+| `nie-podlega` | akt z natury jednorazowy — wykonuje się i wygasa, nikt go nie uchyla (budżet, absolutorium, nadanie nazwy, rozstrzygnięcie nadzoru, wyrok, sprawozdanie) | `natura-aktu` |
+| `wchloniety` | akt zmieniający — po wejściu w życie nie ma bytu samodzielnego, jego treść żyje w akcie macierzystym | `natura-aktu` |
+| `nieustalony` | nie wiemy — i to jest uczciwa odpowiedź, nie luka do zasypania domysłem | `null` |
+
+`nieustalony` nie może znaczyć naraz „obowiązuje", „wygasł", „nie podlega" i „nie
+wiemy". Kolumny `stan_zrodlo` i `stan_pewnosc` mówią, skąd wartość pochodzi;
+`stan_data` — od kiedy.
+
+### Dwa sposoby pracy sprawdzone w tym biegu — stosuj je, nie wymyślaj od nowa
+
+**1. Data cyfrowa liczy się wyłącznie po zwrocie „z dnia".**
+W klauzulach derogacyjnych data bywa zapisana `31.05.2017`, `31-05-2017`,
+`2017-05-31`, `31/05/2017`, `31.05.17` oraz miesiącem rzymskim `31 V 2017`.
+Bez zastrzeżenia „z dnia" wzorzec bierze numer uchwały (`XX/5/2017`) za datę.
+Zastrzeżenie kosztuje ok. 7 % trafień i kupuje pewność — wymiana we właściwą
+stronę. Wzorce: `baza/naprawy/39_stan_prawny_miejscowy_odczyt_v2.py`.
+
+**2. Wielkie akty czytaj oknami z początku i końca, nigdy w całości.**
+Uchwały budżetowe z załącznikami sięgają setek megabajtów: w
+`prawo_miejscowe_budowa.tekst_aktu` stoi **1 551 aktów powyżej 2 MB, łącznie
+20 GB, największy 288 MB**. Wzięte w całości zabierają kilkanaście GB na proces
+i wywracają bieg. Sposób: powyżej progu 2 MB pobieraj `substring(tekst from 1 for
+400000) || ' ' || right(tekst, 400000)` — klauzula derogacyjna stoi w części
+normatywnej na początku albo w zakończeniu, nigdy w środku załącznika
+tabelarycznego. Przy dwóch procesach szczyt pamięci wyniósł 5,1 GB, poza
+największymi aktami ok. 0,9 GB. Żadnego aktu nie trzeba pomijać.

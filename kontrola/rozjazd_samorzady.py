@@ -47,8 +47,9 @@ SAMORZADY: dict[str, dict] = {
     "krk":   {"zawod": "komornicy", "wydawca": 1,
               "stan": "ogłasza jeden akt własny (Kodeks Etyki 2020); reszta to "
                       "przedruki ustaw z ISAP, te stoją w gałęzi DzU"},
-    "kidp":  {"zawod": "doradcy podatkowi", "wydawca": 578,
-              "stan": "do wzięcia: treść w HTML, droga przez kidp.pl/sitemap.xml"},
+    "kidp":  {"zawod": "doradcy podatkowi", "wydawca": 6,
+              "stan": "ogłasza sześć plików w dziale prawa korporacyjnego i tyle; "
+                      "sitemap.xml ma 23 adresy, żadnego działu uchwał"},
     "pibr":  {"zawod": "biegli rewidenci", "wydawca": 1233, "stan": "pobrane"},
     "iarp":  {"zawod": "architekci", "wydawca": 1449, "stan": "pobrane"},
     "piib":  {"zawod": "inżynierowie budownictwa", "wydawca": 0,
@@ -56,12 +57,12 @@ SAMORZADY: dict[str, dict] = {
     "nil":   {"zawod": "lekarze i dentyści", "wydawca": 8301, "stan": "pobrane (OCR)"},
     "kilw":  {"zawod": "lekarze weterynarii", "wydawca": 673, "stan": "pobrane"},
     "nia":   {"zawod": "farmaceuci", "wydawca": 177, "stan": "pobrane (OCR)"},
-    "kidl":  {"zawod": "diagności laboratoryjni", "wydawca": 2060,
-              "stan": "do wzięcia: tabela HTML, kidl.org.pl/legislation-act/index"},
+    "kidl":  {"zawod": "diagności laboratoryjni", "wydawca": 2695, "stan": "pobrane"},
     "pirp":  {"zawod": "rzecznicy patentowi", "wydawca": 6,
               "stan": "ogłasza sześć plików i tyle — uchwał Krajowej Rady nie publikuje"},
-    "nipip": {"zawod": "pielęgniarki i położne", "wydawca": 541,
-              "stan": "do wzięcia: treść w HTML, REST nipip.pl/wp-json/wp/v2/posts"},
+    "nipip": {"zawod": "pielęgniarki i położne", "wydawca": 2907,
+              "stan": "pobrane; „wydawca” to wszystkie wpisy serwisu — oznaczenie "
+                      "aktu niesie 303, reszta to aktualności"},
     "kif":   {"zawod": "fizjoterapeuci", "wydawca": 525, "stan": "pobrane"},
     "kirm":  {"zawod": "ratownicy medyczni", "wydawca": 398, "stan": "pobrane"},
 }

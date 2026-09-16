@@ -124,7 +124,7 @@ def main() -> None:
         "VALUES (%s, %s, %s, %s, %s) RETURNING id",
         (BIEG, "baza/naprawy/45_wczytaj_tekst_ogloszony.py", czas,
          psycopg.types.json.Jsonb({"opis": "wczytanie tekstu ogloszonego",
-                                   "tryb": tryb}), "w toku")).fetchone()[0]
+                                   "tryb": tryb}), "ok")).fetchone()[0]
     con.commit()
 
     licznik = {"wczytany-tekst-ogloszony": 0, "brzmienie-przeniesione": 0,
@@ -208,11 +208,11 @@ def main() -> None:
         # 3. brzmienie nieurzędowe do tabeli pochodnych — zanim zniknie z akt_tekst
         wstawione = con.execute(
             "INSERT INTO akty.akt_tekst_zlozony (akt_id, postac, stan_na, tekst, "
-            "znakow, zrodlo_plik, odpowiada_stanowi_biezacemu, powod_oceny, "
+            "zrodlo_plik, odpowiada_stanowi_biezacemu, powod_oceny, "
             "bieg_id, sposob_wydobycia, zlozyl) "
-            "VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) "
+            "VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) "
             "ON CONFLICT (akt_id, postac) DO NOTHING RETURNING akt_id",
-            (akt_id, POSTAC_POCHODNA, stary[3], stary[1], stary[2],
+            (akt_id, POSTAC_POCHODNA, stary[3], stary[1],
              stary[5], stary[7],
              "brzmienie zlozone przez rejestr ELI (postac T), zdjete z pozycji "
              "wydania pierwotnego przy dociagu tekstu ogloszonego",
@@ -228,11 +228,11 @@ def main() -> None:
         # 5. wiersz bazy bierze to, co stoi w składzie
         con.execute(
             "UPDATE akty.akt_tekst SET postac = 'tekst ogloszony', tekst = %s, "
-            "znakow = %s, zrodlo_plik = %s, powod_oceny = %s, "
+            "zrodlo_plik = %s, powod_oceny = %s, "
             "odpowiada_stanowi_biezacemu = false, sposob_wydobycia = %s, "
             "stan_na = coalesce((SELECT data_aktu FROM akty.akt WHERE id = %s), stan_na) "
             "WHERE akt_id = %s",
-            (nowy_tekst, niebiale(nowy_tekst),
+            (nowy_tekst,
              os.path.relpath(plik_skladu, KORZEN), POWOD_OGLOSZONY,
              "parsuj_eli_html" if wiersz["wybrana_postac"] == "H"
              else "pdftotext z postaci PDF API ELI",
