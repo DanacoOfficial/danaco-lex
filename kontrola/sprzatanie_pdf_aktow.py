@@ -38,7 +38,8 @@ KATALOGI = [
     "zrodla/01-akty-prawne/eli-T",
     "zrodla/01-akty-prawne/eli-T-stara-konwencja",
     "zrodla/01-akty-prawne/eli-pdf-wydania",
-    "zrodla/01-akty-prawne/eli-U",
+    # eli-U (teksty ujednolicone) zostaje: nie wchodzi do skladu, wiec nie ma w skladzie
+    # tekstu, ktory by go zastapil — kasowanie zabralo by jedyny egzemplarz
     "zrodla/01-akty-prawne/odzysk-20260916",
     "zrodla/01-akty-prawne/lokalne",
     # samorzady zawodowe rozstrzyga osobny bieg — nazwy opisowe, dopasowanie po tresci
