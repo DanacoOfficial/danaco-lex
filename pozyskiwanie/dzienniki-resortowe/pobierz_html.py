@@ -164,8 +164,12 @@ def roczniki_govpl(adres: str) -> dict[int, str]:
 
 
 def pozycje_wordpress(adres: str) -> list[dict]:
+    return pozycje_wordpress_z_tresci(strona(adres))
+
+
+def pozycje_wordpress_z_tresci(tresc: str) -> list[dict]:
     zebrane = []
-    for wiersz in wiersze_tabel(strona(adres)):
+    for wiersz in wiersze_tabel(tresc):
         odsylacz = re.search(r'href="([^"]*download\.php\?id=\d+)"', wiersz)
         if not odsylacz:
             continue
@@ -231,9 +235,11 @@ def pozycje_mkidn_zeszyty(tresc: str) -> list[dict]:
 
 def pozycje_govpl(adres: str) -> list[dict]:
     """Wiersz tabeli aktu ma odsyłacz do załącznika; pierwsza komórka niesie
-    numer pozycji (albo liczbę porządkową), reszta tytuł i datę ogłoszenia."""
+    numer pozycji (albo liczbę porządkową), reszta tytuł i datę ogłoszenia.
+    Część działów nie ma tabeli — akty wiszą wtedy listą załączników."""
+    tresc = strona(adres)
     zebrane = []
-    for wiersz in wiersze_tabel(strona(adres)):
+    for wiersz in wiersze_tabel(tresc):
         odsylacz = re.search(r'href="(?:https://www\.gov\.pl)?(/attachment/[0-9a-f-]+)"', wiersz)
         if not odsylacz:
             continue
@@ -247,6 +253,25 @@ def pozycje_govpl(adres: str) -> list[dict]:
                 "poz_ze_strony": int(numer.group(1)) if numer else None,
                 "tytul": opis,
                 "ogloszenie": data,
+            }
+        )
+    return zebrane or pozycje_govpl_zalaczniki(tresc)
+
+
+def pozycje_govpl_zalaczniki(tresc: str) -> list[dict]:
+    """Lista „Materiały": każdy akt to osobny odsyłacz do pliku, bez tabeli."""
+    wzor = r'(?is)<a class="file-download"[^>]+href="(/attachment/[0-9a-f-]+)"[^>]*>(.*?)</a>'
+    zebrane = []
+    for cel, opis in re.findall(wzor, tresc):
+        tytul = bez_znacznikow(
+            re.sub(r"(?is)<span class=\"(?:extension|details)\">.*?</span>", " ", opis)
+        )
+        zebrane.append(
+            {
+                "plik": PORTAL + cel,
+                "poz_ze_strony": None,
+                "tytul": tytul,
+                "ogloszenie": "",
             }
         )
     return zebrane
@@ -296,7 +321,10 @@ def jeden_akt(
     rok = rok_strony or rok_pdf or rok_z_wpisu(wpis)
     if not rok:
         return "bez_roku", {}
-    poz = poz_pdf or wpis.get("poz_ze_strony") or kolejny
+    # Na stronie rocznika pozycję podaje sam wydawca; tam, gdzie rocznika nie ma
+    # (jedna strona na wszystkie lata), zostaje nagłówek PDF-u.
+    poz = (wpis.get("poz_ze_strony") if rok_strony else None) or poz_pdf
+    poz = poz or wpis.get("poz_ze_strony") or kolejny
     cel = sciezka_aktu(galaz, katalog, skrot, rok, str(poz))
     metryka = {**wpis, "rok": rok, "poz": poz}
     if cel.exists() and cel.stat().st_size > PROG_ZNAKOW:
@@ -304,6 +332,21 @@ def jeden_akt(
     cel.parent.mkdir(parents=True, exist_ok=True)
     cel.write_text(tekst + "\n", encoding="utf-8")
     return "nowy", metryka
+
+
+def bez_powtorzen(pozycje: list[dict]) -> list[dict]:
+    """Ta sama pozycja bywa w tabeli kilka razy — raz tekst aktu, raz załącznik.
+    Zostaje pierwszy odsyłacz, bo pod nim wydawca kładzie ogłoszony tekst."""
+    widziane: set[int] = set()
+    zebrane = []
+    for wpis in pozycje:
+        numer = wpis.get("poz_ze_strony")
+        if numer is not None and numer in widziane:
+            continue
+        if numer is not None:
+            widziane.add(numer)
+        zebrane.append(wpis)
+    return zebrane
 
 
 def rok_z_wpisu(wpis: dict) -> int | None:
@@ -331,7 +374,14 @@ def zapisz_wykaz(katalog: str, rok: int, metryki: list[dict]) -> None:
 
 
 def typ_aktu(tytul: str) -> str:
-    for nazwa in ("Zarządzenie", "Obwieszczenie", "Komunikat", "Decyzja", "Porozumienie", "Umowa"):
+    for nazwa in (
+        "Zarządzenie",
+        "Obwieszczenie",
+        "Komunikat",
+        "Decyzja",
+        "Porozumienie",
+        "Umowa",
+    ):
         if tytul.lower().startswith(nazwa.lower()):
             return nazwa
     return ""
@@ -340,7 +390,7 @@ def typ_aktu(tytul: str) -> str:
 # ---------------------------------------------------------------- bieg
 
 
-def bieg(wybrane: set[str] | None, tylko_rozpoznanie: bool) -> None:
+def bieg(wybrane: set[str] | None, tylko_rozpoznanie: bool, watki: int = WATKI) -> None:
     DZIENNIK.parent.mkdir(parents=True, exist_ok=True)
     dziennik = DZIENNIK.open("a", encoding="utf-8")
 
@@ -369,12 +419,13 @@ def bieg(wybrane: set[str] | None, tylko_rozpoznanie: bool) -> None:
             except Exception as blad:
                 zapisz(f"{skrot} {rok} BLAD strony rocznika: {blad}")
                 continue
+            pozycje = bez_powtorzen(pozycje)
             zapisz(f"{skrot} {rok or 'wszystkie lata'} deklarowane={len(pozycje)}")
             if tylko_rozpoznanie:
                 continue
             licznik = {"nowy": 0, "byl": 0, "pusty": 0, "bez_roku": 0, "blad": 0}
             metryki: list[dict] = []
-            with ThreadPoolExecutor(max_workers=WATKI) as pula:
+            with ThreadPoolExecutor(max_workers=watki) as pula:
                 zlecenia = [
                     pula.submit(jeden_akt, galaz, katalog, skrot, rok, numer, wpis)
                     for numer, wpis in enumerate(pozycje, start=1)
@@ -401,9 +452,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--publikatory", help="skróty po przecinku, np. mrit,ndap")
     parser.add_argument("--rozpoznanie", action="store_true", help="tylko policz pozycje")
+    parser.add_argument(
+        "--watki", type=int, default=WATKI, help="jednoczesne pobrania; część serwisów dławi ruch"
+    )
     args = parser.parse_args()
     wybrane = {s.strip().lower() for s in args.publikatory.split(",")} if args.publikatory else None
-    bieg(wybrane, args.rozpoznanie)
+    bieg(wybrane, args.rozpoznanie, args.watki)
     return 0
 
 
