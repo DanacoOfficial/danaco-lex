@@ -110,3 +110,59 @@ to rząd **390 GB**. Dlatego po każdym roczniku uruchamiany jest wyciąg tekstu
 (`baza/segmentacja/lokalne_do_skladu.py`), a PDF-y kasuje Operator po sprawdzeniu, że tekst
 w składzie jest i ma treść. Bezpiecznik 250 GiB w `pobierz.py` odnosi się do wolnego miejsca,
 nie do rozmiaru pobrania — przy 235 GB wolnego zatrzymywał bieg na starcie.
+
+## Droga hurtowa zamiast pliku po pliku (rozpoznanie 2026-09-16)
+
+Pytanie brzmiało, czy jest paczka za miesiąc albo rocznik. **Paczki nie ma** — sprawdzone
+na dolnośląskim: `/api/eli/acts/{KOD}/{rok}/zip` → 400, `GetActsZip.ashx` → 404,
+`GetBookPdf.ashx` → 404, `GetActPdf.ashx` bez pozycji → 404, `/oai` → 404, brak Swaggera.
+Systemu OAI-PMH ani zrzutu rocznika te instancje nie wystawiają.
+
+Są za to dwie rzeczy, które zmieniają rachunek mocniej niż paczka.
+
+### 1. Metryka hurtem: jedno żądanie na miesiąc
+
+`GET /api/positions?year=RRRR&month=M&isList=true` oddaje **komplet metryki całego miesiąca**
+w jednym żądaniu — dolnośląskie, styczeń 2024: 815 pozycji, 870 KB JSON. Każda pozycja niesie
+`Oid`, `Title`, `Subject`, `CaseNumber`, `ActDate`, `PublicationDate`, `LegalActType`,
+`Publisher`/`PublishersList`, `HasExpired`, `Position`, `JournalNumber` oraz `PdfUrl`
+i `PdfBookUrlList`. To **12 żądań na województwo-rocznik** zamiast jednego żądania metryki
+na akt. Dla 16 województw i ok. 20 roczników: rząd **4 tysięcy żądań** na całą metrykę kraju.
+
+### 2. Tekst zamiast PDF: `text.html`
+
+`GET /api/eli/acts/{KOD}/{rok}/{poz}/text.html` oddaje **osnowę aktu jako czysty HTML**.
+Sprawdzone na ośmiu instancjach, w tym na rocznikach najstarszych — wszędzie 200 z treścią:
+
+| instancja | kod | rocznik | znaków tekstu |
+|---|---|---:|---:|
+| edzienniki.duw.pl | POL_WOJ_DS | 2024 | 2 739 |
+| edziennik.lublin.uw.gov.pl | POL_WOJ_LB | 2024 | 2 122 |
+| edziennik.gdansk.uw.gov.pl | POL_WOJ_PM | 2024 | 1 531 |
+| dzienniki.slask.eu | POL_WOJ_SL | 2024 | 1 280 |
+| edziennik.poznan.uw.gov.pl | POL_WOJ_WP | 2024 | 2 343 |
+| edziennik.malopolska.uw.gov.pl | POL_WOJ_MP | **1999** | 2 343 |
+| duwo.opole.uw.gov.pl | POL_WOJ_OP | **2001** | 3 101 |
+| edziennik.rzeszow.uw.gov.pl | POL_WOJ_PK | **2005** | 5 234 |
+
+Próba dziesięciu pozycji rozrzuconych po roczniku 2024 dolnośląskiego: **zero pustych**,
+mediana 1 667 znaków. Te same akty w PDF: 216 KB, 499 KB, 751 KB.
+
+**Rachunek.** PDF-y kraju to rząd 390 GB (pomiar mazowieckiego: 1,8 MB na akt) plus wyciąg
+tekstu plus OCR tam, gdzie warstwy tekstowej nie ma. Tekst z `text.html` to rząd **2 GB**
+na cały kraj, gotowy do składu, bez wyciągu i bez OCR. To dwa rzędy wielkości, a przy
+tym znika bezpiecznik miejsca i kasowanie PDF-ów po każdym roczniku.
+
+### Czego to nie załatwia — do sprawdzenia przed przestawieniem biegu
+
+* **Załączniki.** `text.html` oddaje osnowę aktu. Pozycja 3000/2024 dolnośląskiego ma PDF
+  751 KB przy 1 411 znakach tekstu — nadwyżka to niemal na pewno załączniki (tabele, mapy,
+  wzory formularzy) jako obrazy. Dla aktów budżetowych i planów zagospodarowania załącznik
+  bywa istotą aktu. **Zmierzyć udział takich aktów**, zanim PDF zostanie odpuszczony.
+* Sprawdzone osiem instancji z szesnastu. Zanim bieg się przestawi — sprawdzić pozostałe,
+  w tym dwie trudne (mazowieckie przez przeglądarkę, kujawsko-pomorskie z `danaco-system`).
+* Zapis podpisany (`GetFileXml.ashx?signature=true&id={Oid}`, ok. 7 KB) to **wiza aktu**,
+  czyli koperta podpisu, nie treść — jako źródło tekstu nie służy.
+
+**Zalecenie:** pobierać `text.html` dla wszystkiego, a PDF **tylko** dla aktów, w których
+pomiar wykaże załącznik istotny. Metrykę brać z `/api/positions`, nie z metryki per akt.
