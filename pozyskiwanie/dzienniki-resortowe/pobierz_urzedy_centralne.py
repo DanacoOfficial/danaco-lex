@@ -141,7 +141,14 @@ def roczniki(publikator: dict) -> list[int]:
 
 
 def pozycje_sip(publikator: dict, rok: int) -> list[dict]:
-    """Wiersze tabeli `table-listing`; UTK stronicuje wykaz parametrem `page`."""
+    """Wiersze tabeli `table-listing`; UTK stronicuje wykaz parametrem `page`.
+
+    Ogłoszony tekst leży w załączniku `/download/...`. Adres strony aktu z
+    końcówką `.pdf` też oddaje PDF, ale jest to wydruk strony serwisu — nagłówek
+    serwisu, adres i data wydruku zamiast treści aktu — więc go nie tykamy.
+    UTK podaje załącznik wprost w wierszu wykazu; ABW i GUM dopiero na stronie
+    aktu, stąd pole `strona_aktu` rozwiązywane przy pobraniu.
+    """
     zebrane: dict[int, dict] = {}
     for numer_strony in range(0, 40):
         adres = publikator["rocznik"].format(rok=rok)
@@ -154,18 +161,29 @@ def pozycje_sip(publikator: dict, rok: int) -> list[dict]:
             odnosnik = re.search(r'(?is)<a\s+href="([^"]+\.html)"', wiersz)
             if not numer or not odnosnik:
                 continue
+            zalacznik = re.search(r'(?is)href="(/download/[^"]+\.pdf)"', wiersz)
             poz = int(numer.group(1))
             zebrane.setdefault(
                 poz,
                 {
                     "poz": poz,
                     "tytul": bez_znacznikow(wiersz.split("</td>")[1]),
-                    "pdf": publikator["korzen"] + odnosnik.group(1)[: -len(".html")] + ".pdf",
+                    "pdf": publikator["korzen"] + zalacznik.group(1) if zalacznik else "",
+                    "strona_aktu": publikator["korzen"] + odnosnik.group(1),
                 },
             )
         if len(zebrane) == przed or "page=" not in tresc:
             break
     return sorted(zebrane.values(), key=lambda w: w["poz"])
+
+
+def zalacznik_aktu(strona_aktu: str) -> str:
+    """Pierwszy plik ogłoszenia podwieszony pod stroną aktu."""
+    trafienie = re.search(r'(?is)href="(/download/[^"]+\.pdf)"', strona(strona_aktu))
+    if not trafienie:
+        raise RuntimeError(f"brak załącznika na stronie {strona_aktu}")
+    korzen = "/".join(strona_aktu.split("/")[:3])
+    return korzen + trafienie.group(1)
 
 
 def pozycje_sip_lista(publikator: dict, rok: int) -> list[dict]:
@@ -256,7 +274,8 @@ def jeden_akt(skrot: str, katalog: str, rok: int, wpis: dict) -> str:
     cel = sciezka_aktu(GALAZ, katalog, skrot, rok, str(wpis["poz"]))
     if cel.exists() and cel.stat().st_size > PROG_ZNAKOW:
         return "byl"
-    tekst = tekst_z_pdf(sciagnij(wpis["pdf"]))
+    adres = wpis["pdf"] or zalacznik_aktu(wpis["strona_aktu"])
+    tekst = tekst_z_pdf(sciagnij(adres))
     if len(tekst) < PROG_ZNAKOW:
         return "pusty"
     cel.parent.mkdir(parents=True, exist_ok=True)

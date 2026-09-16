@@ -263,7 +263,9 @@ def pozycje_govpl(adres: str) -> list[dict]:
         odsylacz = re.search(r'href="(?:https://www\.gov\.pl)?(/attachment/[0-9a-f-]+)"', wiersz)
         if not odsylacz:
             continue
-        pola = [bez_znacznikow(k) for k in komorki(wiersz)]
+        # Komórka z odsyłaczem niesie samą etykietę („PDF", „Tekst zarządzenia") —
+        # tytułu w niej nie ma, więc do opisu nie wchodzi.
+        pola = [bez_znacznikow(k) for k in komorki(wiersz) if "/attachment/" not in k]
         numer = re.match(r"\s*(\d+)", pola[0]) if pola else None
         opis = " ".join(p for p in pola[1:] if p and not re.fullmatch(r"[\d.\-/ r]*", p))
         data = next((p for p in pola if re.search(r"\d{4}", p) and len(p) < 40), "")
