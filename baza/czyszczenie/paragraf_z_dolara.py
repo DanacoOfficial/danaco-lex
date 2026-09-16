@@ -10,21 +10,22 @@ Tam bajt odczytano wedle złej strony i podmiana jest odwracalna co do znaku.
 Tu glif odczytano błędnie i pewności co do znaku nie ma — stąd reguła wyłącznie
 kontekstowa i rejestr cofnięcia.
 
-REGUŁA (wedle rozstrzygnięcia Koordynatora; kodu biegu 123 Dziennika Ustaw nie
-było w drzewie w chwili pisania, więc jest napisana z jego opisu, nie skopiowana):
+REGUŁA — wzięta z biegu 123 Dziennika Ustaw (`.narzedzia/ocr/bin/ocr_akt.py`,
+commit b507c72), nie pisana od nowa. Trzy jego wzorce dotyczące znaku dolara:
 
-  * „$" zamienia się na „§" WYŁĄCZNIE w pozycji oznaczenia jednostki: na początku
-    wiersza albo po kropce kończącej zdanie;
-  * po znaku musi stać spacja i liczba, ewentualnie z literą („§ 12", „§ 3a");
-  * nigdy w środku zdania i nigdy bez następującej liczby.
+  * „$" na początku wiersza przed cyfrą albo liczbą rzymską;
+  * „$" przed liczbą w dowolnym miejscu, ale NIE po liczbie — dzięki temu „45$"
+    i „100 $" zostają nietknięte, a „w trybie $ 36 ust. 1" naprawia się;
+  * „ę" na początku wiersza przed numerem jednostki — ten sam błąd odczytu glifu.
 
-W polskim akcie prawnym kwotę zapisuje się „USD" albo słownie, więc znak dolara
-w tej pozycji jest praktycznie niemożliwy. Wszystko poza tą pozycją zostaje
-nietknięte — także „$" w środku zdania, który bywa prawdziwym odwołaniem do kwoty.
+Z jego zestawu NIE bierzemy wzorca na cyfrę 8 i literę S w tej pozycji. „81."
+bywa i paragrafem pierwszym, i punktem osiemdziesiątym pierwszym, a rozstrzygnąć
+tego bez treści sąsiedztwa nie sposób — rozstrzygnięcie Koordynatora.
 
-Cyfry 8 czytanej zamiast „§" ten bieg NIE rusza. „81." na początku wiersza bywa
-i paragrafem pierwszym, i punktem osiemdziesiątym pierwszym, a rozstrzygnąć tego
-bez treści sąsiedztwa nie sposób. Takie wiersze idą na listę do przeglądu.
+Podstawą rozszerzenia poza samą pozycję początku wiersza jest pomiar na NIA:
+wśród 392 znaków dolara, których nie ruszała reguła wąska, nie było ANI JEDNEJ
+prawdziwej kwoty — 180 stało przed „ust./pkt/lit.", 129 to „$1." bez spacji,
+77 to odwołania w środku zdania, 6 to śmieci OCR.
 
 Użycie:
     python3 baza/czyszczenie/paragraf_z_dolara.py --galaz SamorzadZaw/nia --sucho
@@ -46,9 +47,13 @@ BIEG = os.environ.get("BIEG", "paragraf-z-dolara-20260916")
 COFNIECIE = KORZEN / "baza" / "robocze" / BIEG
 RAPORT = KORZEN / "kontrola" / "paragraf-z-dolara.tsv"
 
-# Pozycja oznaczenia jednostki: początek wiersza albo koniec zdania, potem „$",
-# spacja (co najmniej jedna) i liczba, ewentualnie z literą.
-R_PODMIANA = re.compile(r"(?m)(?P<przed>^[ \t]*|(?<=[.!?])[ \t]+)\$(?P<po>[ \t]+\d+[a-zA-Z]?\b)")
+# Wzorce biegu 123, bez tego na cyfrę 8 i literę S.
+sys.path.insert(0, str(KORZEN / ".narzedzia" / "ocr" / "bin"))
+import ocr_akt                                                      # noqa: E402
+
+NA_OSMIU = re.compile(r"\[§8S\]")
+PODMIANY = [(w, z) for w, z in ocr_akt.NAPRAWY
+            if z == "§ " and not NA_OSMIU.search(w.pattern)]
 # Wiersz, w którym cyfra 8 stoi w pozycji oznaczenia jednostki — do przeglądu,
 # nie do podmiany.
 R_OSIEM = re.compile(r"(?m)^[ \t]*8[ \t]*\d{0,2}[a-zA-Z]?[.)][ \t]")
@@ -56,13 +61,10 @@ R_OSIEM = re.compile(r"(?m)^[ \t]*8[ \t]*\d{0,2}[a-zA-Z]?[.)][ \t]")
 
 def podmien(tekst: str) -> tuple[str, int]:
     ile = 0
-
-    def zamien(m):
-        nonlocal ile
-        ile += 1
-        return f"{m['przed']}§{m['po']}"
-
-    return R_PODMIANA.sub(zamien, tekst), ile
+    for wzor, znak in PODMIANY:
+        tekst, n = wzor.subn(znak, tekst)
+        ile += n
+    return tekst, ile
 
 
 def main() -> int:
@@ -94,13 +96,13 @@ def main() -> int:
             liczniki["zmienione"] += 1
             liczniki["podmian"] += ile
             if pokazane < a.probka:
-                for m in R_PODMIANA.finditer(tekst):
-                    if pokazane >= a.probka:
-                        break
-                    od = max(0, m.start() - 45)
-                    print(f"  {p.name}\n    przed: …{tekst[od:m.end() + 45]!r}"
-                          f"\n    po   : …{nowy[od:m.end() + 46]!r}")
-                    pokazane += 1
+                for wzor, _ in PODMIANY:
+                    for m in wzor.finditer(tekst):
+                        if pokazane >= a.probka:
+                            break
+                        od = max(0, m.start() - 55)
+                        print(f"  {p.name}\n    przed: …{tekst[od:m.end() + 30]!r}")
+                        pokazane += 1
             raport.write(f"{p.relative_to(SKLAD)}\t{ile}\t{nowy.count('$')}\n")
             if not a.sucho:
                 shutil.copy2(p, COFNIECIE / p.name)
