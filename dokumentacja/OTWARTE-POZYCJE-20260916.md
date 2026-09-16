@@ -1,26 +1,83 @@
-# Otwarte pozycje — zlecenie "domknij wszystko" 16.09.2026 20:40
+# Stan źródeł aktów prawnych — 16.09.2026, godz. 21:00
 
-## Biegi w toku (pilnować do końca)
-1. OCR NIL dokończenie — dzienniki/ocr-nil-dokonczenie.log (677 pozycji)
-2. OCR 478 aktów miejscowych "treść jest obrazem" — dzienniki/ocr-224-obrazy.log
-3. Orkiestracja: 11 agentów, 3 raporty (audyt / podział / wersjonowanie)
-4. Pętle prawa miejscowego: ładowanie, numerowanie, cięcie (bez limitu przebiegów)
+Dokument roboczy: co jest domknięte, co biegnie, co zostaje i dlaczego.
 
-## Do zrobienia po zakończeniu biegów
-5. Wczytać odzyskane teksty NIL/NIA do samorzady_budowa (po OCR)
-6. Wczytać odzyskane akty miejscowe do bazy + numery + cięcie
-7. 1 060 PDF-ów bez tekstu (eli-T 281, eli-T-stara 93, skany lokalne 352, DzU 30,
-   lokalne 70, pozostałe) — OCR i domknięcie
-8. Poprawić KWARANTANNA.tsv — zduplikowany wiersz nagłówka
-9. Odświeżyć metrykę i zatwierdzić dokumentację w gicie
-10. Sprawdzić mazowieckie — paczki z sąsiedniej sesji, pętla ma dobierać
-11. 214 aktów centralnych bez tekstu — sprawdzić, czy wydawca naprawdę nie ma
-12. Kontrola składu na całości — zero naruszeń
-13. Sprzątanie: artefakty, pliki tymczasowe, katalogi robocze
+## Domknięte
 
-## Błąd biegu do cofnięcia (20:42)
-Bieg `dzienniki-resortowe-domkniecie-20260916` wczytuje CAŁY skład ponownie, nie
-różnicę — ładowarka nie pomija aktów już wczytanych pod innym znacznikiem biegu.
-Baza urosła 27 790 → 41 158 przy składzie 28 409, czyli same duplikaty.
-Cofnięcie: `dzienniki_resortowe_wczytaj.py --cofnij dzienniki-resortowe-domkniecie-20260916`.
-Potem wczytać wyłącznie różnicę 619 aktów (GDDKiA po OCR).
+| zbiór | aktów w bazie | uwaga |
+|---|---:|---|
+| Dziennik Ustaw i Monitor Polski | 164 434 | wszystkie z treścią; 149 bez tekstu u wydawcy |
+| Prawo miejscowe | ok. 1 636 000 | piętnaście województw w całości; mazowieckie dochodzi paczkami |
+| Prawo Unii Europejskiej | 105 446 | = 112 742 CELEX minus 7 296 bez treści po polsku |
+| Dzienniki resortowe | 28 409 | 41 publikatorów |
+| Samorządy zawodowe | 7 949 | NRA 48, NIL 7 724, NIA 177 |
+| Interpretacje podatkowe | 29 176 | |
+
+Skład jest wyłącznie tekstowy (`.txt`) plus dwa rejestry: `POCHODZENIE.tsv`
+(skąd wzięto każdy plik) i `KWARANTANNA.tsv` (czego nie wpuszczono i dlaczego).
+
+## Sprzątanie PDF-ów — wykonane
+
+- usunięte PDF-y aktów prawnych, których tekst stoi w składzie: **26 630**
+  (19 363 + 6 720 samorządów + 547 z trzeciej tury)
+- zostaje **1 125** PDF-ów bez potwierdzonego tekstu — materiał do OCR-u, nie śmieć
+- orzecznictwo (`zrodla/03-orzecznictwo`, 27 tys. PDF-ów) **poza zakresem** tej pracy
+- kasowanie szło przez kosz, z dziennikiem każdej pary PDF → tekst
+
+## Niedostępne u wydawcy — zamknięte z przyczyną
+
+| publikator | przyczyna |
+|---|---|
+| NBP | ochrona Incapsula, blokada po reputacji adresu; prawdziwy Chrome dostaje tę samą stronę blokady |
+| ULC | krawędź Akamai; IPv6 nie odpowiada, IPv4 przeterminowuje się |
+| MGMiŻŚ | resort zniesiony, domena wygaszona (NXDOMAIN) |
+| GIOŚ | nie prowadzi dziennika urzędowego |
+
+Pozycje prawa miejscowego niewydane przez serwisy: **370**, każda ze zmierzoną
+przyczyną (225 — sama koperta podpisu bez pliku, 116 — załącznik graficzny bez
+tekstu, 29 — żadna z trzech dróg nic nie oddaje).
+
+## Biegi w toku
+
+| bieg | plik dziennika |
+|---|---|
+| pętla ładowania i cięcia prawa miejscowego | `dzienniki/petla-ladowanie.log`, `dzienniki/petla-ciecie.log` |
+| kolejka ręczna — obszar `terytorium` (218 tys.) | bieg agentowy |
+| kolejka ręczna — obszar `tekst` (55 tys. otwartych) | bieg agentowy |
+| rozbiór aktów centralnych — grupa `§` (59 tys.) | bieg agentowy |
+| audyt źródeł, podział, wersjonowanie | orkiestracja, 11 agentów |
+
+## Zostaje i nie jest wadą
+
+- **26 134 akty centralne bez podziału redakcyjnego** — jednostronicowe
+  postanowienia o odznaczeniach, obwieszczenia, komunikaty. Nie mają czego ciąć.
+- **243 556 aktów miejscowych** oznaczonych „bez podziału z natury materiału" —
+  rozstrzygnięte pomiarem, m.in. uchwały kolegiów RIO.
+- **ok. 160 tys. pozycji kolejki** z nazwami organów i gmin w brzmieniu z dnia
+  ogłoszenia aktu; gmina dziś nieistniejąca to stan faktyczny, nie błąd.
+
+## Pięć dróg sprawdzonych i odrzuconych pomiarem
+
+Opisane w `dokumentacja/WADA-ZYWA-PAGINA-OCR.md` i
+`dokumentacja/SEGMENTACJA-AKTOW-CENTRALNYCH.md`, żeby nikt nie zaczynał od nowa:
+
+1. `§` podmieniony przez OCR na `$` albo `8` — zero trafień na 1000 aktach.
+2. Rozpoznawanie tabeli po strukturze wiersza — przyczyną jest żywa pagina, nie tabela.
+3. Ucinanie korpusu na podpisie organu — 1,9 % wobec 2,1 % wyjściowego.
+4. Ponowne wydobycie z PDF-ów — 1 akt na 24; świeży OCR bywa słabszy od tekstu w bazie.
+5. Zdjęcie cudzej głowy — precyzja 0,42 na materiale, który reguła dokłada; cofnięte.
+
+## Reguła wyniesiona z tego dnia
+
+**Cisza nie jest dowodem powodzenia. Sprawdzianem jest zestawienie trzech liczb —
+deklarowane u wydawcy, pliki w składzie, wiersze w bazie — nie brak komunikatu
+o błędzie.** Tego dnia sześciokrotnie bieg meldował sukces i cicho zostawiał
+materiał za sobą: 7 690 aktów bez wpisu w indeksie, 62 556 aktów ze znacznikiem
+„brak tekstu" mimo posiadanej treści, 21 tys. PDF-ów uznanych za pozbawione
+tekstu przez zbyt wąski wzorzec nazwy, pętle z limitem przebiegów kończące się
+w ciszy, znacznik postępu pomijający akty bez tekstu w chwili przebiegu,
+ładowarka wczytująca cały skład zamiast różnicy.
+
+**Drugie zdanie tej samej reguły:** dowód bramki licz na materiale, który zmiana
+dokłada, nie na całej próbce. Zmiana o precyzji łącznej 0,978 psuła co drugi akt,
+który wnosiła — masa nietkniętych aktów to rozcieńczyła.
