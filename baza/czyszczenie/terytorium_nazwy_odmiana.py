@@ -87,8 +87,15 @@ def pierwszy_organ(organ: str) -> str:
     return organ.split(";")[0].strip()
 
 
+# Kilka organow w jednym napisie: srednikiem albo przecinkiem, np.
+# "WOJTA GMINY JODLOWNIK, WOJTA GMINY LAPANOW, WOJTA GMINY RACIECHOWICE".
+WZ_ORGAN_POWTORZONY = re.compile(
+    r"(?i)\b(?:RAD[YA]|SEJMIKU?|ZARZĄD[U]?|WÓJT[AU]?|BURMISTRZ[AU]?|PREZYDENT[AU]?|"
+    r"STAROST[YA]|MARSZAŁK[AU]?|WOJEWOD[YA])\b")
+
+
 def kilka_organow(organ: str) -> bool:
-    return ";" in organ
+    return ";" in organ or len(WZ_ORGAN_POWTORZONY.findall(organ)) > 1
 
 
 # --- odmiana ---------------------------------------------------------------------
@@ -135,7 +142,7 @@ class Odmiana:
                 self.indeks.setdefault((j.woj, j.poziom, szkielet_nazwy(j.nazwa)), []).append(j)
 
     def szukaj(self, woj: str, poziom: str, nazwa: str, rodzaje: set[str] | None = None):
-        """Jednostka albo None. Kilku kandydatow to brak rozstrzygniecia."""
+        """Jednostka, NIEJEDNOZNACZNA przy kilku kandydatach, None gdy rejestr nie zna nazwy."""
         kandydaci = self.indeks.get((woj, poziom, szkielet_nazwy(nazwa)))
         if not kandydaci:
             return None
@@ -143,7 +150,7 @@ class Odmiana:
             zawezeni = [j for j in kandydaci if j.rodzaj_kod in rodzaje]
             if zawezeni:
                 kandydaci = zawezeni
-        return kandydaci[0] if len({j.teryt for j in kandydaci}) == 1 else None
+        return kandydaci[0] if len({j.teryt for j in kandydaci}) == 1 else NIEJEDNOZNACZNA
 
     def powiat_po_siedzibie(self, woj: str, nazwa: str):
         """Siedziba powiatu to gmina o tej nazwie; powiat jest jej rodzicem w rejestrze."""
@@ -151,12 +158,13 @@ class Odmiana:
         if not kandydaci:
             return None
         rodzice = {j.rodzic_teryt for j in kandydaci if j.rodzic_teryt}
-        return self.drzewo.jednostki.get(rodzice.pop()) if len(rodzice) == 1 else None
+        return self.drzewo.jednostki.get(rodzice.pop()) if len(rodzice) == 1 else NIEJEDNOZNACZNA
 
 
 # Powody, dla ktorych przypiecie nie zapada. Rozrozniane, bo prowadza do innej pracy.
 BRAK_WZORCA = "brak-wzorca-organu"
 BRAK_JEDNOSTKI = "nazwa-poza-rejestrem"
+NIEJEDNOZNACZNA = "nazwa-niejednoznaczna"
 
 
 def przypnij(drzewo: lt.DrzewoTerytorialne, odmiana: Odmiana,
@@ -176,18 +184,27 @@ def przypnij(drzewo: lt.DrzewoTerytorialne, odmiana: Odmiana,
             continue
         okreslenie = re.sub(r"\s+", " ", (trafienie.group("okr") or "gminy").lower())
         nazwa = trafienie.group("nazwa")
-        j = (odmiana.szukaj(woj.woj, "gmina", nazwa, lt.WSKAZANIE_RODZAJU.get(okreslenie))
-             or odmiana.szukaj(woj.woj, "gmina", nazwa))
-        return (lt.Przypiecie("gmina", j.teryt, j.nazwa, woj.teryt, j.rodzic_teryt)
-                if j else BRAK_JEDNOSTKI)
+        j = odmiana.szukaj(woj.woj, "gmina", nazwa, lt.WSKAZANIE_RODZAJU.get(okreslenie))
+        if j is None or j is NIEJEDNOZNACZNA:
+            j = odmiana.szukaj(woj.woj, "gmina", nazwa) or j
+        if j is None:
+            return BRAK_JEDNOSTKI
+        if j is NIEJEDNOZNACZNA:
+            return NIEJEDNOZNACZNA
+        return lt.Przypiecie("gmina", j.teryt, j.nazwa, woj.teryt, j.rodzic_teryt)
     for wzorzec in lt.WZORCE_POWIAT:
         trafienie = wzorzec.match(napis)
         if not trafienie:
             continue
         nazwa = re.sub(r"^POWIATU\s+(?:W(?:E)?\s+)?", "", trafienie.group("nazwa"), flags=re.IGNORECASE)
-        j = odmiana.szukaj(woj.woj, "powiat", nazwa) or odmiana.powiat_po_siedzibie(woj.woj, nazwa)
-        return (lt.Przypiecie("powiat", j.teryt, j.nazwa, woj.teryt, j.teryt)
-                if j else BRAK_JEDNOSTKI)
+        j = odmiana.szukaj(woj.woj, "powiat", nazwa)
+        if j is None or j is NIEJEDNOZNACZNA:
+            j = odmiana.powiat_po_siedzibie(woj.woj, nazwa) or j
+        if j is None:
+            return BRAK_JEDNOSTKI
+        if j is NIEJEDNOZNACZNA:
+            return NIEJEDNOZNACZNA
+        return lt.Przypiecie("powiat", j.teryt, j.nazwa, woj.teryt, j.teryt)
     return BRAK_WZORCA
 
 

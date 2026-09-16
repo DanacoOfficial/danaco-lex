@@ -52,17 +52,19 @@ ZAWEZENIA = {
     "nazwa-poza-rejestrem": "nazwa jednostki rozpoznana, nie ma jej w rejestrze TERC wedle "
                             "stanu bieżącego — kandydat na nazwę historyczną",
     "brak-wzorca-organu": "napis nie pasuje do żadnego wzorca nazwy organu samorządowego",
+    "nazwa-niejednoznaczna": "nazwa jednostki wskazuje kilka gmin w województwie — "
+                             "rozstrzyga dopiero powiat albo siedziba organu",
 }
 
 
-def _pobierz(baza) -> list[tuple]:
+def _pobierz(baza, powtorz: str | None) -> list[tuple]:
     with baza.cursor() as kur:
         kur.execute(
             f"""SELECT k.id, k.klucz, k.powod, k.szczegoly->>'organ', a.wojewodztwo
                   FROM {S}.kolejka_reczna k
                   JOIN {S}.akt_miejscowy a ON a.klucz = k.klucz
                  WHERE k.obszar = 'terytorium' AND k.stan = 'otwarte'
-                   AND NOT (k.szczegoly ? 'bieg_v2')""")
+                   AND (NOT (k.szczegoly ? 'bieg_v2') OR k.powod = %s)""", (powtorz or "",))
         return kur.fetchall()
 
 
@@ -90,6 +92,7 @@ def main() -> int:
     p.add_argument("--bieg", default="terytorium-odmiana-2026-09-16")
     p.add_argument("--partia", type=int, default=2000)
     p.add_argument("--na-sucho", action="store_true")
+    p.add_argument("--powtorz-powod", help="powtorzenie biegu na pozycjach o tym powodzie")
     p.add_argument("--audyt", help="plik JSONL z parami nazwa-w-akcie -> jednostka TERC")
     a = p.parse_args()
 
@@ -98,7 +101,7 @@ def main() -> int:
 
     with psycopg.connect(POLACZENIE) as baza:
         baza.execute("SET lock_timeout = '10s'")
-        wiersze = _pobierz(baza)
+        wiersze = _pobierz(baza, a.powtorz_powod)
         print(f"kolejka otwarta, obszar terytorium: {len(wiersze)}", flush=True)
 
         przypiete, organy, zawezenia = [], [], []
@@ -153,8 +156,8 @@ def _zapisz(baza, a, przypiete, organy, zawezenia) -> None:
                 [(t, p, k) for _, k, t, p in partia])
             kur.executemany(
                 f"UPDATE {S}.kolejka_reczna SET stan = 'rozstrzygniete', "
-                "szczegoly = szczegoly || %s::jsonb || jsonb_build_object("
-                "'powod_przed', powod, 'teryt', %s::text) WHERE id = %s",
+                "szczegoly = jsonb_build_object('powod_przed', powod) || szczegoly "
+                "|| %s::jsonb || jsonb_build_object('teryt', %s::text) WHERE id = %s",
                 [(znacznik, t, kid) for kid, _, t, _ in partia])
         baza.commit()
         zrobione += len(partia)
@@ -170,7 +173,7 @@ def _zapisz(baza, a, przypiete, organy, zawezenia) -> None:
             kur.executemany(
                 f"UPDATE {S}.kolejka_reczna SET stan = 'rozstrzygniete', "
                 "powod = 'organ spoza samorządu terytorialnego: ' || %s::text, "
-                "szczegoly = szczegoly || %s::jsonb || jsonb_build_object('powod_przed', powod) "
+                "szczegoly = jsonb_build_object('powod_przed', powod) || szczegoly || %s::jsonb "
                 "WHERE id = %s",
                 [(r, znacznik, kid) for kid, _, r in partia])
         baza.commit()
@@ -182,7 +185,7 @@ def _zapisz(baza, a, przypiete, organy, zawezenia) -> None:
         with baza.cursor() as kur:
             kur.executemany(
                 f"UPDATE {S}.kolejka_reczna SET powod = %s, "
-                "szczegoly = szczegoly || %s::jsonb || jsonb_build_object('powod_przed', powod) "
+                "szczegoly = jsonb_build_object('powod_przed', powod) || szczegoly || %s::jsonb "
                 "WHERE id = %s",
                 [(ZAWEZENIA[r], znacznik, kid) for kid, _, r, _ in partia])
         baza.commit()
