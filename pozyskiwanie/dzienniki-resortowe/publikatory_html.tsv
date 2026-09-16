@@ -12,4 +12,5 @@ min	mkdnis	ministra-kultury-dziedzictwa-narodowego-i-sportu	mkidn	https://bip.mk
 min	mrpips	ministra-rodziny-pracy-i-polityki-spolecznej	govpl	https://www.gov.pl/web/rodzina/bip-dzienniki-urzedowe-1	Dziennik Urzędowy Ministra Rodziny, Pracy i Polityki Społecznej
 min	msit	ministra-sportu-i-turystyki	govpl	https://www.gov.pl/web/sport/dzienniki-urzedowe	Dziennik Urzędowy Ministra Sportu i Turystyki
 min	ndap	naczelnej-dyrekcji-archiwow-panstwowych	govpl	https://www.gov.pl/web/archiwa/dziennik-urzedowy-ndap	Dziennik Urzędowy Naczelnej Dyrekcji Archiwów Państwowych
-centr	gdos	generalnej-dyrekcji-ochrony-srodowiska	govpl	https://www.gov.pl/web/gdos/dziennik-urzedowy-generalnej-dyrekcji-ochrony-srodowiska	Dziennik Urzędowy Generalnej Dyrekcji Ochrony Środowiska
+# GDOŚ prowadzi bieg równoległy — wiersz zostaje dla porządku, nie uruchamiamy go tutaj.
+# centr	gdos	generalnej-dyrekcji-ochrony-srodowiska	govpl	https://www.gov.pl/web/gdos/dziennik-urzedowy-generalnej-dyrekcji-ochrony-srodowiska	Dziennik Urzędowy Generalnej Dyrekcji Ochrony Środowiska
