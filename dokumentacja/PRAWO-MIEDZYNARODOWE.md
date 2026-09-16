@@ -102,3 +102,40 @@ Co musiałoby się zmienić, żeby tę lukę domknąć:
 2. pojawienie się dla tych umów identyfikatora nadanego przez wydawcę.
 
 Do tego czasu zbiór jest opisany, policzony i zamknięty.
+
+## Wadliwe kodowanie — naprawa w całej bazie
+
+Wada opisana wyżej nie ogranicza się do prawa międzynarodowego. Pomiar z 16.09.2026
+wykazał ją w **12 836 aktach** całej `akty.akt_tekst`, w Dzienniku Ustaw i w Monitorze
+Polskim, głównie w rocznikach 1996–2008 składanych z PDF-ów o czcionce z własnym
+układem glifów.
+
+Układ glifów ustalono z kontekstów w samych tekstach, nie z założeń:
+
+| glif | znaczy | z czego odczytano |
+|---|---|---|
+| `∏` `¸` | ł Ł | `¸om˝y` = Łomży |
+| `´` `¢` | ę Ę | `PRZEDSI¢BIORSTWA` |
+| `˝` `˚` | ż Ż | `U˚YTECZNOÂCI` |
+| `Ê` `Â` | ś Ś | `wysokoÊç`, `Ârodki` |
+| `ƒ` `¡` | ń Ń | `PA¡STWOWEGO` |
+| `Ñ` | Ą | `ROZPORZÑDZENIE` |
+| `à` `ç` `ê` `å` | ą ć ź Ć | podmiana warunkowa — patrz niżej |
+
+Znaki `±` `≥` `≤` `·` `•` `§` `—` `Ó` występują w tych samych tekstach **poprawnie**
+i podmianie nie podlegają.
+
+Cztery ostatnie glify są wspólne z francuskim, nordyckim i niemieckim, więc podmienia
+się je wyłącznie wtedy, gdy po podmianie cały wyraz jest polskim słowem. Dzięki temu
+francuskie `à travers` zostaje nietknięte, a polskie `wymagajà` staje się `wymagają`.
+
+**Sprawdzian na próbce 200 aktów:** żaden akt nie zachował glifu po naprawie;
+**92,7 %** wyrazów powstałych z naprawy to słowa ze słownika korpusu, a pozostałe
+7,3 % to poprawna polszczyzna spoza słownika — nazwy własne (`Pierzchała`,
+`Nadwiślańskich`), wyrazy krótsze niż trzy litery (`zł`, `że`, `iż`) i człony
+przeniesień wyrazowych. Uszkodzeń nie stwierdzono. W 25 aktach dwujęzycznych
+samodzielne francuskie `à` zachowało się w komplecie.
+
+Akt, w którym naprawa obniżałaby udział rozpoznanych słów polskich o więcej niż 0,02,
+jest odkładany jako wątpliwy i zostaje **nietknięty** — wykaz w
+`kontrola/kodowanie-watpliwe.tsv`.

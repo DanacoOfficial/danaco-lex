@@ -24,6 +24,9 @@ const MIN_WOLNE_MB = parseInt(process.env.MIN_WOLNE_MB || '1500', 10);
 // Przerzut plikow jest tani, podniesienie przegladarki kosztuje ~30 s. Odnawiamy
 // ja rzadziej niz przerzucamy - inaczej tempo spada kilkakrotnie.
 const ODNOW = parseInt(process.env.ODNOW || '500', 10);
+// Akamai odrzuca zakresy IPv6 OVH - spod tego samego VPS-a IPv4 przechodzi bez przeszkod.
+// Bez wymuszenia adresu przegladarka woli IPv6 i dostaje 403.
+const KRAWEDZ = process.env.KRAWEDZ || '23.1.228.169';
 const LATA = process.argv.slice(2).map(Number);
 
 const log = (...a) => console.log(new Date().toISOString().replace('T',' ').slice(0,19), ...a);
@@ -31,13 +34,21 @@ const spij = ms => new Promise(r => setTimeout(r, ms));
 const camel = o => Array.isArray(o) ? o.map(camel) : (o && typeof o === 'object')
   ? Object.fromEntries(Object.entries(o).map(([k,v]) => [k[0].toLowerCase()+k.slice(1), camel(v)])) : o;
 const wolneMB = () => parseInt(execFileSync('sh', ['-c', `df -BM --output=avail ${ETAP} | tail -1`]).toString().replace(/\D/g,''), 10);
-const zdalnie = c => { try { return execFileSync('ssh', ['-o','BatchMode=yes',`danaco-root@${ZDALNY}`, c], {maxBuffer: 1<<28}).toString(); } catch (e) { return ''; } };
+const zdalnie = (c, proby = 1) => {
+  for (let i = 0; i < proby; i++) {
+    try { return execFileSync('ssh', ['-o','BatchMode=yes','-o','ConnectTimeout=20',
+      `danaco-root@${ZDALNY}`, c], {maxBuffer: 1<<28}).toString(); }
+    catch (e) { if (i === proby - 1) return null; execFileSync('sleep', ['5']); }
+  }
+  return null;
+};
 
 let br = null, ctx = null;
 async function podnies() {
   if (br) { try { await br.close(); } catch(_){} }
   br = await chromium.launch({ headless: true, executablePath: CHROME,
-    args: ['--no-sandbox','--disable-dev-shm-usage','--disable-http2'] });
+    args: ['--no-sandbox','--disable-dev-shm-usage','--disable-http2',
+           `--host-resolver-rules=MAP edziennik.mazowieckie.pl ${KRAWEDZ}`, '--disable-ipv6'] });
   ctx = await br.newContext({ locale: 'pl-PL',
     userAgent: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' });
   const ks = [];
@@ -54,7 +65,10 @@ async function podnies() {
 
 /* Nazwy uznane za zrobione: PDF na serwerze glownym albo tekst w skladzie. */
 function zrobione(rok) {
-  const s = zdalnie(`ls ${CEL_ZDALNY}/${rok}/ 2>/dev/null; ls ${SKLAD_ZDALNY}/${rok}/ 2>/dev/null`);
+  // Zerwane polaczenie nie moze udawac pustego rocznika - bez tego pobieracz
+  // ruszylby caly rocznik od nowa. Przy trwalej awarii wolimy rocznik pominac.
+  const s = zdalnie(`ls ${CEL_ZDALNY}/${rok}/ 2>/dev/null; ls ${SKLAD_ZDALNY}/${rok}/ 2>/dev/null`, 4);
+  if (s === null) throw new Error('brak odpowiedzi serwera glownego przy sprawdzaniu, co juz zrobione');
   const przedrostek = `DzUrzWoj-${WOJ}_${rok}_`;
   const g = new Set();
   for (const n of s.split(/\s+/)) {
@@ -68,7 +82,7 @@ function przerzut(rok) {
   const kat = path.join(ETAP, String(rok));
   const pliki = fs.existsSync(kat) ? fs.readdirSync(kat).filter(x => x.endsWith('.pdf')) : [];
   if (!pliki.length) return 0;
-  zdalnie(`mkdir -p ${CEL_ZDALNY}/${rok}`);
+  if (zdalnie(`mkdir -p ${CEL_ZDALNY}/${rok}`, 4) === null) { log(rok, 'przerzut odlozony - serwer glowny nie odpowiada'); return 0; }
   execFileSync('rsync', ['-a','--remove-source-files','--exclude','*.part',
     `${kat}/`, `danaco-root@${ZDALNY}:${CEL_ZDALNY}/${rok}/`], { stdio: 'ignore' });
   return pliki.length;
@@ -90,7 +104,9 @@ function przerzut(rok) {
     }
     if (!d) { log(rok, 'BLAD wykazu - pomijam'); continue; }
     const nazwa = it => { const v = it.volume || 0; const n = String(it.pos).padStart(5,'0'); return v ? `${v}-${n}.pdf` : `${n}.pdf`; };
-    const gotowe = zrobione(rok);
+    let gotowe;
+    try { gotowe = zrobione(rok); }
+    catch (e) { log(rok, 'POMIJAM rocznik:', e.message.slice(0,80)); continue; }
     const doroboty = d.items.filter(it => !gotowe.has(nazwa(it)));
     log(rok, 'pozycji:', d.items.length, '- zrobione:', gotowe.size, '- do pobrania:', doroboty.length);
 

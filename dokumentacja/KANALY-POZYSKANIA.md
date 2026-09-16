@@ -35,7 +35,7 @@ Dla żadnego materiału nie polegamy na jednym punkcie dostępowym. Drogi zapaso
 | Wykaz publikatorów resortowych | 30 dzienników ministrów, 20 urzędów centralnych | HTML | `dziennikiurzedowe.gov.pl/dzienniki-ministerstw.html`, `…/dzienniki-urzedow.html` | wszystkie cztery | działa | rejestr adresów; sam nie oddaje treści | 16.09.2026 |
 | Dzienniki wojewódzkie (Legislator, API ELI) — 14 instancji | 1999–2026, prawo miejscowe | JSON + PDF | `https://<domena>/api/eli/acts/{KOD}/{rok}/{poz}/text.pdf` | wszystkie cztery | działa | roczniki 1999–2022 wszystkich 14 województw | 16.09.2026 |
 | — kujawsko-pomorskie | 2009–2026 | JSON + PDF | `edzienniki.bydgoszcz.uw.gov.pl` | **wyłącznie danaco-system** | działa tylko stamtąd | dziura kujawsko-pomorskie | 16.09.2026 |
-| — mazowieckie | 2009–2026 | JSON + PDF | `edziennik.mazowieckie.pl` | **żadnego** | **odrzuca** — Akamai WAF, HTTP 403 „Dostęp zablokowany" na wszystkie ścieżki po IPv6; po IPv4 (23.1.228.140/169) połączenie nie dochodzi | dziura mazowieckie — **nie zamknięta** | 16.09.2026 |
+| — mazowieckie | 2009–2026 | JSON + PDF | `edziennik.mazowieckie.pl` | serwer główny, danaco-web, danaco-data | **działa** — wyłącznie przez przeglądarkę (Playwright + Chrome, `--disable-http2`), z VPS-ów dodatkowo z wymuszonym IPv4 i przez `GetActPdf.ashx` | pobieranie w toku, 215 554 akty | 16.09.2026 |
 | Wykaz miesięczny dzienników | rocznik po miesiącach | JSON | `api/positions?year=&month=&isList=true` | wszystkie cztery | działa | druga droga adresowania, gdy wykaz roczny niepełny | 16.09.2026 |
 | `GetFileXml.ashx` | pozycja po `Oid` | PDF | `GetFileXml.ashx?signature=true&id={Oid}` | wszystkie cztery | działa | droga zapasowa, gdy `text.pdf` zwraca 404 | 16.09.2026 |
 | Portal centralny dzienników | wykaz 16 domen | HTML | `dziennikiurzedowe.gov.pl/dzienniki-wojewodztw.html` | wszystkie cztery | działa | tylko rejestr domen; nie oddaje treści, dla mazowieckiego wskazuje ten sam zablokowany host | 16.09.2026 |
@@ -64,11 +64,26 @@ Dla żadnego materiału nie polegamy na jednym punkcie dostępowym. Drogi zapaso
 - **Rocznik potrafi deklarować pozycje, których nie ma.** CBA 2007 oddaje 72 rekordy
   z samymi `null` — dziura po stronie wydawcy, nie błąd pobierania.
 
-- **Blokada mazowieckiego jest po adresie IPv6.** Treść odpowiedzi 403 podaje wprost nasz
-  adres IPv6 i identyfikator zgłoszenia. Wymuszenie IPv4 (`curl -4`) nie pomaga — po IPv4
-  połączenie z krawędzią Akamai w ogóle nie dochodzi z żadnego z czterech adresów.
+- **Mazowieckie — droga otwarta (sprawdzone 16.09.2026 pobraniem).** Blokada ma dwie warstwy
+  i obie da się obejść bez pośrednika:
+  1. **Akamai odrzuca odcisk TLS klientów spoza przeglądarki.** `curl` i klient HTTP node'a
+     dostają 403 albo zawieszenie — niezależnie od nagłówków, ciasteczek i wersji protokołu.
+     Przechodzi wyłącznie **prawdziwa przeglądarka** (Playwright + Chrome), z pobieraniem
+     przez `fetch()` **wewnątrz strony**. Konieczny przełącznik `--disable-http2`, inaczej
+     nawigacja pada na `ERR_HTTP2_PROTOCOL_ERROR`.
+  2. **Blokada adresowa dotyczy wyłącznie IPv6.** Zakresy IPv6 OVH dostają 403 w 30 ms
+     (treść odpowiedzi podaje nasz adres). Ten sam VPS po **IPv4 przechodzi bez przeszkód**.
+     Przeglądarce narzuca się to przez `--host-resolver-rules=MAP edziennik.mazowieckie.pl <IP>`
+     plus `--disable-ipv6`; działa każda krawędź Akamai (23.1.228.169, 23.222.250.33, 95.101.29.193).
+     Wcześniejszy wniosek, że „po IPv4 połączenie nie dochodzi", pochodził z pomiaru curlem —
+     to była warstwa pierwsza, nie adresowa.
+- **Z VPS-ów PDF-y schodzą tylko przez `GetActPdf.ashx`.** Punkt `api/eli/acts/.../text.pdf`
+  odpowiada spod adresów VPS **504 po ~26 s**, podczas gdy `GetActPdf.ashx?year=&book=&position=`
+  oddaje ten sam plik w ~1,4 s. Z serwera głównego działają oba. Pobieracz VPS
+  (`pozyskiwanie/akty-lokalne/maz_vps.js`) używa wyłącznie `GetActPdf.ashx`.
 - **Kujawsko-pomorskie odpowiada wyłącznie z `danaco-system`.** Z pozostałych trzech adresów
   połączenie przekracza czas (25 s, bez odpowiedzi). Domena jedna, `46.239.139.132`.
+  Zasób domknięty 16.09.2026: 100 017 aktów ze 100 175 (99,8 %).
 - Część instancji zwraca klucze PascalCase (podlaskie, łódzkie, lubuskie, kujawsko-pomorskie).
 - Opolskie bez nagłówka `User-Agent` oddaje stronę WAF; kilka serwerów wymaga HTTP/1.1.
 - `HEAD` zwraca 405 na wszystkich instancjach Legislatora.

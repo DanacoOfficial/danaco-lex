@@ -264,8 +264,15 @@ def sprawdz_bramki(jednostki: list[dict]) -> None:
             continue
         nums = [d["num"] for d in dzieci]
         if dzieci[0]["poziom"] == "lit":
+            # Litery musza biec ciagiem od "a". Dziura ("a, c, d") znaczy, ze
+            # litera posrednia zginela przy wydobyciu albo zostala uchylona bez
+            # znacznika — budowa jest wtedy niepewna i akt idzie do kolejki.
             if nums[0] != "a":
                 raise Odrzut("litery-nie-od-a")
+            oczekiwane = [chr(ord("a") + i) for i in range(len(nums))]
+            if [n for n in nums if len(n) == 1] != [o for o, n in zip(oczekiwane, nums)
+                                                    if len(n) == 1]:
+                raise Odrzut("litery-z-dziura")
             continue
         m = re.match(r"^(\d+)", nums[0] or "")
         if not m or m.group(1) != "1":
@@ -438,6 +445,18 @@ def wczytaj(pol, partia: int, maks: int) -> int:
     if maks:
         zebrane = zebrane[:maks]
     print(f"aktow do wstawienia: {len(zebrane)}, do kolejki: {len(do_kolejki)}", flush=True)
+    with pol.cursor() as k:
+        k.execute("""INSERT INTO wspolne.dziennik_biegow
+                       (etap, skrypt, start, wejscie, metryka)
+                     VALUES (%s, %s, now(), %s, %s) RETURNING id""",
+                  (ETAP, "baza/segmentacja/akty_centralne_jednostki.py",
+                   len(zebrane) + len(do_kolejki),
+                   json.dumps({"bieg": bieg, "zrodlo": "eli-html",
+                               "rejestr_cofniecia":
+                               "naprawy.podjednostki_wstawione WHERE bieg='%s'" % bieg},
+                              ensure_ascii=False)))
+        bieg_id = k.fetchone()[0]
+    pol.commit()
     wstawionych = 0
     for i in range(0, len(zebrane), partia):
         blok = zebrane[i:i + partia]
@@ -467,8 +486,17 @@ def wczytaj(pol, partia: int, maks: int) -> int:
                       (ETAP, akt_id, powod, json.dumps(dane, ensure_ascii=False),
                        ETAP, akt_id, powod))
     pol.commit()
-    dane = {"bieg": bieg, "aktow_rozebranych": len(zebrane),
+    dane = {"bieg": bieg, "bieg_id": bieg_id, "aktow_rozebranych": len(zebrane),
             "jednostek_wstawionych": wstawionych, "aktow_do_kolejki": len(do_kolejki)}
+    with pol.cursor() as k:
+        k.execute("""UPDATE wspolne.dziennik_biegow
+                        SET koniec = now(), wyjscie = %s, odrzucone = %s,
+                            wynik = 'zakonczony',
+                            metryka = metryka || %s::jsonb
+                      WHERE id = %s""",
+                  (wstawionych, len(do_kolejki),
+                   json.dumps(dane, ensure_ascii=False), bieg_id))
+    pol.commit()
     (DZIENNIK / "METRYKA-akty-centralne-jednostki.json").write_text(
         json.dumps(dane, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(dane, ensure_ascii=False))

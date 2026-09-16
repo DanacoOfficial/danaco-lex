@@ -37,12 +37,23 @@ SMIECI_ZNAKI = str.maketrans("", "", "﻿\x0c\x00")
 sys.path.insert(0, "/danaco/projekty/danaco-lex/.narzedzia/ocr/bin")
 from ocr_akt import napraw as napraw_oznaczenia
 
+# Zywa pagina z numerem zeszytu przed nazwa publikatora ("Ne 15. Dziennik Praw. Poz. 211 i 212. 337").
+# Rozpoznanie po braku wyrazu pisanego mala litera dluzszego niz trzy znaki - zdanie tresci
+# normatywnej zawsze taki wyraz ma, zywa pagina nie.
+PAGINA_WTRACONA = re.compile(r"(?:Dziennik\s+Ustaw|Dziennik\s+Praw|Monitor\s+Polski|Dz\s*\.\s*U\s*\.)", re.I)
+MALY_WYRAZ = re.compile(r"[a-ząćęłńóśźż]{4,}")
+
+
+def pagina_wtracona(w):
+    return len(w) <= 90 and PAGINA_WTRACONA.search(w) and not MALY_WYRAZ.search(w)
+
+
 def czysc(tekst):
     """Zwraca (tekst_oczyszczony, ile_wierszy_usunieto)."""
     usuniete = 0
     wynik = []
     for w in tekst.translate(SMIECI_ZNAKI).split("\n"):
-        if w.strip() and any(wz.match(w) for wz in PAGINA):
+        if w.strip() and (any(wz.match(w) for wz in PAGINA) or pagina_wtracona(w)):
             usuniete += 1
             continue
         wynik.append(w.rstrip())
