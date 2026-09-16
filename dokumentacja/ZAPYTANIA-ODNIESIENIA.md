@@ -30,10 +30,13 @@ Bez pierwszego pomiaru drugi nic nie znaczy.
 - **Zapytanie jest fragmentem przepisu**, nie pytaniem laika. Dopasowanie
   dosłowne wypada tu lepiej, niż wypadnie w rzeczywistym ruchu. Zbiór mierzy więc
   dolną granicę trudności — nie górną.
-- **Dział prawa pochodzi z aktu, nie z bazy.** Kolumna `akty.akt.drzewo_dziedzina_kod`
-  jest pusta dla wszystkich 164 434 aktów centralnych, a `wspolne.dziedzina_akt_sygnal`
-  ma 92 wiersze. Filtr „rodzaj aktu → dział prawa" nie ma dziś na czym stanąć
-  poza kodeksami. To pozycja otwarta, nie wada zbioru.
+- **Dział prawa w tym zbiorze pochodzi z aktu, nie z bazy.** Własnego podziału na
+  dziedziny zakładać nie wolno (`dokumentacja/KLASYFIKACJA-AKTOW.md`): kolumna
+  `akty.akt.drzewo_dziedzina_kod` jest pusta celowo — 40 999 przypisań regułami po
+  tytule wycofano 16 września. Klasyfikacja aktu pochodzi wyłącznie z haseł
+  przedmiotowych wydawcy (`akty.akt_haslo`, 362 516 przypisań do 136 561 aktów,
+  czyli 83,0 % zbioru centralnego). Etykieta działu użyta w tym zbiorze służy
+  wyłącznie do mierzenia kaskady i nie jest klasyfikacją aktu.
 - Akty miejscowe, samorządowe, resortowe i unijne nie są tu reprezentowane —
   zbiór dotyczy prawa powszechnego krajowego.
 
