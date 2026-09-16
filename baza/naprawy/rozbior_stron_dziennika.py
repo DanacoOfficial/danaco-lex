@@ -67,8 +67,12 @@ def znaczniki(tekst, warstwa_b=False):
     return wyn
 
 
-def strony(tekst, warstwa_b=False):
-    """[(poczatek, koniec, [numery pozycji z paginy])] — podzial na strony."""
+def strony(tekst, warstwa_b=False, scal_bez_paginy=False):
+    """[(poczatek, koniec, [numery pozycji z paginy])] — podzial na strony.
+
+    `scal_bez_paginy` dolacza strone bez paginy do sasiadki, ktora ja ma —
+    wydawca drukuje pagine naprzemiennie, a OCR gubi ja na pojedynczej stronie.
+    """
     zn = znaczniki(tekst, warstwa_b)
     if not zn:
         return []
@@ -91,6 +95,22 @@ def strony(tekst, warstwa_b=False):
                     if x not in nums:
                         nums.append(x)
         wyn.append((a, b, nums))
+    if scal_bez_paginy:
+        wyn = _scal_bez_paginy(wyn)
+    return wyn
+
+
+def _scal_bez_paginy(strony_pliku):
+    """Dolacz strone bez paginy do poprzedniczki, a pierwsza do nastepniczki."""
+    wyn = []
+    for a, b, nums in strony_pliku:
+        if not nums and wyn:
+            wyn[-1] = (wyn[-1][0], b, wyn[-1][2])
+        else:
+            wyn.append((a, b, nums))
+    while len(wyn) > 1 and not wyn[0][2]:
+        wyn[1] = (wyn[0][0], wyn[1][1], wyn[1][2])
+        wyn.pop(0)
     return wyn
 
 
@@ -109,7 +129,7 @@ def _naglowki(tekst, a, b):
     return wyn
 
 
-def podzial(tekst, warstwa_b=False):
+def podzial(tekst, warstwa_b=False, scal_bez_paginy=False):
     """Podziel tekst na (numer pozycji, poczatek, koniec) albo zwroc (None, powod).
 
     Warunki przyjecia, wszystkie z zapisu wydawcy:
@@ -119,7 +139,7 @@ def podzial(tekst, warstwa_b=False):
       - ta kolejnosc zgadza sie co do joty z wykazem z paginy;
       - pozycja ma na stronie najwyzej jeden naglowek, a jej strony stoja ciagiem.
     """
-    st = strony(tekst, warstwa_b)
+    st = strony(tekst, warstwa_b, scal_bez_paginy)
     if not st:
         return None, 'brak-znacznika-poz'
     czesci = []
@@ -171,9 +191,9 @@ def domkniete(czesci, tekst):
     return {k for k in kolejnosc[:-1] if k in z_naglowkiem}
 
 
-def rozetnij(tekst, czlonkowie, warstwa_b=False):
+def rozetnij(tekst, czlonkowie, warstwa_b=False, scal_bez_paginy=False):
     """{numer pozycji: tekst} albo (None, powod). Podzial pokrywa caly plik."""
-    cz, powod = podzial(tekst, warstwa_b)
+    cz, powod = podzial(tekst, warstwa_b, scal_bez_paginy)
     if cz is None:
         return None, powod
     wyn = {}
@@ -193,7 +213,7 @@ def _podciag(a, b):
     return all(x in it for x in a)
 
 
-def rozetnij_luki(tekst, czlonkowie, warstwa_b=False):
+def rozetnij_luki(tekst, czlonkowie, warstwa_b=False, scal_bez_paginy=False):
     """Warstwa dokladana: pagina wymienia pozycje, ktorej naglowek zzarl OCR.
 
     Granice bierzemy wylacznie z samodzielnych naglowkow; pozycja wymieniona
@@ -202,7 +222,7 @@ def rozetnij_luki(tekst, czlonkowie, warstwa_b=False):
     wlasnym i naglowkiem nastepniczki z paginy - reszta byłaby zanieczyszczona
     tekstem pozycji, ktorej naglowka nie widac.
     """
-    st = strony(tekst, warstwa_b)
+    st = strony(tekst, warstwa_b, scal_bez_paginy)
     if not st:
         return None, 'brak-znacznika-poz'
     porzadek, naglowki = [], []
@@ -231,4 +251,49 @@ def rozetnij_luki(tekst, czlonkowie, warstwa_b=False):
     wyn = {k: v for k, v in wyn.items() if k in czlonkowie and v.strip()}
     if not wyn:
         return None, 'zadna-czesc-nie-jest-domknieta'
+    return wyn, None
+
+
+def rozetnij_krawedz(tekst, czlonkowie, warstwa_b=False, scal_bez_paginy=False):
+    """Warstwa dokladana: pagina rozstrzyga, gdzie naglowka brakuje na krawedzi.
+
+    Pagina jest strona pewniejsza niz naglowki — OCR rzadziej psuje wiersz
+    tytulowy strony niz numer wewnatrz lamu. Przyjmujemy plik, w ktorym wykaz
+    z paginy ma naglowek dla kazdej pozycji **procz pierwszej**: poczatek
+    pierwszej jest poczatkiem pliku, a koniec ostatniej koncem pliku, wiec
+    liczba czesci zgadza sie z liczba pozycji wymienionych w paginie i podzial
+    pokrywa plik bez reszty. Brak naglowka w srodku wykazu zlewalby dwie
+    pozycje w jedna i tego nie przyjmujemy.
+    """
+    st = strony(tekst, warstwa_b, scal_bez_paginy)
+    if not st:
+        return None, 'brak-znacznika-poz'
+    porzadek, naglowki = [], []
+    for a, b, pag in st:
+        if not pag:
+            return None, 'strona-bez-paginy'
+        nag = [(o, n) for o, n in _naglowki(tekst, a, b) if n in pag]
+        if not _podciag([n for _, n in nag], pag):
+            return None, 'naglowki-nie-w-kolejnosci-paginy'
+        for n in pag:
+            if not porzadek or porzadek[-1] != n:
+                porzadek.append(n)
+        naglowki.extend(nag)
+    if len(porzadek) != len(set(porzadek)) or len(porzadek) < 2:
+        return None, 'pozycja-wraca-po-przerwie'
+    z_nag = {n: o for o, n in naglowki}
+    if len(z_nag) != len(naglowki):
+        return None, 'dwa-naglowki-tej-samej-pozycji'
+    brak = [n for n in porzadek if n not in z_nag]
+    if brak != [porzadek[0]]:
+        return None, 'naglowka-brakuje-nie-tylko-na-poczatku'
+    granice = [0] + [z_nag[n] for n in porzadek[1:]] + [len(tekst)]
+    if sorted(granice) != granice or len(granice) - 1 != len(porzadek):
+        return None, 'liczba-czesci-nie-zgadza-sie-z-pagina'
+    wyn = {p: tekst[a:b] for p, a, b in zip(porzadek, granice, granice[1:])}
+    if sum(len(v) for v in wyn.values()) != len(tekst):
+        return None, 'suma-czesci-nie-rowna-stronie'
+    wyn = {k: v for k, v in wyn.items() if k in czlonkowie and v.strip()}
+    if not wyn:
+        return None, 'zadna-czesc-nie-nalezy-do-grupy'
     return wyn, None

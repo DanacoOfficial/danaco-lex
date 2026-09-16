@@ -63,32 +63,80 @@ def grupy():
     return sorted(g.items())
 
 
+# Warstwy w kolejnosci malejacej pewnosci; przyrost i precyzja kazdej z nich
+# stoja w dokumentacji/ROZCIECIE-STRON-DZIENNIKA.md. Drugie przejscie doklada
+# strone bez paginy do sasiadki, ktora ja ma.
+WARSTWY = (
+    ("pagina-i-naglowek", "rozetnij", False),
+    ("luka-naglowka", "rozetnij_luki", False),
+    ("krawedz-pliku", "rozetnij_krawedz", False),
+    ("pagina-sasiedniej-strony", "rozetnij", True),
+    ("pagina-sasiedniej-strony-luka", "rozetnij_luki", True),
+)
+
+
+def niesie_wlasny_znacznik(tekst, pozycja):
+    """Czy czesc otwiera sie wlasnym znacznikiem wydawcy.
+
+    Bramka twarda, nie miara: czesc, ktora nie zaczyna sie od swojego `Poz.`
+    ani nie niesie swojego samodzielnego naglowka, jest bledem ciecia i nie
+    wolno jej zapisac — niezaleznie od tego, ktora warstwa ja wyliczyla.
+    """
+    if any(pozycja in numery for _, numery in rozbior.znaczniki(tekst[:400])):
+        return True
+    return any(n == pozycja for _, n in rozbior._naglowki(tekst, 0, len(tekst)))
+
+
 def rozetnij_grupe(tekst, czlonkowie):
     """({pozycja: tekst}, warstwa) albo (None, powod odrzutu)."""
-    czesci, powod = rozbior.rozetnij(tekst, czlonkowie)
-    if czesci:
-        return czesci, "pagina-i-naglowek"
-    czesci, _powod_luk = rozbior.rozetnij_luki(tekst, czlonkowie)
-    if czesci:
-        return czesci, "luka-naglowka"
-    return None, powod
+    pierwszy_powod = None
+    for nazwa, funkcja, scalanie in WARSTWY:
+        czesci, powod = getattr(rozbior, funkcja)(tekst, czlonkowie, scal_bez_paginy=scalanie)
+        if czesci:
+            czesci = {k: v for k, v in czesci.items() if niesie_wlasny_znacznik(v, k)}
+            if czesci:
+                return czesci, nazwa
+            powod = "czesc-bez-wlasnego-znacznika"
+        if pierwszy_powod is None:
+            pierwszy_powod = powod
+    return None, pierwszy_powod
+
+
+def juz_rozciete():
+    """{sciezka pliku skladu} — akty rozciete wczesniejszym przejsciem biegu."""
+    pol = psycopg.connect(DSN)
+    ist = pol.execute("SELECT to_regclass('naprawy.sklad_strony_przed_20260917')").fetchone()[0]
+    if not ist:
+        return set()
+    return {r[0] for r in pol.execute(
+        "SELECT plik FROM naprawy.sklad_strony_przed_20260917 WHERE bieg = %s", (BIEG,)).fetchall()}
 
 
 def przemiel():
     """[(wiersz wykazu, nowy tekst, warstwa)] oraz licznik powodow odrzutu."""
+    rozciete = juz_rozciete()
     plon, powody = [], collections.Counter()
     for _, czlonkowie in grupy():
         pub, rok = czlonkowie[0]["pub"], int(czlonkowie[0]["rok"])
         if pub == "MP" and rok < MP_OD_ROKU:
             powody["monitor-miedzywojenny"] += len(czlonkowie)
             continue
-        plik = sciezka(pub, czlonkowie[0]["rok"], czlonkowie[0]["poz"])
-        tekst = plik.read_text(encoding="utf-8", errors="replace")
-        czesci, wynik = rozetnij_grupe(tekst, {int(r["poz"]) for r in czlonkowie})
-        if not czesci:
-            powody[wynik] += len(czlonkowie)
+        # Plik czlonka juz rozcietego niesie sama jego pozycje, nie cala strone —
+        # czytamy plik czlonka nietknietego, bo tylko on jest jeszcze strona.
+        zostali = [r for r in czlonkowie
+                   if str(sciezka(pub, r["rok"], r["poz"]).relative_to(KORZEN)) not in rozciete]
+        if not zostali:
             continue
-        for r in czlonkowie:
+        tekst = sciezka(pub, zostali[0]["rok"], zostali[0]["poz"]).read_text(
+            encoding="utf-8", errors="replace")
+        # Warstwy dostaja pozycje, ktore ten przebieg ma jeszcze rozciac —
+        # inaczej warstwa slabsza "udaje sie" samymi pozycjami juz rozcietymi
+        # i zaslania warstwe, ktora dolozylaby nowe.
+        czesci, wynik = rozetnij_grupe(tekst, {int(r["poz"]) for r in zostali})
+        if not czesci:
+            powody[wynik] += len(zostali)
+            continue
+        for r in zostali:
             nowy = czesci.get(int(r["poz"]))
             if nowy is None:
                 powody["czesc-nie-jest-domknieta"] += 1

@@ -112,12 +112,18 @@ def dociagnij(celex):
 
 def main():
     wejscie = sys.argv[1]
+    # Wykaz wynikowy nosi nazwe wejscia, wiec bieg nie nadpisuje wykazu cudzego
+    # biegu. Poprzednia postac pisala zawsze do _bez-tresci-po-polsku.tsv i bieg
+    # na czterech sygnaturach skasowal wykaz 7 296 sygnatur sektorow 0-3.
+    wyjscie = sys.argv[2] if len(sys.argv) > 2 else os.path.join(
+        WYKAZY, "_bez-tresci-" + os.path.basename(wejscie).lstrip("_"))
+    if os.path.abspath(wyjscie) == os.path.abspath(wejscie):
+        sys.exit("wykaz wynikowy nie moze byc wykazem wejsciowym")
     celexy = sorted({w.split("\t")[0].strip() for w in open(wejscie)
                      if w.strip()})
-    print(f"do dociagu: {len(celexy)}", flush=True)
+    print(f"do dociagu: {len(celexy)}   wykaz wynikowy: {wyjscie}", flush=True)
     odzyskane = bez = juz = 0
-    with open(os.path.join(WYKAZY, "_bez-tresci-po-polsku.tsv"), "w") as bl, \
-            ThreadPoolExecutor(8) as pula:
+    with open(wyjscie, "w") as bl, ThreadPoolExecutor(8) as pula:
         for i, (celex, powod) in enumerate(pula.map(dociagnij, celexy), 1):
             if powod == "juz":
                 juz += 1

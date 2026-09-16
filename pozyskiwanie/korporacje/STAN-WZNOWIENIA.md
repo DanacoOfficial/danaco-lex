@@ -45,3 +45,20 @@ przerwać w dowolnej chwili.
   kiedyś lepszy wynik tylko wtedy, gdy obraz przetrwa)
 * teksty, które przeszły bramkę jakości — `zrodla/00-tekst-jednolity/SamorzadZaw/`
 * odrzuty bramki i kolizje nazw — `zrodla/90-poza-baza/samorzady/<samorzad>/do-przegladu.tsv`
+
+## Skany nowych samorządów (16.09.2026)
+
+Bieg `samorzady_pobierz.py` odkłada PDF bez warstwy tekstowej do
+`zrodla/90-poza-baza/samorzady/<samorzad>/skany/` i zapisuje powód w
+`do-przegladu.tsv`. Skany zostają na dysku na stałe — to jedyny egzemplarz
+obrazu.
+
+**Czego brakuje, żeby puścić na nich OCR.** `ocr_skanow.py` pracuje na parze
+`wykaz.jsonl` wydawcy plus reguła nazw z tablicy `NAZWY`, a nowi wydawcy wykazu
+nie mają: `samorzady_pobierz.py` czyta oznaczenie z nagłówka aktu, nie z wykazu.
+Przed OCR-em trzeba więc albo dołożyć do `NAZWY` regułę czytającą oznaczenie
+z samego rozpoznanego tekstu, albo zbudować `wykaz.jsonl` z listy wydawcy.
+Zanim to powstanie, skany czekają — i to jest stan jawny, nie luka po cichu.
+
+Najwięcej skanów mają architekci (IARP) i lekarze weterynarii (KILW); u KILW
+warstwy tekstowej nie ma praktycznie wcale.

@@ -73,24 +73,35 @@ Dla każdego samorządu zmierzono to samo: czy publikuje akty własne, gdzie,
 ile ich jest i czy da się je wziąć maszynowo. Samorząd, który nic nie
 publikuje, nie jest luką — stoi niżej z powodem.
 
-| Samorząd | Zbiór wydawcy | Plików | Postać | Stan |
-|---|---|---:|---|---|
-| `kirm` | `kirm.org.pl/dokumenty/…` | 398 | PDF z warstwą tekstową | **pobrane** |
-| `pibr` | `pibr.org.pl/pl/uchwaly-krbr` i 4 dalsze działy | 1 233 | PDF z warstwą tekstową | **pobrane** |
-| `iarp` | `izbaarchitektow.pl/kategoria/x,17*/` | 1 449 | PDF, część skany | **pobrane** |
-| `kif` | `kif.info.pl/dokumenty-kategorie/…` | 525 | PDF z warstwą tekstową | **pobrane** |
-| `kilw` | `vetpol.org.pl/uchwaly-krlw/` i 3 dalsze | 673 | PDF, prawie same skany | **pobrane** |
-| `nra` | `adwokatura.pl/regulaminy/` | 48 | PDF z warstwą tekstową | w składzie |
-| `nil` | `nil.org.pl/dokumenty` | 8 301 | skany | w składzie (OCR) |
-| `nia` | `bip.nia.org.pl` | 177 | skany | w składzie (OCR) |
-| `nipip` | `nipip.pl/prawo/samorzadowe/…` | ~541 | **HTML z pełną treścią** | do wzięcia |
-| `kidl` | `kidl.org.pl/legislation-act/index` | ~2 060 wierszy | tabela HTML + PDF | do wzięcia |
-| `kidp` | `kidp.pl` + `kidp.pl/sitemap.xml` | ~8 PDF, ~570 HTML | mieszana | do wzięcia |
-| `pirp` | `rzecznikpatentowy.org.pl/bip/smodbip/` | kilkanaście | PDF z warstwą tekstową | do wzięcia |
-| `krk` | `komornik.pl/?page_id=15203` i `?page_id=187` | **1** | PDF | patrz niżej |
-| `krn` | `bip.krn.org.pl/akty-prawne` | **0** | — | nie publikuje |
-| `kirp` | `kirp.pl` (podstrony), `bip.kirp.pl` | ~15–20 | PDF z warstwą tekstową | patrz niżej |
-| `piib` | `piib.org.pl/akty-prawne` → Portal PIIB | **0 publicznie** | — | za logowaniem |
+Kontrolę trzech liczb — deklarowane u wydawcy, pliki w składzie, wiersze
+w bazie — dla każdego samorządu z osobna robi
+`kontrola/rozjazd_samorzady.py`. **Cisza nie jest dowodem powodzenia**: bez tego
+zestawienia bieg melduje sukces i zostawia materiał za sobą.
+
+**Różnica „wydawca — skład" nie jest błędem, jeżeli ma zapisany powód.** Powody
+są trzy i każdy ma swoje miejsce na dysku:
+
+1. **skan bez warstwy tekstowej** — PDF idzie do
+   `zrodla/90-poza-baza/samorzady/<samorzad>/skany/` i czeka na OCR;
+2. **martwy odnośnik u wydawcy** — 404 zapisany w `do-przegladu.tsv`;
+3. **nagłówek, z którego nie da się odczytać oznaczenia** — też `do-przegladu.tsv`.
+
+### Czym naprawdę jest „dwa akty" u weterynarzy i rzeczników
+
+Dwa samorządy dały po dwa akty i te dwie dwójki znaczą co innego.
+
+**KILW — 673 pozycje u wydawcy, 2 w składzie. To nie znaczy, że samorząd ogłasza
+dwa akty.** Rozkład zmierzony: **362 skany** bez warstwy tekstowej (sprawdzone:
+jednostronicowe PDF-y, zero znaków warstwy tekstowej, 28 MB — leżą w `skany/`
+i czekają na OCR), **186 martwych odnośników** wydawcy (stare adresy `docman`,
+404 także po przejściu przekierowania — sprawdzone osobnym żądaniem), 72 akty
+z nieczytelnym nagłówkiem, 51 załączników. Bramkę jakości przeszły 2. Materiał
+**jest** i **jest na naszym dysku** — brakuje mu rozpoznania obrazu, nie pobrania.
+
+**PIRP — 6 plików u wydawcy, 2 w składzie. Tu dwójka znaczy, co mówi.** Izba
+ogłasza w swoim BIP statut, kodeks etyki i zasady reklamy — i nic ponadto.
+Uchwał Krajowej Rady Rzeczników Patentowych nie publikuje. Sześć plików to cały
+zbiór wydawcy, nie wycinek. **To nie jest luka.**
 
 ### Samorządy, które nic nie publikują — z powodem
 

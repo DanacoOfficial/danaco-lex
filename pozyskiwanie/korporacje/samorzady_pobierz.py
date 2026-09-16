@@ -1,0 +1,403 @@
+#!/usr/bin/env python3
+"""Akty samorządów zawodów zaufania publicznego — jedna pobieraczka, wiele wydawców.
+
+Wydawcy różnią się serwisem, ale nie tym, co z nich bierzemy: wykaz odnośników
+na stronie działu, plik aktu, tekst i oznaczenie odczytane z nagłówka samego
+aktu. Stąd jeden bieg i tabela nastaw na samorząd, zamiast siedmiu skryptów,
+które trzeba by poprawiać siedem razy.
+
+Nazwa pliku to oznaczenie publikacyjne wydawcy — rodzaj, organ, rok, numer —
+czytane z nagłówka dokumentu, nie z nazwy pliku na serwerze. Nazwa serwerowa
+bywa przypadkowa i niesie śmieci serwisu.
+
+Bramka jakości jest ta sama, którą posługuje się `ocr_skanow.py`: próg znaków,
+udział liter, udział polskich znaków diakrytycznych. Tekst poniżej progu nie
+wchodzi do składu — idzie na listę do przeglądu. Lepiej zostawić akt bez tekstu
+niż wpisać bełkot.
+
+PDF bez warstwy tekstowej nie jest błędem, tylko skanem: ląduje w
+`zrodla/90-poza-baza/samorzady/<samorzad>/skany/` i czeka na `ocr_skanow.py`.
+Skan zostaje na dysku na stałe — to jedyny egzemplarz obrazu.
+
+Bieg jest wznawialny: akt, którego tekst już leży w składzie, jest pomijany.
+
+Użycie:
+    python3 pozyskiwanie/korporacje/samorzady_pobierz.py --samorzad kif
+    python3 pozyskiwanie/korporacje/samorzady_pobierz.py --samorzad nipip --spis
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import re
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+KORZEN = Path(__file__).resolve().parents[2]
+SKLAD = KORZEN / "zrodla" / "00-tekst-jednolity" / "SamorzadZaw"
+POZA = KORZEN / "zrodla" / "90-poza-baza" / "samorzady"
+
+UA = {"User-Agent": "Mozilla/5.0 (DanacoLEX; archiwizacja zrodel publicznych)"}
+ODSTEP = 0.3
+PROG_ZNAKOW = 200
+PROG_LITER = 0.60
+PROG_DIAKRYTYKI = 0.010
+POLSKIE = "ąćęłńóśźżĄĆĘŁŃÓŚŹŻ"
+BEZ_OGONKOW = str.maketrans("ąćęłńóśźż", "acelnoszz")
+
+R_LINK = re.compile(r'<a[^>]+href="([^"]+)"', re.I)
+R_SKRYPT = re.compile(r"<(script|style)\b.*?</\1>", re.I | re.S)
+R_BLOK = re.compile(r"</(p|div|tr|li|h[1-6]|table)\s*>|<br\s*/?>", re.I)
+R_ZNACZNIK = re.compile(r"<[^>]+>")
+
+# Nagłówek aktu. Rodzaj otwiera tytuł, numer bywa łamany rokiem i kadencją,
+# rok pewny jest tylko z daty słownej — dwucyfrowy skrót w numerze myli.
+RODZAJE = ("Uchwała", "Stanowisko", "Apel", "Obwieszczenie", "Zarządzenie",
+           "Rezolucja", "Oświadczenie", "Deklaracja", "Regulamin", "Kodeks")
+# Rodzaj otwiera tytul aktu. Szukanie go gdziekolwiek w naglowku konczy sie tym,
+# ze uchwala z zalacznikiem-regulaminem dostaje nazwe „regulamin" — zmierzone
+# na zbiorze KIRM 16.09.2026.
+R_RODZAJ = re.compile(r"^\s*(" + "|".join(RODZAJE) + r")\b", re.I | re.M)
+# Zalacznik nie jest osobnym aktem, tylko czescia uchwaly, ktora go przyjela —
+# tak samo jak skan jednego aktu rozbity na kilka plikow (ocr_skanow.py).
+# Nosi oznaczenie aktu glownego i trafia do jego pliku.
+R_ZALACZNIK = re.compile(r"Za[łl][ąa]cznik[^\n]{0,80}?do\s+uchwa[łl]y", re.I)
+R_NUMER = re.compile(r"\bnr\s*([0-9]+[a-zA-Z]?)\s*/\s*([A-Za-zĄ-ż]+)?\s*/?\s*"
+                     r"(\d{4}|[IVXL]+)?", re.I)
+R_NUMER_PROSTY = re.compile(r"\bNr\s*([0-9]+[a-zA-Z]?)\s*(?:/\s*([IVXL]+))?", re.I)
+R_ROK = re.compile(r"z\s+dnia\s+\d{1,2}\s+\S+\s+(\d{4})\s*r", re.I)
+# Wydawca, ktorego oznaczenia wspolny wzor nie czyta, dostaje wlasny. IARP
+# numeruje „O-119-VI-2023": numer, kadencja rzymska i rok w samym oznaczeniu,
+# bez slowa „nr" i czasem bez daty slownej.
+# Kreski u IARP bywaja lacznikiem, polpauza i myslnikiem, ze spacjami i bez:
+# „O-119-VI-2023" obok „O – 10 – II - 2009". Wzor musi brac wszystkie postacie.
+KRESKA = r"\s*[-\u2010-\u2015]\s*"
+R_NUMER_IARP = re.compile(r"\bO" + KRESKA + r"0*(\d+)[A-Za-z]?" + KRESKA
+                          + r"([IVXL]+)" + KRESKA + r"(\d{4})\b", re.I)
+
+# Nastawy wydawców. `organy` to etykieta z nagłówka aktu -> człon nazwy pliku;
+# kolejność ma znaczenie, bo nazwa prezydium zawiera nazwę rady.
+WYDAWCY: dict[str, dict] = {
+    "kif": {
+        "nazwa": "Krajowa Izba Fizjoterapeutów",
+        "baza": "https://kif.info.pl",
+        "dzialy": [f"https://kif.info.pl/dokumenty-kategorie/{k}/" for k in (
+            "uchwaly-krf-i", "uchwaly-ii-krf", "uchwaly-iii-krf",
+            "uchwaly-i-kzf", "uchwaly-ii-kzf", "uchwaly-kzf-iii",
+            "uchwaly-nkzf-2025")] + ["https://kif.info.pl/zasady-etyki-zawodowej/"],
+        "stron": 60,
+        "organy": (("Krajowej Rady Fizjoterapeutów", "krf"),
+                   ("Krajowego Zjazdu Fizjoterapeutów", "kzf"),
+                   ("Prezydium", "pkrf")),
+    },
+    "kirm": {
+        "nazwa": "Krajowa Izba Ratowników Medycznych",
+        "baza": "https://kirm.org.pl",
+        "dzialy": ["https://kirm.org.pl/dokumenty/kadencja-i/uchwaly-z-posiedzen-krrm/",
+                   "https://kirm.org.pl/dokumenty/kadencja-i/uchwaly-i-krajowy-zjazd/",
+                   "https://kirm.org.pl/dokumenty/dokumenty-rozne/"],
+        "stron": 1,
+        "organy": (("Krajowej Rady Ratowników Medycznych", "krrm"),
+                   ("Krajowego Zjazdu Ratowników Medycznych", "kzrm")),
+    },
+    "kilw": {
+        "nazwa": "Krajowa Izba Lekarsko-Weterynaryjna",
+        "baza": "https://www.vetpol.org.pl",
+        "dzialy": ["https://www.vetpol.org.pl/uchwaly-krlw/",
+                   "https://www.vetpol.org.pl/uchwaly-prezydium-krlw/",
+                   "https://www.vetpol.org.pl/uchwaly-i-stanowiska-kzlw/",
+                   "https://www.vetpol.org.pl/kodeks-etyki/"],
+        "stron": 1,
+        "organy": (("Prezydium Krajowej Rady Lekarsko-Weterynaryjnej", "pkrlw"),
+                   ("Krajowej Rady Lekarsko-Weterynaryjnej", "krlw"),
+                   ("Krajowego Zjazdu Lekarzy Weterynarii", "kzlw")),
+    },
+    "iarp": {
+        "nazwa": "Izba Architektów Rzeczypospolitej Polskiej",
+        "baza": "https://www.izbaarchitektow.pl",
+        "dzialy": [f"https://www.izbaarchitektow.pl/kategoria/x,{k}/" for k in
+                   (178, 179, 180, 177, 175, 176)],
+        "stron": 1,
+        "organy": (("Krajowej Rady Izby Architektów", "kria"),
+                   ("Uchwały KRIA", "kria"), ("Uchwałą KRIA", "kria"),
+                   ("Krajowej Rady Izby Architektów RP", "kria"),
+                   ("Krajowego Zjazdu Izby Architektów", "kzia"),
+                   ("Krajowego Sądu Dyscyplinarnego", "ksd")),
+        "numer": "iarp",
+    },
+    "pibr": {
+        "nazwa": "Polska Izba Biegłych Rewidentów",
+        "baza": "https://www.pibr.org.pl",
+        "dzialy": [f"https://www.pibr.org.pl/pl/{k}" for k in (
+            "uchwaly-krbr", "postanowienia-krbr", "wskazowki-i-stanowiska-KRBR",
+            "dokumenty-zjazdowe", "statut-pibr")],
+        "stron": 1,
+        "organy": (("Krajowej Rady Biegłych Rewidentów", "krbr"),
+                   ("Krajowego Zjazdu Biegłych Rewidentów", "kzbr")),
+    },
+    "pirp": {
+        "nazwa": "Polska Izba Rzeczników Patentowych",
+        "baza": "https://rzecznikpatentowy.org.pl",
+        # BIP w sMoDBiP nie ma jednej strony ze zbiorem: każdy akt ustrojowy stoi
+        # pod własnym `id`. Statut, kodeks etyki i zasady reklamy — tyle wydawca
+        # ogłasza, uchwał Krajowej Rady nie publikuje.
+        "dzialy": [f"https://rzecznikpatentowy.org.pl/bip/smodbip/index.php?id={i}"
+                   for i in (1205, 1206, 1207)],
+        "stron": 1,
+        "organy": (("Krajowej Rady Rzeczników Patentowych", "krrp"),
+                   ("Krajowego Zjazdu Rzeczników Patentowych", "kzrp")),
+    },
+}
+
+
+def miary(tekst: str) -> dict:
+    bez_bialych = re.sub(r"\s", "", tekst)
+    litery = [z for z in bez_bialych if z.isalpha()]
+    diakrytyka = [z for z in litery if z in POLSKIE]
+    return {"znakow": len(tekst.strip()),
+            "udzial_liter": len(litery) / max(len(bez_bialych), 1),
+            "udzial_diakrytyki": len(diakrytyka) / max(len(litery), 1)}
+
+
+def ocena(tekst: str) -> tuple[bool, str, dict]:
+    m = miary(tekst)
+    if m["znakow"] < PROG_ZNAKOW:
+        return False, f"tekst krótszy niż {PROG_ZNAKOW} znaków", m
+    if m["udzial_liter"] < PROG_LITER:
+        return False, f"udział liter {m['udzial_liter']:.3f} poniżej {PROG_LITER}", m
+    if m["udzial_diakrytyki"] < PROG_DIAKRYTYKI:
+        return False, (f"udział znaków diakrytycznych {m['udzial_diakrytyki']:.4f} "
+                       "poniżej progu — warstwa tekstowa zgubiła polskie znaki"), m
+    return True, "", m
+
+
+def oznaczenie(samorzad: str, organy: tuple, tekst: str,
+               wzor_numeru: str | None = None) -> tuple[str, bool] | None:
+    """Oznaczenie wydawcy z nagłówka aktu i znacznik załącznika.
+
+    Zwraca (nazwa pliku, czy załącznik) albo None, gdy nagłówka nie da się
+    odczytać. Załącznik dostaje nazwę uchwały, która go przyjęła — do jej pliku
+    zostanie dopisany.
+    """
+    glowa = tekst[:2000]
+    zalacznik = bool(R_ZALACZNIK.search(glowa))
+    rodzaj = "uchwala" if zalacznik else None
+    if rodzaj is None:
+        m = R_RODZAJ.search(glowa)
+        if m is None:
+            return None
+        rodzaj = m.group(1).lower().translate(BEZ_OGONKOW)
+    if wzor_numeru == "iarp":
+        m = R_NUMER_IARP.search(glowa)
+        if m is None:
+            return None
+        numer_txt, kadencja, rok_txt = m.group(1), m.group(2), m.group(3)
+    else:
+        numer = R_NUMER.search(glowa) or R_NUMER_PROSTY.search(glowa)
+        rok = R_ROK.search(glowa)
+        if not (numer and rok):
+            return None
+        numer_txt = numer.group(1)
+        rok_txt = rok.group(1)
+        kadencja = numer.group(2) if numer.re is R_NUMER_PROSTY else None
+    for etykieta, kod in organy:
+        if etykieta.lower() in glowa.lower():
+            czlony = [samorzad, kod, rodzaj]
+            if kadencja:
+                czlony.append(kadencja.lower())
+            nazwa = (f"SamorzadZaw-{'-'.join(czlony)}"
+                     f"_{rok_txt}_{numer_txt.lower()}.txt")
+            return nazwa, zalacznik
+    return None
+
+
+def gospodarz(url: str) -> str:
+    """Nazwa serwera bez „www." — wydawcy mieszają obie postacie w odnośnikach."""
+    n = urllib.parse.urlsplit(url).netloc.lower()
+    return n[4:] if n.startswith("www.") else n
+
+
+def bezpieczny_adres(url: str) -> str:
+    """Znaki spoza ASCII w ścieżce muszą być zakodowane procentowo — inaczej
+    biblioteka przerywa na UnicodeEncodeError (60 plików KIRM, 16.09.2026)."""
+    cz = urllib.parse.urlsplit(url)
+    return urllib.parse.urlunsplit((
+        cz.scheme, cz.netloc.encode("idna").decode("ascii"),
+        urllib.parse.quote(cz.path, safe="/%"),
+        urllib.parse.quote(cz.query, safe="=&%"), ""))
+
+
+def sciagnij(url: str) -> bytes:
+    req = urllib.request.Request(bezpieczny_adres(url), headers=UA)
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return r.read()
+
+
+def na_tekst(surowe: bytes) -> str:
+    t = surowe.decode("utf-8", errors="replace")
+    t = R_SKRYPT.sub(" ", t)
+    t = R_BLOK.sub("\n", t)
+    t = html.unescape(R_ZNACZNIK.sub(" ", t))
+    t = "\n".join(re.sub(r"[ \t\xa0]+", " ", w).strip() for w in t.split("\n"))
+    return re.sub(r"\n{3,}", "\n\n", t).strip()
+
+
+def z_pdf(plik: Path) -> str:
+    w = subprocess.run(["pdftotext", "-layout", "-enc", "UTF-8", str(plik), "-"],
+                       capture_output=True, timeout=240)
+    return w.stdout.decode("utf-8", errors="replace")
+
+
+def zbierz_odnosniki(nastawy: dict) -> dict[str, str]:
+    """Odnośniki do plików aktów. Klucz to nazwa u wydawcy — służy tylko do
+    odsiania powtórzeń, do składu wchodzi oznaczenie z nagłówka."""
+    zebrane: dict[str, str] = {}
+    wlasny = gospodarz(nastawy["baza"])
+    for dzial in nastawy["dzialy"]:
+        for strona in range(1, nastawy["stron"] + 1):
+            url = dzial if strona == 1 else f"{dzial.rstrip('/')}/page/{strona}/"
+            try:
+                kod = sciagnij(url).decode("utf-8", errors="replace")
+            except Exception as e:
+                if strona == 1:
+                    print(f"  dział {url}: {type(e).__name__}: {e}", flush=True)
+                break
+            nowe = 0
+            for m in R_LINK.finditer(kod):
+                adres = urllib.parse.urljoin(nastawy["baza"], html.unescape(m.group(1)))
+                if ".pdf" not in adres.lower() and "download" not in adres.lower():
+                    continue
+                # Wydawcy przedrukowują ustawy prosto z ISAP. To nie są ich akty
+                # i w gałęzi samorządów nie mają czego szukać — stoją w DzU.
+                if gospodarz(adres) != wlasny:
+                    continue
+                klucz = adres.rsplit("/", 1)[-1] or adres
+                if klucz not in zebrane:
+                    zebrane[klucz] = adres
+                    nowe += 1
+            if nowe == 0 and strona > 1:
+                break
+            time.sleep(ODSTEP)
+        print(f"  {dzial}: narastająco {len(zebrane)}", flush=True)
+    return zebrane
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--samorzad", required=True, choices=sorted(WYDAWCY))
+    ap.add_argument("--spis", action="store_true",
+                    help="tylko policz, co jest do wzięcia; nic nie pobieraj")
+    a = ap.parse_args()
+
+    nastawy = WYDAWCY[a.samorzad]
+    cel = SKLAD / a.samorzad
+    skany = POZA / a.samorzad / "skany"
+    przeglad = POZA / a.samorzad / "do-przegladu.tsv"
+
+    print(f"{nastawy['nazwa']} — {len(nastawy['dzialy'])} działów wydawcy", flush=True)
+    zebrane = zbierz_odnosniki(nastawy)
+    print(f"plików u wydawcy: {len(zebrane)}", flush=True)
+    if a.spis:
+        return 0
+
+    cel.mkdir(parents=True, exist_ok=True)
+    skany.mkdir(parents=True, exist_ok=True)
+    przeglad.parent.mkdir(parents=True, exist_ok=True)
+    liczniki = {"tekst": 0, "zalacznik": 0, "zalacznik_bez_uchwaly": 0, "skan": 0,
+                "skan_z_dysku": 0,
+                "bez_oznaczenia": 0, "ponizej_progu": 0, "byly": 0, "blad": 0}
+    zalaczniki: dict[str, list[str]] = {}
+
+    with tempfile.TemporaryDirectory(prefix=f"{a.samorzad}-") as tmp, \
+            przeglad.open("a", encoding="utf-8") as odrzuty:
+        for i, (klucz, adres) in enumerate(sorted(zebrane.items()), 1):
+            trwaly = skany / klucz if klucz.lower().endswith(".pdf") else None
+            # Skan raz pobrany zostaje na dysku, wiec powtorka biegu czyta go
+            # stamtad zamiast obciazac serwer wydawcy drugi raz.
+            if trwaly is not None and trwaly.exists() and trwaly.stat().st_size > 0:
+                surowe = trwaly.read_bytes()
+                liczniki["skan_z_dysku"] += 1
+            else:
+                try:
+                    surowe = sciagnij(adres)
+                except Exception as e:
+                    liczniki["blad"] += 1
+                    odrzuty.write(f"{adres}\tbłąd pobrania\t{type(e).__name__}: {e}\n")
+                    continue
+            if surowe[:4] == b"%PDF":
+                roboczy = Path(tmp) / "akt.pdf"
+                roboczy.write_bytes(surowe)
+                tekst = z_pdf(roboczy)
+                roboczy.unlink()
+            else:
+                tekst = na_tekst(surowe)
+            dobry, powod, m = ocena(tekst)
+            if not dobry:
+                # Skan zostaje na dysku: to jedyny egzemplarz obrazu, a lepszy
+                # model OCR da kiedyś lepszy wynik tylko wtedy, gdy obraz przetrwa.
+                if trwaly is not None and not trwaly.exists():
+                    trwaly.write_bytes(surowe)
+                    liczniki["skan"] += 1
+                else:
+                    liczniki["ponizej_progu"] += 1
+                odrzuty.write(f"{adres}\t{powod}\t{json.dumps(m)}\n")
+                time.sleep(ODSTEP)
+                continue
+            rozbior = oznaczenie(a.samorzad, nastawy["organy"], tekst,
+                                 nastawy.get("numer"))
+            if rozbior is None:
+                liczniki["bez_oznaczenia"] += 1
+                odrzuty.write(f"{adres}\tnagłówek nieczytelny\t{tekst[:120]!r}\n")
+                time.sleep(ODSTEP)
+                continue
+            nazwa, zalacznik = rozbior
+            if zalacznik:
+                # Uchwała i jej załącznik to jeden akt, więc i jeden plik —
+                # tak jak skan rozbity na kilka części u NIL.
+                zalaczniki.setdefault(nazwa, []).append(tekst)
+                liczniki["zalacznik"] += 1
+                time.sleep(ODSTEP)
+                continue
+            plik = cel / nazwa
+            if plik.exists():
+                liczniki["byly"] += 1
+                continue
+            plik.write_text(tekst, encoding="utf-8")
+            liczniki["tekst"] += 1
+            if i % 50 == 0:
+                print(f"  {i}/{len(zebrane)} · {liczniki}", flush=True)
+            time.sleep(ODSTEP)
+
+    # Załączniki dopisujemy po pobraniu wszystkiego: uchwała bywa na liście
+    # wydawcy za swoim załącznikiem.
+    for nazwa, czesci in sorted(zalaczniki.items()):
+        plik = cel / nazwa
+        if not plik.exists():
+            # Uchwały u wydawcy nie ma — bywa, że ogłasza sam załącznik albo że
+            # jej PDF jest skanem. Załącznik niesie oznaczenie tej uchwały, więc
+            # staje w składzie pod nim: to jedyna treść tego aktu, jaką wydawca
+            # daje. Porzucenie go kosztowało 588 dokumentów PIBR (16.09.2026).
+            plik.write_text("\n\n".join(czesci), encoding="utf-8")
+            liczniki["zalacznik_bez_uchwaly"] += 1
+            with przeglad.open("a", encoding="utf-8") as odrzuty:
+                odrzuty.write(f"{nazwa}\tw składzie sam załącznik — uchwały "
+                              f"wydawca nie ogłosił albo jej PDF jest skanem\t\n")
+            continue
+        juz = plik.read_text(encoding="utf-8")
+        dopisane = [c for c in czesci if c[:200] not in juz]
+        if dopisane:
+            plik.write_text(juz + "\n\n" + "\n\n".join(dopisane), encoding="utf-8")
+
+    print(f"koniec · {liczniki}", flush=True)
+    print(f"skład {cel} · skany {skany} · odrzuty {przeglad}", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
