@@ -187,7 +187,8 @@ def main() -> int:
     L.append("## Skład plikowy\n")
     for etykieta, pod in [("Prawo miejscowe", "DzUrzWoj"), ("Dziennik Ustaw", "DzU"),
                           ("Monitor Polski", "MP"), ("Dziennik Urzędowy UE", "DzUrzUE"),
-                          ("Dzienniki ministrów", "DzUrzMin"), ("Urzędy centralne", "DzUrzCentr")]:
+                          ("Dzienniki ministrów", "DzUrzMin"), ("Urzędy centralne", "DzUrzCentr"),
+                          ("Samorządy zawodowe", "SamorzadZaw")]:
         d = SKLAD / pod
         n = sum(1 for _ in d.rglob("*.txt")) if d.is_dir() else 0
         L.append(f"- **{etykieta}** (`{pod}/`): {n:,} plików".replace(",", " "))
