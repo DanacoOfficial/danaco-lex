@@ -27,17 +27,46 @@ NAZWA = (r"[A-ZŁŚŻŹĆÓĄĘŃ][\w-]*"
 # Nazwa powiatu i wojewodztwa jest przymiotnikowa, bywa dwuczlonowa ("warszawskim zachodnim").
 PRZYMIOTNIK = r"[A-ZŁŚŻŹĆÓĄĘŃ][\w-]*(?:\s+[A-Za-zŁŚŻŹĆÓĄĘŃ][\w-]*(?:skim|skiego|ski|nim|nie))?"
 
+
+def _obie_wielkosci(rdzen: str) -> str:
+    """Wzorzec dopuszczajacy zapis wersalikami - w komparycji strony bywaja pisane duza."""
+    return f"(?:{rdzen}|{rdzen.upper()})"
+
+
+G = _obie_wielkosci("Gmin") + r"[ąayęĄAYĘ]"
 WZORCE = [
-    ("wojewoda", re.compile(r"\bWojewod[ąayę]\s+(" + PRZYMIOTNIK + r")")),
-    ("zwiazek", re.compile(r"\bZwiązk(?:iem|u|a)\s+[A-ZŁŚŻŹĆÓĄĘŃ]")),
-    ("wojewodztwo", re.compile(r"\bWojewódz(?:twem|twa|twu|two)\s+(" + PRZYMIOTNIK + r")")),
-    ("powiat", re.compile(r"\bPowiat(?:em|u|owi|a|)\s+(?:[Zz]iemskim\s+)?(" + PRZYMIOTNIK + r")")),
-    # nazwa powiatu jest przymiotnikowa - inna postac to nie nazwa jednostki
-    ("miasto_gmina", re.compile(r"\b(?:Miastem\s+i\s+Gminą|Gminą\s+i\s+Miastem)\s+(" + NAZWA + r")")),
-    ("miasto", re.compile(r"\bMiast(?:em|a|u|o)\s+(?:na\s+prawach\s+powiatu\s+)?"
+    ("wojewodztwo", re.compile(_obie_wielkosci("Wojewódz")
+                               + r"(?:twem|twa|twu|two|TWEM|TWA|TWU|TWO)\s+(" + PRZYMIOTNIK + r")")),
+    ("powiat", re.compile(_obie_wielkosci("Powiat")
+                          + r"(?:em|u|owi|a|EM|U|OWI|A|)\s+(?:[ZzŻż]iemskim\s+)?(" + PRZYMIOTNIK + r")")),
+    ("powiat_siedziba", re.compile(_obie_wielkosci("Powiat")
+                                   + r"(?:em|u|owi|a|EM|U|OWI|A|)\s+[Ww](?:e)?\s+(" + NAZWA + r")")),
+    ("gmina_miejska", re.compile(
+        G + r"(?:\s*[-–]\s*|\s+)(?:" + _obie_wielkosci("Miast") + r"(?:em|a|o|EM|A|O)|"
+        + _obie_wielkosci("Miejsk") + r"[ąaĄA])\s+(" + NAZWA + r")")),
+    ("gmina_wiejska", re.compile(G + r"\s+" + _obie_wielkosci("Wiejsk") + r"[ąaĄA]\s+(" + NAZWA + r")")),
+    ("miasto_gmina", re.compile(
+        r"(?:" + _obie_wielkosci("Miast") + r"(?:em|o|EM|O)\s+i\s+" + G
+        + r"|" + G + r"(?:\s+i\s+" + _obie_wielkosci("Miast") + r"(?:em|o|EM|O)"
+        r"|\s+" + _obie_wielkosci("Miejsko-Wiejsk") + r"[ąaĄA])" + r")\s+(" + NAZWA + r")")),
+    ("miasto", re.compile(_obie_wielkosci("Miast")
+                          + r"(?:em|a|u|o|EM|A|U|O)\s+(?:na\s+prawach\s+powiatu\s+)?"
                           r"(?:st\.\s+)?(" + NAZWA + r")")),
-    ("gmina", re.compile(r"\bGmin[ąayę]\s+(?:Miejsk\w+\s+|Wiejsk\w+\s+|Miejsko-Wiejsk\w+\s+"
-                         r"|Miasta\s+|Miasto\s+)?(" + NAZWA + r")")),
+    ("gmina", re.compile(G + r"\s+(" + NAZWA + r")")),
+]
+# Strona bez wlasnej jednostki w podziale terytorialnym. Rozstrzygniecie, nie odrzucenie:
+# takie strony zawieraja porozumienia z samorzadem, ale terytorium nie maja.
+INSTYTUCJE = [
+    ("wojewoda", re.compile(r"(?i)\bWojewod[ąay]\b")),
+    ("zwiazek-jst", re.compile(r"(?i)\bZwiązk(?:iem|u|a)\b|\bZGROMADZENIEM\b")),
+    ("nadlesnictwo", re.compile(r"(?i)\bNadleśnict|\bNadleśnicz|\bLas[óo]w\s+Państwowych")),
+    ("policja", re.compile(r"(?i)\bKomend|\bPolicji\b")),
+    ("straz-pozarna", re.compile(r"(?i)\bStraż\w*\s+Pożarn")),
+    ("skarb-panstwa", re.compile(r"(?i)\bSkarb\w*\s+Państwa")),
+    ("uczelnia", re.compile(r"(?i)\bUniwersytet|\bPolitechnik|\bAkademi[ąa]\b|\bUczelni")),
+    ("sluzba-zdrowia", re.compile(r"(?i)\bSzpital|\bZakład\w*\s+Opieki\s+Zdrowotnej|\bNarodow\w*\s+Fundusz")),
+    ("urzad-pracy", re.compile(r"(?i)\bUrzęd\w*\s+Pracy")),
+    ("minister", re.compile(r"(?i)\bMinistr|\bMinisterstw|\bGeneraln\w*\s+Dyrekcj|\bDyrektor\w*\s+Generaln")),
 ]
 # Wyraz wielka litera, ktory zaczyna dalszy ciag zdania, nie nazwe jednostki.
 STOP = re.compile(
@@ -50,27 +79,23 @@ WZ_POMIEDZY = re.compile(r"\b(?:pomiędzy|pomiedzy|między|miedzy)\b", re.IGNORE
 WZ_KONIEC = re.compile(r"§\s*1\b|\bNa\s+podstawie\b|\bo\s+następującej\s+treści\b")
 OKNO = 3000
 # Komparycja dzieli sie na bloki stron rozdzielone samotnym "a" albo numeracja.
-WZ_ROZDZIAL = re.compile(r"\s+a\s+|\s\d\.\s+")
+WZ_ROZDZIAL = re.compile(r"\s+a\s+|\s+oraz\s+|\s\d\.\s+")
 # W bloku nazwa strony stoi na poczatku; dalej ida dane rejestrowe i reprezentanci.
 # Nazwisko reprezentanta bierze sie za nazwe jednostki, wiec blok jest tu ucinany.
 WZ_OGON_BLOKU = re.compile(
     r"\breprezentowan|\bw\s+imieniu\b|\bw\s+osobach\b|\bprzy\s+kontrasygnacie\b"
-    r"|\bzwan\w+\b|\bdziałając|\bNIP\b|\bREGON\b|\bw\s+której\b|\bw\s+którego\b")
+    r"|\bzwan\w+\b|\bdziałając|\bNIP\b|\bREGON\b|\bw\s+której\b|\bw\s+którego\b"
+    r"|\bktór[aey]\w*\s+reprezentuje\b")
 
-POD_ORGAN = {
-    "wojewodztwo": "SEJMIKU WOJEWÓDZTWA {}",
-    "powiat": "RADY POWIATU {}",
-    "miasto": "RADY MIASTA {}",
-    "miasto_gmina": "RADY MIASTA I GMINY {}",
-    "gmina": "RADY GMINY {}",
-}
-POZIOM_JEDNOSTKI = {"wojewodztwo": "wojewodztwo", "powiat": "powiat",
-                    "miasto": "gmina", "miasto_gmina": "gmina", "gmina": "gmina"}
+POZIOM_JEDNOSTKI = {"wojewodztwo": "wojewodztwo", "powiat": "powiat", "powiat_siedziba": "powiat",
+                    "miasto": "gmina", "miasto_gmina": "gmina", "gmina": "gmina",
+                    "gmina_miejska": "gmina", "gmina_wiejska": "gmina"}
 # Rodzaj gminy wskazany postacia wzmianki. Rejestr rozroznia gmine miejska (1), wiejska (2)
 # i miejsko-wiejska (3), a "Miastem Gostyninem" i "Gmina Gostynin" to dwie rozne jednostki.
-RODZAJ_GMINY = {"miasto": {"1", "3"}, "gmina": {"2", "3"}, "miasto_gmina": {"3"}}
-# Strona bez wlasnej jednostki w podziale terytorialnym: rozstrzygniecie, nie odrzucenie.
-POZA_PODZIALEM = {"wojewoda": "wojewoda", "zwiazek": "zwiazek-jst"}
+RODZAJ_GMINY = {"miasto": {"1", "3"}, "gmina": {"2", "3"}, "miasto_gmina": {"3"},
+                "gmina_miejska": {"1"}, "gmina_wiejska": {"2"}}
+# Nazwa powiatu i wojewodztwa jest przymiotnikiem; napis o innej koncowce to nie nazwa.
+WZ_PRZYMIOTNIK = re.compile(r"(?:sk|ck|dzk|n)(?:i|im|iego|iemu|ie|ich)$", re.IGNORECASE)
 
 
 def komparycja(tekst: str) -> str:
@@ -95,22 +120,19 @@ def bloki(obszar: str) -> list[str]:
     return wynik
 
 
-def wzmianki(tekst: str) -> list[tuple[str, str]]:
-    """Strony aktu w kolejnosci wystapienia: (rodzaj wzmianki, napis nazwy)."""
-    obszar = " § ".join(bloki(komparycja(tekst)))
+def wzmianki(blok: str) -> list[tuple[str, str]]:
+    """Wzmianki o jednostce w glowie bloku, w kolejnosci wystapienia."""
     trafienia = []
     for rodzaj, wz in WZORCE:
-        for m in wz.finditer(obszar):
-            nazwa = m.group(1).strip(" .,;-–—") if m.lastindex else ""
-            if m.lastindex and (not nazwa or STOP.match(nazwa)):
+        for m in wz.finditer(blok):
+            nazwa = m.group(1).strip(" .,;-–—")
+            if not nazwa or STOP.match(nazwa):
+                continue
+            if rodzaj in ("powiat", "wojewodztwo") and not WZ_PRZYMIOTNIK.search(nazwa.split()[0]):
                 continue
             trafienia.append((m.start(), rodzaj, nazwa))
     trafienia.sort()
     return [(r, n) for _, r, n in trafienia]
-
-
-# Nazwa powiatu i wojewodztwa jest przymiotnikiem; napis o innej koncowce to nie nazwa.
-WZ_PRZYMIOTNIK = re.compile(r"(?:sk|ck|dzk|n)(?:i|im|iego|iemu|ie|ich)$|ski$|cki$", re.IGNORECASE)
 
 
 def _skroc(nazwa: str) -> list[str]:
@@ -143,25 +165,23 @@ class Rejestr:
         for (_woj, poziom, szkielet), lista in odmiana.indeks.items():
             self.kraj.setdefault((poziom, szkielet), []).extend(lista)
 
-    def _kraj(self, poziom: str, nazwa: str):
-        kandydaci = self.kraj.get((poziom, tno.szkielet_nazwy(nazwa)))
-        if not kandydaci:
-            return None
-        return kandydaci[0] if len({j.teryt for j in kandydaci}) == 1 else tno.NIEJEDNOZNACZNA
-
     def w_wojewodztwie(self, woj: str, poziom: str, nazwa: str, rodzaje=None):
         """Jednostka, NIEJEDNOZNACZNA albo None - wylacznie w wojewodztwie publikatora."""
         j = self.odmiana.szukaj(woj, poziom, nazwa, rodzaje)
         if j is None and rodzaje:
             j = self.odmiana.szukaj(woj, poziom, nazwa)
-        if j is None and poziom == "powiat":
-            j = self.odmiana.powiat_po_siedzibie(woj, nazwa)
         return j
+
+    def po_siedzibie(self, woj: str, nazwa: str):
+        """Powiat wskazany siedziba: siedziba jest gmina, a powiat jej rodzicem w rejestrze."""
+        return self.odmiana.powiat_po_siedzibie(woj, nazwa) if woj else None
 
     def w_kraju(self, poziom: str, nazwa: str):
         """Trafienie jednoznaczne w calym kraju albo None. Strona bywa spoza wojewodztwa."""
-        j = self._kraj(poziom, nazwa)
-        return None if j is tno.NIEJEDNOZNACZNA else j
+        kandydaci = self.kraj.get((poziom, tno.szkielet_nazwy(nazwa)))
+        if not kandydaci or len({j.teryt for j in kandydaci}) != 1:
+            return None
+        return kandydaci[0]
 
 
 def _wojewodztwo(drzewo, napis: str):
@@ -171,48 +191,61 @@ def _wojewodztwo(drzewo, napis: str):
     return trafienia[0] if len(trafienia) == 1 else None
 
 
-def rozstrzygnij(rejestr: Rejestr, drzewo, tekst: str, wojewodztwo: str | None):
-    """Strony aktu przypiete do rejestru.
+def _jednostka(rejestr: Rejestr, drzewo, woj: str | None, rodzaj: str, napis: str):
+    """Jednostka rejestru dla jednej wzmianki albo None."""
+    poziom = POZIOM_JEDNOSTKI[rodzaj]
+    if poziom == "wojewodztwo":
+        return drzewo.wojewodztwa.get(tno.bez_znakow(napis)) or _wojewodztwo(drzewo, napis)
+    if rodzaj == "powiat_siedziba":
+        j = rejestr.po_siedzibie(woj, napis) if woj else None
+        return None if j is tno.NIEJEDNOZNACZNA else j
+    rodzaje = RODZAJ_GMINY.get(rodzaj) if poziom == "gmina" else None
+    niejednoznaczna = False
+    for postac in _skroc(napis):
+        j = rejestr.w_wojewodztwie(woj, poziom, postac, rodzaje) if woj else None
+        if j is tno.NIEJEDNOZNACZNA:
+            niejednoznaczna = True
+            break
+        if j is not None:
+            return j
+        if poziom == "powiat":
+            j = rejestr.po_siedzibie(woj, postac)
+            if j is not None and j is not tno.NIEJEDNOZNACZNA:
+                return j
+    # Nazwa nieznana w wojewodztwie publikatora: strona bywa spoza niego. Skracania nazwy
+    # nie laczy sie z szukaniem w kraju - skrot trafia w obca jednostke zbyt latwo.
+    if not niejednoznaczna and len(napis) >= 3:
+        return rejestr.w_kraju(poziom, napis)
+    return None
 
-    Zwraca (przypiete, nierozstrzygniete, poza_podzialem): lista (teryt, poziom, nazwa,
-    rola), lista napisow bez trafienia w rejestrze, lista rodzajow organow bez jednostki.
+
+def rozstrzygnij(rejestr: Rejestr, drzewo, tekst: str, wojewodztwo: str | None):
+    """Strony aktu przypiete do rejestru, blok po bloku komparycji.
+
+    Zwraca (przypiete, nierozstrzygniete, poza_podzialem): lista (teryt, poziom, nazwa),
+    lista glow blokow bez rozstrzygniecia, lista rodzajow stron bez wlasnego terytorium.
     """
     woj_jedn = drzewo.wojewodztwa.get(tno.bez_znakow(wojewodztwo or ""))
     woj = woj_jedn.woj if woj_jedn else None
     przypiete: dict[str, tuple] = {}
     nierozstrzygniete: list[str] = []
     poza: list[str] = []
-    for rodzaj, napis in wzmianki(tekst):
-        if rodzaj in POZA_PODZIALEM:
-            if POZA_PODZIALEM[rodzaj] not in poza:
-                poza.append(POZA_PODZIALEM[rodzaj])
-            continue
-        if rodzaj in ("powiat", "wojewodztwo") and not WZ_PRZYMIOTNIK.search(napis.split()[0]):
-            continue
-        poziom = POZIOM_JEDNOSTKI[rodzaj]
-        if poziom == "wojewodztwo":
-            j = drzewo.wojewodztwa.get(tno.bez_znakow(napis)) or _wojewodztwo(drzewo, napis)
+    for blok in bloki(komparycja(tekst)):
+        trafione = False
+        for rodzaj, napis in wzmianki(blok):
+            j = _jednostka(rejestr, drzewo, woj, rodzaj, napis)
             if j is None:
-                nierozstrzygniete.append(f"{rodzaj}: {napis}")
                 continue
-            przypiete.setdefault(j.teryt, (j.teryt, "wojewodztwo", j.nazwa))
+            poziom = POZIOM_JEDNOSTKI[rodzaj]
+            przypiete.setdefault(j.teryt, (j.teryt, poziom, j.nazwa))
+            trafione = True
+            break
+        if trafione:
             continue
-        trafienie, niejednoznaczna = None, False
-        rodzaje = RODZAJ_GMINY.get(rodzaj) if poziom == "gmina" else None
-        for postac in _skroc(napis):
-            j = rejestr.w_wojewodztwie(woj, poziom, postac, rodzaje) if woj else None
-            if j is tno.NIEJEDNOZNACZNA:
-                niejednoznaczna = True
-                break
-            if j is not None:
-                trafienie = j
-                break
-        # Nazwa nieznana w wojewodztwie publikatora: strona bywa spoza niego. Skracania
-        # nazwy nie laczy sie z szukaniem w kraju - skrot trafia w obca jednostke zbyt latwo.
-        if trafienie is None and not niejednoznaczna and len(napis) >= 3:
-            trafienie = rejestr.w_kraju(poziom, napis)
-        if trafienie is None:
-            nierozstrzygniete.append(f"{rodzaj}: {napis}")
-            continue
-        przypiete.setdefault(trafienie.teryt, (trafienie.teryt, poziom, trafienie.nazwa))
+        rodzaj_instytucji = next((n for n, wz in INSTYTUCJE if wz.search(blok)), None)
+        if rodzaj_instytucji:
+            if rodzaj_instytucji not in poza:
+                poza.append(rodzaj_instytucji)
+        elif wzmianki(blok):
+            nierozstrzygniete.append(blok.strip()[:120])
     return list(przypiete.values()), nierozstrzygniete, poza

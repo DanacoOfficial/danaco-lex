@@ -45,7 +45,7 @@ POBRANE = f"{ZRODLA}/eli-O-pod-scalonym-20260917"
 WYKAZ = f"{KORZEN}/kontrola/dociag-tekstu-ogloszonego-20260917.tsv"
 WADA_ETYKIETY_ELI_T = "tekst-z-eli-T-nie-tekst-jednolity"
 API = "https://api.sejm.gov.pl/eli/acts"
-WATKI = 3
+WATKI = 10
 # skany ponad ten próg to zszyte tomy załączników — pojedyncze pozycje mają
 # po 200-300 MB. Dla nich tekst aktu bierzemy z postaci HTML rejestru.
 LIMIT_SKANU = 80 * 1024 * 1024
