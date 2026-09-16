@@ -41,7 +41,7 @@ from pobierz import (  # noqa: E402
 )
 
 DZIENNIK = Path(__file__).resolve().parents[2] / "dzienniki" / "dzienniki-resortowe-zeszyty.log"
-WATKI = 6
+WATKI = 16
 LIMIT_CZASU_PDF = 120
 
 

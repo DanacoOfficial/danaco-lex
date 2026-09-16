@@ -12,3 +12,13 @@ centr	KOMENDA_GLOWNA_STRAZY_GRANICZNEJ	e-dziennik.strazgraniczna.pl	kgsg	komendy
 centr	DU_GDDKIA	edziennik.gddkia.gov.pl	gddkia	generalnej-dyrekcji-drog-krajowych-i-autostrad	Dziennik Urzędowy Generalnej Dyrekcji Dróg Krajowych i Autostrad
 centr	URZAD_OCHRONY_KONKURENCJI_I_KONSUMENTOW	dziennikurzedowy.uokik.gov.pl	uokik	urzedu-ochrony-konkurencji-i-konsumentow	Dziennik Urzędowy Urzędu Ochrony Konkurencji i Konsumentów
 centr	CENTRALNE_BIURO_ANTYKORUPCYJNEGO	edu.cba.gov.pl	cba	centralnego-biura-antykorupcyjnego	Dziennik Urzędowy Centralnego Biura Antykorupcyjnego
+# Publikatory prowadzone na portalu gov.pl — wykaz i tresc przez rejestr portalu,
+# pobieranie: pobierz_govpl.py; kod ELI ich nie dotyczy, stad przedrostek GOVPL_.
+min	GOVPL_MS	www.gov.pl	ms	ministra-sprawiedliwosci	Dziennik Urzędowy Ministra Sprawiedliwości
+min	GOVPL_MI	www.gov.pl	mi	ministra-infrastruktury	Dziennik Urzędowy Ministra Infrastruktury
+min	GOVPL_MF	www.gov.pl	mf	ministra-finansow	Dziennik Urzędowy Ministra Finansów
+min	GOVPL_MC	www.gov.pl	mc	ministra-cyfryzacji	Dziennik Urzędowy Ministra Cyfryzacji
+min	GOVPL_MSZ	www.gov.pl	msz	ministra-spraw-zagranicznych	Dziennik Urzędowy Ministra Spraw Zagranicznych
+min	GOVPL_MAP	dziennikurzedowy.map.gov.pl	map	ministra-aktywow-panstwowych	Dziennik Urzędowy Ministra Aktywów Państwowych
+min	GOVPL_MPRZEM	www.gov.pl	mprzem	ministra-przemyslu	Dziennik Urzędowy Ministra Przemysłu
+centr	GOVPL_GITD	www.gov.pl	gitd	glownego-inspektoratu-transportu-drogowego	Dziennik Urzędowy Głównego Inspektoratu Transportu Drogowego

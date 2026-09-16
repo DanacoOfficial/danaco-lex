@@ -39,7 +39,7 @@ REJESTR = Path(__file__).resolve().parent / "publikatory_govpl.tsv"
 DZIENNIK = Path(__file__).resolve().parents[2] / "dzienniki" / "dzienniki-resortowe-govpl.log"
 API_REJESTRU = "https://www.gov.pl/api/data/registers/search?pageId={}"
 PORTAL = "https://www.gov.pl"
-WATKI = 6
+WATKI = 16
 LIMIT_CZASU_PDF = 180
 
 

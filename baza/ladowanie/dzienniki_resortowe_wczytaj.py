@@ -16,6 +16,7 @@ Użycie:
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -75,11 +76,35 @@ def metryka_publikatora(katalog: str) -> dict[tuple[int, int], dict]:
     return zebrane
 
 
+MIESIACE = {
+    "stycznia": 1, "lutego": 2, "marca": 3, "kwietnia": 4, "maja": 5, "czerwca": 6,
+    "lipca": 7, "sierpnia": 8, "wrzesnia": 9, "września": 9, "pazdziernika": 10,
+    "października": 10, "listopada": 11, "grudnia": 12,
+}
+
+
 def data_lub_nic(tekst: str) -> str | None:
+    """Data ogłoszenia w trzech postaciach, w jakich podają ją wydawcy.
+
+    Legislator oddaje znacznik ISO, portal gov.pl raz `8.02.2022 r.`,
+    raz `15 marca 2022 r.`. Czego nie da się rozczytać, zostaje puste —
+    nic nie zgadujemy.
+    """
     tekst = (tekst or "").strip()
-    if len(tekst) < 10 or tekst.startswith("0001"):
+    if not tekst or tekst.startswith("0001"):
         return None
-    return tekst[:10]
+    iso = re.match(r"(\d{4})-(\d{2})-(\d{2})", tekst)
+    if iso:
+        return iso.group(0)
+    kropki = re.match(r"(\d{1,2})\s*\.\s*(\d{1,2})\s*\.\s*(\d{4})", tekst)
+    if kropki:
+        dzien, miesiac, rok = (int(g) for g in kropki.groups())
+        return f"{rok:04d}-{miesiac:02d}-{dzien:02d}"
+    slownie = re.match(r"(\d{1,2})\s+([a-zżźćńółęąś]+)\s+(\d{4})", tekst.lower())
+    if slownie and slownie.group(2) in MIESIACE:
+        dzien, rok = int(slownie.group(1)), int(slownie.group(3))
+        return f"{rok:04d}-{MIESIACE[slownie.group(2)]:02d}-{dzien:02d}"
+    return None
 
 
 def wczytaj_publikator(kur, publikator: dict, bieg: str) -> int:
