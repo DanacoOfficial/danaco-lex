@@ -1,0 +1,105 @@
+---
+name: KANALY-POZYSKANIA
+description: Mapa kanałów pozyskania polskich aktów prawnych — punkty dostępowe, adresy wyjściowe, stan sprawdzenia
+product: Danaco LEX
+version: 1.1.0
+date: 16.09.2026
+mark: rozpoznanie wykonawcze
+---
+
+# Kanały pozyskania aktów prawnych
+
+Każdy wiersz sprawdzony rzeczywistym żądaniem HTTP z czterech adresów wyjściowych:
+serwer główny `193.70.46.37`, `danaco-data` `162.19.226.145`, `danaco-system`
+`57.128.253.74`, `danaco-web` `137.74.41.149`. Data sprawdzenia w ostatniej kolumnie.
+
+## Zasada dwóch dróg
+
+Dla żadnego materiału nie polegamy na jednym punkcie dostępowym. Drogi zapasowe:
+
+| Materiał | Droga podstawowa | Droga zapasowa |
+|---|---|---|
+| prawo miejscowe, PDF | `api/eli/acts/{KOD}/{rok}/{poz}/text.pdf` | `GetActPdf.ashx?year=&book=&position=` |
+| prawo miejscowe, adresowanie | wykaz roczny `api/eli/acts/{KOD}/{rok}` | wykaz miesięczny `api/positions?year=&month=&isList=true` (klucz `Oid`) |
+| prawo miejscowe, plik po `Oid` | — | `GetFileXml.ashx?signature=true&id={Oid}` (mimo nazwy oddaje PDF) |
+| akty powszechne, metryka | `api.sejm.gov.pl/eli/changes/acts?since=` | wykazy roczne `api.sejm.gov.pl/eli/acts/{DU\|MP}/{rok}` |
+| akty powszechne, treść | `api.sejm.gov.pl/eli/acts/.../text.pdf` | zrzuty CC0 `nalegalu`, Parquet `hf-poland-laws` |
+| adres wyjściowy | serwer główny | trzy VPS-y — serwis odrzucający jeden adres zwykle przyjmuje inny |
+
+## Kanały
+
+| Kanał | Zakres | Format | Punkt dostępowy | Odpowiada z adresu | Stan | Co pokrywa | Sprawdzono |
+|---|---|---|---|---|---|---|---|
+| Dzienniki wojewódzkie (Legislator, API ELI) — 14 instancji | 1999–2026, prawo miejscowe | JSON + PDF | `https://<domena>/api/eli/acts/{KOD}/{rok}/{poz}/text.pdf` | wszystkie cztery | działa | roczniki 1999–2022 wszystkich 14 województw | 16.09.2026 |
+| — kujawsko-pomorskie | 2009–2026 | JSON + PDF | `edzienniki.bydgoszcz.uw.gov.pl` | **wyłącznie danaco-system** | działa tylko stamtąd | dziura kujawsko-pomorskie | 16.09.2026 |
+| — mazowieckie | 2009–2026 | JSON + PDF | `edziennik.mazowieckie.pl` | **żadnego** | **odrzuca** — Akamai WAF, HTTP 403 „Dostęp zablokowany" na wszystkie ścieżki po IPv6; po IPv4 (23.1.228.140/169) połączenie nie dochodzi | dziura mazowieckie — **nie zamknięta** | 16.09.2026 |
+| Wykaz miesięczny dzienników | rocznik po miesiącach | JSON | `api/positions?year=&month=&isList=true` | wszystkie cztery | działa | druga droga adresowania, gdy wykaz roczny niepełny | 16.09.2026 |
+| `GetFileXml.ashx` | pozycja po `Oid` | PDF | `GetFileXml.ashx?signature=true&id={Oid}` | wszystkie cztery | działa | droga zapasowa, gdy `text.pdf` zwraca 404 | 16.09.2026 |
+| Portal centralny dzienników | wykaz 16 domen | HTML | `dziennikiurzedowe.gov.pl/dzienniki-wojewodztw.html` | wszystkie cztery | działa | tylko rejestr domen; nie oddaje treści, dla mazowieckiego wskazuje ten sam zablokowany host | 16.09.2026 |
+| API ELI Sejmu | 164 434 akty Dz.U. i M.P., 1918–2026 | JSON, PDF, HTML | `api.sejm.gov.pl/eli/` | wszystkie cztery | działa | akty powszechne, komplet | 16.09.2026 |
+| ISAP | Dz.U., M.P. | — | `isap.sejm.gov.pl/api/isap/` | — | **martwy dla maszyny** — Incapsula oddaje zagadkę JavaScript zamiast danych | — | 16.09.2026 |
+| `eli.gov.pl` | — | — | `eli.gov.pl/api/eli/acts` | — | **martwy**, HTTP 404 | — | 16.09.2026 |
+| RCL Dziennik Ustaw | Dz.U. | HTML + PDF | `dziennikustaw.gov.pl/DU` | wszystkie cztery | działa, ale `robots.txt` zabrania wszystkim poza Googlebotem | droga ostateczna, nieużywana | 16.09.2026 |
+| RCL Monitor Polski | M.P. | HTML + PDF | `monitorpolski.gov.pl/MP` | wszystkie cztery | jak wyżej | jak wyżej | 16.09.2026 |
+| EUR-Lex / CELLAR | 556 720 ekspresji polskich | SPARQL + REST | `publications.europa.eu/webapi/rdf/sparql` | wszystkie cztery | działa | prawo UE i implementacje; nie pokrywa prawa miejscowego | 16.09.2026 |
+| `nalegalu` (GitHub Releases) | 20 278 aktów | Markdown, CC0-1.0 | wydania repozytorium | — | działa (w projekcie: `zrodla/01-akty-prawne/nalegalu-cc0`) | akty powszechne, tekst czysty | 14.09.2026 |
+| `endomorphosis/ipfs_poland_laws` (Hugging Face) | 39 298 aktów | Parquet | repozytorium HF | — | działa (w projekcie: `zrodla/01-akty-prawne/hf-poland-laws`) | warstwa metryki; 42,6 % tekstów z OCR — nie jako źródło treści | 14.09.2026 |
+| Internet Archive (CDX) | migawki stron dzienników | WARC | `web.archive.org/cdx/search/cdx` | — | **niedostępny** — „Internet Archive: Temporarily Offline" ze wszystkich czterech adresów | droga zapasowa dla mazowieckiego — do ponowienia | 16.09.2026 |
+| MARCELL-PL, N-Lex, CLARIN-PL, ELRC-SHARE, dane.gov.pl | — | — | — | — | odrzucone: licencja NonCommercial albo serwis martwy | — | 14.09.2026 |
+
+## Pułapki, które kosztują godzinę, jeżeli się ich nie zna
+
+- **Blokada mazowieckiego jest po adresie IPv6.** Treść odpowiedzi 403 podaje wprost nasz
+  adres IPv6 i identyfikator zgłoszenia. Wymuszenie IPv4 (`curl -4`) nie pomaga — po IPv4
+  połączenie z krawędzią Akamai w ogóle nie dochodzi z żadnego z czterech adresów.
+- **Kujawsko-pomorskie odpowiada wyłącznie z `danaco-system`.** Z pozostałych trzech adresów
+  połączenie przekracza czas (25 s, bez odpowiedzi). Domena jedna, `46.239.139.132`.
+- Część instancji zwraca klucze PascalCase (podlaskie, łódzkie, lubuskie, kujawsko-pomorskie).
+- Opolskie bez nagłówka `User-Agent` oddaje stronę WAF; kilka serwerów wymaga HTTP/1.1.
+- `HEAD` zwraca 405 na wszystkich instancjach Legislatora.
+- **Bezpiecznik miejsca w `pobierz.py` wynosi 250 GiB, a serwer główny ma 152 GB wolnego** —
+  pobieranie PDF-ów na serwer główny zatrzymuje się natychmiast (bieg z 16.09 o 03:54
+  zakończył się komunikatem `BIEG-ZAKONCZONY stop`). Roczniki archiwalne wolno ciągnąć
+  wyłącznie jako tekst, i to na VPS-ach.
+
+## Droga tekstowa — pobieranie bez trzymania PDF-ów
+
+`pozyskiwanie/akty-lokalne/pobierz_tekst_vps.py` pobiera PDF do bufora, przepuszcza przez
+`pdftotext -layout`, zapisuje sam tekst i PDF wyrzuca. Zużycie miejsca spada z około 300 kB
+na akt do około 25 kB. Bieg wznawialny: pozycja obecna w składzie albo wpisana do
+`_puste.txt` jest pomijana. Zmienne: `DANACO_SKLAD`, `DANACO_WYKAZY`, `DANACO_MIN_WOLNE_GIB`.
+
+Danaco Core CRS v1.1.0 / © Danaco Holding Group
+
+## Biegi uruchomione 16.09.2026
+
+Tekst trafia **wprost do składu**, bez katalogu pośredniego:
+`zrodla/00-tekst-jednolity/DzUrzWoj/<województwo>/<rok>/DzUrzWoj-<województwo>_<rok>_<pozycja>.txt`.
+Wykazy roczników i spisy pozycji bez warstwy tekstowej idą osobno, do
+`zrodla/01-akty-prawne/lokalne/<województwo>/<rok>/` — to nie jest treść aktu.
+Pozycja z numerem zeszytu zapisuje się jako `<zeszyt>-<pozycja>`.
+
+Biegi na VPS-ach odkładają wynik do bufora `~/sklad` i `~/wykazy`;
+`pozyskiwanie/akty-lokalne/sciagnij_tekst_z_vps.sh` przenosi go do składu, pliku już
+obecnego w składzie nie nadpisuje, a bufor po przeniesieniu kasuje. Tekst aktu ma leżeć
+w jednym miejscu — w składzie i nigdzie indziej.
+
+| Adres | Województwa | Roczniki | Zadanie |
+|---|---|---|---|
+| danaco-web | zachodniopomorskie | 2024, 2023, dalej 2021–1999 | odzysk skasowanych PDF-ów jako tekst — **zamknięte: 2024 — 6 648 / 6 648, 2023 — 7 315 / 7 326** |
+| danaco-web | podkarpackie, podlaskie, pomorskie, świętokrzyskie | 2021–1999 | roczniki archiwalne, tekst |
+| danaco-data | dolnośląskie, śląskie, wielkopolskie, małopolskie | 2021–1999 | roczniki archiwalne, tekst |
+| danaco-system | lubuskie, opolskie | 2021–1999 | roczniki archiwalne, tekst |
+| serwer główny | łódzkie, lubelskie, warmińsko-mazurskie | 2021–1999 | roczniki archiwalne, tekst |
+
+### Droga trzecia w praktyce
+
+W roczniku 2023 zachodniopomorskiego 14 pozycji nie oddał ani `text.pdf`, ani
+`GetActPdf.ashx`. `pozyskiwanie/akty-lokalne/dobierz_po_oid.py` rozwiązał identyfikator
+wewnętrzny `Oid` z wykazu miesięcznego i pobrał plik przez `GetFileXml.ashx?id={Oid}` —
+**odzyskał 6 z 14**. Pozostałych 8 nie oddaje żaden z trzech punktów dostępowych; to brak
+po stronie serwisu, nie po naszej. Skrypt uruchamiaj po każdym biegu rocznika.
+
+Wznowienie dowolnego biegu: `python3 -u pobierz_tekst_vps.py <wojewodztwo> <roczniki> <watki>`.
+Pozycje już zapisane i pozycje bez warstwy tekstowej (`_puste.txt`) są pomijane.
+

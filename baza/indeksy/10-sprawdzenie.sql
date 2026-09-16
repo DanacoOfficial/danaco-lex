@@ -1,7 +1,7 @@
 -- Rozdz. 10.3 — sprawdzenie etapu nadania numerów. Bloki wołane przez danacolex_nr.py.
 
 -- @blok: sieroty
--- „Każdy byt ma numer”: dla siedmiu rodzajów bytów liczba wierszy bez wpisu w rejestrze.
+-- „Każdy byt ma numer”: dla ośmiu rodzajów bytów liczba wierszy bez wpisu w rejestrze.
 -- Warunek odbioru: w każdym wierszu `bez_numeru = 0`.
   SELECT 'orzeczenie' AS rodzaj, count(*) AS bez_numeru
     FROM orzecznictwo.orzeczenie o LEFT JOIN wspolne.indeks i ON i.nr = o.nr WHERE i.nr IS NULL
@@ -20,7 +20,11 @@ UNION ALL SELECT 'autoteza', count(*)
 UNION ALL SELECT 'linia', count(*)
     FROM pismiennictwo.linia t LEFT JOIN wspolne.indeks i ON i.nr = t.nr WHERE i.nr IS NULL
 UNION ALL SELECT 'komentarz', count(*)
-    FROM pismiennictwo.komentarz t LEFT JOIN wspolne.indeks i ON i.nr = t.nr WHERE i.nr IS NULL;
+    FROM pismiennictwo.komentarz t LEFT JOIN wspolne.indeks i ON i.nr = t.nr WHERE i.nr IS NULL
+-- Prawo miejscowe: numer nadaje ładowacz biegu, rejestr domyka bieg scalenia.
+UNION ALL SELECT 'akt_miejscowy', count(*)
+    FROM prawo_miejscowe.akt_miejscowy t LEFT JOIN wspolne.indeks i ON i.nr = t.nr
+   WHERE i.nr IS NULL;
 
 -- @blok: rozklad
 -- Rozkład rejestru: ile bytów każdego rodzaju i w jakim zakresie numerów (plan 10.1).
@@ -60,7 +64,8 @@ SELECT count(*) AS zle_wskazanie
    ('orzeczenie','orzecznictwo','orzeczenie'), ('akt','akty','akt'),
    ('jednostka','akty','jednostka'), ('teza','pismiennictwo','teza'),
    ('autoteza','pismiennictwo','autoteza'), ('linia','pismiennictwo','linia'),
-   ('komentarz','pismiennictwo','komentarz'));
+   ('komentarz','pismiennictwo','komentarz'),
+   ('akt_miejscowy','prawo_miejscowe','akt_miejscowy'));
 
 -- @blok: sieroty-rejestru
 -- Odwrotna strona sprawdzenia „każdy byt ma numer": czy każdy numer ma byt.
@@ -81,7 +86,9 @@ UNION ALL SELECT 'autoteza', count(*) FROM wspolne.indeks i WHERE i.rodzaj = 'au
 UNION ALL SELECT 'linia', count(*) FROM wspolne.indeks i WHERE i.rodzaj = 'linia'
      AND NOT EXISTS (SELECT 1 FROM pismiennictwo.linia t WHERE t.id = i.klucz)
 UNION ALL SELECT 'komentarz', count(*) FROM wspolne.indeks i WHERE i.rodzaj = 'komentarz'
-     AND NOT EXISTS (SELECT 1 FROM pismiennictwo.komentarz t WHERE t.id = i.klucz);
+     AND NOT EXISTS (SELECT 1 FROM pismiennictwo.komentarz t WHERE t.id = i.klucz)
+UNION ALL SELECT 'akt_miejscowy', count(*) FROM wspolne.indeks i WHERE i.rodzaj = 'akt_miejscowy'
+     AND NOT EXISTS (SELECT 1 FROM prawo_miejscowe.akt_miejscowy t WHERE t.id = i.klucz);
 
 -- @blok: probka-losowa
 -- Tysiąc losowych numerów do sprawdzenia rozwiązania w obie strony (danacolex_nr.py

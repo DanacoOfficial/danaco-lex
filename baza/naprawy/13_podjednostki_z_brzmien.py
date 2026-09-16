@@ -12,7 +12,7 @@ wprowadzonego dwukropkiem**, wzorzec § 56 ZTP:
     „… mowa o:  1) …;  2) …;  3) …"
 
 Rodzica bierzemy TYLKO, gdy:
-  * brzmienie bieżące (upper_inf(obowiazuje)), akt nie jest OCR (postac 'O-ocr')
+  * brzmienie bieżące (upper_inf(obowiazuje)), akt nie jest OCR (sposob_wydobycia 'ocr')
     ani Monitorem Polskim sprzed 2000 r.;
   * po zdjęciu własnego znacznika („Art. 5a.", „§ 1.") zapowiedź wyliczenia
     (tekst do pierwszego „1)") kończy się dwukropkiem;
@@ -150,7 +150,7 @@ def pobierz(pol, gdzie_extra="", parametry=None):
               LEFT JOIN akty.akt_tekst t ON t.akt_id = a.id
              WHERE j.poziom IN ('art','par')
                AND j.sciezka IS NOT NULL
-               AND coalesce(t.postac,'') <> 'O-ocr'
+               AND coalesce(t.sposob_wydobycia,'') <> 'ocr'
                AND NOT (left(a.eli,3) = 'MP/' AND a.rok < 2000)
                AND position('1)' in b.tekst) > 0
                {gdzie_extra}

@@ -43,10 +43,18 @@ class Byt:
     z_sekwencji: bool
     kolumna_klucza: str
     wymagane: frozenset[str] = field(default_factory=frozenset)
+    # Byty, którym numer nadaje własny ładowacz, a nie rozdz. 10 — ten etap ich nie rusza,
+    # ale sprawdzenia rejestru mają je obejmować.
+    nadawany: bool = True
 
     @property
     def pelna(self) -> str:
         return f"{self.schemat}.{self.tabela}"
+
+    @property
+    def schemat_bazy(self) -> str:
+        """Nazwa schematu po podmianie z DANACO_LEX_SCHEMATY — taka, jaka stoi w rejestrze."""
+        return pol.przystosuj(f"'{self.schemat}'").strip("'")
 
 
 BYTY: tuple[Byt, ...] = (
@@ -59,6 +67,8 @@ BYTY: tuple[Byt, ...] = (
     Byt("linia", "pismiennictwo", "linia", True, "id", frozenset({"id"})),
     Byt("komentarz", "pismiennictwo", "komentarz", True, "id",
         frozenset({"id", "jednostka_id", "publikacja_id"})),
+    Byt("akt_miejscowy", "prawo_miejscowe", "akt_miejscowy", True, "id",
+        frozenset({"id", "nr", "klucz", "wojewodztwo", "rok", "pozycja"}), nadawany=False),
 )
 
 SEKWENCJA = "wspolne.danacolex_nr_seq"
@@ -120,6 +130,9 @@ def nadaj(metryka: dict, tylko: str | None = None) -> None:
     przejete: dict[str, int] = {}
     for byt in BYTY:
         if tylko and byt.nazwa != tylko:
+            continue
+        if not byt.nadawany:
+            pol.pisz(f"{byt.nazwa}: numer nadaje własny ładowacz — ten etap pomija")
             continue
 
         # Najpierw przejęcie numerów, które rejestr już zna — rejestr bywa zapełniony
@@ -198,7 +211,7 @@ def sprawdz(metryka: dict) -> bool:
         if ile:
             zle(f"{rodzaj}: {ile} bytów bez numeru")
     if all(v == 0 for v in sieroty.values()):
-        pol.pisz("  zdane: 7 rodzajów bytów, zero sierot")
+        pol.pisz("  zdane: 8 rodzajów bytów, zero sierot")
 
     pol.pisz("10.3 — każdy numer ma byt")
     bez_bytu = {w["rodzaj"]: int(w["bez_bytu"]) for w in pol.wiersze(bloki["sieroty-rejestru"])}
@@ -270,7 +283,8 @@ def rozwiazanie_obustronne(bloki: dict[str, str], metryka: dict) -> bool:
     zdane = True
     sprawdzonych = 0
     for (schemat, tabela), pary in wedlug_tabeli.items():
-        byt = next((b for b in BYTY if b.schemat == schemat and b.tabela == tabela), None)
+        byt = next((b for b in BYTY
+                    if b.schemat_bazy == schemat and b.tabela == tabela), None)
         if byt is None:
             pol.pisz(f"  NIE ZDANE: rejestr wskazuje nieznaną tabelę {schemat}.{tabela}")
             zdane = False

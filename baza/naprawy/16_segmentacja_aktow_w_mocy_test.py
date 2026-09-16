@@ -134,7 +134,7 @@ def zbior_z_prawda(pol, mod):
                    a.data_uchylenia AS do_, t.tekst
               FROM t_eli d JOIN akty.akt a ON a.eli = d.eli
               JOIN akty.akt_tekst t ON t.akt_id = a.id
-             WHERE coalesce(t.postac,'') <> 'O-ocr' AND a.typ = ANY(%s)
+             WHERE coalesce(t.sposob_wydobycia,'') <> 'ocr' AND a.typ = ANY(%s)
         """, (list(mod.POZIOM),))
         kol = [c.name for c in k.description]
         wiersze = [dict(zip(kol, r)) for r in k.fetchall()]

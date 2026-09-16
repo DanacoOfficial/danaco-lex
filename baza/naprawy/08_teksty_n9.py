@@ -7,7 +7,7 @@ liter). Produkt leży w `zrodla/01-akty-prawne/wykaz/akty-tekst-v3/`, ale do
 bazy nie został wczytany.
 
 Wczytujemy wyłącznie tam, gdzie werdykt N9 to `zysk`, a nowy plik da się
-przeczytać. Postać zostaje `O` (tekst ogłoszony) albo `O-ocr`, gdy tekst
+przeczytać. Postać zostaje `tekst ogloszony`; pochodzenie z OCR zapisuje `sposob_wydobycia`, gdy tekst
 pochodzi z warstwy OCR. Jeżeli akt ma już wiersz tej postaci, jest zastępowany
 tylko gdy nowy tekst jest dłuższy — krótszy nie jest poprawą.
 
@@ -39,15 +39,15 @@ def kandydaci() -> dict[str, tuple[Path, str]]:
         if r.get("werdykt") != "zysk" or not r.get("tekst_po"):
             continue
         metoda = r.get("metoda") or ""
-        postac = "O-ocr" if "ocr" in metoda.lower() else "O"
-        wynik[r["eli"]] = (Path(r["tekst_po"]), postac)
+        sposob = "ocr" if "ocr" in metoda.lower() else None
+        wynik[r["eli"]] = (Path(r["tekst_po"]), sposob)
     for linia in V3.open(encoding="utf-8"):
         if not linia.strip():
             continue
         r = json.loads(linia)
         if r.get("zmieniony") and r.get("dobry_v3") and r.get("tekst_v3"):
-            postac = "O-ocr" if r.get("zrodlo_v3") == "mapa-ocr" else "O"
-            wynik[r["eli"]] = (Path(r["tekst_v3"]), postac)
+            sposob = "ocr" if r.get("zrodlo_v3") == "mapa-ocr" else None
+            wynik[r["eli"]] = (Path(r["tekst_v3"]), sposob)
     return wynik
 
 
@@ -55,7 +55,7 @@ def main() -> int:
     na_sucho = "--na-sucho" in sys.argv
     licz = collections.Counter()
     wiersze = []
-    for eli, (plik, postac) in kandydaci().items():
+    for eli, (plik, sposob) in kandydaci().items():
         licz["kandydatow"] += 1
         if not plik.exists():
             licz["brak-pliku"] += 1
@@ -69,16 +69,16 @@ def main() -> int:
             licz["za-krotki"] += 1
             continue
         licz["do-wczytania"] += 1
-        wiersze.append((eli, postac, tekst, len(tekst), str(plik)))
+        wiersze.append((eli, sposob, tekst, len(tekst), str(plik)))
     print(json.dumps(dict(sorted(licz.items())), ensure_ascii=False), flush=True)
     if na_sucho or not wiersze:
         return 0
 
     polacz = psycopg.connect(DSN)
     with polacz.cursor() as k:
-        k.execute("CREATE TEMP TABLE n9_wsad (eli text, postac text, tekst text, "
+        k.execute("CREATE TEMP TABLE n9_wsad (eli text, sposob text, tekst text, "
                   "znakow int, plik text) ON COMMIT DROP")
-        with k.copy("COPY n9_wsad (eli, postac, tekst, znakow, plik) FROM STDIN") as kopia:
+        with k.copy("COPY n9_wsad (eli, sposob, tekst, znakow, plik) FROM STDIN") as kopia:
             for w in wiersze:
                 kopia.write_row(w)
         k.execute("ANALYZE n9_wsad")
@@ -92,9 +92,11 @@ def main() -> int:
             -- `znakow` jest kolumną generowaną — nie podajemy jej.
             -- Klucz główny `akt_tekst` to sam `akt_id`: jeden akt ma jeden
             -- tekst, więc wstawiamy tylko tam, gdzie nie ma żadnego.
-            INSERT INTO akty.akt_tekst (akt_id, postac, tekst, zrodlo_plik,
+            INSERT INTO akty.akt_tekst (akt_id, postac, sposob_wydobycia, tekst,
+                                        zrodlo_plik,
                                         odpowiada_stanowi_biezacemu, powod_oceny)
-            SELECT a.id, w.postac, w.tekst, w.plik, false, 'n9-odzysk-tekstu'
+            SELECT a.id, 'tekst ogloszony', w.sposob, w.tekst, w.plik, false,
+                   'n9-odzysk-tekstu'
               FROM n9_wsad w JOIN akty.akt a ON a.eli = w.eli
              WHERE NOT EXISTS (SELECT 1 FROM akty.akt_tekst t WHERE t.akt_id = a.id)
         """)
@@ -102,7 +104,8 @@ def main() -> int:
         # istniejący wiersz zastępujemy tylko tekstem dłuższym
         k.execute("""
             UPDATE akty.akt_tekst t
-               SET tekst = w.tekst, postac = w.postac, zrodlo_plik = w.plik,
+               SET tekst = w.tekst, postac = 'tekst ogloszony',
+                   sposob_wydobycia = w.sposob, zrodlo_plik = w.plik,
                    powod_oceny = 'n9-odzysk-tekstu'
               FROM n9_wsad w JOIN akty.akt a ON a.eli = w.eli
              WHERE t.akt_id = a.id AND w.znakow > coalesce(t.znakow, 0)

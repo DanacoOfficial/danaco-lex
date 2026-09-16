@@ -48,6 +48,8 @@ def test_bez_znakow_niewidocznych(sciezka):
 def test_bloki_nadania_pokrywaja_wszystkie_byty():
     bloki = pol.bloki(INDEKSY / "10-numer-nadanie.sql")
     for byt in danacolex_nr.BYTY:
+        if not byt.nadawany:
+            continue
         assert byt.nazwa in bloki, f"brak bloku nadania dla bytu {byt.nazwa}"
 
 
@@ -56,7 +58,7 @@ def test_kazdy_byt_z_sekwencji_ma_blok_przejecia():
     nie nadaje po raz drugi."""
     bloki = pol.bloki(INDEKSY / "10-numer-nadanie.sql")
     for byt in danacolex_nr.BYTY:
-        if not byt.z_sekwencji:
+        if not byt.z_sekwencji or not byt.nadawany:
             continue
         nazwa = f"przejmij-{byt.nazwa}"
         assert nazwa in bloki, f"brak bloku {nazwa}"
@@ -71,6 +73,8 @@ def test_kazde_nadanie_jest_wznawialne_i_uporzadkowane():
     przerwany bieg podwoi numery, a druga budowa nada inne."""
     bloki = pol.bloki(INDEKSY / "10-numer-nadanie.sql")
     for byt in danacolex_nr.BYTY:
+        if not byt.nadawany:
+            continue
         tresc = bloki[byt.nazwa]
         assert "INSERT INTO wspolne.indeks" in tresc, f"{byt.nazwa}: nie zasila rejestru"
         if byt.z_sekwencji:
@@ -115,8 +119,8 @@ def test_sprawdzenia_rozdzialu_10_sa_komplet():
             "wskazanie-spojne", "probka-losowa", "zrzut"} <= set(bloki)
 
 
-def test_sieroty_obejmuja_siedem_rodzajow():
-    """10.3 wymaga tego sprawdzenia dla każdego z siedmiu rodzajów bytu."""
+def test_sieroty_obejmuja_wszystkie_rodzaje():
+    """10.3 wymaga tego sprawdzenia dla każdego rodzaju bytu w rejestrze."""
     tresc = pol.bloki(INDEKSY / "10-sprawdzenie.sql")["sieroty"]
     for byt in danacolex_nr.BYTY:
         assert f"'{byt.nazwa}'" in tresc, f"sprawdzenie sierot pomija {byt.nazwa}"

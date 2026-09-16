@@ -81,11 +81,17 @@ def pobierz(url):
 
 
 def czy_blokada():
-    try:
-        k, _ = pobierz(BAZA + "21301")
-        return k != 200
-    except Exception:
-        return True
+    """Blokade orzeka dopiero seria nieudanych prob kanarka. Pojedyncze zerwanie
+    polaczenia przy rownoleglosci nie moze przerwac calego biegu."""
+    for odstep in (3, 10, 30, None):
+        try:
+            if pobierz(BAZA + "21301")[0] == 200:
+                return False
+        except Exception:
+            pass
+        if odstep is None:
+            return True
+        time.sleep(odstep)
 
 
 def data_iso(t):

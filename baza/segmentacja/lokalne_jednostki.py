@@ -1,0 +1,457 @@
+"""Rozbiór treści aktu prawa miejscowego na jednostki redakcyjne.
+
+Wejściem jest pełny tekst aktu z `prawo_miejscowe_budowa.tekst_aktu` (pdftotext
+-layout). Wyjściem jest drzewo jednostek: paragraf → ustęp → punkt → litera,
+obok nich załączniki. Wynik jedzie do `prawo_miejscowe_budowa.jednostka_redakcyjna`.
+
+Zasada nadrzędna: lepiej nie pociąć niż pociąć źle. Akt, którego budowy reguły
+nie rozstrzygają jednoznacznie, zostaje z samym pełnym tekstem i trafia do
+`prawo_miejscowe_budowa.kolejka_reczna` z powodem. Granic przepisu nie zgadujemy.
+
+ROZSTRZYGNIĘCIE O ZAŁĄCZNIKACH
+──────────────────────────────
+Załącznik uchwały miejscowej to najczęściej tabela budżetowa, plan albo wykaz —
+materiał, który nie ma budowy przepisu i którego dzielić na paragrafy nie wolno.
+Rozstrzygnięcie: każdy załącznik jest jedną jednostką poziomu `zalacznik`,
+z pełną treścią i bez dzieci. Nie jest ani paragrafem, ani dzieckiem paragrafu —
+stoi obok części normatywnej, na tym samym poziomie co paragraf, bez rodzica.
+
+Powód jest twardy, nie estetyczny. W tabelach budżetowych znak `§` oznacza
+paragraf KLASYFIKACJI BUDŻETOWEJ (`§ 4210 Zakup materiałów`), a `Rozdział` —
+rozdział klasyfikacji (`Rozdział 80153`). Gdyby skaner treści wszedł w załącznik,
+wziąłby kilkadziesiąt pozycji tabeli za przepisy. Dlatego korpus normatywny jest
+odcinany na pierwszym nagłówku załącznika i dopiero on jest skanowany.
+
+CO ROZPOZNAJEMY
+───────────────
+* paragraf  — `§ 1.`, `§ 1a.` na początku wiersza albo za kropką w środku wiersza;
+              kropka po numerze jest wymagana (patrz komentarz przy `WZ_PARAGRAF`);
+* ustęp     — `1.` na początku wiersza albo tuż za znacznikiem paragrafu
+              (`§ 1. 1. Gmina powierza…` — tak składa większość dzienników);
+* punkt     — `1)` na początku wiersza;
+* litera    — `a)` na początku wiersza;
+* załącznik — wiersz `Załącznik`, `Załącznik Nr 3 do uchwały…`, `Tabela Nr 1 do uchwały…`.
+
+Tiretu (`– …`) NIE rozpoznajemy. Myślnik na początku wiersza nie daje się odróżnić
+od przeniesienia wyrazu i od kreski w tabeli; zgadywanie łamałoby zasadę nadrzędną.
+
+NUMERACJA JAKO SPRAWDZIAN, NIE JAKO OZDOBA
+──────────────────────────────────────────
+Znacznik jest znacznikiem dopiero wtedy, gdy jego numer jest tym, którego się w tym
+miejscu spodziewamy: pierwszy w ciągu to 1 (albo `a` przy literach), każdy następny
+o jeden większy. `§ 4210` z tabeli budżetowej nie przejdzie tego sprawdzianu i
+zostaje zwykłym tekstem. Dzięki temu nie trzeba odgadywać, czy wiersz jest tabelą.
+
+Ciąg dopuszcza przyrostek literowy jednostki wtrąconej nowelizacją: 1, 1a, 1b, 2.
+
+KIEDY AKT IDZIE DO KOLEJKI ZAMIAST DO BAZY
+──────────────────────────────────────────
+* brak choćby jednego paragrafu w korpusie (sprawozdanie, ogłoszenie, wyrok);
+* korpus krótszy niż 200 znaków;
+* paragrafów ponad 300 albo pojedyncza jednostka normatywna dłuższa niż 8 000
+  znaków — tyle ma tabela budżetowa wstawiona wprost pod paragrafem, bez nagłówka
+  załącznika; najdłuższy prawdziwy przepis w oglądanej próbce miał 4 872 znaki;
+* jednostka dłuższa niż 2 000 znaków, w której cyfry stanowią ponad 15 % treści —
+  tak wygląda tabela wsunięta pod paragraf, nie przepis;
+* pokrycie korpusu treścią jednostek poniżej 90 % (rozbiór zgubił kawałek tekstu);
+  próg nie jest setką, bo same znaczniki (`§ 1.`, `1)`) do treści jednostki nie wchodzą;
+* jednostka bez dzieci i bez treści (znacznik, pod którym nic nie stoi).
+
+Jednostka Z dziećmi wolno, żeby miała pustą treść własną: `§ 1. 1. …` znaczy, że
+cały przepis paragrafu stoi w jego ustępach, a sam paragraf własnego zdania nie ma.
+
+Akt odłożony do kolejki nie zostawia w `jednostka_redakcyjna` ani jednego wiersza.
+
+Wiersze niosą oznaczenie biegu; cofnięcie całości to jeden
+DELETE FROM prawo_miejscowe_budowa.jednostka_redakcyjna WHERE bieg = '…'.
+"""
+
+from __future__ import annotations
+
+import dataclasses
+import re
+import unicodedata
+
+# ── progi rozstrzygające, wszystkie w jednym miejscu ────────────────────────────
+
+MIN_ZNAKOW_KORPUSU = 200
+MAKS_PARAGRAFOW = 300
+MAKS_ZNAKOW_JEDNOSTKI = 8_000
+MIN_POKRYCIE = 0.90
+# Tabela wstawiona pod paragraf bez nagłówka: długa i gęsta od cyfr. Przepis pisany
+# zdaniami takiej gęstości nie osiąga nawet w uchwale budżetowej.
+DLUGOSC_PODEJRZANA = 2_000
+MAKS_UDZIAL_CYFR = 0.15
+MAKS_NUMER_JEDNOSTKI = 999  # wyżej zaczyna się klasyfikacja budżetowa
+
+# ── wzorce ─────────────────────────────────────────────────────────────────────
+
+# Znacznik paragrafu. Kropka po numerze jest wymagana i to ona odróżnia znacznik
+# od powołania: `§ 2. Wykonanie uchwały…` tnie, a `§ 2 ust. 1 otrzymuje brzmienie:`
+# to zdanie paragrafu zmieniającego i ciąć nie wolno. Kropki nie ma też w tabeli
+# budżetowej (`§ 4210 Zakup materiałów`), więc jeden warunek zamyka oba przypadki.
+WZ_PARAGRAF = re.compile(r"^§\s*(\d{1,4})\s*([a-z])?\.(?=\s|$)")
+WZ_USTEP = re.compile(r"^(\d{1,4})\s*([a-z])?\.(?=\s|$)")
+WZ_PUNKT = re.compile(r"^(\d{1,4})\s*([a-z])?\)(?=\s|$)")
+WZ_LITERA = re.compile(r"^([a-ząćęłńóśźż]{1,2})\)(?=\s|$)")
+
+# Znacznik paragrafu wpleciony w środek wiersza. Skład PDF-a bywa ciasny i stawia
+# `§ 5.` tuż za kropką kończącą poprzedni przepis, bez przejścia do nowego wiersza.
+WZ_PARAGRAF_W_WIERSZU = re.compile(r"(?<=[.;:!?\)])\s+§\s*(\d{1,3})\s*([a-z])?\.(?=\s|$)")
+
+# Nagłówek materiału dołączonego. Numer bywa arabski albo rzymski, bywa go brak.
+WZ_ZALACZNIK = re.compile(
+    r"^Za[łl][aą]cznik(?:\s+(?:nr|Nr|NR)\.?\s*(\d{1,3}[a-zA-Z]?|[IVXLC]{1,6}))?(?=\s|$|\.|,)",
+    re.IGNORECASE,
+)
+
+# Tabela budżetowa bywa dołączana pod własnym nagłówkiem, nie pod słowem „Załącznik”.
+# Wielka litera i „Nr” są wymagane, żeby nie brać za nagłówek zwrotu „zgodnie z tabelą
+# Nr 1” stojącego w zdaniu paragrafu.
+WZ_TABELA = re.compile(r"^Tabela\s+(?:Nr|NR|nr)\.?\s*(\d{1,3}[a-zA-Z]?)(?=\s|$|\.|,)")
+
+# Nagłówek rozdziału części normatywnej: sam numer rzymski, bez tytułu w wierszu.
+# `Rozdział 80153 Zasiłki` to klasyfikacja budżetowa — ten wzorzec jej nie łapie.
+WZ_ROZDZIAL = re.compile(r"^(?:Rozdzia[łl]|DZIA[ŁL]|Dzia[łl])\s+([IVXLC]{1,6})\s*\.?$")
+
+# Wiersz podpisu na końcu korpusu.
+WZ_PODPIS = re.compile(
+    r"^(?:z\s+up\.|Przewodnicz[ąa]c|Wicep|Wójt|Wojt|Burmistrz|Prezydent|Starosta"
+    r"|Marsza[łl]ek|Wojewoda|Zast[ęe]pca|Kierownik|Dyrektor|Komendant|Sekretarz"
+    r"|Skarbnik|Cz[łl]onek|Radn)",
+    re.IGNORECASE,
+)
+
+# Znacznik paragrafu, którego skaner nie przyjął, a który został w treści jednostki.
+# Bierze się z luki w numeracji źródła (po § 8 idzie § 10) albo z wiersza zlepionego
+# przez skład. Cudzysłów przed znakiem wyklucza przytoczenie brzmienia nadawanego
+# przepisowi przez uchwałę zmieniającą — tam `„§ 1. Dochody budżetu…` jest cytatem.
+WZ_ZNACZNIK_ZOSTAL = re.compile(r"(?:^|(?<=[.;:!?\)]))\s*(?<![„\"])§\s*\d{1,3}\s*[a-z]?\.(?=\s)")
+
+POZIOM_SKROT = {"paragraf": "§", "ustep": "ust.", "punkt": "pkt", "litera": "lit."}
+KOLEJNOSC_POZIOMOW = ["paragraf", "ustep", "punkt", "litera"]
+
+
+@dataclasses.dataclass
+class Jednostka:
+    poziom: str
+    oznaczenie: str
+    sciezka: str
+    tekst: str
+    kolejnosc: int
+    rodzic: int | None  # indeks w liście, nie identyfikator z bazy
+
+
+@dataclasses.dataclass
+class Wynik:
+    jednostki: list[Jednostka]
+    powod_odrzucenia: str | None
+    miara: dict
+
+
+# ── przygotowanie tekstu ───────────────────────────────────────────────────────
+
+
+def _znormalizuj(tekst: str) -> str:
+    """Ujednolica spacje nierozdzielające, znaki paragrafu i zakończenia wierszy."""
+    tekst = unicodedata.normalize("NFC", tekst)
+    tekst = tekst.replace("\r\n", "\n").replace("\r", "\n")
+    tekst = tekst.replace(" ", " ").replace(" ", " ").replace(" ", " ")
+    tekst = tekst.replace("­", "")  # miękki dywiz z PDF-a
+    tekst = tekst.replace("", "§").replace("§", "§")
+    return tekst
+
+
+def _sklej(wiersze: list[str]) -> str:
+    """Skleja wiersze złamane przez `pdftotext -layout` w jeden ciąg."""
+    czesci = [w.strip() for w in wiersze]
+    return re.sub(r"\s+", " ", " ".join(c for c in czesci if c)).strip()
+
+
+def _naglowek_zalacznika(wiersz: str) -> tuple[bool, str | None]:
+    """Czy wiersz jest nagłówkiem materiału dołączonego i jaki numer niesie."""
+    goly = wiersz.strip()
+    if len(goly) > 140:
+        return False, None
+    dop = WZ_ZALACZNIK.match(goly)
+    if dop:
+        return True, dop.group(1)
+    dop = WZ_TABELA.match(goly)
+    if dop:
+        wciecie = len(wiersz) - len(wiersz.lstrip())
+        # nagłówek tabeli jest wyrównany do prawej albo powołuje akt, którego dotyczy
+        if wciecie >= 20 or re.search(r"do\s+(?:uchwa|zarz\u0105dzenia|rozporz)", goly, re.IGNORECASE):
+            return True, f"tabela {dop.group(1)}"
+    return False, None
+
+
+def podziel_na_korpus_i_zalaczniki(tekst: str) -> tuple[list[str], list[tuple[str | None, list[str]]]]:
+    """Odcina część normatywną od załączników i rozdziela same załączniki.
+
+    Nagłówek załącznika powtarza się na każdej stronie (`Załącznik nr 4`,
+    `Załącznik nr 4 Strona 2 / 2`). Powtórzenie tego samego numeru nie zaczyna
+    nowego załącznika, a nagłówek bez numeru po nagłówku numerowanym uznajemy
+    za dalszy ciąg poprzedniego.
+    """
+    wiersze = tekst.split("\n")
+    granice: list[tuple[int, str | None]] = []
+    for i, w in enumerate(wiersze):
+        jest, numer = _naglowek_zalacznika(w)
+        if jest:
+            granice.append((i, numer))
+    if not granice:
+        return wiersze, []
+
+    pierwszy = granice[0][0]
+    korpus = wiersze[:pierwszy]
+
+    zalaczniki: list[tuple[str | None, list[str]]] = []
+    biezacy_numer: str | None = None
+    biezace_od: int | None = None
+    for i, numer in granice:
+        if biezace_od is None:
+            biezacy_numer, biezace_od = numer, i
+            continue
+        ten_sam = numer is None or numer == biezacy_numer
+        if ten_sam:
+            continue
+        zalaczniki.append((biezacy_numer, wiersze[biezace_od:i]))
+        biezacy_numer, biezace_od = numer, i
+    if biezace_od is not None:
+        zalaczniki.append((biezacy_numer, wiersze[biezace_od:]))
+    return korpus, zalaczniki
+
+
+def _obetnij_podpis(wiersze: list[str]) -> list[str]:
+    """Zdejmuje z końca korpusu blok podpisu organu."""
+    koniec = len(wiersze)
+    while koniec > 0:
+        w = wiersze[koniec - 1]
+        goly = w.strip()
+        if not goly:
+            koniec -= 1
+            continue
+        wciecie = len(w) - len(w.lstrip())
+        podpis = WZ_PODPIS.match(goly) and len(goly) <= 90
+        # Samo imię i nazwisko: krótki, mocno wcięty wiersz bez kropki na końcu.
+        imie = wciecie >= 15 and len(goly) <= 70 and not goly.endswith((".", ":", ";", ","))
+        if podpis or imie:
+            koniec -= 1
+            continue
+        break
+    return wiersze[:koniec]
+
+
+# ── skaner treści ──────────────────────────────────────────────────────────────
+
+
+def _nastepne_oznaczenie(biezace: str | None, poziom: str) -> set[str]:
+    """Jakie oznaczenie wolno przyjąć w tym miejscu ciągu."""
+    if poziom == "litera":
+        if biezace is None:
+            return {"a"}
+        return {chr(ord(biezace[0]) + 1)}
+    if biezace is None:
+        return {"1"}
+    liczba = int(re.match(r"\d+", biezace).group(0))
+    litera = biezace[len(str(liczba)):]
+    dozwolone = {str(liczba + 1)}
+    # jednostka wtrącona nowelizacją: po 1 wolno 1a, po 1a wolno 1b
+    dozwolone.add(f"{liczba}{chr(ord(litera) + 1) if litera else 'a'}")
+    return dozwolone
+
+
+def _rozpoznaj(goly: str, oczekiwane: dict[str, str | None]) -> tuple[str, str, str] | None:
+    """Zwraca (poziom, oznaczenie, reszta wiersza) albo nic, gdy to zwykły tekst."""
+    proby = (
+        ("paragraf", WZ_PARAGRAF),
+        ("punkt", WZ_PUNKT),
+        ("ustep", WZ_USTEP),
+        ("litera", WZ_LITERA),
+    )
+    for poziom, wzorzec in proby:
+        dop = wzorzec.match(goly)
+        if not dop:
+            continue
+        if poziom == "litera":
+            oznaczenie = dop.group(1)
+        else:
+            liczba, litera = dop.group(1), dop.group(2) or ""
+            if int(liczba) > MAKS_NUMER_JEDNOSTKI:
+                continue
+            oznaczenie = f"{int(liczba)}{litera}"
+        if oznaczenie not in _nastepne_oznaczenie(oczekiwane.get(poziom), poziom):
+            continue
+        return poziom, oznaczenie, goly[dop.end():].lstrip()
+    return None
+
+
+def _sciezka(stos: list[Jednostka], poziom: str, oznaczenie: str) -> str:
+    czesci = []
+    for j in stos:
+        czesci.append(f"{POZIOM_SKROT[j.poziom]} {j.oznaczenie}")
+    czesci.append(f"{POZIOM_SKROT[poziom]} {oznaczenie}")
+    return " ".join(czesci)
+
+
+def segmentuj(tekst: str) -> Wynik:
+    """Dzieli tekst aktu na jednostki redakcyjne albo odmawia z podaniem powodu."""
+    tekst = _znormalizuj(tekst)
+    korpus_w, zalaczniki = podziel_na_korpus_i_zalaczniki(tekst)
+    korpus_w = _obetnij_podpis(korpus_w)
+    korpus = "\n".join(korpus_w)
+
+    jednostki: list[Jednostka] = []
+    stos: list[Jednostka] = []          # otwarte jednostki, od paragrafu w dół
+    indeks_stosu: list[int] = []        # ich pozycje w `jednostki`
+    bufor: list[str] = []               # wiersze zbierane do jednostki na szczycie
+    oczekiwane: dict[str, str | None] = {p: None for p in KOLEJNOSC_POZIOMOW}
+    kolejnosc = 0
+    liczba_paragrafow = 0
+    pierwszy_paragraf_w = None
+
+    def domknij_do(poziom: str) -> None:
+        """Zamyka jednostki od najgłębszej aż po podany poziom włącznie."""
+        nonlocal bufor
+        glebokosc = KOLEJNOSC_POZIOMOW.index(poziom)
+        if stos:
+            jednostki[indeks_stosu[-1]].tekst += (" " if jednostki[indeks_stosu[-1]].tekst else "") + _sklej(bufor)
+            bufor = []
+        while stos and KOLEJNOSC_POZIOMOW.index(stos[-1].poziom) >= glebokosc:
+            stos.pop()
+            indeks_stosu.pop()
+
+    def otworz(poziom: str, oznaczenie: str, reszta: str) -> None:
+        nonlocal kolejnosc
+        domknij_do(poziom)
+        sciezka = _sciezka(stos, poziom, oznaczenie)
+        kolejnosc += 1
+        j = Jednostka(
+            poziom=poziom,
+            oznaczenie=oznaczenie,
+            sciezka=sciezka,
+            tekst="",
+            kolejnosc=kolejnosc,
+            rodzic=indeks_stosu[-1] if indeks_stosu else None,
+        )
+        jednostki.append(j)
+        indeks_stosu.append(len(jednostki) - 1)
+        stos.append(j)
+        oczekiwane[poziom] = oznaczenie
+        for glebiej in KOLEJNOSC_POZIOMOW[KOLEJNOSC_POZIOMOW.index(poziom) + 1:]:
+            oczekiwane[glebiej] = None
+        if reszta:
+            dalej = _rozpoznaj(reszta, oczekiwane)
+            # `§ 1. 1. Gmina…` — ustęp pierwszy stoi w tym samym wierszu
+            if dalej and KOLEJNOSC_POZIOMOW.index(dalej[0]) > KOLEJNOSC_POZIOMOW.index(poziom):
+                otworz(*dalej)
+            else:
+                do_bufora(reszta)
+
+    def do_bufora(tekst_wiersza: str) -> None:
+        """Dokłada wiersz do bieżącej jednostki, pilnując znacznika w środku wiersza.
+
+        `… jak w załączniku nr 3 . § 5.1. Tworzy się rezerwę ogólną …` — paragraf 5
+        stoi tu w jednym wierszu z końcem paragrafu 4. Znacznik uznajemy tylko wtedy,
+        gdy jego numer jest następnym w ciągu; odwołanie `o którym mowa w § 1` tego
+        sprawdzianu nie przejdzie i zostaje częścią zdania.
+        """
+        oczekiwany = _nastepne_oznaczenie(oczekiwane["paragraf"], "paragraf")
+        for dop in WZ_PARAGRAF_W_WIERSZU.finditer(tekst_wiersza):
+            znaleziony = f"{int(dop.group(1))}{dop.group(2) or ''}"
+            if znaleziony not in oczekiwany:
+                continue
+            przed = tekst_wiersza[: dop.start()].strip()
+            if przed:
+                bufor.append(przed)
+            przetworz_wiersz(tekst_wiersza[dop.start():].strip())
+            return
+        bufor.append(tekst_wiersza)
+
+    def przetworz_wiersz(goly: str) -> None:
+        nonlocal liczba_paragrafow, pierwszy_paragraf_w
+        rozpoznane = _rozpoznaj(goly, oczekiwane)
+        if rozpoznane and (rozpoznane[0] == "paragraf" or stos):
+            if rozpoznane[0] == "paragraf":
+                liczba_paragrafow += 1
+                if pierwszy_paragraf_w is None:
+                    pierwszy_paragraf_w = nr_biezacy
+            otworz(*rozpoznane)
+        elif stos:
+            do_bufora(goly)
+
+    nr_biezacy = 0
+    for nr_w, wiersz in enumerate(korpus_w):
+        nr_biezacy = nr_w
+        goly = wiersz.strip()
+        if not goly:
+            continue
+        if WZ_ROZDZIAL.match(goly):
+            # nagłówek rozdziału części normatywnej: domyka paragraf, sam nie jest treścią
+            if stos:
+                domknij_do("paragraf")
+            continue
+        przetworz_wiersz(goly)
+    if stos:
+        jednostki[indeks_stosu[-1]].tekst += (" " if jednostki[indeks_stosu[-1]].tekst else "") + _sklej(bufor)
+
+    for j in jednostki:
+        j.tekst = j.tekst.strip()
+
+    miara = {
+        "znakow_korpusu": len(korpus),
+        "paragrafow": liczba_paragrafow,
+        "zalacznikow": len(zalaczniki),
+    }
+
+    # ── bramki: kiedy akt idzie do kolejki zamiast do bazy ──────────────────────
+    if len(korpus.strip()) < MIN_ZNAKOW_KORPUSU:
+        return Wynik([], "korpus krótszy niż próg — tekst pusty albo sam nagłówek", miara)
+    if liczba_paragrafow == 0:
+        return Wynik([], "brak znacznika paragrafu w korpusie", miara)
+    if liczba_paragrafow > MAKS_PARAGRAFOW:
+        return Wynik([], "paragrafów ponad próg — podejrzenie tabeli wziętej za treść", miara)
+    for j in jednostki:
+        if len(j.tekst) > MAKS_ZNAKOW_JEDNOSTKI:
+            return Wynik([], "jednostka dłuższa niż próg — tabela wzięta za treść przepisu", miara)
+        if len(j.tekst) > DLUGOSC_PODEJRZANA:
+            udzial = sum(z.isdigit() for z in j.tekst) / len(j.tekst)
+            if udzial > MAKS_UDZIAL_CYFR:
+                return Wynik([], "jednostka gęsta od cyfr — tabela bez nagłówka w treści przepisu", miara)
+
+    czesc_normatywna = _sklej(korpus_w[pierwszy_paragraf_w:])
+    for j in jednostki:
+        if WZ_ZNACZNIK_ZOSTAL.search(j.tekst):
+            return Wynik([], "znacznik paragrafu został w treści jednostki — luka w numeracji", miara)
+
+    pokrycie = sum(len(j.tekst) for j in jednostki) / max(len(czesc_normatywna), 1)
+    miara["pokrycie"] = round(pokrycie, 3)
+    if pokrycie < MIN_POKRYCIE:
+        return Wynik([], "pokrycie korpusu treścią jednostek poniżej progu", miara)
+
+    # ── załączniki: jedna jednostka na załącznik, bez dzieci ────────────────────
+    for i, (numer, wiersze) in enumerate(zalaczniki, start=1):
+        oznaczenie = numer if numer else str(i)
+        kolejnosc += 1
+        tresc = _sklej(wiersze)
+        if not tresc:
+            continue
+        jednostki.append(
+            Jednostka(
+                poziom="zalacznik",
+                oznaczenie=oznaczenie,
+                sciezka=f"zał. {oznaczenie}",
+                tekst=tresc,
+                kolejnosc=kolejnosc,
+                rodzic=None,
+            )
+        )
+
+    # Pusta treść własna jest w porządku tylko wtedy, gdy przepis stoi w dzieciach.
+    ma_dzieci = {j.rodzic for j in jednostki if j.rodzic is not None}
+    for i, j in enumerate(jednostki):
+        if not j.tekst and i not in ma_dzieci:
+            return Wynik([], "znacznik bez treści i bez jednostek podrzędnych", miara)
+
+    miara["jednostek"] = len(jednostki)
+    return Wynik(jednostki, None, miara)

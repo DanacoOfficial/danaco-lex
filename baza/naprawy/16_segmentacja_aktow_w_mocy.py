@@ -252,7 +252,7 @@ def kandydaci(pol, probka: int = 0):
     limit = f"LIMIT {int(probka)}" if probka else ""
     paczka = "" if RESZTA is None else f"AND a.id %% {MODUL} = {RESZTA}"
     wylaczenia = "" if PELNY_ZAKRES else (
-        "AND coalesce(t.postac, '') <> 'O-ocr'\n"
+        "AND coalesce(t.sposob_wydobycia, '') <> 'ocr'\n"
         "               AND NOT (left(a.eli, 3) = 'MP/' AND a.rok < 2000)")
     with pol.cursor(name="kand") as k:
         k.itersize = 500
@@ -367,7 +367,7 @@ def dowod_bramki(pol, n6: dict) -> dict:
                    coalesce(t.odpowiada_stanowi_biezacemu, false) AS biez, t.tekst
               FROM dowod_eli d JOIN akty.akt a ON a.eli = d.eli
               JOIN akty.akt_tekst t ON t.akt_id = a.id
-             WHERE coalesce(t.postac, '') <> 'O-ocr' AND a.typ = ANY(%s)
+             WHERE coalesce(t.sposob_wydobycia, '') <> 'ocr' AND a.typ = ANY(%s)
         """, (list(POZIOM),))
         kolumny = [c.name for c in k.description]
         wiersze = [dict(zip(kolumny, r)) for r in k.fetchall()]
@@ -611,7 +611,7 @@ def main() -> int:
     ap.add_argument("--maks-aktow", type=int, default=0,
                     help="ogranicz bieg do N aktów (bieg próbny pod cofnięcie)")
     ap.add_argument("--pelny-zakres", action="store_true",
-                    help="zdejmij wyłączenia 'O-ocr' i 'MP/' sprzed 2000")
+                    help="zdejmij wyłączenia OCR i 'MP/' sprzed 2000")
     a = ap.parse_args()
     global RESZTA, MODUL, PELNY_ZAKRES, PRZYROSTEK
     RESZTA, MODUL, PELNY_ZAKRES = a.reszta, a.modul, a.pelny_zakres

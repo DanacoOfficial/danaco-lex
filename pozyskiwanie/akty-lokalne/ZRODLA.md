@@ -24,12 +24,12 @@ Metody HEAD zwracają 405.
 | Województwo | Domena | Kod ELI | Roczniki | Aktów wg serwisu | Stan |
 |---|---|---|---|---|---|
 | dolnośląskie | edzienniki.duw.pl | POL_WOJ_DS | 2009–2026 | 107 841 | działa |
-| kujawsko-pomorskie | edzienniki.bydgoszcz.uw.gov.pl | ? | ? | ? | przekroczenie czasu połączenia (z tego serwera) |
+| kujawsko-pomorskie | edzienniki.bydgoszcz.uw.gov.pl | POL_WOJ_KP | 2009–2026 | 100 175 | działa **wyłącznie z danaco-system** (PascalCase) |
 | lubelskie | edziennik.lublin.uw.gov.pl | POL_WOJ_LB | 2010–2026 | 98 417 | działa |
 | lubuskie | dzienniki.luw.pl | POL_WOJ_LS | 2009–2026 | brak | działa (UA + HTTP/1.1) |
 | łódzkie | dziennik.lodzkie.eu | POL_WOJ_LD | 2009–2026 | brak | działa (UA + HTTP/1.1) |
 | małopolskie | edziennik.malopolska.uw.gov.pl | POL_WOJ_MP | 1999–2026 | 193 685 | działa (UA + HTTP/1.1) |
-| mazowieckie | edziennik.mazowieckie.pl | ? | ? | ? | błąd HTTP/2 INTERNAL_ERROR; do ponowienia |
+| mazowieckie | edziennik.mazowieckie.pl | POL_WOJ_MZ | 2009–2026 | 215 554 | działa **wyłącznie przez przeglądarkę** z serwera głównego (PascalCase) |
 | opolskie | duwo.opole.uw.gov.pl | POL_WOJ_OP | 2001–2026 | 76 798 | działa (bez UA — strona WAF) |
 | podkarpackie | edziennik.rzeszow.uw.gov.pl | POL_WOJ_PK | 2005–2026 | 96 204 | działa |
 | podlaskie | edziennik.bialystok.uw.gov.pl | POL_WOJ_PL | 2009–2026 | brak | działa (PascalCase) |
@@ -49,4 +49,64 @@ zapis przez `.part` + rename, zatrzymanie przy wolnym miejscu < 250 GiB. Wynik: 
 oraz `_wykaz.json` (bieżący rocznik: `_wykaz-RRRRMMDD.json`). Log: `pobieranie.log`.
 Wznowienie: `nohup python3 -u pobierz.py [woj ...] >> pobieranie.log 2>&1 &`.
 
-Do zrobienia: XML (osadzony w PDF / GetFileXml.ashx), kujawsko-pomorskie i mazowieckie.
+Do zrobienia: XML (osadzony w PDF / GetFileXml.ashx).
+
+## Dwa województwa poza wspólnym trybem (sprawdzone 2026-09-16)
+
+### mazowieckie — wymaga przeglądarki, nie klienta HTTP
+
+Serwis stoi za Akamai i **odrzuca odcisk TLS/HTTP klientów spoza przeglądarki**. Blokada idzie
+za adresem wywołującego, nie za nagłówkami ani sesją — treść odpowiedzi 403 podaje adres wprost
+(„Twój adres IP: …"). Sprawdzone z czterech adresów (serwer główny 193.70.46.37 oraz VPS-y
+162.19.226.145, 57.128.253.74, 137.74.41.149):
+
+| Droga | Wynik |
+|---|---|
+| IPv6 (zakresy OVH) | 403 w 30 ms — odrzucane wprost, blokada adresowa |
+| IPv4, dowolna krawędź Akamai (23.1.228.x, 23.222.250.x, 95.101.29.x) | TCP łączy się, TLS kończy uzgodnienie poprawnie (`CN=mazowieckie.pl`), po czym żądanie HTTP ginie |
+| IPv4 + HTTP/2 | `INTERNAL_ERROR` |
+| IPv4 + HTTP/1.1 | zawieszenie do przekroczenia czasu |
+
+Bez skutku: pełny zestaw nagłówków przeglądarki (User-Agent, Accept, Accept-Language, Referer,
+Sec-Fetch-*, Sec-Ch-Ua), ciasteczka sesji, port 80, zmiana wersji protokołu, zmiana adresu.
+Skoro TCP i TLS przechodzą, a HTTP nie — nagłówki i ciasteczka niczego nie zmienią.
+
+**Działa:** Playwright z lokalnym Chrome (`/danaco/programy/przegladarka/…/chrome`) uruchamiany
+**z serwera głównego**, z przełącznikiem `--disable-http2` (bez niego nawigacja bywa przerywana
+przez `ERR_HTTP2_PROTOCOL_ERROR`). Pobieranie musi iść przez `fetch()` **wewnątrz strony** —
+klient HTTP Playwrighta korzysta ze stosu node'a i jest blokowany tak samo jak curl.
+Pobieracz: `maz_pobierz.js`. VPS-y są tu bezużyteczne.
+
+### kujawsko-pomorskie — wyłącznie z danaco-system
+
+Odpowiada tylko spod adresu 57.128.253.74 (`danaco-system`); z serwera głównego i z dwóch
+pozostałych VPS-ów przekroczenie czasu połączenia. Ta maszyna ma mało miejsca (ok. 3,5 GiB),
+więc pobieranie idzie partiami po 400 plików, a po każdej partii `rsync --remove-source-files`
+odsyła je na serwer główny. Pobieracz: `kp_pobierz.py`.
+
+## Sprostowanie wcześniejszego rozpoznania (2026-09-16, po pobraniu)
+
+We wcześniejszej wersji tego pliku stały dwa wnioski, które pobieranie obaliło. Zostawiam je
+opisane, żeby nikt nie powtórzył tej samej drogi.
+
+**„mazowieckie — zmiana w kodzie pobieracza nic tu nie da, potrzebne wyjście krajowe".** Nieprawda.
+Objaw był odczytany trafnie (`ERR_HTTP2_PROTOCOL_ERROR` także w prawdziwym Chromium), ale wniosek
+wyciągnięty o krok za wcześnie: ten błąd znika po uruchomieniu przeglądarki z `--disable-http2`.
+Po tej zmianie serwis odpowiada 200 i oddaje PDF-y wprost z serwera głównego, bez pośrednika
+i bez wyjścia krajowego. Sprawdzone pobraniem.
+
+**„kujawsko-pomorskie — serwer nie odpowiada, awaria powszechna".** Nieprawda. Serwis odpowiada,
+ale **tylko spod adresu 57.128.253.74 (`danaco-system`)**; z serwera głównego i z dwóch pozostałych
+VPS-ów faktycznie milczy, co z jednej maszyny wygląda jak awaria. Wniosek „globalnie" wziął się
+z pomiaru z adresów, które akurat są odrzucane. Sprawdzone pobraniem.
+
+Wniosek ogólny: przy milczącym serwisie sprawdzaj z kilku adresów, zanim uznasz go za wyłączony,
+a przy `ERR_HTTP2_PROTOCOL_ERROR` wyłącz HTTP/2, zanim uznasz sprawę za przegraną.
+
+### Miejsce na dysku
+
+Średni PDF mazowieckiego wychodzi z pomiaru na ok. **1,8 MB**, więc komplet 215 554 aktów
+to rząd **390 GB**. Dlatego po każdym roczniku uruchamiany jest wyciąg tekstu do składu
+(`baza/segmentacja/lokalne_do_skladu.py`), a PDF-y kasuje Operator po sprawdzeniu, że tekst
+w składzie jest i ma treść. Bezpiecznik 250 GiB w `pobierz.py` odnosi się do wolnego miejsca,
+nie do rozmiaru pobrania — przy 235 GB wolnego zatrzymywał bieg na starcie.

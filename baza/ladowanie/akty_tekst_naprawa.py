@@ -141,12 +141,21 @@ def roznica(teksty: dict, wzorzec: dict, w_bazie: dict, id_po_eli: dict,
     return plan
 
 
+# Planista operuje wlasnymi kodami doboru zrodla; w bazie postac to kategoria
+# prawna, a sposob wydobycia tekstu ma osobna kolumne.
+POSTAC_BAZY = {"U": "tekst ujednolicony", "T": "tekst jednolity",
+               "O": "tekst ogloszony", "O-ocr": "tekst ogloszony",
+               "H": "tekst ogloszony"}
+SPOSOB_BAZY = {"O-ocr": "ocr"}
+
+
 def wiersz_tekstu(eli: str, pozycja: dict, akt_id: int) -> tuple:
     with open(pozycja["tekst_plik"], encoding="utf-8") as plik:
         tekst = plik.read()
     return (
         akt_id,
-        pozycja["postac"],
+        POSTAC_BAZY.get(pozycja["postac"], pozycja["postac"]),
+        SPOSOB_BAZY.get(pozycja["postac"]),
         pozycja.get("stan_na") or None,
         tekst,
         zrodlo_pliku(pozycja),
@@ -172,7 +181,8 @@ def nanies(polacz, plan: dict, teksty: dict, braki: dict, wady: dict,
         for eli in plan["zmien"]:
             wiersz = wiersz_tekstu(eli, teksty[eli], id_po_eli[eli])
             kursor.execute(
-                "UPDATE akty.akt_tekst SET postac = %s, stan_na = %s, tekst = %s, "
+                "UPDATE akty.akt_tekst SET postac = %s, sposob_wydobycia = %s, "
+                "stan_na = %s, tekst = %s, "
                 "zrodlo_plik = %s, odpowiada_stanowi_biezacemu = %s, powod_oceny = %s "
                 "WHERE akt_id = %s",
                 (*wiersz[1:], wiersz[0]),
@@ -185,9 +195,10 @@ def nanies(polacz, plan: dict, teksty: dict, braki: dict, wady: dict,
 
         for eli in plan["wstaw"]:
             kursor.execute(
-                "INSERT INTO akty.akt_tekst (akt_id, postac, stan_na, tekst, "
-                "zrodlo_plik, odpowiada_stanowi_biezacemu, powod_oceny) "
-                "VALUES (%s, %s, %s, %s, %s, %s, %s)",
+                "INSERT INTO akty.akt_tekst (akt_id, postac, sposob_wydobycia, "
+                "stan_na, tekst, zrodlo_plik, odpowiada_stanowi_biezacemu, "
+                "powod_oceny) "
+                "VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
                 wiersz_tekstu(eli, teksty[eli], id_po_eli[eli]),
             )
             kursor.execute(

@@ -156,7 +156,7 @@ ZAPYTANIA_SQL = {
     ),
     "postać H nie weszła do bazy": (
         ("SELECT count(*) FROM akty.akt_tekst "
-         "WHERE postac NOT IN ('U','T','O','O-ocr')"),
+         "WHERE postac NOT IN ('tekst ogloszony','tekst jednolity','tekst ujednolicony')"),
         0,
     ),
     "art. 415 k.c. na 2010-01-01 zwraca jeden wiersz": (

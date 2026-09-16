@@ -13,7 +13,7 @@ w punkcie dwukropkiem:
     „2) wzory:  a) …,  b) …,  c) …"
 
 Rodzica-punkt bierzemy TYLKO, gdy:
-  * brzmienie bieżące (upper_inf(obowiazuje)), akt nie jest OCR (postac 'O-ocr')
+  * brzmienie bieżące (upper_inf(obowiazuje)), akt nie jest OCR (sposob_wydobycia 'ocr')
     ani Monitorem Polskim sprzed 2000 r.;
   * po zdjęciu własnego znacznika punktu („2)") zapowiedź (tekst do pierwszego
     „a)") kończy się dwukropkiem;
@@ -144,7 +144,7 @@ def pobierz(pol, max_nr=None):
               LEFT JOIN akty.akt_tekst t ON t.akt_id = a.id
              WHERE j.poziom = 'pkt'
                AND j.sciezka IS NOT NULL
-               AND coalesce(t.postac,'') <> 'O-ocr'
+               AND coalesce(t.sposob_wydobycia,'') <> 'ocr'
                AND NOT (left(a.eli,3) = 'MP/' AND a.rok < 2000)
                AND b.tekst ~ '(^|[[:space:]])a\\)'
                AND NOT EXISTS (SELECT 1 FROM akty.jednostka c

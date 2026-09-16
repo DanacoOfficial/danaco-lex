@@ -4,9 +4,9 @@
 # Log zadania: dzienniki/AGENT-orzeczenia-pozyskanie-tk.log (dopisywany).
 cd /danaco/projekty/danaco-lex/pozyskiwanie/tk
 LOG=/danaco/projekty/danaco-lex/dzienniki/AGENT-orzeczenia-pozyskanie-tk.log
-START=27000
+START=26578
 KONIEC=1
-STOP_ISO="2026-09-16T13:00:00+00:00"
+STOP_ISO="2026-09-17T02:30:00+00:00"
 echo "$(date -u +%FT%TZ) start nadzorcy: zakres $START->$KONIEC, stop $STOP_ISO" >> "$LOG"
 while true; do
   k=$(curl -s -o /dev/null -m 60 -w '%{http_code}' -A 'Mozilla/5.0 (danaco-lex)' 'https://ipo.trybunal.gov.pl/ipo/Sprawa?dokument=21301')

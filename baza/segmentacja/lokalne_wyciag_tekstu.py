@@ -23,6 +23,7 @@ DZIENNIK = KORZEN / "dzienniki" / "prawo-miejscowe-wyciag.log"
 
 # Roczniki 2022 i 2023 skasowano decyzją Operatora; bierzemy tylko pełne.
 ROCZNIKI = ("2024", "2025", "2026")
+# Zakres roczników można zawęzić z wiersza poleceń przełącznikiem --roczniki.
 
 # Województwa dobierane równolegle innym biegiem — nie ruszamy ich tutaj.
 POMIJANE_WOJEWODZTWA = frozenset({"mazowieckie", "kujawsko-pomorskie"})
@@ -32,7 +33,7 @@ LIMIT_CZASU = 300
 PROG_ZNAKOW = 200
 
 
-def zbierz_zadania() -> list[tuple[Path, Path]]:
+def zbierz_zadania(roczniki: tuple[str, ...] = ROCZNIKI) -> list[tuple[Path, Path]]:
     """Pary (pdf, txt) do przerobienia, z pominięciem gotowych."""
     zadania: list[tuple[Path, Path]] = []
     for katalog_wojewodztwa in sorted(ZRODLO.iterdir()):
@@ -40,7 +41,7 @@ def zbierz_zadania() -> list[tuple[Path, Path]]:
             continue
         if katalog_wojewodztwa.name in POMIJANE_WOJEWODZTWA:
             continue
-        for rok in ROCZNIKI:
+        for rok in roczniki:
             katalog_roku = katalog_wojewodztwa / rok
             if not katalog_roku.is_dir():
                 continue
@@ -78,9 +79,10 @@ def przerob(zadanie: tuple[Path, Path]) -> tuple[str, str, int]:
 def main() -> int:
     analizator = argparse.ArgumentParser(description=__doc__)
     analizator.add_argument("--procesy", type=int, default=PROCESY)
+    analizator.add_argument("--roczniki", default=",".join(ROCZNIKI))
     argumenty = analizator.parse_args()
 
-    zadania = zbierz_zadania()
+    zadania = zbierz_zadania(tuple(argumenty.roczniki.replace(",", " ").split()))
     DZIENNIK.parent.mkdir(parents=True, exist_ok=True)
     poczatek = time.time()
     liczniki = {"ok": 0, "za-krotki": 0, "blad": 0}

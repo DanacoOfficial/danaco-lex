@@ -34,7 +34,8 @@ DZIENNIKI = Path(os.environ.get("DANACO_LEX_DZIENNIKI", KORZEN / "dzienniki"))
 PG_BIN = Path(os.environ.get("DANACO_PG_BIN", "/danaco/programy/postgresql-18/bin"))
 DSN = os.environ.get("DANACO_LEX_DSN", "postgresql://lex_budowa@127.0.0.1:5432/lex")
 
-SCHEMATY = ("wspolne", "akty", "orzecznictwo", "pismiennictwo", "repozytorium")
+SCHEMATY = ("wspolne", "akty", "orzecznictwo", "pismiennictwo", "repozytorium",
+             "prawo_miejscowe")
 
 
 class BladBazy(RuntimeError):

@@ -8,7 +8,7 @@ kandydatów (reszta z dzielenia) i rejestrowanie biegu pod własnym znacznikiem,
 żeby cofnięcie dotykało tylko wierszy tej paczki.
 
 Zakres paczki jest zadany wprost i nie pokrywa się z zakresem kandydatów w 16:
-tamten odejmuje jeszcze akty `postac='O-ocr'` oraz `MP/` sprzed 2000 roku.
+tamten odejmuje jeszcze akty z OCR (`sposob_wydobycia='ocr'`) oraz `MP/` sprzed 2000 roku.
 Te dwa wyłączenia są tu widoczne jako osobne powody odrzutu (`wyl-ocr`,
 `wyl-mp-przed-2000`), a nie milcząco pomijane — inaczej raport z paczki
 twierdziłby, że aktów po prostu nie ma.
@@ -51,6 +51,7 @@ SQL_KANDYDACI = """
            a.data_uchylenia AS do_,
            coalesce(t.odpowiada_stanowi_biezacemu, false) AS biez,
            coalesce(t.postac, '') AS postac,
+           coalesce(t.sposob_wydobycia, '') AS sposob_wydobycia,
            t.tekst
       FROM akty.akt a JOIN akty.akt_tekst t ON t.akt_id = a.id
      WHERE a.w_mocy
@@ -73,7 +74,7 @@ def kandydaci(pol, modulo: int, reszta: int):
 def zbadaj(row: dict, n6: dict, bez_wylaczen: bool):
     """Bramka 16 poprzedzona dwoma wyłączeniami zastanymi z zapytania 16."""
     if not bez_wylaczen:
-        if row["postac"] == "O-ocr":
+        if row["sposob_wydobycia"] == "ocr":
             return None, "wyl-ocr"
         if row["eli"][:3] == "MP/" and (row["rok"] or 9999) < 2000:
             return None, "wyl-mp-przed-2000"

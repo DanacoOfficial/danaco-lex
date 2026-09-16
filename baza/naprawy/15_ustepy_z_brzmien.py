@@ -119,7 +119,7 @@ def pobierz(pol):
               LEFT JOIN akty.akt_tekst t ON t.akt_id = a.id
              WHERE j.poziom = 'art'
                AND j.sciezka IS NOT NULL
-               AND coalesce(t.postac,'') <> 'O-ocr'
+               AND coalesce(t.sposob_wydobycia,'') <> 'ocr'
                AND NOT (left(a.eli,3) = 'MP/' AND a.rok < 2000)
                AND NOT EXISTS (SELECT 1 FROM akty.jednostka d WHERE d.zrodlowy_id = j.id)
         """)
