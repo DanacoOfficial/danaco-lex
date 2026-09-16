@@ -134,6 +134,19 @@ def main() -> int:
         L.append(f"| {etykieta} (`{pod}/`) | {n:,} |".replace(",", " "))
     L.append("")
 
+    L.append("### Prawo UE w bazie\n")
+    L.append("| Zasób | Pozycji |")
+    L.append("|---|---:|")
+    for nazwa, sql in [
+        ("Akty UE", "select count(*) from prawo_ue_budowa.akt_ue"),
+        ("— z treścią", "select count(*) from prawo_ue_budowa.tekst_aktu"),
+        ("Powiązania między aktami UE", "select count(*) from prawo_ue_budowa.powiazanie_ue"),
+        ("Odesłania polskich aktów do dyrektyw", "select count(*) from prawo_ue_budowa.odeslanie_polskie"),
+        ("Deskryptory EuroVoc", "select count(*) from prawo_ue_budowa.deskryptor_eurovoc"),
+    ]:
+        L.append(f"| {nazwa} | {licz(sql)} |")
+    L.append("")
+
     L.append("## Interpretacje podatkowe\n")
     L.append("| Zasób | Pozycji |")
     L.append("|---|---:|")
