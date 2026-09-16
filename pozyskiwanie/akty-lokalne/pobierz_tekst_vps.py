@@ -12,6 +12,14 @@ from concurrent.futures import ThreadPoolExecutor
 SKLAD = os.environ.get("DANACO_SKLAD", "/danaco/projekty/danaco-lex/zrodla/00-tekst-jednolity")
 WYKAZY = os.environ.get("DANACO_WYKAZY", "/danaco/projekty/danaco-lex/zrodla/01-akty-prawne/lokalne")
 MIN_WOLNE = int(os.environ.get("DANACO_MIN_WOLNE_GIB", "3")) * 2**30
+# Na VPS-ie DANACO_SKLAD wskazuje poczekalnie, a nie sklad glowny, wiec sprawdzenie
+# obecnosci widzi tylko wlasny dorobek i akt juz zlozony jest pobierany po raz drugi.
+# DANACO_POSIADANE wskazuje wykaz kluczy ze skladu glownego: "<wojewodztwo>/<rok>/<klucz>".
+POSIADANE = set()
+_wykaz_posiadanych = os.environ.get("DANACO_POSIADANE", "")
+if _wykaz_posiadanych and os.path.exists(_wykaz_posiadanych):
+    with open(_wykaz_posiadanych, encoding="utf-8") as _f:
+        POSIADANE = {w.strip() for w in _f if w.strip()}
 STOP = threading.Event()
 UA = "Mozilla/5.0 (X11; Linux x86_64) DanacoLEX/1.0"
 DOMENY = {

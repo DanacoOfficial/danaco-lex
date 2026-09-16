@@ -181,6 +181,17 @@ To osobne przedsięwzięcie o rozmiarze porównywalnym z całym pobieraniem, nie
   To jest droga, która została i która jako jedyna może dać przyspieszenie: 64 akty
   na minutę mogą być naszym ograniczeniem, nie serwisu.
 
+- **Bieg na VPS-ie sprawdza obecnosc aktu we wlasnej poczekalni, nie w skladzie glownym.**
+  `pobierz_tekst_vps.py` pomija pozycje, gdy plik istnieje w katalogu `DANACO_SKLAD`, a na VPS-ie
+  jest to katalog roboczy. Bez dodatkowego wykazu bieg pobiera po raz drugi to, co juz lezy w skladzie,
+  a przyjmowanie odrzuca wynik jako duplikat: praca idzie, postep stoi. Objaw myli, bo procesy zyja
+  i nie zglaszaja bledow. Rozpoznanie: celowany `rsync --ignore-existing` z poczekalni przenosi zero
+  plikow, mimo ze poczekalnia ich ma tysiace.
+  -> przed biegiem na VPS-ie zbuduj wykaz `pozyskiwanie/akty-lokalne/wykaz_posiadanych.py <wojewodztwa>`,
+  przeslij go na VPS i wskaz zmienna `DANACO_POSIADANE`; bieg pomija wtedy akty juz zlozone.
+  Przy wolnej maszynie glownej prosciej prowadzic takie roczniki na serwerze glownym, gdzie
+  sprawdzenie obecnosci widzi prawdziwy sklad.
+
 ## Droga tekstowa — pobieranie bez trzymania PDF-ów
 
 `pozyskiwanie/akty-lokalne/pobierz_tekst_vps.py` pobiera PDF do bufora, przepuszcza przez
