@@ -89,3 +89,98 @@ Próbka losowa 600 aktów z całości grupy:
 | wiele cofnięć — podejrzenie czytania w poprzek łamów | 18,0 % |
 
 Ponowne wydobycie mogłoby dotyczyć najwyżej tych 18 %, nie całej grupy.
+
+## Rozplatanie dwóch łamów z samego tekstu — sprawdzone i odrzucone
+
+Ustalone 2026-09-16, na prawie miejscowym. **Nie budować tego po raz drugi.**
+
+Dziennik urzędowy województwa składa akty w dwóch łamach. `pdftotext -layout` zachowuje
+geometrię strony, więc oba łamy stoją w TYM SAMYM wierszu, rozdzielone pasem spacji:
+
+```
+·······§·1.1.·Zasiłek·celowy·na·ekonomiczne·usamodzielnienie,
+w·dalszej·treści·zwany·zasiłkiem,·może·być·przyznany·osobom··············§·2.·Decyzję·o·przyznaniu…
+```
+
+Segmentator czyta wiersz od lewej do prawej i przeplata dwa niezależne ciągi przepisów:
+`§ 1, § 7, § 2, § 8…`. Stąd bierze się kształt `[1, 2, 7, 3, 8, 4, 9, 10]`, widoczny
+w grupie „luka w numeracji".
+
+**To NIE wymaga PDF-a** — pas widać w samym tekście z bazy, więc zarzut „źródeł nie ma"
+tej drogi nie zamyka. Dlatego zbudowano ją i zmierzono.
+
+### Co zbudowano
+
+Moduł szukał pasa spacji w środkowym pasmie strony, wyznaczał, od którego wiersza strona
+jest dwułamowa (blok tytułowy jest jednołamowy i pas przecina), po czym czytał łam lewy
+całej strony, potem prawy. Twardy warunek: **za granicą łamów ani jeden wiersz nie może
+nieść znaku w miejscu cięcia** — inaczej cięcie rozdziera wyraz.
+
+Wariant z cięciem dobieranym osobno dla każdego wiersza (przerwa najbliższa pasowi)
+zmierzono także: **0,4 %** wobec 3,4 % dla cięcia w stałej kolumnie. Odrzucony.
+
+### Pomiar
+
+Próbka losowa 800 aktów z otwartej grupy „luka w numeracji":
+
+| ustalenie | wynik |
+|---|---:|
+| strony rozpoznane jako dwułamowe | 287 (35,9 %) |
+| tokeny po rozplocie identyczne z oryginałem | **287 / 287** |
+| akt przechodzi bramkę po rozplocie (kolejka → przyjęty) | **27 (3,4 %)** |
+| akty tnące się czysto, które rozplot by zmienił | 110 / 800 (13,8 %) |
+
+Rozplot nigdy nie gubi ani nie rozdziera wyrazu — warunek twardy działa. Zysk 3,4 %.
+
+### Dlaczego odrzucone
+
+**Precyzja liczona na materiale, który zmiana DOKŁADA** — przegląd ręczny 16 aktów
+przyjętych dopiero po rozplocie: **10 poprawnych, 6 rozsypanych, czyli około 0,6**.
+Próg projektu to 0,98.
+
+Bramka ciągłości 1..k tego nie łapie, bo **tekst przeplatany bywa ciągły w numeracji**.
+Przykład `978006`: numeracja §§ 1–7 nienaganna, a treść ustępu brzmi „Dotacja będzie
+przekazywana do ostatniego dziecięcy na terenie Miasta Jelenia Góra mogą ubie- dnia
+miesiąca" — dwa łamy wplecione w siebie wewnątrz jednej jednostki. Obok tego `1517944`
+rozplótł się bez zarzutu. Bramka przepuszcza oba tak samo.
+
+To ten sam kształt porażki, co „zdjęcie głowy" na aktach centralnych: warunek ciągłości
+numerów jest spełniany przez materiał uszkodzony równie łatwo, jak przez poprawny.
+
+Pozostałe grupy otwarte zmierzone tą samą drogą (próbki po 600): sprawdzian kolejności
+0,2 %, jednostka dłuższa niż próg 0,7 %, gęsta od cyfr 1,2 %, pokrycie 1,5 %. Nigdzie
+nie ma po co wracać.
+
+**Warunek, przy którym warto wrócić:** sprawdzian treści, który odróżnia jednostkę
+czytaną w poprzek łamów od poprawnej — nie sprawdzian numeracji. Dopóki go nie ma,
+rozplot dokłada tyle samo szkody, co pożytku.
+
+## Grupa „luka w numeracji" rozłożona na kształty
+
+Bieg `ksztalt-luki-numeracji-2026-09-16`
+(`baza/segmentacja/ksztalt_luki_numeracji.py`) opisał **51 415** otwartych pozycji.
+Zapis addytywny w `szczegoly`: `ksztalt_luki`, `numery_paragrafow`, `numer_nieobecny`.
+
+| kształt | pozycji | z tego numeru nie ma w korpusie |
+|---|---:|---:|
+| `jedno-cofniecie` | 15 074 | 317 |
+| `start-nie-od-1` | 7 794 | 64 |
+| `wiele-cofniec` | 7 857 | 168 |
+| `jeden-brakujacy` | 11 129 | 5 049 |
+| `wiele-dziur` | 4 392 | 113 |
+| `brakujacy-zakres` | 3 871 | 649 |
+| `ciag-pelny` | 3 072 | — |
+| `brak-znacznikow` | 226 | — |
+
+Co z tego wynika dla następnego biegu:
+
+1. **Cofnięcia i start nie od jedynki (30 725 pozycji, 60 %) to kolejność czytania**,
+   nie brak numeru — w 97 % brakujący numer STOI w korpusie. To materiał dwułamowy
+   albo strona dziennika niosąca sąsiednie pozycje. Rozplot łamów tego nie domyka
+   (wyżej), więc grupa czeka na sprawdzian treści.
+2. **`jeden-brakujacy` z `numer_nieobecny` = prawda (5 049) to jedyna grupa, w której
+   luka może być zgodna z prawem** — akt uchylający albo numerujący z przeskokiem.
+   Tu bramka `WZ_ZNACZNIK_ZOSTAL` odrzuca materiał prawdopodobnie poprawny i to ona
+   jest następnym miejscem do zmierzenia, nie kolejność czytania.
+3. `ciag-pelny` (3 072) w ogóle nie ma luki — znacznik odrzucono z innego powodu
+   i powód w kolejce jest dla nich po prostu nieprawdziwy.
