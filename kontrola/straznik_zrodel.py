@@ -36,6 +36,9 @@ POMIJANE = {
     ".git", "node_modules", "__pycache__", "site-packages", ".venv", "venv", ".cache",
     "dist", "build", ".next", ".mypy_cache", ".pytest_cache", ".ruff_cache", "target",
     "mamba", "ocr", "bin",
+    # Rejestry cofnięcia biegów naprawczych: odpisy tego, co stało w składzie
+    # przed zmianą. Nie są źródłem — źródłem jest plik w składzie.
+    "robocze",
 }
 
 # Formaty, w których materiał źródłowy prawa przychodzi z zewnątrz.
