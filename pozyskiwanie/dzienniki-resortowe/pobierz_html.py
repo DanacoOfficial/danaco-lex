@@ -119,7 +119,7 @@ def pozycje_media(adres: str) -> list[dict]:
     zebrane = []
     podstawa = re.match(r"https?://[^/]+", adres).group()
     for wiersz in wiersze_tabel(strona(adres)):
-        odsylacz = re.search(r'href="(/media/[^"]+\.pdf)"', wiersz, re.I)
+        odsylacz = re.search(r'href="(/media/[^"]+\.pdf)"', wiersz, re.IGNORECASE)
         if not odsylacz:
             continue
         pola = [bez_znacznikow(k) for k in komorki(wiersz)]
@@ -182,8 +182,11 @@ def pozycje_wordpress(adres: str) -> list[dict]:
 
 
 def pozycje_mkidn(adres: str) -> list[dict]:
+    tresc = strona(adres)
+    if "download_gallery" in tresc:
+        return pozycje_mkidn_zeszyty(tresc)
     zebrane = []
-    for wiersz in wiersze_tabel(strona(adres)):
+    for wiersz in wiersze_tabel(tresc):
         odsylacz = re.search(r'href="([^"]*dlc\.php\?file=[^"]+)"', wiersz)
         if not odsylacz:
             continue
@@ -196,6 +199,31 @@ def pozycje_mkidn(adres: str) -> list[dict]:
                 "poz_ze_strony": int(numer.group()) if numer else None,
                 "tytul": re.sub(r"\s*Data aktualizacji:.*$", "", tytul).strip(),
                 "ogloszenie": pola[2] if len(pola) > 2 else "",
+            }
+        )
+    return zebrane
+
+
+def pozycje_mkidn_zeszyty(tresc: str) -> list[dict]:
+    """Starszy moduł BIP-u: akty stoją listą pod nagłówkiem zeszytu."""
+    zebrane: list[dict] = []
+    zeszyt = ""
+    wzor = r'(?is)<h2[^>]*>(.*?)</h2>|<li class="list-group-item">(.*?)</li>'
+    for naglowek, element in re.findall(wzor, tresc):
+        if naglowek:
+            zeszyt = bez_znacznikow(naglowek)
+            continue
+        odsylacz = re.search(r'href="([^"]*dlc\.php\?id=[^"]+)"', element)
+        if not odsylacz:
+            continue
+        opis = re.search(r"(?is)<p>(.*?)</p>", element)
+        data = re.search(r"Data dodania\s*([\d.]+)", bez_znacznikow(element))
+        zebrane.append(
+            {
+                "plik": html.unescape(odsylacz.group(1)),
+                "poz_ze_strony": None,
+                "tytul": f"{zeszyt}: {bez_znacznikow(opis.group(1))}" if opis else zeszyt,
+                "ogloszenie": data.group(1) if data else "",
             }
         )
     return zebrane
@@ -226,6 +254,7 @@ def pozycje_govpl(adres: str) -> list[dict]:
 
 KSZTALTY = {
     "wordpress": (roczniki_wordpress, pozycje_wordpress),
+    "media": (roczniki_media, pozycje_media),
     "mkidn": (roczniki_mkidn, pozycje_mkidn),
     "govpl": (roczniki_govpl, pozycje_govpl),
 }
@@ -241,6 +270,7 @@ def tekst_z_pdf(surowy: bytes) -> str:
         wynik = subprocess.run(
             ["pdftotext", "-layout", str(plik), "-"],
             capture_output=True,
+            check=False,
             timeout=LIMIT_CZASU_PDF,
         )
     return wynik.stdout.decode("utf-8", errors="replace").strip()

@@ -5,8 +5,8 @@
 # grupa	skrot	katalog	ksztalt	adres	nazwa
 min	mrit	ministra-rozwoju-i-technologii	wordpress	https://dziennikurzedowy.mrit.gov.pl/	Dziennik Urzędowy Ministra Rozwoju i Technologii
 min	mrpit	ministra-rozwoju-pracy-i-technologii	wordpress	https://dziennikurzedowy.mrpit.gov.pl/	Dziennik Urzędowy Ministra Rozwoju, Pracy i Technologii
-min	mfipr	ministra-funduszy-i-polityki-regionalnej	wordpress	https://dziennikurzedowy.mfipr.gov.pl/	Dziennik Urzędowy Ministra Funduszy i Polityki Regionalnej
-min	miir	ministra-inwestycji-i-rozwoju	wordpress	https://dziennikurzedowy.miir.gov.pl/	Dziennik Urzędowy Ministra Inwestycji i Rozwoju
+min	mfipr	ministra-funduszy-i-polityki-regionalnej	media	https://dziennikurzedowy.mfipr.gov.pl/	Dziennik Urzędowy Ministra Funduszy i Polityki Regionalnej
+min	miir	ministra-inwestycji-i-rozwoju	media	https://dziennikurzedowy.miir.gov.pl/	Dziennik Urzędowy Ministra Inwestycji i Rozwoju
 min	mkidn	ministra-kultury-i-dziedzictwa-narodowego	mkidn	https://bip.mkidn.gov.pl/pages/dzienniki-urzedowe/dzienniki-urzedowe-mkidn.php	Dziennik Urzędowy Ministra Kultury i Dziedzictwa Narodowego
 min	mkdnis	ministra-kultury-dziedzictwa-narodowego-i-sportu	mkidn	https://bip.mkidn.gov.pl/pages/dzienniki-urzedowe/dzienniki-urzedowe-mkdnis.php	Dziennik Urzędowy Ministra Kultury, Dziedzictwa Narodowego i Sportu
 min	mrpips	ministra-rodziny-pracy-i-polityki-spolecznej	govpl	https://www.gov.pl/web/rodzina/bip-dzienniki-urzedowe-1	Dziennik Urzędowy Ministra Rodziny, Pracy i Polityki Społecznej
