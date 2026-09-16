@@ -44,9 +44,9 @@ KORZEN = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file_
 sys.path.insert(0, os.path.join(KORZEN, "baza", "segmentacja"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-import lokalne_terytorium as lt  # noqa: E402
-import terytorium_nazwy_odmiana as tno  # noqa: E402
-import terytorium_strony_aktu as tsa  # noqa: E402
+import lokalne_terytorium as lt
+import terytorium_nazwy_odmiana as tno
+import terytorium_strony_aktu as tsa
 
 S = "prawo_miejscowe_budowa"
 POLACZENIE = os.environ["DANACO_LEX_DSN"]
