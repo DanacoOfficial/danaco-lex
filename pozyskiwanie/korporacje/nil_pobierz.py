@@ -194,7 +194,7 @@ def wczytaj_wykaz():
                 zapis = json.loads(wiersz)
             except json.JSONDecodeError:
                 continue
-            znane[zapis["url_pdf"]] = zapis
+            znane[(zapis["organ"], zapis["url_pdf"])] = zapis
     return znane
 
 
@@ -236,7 +236,7 @@ def main():
             melduj(f"BŁĄD przechodzenia [{organ}] :: {blad}")
             continue
         for opis in dokumenty:
-            zapisy[opis["url_pdf"]] = opis
+            zapisy[(opis["organ"], opis["url_pdf"])] = opis
         do_pobrania.extend(dokumenty)
         zapisz_wykaz(zapisy)
 

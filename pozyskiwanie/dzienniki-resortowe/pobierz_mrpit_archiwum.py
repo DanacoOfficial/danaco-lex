@@ -64,9 +64,11 @@ def strony_rocznikow() -> list[str]:
     zebrane: dict[str, tuple[str, str]] = {}
     for oryginal, stempel in wiersze_cdx(f"{WITRYNA}*"):
         sciezka = re.sub(r"^https?://[^/]+", "", oryginal)
+        # Bierzemy też migawki z zapytaniem w adresie: tabela jest stronicowana,
+        # a pełny wykaz roku widać dopiero pod `?perPage=`.
         if not re.fullmatch(r"/(?:\d{4}-\d/)?(?:\?.*)?", sciezka):
             continue
-        klucz = re.sub(r"\?.*", "", sciezka)
+        klucz = sciezka
         if klucz not in zebrane or stempel > zebrane[klucz][1]:
             zebrane[klucz] = (oryginal, stempel)
     return [ARCHIWUM.format(stempel, oryginal) for oryginal, stempel in zebrane.values()]
@@ -97,7 +99,11 @@ def bieg() -> int:
     zebrane: dict[str, dict] = {}
     for strona_rocznika in strony_rocznikow():
         stempel = re.search(r"/web/(\d{14})id_/", strona_rocznika).group(1)
-        tresc = strona(strona_rocznika)
+        try:
+            tresc = strona(strona_rocznika)
+        except RuntimeError as blad:  # migawka bywa niedostępna — reszta rocznikow zostaje
+            print(f"mrpit: pominięta migawka {strona_rocznika}: {blad}", flush=True)
+            continue
         for wpis in pozycje_wordpress_z_tresci(tresc):
             plik = re.sub(r"^https?://web\.archive\.org/web/\d+id_/", "", wpis["plik"])
             zebrane.setdefault(plik, {**wpis, "plik": na_archiwum(plik, stempel)})

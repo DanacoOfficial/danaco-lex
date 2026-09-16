@@ -28,6 +28,9 @@ PAGINA = [
     # numer strony: "- 176 -", "Strona 3", "Strona 3 z 8"
     re.compile(r"^[\s|=,.]*[–—\-]{1,2}\s*\d{1,5}\s*[–—\-]{1,2}[\s.,|=]*$"),
     re.compile(r"^\s*Strona\s+\d+(?:\s+z\s+\d+)?\s*$", re.I),
+    # numer strony z kreska tylko po jednej stronie: "1723 -—-", "— 176"
+    re.compile(r"^[\s|=,.]*\d{1,5}\s*[–—_-]{1,4}[\s.,|=]*$"),
+    re.compile(r"^[\s|=,.]*[–—_-]{1,4}\s*\d{1,5}[\s.,|=]*$"),
     # strzep z krawedzi skanu: same znaki nieliterowe albo 1-2 litery przy interpunkcji
     re.compile(r"^[\s|=_~^`'\"\\/+*<>.,;:!?°«»–—\-]{1,6}$"),
     re.compile(r"^[\s,.;:|=]{0,3}[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]{1,2}[\s,.;:|=]{0,3}$"),

@@ -81,7 +81,9 @@ def pobierz_zasob(adres: str) -> bytes:
     VPS-ie (ssh -i ~/.ssh/id_ed25519_vps -N -D 18082 danaco-data)."""
     if not TUNEL:
         return pobierz(adres)
-    polecenie = ["curl", "-sk", "-m", "180", "-L", "--socks5-hostname", TUNEL, adres]
+    # -g wyłącza rozwijanie nawiasów w adresie; bez tego curl odrzuca adresy
+    # archiwum z zapytaniem w rodzaju `?queries[search]=`.
+    polecenie = ["curl", "-skg", "-m", "180", "-L", "--socks5-hostname", TUNEL, adres]
     for proba in range(PROBY_TUNELU):
         wynik = subprocess.run(polecenie, capture_output=True, check=False)
         if wynik.returncode == 0 and wynik.stdout:
