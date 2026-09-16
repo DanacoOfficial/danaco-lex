@@ -1,47 +1,47 @@
-# Stan źródeł aktów prawnych — 16.09.2026, godz. 22:40
+# Stan źródeł aktów prawnych — 16.09.2026, godz. 23:00
 
 Dokument roboczy: co jest domknięte, co biegnie, co zostaje i dlaczego.
 
 ## Zasób na tę godzinę
 
-| zbiór | aktów w bazie | plików w składzie |
-|---|---:|---:|
-| Prawo miejscowe | 1 647 984 | 1 647 690 |
-| Dziennik Ustaw i Monitor Polski | 164 434 | 164 410 |
-| Prawo Unii Europejskiej | 108 209 | 108 209 |
-| Dzienniki resortowe | 28 409 | 28 409 |
-| Samorządy zawodowe | 8 607 | 8 747 |
-| **Razem** | **1 957 643** | **1 957 465** |
+| zbiór | aktów w bazie |
+|---|---:|
+| Prawo miejscowe | 1 647 246 |
+| Dziennik Ustaw i Monitor Polski | 164 434 |
+| Prawo Unii Europejskiej | 108 209 |
+| Dzienniki resortowe | 28 409 |
+| Samorządy zawodowe | 9 467 |
+| **Razem** | **1 957 763** |
 
 Poza tym interpretacje podatkowe — 29 176.
 
-## Co domknięto po godz. 21:00
+## Co domknięto wieczorem 16.09
 
-- **Prawo UE, sektory 4 i E** — 2 763 akty dociągnięte (724 + 2 043 u wydawcy,
-  4 bez treści po polsku). Materiał leżał w naszych plikach od pierwszego biegu;
-  nie wczytywał się, bo więz w bazie go nie wpuszczał.
-- **Rozcięcie stron dziennika** — 4 387 aktów odzyskanych w 2 786 grupach,
-  precyzja 0,9953, trzy sprawdziany maszynowe na całości bez usterki.
-- **Postacie tekstu rozdzielone** — 1 862 teksty ujednolicone zeszły z tabeli
-  tekstów urzędowych; więz `CHECK` nie wpuszcza tam już niczego poza tekstem
-  ogłoszonym i urzędowym tekstem jednolitym.
-- **Skład źródłem prawdy** — 3 274 pliki naprawione, rozjazd treści
-  12 822 → 3 665; 1 816 aktów dostało brakujące załączniki (+58,3 mln znaków).
-- **101 plików pod niemożliwym rocznikiem** (`DzU/9500`, `MP/9980`) scalonych.
-- **Kontrola składu** — wzorzec nauczony sygnatur CELEX sektorów 4 i E;
-  naruszeń 2 383 → 349, z czego 347 to teksty poniżej progu.
-- **Zbiorczy wykaz kwarantanny** — 4 526 pozycji ze wszystkich gałęzi naraz;
-  dotąd każda gałąź odkładała odrzuty do własnego rejestru i nikt nie widział całości.
+| praca | wynik |
+|---|---|
+| Rozcięcie stron dziennika na pozycje | 5 780 aktów odzyskanych, sześć źródeł granicy sprawdzone |
+| Skład źródłem prawdy | zgodność bajtowa skład↔baza 88,0 % → **94,7 %** |
+| Załączniki dołożone | 1 816 aktów, +58,3 mln znaków |
+| Oś czasu brzmień | 1 219 076 brzmień domkniętych; otwartych w aktach nieobowiązujących 1 258 820 → **39 744** |
+| Stan prawny prawa miejscowego | 242 492 akty rozstrzygnięte faktem (uchylenie, nieważność, derogacja) |
+| Duplikaty prawa miejscowego | 838 par zdjętych, zero duplikatów klucza |
+| Akty ponad 40 MB tekstu | 100 wczytanych; limit podnoszony zmienną, nie stałą |
+| Postacie tekstu | tekst ujednolicony zszedł z tabeli urzędowej, więz zamknął bramę |
+| Prawo UE, sektory 4 i E | 2 763 akty dociągnięte |
+| Samorządy zawodowe | z trzech na dziewięć publikujących |
+| Pliki pod niemożliwym rocznikiem | 101 scalonych, katalogi usunięte |
+| Zgodność gałęzi | narzędzie liczące pliki, wiersze i rejestr naraz |
 
-## Dwie rzeczy warte zapamiętania
+## Trzy zasady wyniesione z tego dnia
 
-**„Pełny tekst stoi w bazie" bywa prawdą co do objętości i fałszem co do wydania.**
-Dla 3 066 z 3 645 aktów baza niosła późniejsze wydanie scalone pod pozycją wydania
-pierwotnego. Objętość się zgadzała, treść należała do innego wydania.
+1. **Cisza nie jest dowodem powodzenia.** Sprawdzianem jest zestawienie trzech
+   liczb — deklarowane u wydawcy, pliki w składzie, wiersze w bazie.
+2. **Dowód poprawki liczy się na materiale, który poprawka rusza**, nie na całej
+   populacji. Zmiana o precyzji łącznej 0,978 psuła co drugi akt, który wnosiła.
+3. **Regułę bez dobrej miary własnej mierzy się regułą już dowiedzioną.**
+   Miara własna dawała 0,9947 dla reguły mylącej co piąty podział.
 
-**Materiał bywa u nas, choć go nie widać.** Sektory 4 i E prawa UE leżały w plikach
-od pierwszego biegu — nie wczytywały się, bo więz w bazie ich nie przyjmował, a nikt
-nie porównał liczby plików z liczbą wierszy.
+Wszystkie trzy zapisane w `dokumentacja/ZASADA-ZRODEL.md`.
 
 ## Domknięte
 
