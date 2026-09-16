@@ -151,12 +151,26 @@ def wiersze_rozjazdu() -> list[dict]:
                 if w["werdykt"].startswith("sklad")]
 
 
+def pliki_rozciete(con: psycopg.Connection) -> set[str]:
+    """Pliki, które rozciął bieg rozcinania stron dziennika na pozycje.
+
+    Ten bieg pracuje na tej samej gałęzi i ma mocniejsze kryterium poprawności:
+    plik rozcięty niesie treść jednej pozycji, a nie odczyt całej strony.
+    Jego rejestr jest kryterium pewnym — znacznik wady nie jest, bo bieg
+    rozcinania zdejmuje go z aktów, które rozciął.
+    """
+    return {r[0] if os.path.isabs(r[0]) else os.path.join(KORZEN, r[0])
+            for r in con.execute(
+                "SELECT plik FROM naprawy.sklad_strony_przed_20260917")}
+
+
 def main() -> None:
     tryb = sys.argv[1] if len(sys.argv) > 1 else "probe"
     limit = int(sys.argv[2]) if len(sys.argv) > 2 else 0
     con = psycopg.connect(os.environ["DANACO_LEX_DSN"])
 
     material = wiersze_rozjazdu()
+    rozciete = pliki_rozciete(con)
     if limit:
         material = material[:limit]
     elis = ["/".join((w["pub"], w["rok"], w["poz"])) for w in material]
@@ -184,6 +198,9 @@ def main() -> None:
         plik = sciezka_skladu(pub, rok, poz)
         if eli not in teksty:
             licznik["brak-wiersza-w-bazie"] += 1
+            continue
+        if plik in rozciete:
+            licznik["oddane-rozcieciu"] = licznik.get("oddane-rozcieciu", 0) + 1
             continue
         obecny = ""
         if os.path.exists(plik):

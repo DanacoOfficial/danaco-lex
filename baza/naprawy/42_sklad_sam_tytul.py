@@ -59,16 +59,34 @@ def pozycje() -> list[tuple[str, str, str]]:
     return wynik
 
 
+def pliki_rozciete(con: psycopg.Connection) -> set[str]:
+    """Pliki, które rozciął bieg rozcinania stron dziennika na pozycje.
+
+    Ten bieg pracuje na tej samej gałęzi i ma mocniejsze kryterium poprawności:
+    plik rozcięty niesie treść jednej pozycji, a nie odczyt całej strony.
+    Jego rejestr jest kryterium pewnym — znacznik wady nie jest, bo bieg
+    rozcinania zdejmuje go z aktów, które rozciął.
+    """
+    return {r[0] if os.path.isabs(r[0]) else os.path.join(KORZEN, r[0])
+            for r in con.execute(
+                "SELECT plik FROM naprawy.sklad_strony_przed_20260917")}
+
+
 def main() -> None:
     tryb = sys.argv[1] if len(sys.argv) > 1 else "probe"
     con = psycopg.connect(os.environ["DANACO_LEX_DSN"])
     material = pozycje()
+    rozciete = pliki_rozciete(con)
     licznik = {"naprawione": 0, "brak-zrodla": 0, "brak-pliku": 0}
     zrodla_uzyte: dict[str, int] = {}
     pochodzenie, wykaz = [], []
     czas = dt.datetime.now().replace(microsecond=0).isoformat()
 
     for eli, wzgledna, plik in material:
+        if plik in rozciete:
+            licznik["oddane-rozcieciu"] = licznik.get("oddane-rozcieciu", 0) + 1
+            wykaz.append((eli, wzgledna, "plik-rozciety-cudzy-bieg", 0, 0))
+            continue
         if not os.path.exists(plik):
             licznik["brak-pliku"] += 1
             wykaz.append((eli, wzgledna, "brak-pliku-skladu", 0, 0))

@@ -257,11 +257,20 @@ Kolumna prawa liczy wyłącznie wiersze w zakresie biegu — postać
 z wyłączeniem 25 885 aktów biegu równoległego i 127 pozycji z wykazu pominięć.
 Dlatego suma jest mniejsza od 164 285, a nie dlatego, że coś zniknęło.
 
-**Rozjazd treści spadł z 12 822 do 3 665** — i te 3 665 to wiersze, które krok 38
-ma jeszcze przepisać. Sam krok 38 jest w toku: pisze partiami po 200 wierszy,
-każda partia w osobnej transakcji z zapisem odwrotu przed zapisem treści.
-Tempo pod sześcioma równoległymi biegami to około 20 wierszy na minutę, bo wiersz
-tej tabeli niesie cały tekst aktu. Stan biegu czyta się z rejestru:
+Domykający przebieg kroku 38 zamknął rzecz do zera:
+
+| klasa | przed biegiem | po naprawie składu | po kroku 38 |
+|---|---:|---:|---:|
+| różnica wyłącznie w białych znakach | 6 940 | 4 584 | **0** |
+| rozjazd treści | 12 822 | 3 665 | **0** |
+
+**W zakresie biegu skład i baza niosą dziś to samo.** Poza zakresem zostaje to,
+co nazwane: 127 pozycji z wykazu pominięć, 7 aktów bez pliku kanonicznego,
+25 885 aktów biegu rozcinania stron dziennika i wiersze o postaci innej niż
+`tekst ogloszony`.
+
+Tempo zapisu pod sześcioma równoległymi biegami to około 20 wierszy na minutę,
+bo wiersz tej tabeli niesie cały tekst aktu. Stan biegu czyta się z rejestru:
 
 ```sql
 SELECT klasa, count(*) FROM naprawy.akt_tekst_przed_20260916 GROUP BY klasa;
@@ -291,3 +300,26 @@ python-lex kontrola/rozjazd_sklad_baza.py wykaz-po-biegu.tsv
   zmianę prowadził, ma to u siebie w rejestrze cofnięcia.
 - **Krok 38 jest w toku i jest wznawialny.** Dopóki nie dobiegnie końca, pomiar
   rozjazdu pokazuje wiersze jeszcze nieprzepisane — to praca przed nami, nie wada.
+## 9. Kolizja z biegiem rozcinania stron dziennika
+
+Krok 42 nadpisał **87 plików, które bieg `rozciecie-stron-dziennika-2026-09-17`
+zdążył już rozciąć na pozycje.** Reguła kroku 42 — bierz najobszerniejszego
+kandydata — dała tam `eli-O-tekst`, czyli odczyt całej strony dziennika
+z kilkoma pozycjami naraz. Plik rozcięty niesie treść jednej pozycji i to on
+ma rację.
+
+Wszystkie 87 oddano (`baza/naprawy/43_oddaj_pliki_rozciete.py`): treść rozciętą
+odzyskano z dziennika odwrotu kroku 38 — to brzmienie wiersza bazy sprzed
+naszego zapisu — i **każde potwierdzono odciskiem `md5_po` z rejestru tamtego
+biegu, 87 na 87**. Przywrócono plik składu i wiersz `akty.akt_tekst`.
+Wykaz: `kontrola/sklad-oddane-rozcieciu-20260916.tsv`.
+
+**Zabezpieczenie dołożone do zapytań.** Kroki 36, 38 i 42 pomijają teraz akty
+obecne w `naprawy.sklad_strony_przed_20260917`. Sam znacznik
+`tekst-strony-dziennika-nie-aktu` nie wystarcza: bieg rozcinania zdejmuje go
+z aktów, które rozciął, więc po rozcięciu akt znika z filtru po znaczniku, choć
+plik jest już cudzą robotą. Rejestr tamtego biegu jest kryterium pewnym.
+
+Pozostałe 14 rozjazdów wobec tamtego rejestru (MP 1997–1999) nie pochodzi z tego
+biegu: nie ma dla nich kopii w `baza/robocze/sklad-zrodlem-prawdy-2026-09-16/`
+ani wiersza w naszym wykazie pochodzenia.

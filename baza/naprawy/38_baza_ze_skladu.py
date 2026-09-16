@@ -14,8 +14,11 @@ Poza zakresem, z podaniem powodu:
 - akty z wykazu `kontrola/sklad-z-wydawcy-pominiete-20260916.tsv` — tam plik
   składu został wadliwy, a wiersz bazy niesie treść pełniejszą albo inne
   wydanie; przepisanie skróciłoby bazę do zapowiedzi;
-- akty ze znacznikiem `tekst-strony-dziennika-nie-aktu` — materiał biegu
-  rozcinania stron dziennika na pozycje, dwa biegi nie tną tego samego;
+- akty ze znacznikiem `tekst-strony-dziennika-nie-aktu` oraz akty obecne
+  w rejestrze `naprawy.sklad_strony_przed_20260917` — materiał biegu rozcinania
+  stron dziennika na pozycje. Sam znacznik nie wystarcza: bieg rozcinania zdejmuje
+  go z aktów, które rozciął, więc po rozcięciu akt znika z filtru po znaczniku,
+  choć plik jest już cudzą robotą. Rejestr tamtego biegu jest kryterium pewnym;
 - wiersze o postaci innej niż `tekst ogloszony` — pod pozycją wydania
   pierwotnego leży tam późniejsze wydanie scalone, a plik składu niesie tekst
   ogłoszony; przepisanie mieszałoby wydania. Wyjątkiem są wiersze ze znacznikiem
@@ -74,6 +77,8 @@ SELECT a.id, a.eli,
  WHERE NOT (%s = ANY (COALESCE(a.wady, ARRAY[]::text[])))
    AND (t.postac = %s
         OR %s = ANY (COALESCE(a.wady, ARRAY[]::text[])))
+   AND NOT EXISTS (SELECT 1 FROM naprawy.sklad_strony_przed_20260917 r
+                    WHERE r.akt_id = a.id)
 """
 
 
