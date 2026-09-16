@@ -73,6 +73,12 @@ albo `shutil.rmtree`, przepadłyby tak jak PDF-y zachodniopomorskiego.
 
 Stąd reguła, obowiązująca każdy bieg i każdego agenta:
 
+0. **Kasuje się wyłącznie przez `/danaco/programy/bin/rm`.** Nigdy przez `/bin/rm`,
+   `shutil.rmtree`, `os.unlink` ani `Path.unlink` na czymkolwiek pod `zrodla/`.
+   Tylko ta nakładka przenosi pliki do `/danaco/kosz`, a więc tylko ona daje drogę
+   odwrotu. Kasowanie z jej pominięciem jest nieodwracalne i tak właśnie przepadły
+   PDF-y zachodniopomorskiego — 16 724 pliki, bezpowrotnie. Skrypty, które muszą
+   usunąć plik roboczy, robią to poza `zrodla/`, po pełnej ścieżce.
 1. **Do składu wyłącznie się dopisuje.** Żadnego `rm`, `rmtree`, `shutil.move` ani
    „sprzątania katalogu" na ścieżkach pod `zrodla/00-tekst-jednolity` — także wtedy,
    gdy celem jest poprawienie własnej wcześniejszej nazwy pliku albo katalogu.
@@ -88,3 +94,20 @@ Stąd reguła, obowiązująca każdy bieg i każdego agenta:
 Ubytek widać najszybciej po liczbie plików w gałęzi: `kontrola/kontrola_skladu.py`
 wypisuje ją dla każdej gałęzi przy każdym uruchomieniu. Liczba, która spadła między
 dwoma biegami, oznacza stratę i wymaga zajrzenia do `/danaco/kosz`.
+
+## Wytwór bez treści to też strata
+
+Przy tej samej awarii wyszła rzecz osobna: 728 przywróconych plików ABW, GUM i UTK
+nie zawierało aktów, tylko wydruk strony serwisu — nagłówek, adres, datę wydruku,
+500–1000 bajtów zamiast treści. W tej rodzinie CMS-u adres strony aktu z końcówką
+`.pdf` oddaje PDF, ale jest to wydruk strony, nie ogłoszony tekst; ten leży
+w załączniku `/download/…`.
+
+Taki plik jest gorszy od braku: przechodzi kontrolę składu, bo ma ponad 200 bajtów,
+i blokuje ponowne pobranie, bo pobieracz widzi, że pozycja „już jest". Pokrycie
+wygląda na pełne, a treści nie ma.
+
+Dlatego przy nowym publikatorze sprawdza się nie tylko to, czy plik powstał, ale czy
+niesie akt: czy zaczyna się od oznaczenia i tytułu aktu, a nie od nazwy serwisu
+i daty wydruku. Plik, który okazał się wydrukiem strony, usuwa się wraz z jego
+wierszem w bazie — inaczej zostaje jako fałszywe pokrycie.
