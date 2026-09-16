@@ -16,6 +16,10 @@ przeglądu. Lepiej zostawić akt bez tekstu niż wpisać bełkot.
 Skany PDF zostają na dysku. Nie są kasowane: to jedyny egzemplarz obrazu,
 a lepszy model OCR da kiedyś lepszy wynik tylko wtedy, gdy obraz przetrwa.
 
+Bieg jest wznawialny — pomija akty, których tekst już leży w składzie. Obciąża
+procesor, więc ustępuje pierwszeństwa pobieraniu; stan wstrzymanego biegu opisuje
+`pozyskiwanie/korporacje/STAN-WZNOWIENIA.md`.
+
 Użycie:
     python3 pozyskiwanie/korporacje/ocr_skanow.py --samorzad nia
     python3 pozyskiwanie/korporacje/ocr_skanow.py --samorzad nil --rownolegle 20
@@ -24,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -149,8 +154,13 @@ def ocr(pdf: Path) -> str:
                         str(pdf), str(wzor)], capture_output=True, timeout=900, check=False)
         czesci = []
         for obraz in sorted(Path(tmp).glob("str-*.png")):
-            w = subprocess.run(["tesseract", str(obraz), "-", "-l", "pol", "--psm", "1"],
-                               capture_output=True, timeout=900)
+            # --psm 3, nie 1: przy układzie dwuszpaltowym „1" skleja szpalty.
+            # OMP_THREAD_LIMIT=1, bo tesseract domyślnie rozkłada jedną stronę na
+            # wszystkie rdzenie — bez tego pula N procesów zajmuje wielokrotność N
+            # rdzeni i dławi serwer (bieg 2026-09-16: load 103 przy 24 rdzeniach).
+            w = subprocess.run(["tesseract", str(obraz), "-", "-l", "pol", "--psm", "3"],
+                               capture_output=True, timeout=900,
+                               env={**os.environ, "OMP_THREAD_LIMIT": "1"})
             czesci.append(w.stdout.decode("utf-8", errors="replace"))
     return "\n".join(czesci).replace("\x00", "").strip()
 
