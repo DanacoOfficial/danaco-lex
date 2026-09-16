@@ -24,6 +24,10 @@ WZORY = {
     # Prawo UE: nazwa to sygnatura CELEX wydawcy. Ukośnik, którego nie przyjmuje
     # system plików (11957E/TXT), zapisujemy podkreśleniem: 11957E_TXT.txt.
     "DzUrzUE": re.compile(r"^[0-9][0-9]{4}[A-Z][A-Z0-9_()-]*\.txt$"),
+    # Dzienniki resortowe: katalog publikatora jak w DzUrzWoj, w nazwie pliku
+    # skrót urzędowy publikatora (DzUrzMin-mz_2024_00001.txt).
+    "DzUrzMin": re.compile(r"^DzUrzMin-[a-z0-9-]+_\d{4}_\d+\.txt$"),
+    "DzUrzCentr": re.compile(r"^DzUrzCentr-[a-z0-9-]+_\d{4}_\d+\.txt$"),
 }
 TOWARZYSZACE = {"CZYTAJ-TO.md", "POCHODZENIE.tsv", "KWARANTANNA.tsv", "CZYSZCZENIE.tsv"}
 
@@ -42,6 +46,9 @@ def main() -> int:
             wady.append(f"dowiazanie symboliczne: {wzgledna}")
             continue
         if sciezka.suffix != ".txt":
+            # Plik tymczasowy biegu, który właśnie pisze — nie jest wadą składu.
+            if ".tmp" in sciezka.name or sciezka.name.endswith(".part"):
+                continue
             wady.append(f"plik obcy w skladzie: {wzgledna}")
             continue
         plikow += 1
