@@ -207,11 +207,13 @@ def pozycje_wordpress_z_tresci(tresc: str) -> list[dict]:
 
 def pozycje_mkidn(adres: str) -> list[dict]:
     tresc = strona(adres)
-    if "download_gallery" in tresc:
+    # Rocznik 2012 jest przejściowy: tabela z pozycjami już jest, ale pliki wiszą
+    # jeszcze pod starszym modułem. Rozstrzyga tabela, nie nazwa modułu.
+    if 'class="du"' not in tresc:
         return pozycje_mkidn_zeszyty(tresc)
     zebrane = []
     for wiersz in wiersze_tabel(tresc):
-        odsylacz = re.search(r'href="([^"]*dlc\.php\?file=[^"]+)"', wiersz)
+        odsylacz = re.search(r'href="([^"]*dlc\.php\?(?:file|id)=[^"]+)"', wiersz)
         if not odsylacz:
             continue
         pola = [bez_znacznikow(k) for k in komorki(wiersz)]

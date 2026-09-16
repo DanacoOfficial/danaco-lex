@@ -185,6 +185,47 @@ def wykaz_wordpress(adres: str) -> list[dict]:
     return zebrane
 
 
+ARCHIWUM_NAUKA = "https://www.gov.pl/web/nauka/nauka-i-szkolnictwo-wyzsze4"
+ROCZNIK_NAUKA = re.compile(
+    r'href="(/web/nauka/dziennik-urzedowy-ministra-nauki-i-szkolnictwa-wyzszego---rok-(\d{4}))"'
+)
+
+
+def wykaz_nauka_archiwum() -> list[dict]:
+    """Roczniki sprzed 2023 r. leżą na gov.pl, nie w serwisie dziennika.
+
+    Każdy rocznik to jedna strona z tabelą, a treść aktu wisi pod odnośnikiem
+    `attachment`. Bierzemy wyłącznie strony tytułowane nazwą tego publikatora —
+    pod tym samym adresem leżą archiwa innych dzienników.
+    """
+    zebrane: list[dict] = []
+    spis = strona(ARCHIWUM_NAUKA)
+    for sciezka, rocznik in sorted(set(ROCZNIK_NAUKA.findall(spis))):
+        tresc = strona("https://www.gov.pl" + sciezka)
+        for wiersz in re.findall(r"(?is)<tr[^>]*>(.*?)</tr>", tresc):
+            komorki = re.findall(r"(?is)<td[^>]*>(.*?)</td>", wiersz)
+            plik = re.search(r'href="(https://www\.gov\.pl/attachment/[0-9a-f-]+)"', wiersz)
+            if len(komorki) < 2 or not plik:
+                continue
+            poz = re.match(r"\d+", bez_znacznikow(komorki[0]))
+            if not poz:
+                continue
+            tytul = bez_znacznikow(komorki[1])
+            zebrane.append(
+                {
+                    "rok": int(rocznik),
+                    "poz": int(poz.group()),
+                    "typ": tytul.split(" ", 1)[0],
+                    "status": "",
+                    "adres_publikacyjny": "",
+                    "ogloszenie": bez_znacznikow(komorki[3]) if len(komorki) > 3 else "",
+                    "tytul": tytul,
+                    "pdf": plik.group(1),
+                }
+            )
+    return zebrane
+
+
 def wykaz_nauka(adres: str) -> list[dict]:
     """Wykaz z tabeli rocznika — REST API tego serwisu zwraca błąd krytyczny.
 
@@ -226,6 +267,8 @@ def wykaz_nauka(adres: str) -> list[dict]:
             if not znalezione or numer >= max(strony):
                 break
             numer += 1
+    for wpis in wykaz_nauka_archiwum():
+        zebrane.setdefault((wpis["rok"], wpis["poz"]), wpis)
     return sorted(zebrane.values(), key=lambda w: (w["rok"], w["poz"]))
 
 
