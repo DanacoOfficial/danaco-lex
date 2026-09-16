@@ -192,6 +192,14 @@ To osobne przedsięwzięcie o rozmiarze porównywalnym z całym pobieraniem, nie
   Przy wolnej maszynie glownej prosciej prowadzic takie roczniki na serwerze glownym, gdzie
   sprawdzenie obecnosci widzi prawdziwy sklad.
 
+- **Pozycje wykazane, ale nieoddane.** Wykaz roczny dziennika deklaruje pozycje, ktorych serwis
+  nie wydaje: `text.pdf` i droga zapasowa `GetActPdf.ashx` zwracaja HTTP 404. Takich pozycji jest
+  okolo **380** w calym prawie miejscowym (stan 16.09.2026), najwiecej w pomorskim 2011 (170 na 4 297
+  wykazanych, np. pozycje 2477 i 2478), dalej lubelskie 2023 (25) i lubelskie 2014 (10).
+  -> pomiar kompletnosci liczy je jako brak, ktorego nigdy nie da sie domknac. Rocznik z takim
+  ogonem uznaje sie za pelny, gdy roznica miedzy deklaracja a skladem sprowadza sie do pozycji
+  odrzuconych kodem 404; warto je wypisac, a nie scigac.
+
 ## Droga tekstowa — pobieranie bez trzymania PDF-ów
 
 `pozyskiwanie/akty-lokalne/pobierz_tekst_vps.py` pobiera PDF do bufora, przepuszcza przez
