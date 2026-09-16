@@ -10,6 +10,7 @@ niczego nie rozstrzyga - rozstrzygniecie zapada dopiero po dopasowaniu celu.
 import os
 import re
 import sys
+from datetime import date
 from multiprocessing import Pool
 
 import psycopg
@@ -64,7 +65,7 @@ def czytaj(tekst: str):
                     mies = MIESIACE.get(o.group(3).lower())
                     if mies:
                         try:
-                            data = f"{int(o.group(4)):04d}-{mies:02d}-{int(o.group(2)):02d}"
+                            data = date(int(o.group(4)), mies, int(o.group(2))).isoformat()
                         except ValueError:
                             data = None
                 klucz = (rodzaj, norm_numer(numer), data)
