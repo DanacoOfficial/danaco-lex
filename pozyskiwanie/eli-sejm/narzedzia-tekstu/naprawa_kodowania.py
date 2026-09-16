@@ -12,9 +12,18 @@ import os
 import pickle
 import re
 
-PEWNE = {"∏":"ł","´":"ę","˝":"ż","Ê":"ś","ƒ":"ń","Â":"Ś","˚":"Ż","Ÿ":"ź",
-         "Ñ":"Ń","Í":"Ś","¸":"ż","˙":"ż","∆":"Ć","Ł":"Ł"}
-NIEPEWNE = {"à":"ą","ç":"ć","ê":"ź","á":"ą","ô":"ó","ö":"ó","ü":"ó","ä":"ą"}
+# Uklad glifow ustalony z kontekstow w tekstach: "¸omzy"=Lomzy, "ROZPORZÑDZENIE",
+# "PRZEDSI¢BIORSTWA", "PA¡STWOWEGO", "TREÂå"=TRESC, "U˚YTECZNOÂCI".
+# Glify nieuzywane we francuskim ani angielskim - podmiana bezwarunkowa.
+PEWNE = {"∏": "ł", "´": "ę", "˝": "ż", "Ê": "ś", "ƒ": "ń",
+         "Â": "Ś", "˚": "Ż", "¸": "Ł", "Ñ": "Ą", "¢": "Ę", "¡": "Ń",
+         "Ÿ": "ź", "Í": "Ś"}
+
+# Znaki matematyczne i typograficzne, ktore w tych samych tekstach wystepuja
+# poprawnie i podmianie nie podlegaja: ± ≥ ≤ · • § — ” „ ’ Ó
+# Glify wspolne z francuskim, nordyckim i niemieckim - podmiana tylko wtedy,
+# gdy po niej caly wyraz jest polskim slowem ze slownika korpusu.
+NIEPEWNE = {"à": "ą", "ç": "ć", "ê": "ź", "å": "Ć"}
 FRANCUSKIE = {"∫":"à","˘":"ê"}          # mojibake kolumny francuskiej
 TOKEN = re.compile(r"[^\W\d_]+", re.UNICODE)
 

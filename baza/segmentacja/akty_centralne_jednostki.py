@@ -231,10 +231,16 @@ def sprawdz_bramki(jednostki: list[dict]) -> None:
     baza_prev = 0
     lit_prev = ""
     for j in gora:
-        m = re.match(r"^(\d+)([a-z]*)$", j["num"])
+        # Tekst jednolity laczy uchylone przepisy w jedna pozycje ("Art. 9-13
+        # (uchylone)"), wiec numer poziomu najwyzszego bywa zakresem. Zakres
+        # liczy sie jak jedna jednostka, a numeracje prowadzi jego gorny koniec.
+        m = re.match(r"^(\d+)([a-z]*)(?:-(\d+)([a-z]*))?$", j["num"])
         if not m:
             raise Odrzut("numer-najwyzszy-nieliczbowy")
         b, lit = int(m.group(1)), m.group(2)
+        koniec_zakresu = int(m.group(3)) if m.group(3) else None
+        if koniec_zakresu is not None and koniec_zakresu < b:
+            raise Odrzut("zakres-odwrocony")
         if b == baza_prev:
             if not lit or lit <= lit_prev:
                 raise Odrzut("numeracja-nierosnaca")
@@ -242,7 +248,7 @@ def sprawdz_bramki(jednostki: list[dict]) -> None:
             pass
         else:
             raise Odrzut("numeracja-nieciagla" if b > baza_prev else "numeracja-restart")
-        baza_prev, lit_prev = b, lit
+        baza_prev, lit_prev = (koniec_zakresu or b), ("" if koniec_zakresu else lit)
     if gora[0]["num"] != "1":
         raise Odrzut("pierwszy-nie-jest-1")
     for j in jednostki:
@@ -293,7 +299,14 @@ def zbadaj(row: dict) -> tuple[list[dict] | None, str | None]:
     try:
         jedn = zbuduj(plik)
         if row["typ"] == "Obwieszczenie":
+            # Obwieszczenie bierzemy wylacznie wtedy, gdy oglasza tekst jednolity,
+            # czyli po zdjeciu czesci wlasnej zostaje akt z artykulami albo
+            # paragrafami. Obwieszczenie prostujace bledy ma wlasne punkty, ale
+            # to nie sa przepisy — wykaz sprostowan cudzych aktow.
             jedn = bez_preambuly_obwieszczenia(jedn)
+            if not any(j["poziom"] in ("art", "par") and "_" not in j["numer_kanon"]
+                       for j in jedn):
+                return None, "obwieszczenie-bez-tekstu-jednolitego"
             for kolejnosc, j in enumerate(jedn, start=1):
                 if "_" not in j["numer_kanon"]:
                     j["pozycja"] = kolejnosc
