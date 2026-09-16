@@ -1,8 +1,6 @@
-# Stan źródeł aktów prawnych — 16.09.2026, godz. 23:00
+# Stan źródeł aktów prawnych — 16.09.2026, godz. 23:25
 
-Dokument roboczy: co jest domknięte, co biegnie, co zostaje i dlaczego.
-
-## Zasób na tę godzinę
+## Zasób
 
 | zbiór | aktów w bazie |
 |---|---:|
@@ -10,38 +8,54 @@ Dokument roboczy: co jest domknięte, co biegnie, co zostaje i dlaczego.
 | Dziennik Ustaw i Monitor Polski | 164 434 |
 | Prawo Unii Europejskiej | 108 209 |
 | Dzienniki resortowe | 28 409 |
-| Samorządy zawodowe | 9 467 |
-| **Razem** | **1 957 763** |
+| Samorządy zawodowe | 10 569 |
+| **Razem** | **1 958 867** |
 
-Poza tym interpretacje podatkowe — 29 176.
+Poza tym interpretacje podatkowe — 29 176. W składzie 1 959 564 pliki tekstowe.
 
-## Co domknięto wieczorem 16.09
+## Wieczór 16.09 — co domknięto
 
 | praca | wynik |
 |---|---|
-| Rozcięcie stron dziennika na pozycje | 5 780 aktów odzyskanych, sześć źródeł granicy sprawdzone |
-| Skład źródłem prawdy | zgodność bajtowa skład↔baza 88,0 % → **94,7 %** |
+| Zgodność skład ↔ baza | 88,0 % → **98,0 %** (rozjazd treści 12 822 → 747) |
+| Tekst ogłoszony pod wydaniem scalonym | 5 469 z 5 520 dociągniętych |
+| Rozcięcie stron dziennika (Dz.U., M.P.) | 5 780 aktów |
+| Przycięcie stron (prawo miejscowe) | 618 aktów |
+| Segmentacja aktów rozciętych | 855 aktów, 2 200 jednostek, zgodność 0,9988 |
 | Załączniki dołożone | 1 816 aktów, +58,3 mln znaków |
-| Oś czasu brzmień | 1 219 076 brzmień domkniętych; otwartych w aktach nieobowiązujących 1 258 820 → **39 744** |
-| Stan prawny prawa miejscowego | 242 492 akty rozstrzygnięte faktem (uchylenie, nieważność, derogacja) |
-| Duplikaty prawa miejscowego | 838 par zdjętych, zero duplikatów klucza |
-| Akty ponad 40 MB tekstu | 100 wczytanych; limit podnoszony zmienną, nie stałą |
-| Postacie tekstu | tekst ujednolicony zszedł z tabeli urzędowej, więz zamknął bramę |
-| Prawo UE, sektory 4 i E | 2 763 akty dociągnięte |
+| Oś czasu brzmień | fałszywe „obowiązuje dziś" 1 258 820 → 39 744 |
+| Stan prawny prawa miejscowego | „nieustalony" 1 401 685 → **702 175** |
+| Kolejka terytorialna | 218 082 → **48 277** |
 | Samorządy zawodowe | z trzech na dziewięć publikujących |
-| Pliki pod niemożliwym rocznikiem | 101 scalonych, katalogi usunięte |
-| Zgodność gałęzi | narzędzie liczące pliki, wiersze i rejestr naraz |
+| Prawo UE, sektory 4 i E | 2 763 akty |
 
-## Trzy zasady wyniesione z tego dnia
+## Cztery zasady wyniesione z tego dnia
+
+Wszystkie w `dokumentacja/ZASADA-ZRODEL.md`:
 
 1. **Cisza nie jest dowodem powodzenia.** Sprawdzianem jest zestawienie trzech
-   liczb — deklarowane u wydawcy, pliki w składzie, wiersze w bazie.
+   liczb: deklarowane u wydawcy, pliki w składzie, wiersze w bazie.
 2. **Dowód poprawki liczy się na materiale, który poprawka rusza**, nie na całej
    populacji. Zmiana o precyzji łącznej 0,978 psuła co drugi akt, który wnosiła.
 3. **Regułę bez dobrej miary własnej mierzy się regułą już dowiedzioną.**
    Miara własna dawała 0,9947 dla reguły mylącej co piąty podział.
+4. **Sprawdzian wbudowany w kod bije próbkę z prawdą.** Warunek liczony na każdym
+   akcie („część musi zaczynać się od własnego znacznika", „przedmiot musi zostać
+   w zachowanej części") uratował tego dnia trzy biegi, które ocena precyzji
+   przepuściła.
 
-Wszystkie trzy zapisane w `dokumentacja/ZASADA-ZRODEL.md`.
+## Nazwa powodu bywa węższa niż rzeczywistość
+
+Trzykrotnie tego dnia grupa odrzutu nie była tym, czym się nazywała:
+
+- „brak `Poz.` w tekście" — 58 % członków ma paginę, tylko małymi literami albo
+  z zerem zamiast O;
+- „tabela wzięta za treść przepisu" — chodziło o żywą paginę po OCR, nie o tabelę;
+- „brak nazwy organu" — 62,8 % to kotwica bloku tytułowego trafiająca w podstawę
+  prawną (`Dz. U. z 2001 r. Nr 142, poz. 1591`), nie brak nazwy.
+
+Wniosek: **powód w kolejce jest hipotezą, nie rozpoznaniem.** Zanim się go użyje
+jako przesłanki, trzeba go zmierzyć.
 
 ## Domknięte
 
