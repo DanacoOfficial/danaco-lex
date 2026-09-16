@@ -2,7 +2,7 @@
 name: SEGMENTACJA-AKTOW-CENTRALNYCH
 description: Rozbiór aktów Dziennika Ustaw i Monitora Polskiego na jednostki redakcyjne — dwa tory, zasięg każdego, zmierzone granice
 product: Danaco LEX
-version: 1.5.0
+version: 1.6.0
 date: 16.09.2026
 mark: opracowanie wykonawcze
 ---
@@ -376,6 +376,64 @@ zamknięty.
 Ta sama populacja nosi od 16.09.2026 znacznik `tekst-strony-dziennika-nie-aktu`: 25 885 aktów
 w całej bazie, z tego **15 108 to akty naszych pięciu typów bez jednostek**. Znacznik nazywa
 dokładnie tę wadę, którą opisuje ten rozdział, i zamyka ją po stronie metryki aktu.
+
+## Rozcięcie stron dziennika: 855 aktów wczytanych
+
+Bieg równoległy `rozciecie-stron-dziennika-2026-09-17` podmienił tekst **5 780 aktom**, zdejmując
+paginę i cudzy nagłówek; poprzednia postać leży w `naprawy.sklad_strony_przed_20260917`. Dla tych
+aktów **zapisany sygnał N6 opisuje plik, którego już nie ma** — liczono go na tekście sprzed
+rozcięcia. Pre-filtr N6 przestaje więc mówić cokolwiek o materiale i zostaje zastąpiony pomiarem
+na tekście bieżącym.
+
+Flaga `--rejestr-rozciecia <schemat.tabela>` (domyślnie wyłączona) robi dla aktów z rejestru
+dwie rzeczy: pomija zapisany sygnał N6 **i** sprawdza wynik cięcia niezależnym rozbiorem N6
+(`baza/segmentacja/segmentuj_przepisy.py`) na tym samym tekście.
+
+Zasięg na 2 539 aktach z rejestru bez jednostek:
+
+| miara | aktów |
+|---|---:|
+| przechodzi bramkę już dziś | 18 |
+| **nowo dokładanych po zdjęciu pre-filtru** | **833** |
+| odrzut `brak-znacznika` | 1 169 |
+| odrzut `pierwszy-znacznik-nie-jest-1` | 305 |
+| pozostałe odrzuty | 214 |
+
+### Miara zastępcza: rozbiór N6 na tekście bieżącym
+
+Zbiór z prawdą dla tej grupy liczy **1 akt** — za mało, żeby cokolwiek wykazać. Regułę bez
+własnej miary mierzy się więc regułą już dowiedzioną. Drugą implementacją cięcia jest rozbiór
+N6: inny tokenizator, własna obsługa cudzysłowów, przypisów i indeksów górnych.
+
+Zgodność na **845 aktach, które zmiana dokłada** (czyli dokładnie na materiale ruszanym):
+
+| wynik porównania | aktów |
+|---|---:|
+| zbiory jednostek identyczne | 842 |
+| bramka widzi więcej niż N6 | 2 |
+| **N6 widzi więcej niż bramka** (podcięcie) | **1** |
+| **zgodność** | **0,9988** |
+
+Jedyny rozjazd to MP/1976/167 (bramka 1–2, N6 1–3). Kontrola zgodności jest wpięta w regułę,
+więc ten akt **nie wszedł do bazy** — poszedł do kolejki z powodem
+`n6-biezacy-widzi-wiecej-jednostek`. Dwa akty ze śladem sąsiada w treści (MP/1947/759,
+MP/1946/104) są wyłączone na stałe i idą do kolejki z powodem `slad-sasiada-do-przegladu`.
+
+### Bieg
+
+Bieg `20260916T230357` (`wspolne.dziennik_biegow` id 385): **855 aktów, 2 200 jednostek**
+(2 159 `par`, 41 `art`), 2 200 brzmień, 0 rozjazdów. Cofnięcie:
+`naprawy.podjednostki_wstawione WHERE bieg='20260916T230357'`. Akty z jednostkami: 55 008 → 55 882.
+
+### Pagina małymi literami — sprawdzona, tu jej nie ma
+
+Na prawie miejscowym powód „brak `Poz.` w tekście" okazał się fałszywy dla 58 % swoich członków:
+pagina tam była, tylko złożona małymi literami albo z zerem zamiast O (`poz. 1498`, `p0z. 517`).
+Sprawdzono, czy to samo psuje akty centralne — zdjęcie paginy poluzowano o wielkość liter oraz
+o podmiany `O`→`0` i `Z`→`2`, po czym przemielono **39 496 aktów** bez jednostek i bez sygnału N6.
+
+**Zmiana nie ruszyła ani jednego aktu.** Wada jest właściwością składu prawa miejscowego, nie
+Dziennika Ustaw i Monitora Polskiego; żaden odrzut opisany w tym dokumencie na niej nie stoi.
 
 ## Stan kolejki po zawężeniu powodów
 
