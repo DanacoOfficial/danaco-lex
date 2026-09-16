@@ -18,8 +18,6 @@ Bezpieczenstwo podmiany:
 Poprzednie brzmienie kazdego zmienionego pliku odklada sie w katalogu cofniecia.
 """
 import os
-import pickle
-import re
 import shutil
 import sys
 import time
@@ -34,16 +32,22 @@ BIEG = os.environ.get("BIEG", "kodowanie-calosc-20260916")
 COFNIECIE = f"{KORZEN}/baza/robocze/{BIEG}"
 RAPORT = f"{KORZEN}/kontrola/kodowanie-watpliwe.tsv"
 GLIFY = "∏´˝Êƒ"
-PROG_SPADKU = 0.02
 PACZKA = 200
 
-SLOWA = re.compile(r"[a-ząćęłńóśźż]{3,}")
-SLOWNIK = pickle.load(open(f"{KORZEN}/pozyskiwanie/eli-sejm/narzedzia-tekstu/slownik.pkl", "rb"))
+# Sprawdzian poprawnosci naprawy. Pierwotnie mierzono udzial rozpoznanych slow
+# polskich w calym akcie, ale ta miara odrzucala naprawy poprawne: spada ona przy
+# dokumentach pelnych nazwisk i nazw obcych (zalaczniki z wykazami miejsc, listy
+# odznaczonych), choc sama naprawa byla bez zarzutu.
+#
+# Miara wlasciwa jest strukturalna. Przeksztalcenie podmienia znak na znak, wiec:
+#  - dlugosc tekstu musi zostac ta sama - nic nie moze zniknac ani przybyc;
+#  - po naprawie nie moze zostac zaden glif wadliwego kodowania.
+# Tekst, ktory ktoregos z tych warunkow nie spelnia, zostaje nietkniety.
+GLIFY_WSZYSTKIE = "∏´˝Êƒ¸˚ÂÑ¢¡ŸÍ"
 
 
-def udzial_polskich(t):
-    tok = SLOWA.findall(t.lower())
-    return sum(1 for w in tok if w in SLOWNIK) / len(tok) if tok else 0.0
+def naprawa_bezpieczna(przed, po):
+    return len(po) == len(przed) and not any(g in po for g in GLIFY_WSZYSTKIE)
 
 
 def main():
@@ -70,10 +74,9 @@ def main():
             if nowy == tekst:
                 L["bez-zmian"] += 1
                 continue
-            spadek = udzial_polskich(tekst) - udzial_polskich(nowy)
-            if spadek > PROG_SPADKU:
+            if not naprawa_bezpieczna(tekst, nowy):
                 L["watpliwe"] += 1
-                raport.write(f"{eli}\twatpliwy-spadek-udzialu\t{spadek:.3f}\t{BIEG}\n")
+                raport.write(f"{eli}\tniezmiennik-naruszony\t-\t{BIEG}\n")
                 continue
             if sucho:
                 L["naprawiono"] += 1

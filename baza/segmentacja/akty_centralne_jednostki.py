@@ -491,7 +491,7 @@ def wczytaj(pol, partia: int, maks: int) -> int:
     with pol.cursor() as k:
         k.execute("""UPDATE wspolne.dziennik_biegow
                         SET koniec = now(), wyjscie = %s, odrzucone = %s,
-                            wynik = 'zakonczony',
+                            wynik = 'ok',
                             metryka = metryka || %s::jsonb
                       WHERE id = %s""",
                   (wstawionych, len(do_kolejki),

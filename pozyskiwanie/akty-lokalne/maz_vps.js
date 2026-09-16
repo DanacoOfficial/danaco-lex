@@ -38,7 +38,7 @@ const zdalnie = (c, proby = 1) => {
   for (let i = 0; i < proby; i++) {
     try { return execFileSync('ssh', ['-o','BatchMode=yes','-o','ConnectTimeout=20',
       `danaco-root@${ZDALNY}`, c], {maxBuffer: 1<<28}).toString(); }
-    catch (e) { if (i === proby - 1) return null; execFileSync('sleep', ['5']); }
+    catch (e) { if (i === proby - 1) return null; execFileSync('sleep', [String(Math.min(5 * (i + 1), 30))]); }
   }
   return null;
 };
@@ -104,9 +104,17 @@ function przerzut(rok) {
     }
     if (!d) { log(rok, 'BLAD wykazu - pomijam'); continue; }
     const nazwa = it => { const v = it.volume || 0; const n = String(it.pos).padStart(5,'0'); return v ? `${v}-${n}.pdf` : `${n}.pdf`; };
-    let gotowe;
-    try { gotowe = zrobione(rok); }
-    catch (e) { log(rok, 'POMIJAM rocznik:', e.message.slice(0,80)); continue; }
+    // Serwer glowny bywa chwilowo nieosiagalny pod obciazeniem. Rocznika nie wolno
+    // wtedy pominac ani pobrac od nowa - czekamy, az odpowie.
+    let gotowe = null;
+    for (let i = 0; i < 10 && gotowe === null; i++) {
+      try { gotowe = zrobione(rok); }
+      catch (e) {
+        log(rok, 'serwer glowny nie odpowiada, czekam 60 s (proba', i + 1, 'z 10)');
+        await spij(60000);
+      }
+    }
+    if (gotowe === null) { log(rok, 'POMIJAM rocznik - serwer glowny niedostepny 10 minut'); continue; }
     const doroboty = d.items.filter(it => !gotowe.has(nazwa(it)));
     log(rok, 'pozycji:', d.items.length, '- zrobione:', gotowe.size, '- do pobrania:', doroboty.length);
 
