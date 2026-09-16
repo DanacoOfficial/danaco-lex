@@ -40,7 +40,13 @@ GRUPY = (
     ),
     (
         "kilka organów w jednym akcie",
-        "k.powod LIKE 'nazwa organu nierozpoznana%%' AND k.szczegoly->>'organ' LIKE '%%;%%'",
+        # Porozumienie miedzygminne wymienia dwa organy - srednikiem albo spojnikiem `i`.
+        # Jedno przypiecie terytorialne tam nie istnieje, wiec akt zostaje bez niego.
+        "k.powod LIKE 'nazwa organu nierozpoznana%%' AND ("
+        "  k.szczegoly->>'organ' LIKE '%%;%%'"
+        "  OR k.szczegoly->>'organ' ~* '(rady|sejmiku|zarządu|wójta|burmistrza|prezydenta"
+        "|starosty|wojewody|marszałka).*\\m(i|oraz)\\M.*(rady|sejmiku|zarządu|wójta"
+        "|burmistrza|prezydenta|starosty|wojewody|marszałka)')",
         "bez_terytorium_powod",
         "kilka-organow-porozumienie",
     ),

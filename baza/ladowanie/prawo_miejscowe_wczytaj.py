@@ -35,9 +35,12 @@ SCHEMAT = "prawo_miejscowe_budowa"
 # Nazwa katalogu (bez znaków diakrytycznych) -> nazwa województwa.
 WOJEWODZTWA = {ln.bez_znakow(n): n for n in ln.WOJEWODZTWA.values()}
 
+# Roczniki archiwalne (do 2011) numeruja pozycje w obrebie numeru dziennika:
+# `DzUrzWoj-malopolskie_2009_154-01124.txt` to dziennik nr 154, pozycja 1124.
+# Nowsze roczniki maja numeracje ciagla w roku i czlonu z numerem dziennika nie niosa.
 R_PLIK = re.compile(
     r"^(?:DzUrzWoj|DUW)-(?P<woj>[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż0-9-]+)"
-    r"_(?P<rok>\d{4})_(?P<poz>\d+)\.txt$")
+    r"_(?P<rok>\d{4})_(?:(?P<nr_dziennika>\d+)-)?(?P<poz>\d+)\.txt$")
 R_TYTUL_NR = re.compile(r"\bNr\s+(\S+)", re.IGNORECASE)
 R_TYTUL_SPRAWA = re.compile(r"\bw\s+sprawie\b\s*:?\s*(?P<p>.+)$", re.IGNORECASE | re.DOTALL)
 R_TYTUL_ORGAN = re.compile(
@@ -114,7 +117,8 @@ def _rozbierz(sciezka_txt: str) -> dict | None:
     rekord["wojewodztwo_sciezki"] = woj
     rekord["rok_sciezki"] = int(trafienie.group("rok"))
     rekord["pozycja_sciezki"] = int(trafienie.group("poz"))
-    return rekord
+    rekord["nr_dziennika_sciezki"] = trafienie.group("nr_dziennika")
+    return _bez_nul(rekord)
 
 
 def _uzupelnij(rekord: dict, wykaz: dict | None) -> None:
@@ -140,6 +144,21 @@ def _uzupelnij(rekord: dict, wykaz: dict | None) -> None:
         t = R_TYTUL_ORGAN.search(tytul)
         if t:
             rekord["organ"] = re.sub(r"\s+", " ", t.group(0)[: t.end("reszta") - t.start()]).strip()
+
+
+def _bez_nul(wartosc):
+    """Usuwa bajt NUL z kazdego napisu w rekordzie — PostgreSQL go w polu text nie przyjmie.
+
+    Skany z OCR-u rocznikow archiwalnych przynosza NUL nie tylko w tresci, ale i w
+    polach naglowka (organ, przedmiot, podstawy prawne).
+    """
+    if isinstance(wartosc, str):
+        return wartosc.replace("\x00", "")
+    if isinstance(wartosc, dict):
+        return {k: _bez_nul(v) for k, v in wartosc.items()}
+    if isinstance(wartosc, list):
+        return [_bez_nul(v) for v in wartosc]
+    return wartosc
 
 
 def _data(wartosc) -> str | None:
@@ -262,6 +281,10 @@ class Ladowarka:
         woj = r["wojewodztwo_sciezki"]
         rok, poz = r["rok_sciezki"], r["pozycja_sciezki"]
         _uzupelnij(r, self.wykazy.get((woj, rok, poz)))
+        # Wykaz pobierania tez bywa z NUL-em — czyscimy powtornie po uzupelnieniu brakow.
+        r = _bez_nul(r)
+        if not r.get("publikator") and r.get("nr_dziennika_sciezki"):
+            r["publikator"] = f"Nr {int(r['nr_dziennika_sciezki'])}"
         r["data_ogloszenia"] = _data(r.get("data_ogloszenia"))
         r["data_podjecia"] = _data(r.get("data_podjecia"))
         przypiecie = self.drzewo.przypnij(r.get("organ"), woj)
@@ -354,8 +377,11 @@ def main(argv: list[str] | None = None) -> int:
             kur.execute(
                 f"SELECT wojewodztwo, rok, pozycja FROM {SCHEMAT}.akt_miejscowy")
             zrobione = {(w[0], w[1], w[2]) for w in kur.fetchall()}
+            # Pomijamy tylko zywe odrzuty ladowarki. Wpisy zamkniete (`rozstrzygniete`)
+            # oraz wpisy segmentacji dotycza aktow juz wczytanych i blokowac nie moga.
             kur.execute(
-                f"SELECT plik_zrodlowy FROM {SCHEMAT}.kolejka_reczna WHERE obszar = 'tekst'")
+                f"SELECT plik_zrodlowy FROM {SCHEMAT}.kolejka_reczna "
+                "WHERE obszar = 'tekst' AND stan = 'otwarte' AND powod NOT LIKE 'segmentacja%%'")
             odrzucone = {w[0] for w in kur.fetchall()}
         do_zrobienia = [str(x) for x in pliki
                         if str(x) not in odrzucone and _adres(x) not in zrobione]

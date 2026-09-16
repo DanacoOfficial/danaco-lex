@@ -175,6 +175,15 @@ def _bez_cytatow(tekst: str) -> str:
     return "".join(znaki)
 
 
+# Jednostka aktu zmieniajacego powoluje przepisy aktu zmienianego wprost, bez cudzyslowu
+# i bez zwrotu tuz przy numerze: `W uchwale nr XIII/80/19 (...) wprowadza sie nastepujace
+# zmiany: § 11. ust. 2 otrzymuje brzmienie (...)`. Znacznik jest tam cytatem cudzej
+# numeracji, wiec luki w numeracji wlasnej aktu nie tworzy.
+WZ_JEDNOSTKA_ZMIENIAJACA = re.compile(
+    r"(?i)(?:w\s+uchwale\s+nr|w\s+zarz[ąa]dzeniu\s+nr|wprowadza\s+si[ęe]\s+"
+    r"nast[ęe]puj[ąa]ce\s+zmiany|wprowadza\s+si[ęe]\s+zmian|zmienia\s+si[ęe]\s+uchwa)")
+
+
 def _znacznik_zostal(tekst: str) -> bool:
     """Czy w treści jednostki został znacznik paragrafu świadczący o luce w numeracji.
 
@@ -182,6 +191,8 @@ def _znacznik_zostal(tekst: str) -> bool:
     (`§ 4. otrzymuje brzmienie`) luką nie są — to zdanie paragrafu zmieniającego.
     """
     poza_cytatem = _bez_cytatow(tekst)
+    if WZ_JEDNOSTKA_ZMIENIAJACA.search(poza_cytatem):
+        return False
     for trafienie in WZ_ZNACZNIK_ZOSTAL.finditer(poza_cytatem):
         if WZ_ZWROT_ZMIANY.match(poza_cytatem[trafienie.end():]):
             continue
@@ -230,6 +241,29 @@ def _sklej(wiersze: list[str]) -> str:
     return re.sub(r"\s+", " ", " ".join(c for c in czesci if c)).strip()
 
 
+# Skład PDF-a powtarza na każdej stronie żywą paginę dziennika. OCR gubi w niej litery
+# (`Dz enn k U zędowy Wo ewódz wa Do noś ąsk ego – 30 – Poz 35`), więc wzorzec dopuszcza
+# ubytki. Pagina nigdy nie jest treścią przepisu — wiersz z nią odpada przed rozbiorem.
+WZ_ZYWA_PAGINA = re.compile(
+    r"(?i)^D\s*z\s*.{0,3}e?\s*n\s*n\s*.{0,2}k\s+U\s*.{0,2}z[eę]?\s*dow[yi]")
+# Numer strony i pozycja stojące samotnie pod paginą.
+WZ_STOPKA_STRONY = re.compile(r"^[–\-—]\s*\d{1,4}\s*[–\-—]\s*(?:Poz\.?\s*\d+)?$")
+
+# Nagłówek załącznika w postaci nadgryzionej przez OCR: `Za ączn k n 1 do uchwa y`.
+# Sam zniekształcony wyraz nie wystarcza — wiersz musi jeszcze powoływać akt albo numer,
+# żeby zdanie `Załącznikami do uchwały są:` nie zostało wzięte za granicę materiału.
+WZ_ZALACZNIK_OCR = re.compile(
+    r"(?i)^Z\s?a\s?[łl ]?\s?[aą ]?\s?c\s?z\s?n\s?[i ]?\s?k\b")
+WZ_ZALACZNIK_OCR_POTWIERDZENIE = re.compile(
+    r"(?i)(?:^|\s)(?:n\s?[ru]?\s*\d|do\s+uchwa|do\s+za[rz]|NR\s*\d)")
+
+
+def _pagina(wiersz: str) -> bool:
+    """Czy wiersz jest żywą paginą dziennika albo stopką ze stroną i pozycją."""
+    goly = wiersz.strip()
+    return bool(WZ_ZYWA_PAGINA.match(goly) or WZ_STOPKA_STRONY.match(goly))
+
+
 def _naglowek_zalacznika(wiersz: str) -> tuple[bool, str | None]:
     """Czy wiersz jest nagłówkiem materiału dołączonego i jaki numer niesie."""
     goly = wiersz.strip()
@@ -238,6 +272,11 @@ def _naglowek_zalacznika(wiersz: str) -> tuple[bool, str | None]:
     dop = WZ_ZALACZNIK.match(goly)
     if dop:
         return True, dop.group(1)
+    if (WZ_ZALACZNIK_OCR.match(goly)
+            and WZ_ZALACZNIK_OCR_POTWIERDZENIE.search(goly)
+            and not goly.lower().startswith(("załącznikami", "zalacznikami"))):
+        numer = re.search(r"(?i)\b(?:nr|n|numer)\.?\s*(\d{1,3})", goly)
+        return True, numer.group(1) if numer else None
     dop = WZ_TABELA.match(goly)
     if dop:
         wciecie = len(wiersz) - len(wiersz.lstrip())
@@ -255,7 +294,7 @@ def podziel_na_korpus_i_zalaczniki(tekst: str) -> tuple[list[str], list[tuple[st
     nowego załącznika, a nagłówek bez numeru po nagłówku numerowanym uznajemy
     za dalszy ciąg poprzedniego.
     """
-    wiersze = tekst.split("\n")
+    wiersze = [w for w in tekst.split("\n") if not _pagina(w)]
     granice: list[tuple[int, str | None]] = []
     for i, w in enumerate(wiersze):
         jest, numer = _naglowek_zalacznika(w)

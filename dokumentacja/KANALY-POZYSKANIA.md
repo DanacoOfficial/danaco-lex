@@ -270,3 +270,32 @@ stało po dwa egzemplarze każdego aktu — poprawny i ten z przedrostkiem kosza
 identyczne co do bajtu (sprawdzone SHA-256, 508 par). Egzemplarze z przedrostkiem
 odłożono do `zrodla/kwarantanna/2026-09-16-nazwy-z-kosza-DzUrzCentr` wraz z powodem
 i wykazem. Stan faktyczny: ABW 486 aktów, GUM 22, UTK 196.
+
+## Publikatory spoza Legislatora i rejestru gov.pl — rozstrzygnięcia z 16.09.2026
+
+Działka rozłączna wobec zakresu prowadzonego przez Legislator i portal gov.pl.
+Każdy wiersz sprawdzony rzeczywistym żądaniem z czterech adresów wyjściowych, a przy
+ochronie botowej dodatkowo prawdziwym Chrome (`--disable-http2`, wymuszone IPv4).
+
+| Publikator | Punkt dostępowy | Wynik | Co dokładnie wraca |
+|---|---|---|---|
+| Urząd Transportu Kolejowego | `dziennikurzedowy.utk.gov.pl/du/dzienniki/<rok>` | **pobrane, 196 pozycji** | strona rocznika listowana po `?page=N`; PDF pod `/download/6/<id>/DU<rok><poz>000-sig.pdf` |
+| Agencja Wywiadu | `bip.aw.gov.pl/bip/dziennik-urzedowy/dzienniki-urzedowe` | **komplet, 3 pozycje** | serwis wystawia **wyłącznie rocznik 2026**; roczniki 2025 i starsze oddają 404 — to nie luka, to cały ogłoszony zbiór |
+| Główny Inspektorat Ochrony Środowiska | `gov.pl/web/gios/obwieszczenia-i-zawiadomienia` | **nie jest publikatorem** | strona „Konsultacje, obwieszczenia i zawiadomienia" z podstronami roczników 2019–2025; zero odnośników PDF, zwrot „Dziennik Urzędowy" nie pada ani raz. Wykaz RCL wskazuje tu stronę zawiadomień administracyjnych, nie dziennik urzędowy |
+| Narodowy Bank Polski | `dzu.nbp.pl` | **niedostępny — Incapsula** | HTTP 200 i 6 183 B strony blokady z `<iframe src="/_Incapsula_Resource?…">` i „Request unsuccessful. Incapsula incident ID". Tak samo ze **wszystkich czterech adresów** (serwer główny, danaco-web, danaco-data, danaco-system). Prawdziwy Chrome dostaje tę samą stronę blokady, nie zagadkę do rozwiązania — blokada jest po reputacji adresu, nie po odcisku klienta. Ta sama klasa przeszkody co ISAP |
+| Urząd Lotnictwa Cywilnego | `edziennik.ulc.gov.pl` | **niedostępny — Akamai** | DNS oddaje wyłącznie AAAA w odpowiedzi domyślnej (`2a02:26f0:9100:20::17c0:76df`); po IPv6 TLS 1.3 zestawia się, strumień HTTP/2 się otwiera i **odpowiedź nie przychodzi**. Rekord A istnieje (`23.1.228.135`, `e298807.dscb.akamaiedge.net`), ale z wymuszonym IPv4: HTTP/1.1 — przeterminowanie po 25 s, HTTP/2 — zerwanie po 40 ms. Prawdziwy Chrome z `--host-resolver-rules` i `--disable-http2` — przeterminowanie nawigacji po 45 s. Próbowano z serwera głównego, danaco-web i danaco-data |
+| Ministerstwo Gospodarki Morskiej i Żeglugi Śródlądowej | `mgm.gov.pl` | **domena nie istnieje** | `NXDOMAIN` dla `mgm.gov.pl` i `www.mgm.gov.pl` ze wszystkich adresów. Resort zniesiony, dziennik zamknięty — wykaz RCL prowadzi do domeny wygaszonej |
+
+Żaden z 22 sprawdzonych serwisów autorskich nie wystawia API ELI: sprawdzono
+`api/eli/acts`, `api/positions?year=&month=&isList=true`, `api/years` i `api/books?year=`
+— wszystkie oddają stronę aplikacji albo 404. Adresy z `#/actbymonths` i `booktabs`
+wyglądają jak Legislator, ale to tylko podobny układ strony.
+
+Dziennik Urzędowy Ministra Obrony Narodowej (`dz.urz.mon.gov.pl`) stoi za ochroną F5:
+zamiast treści wraca 45 kB skryptu z odnośnikiem `/TSPD/?type=25`. Pobieranie prowadzi
+osobny tor (`pobierz_mon.py`).
+
+Wyjmowanie warstwy tekstowej z PDF-ów tej grupy robi `pdftotext -layout -enc UTF-8`
+(poppler, `/usr/bin/pdftotext`) — narzędzia nie ma w wykazie środowiska, zgłoszone do
+dopisania. PDF ląduje w katalogu tymczasowym i znika po wyjęciu tekstu; pozycja bez
+warstwy tekstowej nie zostawia pustego pliku, żeby nie udawać pokrycia.

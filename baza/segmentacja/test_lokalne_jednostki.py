@@ -390,3 +390,45 @@ def test_powtorzony_numer_paragrafu_nadal_odklada():
     w = lj.segmentuj(tekst)
     assert w.jednostki == []
     assert "luka w numeracji" in w.powod_odrzucenia
+
+
+def test_akt_zmieniajacy_powoluje_cudza_numeracje_bez_cudzyslowu():
+    """`wprowadza się następujące zmiany: § 11. ust. 2 …` — cudza numeracja, nie luka."""
+    tekst = (
+        "    § 1. W uchwale nr XIII/80/19 Rady Gminy Wądroże Wielkie z dnia 30 grudnia 2019 r.\n"
+        "wprowadza się następujące zmiany: § 11. ust. 2 otrzymuje brzmienie: opłata za pojemnik\n"
+        "o pojemności 1100 l wynosi 54 zł.\n"
+        "    § 2. Wykonanie uchwały powierza się Wójtowi Gminy Wądroże Wielkie.\n"
+        "    § 3. Uchwała wchodzi w życie po upływie 14 dni od dnia ogłoszenia.\n"
+    )
+    w = lj.segmentuj(tekst)
+    assert w.powod_odrzucenia is None
+    assert [j.oznaczenie for j in w.jednostki if j.poziom == "paragraf"] == ["1", "2", "3"]
+
+
+def test_zwykly_akt_z_luka_nie_korzysta_z_ulgi_dla_zmieniajacych():
+    """Akt, który niczego nie zmienia, z luką w numeracji nadal idzie do kolejki."""
+    tekst = (
+        "    § 1. Ustala się regulamin dostarczania wody i odprowadzania ścieków na terenie\n"
+        "gminy, określający zasady przyłączania nieruchomości do sieci wodociągowej.\n"
+        "    § 2. Wykonanie uchwały powierza się Wójtowi Gminy, który przedstawi radzie\n"
+        "sprawozdanie z jej realizacji. § 7. Uchwała wchodzi w życie po upływie 14 dni\n"
+        "od dnia ogłoszenia w Dzienniku Urzędowym Województwa Dolnośląskiego.\n"
+    )
+    w = lj.segmentuj(tekst)
+    assert w.jednostki == []
+    assert "luka w numeracji" in w.powod_odrzucenia
+
+
+def test_zywa_pagina_dziennika_nie_jest_trescia():
+    """Pagina powtarzana na każdej stronie, po OCR bez liter, odpada przed rozbiorem."""
+    tekst = (
+        "    § 1. Ustala się stawki opłat za gospodarowanie odpadami komunalnymi.\n"
+        "Dz enn k U zędowy Wo ewódz wa Do noś ąsk ego\n"
+        "– 30 – Poz 35\n"
+        "    § 2. Wykonanie uchwały powierza się Burmistrzowi Miasta.\n"
+        "    § 3. Uchwała wchodzi w życie po upływie 14 dni od dnia ogłoszenia.\n"
+    )
+    w = lj.segmentuj(tekst)
+    assert w.powod_odrzucenia is None
+    assert "Dz enn k" not in " ".join(j.tekst for j in w.jednostki)

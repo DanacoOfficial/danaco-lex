@@ -334,3 +334,98 @@ sprawdzenia podstawy prawnej albo do porównania z tym, co wyszło z PDF-a. Jako
 
 Zapis podpisany (`GetFileXml.ashx?signature=true&id={Oid}`, ok. 7 KB) to **wiza aktu**,
 czyli koperta podpisu, nie treść — jako źródło tekstu też nie służy.
+
+## Domykanie ostatnich brakow prawa miejscowego (16.09.2026) — przyczyny zmierzone
+
+Rozpoznanie i domkniecie 1 347 pozycji z 66 rocznikow, ktore po biegach tekstowych
+zostaly poza skladem. Kazda pozycja przeszla ta sama droge: `text.pdf`, potem
+`GetActPdf.ashx?year=&book=&position=`, potem `GetFileXml.ashx?signature=true&id={Oid}`
+z identyfikatorem z wykazu miesiecznego. Kod odpowiedzi kazdej z trzech drog zapisany
+jest pozycja po pozycji w `dzienniki/braki-domykanie/<wojewodztwo>-<rok>.tsv`.
+Narzedzie: `pozyskiwanie/akty-lokalne/domknij_braki.py` (jeden rocznik = jeden proces,
+pilnuje tego blokada plikowa `flock`), zbiorczo `domknij_wszystkie.sh`.
+
+### Cztery przyczyny, kazda zmierzona
+
+**1. Skan bez warstwy tekstowej — najliczniejsza i w calosci odzyskiwalna.**
+Wszystkie 553 braki zachodniopomorskiego 2009 to pozycje z `_puste.txt`: PDF schodzi
+z serwisu poprawnie (HTTP 200), a `pdftotext` oddaje pustke, bo to skan. OCR
+(`pdftoppm -r 300 -gray`, `tesseract -l pol --psm 3`, `OMP_THREAD_LIMIT=1`) odzyskuje
+je niemal co do sztuki. Tak samo pomorskie 2010 (38 na 38) i czesc opolskiego 2009.
+-> `_puste.txt` w `zrodla/01-akty-prawne/lokalne/<woj>/<rok>/` jest gotowym wykazem
+pozycji do OCR-u. Przed uznaniem rocznika za niepelny porownaj z nim brak.
+
+**2. Wydawca trzyma akt w innej postaci niz PDF.** Trzecia droga (`GetFileXml.ashx`)
+oddaje pod jedna pozycja rozne pliki, nie tylko PDF: dokumenty DOC (naglowek
+`D0 CF 11 E0`), strony HTML, a skany wprost jako PNG albo JPEG. Wczesniejsze biegi
+sprawdzaly wylacznie `dane[:4] == b"%PDF"` i **wyrzucaly te pliki jako brak**.
+Zmierzone na pomorskim 2011: 8 HTML, 7 PNG, 7 JPEG, 1 DOC pod pozycjami, ktore
+`text.pdf` i `GetActPdf.ashx` odrzucaly. DOC i DOCX konwertuje LibreOffice
+(`soffice --convert-to txt`), obrazy ida wprost do tesseractu, HTML po odarciu znacznikow.
+
+**3. Pozycja wykazana, ale nieoddana — oswiadczenie wydawcy, nie awaria.**
+Dla takiej pozycji `text.pdf` oddaje **406**, `GetActPdf.ashx` **404**, a `GetFileXml.ashx`
+**200 z koperta podpisu** — XML `psa:pozycja` (ok. 8 kB) z wpisem
+`<psa:plik psa:nazwa-pliku="Akt.pdf" psa:mime="application/pdf" psa:rozmiar="72176">`.
+Koperta **deklaruje plik, ktorego serwis nie wydaje**; samej tresci nie niesie, wiec
+droga sie tu konczy. Czesc instancji zamiast koperty oddaje 200 z tekstem
+„Nie udało sie odnaleźć pliku w określonej lokalizacji" (58 B) — to samo rozstrzygniecie
+powiedziane wprost. Najwiecej w pomorskim 2011.
+
+Sprawdzone i **obalone** przy okazji: numer zeszytu z wykazu rocznego nie jest zly.
+Dla pomorskiego 2011 poz. 2477 i 2478 wykaz roczny podaje `volume` 123 i dokladnie ten
+sam numer podaje `PdfUrl` z wykazu miesiecznego (`GetActPdf.ashx?year=2011&book=123&position=2477`).
+Oba adresy, takze z `fileId` z `PdfBookUrlList`, oddaja 404. Hipoteza „pozycja pod inna
+numeracja zeszytu" nie potwierdzila sie — nie badac jej po raz drugi.
+
+**4. Wykaz roczny liczy wiecej niz jest adresow — brak pozorny.** Wykaz potrafi wymienic
+ten sam adres publikacyjny dwa razy oraz niesc wiersze z pozycja 0. Opolskie 2009:
+1 840 wierszy, **1 812 roznych adresow** (28 powtorzen). Slaskie 2026: 5 679 wierszy,
+**5 655 adresow**, w tym 25 wierszy z pozycja 0 sprowadzajacych sie do jednego pliku.
+W calym prawie miejscowym 326 322 wiersze wykazow to 326 262 adresy — 60 deklaracji
+nadmiarowych. Miara `deklarowane - w_skladzie` liczona po wierszach pokazywala brak,
+ktorego nie ma; opolskie 2009 i slaskie 2026 znikaja z wykazu brakow w calosci.
+-> `przelicz_braki.py` liczy odtad **rozne adresy publikacyjne** z `_wykaz.json`,
+nie wiersze, i odnotowuje rozbieznosc w kolumnie uwag.
+
+### Co idzie do kwarantanny i dlaczego
+
+`zrodla/kwarantanna/2026-09-16-prawo-miejscowe-braki/<woj>/<rok>/`. To pozycje, ktore
+po OCR-ze nie przekraczaja progu 200 znakow niebialych, bo **trescia aktu jest rysunek**:
+zalacznik mapowy do uchwaly o obrebie ochronnym, plan zagospodarowania, szkic sieci.
+OCR oddaje z nich kilkadziesiat znakow podpisow i opisow legendy. Tekstu tam nie ma
+i nie bedzie — plik zostaje poza skladem wraz z powodem, zeby nie udawal pokrycia.
+
+### Wynik biegu
+
+Wyjscie: **1 347 brakow w 66 rocznikach**. Po domknieciu: **370 w 51 rocznikach**.
+Kazda z tych 370 pozycji ma przyczyne zapisana w raporcie swojego rocznika —
+pozycji bez rozstrzygniecia nie ma ani jednej.
+
+Roznica 977 dzieli sie tak: **917 aktow doszlo do skladu** (skan odczytany OCR-em,
+plik w innej postaci niz PDF, PDF oddany dopiero trzecia droga), a **60 to braki pozorne**
+— wykaz roczny liczyl ten sam adres publikacyjny dwa razy.
+
+Co zostaje i dlaczego:
+
+| przyczyna | pozycji |
+|---|---:|
+| wydawca oddaje sama koperte podpisu (`GetFileXml` 200, XML `psa:pozycja`), pliku nie wydaje | 225 |
+| zalacznik graficzny — mapa, plan, szkic; po OCR-ze ponizej 200 znakow, kwarantanna | 116 |
+| zadna z trzech drog nie oddaje niczego (`text.pdf` 406, `GetActPdf` 404, brak `Oid`) | 29 |
+| **razem** | **370** |
+
+Najwiekszy pojedynczy zysk: zachodniopomorskie 2009 — z 553 brakow zostaly **2**.
+Kwarantanna liczy 116 plikow wraz z powodem. Do skladu wylacznie dopisywano
+(`.part` + `os.replace`); niczego nie skasowano, plikow roboczych po biegu nie zostalo.
+
+### Jak to powtorzyc
+
+    python3 pozyskiwanie/akty-lokalne/domknij_braki.py <wojewodztwo> <rok> [watki]
+    DANACO_PROCESOW=5 DANACO_WATKI=1 bash pozyskiwanie/akty-lokalne/domknij_wszystkie.sh
+
+OCR zjada procesor, wiec przy zajetej maszynie trzymaj **jeden watek na proces**: przy
+trzech watkach razy szesc procesow tesseract szedl w pietnastu kopiach i obciazenie
+skoczylo do 20. Sprawdzenie, czy bieg zyje, rob wzorcem `'^python3 -u.*[d]omknij_braki.py'` —
+`pgrep -f domknij_wszystkie.sh` **dopasowuje wlasna powloke czekajaca** i pokazuje zywy
+proces tam, gdzie go nie ma (ta sama pulapka co przy `maz_vps.js`).
