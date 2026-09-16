@@ -317,3 +317,74 @@ Co zostaje z 7 383: plik niesie już tylko własne strony 5 394 · strony pozycj
 ciągiem 660 · przedmiot nie zostaje po przycięciu 213 · brak paginy wojewódzkiej 197 ·
 brak przedmiotu w metryce 177 · strona bez paginy 72 · przedmiot także w usuniętym 34 ·
 żadna strona nie nazywa tej pozycji 18.
+
+
+## Ponowne pobranie PDF-ów dla kolejki rozcięcia stron — zmierzone i odrzucone
+
+Zatwierdzone 17.09.2026 dla jednej grupy: 7 383 akty kolejki „plik niesie całą stronę
+dziennika z kilkoma pozycjami". Pobrano dwie próbki (287 losowa, 363 dobrana **po metryce**
+— akty mające w metryce i przedmiot, i datę; rozkład wojewódzki jak w kolejce). Wynik
+negatywny. **Ósme sprawdzone źródło granicy pozycji. Nie pobierać reszty.**
+
+### Trzy ustalenia, które zostają niezależnie od wyniku
+
+1. **Wydawca serwuje pozycję jako całe strony z sąsiadem.** PDF pojedynczej pozycji
+   (`api/eli/acts/{kod}/{rok}/{poz}/text.pdf`) daje po `pdftotext -layout` tekst **co do
+   bajtu równy temu, który mamy w składzie** (sprawdzone na śląskie-2005-2963: 11 433 znaki
+   po obu stronach). Samo ponowne pobranie nie daje nic — wartość jest wyłącznie we
+   **współrzędnych słów**. To zamyka pytanie „a może pobrać jeszcze raz".
+2. **Granicę łamów mierzy się pokryciem x, nie pasem spacji.** Kubełkujemy zajętość osi x
+   z prostokątów słów i szukamy najszerszego pasma w środku strony o zajętości poniżej progu
+   (2 % słów — próg, nie zero, bo pas przecinają wiersze pełnej szerokości). Przerwę się
+   mierzy, a nie zgaduje; to jest różnica wobec rozplatania z płaskiego tekstu, które padło
+   na 0,6.
+3. **Wiersz biegnący przez granicę bez przerwy zamyka blok dwułamowy** — tytuł,
+   „Uzasadnienie", podpis. Wiersz z przerwą przy granicy rozpada się na łam lewy i prawy;
+   wiersz bez przerwy domyka blok (najpierw łam lewy, potem prawy, potem ten wiersz).
+   Prosta reguła, a rozstrzyga kształt strony.
+
+Wydobycie po współrzędnych **działa**: tekst, który w składzie brzmiał „W dniu 7 czerwca
+2005 r. na wniosek Koksow- U. z 2003 r. Nr 153, poz. 1504", czyta się po nim poprawnie
+kolumnami, a żywa pagina i stopka nie wchodzą do korpusu (obcięcie marginesu 8,5 % góra,
+5 % dół, pagina wychwytywana osobno).
+
+### Dlaczego mimo to odrzucone
+
+Próbka dobrana po metryce, 363 akty:
+
+| | aktów |
+|---|---:|
+| brak własnego nagłówka pozycji w korpusie | 115 |
+| brama: przedmiot aktu nie został w części | 130 |
+| brama: przedmiot aktu także poza częścią | 15 |
+| błąd wydobycia albo pusty korpus | 13 |
+| nagłówek wielokrotny | 2 |
+| **przez bramę własnego przedmiotu** | **87 (24,0 %)** |
+
+Zysk jest wyraźny, ale **części nie są czyste**. Miara niezależna od bramy — **przedmiot
+sąsiedniej pozycji** z metryki:
+
+| | przypadków |
+|---|---:|
+| sąsiad rozstrzygalny (ma własny, inny przedmiot) | 110 |
+| sąsiada nie było w składzie i nie ma w części | 89 |
+| **sąsiad był w składzie i został usunięty — zysk** | **12** |
+| **sąsiad był i został w części — błąd** | **9** |
+| **czystość części** | **0,9182** |
+
+Na 21 aktów, o których z metryki wiadomo, że plik składu niósł treść sąsiada, nowe cięcie
+usuwa ją w 12. Co dziewiąta część nadal niesie cudzą pozycję. Próg 0,98 nie jest osiągnięty.
+
+**I tu kończą się miary.** Datę podjęcia wyczerpano (0,9259 na 27 rozstrzygalnych — sąsiednia
+strona niesie daty tak samo jak własna). Przedmiot własny zużywa brama. Przedmiot sąsiada
+można by dołożyć jako drugą bramę — i wtedy czystość wyniesie 1,0 z konstrukcji, ale będzie
+to pomiar własnej bramy, nie reguły. **Nie ma już czym mierzyć**, więc reguła nie wchodzi.
+To ten sam wniosek, co przy cięciu tytułem z metryki w gałęzi centralnej.
+
+### Cienka metryka prawa miejscowego — do osobnego zgłoszenia
+
+Policzone na całej kolejce: **przedmiot ma 77,5 %, datę podjęcia 83,2 %, oba 75,5 %**.
+Co czwartemu aktowi tej kolejki bramy własnego przedmiotu nie da się postawić **z zasady**,
+niezależnie od jakości wydobycia. Dla porównania cała baza prawa miejscowego (1 647 246
+aktów) ma braki znacznie mniejsze: bez przedmiotu 3,1 %, bez daty podjęcia 1,1 % — cienka
+metryka jest właściwością tej grupy, nie zasobu.

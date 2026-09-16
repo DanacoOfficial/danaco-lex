@@ -161,22 +161,40 @@ zbiór wydawcy, nie wycinek. **To nie jest luka.**
   wykonywania zawodu, regulamin aplikacji) leżą rozrzucone po podstronach.
   `bip.kirp.pl` nie odpowiada ani na port 80, ani na 443 — host martwy.
 
-### Wydawcy, u których treść stoi w HTML, nie w PDF
+### Wydawcy, u których treść nie stoi w PDF-ach
 
-`nipip`, `kidl` i `kidp` publikują akty jako strony, nie pliki. Pobieraczka
-`samorzady_pobierz.py` bierze dziś odnośniki do plików i tej drogi nie obejmuje.
-Drogi są zmierzone i czekają na osobny bieg:
+Trzy samorządy nie ogłaszają aktów jako plików PDF pod odnośnikami działu i każdy
+wymagał innej drogi dojścia. Wszystkie trzy są dziś w składzie.
 
-* **NIPiP** — `nipip.pl/wp-json/wp/v2/posts` odpowiada, nagłówki `X-WP-Total`
-  i `X-WP-TotalPages` działają, 541 wpisów pasuje do „uchwała". Treść uchwały
-  stoi w polu wpisu, z poprawnymi polskimi znakami. **Najwygodniejsze źródło
-  ze wszystkich szesnastu i jedyne z natywnym tekstem zamiast skanów.**
-* **KIDL** — `kidl.org.pl/legislation-act/index`, tabela serwerowa Yii bez JS,
-  paginacja `?page=N`, 103 strony po 20 wierszy; załączniki pod
-  `/file/file/download?id=NN`. Uwaga: część wierszy to odesłania do ISAP, nie
-  akty własne — trzeba je odsiać tak samo jak u komorników.
-* **KIDP** — `kidp.pl/sitemap.xml` ma 1 081 adresów z datami `lastmod`; uchwały
-  zjazdów i KRDP mają czytelne ścieżki.
+* **NIPiP — punkt REST WordPressa.** `nipip.pl/wp-json/wp/v2/posts`, 2 907 wpisów
+  serwisu, z czego oznaczenie aktu niesie 294; reszta to aktualności. Jedyny
+  z szesnastu samorządów z **natywnym tekstem** zamiast skanu. Skrypt:
+  `pozyskiwanie/korporacje/nipip_pobierz.py`.
+* **KIDL — tabela Yii ze stronicowaniem.** `kidl.org.pl/legislation-act/index`,
+  działy wydawcy pod `?id=N`, stronicowanie `&page=M`, pliki pod `/get-file/NNN`
+  bez rozszerzenia. 2 695 plików u wydawcy.
+* **KIDP — dział prawa korporacyjnego.** Wbrew pierwszemu rozpoznaniu
+  `kidp.pl/sitemap.xml` ma **23 adresy**, nie 1 081, i żadnego działu uchwał.
+  Wydawca ogłasza **sześć plików** i tyle — to cały zbiór, nie wycinek.
+
+Trzy rzeczy, które przy treści spoza PDF-a wychodzą dopiero z oglądania plików:
+
+1. **Zapowiedź zamiast treści.** 34 wpisy NIPiP niosły w treści samo
+   „Uchwała Nr 1412", a akt leżał w załączonym pliku `.docx`. Próg przechodziły
+   siłą **tytułu**, bo tytuł stał na czele tekstu. Stąd reguła: **próg mierzymy
+   na samej treści**, a gdy treści nie ma — sięgamy po załącznik (pandoc dla
+   `.docx`, pdftotext dla `.pdf`). Odzyskane tą drogą: 46 aktów.
+2. **Wpis zbiorczy zamiast aktu.** „Uchwały od 2185/VIIP/2022 do 2198/VIIP/2022"
+   i „Uchwały nr 2056/VIIP/2022 – 2074/VIIP/2022" to kilkanaście aktów pod jednym
+   wpisem. Pod jednym oznaczeniem do składu nie wchodzą — 8 takich wpisów odesłano
+   do przeglądu.
+3. **Wydruk strony zamiast aktu.** Sprawdzone oglądem pierwszych plików każdego
+   z trzech źródeł: każdy zaczyna się od oznaczenia i tytułu aktu, nie od nazwy
+   serwisu. Nazwa pliku powstaje z oznaczenia odczytanego z nagłówka, więc wydruk
+   strony w ogóle nie przeszedłby — nie niesie oznaczenia.
+
+Nagłówek własny odbija się od NIPiP odmową 403, więc pobieraczki podają się za
+przeglądarkę — biorą to samo, co człowiek widzi na stronie publicznej.
 
 ### Czego nie trzeba było obchodzić
 

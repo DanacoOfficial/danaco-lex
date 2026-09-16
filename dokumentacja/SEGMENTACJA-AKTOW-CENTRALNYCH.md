@@ -2,7 +2,7 @@
 name: SEGMENTACJA-AKTOW-CENTRALNYCH
 description: Rozbiór aktów Dziennika Ustaw i Monitora Polskiego na jednostki redakcyjne — dwa tory, zasięg każdego, zmierzone granice
 product: Danaco LEX
-version: 1.6.0
+version: 1.7.0
 date: 16.09.2026
 mark: opracowanie wykonawcze
 ---
@@ -424,6 +424,71 @@ MP/1946/104) są wyłączone na stałe i idą do kolejki z powodem `slad-sasiada
 Bieg `20260916T230357` (`wspolne.dziennik_biegow` id 385): **855 aktów, 2 200 jednostek**
 (2 159 `par`, 41 `art`), 2 200 brzmień, 0 rozjazdów. Cofnięcie:
 `naprawy.podjednostki_wstawione WHERE bieg='20260916T230357'`. Akty z jednostkami: 55 008 → 55 882.
+
+### `brak-znacznika` wśród rozciętych — 97,6 % nie ma znacznika naprawdę
+
+Wcześniejszy pomiar mówił, że 92 % aktów z odrzutem `brak-znacznika` nie ma w tekście żadnego
+wariantu `§` ani `Art.` — ale szedł po tekstach ze stron dziennika, gdzie własny znacznik mógł
+stać poza wyciętym fragmentem. Na materiale **rozciętym**, czyli oczyszczonym z cudzej treści,
+udział jest **wyższy**, nie niższy:
+
+| | aktów |
+|---|---:|
+| odrzut `brak-znacznika` w rejestrze rozcięcia | 1 169 |
+| **żaden wariant znacznika w tekście** | **1 141 (97,6 %)** |
+| ciąg 1..k z wariantu luźniejszego | 5 |
+
+Rozcięcie nie odsłoniło ukrytych znaczników — potwierdziło, że ich nie ma. Obszar domyka się
+uczciwie: te akty znacznika nie mają, bo wydawca im go nie nadał albo rozpoznanie skanu go
+zgubiło bez śladu.
+
+## Drugi rozbiór jako źródło, nie tylko jako miara
+
+Rozbiór N6 (`baza/segmentacja/segmentuj_przepisy.py`) czyta te same teksty innym tokenizatorem:
+czyści wiersze ze śmieci, rozdziela przypis wkompilowany w numer (`Art. 1129)` → art. 11
+z odnośnikiem 29), rozwija indeks górny, pomija nagłówki w cudzysłowie. Tam, gdzie bramka 16
+nie widzi nic, on bywa, że widzi jednostki — **317 razy w samym rejestrze rozcięcia**.
+
+Zmierzono, która strona ma rację. Podstawa: **25 806 aktów z prawdą od wydawcy, dla których
+bramka 16 odrzuca akt** — największy zbiór z prawdą, jaki udało się w tym obszarze zbudować.
+
+| grupa | aktów z prawdą | precyzja N6 |
+|---|---:|---:|
+| rozbiór N6 łącznie | 25 806 | 0,9678 |
+| N6 daje ciąg 1..k | 24 644 | 0,9894 |
+| **ciąg 1..k, a bramka mówi `brak-znacznika`** | **21 105** | **0,9920** |
+| ciąg 1..k, a bramka odrzuca z powodu numeracji | 2 639 | 0,968–0,979 |
+| N6 daje kształt inny niż ciąg 1..k | 1 162 | 0,5103 |
+
+Podział jest sensowny, nie przypadkowy. Gdy bramka mówi `brak-znacznika`, **nie ma sporu**:
+jeden rozbiór nie widzi nic, drugi widzi ciąg — i drugi ma rację w 0,992. Gdy bramka widzi
+znaczniki i odrzuca akt z powodu numeracji, **spór jest realny** i N6 wygrywa go tylko w 0,97,
+czyli poniżej progu. Stąd bramka skryptu `27_jednostki_z_rozbioru_n6.py` przyjmuje wyłącznie
+pierwszy przypadek.
+
+### Zgodność numerów to nie poprawność tekstu
+
+Przy pierwszym biegu próbnym skrypt 27 przepuszczał 299 aktów. Przegląd wyniku pokazał wadę,
+której **żadna miara oparta na numerach nie widzi**: w 107 z nich (36 %) treść jednostki jest
+zlepiona z dwóch łamów — „Nadzwyczajną daninę maiątkową obli-&nbsp;&nbsp;&nbsp;&nbsp;4) O wysok".
+Numeracja poprawna, prawda od wydawcy potwierdza zbiór — a do `akty.brzmienie` weszłaby sieczka.
+
+Dołożono więc trzecią bramkę, tym razem na treści: gęstość śladu przeplecionych łamów (słowo,
+trzy spacje albo więcej, słowo) musi być poniżej jednego trafienia na 1 000 znaków. Wraz
+z wymogiem właściwej kolejności numerów w tekście zdejmuje to 182 akty z 374.
+
+**Wniosek do zapisania obok reguły o mierze zastępczej: zgodność zbiorów numerów mierzy
+podział, nie treść. Reguła cięcia potrzebuje bramki na jedno i na drugie.**
+
+### Bieg
+
+Bieg `20260916T232336-n6` (`wspolne.dziennik_biegow` id 408): **192 akty, 667 jednostek**,
+667 brzmień, pewność `rozbior-n6`. Precyzja reguły w dokładnie tej postaci, w jakiej wczytuje:
+**0,9922 na 20 903 aktach z prawdą** (20 735 dokładnych, 4 pełne, 156 podciętych, 8 rozjazdów).
+Cofnięcie: `naprawy.podjednostki_wstawione WHERE bieg='20260916T232336-n6'`.
+
+Odrzuty do kolejki pod etapem `segmentacja-aktow-n6`: `n6-mniej-niz-dwie-jednostki` 13 434,
+`n6-nie-ciag-1..k` 3 399, `przeplot-lamow-w-tresci` 107, `n6-ciag-w-zlej-kolejnosci` 75.
 
 ### Pagina małymi literami — sprawdzona, tu jej nie ma
 
