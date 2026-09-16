@@ -20,8 +20,10 @@ Poniżej progu rozstrzyga to, czym jest wiersz bazy:
   wolno; pozycja idzie do wykazu jako niedomknięta.
 
 Objętość bazy sprzed biegu bierzemy z pomiaru `rozjazd-sklad-baza-20260916.tsv`,
-bo sam wiersz mógł już zostać przepisany krokiem 38. Treść — z bazy, a gdy
-wiersza już nie ma, z dziennika odwrotu kroku 38.
+bo sam wiersz mógł już zostać przepisany krokiem 38. Treść bierzemy z dziennika
+odwrotu kroku 38 wszędzie tam, gdzie ten krok wiersz już ruszył — inaczej
+przepisalibyśmy do pliku tę samą zapowiedź, którą krok 38 z pliku wczytał.
+Z bazy czytamy tylko wiersze nietknięte.
 
 Tryby: probe | popraw
 """
@@ -95,6 +97,12 @@ def main() -> None:
     material = pozycje_z_wydawcy()
     objetosc = objetosc_bazy_przed()
 
+    # Wiersze już przepisane krokiem 38 niosą treść z wadliwego pliku składu;
+    # ich brzmienie sprzed zapisu stoi wyłącznie w dzienniku odwrotu.
+    przepisane = {r[0] for r in con.execute(
+        "SELECT a.eli FROM naprawy.akt_tekst_przed_20260916 r "
+        "JOIN akty.akt a ON a.id = r.akt_id WHERE r.bieg = %s", (BIEG,))}
+
     stan = {}
     for eli, tekst, postac, wady in con.execute(
         "SELECT a.eli, t.tekst, t.postac, a.wady FROM akty.akt a "
@@ -119,6 +127,8 @@ def main() -> None:
             licznik["zostaje-postac-wydawcy"] += 1
             continue
         tekst, postac, wady = stan.get(eli, (None, None, set()))
+        if eli in przepisane:
+            tekst = None
         if postac in POSTACI_SCALONE and WADA_ETYKIETY_ELI_T not in wady:
             licznik["baza-niesie-inne-wydanie"] += 1
             wykaz.append((eli, "baza-niesie-inne-wydanie", len(obecny),

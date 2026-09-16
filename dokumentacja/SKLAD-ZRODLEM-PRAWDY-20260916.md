@@ -32,6 +32,9 @@ bez oglądania się na to, ile ma baza.
 | pominięte — nazwane | 369 |
 | **plików naprawionych** | **3 274** |
 
+Po poprawce doboru źródła (punkt 5) rozkład jest inny: 1 728 plików zostaje
+przy postaci wydawcy, a 1 546 stoi na treści z bazy.
+
 Odtworzenia z bazy noszą w `POCHODZENIE-v2.tsv` pewność `odtworzone-z-bazy` —
 to wyjątek od zasady i ma być widoczny.
 
@@ -128,7 +131,14 @@ Poza zakresem, z podaniem powodu:
   a wiersz bazy niesie treść pełniejszą albo inne wydanie; przepisanie skróciłoby
   bazę do zapowiedzi ELI;
 - **25 885 aktów** ze znacznikiem `tekst-strony-dziennika-nie-aktu` — materiał
-  biegu rozcinania stron dziennika na pozycje. Dwa biegi nie tną tego samego.
+  biegu rozcinania stron dziennika na pozycje. Dwa biegi nie tną tego samego;
+- **wiersze o postaci innej niż `tekst ogloszony`** — poza tymi, które niosą
+  znacznik `tekst-z-eli-T-nie-tekst-jednolity` (punkt 5).
+
+Bieg jest wznawialny po rejestrze `naprawy.akt_tekst_przed_20260916`: partia po
+200 wierszy w osobnej transakcji, z zapisem odwrotu przed zapisem treści.
+Wiersz wchodzi ponownie, gdy plik składu zmienił się od ostatniego zapisu —
+rejestr trzyma odcisk treści wpisanej, nie samo „zrobione".
 
 ## 4. Co zapisano, jak cofnąć
 
@@ -140,6 +150,8 @@ Bieg `sklad-zrodlem-prawdy-2026-09-16`, cztery skrypty:
 | `baza/naprawy/37_zalaczniki_do_skladu.py` | dołożenie załączników z bufora PDF wydawcy |
 | `baza/naprawy/38_baza_ze_skladu.py` | odtworzenie `akty.akt_tekst` ze składu |
 | `baza/naprawy/39_naglowek_tytulu_w_skladzie.py` | przywrócenie nagłówka tytułowego |
+| `baza/naprawy/40_popraw_wybor_zrodla.py` | poprawka doboru źródła — zapowiedź nie wygrywa z treścią |
+| `baza/naprawy/41_cofnij_teksty_jednolite.py` | cofnięcie przepisań wierszy spoza postaci `tekst ogloszony` |
 
 Pomiar, którym się to sprawdza: `kontrola/rozjazd_sklad_baza.py` — liczy na
 całości `akty.akt_tekst`, w trzech klasach (zgodność bajtowa, same białe znaki,
@@ -159,7 +171,41 @@ Drogi odwrotu:
 Nazw plików bieg nie ruszał: naprawa zmienia treść, nigdy oznaczenie
 publikacyjne wydawcy. W `zrodla/` nic nie skasowano.
 
-## 5. Co zostaje i dlaczego
+## 5. Dwie poprawki do własnej roboty
+
+Obie wykryte pomiarem w trakcie biegu, obie cofnięte i naprawione. Nazwane tu
+wprost, bo cisza nie jest dowodem powodzenia.
+
+**Zapowiedź wygrywała z treścią.** Krok 36 brał postać wydawcy, ilekroć niosła
+więcej niż plik zastany. Dla pozycji, którym rejestr ELI oddaje samą zapowiedź,
+zapowiedź bywa o kilkaset znaków dłuższa od jeszcze uboższego pliku — i wygrywała
+z pełnym tekstem stojącym w bazie. Przykład: **DU/2017/2001**, wyrok Trybunału
+Konstytucyjnego — 119 773 znaki w bazie, 3 072 w składzie, a krok 36 wstawił
+postać HTML o 3 452 znakach. Reguła poprawiona
+(`baza/naprawy/40_popraw_wybor_zrodla.py`): postać wydawcy wchodzi tylko wtedy,
+gdy nie jest istotnie uboższa od treści, którą pod tą samą pozycją niesie baza
+(próg 95 %). Poprawionych plików: **312**. Dla 10 dalszych baza niesie inne
+wydanie i postać wydawcy słusznie zostaje.
+
+**Zapytanie bez filtru po postaci.** Krok 38 wybierał wiersze `akty.akt_tekst`
+bez filtru po `postac` i przepisał ze składu także 1 118 wierszy o postaci
+`tekst jednolity` — czyli późniejsze wydania scalone, pod które plik składu
+wnosił tekst ogłoszony. Wiersze cofnięto z dziennika odwrotu
+(`baza/naprawy/41_cofnij_teksty_jednolite.py`, 1 118 na 1 118), a zapytanie mówi
+teraz wprost, na której postaci pracuje: `tekst ogloszony`, plus wiersze ze
+znacznikiem `tekst-z-eli-T-nie-tekst-jednolity`, gdzie etykieta postaci jest
+błędna, a treść należy do tej pozycji.
+
+**Materiał ruszył się pod ręką.** W trakcie biegu inna sesja usunęła z
+`akty.akt_tekst` 1 862 wiersze o postaci `tekst ujednolicony` i założyła
+ograniczenie `CHECK` dopuszczające wyłącznie `tekst ogloszony` i
+`tekst jednolity`. Dla 250 pozycji z naszego materiału znaczy to, że treści
+sprzed naprawy nie da się już odczytać z bazy — wszystkie 250 to gałąź `eli-U`,
+czyli dokładnie ta postać, której usunięcie było celem tamtej zmiany. Pliki
+składu zostają przy postaci wydawcy, co jest tu rozstrzygnięciem właściwym.
+Wykaz: `kontrola/sklad-wybor-zrodla-poprawka-20260916.tsv`.
+
+## 6. Co zostaje i dlaczego
 
 | pozycja | wielkość | dlaczego zostaje |
 |---|---:|---|
@@ -177,3 +223,55 @@ z tą samą wadą notacji pozycji: `MP/2000/0230469`, `MP/1946/0280045`,
 `MP/1946/0470090`, `MP/1946/0490097`, `MP/1946/0520091`, `MP/1946/0530095`,
 `MP/1946/0560098`. Treść tych aktów stoi w bazie (1–5 kB) i nie jest zagrożona.
 
+## 7. Sprawdzian — liczby, nie cisza
+
+Pomiar `kontrola/rozjazd_sklad_baza.py` na całości `akty.akt_tekst`, przed
+biegiem i po nim. Liczba wierszy zmienia się między pomiarami, bo równolegle
+pracują inne biegi — dlatego porównujemy udziały, a nie same liczby.
+
+| klasa | przed biegiem | po naprawie składu |
+|---|---:|---:|
+| tekst zgodny bajtowo | 144 516 (88,0 %) | 126 988 |
+| różnica wyłącznie w białych znakach | 6 940 (4,2 %) | 4 584 |
+| rozjazd treści | 12 822 (7,8 %) | **3 665** |
+| akt bez pliku kanonicznego | 7 | 7 |
+
+Kolumna prawa liczy wyłącznie wiersze w zakresie biegu — postać
+`tekst ogloszony` oraz wiersze ze znacznikiem `tekst-z-eli-T-nie-tekst-jednolity`,
+z wyłączeniem 25 885 aktów biegu równoległego i 127 pozycji z wykazu pominięć.
+Dlatego suma jest mniejsza od 164 285, a nie dlatego, że coś zniknęło.
+
+**Rozjazd treści spadł z 12 822 do 3 665** — i te 3 665 to wiersze, które krok 38
+ma jeszcze przepisać. Sam krok 38 jest w toku: pisze partiami po 200 wierszy,
+każda partia w osobnej transakcji z zapisem odwrotu przed zapisem treści.
+Tempo pod sześcioma równoległymi biegami to około 20 wierszy na minutę, bo wiersz
+tej tabeli niesie cały tekst aktu. Stan biegu czyta się z rejestru:
+
+```sql
+SELECT klasa, count(*) FROM naprawy.akt_tekst_przed_20260916 GROUP BY klasa;
+```
+
+Wznowienie po przerwaniu to ponowne uruchomienie tego samego skrypta —
+wiersz wchodzi ponownie tylko wtedy, gdy plik składu zmienił się od zapisu.
+
+Po zakończeniu kroku 38 pomiar powtarza się tym samym poleceniem:
+
+```
+python-lex kontrola/rozjazd_sklad_baza.py wykaz-po-biegu.tsv
+```
+
+## 8. Co przekazać dalej
+
+- **`zrodla/01-akty-prawne/eli-sejm-pdf` (696 MB) nadal nie wolno skasować.**
+  Dla 308 pozycji z ubytkiem objętości bufor jest wciąż jedynym nośnikiem
+  materiału, którego w składzie nie ma.
+- **Numeracja skryptów w `baza/naprawy/` przestała rozróżniać biegi.** Tego dnia
+  pracowało tam kilka sesji naraz i powstały dwa pliki `36_`, trzy `37_`.
+  Rozróżnia je nazwa, nie numer — przy czytaniu dziennika biegów patrz na pełną
+  nazwę skryptu.
+- **1 862 wiersze `tekst ujednolicony` zniknęły z `akty.akt_tekst`** wraz
+  z założeniem ograniczenia `CHECK` na kolumnę `postac`. Dla 250 pozycji z tego
+  materiału treści sprzed zmiany nie da się już odczytać z bazy; kto tamtą
+  zmianę prowadził, ma to u siebie w rejestrze cofnięcia.
+- **Krok 38 jest w toku i jest wznawialny.** Dopóki nie dobiegnie końca, pomiar
+  rozjazdu pokazuje wiersze jeszcze nieprzepisane — to praca przed nami, nie wada.

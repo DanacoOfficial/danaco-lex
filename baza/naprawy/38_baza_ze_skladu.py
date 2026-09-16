@@ -15,7 +15,15 @@ Poza zakresem, z podaniem powodu:
   składu został wadliwy, a wiersz bazy niesie treść pełniejszą albo inne
   wydanie; przepisanie skróciłoby bazę do zapowiedzi;
 - akty ze znacznikiem `tekst-strony-dziennika-nie-aktu` — materiał biegu
-  rozcinania stron dziennika na pozycje, dwa biegi nie tną tego samego.
+  rozcinania stron dziennika na pozycje, dwa biegi nie tną tego samego;
+- wiersze o postaci innej niż `tekst ogloszony` — pod pozycją wydania
+  pierwotnego leży tam późniejsze wydanie scalone, a plik składu niesie tekst
+  ogłoszony; przepisanie mieszałoby wydania. Wyjątkiem są wiersze ze znacznikiem
+  `tekst-z-eli-T-nie-tekst-jednolity`, gdzie etykieta postaci jest błędna,
+  a treść należy do tej pozycji.
+
+Zapytanie mówi wprost, na której postaci pracuje: zapytanie bez filtru rusza
+materiał, o którym autor nie wie, że go rusza.
 
 Cofnięcie: poprzednia treść każdego ruszonego wiersza idzie do pliku
 `baza/robocze/<bieg>/baza-przed.jsonl.zst`, a rejestr `naprawy.akt_tekst_przed_20260916`
@@ -40,6 +48,8 @@ COFNIECIE = f"{KORZEN}/baza/robocze/{BIEG}"
 ODWROT = f"{COFNIECIE}/baza-przed.jsonl.zst"
 POMINIECIA = f"{KORZEN}/kontrola/sklad-z-wydawcy-pominiete-20260916.tsv"
 WADA_STRONY = "tekst-strony-dziennika-nie-aktu"
+POSTAC_WLASNA = "tekst ogloszony"
+WADA_ETYKIETY_ELI_T = "tekst-z-eli-T-nie-tekst-jednolity"
 PARTIA = 200
 
 REJESTR = """
@@ -62,6 +72,8 @@ SELECT a.id, a.eli,
        length(t.tekst)
   FROM akty.akt a JOIN akty.akt_tekst t ON t.akt_id = a.id
  WHERE NOT (%s = ANY (COALESCE(a.wady, ARRAY[]::text[])))
+   AND (t.postac = %s
+        OR %s = ANY (COALESCE(a.wady, ARRAY[]::text[])))
 """
 
 
@@ -107,7 +119,7 @@ def main() -> None:
                               "brak-pliku": 0, "pominiete-wykazem": 0,
                               "juz-zapisane": 0}
     for akt_id, eli, md5_baza, md5_baza_zwarty, znakow in con.execute(
-            ZAPYTANIE, (WADA_STRONY,)):
+            ZAPYTANIE, (WADA_STRONY, POSTAC_WLASNA, WADA_ETYKIETY_ELI_T)):
         plik = sciezka_skladu(eli)
         if not os.path.exists(plik):
             licznik["brak-pliku"] += 1
