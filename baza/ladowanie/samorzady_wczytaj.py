@@ -29,6 +29,9 @@ from pathlib import Path
 
 import psycopg
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import wspolne as wsp                                               # noqa: E402
+
 KORZEN = Path(__file__).resolve().parents[2]
 SKLAD = KORZEN / "zrodla" / "00-tekst-jednolity" / "SamorzadZaw"
 WYKAZY = KORZEN / "zrodla" / "90-poza-baza" / "samorzady"
@@ -118,6 +121,11 @@ def wczytaj(pol, samorzad: str, bieg: str, partia: int) -> dict:
     liczniki = {"pliki": len(pliki), "wczytane": 0, "kolejka": 0}
     log(f"{samorzad}: {len(pliki)} plików, opisów wydawcy {len(opisy)}")
     with pol.cursor() as kur:
+        # Punkt odniesienia: ile wpisow indeks ma przed partia. Rozjazd po partii
+        # przerywa bieg - patrz wspolne.sprawdz_indeks.
+        przed = wsp.stan_indeksu(kur, SCHEMAT)
+        w_partii = 0
+        ostatni_adres = None
         for i, p in enumerate(pliki, 1):
             rozbiór = rozbierz_nazwe(p.name)
             if rozbiór is None:
@@ -147,6 +155,8 @@ def wczytaj(pol, samorzad: str, bieg: str, partia: int) -> dict:
                 "INSERT INTO wspolne.indeks (nr, rodzaj, schemat, tabela, klucz, adres_trwaly)"
                 " VALUES (%s,'akt_samorzadu',%s,'akt',%s,%s) ON CONFLICT DO NOTHING",
                 (nr, SCHEMAT, ident, f"/samorzady/{oznaczenie}"))
+            w_partii += 1
+            ostatni_adres = f"/samorzady/{oznaczenie}"
             if tekst.strip():
                 lit, dia = miary(tekst)
                 kur.execute(
@@ -155,8 +165,11 @@ def wczytaj(pol, samorzad: str, bieg: str, partia: int) -> dict:
                     " VALUES (%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING",
                     (ident, tekst, len(tekst.strip()), zrodlo, lit, dia, bieg))
             if i % partia == 0:
+                przed = wsp.sprawdz_indeks(kur, SCHEMAT, w_partii, przed, ostatni_adres)
+                w_partii = 0
                 pol.commit()
                 log(f"  {samorzad} {i}/{len(pliki)} · {liczniki}")
+        wsp.sprawdz_indeks(kur, SCHEMAT, w_partii, przed, ostatni_adres)
         pol.commit()
     return liczniki
 

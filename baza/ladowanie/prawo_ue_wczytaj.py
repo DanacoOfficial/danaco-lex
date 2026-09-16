@@ -23,6 +23,9 @@ from pathlib import Path
 
 import psycopg
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import wspolne as wsp                                               # noqa: E402
+
 KORZEN = Path(__file__).resolve().parents[2]
 SKLAD = KORZEN / "zrodla" / "00-tekst-jednolity" / "DzUrzUE"
 METADANE = KORZEN / "zrodla" / "01-akty-prawne" / "eurlex-metadane"
@@ -91,6 +94,10 @@ def wczytaj_akty(pol, bieg: str, meta: dict[str, dict], sklad: dict[str, Path]) 
           f"do wczytania {len(doroboty)}", flush=True)
 
     wczytane = bez_metadanych = puste = 0
+    # Punkty odniesienia dla kontroli rozjazdu z wspolne.indeks.
+    with pol.cursor() as k:
+        przed_partia = wsp.stan_indeksu(k, SCHEMAT)
+    przed_licznik = 0
     for poczatek in range(0, len(doroboty), PARTIA):
         partia = doroboty[poczatek:poczatek + PARTIA]
         with pol.cursor() as k:
@@ -137,6 +144,10 @@ def wczytaj_akty(pol, bieg: str, meta: dict[str, dict], sklad: dict[str, Path]) 
                         " VALUES (%s,%s,%s,%s) ON CONFLICT DO NOTHING",
                         (akt_id, predykat, cel, bieg))
                 wczytane += 1
+        # Rozjazd z indeksem przerywa bieg - patrz wspolne.sprawdz_indeks.
+        przed_partia = wsp.sprawdz_indeks(k, SCHEMAT, wczytane - przed_licznik,
+                                          przed_partia)
+        przed_licznik = wczytane
         pol.commit()
         print(f"  {poczatek + len(partia)}/{len(doroboty)}  wczytanych {wczytane}",
               flush=True)

@@ -187,3 +187,50 @@ def metryka(nazwa: str, dane: dict) -> Path:
 
 def watki() -> int:
     return max(1, min(20, (os.cpu_count() or 4)))
+
+
+# ------------------------------------------------- kontrola wpisu w indeksie
+
+
+class RozjazdIndeksu(RuntimeError):
+    """Wstawiono akt, ale nie przybyło wpisu w ``wspolne.indeks``."""
+
+
+def sprawdz_indeks(kursor, schemat: str, wstawione: int, przed: int,
+                   adres_ostatni: str | None = None) -> int:
+    """Przerywa bieg, gdy liczba nowych wpisów w indeksie nie zgadza się z liczbą
+    wstawionych aktów.
+
+    Po co: wpis do ``wspolne.indeks`` robi się z ``ON CONFLICT DO NOTHING``, bo to
+    chroni przy wznowieniu biegu. Przy kilku biegach naraz ta sama klauzula milczy
+    także wtedy, gdy adres trwały zajął inny bieg — akt ląduje wtedy w tabeli bez
+    numeru DanacoLex i bez indeksu, a bieg kończy się komunikatem o sukcesie.
+    Zdarzyło się to 16.09.2026 przy samorządach zawodowych: 7 690 aktów siedziało
+    w bazie bez indeksu, a wyszło to na jaw dopiero z porównania liczby wierszy
+    z liczbą plików.
+
+    ``ON CONFLICT DO NOTHING`` zostaje — ma tylko przestać być niewidzialny.
+
+    Zwraca bieżącą liczbę wpisów w indeksie dla schematu, żeby wywołujący mógł
+    jej użyć jako ``przed`` dla następnej partii.
+    """
+    kursor.execute("SELECT count(*) FROM wspolne.indeks WHERE schemat = %s", (schemat,))
+    po = kursor.fetchone()[0]
+    przybylo = po - przed
+    if przybylo != wstawione:
+        gdzie = f", ostatni adres trwały: {adres_ostatni}" if adres_ostatni else ""
+        raise RozjazdIndeksu(
+            f"{schemat}: wstawiono {wstawione} aktów, a w wspolne.indeks przybyło "
+            f"{przybylo} wpisów (różnica {wstawione - przybylo}). Adres trwały zajął "
+            f"innym biegiem albo numer jest już w rejestrze{gdzie}. Bieg przerwany — "
+            f"akt bez wpisu w indeksie nie ma numeru DanacoLex i nie da się go "
+            f"odszukać. Sprawdź, czy ten sam materiał nie jest właśnie ładowany "
+            f"drugim biegiem."
+        )
+    return po
+
+
+def stan_indeksu(kursor, schemat: str) -> int:
+    """Liczba wpisów w indeksie dla schematu — punkt odniesienia przed partią."""
+    kursor.execute("SELECT count(*) FROM wspolne.indeks WHERE schemat = %s", (schemat,))
+    return kursor.fetchone()[0]

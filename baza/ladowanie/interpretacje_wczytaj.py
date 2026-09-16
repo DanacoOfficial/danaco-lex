@@ -31,6 +31,9 @@ from pathlib import Path
 
 import psycopg
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import wspolne as wsp                                               # noqa: E402
+
 KORZEN = Path(__file__).resolve().parents[2]
 ZRODLO = KORZEN / "zrodla" / "90-poza-baza" / "interpretacje" / "interpretacje-eureka"
 DSN = os.environ.get("DANACO_LEX_DSN", "postgresql://lex_budowa@127.0.0.1:5432/lex")
@@ -170,6 +173,8 @@ def wczytaj_dokumenty(pol, bieg: str, partia: int) -> dict:
     liczniki = {"pliki": len(pliki), "wczytane": 0, "odrzucone": 0, "bez_tresci": 0}
     log(f"dokumenty: {len(pliki)} plików do przerobienia")
     with pol.cursor() as kur:
+        przed = wsp.stan_indeksu(kur, SCHEMAT)
+        w_partii = 0
         for i, p in enumerate(pliki, 1):
             try:
                 r = rozbierz(p)
@@ -183,8 +188,12 @@ def wczytaj_dokumenty(pol, bieg: str, partia: int) -> dict:
             else:
                 _wstaw(kur, r, bieg, liczniki)
             if i % partia == 0:
+                nowe = liczniki["wczytane"] - w_partii
+                przed = wsp.sprawdz_indeks(kur, SCHEMAT, nowe, przed)
+                w_partii = liczniki["wczytane"]
                 pol.commit()
                 log(f"  {i}/{len(pliki)} · wczytane {liczniki['wczytane']}")
+        wsp.sprawdz_indeks(kur, SCHEMAT, liczniki["wczytane"] - w_partii, przed)
         pol.commit()
     return liczniki
 
