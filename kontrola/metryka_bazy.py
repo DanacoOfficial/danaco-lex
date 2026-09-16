@@ -121,6 +121,16 @@ def main() -> int:
         L.append(f"| {nazwa} | {b:,} | {plikow:,} |".replace(",", " "))
     L.append("")
 
+    L.append("## Interpretacje podatkowe\n")
+    L.append("| Zasób | Pozycji |")
+    L.append("|---|---:|")
+    for nazwa, sql in [
+        ("Interpretacje", "select count(*) from interpretacje_budowa.interpretacja"),
+        ("— z treścią", "select count(*) from interpretacje_budowa.tresc"),
+    ]:
+        L.append(f"| {nazwa} | {licz(sql)} |")
+    L.append("")
+
     L.append("## Pozostałe zasoby bazy\n")
     L.append("| Zasób | Pozycji |")
     L.append("|---|---:|")

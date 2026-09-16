@@ -1,0 +1,91 @@
+# Repozytorium prawa Danaco LEX
+
+Dokument opisuje, co repozytorium zawiera, jak jest zbudowane i jakimi regułami
+się rządzi. Stan liczbowy: `zrodla/METRYKA-BAZY.md` (odświeżany poleceniem
+`python3 kontrola/metryka_bazy.py`).
+
+## Zakres: prawo obowiązujące w Rzeczypospolitej Polskiej
+
+Katalog źródeł prawa wyznaczają art. 87 i 91 Konstytucji.
+
+| Źródło prawa | Publikator | Gałąź składu | Schemat w bazie |
+|---|---|---|---|
+| Konstytucja, ustawy, rozporządzenia | Dziennik Ustaw | `DzU/` | `akty` |
+| Akty prawa wewnętrznego, uchwały, obwieszczenia | Monitor Polski | `MP/` | `akty` |
+| Ratyfikowane umowy międzynarodowe | Dziennik Ustaw | `DzU/` | `akty` |
+| Prawo organizacji międzynarodowej | Dziennik Urzędowy UE | `DzUrzUE/` | — |
+| Akty prawa miejscowego | dzienniki urzędowe województw | `DzUrzWoj/` | `prawo_miejscowe_budowa` |
+| Akty resortowe | dzienniki urzędowe ministrów | `DzUrzMin/` | — |
+| Akty urzędów centralnych | dzienniki urzędowe urzędów | `DzUrzCentr/` | — |
+| Interpretacje podatkowe | Krajowa Informacja Skarbowa | — | `interpretacje_budowa` |
+
+Obok prawodawstwa baza prowadzi orzecznictwo (`orzecznictwo`) oraz piśmiennictwo
+prawnicze: tezy, autotezy, linie orzecznicze i komentarze (`pismiennictwo`).
+
+## Skład tekstowy
+
+Majątkiem źródłowym projektu jest `zrodla/00-tekst-jednolity` — treść aktów
+w plikach tekstowych. Z niego da się odtworzyć bazę od zera.
+
+Zasady, których pilnuje `kontrola/kontrola_skladu.py`:
+
+1. **Jeden akt w jednym wydaniu = jeden plik w jednym miejscu.** Bez dowiązań,
+   bez kopii w katalogach roboczych, bez drugiego składu obok.
+2. **Wyłącznie pliki tekstowe.** PDF jest postacią przejściową i znika po
+   wyciągnięciu treści; pętla `kontrola/potok_sprzatania.py` usuwa te, dla
+   których tekst już stoi w składzie.
+3. **Nazwa pliku to oznaczenie publikacyjne nadane przez wydawcę.** Nigdy nasze
+   oznaczenie, bez przyrostków i bez nazwy Danaco: `DzU_1997_553.txt`,
+   `DzUrzWoj-zachodniopomorskie_2025_01853.txt`.
+4. **Metryka oznacza konkretne wydanie.** Pod daną metryką leży dokładnie to
+   wydanie i nic innego.
+5. **Sposób wykonania nie ma znaczenia.** Tekst wyciągnięty z HTML-a, z PDF-a,
+   z rozpoznania skanu czy złożony z kilku plików jest tekstem tego wydania
+   i nosi jego metrykę.
+
+## Wersjonowanie
+
+Nie tworzymy własnych tekstów sumujących nowelizacje — takiego dokumentu nikt nie
+ogłosił, więc nie ma on metryki. Wersjonowanie aktu to ciąg wydań ogłoszonych
+przez wydawcę:
+
+- akt macierzysty,
+- każdy urzędowy tekst jednolity (osobna pozycja dziennika, osobny plik),
+- każda ustawa zmieniająca (osobny akt, osobny plik).
+
+Ciąg wydań trzyma `akty.akt.pozycje_lancucha`, a powiązania między aktami
+`akty.powiazanie_aktu` (role `zmienia`, `tekst-jednolity`, `wydany-na-podstawie`).
+Kodeks karny ma tak zapisany akt macierzysty z 1997 r. i dziewięć tekstów
+jednolitych.
+
+Osobno, na poziomie przepisu, `akty.brzmienie` prowadzi oś czasu: każde brzmienie
+ma zakres dat obowiązywania, a więz bazy zabrania, żeby dwie wersje tego samego
+przepisu obowiązywały w tym samym dniu. Stan prawny na dowolny dzień wynika
+z bazy i składa się go na żądanie, a nie przechowuje jako plik.
+
+## Klasyfikacja
+
+Klasyfikacja pochodzi wyłącznie od wydawcy. Dla aktów centralnych są to hasła
+przedmiotowe ze słownika Sejmu (`wspolne.haslo_przedmiotowe`, powiązania
+`akty.akt_haslo`), dla prawa UE deskryptory EuroVoc. Zakaz zakładania własnych
+dziedzin, kodów i reguł dopasowania po tytule opisuje
+`dokumentacja/KLASYFIKACJA-AKTOW.md`.
+
+## Indeks
+
+Każdy byt treści ma własny numer Danaco LEX i wiersz w `wspolne.indeks`: akty,
+jednostki redakcyjne, akty miejscowe, orzeczenia, tezy, autotezy, linie
+orzecznicze, komentarze. Indeks jest obowiązujący i niezależny od oznaczeń
+wydawców.
+
+## Reguły pracy
+
+- **Źródła prawa mieszkają wyłącznie w `zrodla/`** — katalog roboczy nigdy nie
+  jest miejscem przechowania. Przed usunięciem czegokolwiek uruchamia się
+  `kontrola/straznik_zrodel.py` (`dokumentacja/ZASADA-ZRODEL.md`).
+- **Zapisy do bazy są addytywne** — uzupełnia się puste kolumny i dokłada wiersze;
+  każdy bieg ma rejestr cofnięcia i wpis w `wspolne.dziennik_biegow`.
+- **Przypisanie zapada tylko wtedy, gdy jest jednoznaczne.** Materiał wątpliwy
+  idzie do kolejki, nie do bazy.
+- **Kanały pozyskania** wraz z drogami zapasowymi opisuje
+  `dokumentacja/KANALY-POZYSKANIA.md`.
