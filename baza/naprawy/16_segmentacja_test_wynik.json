@@ -17,37 +17,69 @@
  },
  "audyt_wczytanych": {
   "wczytanych": 9488,
-  "niespojnych_z_algorytmem": 7074,
+  "niespojnych_z_algorytmem": 7088,
   "z_sygnalem_przeciek": 6160,
   "sygnaly": {
-   "wersaliki-w-tresci": 2647,
    "poz-w-tresci": 5047,
    "czolo-niezgodne": 487,
-   "goly-numer-pozycji": 209,
    "formula-konca-w-srodku": 236,
+   "wersaliki-w-tresci": 2647,
    "amend-k>=3": 610,
+   "goly-numer-pozycji": 209,
    "ostatnia-rażąco-dluga": 1008
   },
   "niespojnosc": [
    {
-    "eli": "MP/2004/712",
+    "eli": "DU/1991/547",
     "powod": "algorytm-teraz-odrzuca:brak-znacznika"
    },
    {
-    "eli": "DU/1950/507",
+    "eli": "MP/1997/295",
     "powod": "algorytm-teraz-odrzuca:brak-znacznika"
    },
    {
-    "eli": "DU/1951/147",
+    "eli": "MP/1988/12",
     "powod": "algorytm-teraz-odrzuca:brak-znacznika"
    },
    {
-    "eli": "MP/1956/1231",
+    "eli": "DU/1992/109",
     "powod": "algorytm-teraz-odrzuca:brak-znacznika"
    },
    {
-    "eli": "DU/1992/172",
+    "eli": "DU/1992/131",
     "powod": "algorytm-teraz-odrzuca:brak-znacznika"
+   },
+   {
+    "eli": "DU/1992/138",
+    "powod": "algorytm-teraz-odrzuca:brak-znacznika"
+   },
+   {
+    "eli": "DU/2006/115",
+    "powod": "algorytm-teraz-odrzuca:brak-znacznika"
+   },
+   {
+    "eli": "MP/2006/429",
+    "tekst_rozjazd_numery": [
+     "2"
+    ]
+   },
+   {
+    "eli": "DU/2006/920",
+    "powod": "algorytm-teraz-odrzuca:brak-znacznika"
+   },
+   {
+    "eli": "MP/2003/350",
+    "powod": "algorytm-teraz-odrzuca:brak-znacznika"
+   },
+   {
+    "eli": "DU/1992/286",
+    "powod": "algorytm-teraz-odrzuca:brak-znacznika"
+   },
+   {
+    "eli": "DU/2004/1115",
+    "tekst_rozjazd_numery": [
+     "4"
+    ]
    },
    {
     "eli": "DU/1992/194",
@@ -90,67 +122,6 @@
     ]
    },
    {
-    "eli": "MP/2003/350",
-    "powod": "algorytm-teraz-odrzuca:brak-znacznika"
-   },
-   {
-    "eli": "DU/1992/286",
-    "powod": "algorytm-teraz-odrzuca:brak-znacznika"
-   },
-   {
-    "eli": "DU/1991/547",
-    "powod": "algorytm-teraz-odrzuca:brak-znacznika"
-   },
-   {
-    "eli": "MP/1956/388",
-    "tekst_rozjazd_numery": [
-     "6"
-    ]
-   },
-   {
-    "eli": "DU/1948/140",
-    "tekst_rozjazd_numery": [
-     "1",
-     "4"
-    ]
-   },
-   {
-    "eli": "DU/1948/170",
-    "powod": "algorytm-teraz-odrzuca:brak-znacznika"
-   },
-   {
-    "eli": "DU/2004/1600",
-    "tekst_rozjazd_numery": [
-     "2"
-    ]
-   },
-   {
-    "eli": "DU/1991/66",
-    "powod": "algorytm-teraz-odrzuca:brak-znacznika"
-   },
-   {
-    "eli": "DU/1991/77",
-    "powod": "algorytm-teraz-odrzuca:brak-znacznika"
-   },
-   {
-    "eli": "DU/1991/90",
-    "powod": "algorytm-teraz-odrzuca:brak-znacznika"
-   },
-   {
-    "eli": "DU/1991/99",
-    "powod": "algorytm-teraz-odrzuca:brak-znacznika"
-   },
-   {
-    "eli": "DU/1992/1",
-    "powod": "algorytm-teraz-odrzuca:brak-znacznika"
-   },
-   {
-    "eli": "DU/2003/2152",
-    "tekst_rozjazd_numery": [
-     "3"
-    ]
-   },
-   {
     "eli": "MP/1974/79",
     "powod": "algorytm-teraz-odrzuca:brak-znacznika"
    },
@@ -159,61 +130,147 @@
     "powod": "algorytm-teraz-odrzuca:brak-znacznika"
    },
    {
-    "eli": "DU/2005/1923",
+    "eli": "MP/2004/712",
     "powod": "algorytm-teraz-odrzuca:brak-znacznika"
    },
    {
-    "eli": "MP/1994/618",
+    "eli": "DU/1950/507",
     "powod": "algorytm-teraz-odrzuca:brak-znacznika"
    },
    {
-    "eli": "DU/2004/2519",
+    "eli": "DU/1951/147",
+    "powod": "algorytm-teraz-odrzuca:brak-znacznika"
+   },
+   {
+    "eli": "MP/1956/1231",
+    "powod": "algorytm-teraz-odrzuca:brak-znacznika"
+   },
+   {
+    "eli": "DU/1992/172",
+    "powod": "algorytm-teraz-odrzuca:brak-znacznika"
+   },
+   {
+    "eli": "DU/1951/465",
     "tekst_rozjazd_numery": [
-     "4"
+     "2"
     ]
    },
    {
-    "eli": "DU/1992/320",
+    "eli": "DU/1992/230",
     "powod": "algorytm-teraz-odrzuca:brak-znacznika"
    },
    {
-    "eli": "MP/1996/338",
+    "eli": "DU/2010/1634",
+    "tekst_rozjazd_numery": [
+     "2"
+    ]
+   },
+   {
+    "eli": "DU/1992/244",
     "powod": "algorytm-teraz-odrzuca:brak-znacznika"
    },
    {
-    "eli": "DU/1992/342",
+    "eli": "MP/1953/69",
     "powod": "algorytm-teraz-odrzuca:brak-znacznika"
    },
    {
-    "eli": "MP/2001/53",
+    "eli": "MP/2006/397",
     "powod": "algorytm-teraz-odrzuca:brak-znacznika"
    },
    {
-    "eli": "DU/1992/345",
+    "eli": "DU/1957/295",
     "powod": "algorytm-teraz-odrzuca:brak-znacznika"
    },
    {
-    "eli": "DU/1992/352",
+    "eli": "MP/1994/159",
     "powod": "algorytm-teraz-odrzuca:brak-znacznika"
    },
    {
-    "eli": "DU/1992/435",
+    "eli": "DU/2005/863",
+    "tekst_rozjazd_numery": [
+     "2"
+    ]
+   },
+   {
+    "eli": "DU/1992/301",
     "powod": "algorytm-teraz-odrzuca:brak-znacznika"
    },
    {
-    "eli": "DU/1992/437",
+    "eli": "MP/1995/597",
+    "powod": "algorytm-teraz-odrzuca:brak-znacznika"
+   },
+   {
+    "eli": "MP/2003/664",
     "powod": "algorytm-teraz-odrzuca:brak-znacznika"
    }
   ],
   "podejrzani": [
    {
-    "eli": "DU/1992/172",
+    "eli": "MP/1997/296",
+    "typ": "Zarządzenie",
+    "k": 2,
+    "sygnaly": [
+     "poz-w-tresci:1"
+    ],
+    "ostatni_ogon": "§ 2. Zarządzenie wchodzi w życie z dniem podpisa-\nnia i podlega ogłoszeniu.\nMinister Spraw Zagranicznych: w z. E. Wyzner"
+   },
+   {
+    "eli": "DU/1992/109",
     "typ": "Rozporządzenie",
     "k": 3,
     "sygnaly": [
-     "wersaliki-w-tresci:3:1"
+     "czolo-niezgodne:1:'                                        '",
+     "czolo-niezgodne:2:'                                        '",
+     "czolo-niezgodne:3:'                                        '"
     ],
-    "ostatni_ogon": "ent, dostawca, dystrybutor\" )\n\n                                                                                                     dnia\n                                                                                 (miejscowość)\n.1   Niepotrzebne skreślić ."
+    "ostatni_ogon": "- odbiorczego.                                           od dnia ogłoszenia .\n   4. Jeden egzemplarz spisu zdawczo-odbiorczego do-\nkumentacji niearchiwalnej w wypadku, o którym mowa                                             Minister Sprawiedliwości : Z. Oyka"
+   },
+   {
+    "eli": "DU/1992/138",
+    "typ": "Rozporządzenie",
+    "k": 2,
+    "sygnaly": [
+     "formula-konca-w-srodku:1",
+     "wersaliki-w-tresci:2:1"
+    ],
+    "ostatni_ogon": "zeźne 1 sztuka\n            i) konie hodowlane 1 sztuka stada podstawowego\n            j) hodowla ryb akwariowych powyżej 700 dm 3\n           k) hodowla psów ra!>owych 1 sztuka stada podstawowego\n            I) hodowla kotów rasowych 1 sztuka stada podstawowego"
+   },
+   {
+    "eli": "DU/2006/115",
+    "typ": "Rozporządzenie",
+    "k": 3,
+    "sygnaly": [
+     "poz-w-tresci:1",
+     "amend-k>=3"
+    ],
+    "ostatni_ogon": "§ 3. Rozporządzenie wchodzi w życie z dniem ogłoszenia.\nMinister Sprawiedliwości: Z. Ziobro"
+   },
+   {
+    "eli": "DU/2006/920",
+    "typ": "Rozporządzenie",
+    "k": 2,
+    "sygnaly": [
+     "poz-w-tresci:1"
+    ],
+    "ostatni_ogon": "§ 2. Rozporządzenie wchodzi w życie z dniem ogłoszenia, z mocą od dnia 14 lipca 2006 r.\nPrezes Rady Ministrów: J. Kaczyński"
+   },
+   {
+    "eli": "MP/1966/152",
+    "typ": "Zarządzenie",
+    "k": 2,
+    "sygnaly": [
+     "poz-w-tresci:1"
+    ],
+    "ostatni_ogon": "§ 2. Zarządzenie wchodzi w życie z dniem pierwszym\n'lIstępnego miesiąca po ogłoszeniu.\nMinister Finansów: J. Albrecht"
+   },
+   {
+    "eli": "DU/1992/286",
+    "typ": "Rozporządzenie",
+    "k": 2,
+    "sygnaly": [
+     "czolo-niezgodne:2:'                                        '"
+    ],
+    "ostatni_ogon": "nków, jakim powinny odpowiadać uczelnie, aby nada-           od dnia ogłoszenia .\nwać tytuły zawodowe (Dz. Urz. MEN Nr 2, poz. 14), nadają\nabsolwentom tych szkół, oprócz tytułów zawodowych okre-                    Minister Obrony Narodowej: wz. J. Onyszkiewicz"
    },
    {
     "eli": "MP/1994/573",
@@ -288,91 +345,6 @@
     "ostatni_ogon": " r. Nr 109, poz. 708, Nr 182, poz. 1228,\nNr 238, poz. 1578 i Nr 257, poz. 1725 oraz z 2011 r. Nr 73,\npoz. 390, Nr 142, poz. 829 i Nr 171, poz. 1016.\nw w w . r c l . g o v . p l\nElektronicznie\npodpisany przez\nGrzegorz Paczowski\nData: 2011.09.14\n15:46:56 +02'00'"
    },
    {
-    "eli": "MP/1966/152",
-    "typ": "Zarządzenie",
-    "k": 2,
-    "sygnaly": [
-     "poz-w-tresci:1"
-    ],
-    "ostatni_ogon": "§ 2. Zarządzenie wchodzi w życie z dniem pierwszym\n'lIstępnego miesiąca po ogłoszeniu.\nMinister Finansów: J. Albrecht"
-   },
-   {
-    "eli": "DU/1992/286",
-    "typ": "Rozporządzenie",
-    "k": 2,
-    "sygnaly": [
-     "czolo-niezgodne:2:'                                        '"
-    ],
-    "ostatni_ogon": "nków, jakim powinny odpowiadać uczelnie, aby nada-           od dnia ogłoszenia .\nwać tytuły zawodowe (Dz. Urz. MEN Nr 2, poz. 14), nadają\nabsolwentom tych szkół, oprócz tytułów zawodowych okre-                    Minister Obrony Narodowej: wz. J. Onyszkiewicz"
-   },
-   {
-    "eli": "MP/1956/388",
-    "typ": "Zarządzenie",
-    "k": 6,
-    "sygnaly": [
-     "goly-numer-pozycji:6"
-    ],
-    "ostatni_ogon": "sportowych i innych urządzeń\ntechnicznych.\n4. Zarząd;;eaie wchodzi .w życie z dniem ogłoszenia.\nMinister Leśnictwa : J. Dąb-Kocioł\n. Tłoczono z polecenia Prezesa Rady Ministrów w Dtukarni 'Akcydensowej w \\'\\Tarszawie, ul. Tamka 3.\nZam. 563 8-7-24322 Cena O,SOd"
-   },
-   {
-    "eli": "DU/1991/66",
-    "typ": "Rozporządzenie",
-    "k": 2,
-    "sygnaly": [
-     "czolo-niezgodne:2:'                                        '"
-    ],
-    "ostatni_ogon": "   Tłoczono z polecenia Prezesa Rady Ministrów w Zakładach Graficznych \" Tamka \", Zakład nr 1, Warszawa. ul. Tamka 3 .\n\n\nZam. 2094 - 1300-91 .                                         PI.. ISSN 0867-3411                                              Cena 1320 zł"
-   },
-   {
-    "eli": "DU/1991/77",
-    "typ": "Rozporządzenie",
-    "k": 2,
-    "sygnaly": [
-     "formula-konca-w-srodku:1",
-     "wersaliki-w-tresci:2:1"
-    ],
-    "ostatni_ogon": "                      Opłaty wymienione w pkt 1 i 2 obowiązują\n    1. Za pierwszy      dziesięcioletni   okres                   w wysokości podwójnej, jeżeli dotyczą\n       ochrony                                    1 .000.000 zł   wspólnego znaku towarowego."
-   },
-   {
-    "eli": "DU/1991/99",
-    "typ": "Rozporządzenie",
-    "k": 2,
-    "sygnaly": [
-     "czolo-niezgodne:2:'                                        '",
-     "wersaliki-w-tresci:2:3"
-    ],
-    "ostatni_ogon": "ifikacje zawodowe wymagane od robotników za -\n                                                                     szeregowanych do kategorii IX, wykonujący prace o wysokim\n                                                                     stopniu trudności."
-   },
-   {
-    "eli": "DU/1992/1",
-    "typ": "Rozporządzenie",
-    "k": 2,
-    "sygnaly": [
-     "wersaliki-w-tresci:1:1",
-     "czolo-niezgodne:2:'                                        '"
-    ],
-    "ostatni_ogon": "                   bezpieczeniu miejsca pracy w taki sposób,\n                         aby wykluczone było przypadkowe włącze -                                                                                            Prezes Rady Ministrów: w z. L. Balcerowicz"
-   },
-   {
-    "eli": "DU/2003/2152",
-    "typ": "Rozporządzenie",
-    "k": 3,
-    "sygnaly": [
-     "poz-w-tresci:1",
-     "amend-k>=3"
-    ],
-    "ostatni_ogon": "004 r.\nPrezes Rady Ministrów: L. Miller\n\nz dnia 9 grudnia 2003 r.\nzmieniające rozporządzenie w sprawie rodzajów broni i amunicji oraz wykazu wyrobów i technologii\no przeznaczeniu wojskowym lub policyjnym, na których wytwarzanie lub obrót jest wymagana koncesja"
-   },
-   {
-    "eli": "DU/1992/103",
-    "typ": "Rozporządzenie",
-    "k": 4,
-    "sygnaly": [
-     "czolo-niezgodne:4:'                                        '"
-    ],
-    "ostatni_ogon": "elekomunikacji wiejskiej,                             od dnia ogłoszenia.\n 2) inicjuje oraz .podejmuje i koordynuje działania w za-\n    kresie współpracy z zagranicznymi bankami, a tak-                                        Prezes Rady Ministrów: J. Olszewski"
-   },
-   {
     "eli": "MP/1997/288",
     "typ": "Zarządzenie",
     "k": 2,
@@ -391,227 +363,243 @@
     "ostatni_ogon": "§ 2. Uchwała wchodzi w życie z dniem podjęcia.\nPrzewodniczący Państwowej Komisji Wyborczej:\nW Łączkowski"
    },
    {
-    "eli": "DU/2005/1923",
+    "eli": "DU/1992/172",
     "typ": "Rozporządzenie",
     "k": 3,
     "sygnaly": [
-     "goly-numer-pozycji:3",
      "wersaliki-w-tresci:3:1"
     ],
-    "ostatni_ogon": "ister Finansów kieruje działem administracji rządowej\n— finanse publiczne, na podstawie § 1 ust. 2 pkt 2 rozpo-\nrządzenia Prezesa Rady Ministrów z dnia 11 czerwca\n2004 r. w sprawie szczegółowego zakresu działania Mini-\nstra Finansów (Dz. U. Nr 134, poz. 1427)."
+    "ostatni_ogon": "ent, dostawca, dystrybutor\" )\n\n                                                                                                     dnia\n                                                                                 (miejscowość)\n.1   Niepotrzebne skreślić ."
    },
    {
-    "eli": "DU/2004/2519",
-    "typ": "Rozporządzenie",
-    "k": 4,
-    "sygnaly": [
-     "poz-w-tresci:4"
-    ],
-    "ostatni_ogon": "\nNr 176, poz. 1457 i Nr 200, poz. 1688, z 2003 r. Nr 90, poz. 844,\nNr 113, poz. 1070, Nr 130, poz. 1188 i 1190, Nr 137, poz. 1302,\nNr 166, poz. 1609, Nr 192, poz. 1873 i Nr 210, poz. 2036 oraz\nz 2004 r. Nr 171, poz. 1800, Nr 179, poz. 1842 i Nr 210,\npoz. 2135."
-   },
-   {
-    "eli": "DU/1992/320",
-    "typ": "Rozporządzenie",
-    "k": 2,
-    "sygnaly": [
-     "wersaliki-w-tresci:2:4"
-    ],
-    "ostatni_ogon": " Prezesa Rady Ministrów w lakładach Graficznych \" Tamka\" S.A., lakład nr 1, Warszawa, ul. Tamka 3.\n\nlam. 2323 -1300-92 .                                                     PL ISSN 0867-3411                                                          Cena 2400 zł"
-   },
-   {
-    "eli": "MP/1996/338",
-    "typ": "Zarządzenie",
-    "k": 3,
-    "sygnaly": [
-     "poz-w-tresci:1"
-    ],
-    "ostatni_ogon": "§ 3. Zarządzenie wchodzi w życie po upływie 14 dni\nod dnia ogłoszenia i ma zastosowanie do dochodów\nuzyskanych od dnia 1 stycznia 1992 r. do upływu okre-\nsu zwolnienia określonego w ustawie wymienionej\nw § 1.\nMinister Finansów: w z. K. Kalicki"
-   },
-   {
-    "eli": "DU/1992/345",
-    "typ": "Rozporządzenie",
-    "k": 2,
-    "sygnaly": [
-     "czolo-niezgodne:2:'                                        '"
-    ],
-    "ostatni_ogon": " z polecenia Prezesa Rady Ministrów w Zakładach Graficznych \" Tamka\" S.A., Zakład nr 1. Warszawa, ul. Tamka 3.\n\n\nZam. 2328-1300-92.                                                PL ISSN 0867-3411                                                    Cena 2400 zł"
-   },
-   {
-    "eli": "DU/1992/352",
-    "typ": "Rozporządzenie",
-    "k": 4,
-    "sygnaly": [
-     "poz-w-tresci:2",
-     "czolo-niezgodne:3:'                                        '",
-     "poz-w-tresci:4",
-     "wersaliki-w-tresci:4:2"
-    ],
-    "ostatni_ogon": "Prezesa Rady Ministrów w Zakladach Graficznych .. Tamka\" S.A., Zakład nr 1, Warszawa, ul. Tamka 3.\n\nZam. 2330-1300-92.                                                       PL ISSN 0867-3411                                                          Cena 1800 zł"
-   },
-   {
-    "eli": "DU/1992/435",
-    "typ": "Rozporządzenie",
-    "k": 2,
-    "sygnaly": [
-     "wersaliki-w-tresci:1:1"
-    ],
-    "ostatni_ogon": "      § 2. Rozporządzenie wchodzi w życie po upływie 20 dni od dnia ogłoszenia.\n\n                                                                                                               Minister Finansów: J. Osiatyński"
-   },
-   {
-    "eli": "DU/1992/437",
-    "typ": "Rozporządzenie",
-    "k": 2,
-    "sygnaly": [
-     "wersaliki-w-tresci:1:1"
-    ],
-    "ostatni_ogon": "no z polecenia Prezesa Rady Ministrów w Zak/adach Graficznych \"Tamka\" S.A., Zakład nr 1, Warszawa, ul. Tamka 3.\n\nlam. 2426 -1300-92.                                               PL ISSN 0867-3411                                                    Cena 3600 zł"
-   },
-   {
-    "eli": "DU/1992/440",
+    "eli": "DU/1992/230",
     "typ": "Rozporządzenie",
     "k": 2,
     "sygnaly": [
      "formula-konca-w-srodku:1"
     ],
-    "ostatni_ogon": "     § 2. Bezrobotnemu, który w okresie wydłużonego po -\nbierania zasiłku :                                                                                     Prezes Rady Ministrów: H. Suchocka"
+    "ostatni_ogon": "z polecenia Prezesa Rady Ministrów w Zakładach Graficznych \" Tamka\" S.A., Zakład nr 1, Warszawa, ul. Tamka 3.\n\n\nZam. 2180- 1300-92.                                                PL ISSN 0867-3411                                                 Cena 1 5 600 zł"
    },
    {
-    "eli": "DU/2004/1685",
-    "typ": "Rozporządzenie",
-    "k": 3,
-    "sygnaly": [
-     "poz-w-tresci:3",
-     "amend-k>=3"
-    ],
-    "ostatni_ogon": "81, poz. 731, Nr 113, poz. 984, Nr 115, poz. 996,\nNr 153, poz. 1271, Nr 176, poz. 1457 i Nr 200, poz. 1688 oraz\nz 2003 r. Nr 90, poz. 844, Nr 113, poz. 1070, Nr 130,\npoz. 1188 i 1190, Nr 137, poz. 1302, Nr 166, poz. 1609,\nNr 192, poz. 1873 i Nr 210, poz. 2036."
-   },
-   {
-    "eli": "MP/1970/319",
+    "eli": "MP/1994/159",
     "typ": "Zarządzenie",
     "k": 2,
     "sygnaly": [
      "poz-w-tresci:1"
     ],
-    "ostatni_ogon": "§ 2. Zarządzenie wchodzi w życiL~ z dniem l stycznia\n1971 r.\nMinister Rolnictwa: w z. A. Kacala\nMinister Gospodarki Komunalnej: Z. Drozd"
+    "ostatni_ogon": "§ 2. Zarządzenie wchodzi w życie z dniem 1 kwietnia\n1994 r.\nMinister Pracy i Polityki Socjalnej: L. Miller"
    },
    {
-    "eli": "DU/1992/494",
+    "eli": "DU/2005/863",
     "typ": "Rozporządzenie",
+    "k": 2,
+    "sygnaly": [
+     "poz-w-tresci:1",
+     "formula-konca-w-srodku:1"
+    ],
+    "ostatni_ogon": "ister Finansów kieruje działem administracji rządowej\n— finanse publiczne, na podstawie § 1 ust. 2 pkt 2 rozpo-\nrządzenia Prezesa Rady Ministrów z dnia 11 czerwca\n2004 r. w sprawie szczegółowego zakresu działania Mini-\nstra Finansów (Dz. U. Nr 134, poz. 1427)."
+   },
+   {
+    "eli": "MP/1949/938",
+    "typ": "Zarządzenie",
+    "k": 5,
+    "sygnaly": [
+     "wersaliki-w-tresci:5:1"
+    ],
+    "ostatni_ogon": " się jeden Sąd Obywatelski w m. Stawiszy-\nnie dla gminy miejskiej Stawiszyn i gminy wiejskiej\nZbiersk.\n§ ~. Zarządzenie niniejsze wchodzi w życie z dniem ogło­\nszenIa.\nMINISTER SPRAWIEDLIWOŚCI II. świątkowskl\nMINISTER ADMINISTRACJI PUBLICZNEJ\nwiz J. Izydorczyk"
+   },
+   {
+    "eli": "MP/1995/597",
+    "typ": "Zarządzenie",
     "k": 2,
     "sygnaly": [
      "wersaliki-w-tresci:2:1"
     ],
-    "ostatni_ogon": "no z polecenia Prezesa Rady Ministrów w Zakładach Graficznych \" Tamka\" S.A., Zakład nr 1, Warszawa, ul. Tamka 3.\n\n Zam. 2478-1300-92.                                               PL ISSN 0867-3411                                                   Cena 1800 zł"
+    "ostatni_ogon": "ZEGO\nKategoria\nKwota w złotych\nzaszeregowania\n1 2\nI 300-340\nII 305-350\nIII 310-360\nIV 315-380\nV 320-400\nVI 325-420\nVII 330-440\nVIII 335-460\nIX 340-490 .\nX 345-520\nXI 350-560\nXII 355-600\nXIII 360-640\nXIV 370-680\nXV 390-730\nXVI 410-780\nXVII 440-830\nXVIII 490-900"
    },
    {
-    "eli": "DU/1992/511",
-    "typ": "Rozporządzenie",
-    "k": 2,
-    "sygnaly": [
-     "wersaliki-w-tresci:2:1"
-    ],
-    "ostatni_ogon": "    - - Pozostałe (także braki produkcyjne)\n  76020090          - Złom\n  780200            Odpady ołowiu i złom:\n  78020010          - Z akumulatorów\n  78020090          - Pozostałe\n  79020000          Odpady cynku i złom\n  80020000          Odpady cyny i złom"
-   },
-   {
-    "eli": "DU/1992/516",
-    "typ": "Rozporządzenie",
-    "k": 4,
-    "sygnaly": [
-     "poz-w-tresci:1"
-    ],
-    "ostatni_ogon": "nia        1993 r.\n   , lub : miejsca pobytu do szkoły, przedszkola, ośrodka\n     rehabilitacji lub leczniczego i z powrotem - dokumenty\n     określone w § 1 pkt 5,                                          Minister Transportu i Gospodarki Morskiej: Z. Jaworski"
-   },
-   {
-    "eli": "DU/1993/238",
+    "eli": "DU/1992/382",
     "typ": "Rozporządzenie",
     "k": 2,
     "sygnaly": [
      "formula-konca-w-srodku:1",
      "wersaliki-w-tresci:2:1"
     ],
-    "ostatni_ogon": "została:\n             7607 19 10 O       - - - O grubości poniżej 0,021 mm\n\n             7607 1990 O        -   -   -    O grubości nie mniejszej niż 0,021 mm, ale nie przekraczającej        1 mln 350 tys.USD\n                                             0,2 mm"
+    "ostatni_ogon": "ne do karmienia zwierząt:\n                       230990       - Pozostałe:\n                                    - - Pozostałe:\n                                    - - - Pozostałe:\n                       23099091     - - - - Wysłodki buraczane z dodatkiem melasy"
    },
    {
-    "eli": "DU/1993/245",
+    "eli": "DU/1993/403",
+    "typ": "Rozporządzenie",
+    "k": 2,
+    "sygnaly": [
+     "wersaliki-w-tresci:2:8"
+    ],
+    "ostatni_ogon": "  Tłoczono z polocenia Prezesa Rady Ministrów w Zakładach Graficznych \"Tamka\" S.A., Zakład nr 1, Warszawa, ul. Tamka 3.\n\n\nZam. 2457-1300-93.                                          PL ISSN 0867-3411                                                 Cena 5000 zł"
+   },
+   {
+    "eli": "DU/2004/683",
+    "typ": "Rozporządzenie",
+    "k": 3,
+    "sygnaly": [
+     "poz-w-tresci:3"
+    ],
+    "ostatni_ogon": "zwoju Wsi kieruje działem admini-\nstracji rządowej — rynki rolne, na podstawie § 1 ust. 2\npkt 3 rozporządzenia Prezesa Rady Ministrów z dnia\n29 marca 2002 r. w sprawie szczegółowego zakresu dzia-\nłania Ministra Rolnictwa i Rozwoju Wsi (Dz. U. Nr 32,\npoz. 305)."
+   },
+   {
+    "eli": "MP/1951/1480",
+    "typ": "Uchwała",
+    "k": 3,
+    "sygnaly": [
+     "poz-w-tresci:1",
+     "amend-k>=3"
+    ],
+    "ostatni_ogon": "§ 3. Uchwała wchodm w źycie z dniem ogłoszenia.\nPrezes Rady Miriistrów: J. Cyrankiewicz"
+   },
+   {
+    "eli": "DU/1993/426",
     "typ": "Rozporządzenie",
     "k": 2,
     "sygnaly": [
      "czolo-niezgodne:2:'                                        '"
     ],
-    "ostatni_ogon": " z polecenia Prezesa Rady Ministrów w Zakładach Graficznych \"Tamka\" S.A., Zakład nr 1, Warszawa, ul. Tamka 3.\n\n\nZam. 2283 -1300-93.                                                PL ISSN 0867-3411                                                  Cena 14 000 zł"
+    "ostatni_ogon": "\n             tynie,\n                                                            szenia.\n         ł) Teatr im. Jana Kochanowskiego w Opolu,\n         m) Teatr Nowy w Poznaniu,                                                    Prezes Rady Ministrów: H. Suchocka"
    },
    {
-    "eli": "DU/1993/256",
+    "eli": "DU/1993/623",
+    "typ": "Rozporządzenie",
+    "k": 2,
+    "sygnaly": [
+     "poz-w-tresci:1",
+     "wersaliki-w-tresci:2:1"
+    ],
+    "ostatni_ogon": "elęgniarka                      do 48               3.500 zł za każdą godz i nę\n                                         powyżej 48 do 96    168.000 zł + 4.200 zł za każdą godzinę ponad 48\n                                         powyżej 96          370.000 zł"
+   },
+   {
+    "eli": "DU/1993/627",
     "typ": "Rozporządzenie",
     "k": 2,
     "sygnaly": [
      "wersaliki-w-tresci:2:1"
     ],
-    "ostatni_ogon": " skrzydeł\n              02073921 O         - - - - - - Piersi i ich kawałki\n              02073923 O         - - - - - - Nogi i ich kawałki\n              02073925 O         - - - - - - Pozostałe\n              02073927 O         - - - - Podroby inne niż wątroby"
+    "ostatni_ogon": " 30 10 O, *ex 2204 30 99 0, *ex2205 10 90 O,\n     *ex2205 90 90 O, *ex2206 00 10 0, *ex2206 00 31 O, *ex2206 00 39 O, *ex2206 00 51 0, *ex2206 00 59 0, *ex2206 00 81 O,\n     *ex2206 00 89 O dotyczy alkoholi o rzeczywistej mocy alkoholu powyżej 22 % objętości ."
    },
    {
-    "eli": "DU/1993/260",
+    "eli": "DU/1993/633",
     "typ": "Rozporządzenie",
+    "k": 2,
+    "sygnaly": [
+     "poz-w-tresci:1"
+    ],
+    "ostatni_ogon": "ącej działalnośc i normalizacyjnej,                             1994 r.\n  2) Głównemu Urzędowi Miar w części dotyczącej działal­\n     ności metrologicznej,                                                                         Prezes Rady Ministrów: W. Pawlak"
+   },
+   {
+    "eli": "MP/1952/332",
+    "typ": "Zarządzenie",
+    "k": 2,
+    "sygnaly": [
+     "wersaliki-w-tresci:2:1"
+    ],
+    "ostatni_ogon": ", z wyjqtkiem klasy dia doroslych,\n3. Technikum Handiu Zagranicznego Ministerstwa\nHandiu Zagranicznego, L6dz, ul. Kiliilskiego 24, z wy·\njqtkiem klasy dla doroslych,\n4. Technikum Administracji CeInej Ministerstwa\nHandlu Zagranicznego, L6dz, ul. Kilinskiego 24."
+   },
+   {
+    "eli": "DU/1993/73",
+    "typ": "Rozporządzenie",
+    "k": 2,
+    "sygnaly": [
+     "czolo-niezgodne:2:'                                        '"
+    ],
+    "ostatni_ogon": "                                                          od dnia ogłoszenia.\n             Wieczystych - dla obszaru właściwości tego\n             sądu,\"                                                              Minister Sprawiedliwości: wz. A. Marcinkowski"
+   },
+   {
+    "eli": "DU/1993/86",
+    "typ": "Rozporządzenie",
+    "k": 2,
+    "sygnaly": [
+     "poz-w-tresci:1",
+     "wersaliki-w-tresci:2:1"
+    ],
+    "ostatni_ogon": " Tloczono z polecenia Prezesa Rady M inistrów w Zakładach Graficznych \" Tamka\" S.A.. Zakład nr 1. Warszawa. ul. Tamka 3.\n\nZam. 2059-1300-93.                                                 PL ISSN 0867-3411                                          Cena 3000 zł"
+   },
+   {
+    "eli": "MP/1988/143",
+    "typ": "Zarządzenie",
     "k": 3,
     "sygnaly": [
-     "wersaliki-w-tresci:3:1",
-     "ostatnia-rażąco-dluga:17916vs~2871"
+     "poz-w-tresci:1"
     ],
-    "ostatni_ogon": "            - Pozostałe :\n              240391 00 O       - - Tytoń \" homogenizowany\" lub \"odtworzony\"\n              240399            - - Pozostałe :\n              24039910 O        - - - Tytoń do żucia i tabaka\n              24039990 O        - - ~ Pozostałe"
+    "ostatni_ogon": "§ 3. Zarządzenie wchodzi w życie z dniem ogłoszenia.\nMinister - Kierownik Urzędu do Spraw Wyznań:\nW. Lorane"
    },
    {
-    "eli": "DU/1993/262",
+    "eli": "DU/1994/450",
+    "typ": "Rozporządzenie",
+    "k": 2,
+    "sygnaly": [
+     "wersaliki-w-tresci:2:1"
+    ],
+    "ostatni_ogon": "alone i mikromoduły:\n                    854220          - Układy scalone hybrydowe:\n                    85422080 O      - - Pozostałe                                                                 1.975 tys. ECU\n\n1)   * ex 8524 90 91 O nie dotyczy dyskietek."
+   },
+   {
+    "eli": "DU/1994/453",
     "typ": "Rozporządzenie",
     "k": 2,
     "sygnaly": [
      "czolo-niezgodne:2:'                                        '"
     ],
-    "ostatni_ogon": " ie wchodzi w życie z dniem 1 lipca\n10)   Prokuraturę     Apelacyjną    we    Wrocławiu       dla woje -       1993 r.\n\n                                                                                                   M i ister Sprawiedliwości : J. Piątkowski"
+    "ostatni_ogon": "                                                    od dnia ogłoszenia .\n                 13 sierpnia 1994 r. należności kredytowych\n                 banków spółdzielczych , wynikających z kre-                                   Prezes Rady Ministrów: W. Pawlak"
    },
    {
-    "eli": "DU/1993/312",
+    "eli": "DU/1994/464",
+    "typ": "Rozporządzenie",
+    "k": 2,
+    "sygnaly": [
+     "poz-w-tresci:2"
+    ],
+    "ostatni_ogon": "KTURY upoważniającego do wystawienia faktury\nVAT bez podpisu odbiorcy.\n    Tryb realizacji uzależniony jest od dnia otrzymania dowodu wpłaty .\n                                                                             Wydział Wydawnictw Urzędu Rady Ministrów"
+   },
+   {
+    "eli": "DU/1994/477",
     "typ": "Rozporządzenie",
     "k": 2,
     "sygnaly": [
      "czolo-niezgodne:2:'                                        '"
     ],
-    "ostatni_ogon": "                                                            1 styczn ia 1993 r.\n            znajdują się w wykazie Ministerstwa Spraw\n            Zagranicznych,                                                                    Minister Finansów: J. Osiatyński"
+    "ostatni_ogon": " w załączniku nr 1 pkt 2 otrzymuje brzmienie:\n            ,,2) rzeka Elbląg - granica biegnie wzdłuż linii łączącej\n                 oba brzegi rzeki przy połączeniu z Jeziorem Drużno                                             Prezes Rady Ministrów: W. Pawlak"
+   },
+   {
+    "eli": "DU/1994/478",
+    "typ": "Rozporządzenie",
+    "k": 2,
+    "sygnaly": [
+     "czolo-niezgodne:2:'                                        '",
+     "poz-w-tresci:2"
+    ],
+    "ostatni_ogon": "czono z polecenia Prezesa Rady Ministrów w Zakładach Graficznych \" Tamka\" S.A., Zakład nr 1. Warszawa. ul. Tamka 3.\n\n\n       Zam. 2468-1300-94.                                            ISSN 0867-3411                                               Cena 4000 zł"
    }
   ]
  },
  "precyzja_pelny_zbior": {
-  "aktow": 3284,
-  "dokladny": 3238,
-  "cutter_ok_wykaz_brudny": 40,
+  "aktow": 607,
+  "dokladny": 596,
+  "cutter_ok_wykaz_brudny": 5,
   "niedociecie": 6,
   "rozjazd": 0,
-  "precyzja_scisla": 0.986,
-  "precyzja_rozstrzygnieta": 0.9982,
+  "precyzja_scisla": 0.9819,
+  "precyzja_rozstrzygnieta": 0.9901,
   "precyzja_bez_falszywego_przypiecia": 1.0
  },
  "precyzja_probka_300": {
   "aktow": 300,
-  "dokladny": 294,
-  "cutter_ok_wykaz_brudny": 5,
-  "niedociecie": 1,
+  "dokladny": 296,
+  "cutter_ok_wykaz_brudny": 2,
+  "niedociecie": 2,
   "rozjazd": 0,
-  "precyzja_scisla": 0.98,
-  "precyzja_rozstrzygnieta": 0.9967,
+  "precyzja_scisla": 0.9867,
+  "precyzja_rozstrzygnieta": 0.9933,
   "precyzja_bez_falszywego_przypiecia": 1.0
  },
  "rozjazdy_i_niedociecia": [
   {
-   "eli": "DU/1998/610",
-   "typ": "Ustawa",
-   "werd": "niedociecie",
-   "moje_nadmiar": [],
-   "realne_niedociecie": [
-    3
-   ],
-   "brud_wykazu": []
-  },
-  {
-   "eli": "DU/1999/393",
+   "eli": "DU/1999/577",
    "typ": "Rozporządzenie",
    "werd": "niedociecie",
    "moje_nadmiar": [],
@@ -621,7 +609,17 @@
    "brud_wykazu": []
   },
   {
-   "eli": "DU/2002/1197",
+   "eli": "DU/1999/578",
+   "typ": "Rozporządzenie",
+   "werd": "niedociecie",
+   "moje_nadmiar": [],
+   "realne_niedociecie": [
+    3
+   ],
+   "brud_wykazu": []
+  },
+  {
+   "eli": "DU/2002/1954",
    "typ": "Ustawa",
    "werd": "niedociecie",
    "moje_nadmiar": [],
@@ -631,7 +629,7 @@
    "brud_wykazu": []
   },
   {
-   "eli": "DU/2002/1923",
+   "eli": "DU/2010/12",
    "typ": "Ustawa",
    "werd": "niedociecie",
    "moje_nadmiar": [],
@@ -641,7 +639,7 @@
    "brud_wykazu": []
   },
   {
-   "eli": "DU/2005/113",
+   "eli": "DU/2010/1601",
    "typ": "Ustawa",
    "werd": "niedociecie",
    "moje_nadmiar": [],
@@ -651,20 +649,20 @@
    "brud_wykazu": []
   },
   {
-   "eli": "DU/2025/1423",
+   "eli": "DU/2010/359",
    "typ": "Ustawa",
    "werd": "niedociecie",
    "moje_nadmiar": [],
    "realne_niedociecie": [
-    3022
+    3
    ],
    "brud_wykazu": []
   }
  ],
  "werdykt": {
   "prog": 0.98,
-  "precyzja_probka_300_rozstrzygnieta": 0.9967,
-  "precyzja_probka_300_scisla": 0.98,
+  "precyzja_probka_300_rozstrzygnieta": 0.9933,
+  "precyzja_probka_300_scisla": 0.9867,
   "precyzja_probka_300_bez_falszywego_przypiecia": 1.0,
   "zero_podmiany": true,
   "audyt_dziury_z_sygnalem": 6160,

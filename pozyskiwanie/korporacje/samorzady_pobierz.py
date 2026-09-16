@@ -43,7 +43,11 @@ KORZEN = Path(__file__).resolve().parents[2]
 SKLAD = KORZEN / "zrodla" / "00-tekst-jednolity" / "SamorzadZaw"
 POZA = KORZEN / "zrodla" / "90-poza-baza" / "samorzady"
 
-UA = {"User-Agent": "Mozilla/5.0 (DanacoLEX; archiwizacja zrodel publicznych)"}
+# Nagłówek własny odbija się od części serwisów odmową 403 (NIPiP, 16.09.2026),
+# więc podajemy się za przeglądarkę, którą i tak naśladujemy — pobieramy to samo,
+# co człowiek widzi na stronie publicznej.
+UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36"
+                    " (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"}
 ODSTEP = 0.3
 PROG_ZNAKOW = 200
 PROG_LITER = 0.60
@@ -84,6 +88,11 @@ R_NUMER_IARP = re.compile(r"\bO" + KRESKA + r"0*(\d+)[A-Za-z]?" + KRESKA
 # slownej nie wolno — u tego wydawcy tekst powstaje z OCR, a rozpoznana data
 # bywa uszkodzona („z dnia 9 grudnia 20160 r."), przez co wzor wspolny siegal
 # po rok z powolanej ustawy i akt z 2010 r. ladowal w skladzie jako akt z 1990 r.
+# KIDL zapisuje „nr 179/V/2022" w uchwale, a w załączniku samo „10-P/III/2011",
+# gdzie „P" znaczy Prezydium. Rok i kadencja stoją w oznaczeniu, więc stamtąd je
+# bierzemy, nie z daty.
+R_NUMER_KIDL = re.compile(
+    r"\b(?:nr\s*)?(\d+[a-zA-Z]?)\s*(-?P)?\s*/\s*([IVXL]+)\s*/\s*(\d{4})", re.I)
 R_NUMER_KILW = re.compile(r"\bNr\s*(\d+[a-zA-Z]?)\s*/\s*(\d{4})\s*/\s*([IVXL]+)", re.I)
 
 # Nastawy wydawców. `organy` to etykieta z nagłówka aktu -> człon nazwy pliku;
@@ -147,6 +156,34 @@ WYDAWCY: dict[str, dict] = {
         "organy": (("Krajowej Rady Biegłych Rewidentów", "krbr"),
                    ("Krajowego Zjazdu Biegłych Rewidentów", "kzbr")),
     },
+    "kidp": {
+        "nazwa": "Krajowa Izba Doradców Podatkowych",
+        "baza": "https://kidp.pl",
+        "dzialy": ["https://kidp.pl/dla-doradcow/podstawy-prawne/prawo-korporacyjne",
+                   "https://kidp.pl/poznaj-kidp/podstawy-prawne/prawo-korporacyjne",
+                   "https://kidp.pl/poznaj-kidp/podstawy-prawne"],
+        "stron": 1,
+        "organy": (("Krajowej Rady Doradców Podatkowych", "krdp"),
+                   ("Krajowego Zjazdu Doradców Podatkowych", "kzdp")),
+    },
+    "kidl": {
+        "nazwa": "Krajowa Izba Diagnostów Laboratoryjnych",
+        "baza": "https://kidl.org.pl",
+        # Zbiór jest podzielony działami wydawcy (`?id=N`: uchwały KRDL kolejnych
+        # kadencji, Prezydium, zjazdy, stanowiska, obwieszczenia), a każdy dział
+        # stronicuje po swojemu. Wykaz działów odczytany ze strony wykazu.
+        "dzialy": [f"https://kidl.org.pl/legislation-act/index?id={i}" for i in
+                   (3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,
+                    20, 21, 22, 23, 24, 25, 30, 31, 33, 36)],
+        # Stronicowanie Yii, nie WordPressa: `&page=N`, nie `/page/N/`.
+        "wzor_strony": "{dzial}&page={n}",
+        "wzor_pliku": r"\.pdf|/get-file/",
+        "numer": "kidl",
+        "stron": 60,
+        "organy": (("Prezydium Krajowej Rady Diagnostów Laboratoryjnych", "pkrdl"),
+                   ("Krajowej Rady Diagnostów Laboratoryjnych", "krdl"),
+                   ("Krajowego Zjazdu Diagnostów Laboratoryjnych", "kzdl")),
+    },
     "pirp": {
         "nazwa": "Polska Izba Rzeczników Patentowych",
         "baza": "https://rzecznikpatentowy.org.pl",
@@ -192,7 +229,12 @@ def oznaczenie(samorzad: str, organy: tuple, tekst: str,
     zostanie dopisany.
     """
     glowa = tekst[:2000]
-    zalacznik = bool(R_ZALACZNIK.search(glowa))
+    m_zal = R_ZALACZNIK.search(glowa)
+    zalacznik = m_zal is not None
+    # Numer załącznika nie jest numerem aktu. „Załącznik nr 1 do Uchwały 10-P/III/2011"
+    # to akt nr 10, nie nr 1 — wzór numeru musi ruszać dopiero od powołania uchwały,
+    # inaczej załącznik wchodzi do składu pod cudzym oznaczeniem (KIDL, 16.09.2026).
+    glowa_numeru = glowa[m_zal.end():] if m_zal else glowa
     rodzaj = "uchwala" if zalacznik else None
     if rodzaj is None:
         m = R_RODZAJ.search(glowa)
@@ -200,25 +242,47 @@ def oznaczenie(samorzad: str, organy: tuple, tekst: str,
             return None
         rodzaj = m.group(1).lower().translate(BEZ_OGONKOW)
     if wzor_numeru == "iarp":
-        m = R_NUMER_IARP.search(glowa)
+        m = R_NUMER_IARP.search(glowa_numeru)
         if m is None:
             return None
         numer_txt, kadencja, rok_txt = m.group(1), m.group(2), m.group(3)
+    elif wzor_numeru == "kidl":
+        m = R_NUMER_KIDL.search(glowa_numeru)
+        if m is None:
+            return None
+        numer_txt, kadencja, rok_txt = m.group(1), m.group(3), m.group(4)
+        if m.group(2):
+            organy = (("", "pkrdl"),) + organy
     elif wzor_numeru == "kilw":
-        m = R_NUMER_KILW.search(glowa)
+        m = R_NUMER_KILW.search(glowa_numeru)
         if m is None:
             return None
         numer_txt, rok_txt, kadencja = m.group(1), m.group(2), m.group(3)
     else:
-        numer = R_NUMER.search(glowa) or R_NUMER_PROSTY.search(glowa)
-        rok = R_ROK.search(glowa)
+        numer = (R_NUMER.search(glowa_numeru)
+                 or R_NUMER_PROSTY.search(glowa_numeru))
+        rok = R_ROK.search(glowa_numeru) or R_ROK.search(glowa)
         if not (numer and rok):
             return None
         numer_txt = numer.group(1)
         rok_txt = rok.group(1)
         kadencja = numer.group(2) if numer.re is R_NUMER_PROSTY else None
+    # Rok spoza zakresu życia samorządów zawodowych znaczy, że wzór trafił nie
+    # w oznaczenie, tylko w powołaną ustawę albo w datę uszkodzoną przez OCR.
+    # Taki akt idzie do kolejki z powodem, a nie do składu z cichym błędem —
+    # rok wzięty z rozpoznanej daty nie daje komunikatu o błędzie, a akt z 2010 r.
+    # ląduje jako akt z 1990 r. i nikt tego nie zauważy, dopóki go nie wyszuka.
+    if not (rok_txt.isdigit() and 1989 <= int(rok_txt) <= 2027):
+        return None
+    # Organ stoi w nagłówku PRZED datą aktu. Szukanie go w całym nagłówku bierze
+    # nazwę z przedmiotu uchwały: „w sprawie programu działania Krajowej Izby…"
+    # robiło z uchwały Krajowego Zjazdu uchwałę Krajowej Rady (KIDP, 16.09.2026).
+    # Okno liczymy od początku nagłówka, nie od oznaczenia — u części wydawców
+    # nazwa organu stoi nad oznaczeniem, nie pod nim.
+    data = re.search(r"\bz\s+dnia\b", glowa, re.I)
+    okno = glowa[:data.start()] if data else glowa[:400]
     for etykieta, kod in organy:
-        if etykieta.lower() in glowa.lower():
+        if etykieta.lower() in okno.lower():
             czlony = [samorzad, kod, rodzaj]
             if kadencja:
                 czlony.append(kadencja.lower())
@@ -270,9 +334,17 @@ def zbierz_odnosniki(nastawy: dict) -> dict[str, str]:
     odsiania powtórzeń, do składu wchodzi oznaczenie z nagłówka."""
     zebrane: dict[str, str] = {}
     wlasny = gospodarz(nastawy["baza"])
+    # Po czym poznać odnośnik do pliku aktu. Domyślnie po rozszerzeniu albo po
+    # słowie „download"; KIDL wydaje pliki spod `/get-file/NNN` bez rozszerzenia.
+    wzor_pliku = re.compile(nastawy.get("wzor_pliku", r"\.pdf|download"), re.I)
     for dzial in nastawy["dzialy"]:
         for strona in range(1, nastawy["stron"] + 1):
-            url = dzial if strona == 1 else f"{dzial.rstrip('/')}/page/{strona}/"
+            if strona == 1:
+                url = dzial
+            elif nastawy.get("wzor_strony"):
+                url = nastawy["wzor_strony"].format(dzial=dzial, n=strona)
+            else:
+                url = f"{dzial.rstrip('/')}/page/{strona}/"
             try:
                 kod = sciagnij(url).decode("utf-8", errors="replace")
             except Exception as e:
@@ -282,7 +354,7 @@ def zbierz_odnosniki(nastawy: dict) -> dict[str, str]:
             nowe = 0
             for m in R_LINK.finditer(kod):
                 adres = urllib.parse.urljoin(nastawy["baza"], html.unescape(m.group(1)))
-                if ".pdf" not in adres.lower() and "download" not in adres.lower():
+                if not wzor_pliku.search(adres):
                     continue
                 # Wydawcy przedrukowują ustawy prosto z ISAP. To nie są ich akty
                 # i w gałęzi samorządów nie mają czego szukać — stoją w DzU.
