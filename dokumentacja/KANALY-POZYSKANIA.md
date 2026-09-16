@@ -241,3 +241,32 @@ po stronie serwisu, nie po naszej. Skrypt uruchamiaj po każdym biegu rocznika.
 Wznowienie dowolnego biegu: `python3 -u pobierz_tekst_vps.py <wojewodztwo> <roczniki> <watki>`.
 Pozycje już zapisane i pozycje bez warstwy tekstowej (`_puste.txt`) są pomijane.
 
+
+## Skład jest dopisywalny — wypadek z 16.09.2026
+
+Tego dnia z gałęzi `DzUrzCentr` zniknęły cztery katalogi publikatorów: o 15:32 GDOŚ,
+o 15:54 jednym ruchem ABW, GUM i UTK. Nie było to przeniesienie ani nadpisanie, tylko
+kasowanie katalogu składu z powłoki — na serwerze `rm` jest nakładką przenoszącą do
+kosza (`/danaco/programy/bin/rm`), więc materiał dał się odzyskać z
+`/danaco/kosz/danaco/projekty/…`. Wszystkie cztery katalogi to publikatory obsługiwane
+przez `pozyskiwanie/dzienniki-resortowe/pobierz_urzedy_centralne.py`; sam pobieracz
+niczego nie kasuje — sprzątanie zrobił bieg, który go uruchamiał, przed powtórzeniem
+pobrania.
+
+Zasady, żeby to się nie powtórzyło:
+
+- **Do składu wyłącznie się dopisuje.** Powtórzenie biegu nie wymaga czyszczenia
+  katalogu: każdy pobieracz pomija pliki już zapisane. Jeżeli plik jest wadliwy,
+  odkłada się go do kwarantanny poza składem, nie kasuje.
+- **Żadnego `rm`, `rmtree` ani `shutil.move` na ścieżkach pod
+  `zrodla/00-tekst-jednolity`** — ani w kodzie, ani z ręki. Pliki robocze (PDF, bufory)
+  trzymaj w `tempfile` poza składem.
+- **Przed jakimkolwiek kasowaniem uruchom `python3 kontrola/straznik_zrodel.py`.**
+
+Odzysk z kosza zostawia ślad w nazwie: plik wraca jako
+`2026-09-16T16-07-41-1449168-1108_DzUrzCentr-abw_2019_00025.txt`. Taka nazwa nie jest
+adresem publikacyjnym, więc do składu nie należy. Po odzysku z 16.09.2026 w ABW i GUM
+stało po dwa egzemplarze każdego aktu — poprawny i ten z przedrostkiem kosza,
+identyczne co do bajtu (sprawdzone SHA-256, 508 par). Egzemplarze z przedrostkiem
+odłożono do `zrodla/kwarantanna/2026-09-16-nazwy-z-kosza-DzUrzCentr` wraz z powodem
+i wykazem. Stan faktyczny: ABW 486 aktów, GUM 22, UTK 196.
