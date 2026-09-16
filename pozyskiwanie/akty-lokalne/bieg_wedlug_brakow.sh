@@ -4,7 +4,7 @@
 # Liczba watkow wedle zmierzonego sufitu danego dziennika.
 set -u
 KORZEN=/danaco/projekty/danaco-lex
-WYKAZ=$KORZEN/dzienniki/prawo-miejscowe-braki.tsv
+WYKAZ=${DANACO_WYKAZ_BRAKOW:-$KORZEN/dzienniki/prawo-miejscowe-braki-swieze.tsv}
 NARZEDZIE=$KORZEN/pozyskiwanie/akty-lokalne/pobierz_tekst_vps.py
 
 watki_dla() {

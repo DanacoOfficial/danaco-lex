@@ -30,9 +30,18 @@ def norm(o):
     return o
 
 
-def get(url, czas=90):
-    return urllib.request.urlopen(
-        urllib.request.Request(url, headers={"User-Agent": UA}), timeout=czas, context=CTX).read()
+# Poznan odpowiada wielokrotnie wolniej niz reszta - krotki limit czasu daje falszywe "brak danych".
+CZAS_DOMENY = {"edziennik.poznan.uw.gov.pl": 300}
+
+
+def get(url, czas=90, proby=3):
+    for i in range(proby):
+        try:
+            return urllib.request.urlopen(
+                urllib.request.Request(url, headers={"User-Agent": UA}), timeout=czas, context=CTX).read()
+        except Exception:
+            if i == proby - 1:
+                raise
 
 
 def wojewodztwo(woj):
@@ -45,7 +54,7 @@ def wojewodztwo(woj):
 
     def rok(r):
         try:
-            j = norm(json.loads(get(f"https://{dom}/api/eli/acts/{kod}/{r}")))
+            j = norm(json.loads(get(f"https://{dom}/api/eli/acts/{kod}/{r}", CZAS_DOMENY.get(dom, 90))))
             dekl = j.get("totalCount") or len(j["items"])
         except Exception as blad:
             return (woj, r, 0, 0, 0, f"blad-rocznika:{type(blad).__name__}")
