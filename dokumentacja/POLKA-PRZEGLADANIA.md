@@ -57,14 +57,37 @@ z adresami, `GET /przegladaj/hasla` → hasła z licznikami,
 **Żaden akt nie dostał tu klasyfikacji wymyślonej przez nas** — półka pokazuje
 to, czym opisał go wydawca. Zasada z `KLASYFIKACJA-AKTOW.md` została.
 
-## Czego nadal brakuje — i to jest realna dziura
+## Gałęzie prawa — piętro, którego wydawca nie prowadzi
 
-1. **Gałąź prawa nad hasłami.** `wspolne.galaz` ma 10 gałęzi (cywilne, karne,
-   administracyjne, pracy i ubezpieczeń, finansowe i podatkowe…), ale **żadne
-   hasło ani akt nie jest do nich podpięty**. Bez tego nie ma górnej półki
-   „prawo cywilne → …". Spięcie 2 476 haseł z 10 gałęziami jest do zrobienia
-   i jest pomocą nawigacyjną, nie przeklasyfikowaniem aktów — ale wymaga decyzji
-   Operatora, bo to nasza mapa, nie wydawcy.
+Słownik ISAP jest płaski: 2 476 haseł bez nadrzędności. Piętro „prawo cywilne /
+karne / administracyjne" **zrobiliśmy sami**, jawnie — cała mapa stoi w kodzie
+(`baza/indeksy/mapa_haslo_galaz.py`), hasło rozpoznawane wzorcem nazwy, wzorce
+czytane od najwęższego do najszerszego, pierwsze trafienie wygrywa.
+
+| gałąź | haseł | aktów |
+|---|---:|---:|
+| Administracyjne | 146 | 33 907 |
+| Konstytucyjne i ustrojowe | 65 | 31 430 |
+| Gospodarcze | 138 | 19 259 |
+| Finansowe i podatkowe | 121 | 19 211 |
+| Cywilne | 36 | 13 518 |
+| Pracy i ubezpieczeń społecznych | 78 | 10 529 |
+| Zawodowe i dyscyplinarne | 29 | 6 432 |
+| Międzynarodowe i europejskie | 21 | 5 558 |
+| Karne | 28 | 4 040 |
+| Rodzinne i opiekuńcze | 25 | 2 011 |
+| **przypisane razem** | **687** | **145 895** |
+| **bez gałęzi** | **676** | **32 112** |
+
+**82 % ciężaru zasobu ma gałąź.** Pozostałe 676 haseł to długi ogon (średnio
+47 aktów na hasło) — stoją nadal na półce „Dziedziny prawa" i **nie dostają
+gałęzi na siłę**: zgadywanie byłoby gorsze niż jawna luka. Mapa nie zmienia
+przypisania aktu do hasła — akt należy tam, gdzie wstawił go wydawca; dokładamy
+tylko piętro nad hasłami.
+
+## Czego nadal brakuje
+
+1. 676 haseł długiego ogona bez gałęzi — do domknięcia ręcznie, hasło po haśle.
 2. **27 873 akty centralne nie mają żadnego hasła** wydawcy — nie wpadną na
    żadną półkę tematyczną.
 3. **1,82 mln aktów spoza Dz.U. i M.P.** (prawo miejscowe, UE, resorty,
