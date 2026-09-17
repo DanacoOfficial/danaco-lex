@@ -100,3 +100,17 @@ Oba rozjazdy mają nazwane przyczyny, żaden nie jest cichy:
   krótkie są u niego, nie u nas.
 
 Baza i rejestr numerów zgadzają się w każdej gałęzi co do sztuki.
+
+## Cztery pętle, które pilnują tego bez człowieka
+
+Wada, która kosztowała dobę, brała się z tego, że każdy krok trzeba było
+pamiętać osobno. Teraz każdy chodzi w kółko i bierze materiał, gdy tylko dojdzie:
+
+| pętla | co robi | dziennik |
+|---|---|---|
+| `maz_bieg.sh` | pobiera mazowieckie rocznik po roczniku | `dzienniki/mazowieckie-bieg-20260917.log` |
+| `baza/robocze/petla-wyciagu-lokalnego.sh` | wyciąga tekst z nowych PDF-ów, uszkodzone odkłada do kwarantanny | `dzienniki/petla-wyciagu-lokalnego.log` |
+| `baza/robocze/petle-domkniecie.sh` | wczytuje nowe akty do bazy i tnie na jednostki | `dzienniki/petla-ladowanie.log`, `petla-ciecie.log` |
+| `baza/robocze/petla-numerowania.sh` | nadaje numery DanacoLex nowym jednostkom | `dzienniki/petla-numerowania.log` |
+
+Łańcuch jest zamknięty: pobranie → wyciąg → wczytanie → cięcie → numer.
