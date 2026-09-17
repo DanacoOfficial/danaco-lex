@@ -93,6 +93,40 @@ class Silnik:
             except Exception as blad:
                 print(f"rozgrzewanie {nazwa} nie powiodło się: {blad}", flush=True)
 
+    # ──────────────────────────── przegladanie ──────────────────────────
+
+    def przegladaj(self, sciezka: list[str], pytania: dict) -> dict:
+        """Polki przegladania: kodeksy, hasla przedmiotowe wydawcy, terytorium."""
+        pg = wspolne.postgres()
+        ile = min(int((pytania.get("limit") or ["200"])[0]), 1000)
+        if not sciezka:
+            wiersze = pg.pytaj(
+                "SELECT kod, nazwa, kolejnosc FROM wspolne.polka WHERE poziom='polka' "
+                "ORDER BY kolejnosc")
+            return {"polki": [{"kod": w["kod"], "nazwa": w["nazwa"],
+                               "adres": f"/przegladaj/{w['kod']}"} for w in wiersze]}
+        if sciezka[0] == "haslo" and len(sciezka) == 2:
+            wiersze = pg.pytaj(
+                """SELECT a.nr, a.eli, a.skrot, a.tytul, a.w_mocy
+                     FROM akty.akt_haslo ah JOIN akty.akt a ON a.id = ah.akt_id
+                    WHERE ah.haslo_id = %(h)s AND a.w_mocy
+                    ORDER BY a.rok DESC NULLS LAST, a.tytul LIMIT %(ile)s""",
+                {"h": int(sciezka[1]), "ile": ile})
+            return {"haslo": sciezka[1], "aktow": len(wiersze),
+                    "akty": [{"nr": wspolne.numer(w["nr"]) if w["nr"] else None,
+                              "eli": w["eli"], "skrot": w["skrot"],
+                              "tytul": w["tytul"]} for w in wiersze]}
+        wiersze = pg.pytaj(
+            "SELECT poziom, kod, nazwa, aktow, nr, adres FROM wspolne.polka "
+            "WHERE rodzic = %(k)s ORDER BY kolejnosc LIMIT %(ile)s",
+            {"k": sciezka[0], "ile": ile})
+        return {"polka": sciezka[0], "pozycji": len(wiersze),
+                "pozycje": [{"kod": w["kod"], "nazwa": w["nazwa"], "aktow": w["aktow"],
+                             "nr": wspolne.numer(w["nr"]) if w["nr"] else None,
+                             "adres": w["adres"] or (f"/przegladaj/haslo/{w['kod']}"
+                                                     if w["poziom"] == "haslo" else None)}
+                            for w in wiersze]}
+
     # ───────────────────────────── zapytanie ────────────────────────────
 
     def zapytanie(self, tekst: str, stan_na: str | None = None, limit: int = 10,
@@ -372,6 +406,13 @@ class Obsluga(BaseHTTPRequestHandler):
     def _kieruj_get(self, czesci: list[str], pytania: dict) -> None:
         if not czesci or czesci == ["stan"]:
             self._odpowiedz(200, SILNIK.stan())
+            return
+
+        # Przegladanie bez znajomosci numeru: polki wydawcy — kodeksy, hasla
+        # przedmiotowe, terytorium. `/przegladaj` daje polki, `/przegladaj/<kod>`
+        # ich zawartosc, `/przegladaj/haslo/<id>` akty opisane danym haslem.
+        if czesci and czesci[0] == "przegladaj":
+            self._odpowiedz(200, SILNIK.przegladaj(czesci[1:], pytania))
             return
 
         if czesci[0] == "danacolex" and len(czesci) == 2:
