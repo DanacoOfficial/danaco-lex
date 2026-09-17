@@ -306,7 +306,13 @@ class Ladowarka:
             " poziom_obowiazywania, naglowek_kompletny, plik_zrodlowy, nr, bieg) "
             "VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,"
             "nextval('wspolne.danacolex_nr_seq'),%s) "
-            "ON CONFLICT (klucz, bieg) DO NOTHING RETURNING id",
+            # Klucz jednoznaczny nie może obejmować znacznika biegu: ten sam akt
+            # wczytany drugim biegiem wchodził wtedy po raz drugi i dostawał
+            # wiersz bez numeru DanacoLex (adres trwały w rejestrze był już
+            # zajęty). Tak powstało 2 614 dubli 16.09 i kolejne 601 w nocy
+            # 17.09. Adres pozycji jest jednoznaczny sam z siebie i on
+            # rozstrzyga — pilnuje tego `akt_miejscowy_adres_jednoznaczny`.
+            "ON CONFLICT (wojewodztwo, rok, pozycja) DO NOTHING RETURNING id",
             (klucz, woj, rok, poz, r.get("publikator"), r.get("data_ogloszenia"),
              r.get("typ"), r.get("typ_surowy"), (r.get("numer_aktu") or None),
              organ_id, r.get("organ"), r.get("data_podjecia"), r.get("przedmiot"),

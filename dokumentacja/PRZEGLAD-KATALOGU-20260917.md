@@ -136,3 +136,28 @@ Poprawione w dwóch krokach, bo pierwszy był mój błąd:
 
 Rejestr cofnięcia: `naprawy.sciezki_duw_przed_20260917` ze ścieżką sprzed zmiany
 dla każdego z 260 805 aktów.
+
+## Duplikaty aktów miejscowych — zamknięte u źródła, nie tylko sprzątnięte
+
+Po pierwszym usunięciu 2 614 dubli wieczorem doszło **kolejnych 601** — z tego
+samego biegu `prawo-miejscowe-2026-09-16-dobor`, który wciąż pracuje. Sprzątanie
+bez naprawy przyczyny nie ma sensu, więc:
+
+1. **Przyczyna.** Ładowacz miał `ON CONFLICT (klucz, bieg) DO NOTHING`,
+   a klucz jednoznaczny tabeli obejmował `bieg`
+   (`akt_miejscowy_adres_idx (wojewodztwo, rok, pozycja, bieg)`). Ten sam akt
+   wczytany drugim biegiem wchodził więc po raz drugi. Numeru DanacoLex nie
+   dostawał, bo adres trwały w rejestrze był już zajęty — i to jedyne, co ten
+   duplikat odróżniało.
+2. **Zdjęte 601 dubli** wraz z ich jednostkami i tekstami; rejestr cofnięcia
+   `naprawy.akty_miejscowe_duble2_20260917`.
+3. **Klucz jednoznaczny bez znacznika biegu**: `akt_miejscowy_adres_jednoznaczny
+   (wojewodztwo, rok, pozycja)`, założony `CONCURRENTLY` na żywej bazie.
+4. **Ładowacz przepisany** na `ON CONFLICT (wojewodztwo, rok, pozycja)`.
+
+Od teraz drugi bieg nad tym samym materiałem nie zdubluje aktu — baza go nie
+przyjmie, a nie tylko rejestr numerów odmówi mu numeru.
+
+Ta sama wada siedzi w ładowaczu dzienników resortowych
+(`akt_resortowy_adres_idx` obejmuje `bieg`); tam ujawniła się dziś przy moim
+biegu i została cofnięta, ale klucza jeszcze nie poprawiono.
