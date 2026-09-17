@@ -1,0 +1,65 @@
+---
+name: KATEGORIE-I-FILTRY
+description: Przeglądanie w układzie serwisu prawniczego — kategorie dokumentów, podkategorie aktów i filtry z licznikami
+product: Danaco LEX
+version: 1.0.0
+date: 17.09.2026
+mark: zbudowane
+---
+
+# Kategorie i filtry — układ, który wskazał Operator
+
+Wzorzec: SIP LEX. **Nie drzewo katalogów, tylko kategorie dokumentów plus filtry
+z licznikami.** Zbudowane na naszych danych, liczniki wyliczone z góry
+(`wspolne.filtr`), więc odpowiedź nie liczy niczego po dwóch milionach wierszy.
+
+## Kategorie — `GET /kategorie`
+
+| kategoria | pozycji |
+|---|---:|
+| Orzeczenia i pisma urzędowe | 2 871 304 |
+| **Akty prawne** | **1 990 153** |
+| ├ Akty prawa miejscowego | 1 677 681 |
+| ├ Dz.U. i M.P. | 164 434 |
+| ├ Dzienniki UE | 108 209 |
+| ├ Dzienniki resortowe | 28 409 |
+| └ Akty korporacyjne | 11 420 |
+| Tezy z piśmiennictwa | 908 464 |
+| Linie orzecznicze | 553 466 |
+| Interpretacje podatkowe | 29 176 |
+| Komentarze i publikacje | 8 049 |
+
+Czego u nas nie ma wobec wzorca: Strefa szkoleń, Wzory i narzędzia, Procedury,
+Prawo.pl, Pomniki prawa, Projekty ustaw.
+
+## Filtry — `GET /kategorie/akty-prawne`
+
+| wymiar | pozycje |
+|---|---|
+| **Obowiązywanie** | Akt nieoceniany 78 044 · Akt utracił moc 65 913 · Akt obowiązujący 20 410 · Akt oczekujący 67 |
+| **Rodzaj** | Rozporządzenie 66 883 · Obwieszczenie 19 011 · Zarządzenie 18 843 · Postanowienie 17 161 … (46) |
+| **Wydawnictwo** | Dziennik Ustaw 97 788 · Monitor Polski 66 646 · dzienniki województw · Dz.U. UE · dzienniki resortowe · samorządy |
+| **Autorzy** | Prezydent RP 14 302 · Rada Ministrów 13 378 · Minister Finansów 9 112 … (60) |
+| **Dziedziny** | 30 pól w układzie LEX — niżej |
+| **Dekada** | 1918–2026 |
+
+## Dziedziny — 30 pól, nazwa w nazwę jak u wzorca
+
+Słownik ISAP jest płaski (2 476 haseł bez nadrzędności), więc piętro „dziedzina"
+zrobiliśmy sami: `baza/indeksy/mapa_haslo_dziedzina.py` — cała mapa w jednym
+pliku, hasło rozpoznaje wzorzec nazwy, wzorce czytane od najwęższego do
+najszerszego, `wyjątki` zdejmują zachłanność rdzenia.
+
+**675 haseł ma dziedzinę (138 371 przypisań); 688 haseł zostaje bez niej
+(39 636).** Hasło bez dopasowania nie dostaje dziedziny na siłę.
+
+### Trzy pułapki złapane po drodze
+
+| pułapka | szkoda | poprawka |
+|---|---|---|
+| `umow` w prawie cywilnym | „umowy międzynarodowe", 9 418 aktów, szło do cywilnego | prawo międzynarodowe czytane wcześniej |
+| `rodo` bez granicy wyrazu | łapało „naRODOwe", „międzynaRODOwe", „ochrona śRODOwiska" — **11 976 aktów w Ochronie danych osobowych** | wzorce dopasowywane od początku wyrazu (`\b`) |
+| `sad` bez granicy wyrazu | łapało „zaSADy" | jak wyżej |
+
+Sprawdzian jest jawny: `--diagnoza` wypisuje 25 najcięższych wzorców razem
+z tym, co złapały — tak znaleziono wszystkie trzy.

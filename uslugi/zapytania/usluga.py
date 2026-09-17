@@ -95,8 +95,41 @@ class Silnik:
 
     # ──────────────────────────── przegladanie ──────────────────────────
 
+    def kategorie(self, sciezka: list[str], pytania: dict) -> dict:
+        """Kategorie dokumentow i filtry z licznikami — uklad serwisu prawniczego.
+
+        `/kategorie` — kategorie i podkategorie; `/kategorie/<kod>` — filtry tej
+        kategorii (obowiazywanie, rodzaj, wydawnictwo, organ, dziedzina, dekada).
+        Liczniki stoja wyliczone w `wspolne.filtr`, wiec odpowiedz nie liczy
+        niczego po dwoch milionach wierszy.
+        """
+        pg = wspolne.postgres()
+        ile = min(int((pytania.get("limit") or ["25"])[0]), 500)
+        if not sciezka:
+            kat = pg.pytaj("SELECT kod, nazwa, ile FROM wspolne.filtr "
+                           "WHERE kategoria='kategorie' ORDER BY ile DESC")
+            pod = pg.pytaj("SELECT kod, nazwa, ile FROM wspolne.filtr "
+                           "WHERE kategoria='akty-prawne' AND wymiar='podkategoria' "
+                           "ORDER BY ile DESC")
+            return {"kategorie": [
+                {"kod": k["kod"], "nazwa": k["nazwa"], "ile": k["ile"],
+                 "adres": f"/kategorie/{k['kod']}",
+                 **({"podkategorie": [{"nazwa": p["nazwa"], "ile": p["ile"]} for p in pod]}
+                    if k["kod"] == "akty-prawne" else {})}
+                for k in kat]}
+        wiersze = pg.pytaj(
+            "SELECT wymiar, kod, nazwa, ile FROM wspolne.filtr "
+            " WHERE kategoria=%(k)s AND wymiar <> 'podkategoria' ORDER BY wymiar, ile DESC",
+            {"k": sciezka[0]})
+        filtry: dict[str, list] = {}
+        for w in wiersze:
+            filtry.setdefault(w["wymiar"], [])
+            if len(filtry[w["wymiar"]]) < ile:
+                filtry[w["wymiar"]].append({"nazwa": w["nazwa"], "ile": w["ile"]})
+        return {"kategoria": sciezka[0], "filtry": filtry}
+
     def przegladaj(self, sciezka: list[str], pytania: dict) -> dict:
-        """Polki przegladania: kodeksy, hasla przedmiotowe wydawcy, terytorium."""
+        """Polki przegladania: dziedziny, rodzaje, ustawy kodeksowe, terytorium."""
         pg = wspolne.postgres()
         ile = min(int((pytania.get("limit") or ["200"])[0]), 1000)
         if not sciezka:
@@ -414,6 +447,10 @@ class Obsluga(BaseHTTPRequestHandler):
         # Przegladanie bez znajomosci numeru: polki wydawcy — kodeksy, hasla
         # przedmiotowe, terytorium. `/przegladaj` daje polki, `/przegladaj/<kod>`
         # ich zawartosc, `/przegladaj/haslo/<id>` akty opisane danym haslem.
+        if czesci and czesci[0] == "kategorie":
+            self._odpowiedz(200, SILNIK.kategorie(czesci[1:], pytania))
+            return
+
         if czesci and czesci[0] == "przegladaj":
             self._odpowiedz(200, SILNIK.przegladaj(czesci[1:], pytania))
             return
