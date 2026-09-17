@@ -721,7 +721,24 @@ def _rozbierz(tekst: str, przedmiot: str | None, wytnij_tabele: bool) -> Wynik:
                 )
 
     czesc_normatywna = _sklej(korpus_w[pierwszy_paragraf_w:])
-    for j in jednostki:
+    # Zwrot zmieniajacy stoi w paragrafie, ktory zmiane wprowadza, a cudza numeracja
+    # wylewa sie do jego punktow (`2) §2 otrzymuje brzmienie: "§ 2. ..."`), gdzie zadne
+    # z czterech zabezpieczen jej juz nie tlumaczy. Sygnal nalezy wiec do calej galezi:
+    # dziecko dziedziczy go po rodzicu. Warunek dodatkowy jest sprawdzianem, nie miara:
+    # wlasna numeracja paragrafow musi byc ciagla 1..k — wtedy luki nie ma z definicji.
+    # Zmierzone na 2 000 aktach z kolejki: przepuszczonych 237 -> 358, wszystkie dolozone
+    # z numeracja ciagla, zero nowych aktow z dziura. LUKA-NUMERACJI-UCHWALY-BUDZETOWE.md.
+    wlasne = [j.oznaczenie for j in jednostki if j.poziom == "paragraf"]
+    ciagla = [x for x in wlasne if x.isdigit()] == [str(n) for n in range(1, len(wlasne) + 1)]
+    zmieniajaca = [False] * len(jednostki)
+    if ciagla:
+        for i, j in enumerate(jednostki):
+            wlasny = bool(WZ_JEDNOSTKA_ZMIENIAJACA.search(_bez_cytatow(j.tekst)))
+            rodzic = j.rodzic
+            zmieniajaca[i] = wlasny or (rodzic is not None and zmieniajaca[rodzic])
+    for i, j in enumerate(jednostki):
+        if zmieniajaca[i]:
+            continue
         if _znacznik_zostal(j.tekst):
             return Wynik([], "znacznik paragrafu został w treści jednostki — luka w numeracji", miara)
 

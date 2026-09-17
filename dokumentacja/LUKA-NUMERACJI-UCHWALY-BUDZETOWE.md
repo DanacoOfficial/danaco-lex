@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Stan | rozpoznane 17 września 2026, **naprawa niewykonana** |
+| Stan | rozpoznane i **naprawione 17 września 2026** (poprawka w kodzie, zmierzona) |
 | Powód w kolejce | `segmentacja: znacznik paragrafu został w treści jednostki — luka w numeracji` |
 | Aktów | 45 541 — największa pojedyncza grupa odrzutów rozbioru prawa miejscowego |
 
@@ -68,3 +68,39 @@ z dziurawą numeracją wpuszczonym po cichu; jej rozluźnienie na ślepo zamieni
 45 541 aktów w kolejce na nieznaną liczbę aktów z niepełnym rozbiorem w bazie.
 Sprawdzenie wymaga uruchomienia rozbioru na próbce, czego w tej chwili nie mogę
 zrobić — zapisuję więc rozpoznanie, a nie zmianę w kodzie.
+
+## Sprawdzenie i poprawka — wykonane 17 września
+
+Sonda na przykładzie z tego opisu potwierdziła hipotezę co do joty: znacznik, który
+zapala bramkę, stoi **nie w § 1**, lecz w jego punkcie:
+
+```
+punkt 2: „…dochody majątkowe w kwocie 6 890 971,84 zł."; 2) §2 otrzymuje brzmienie:
+         "§ 2. Ustala się wydatki budżetu gminy w łącznej kwocie 45 402 095,34 zł…
+```
+
+Zwrot zmieniający („W uchwale nr … wprowadza się następujące zmiany") niesie rodzic,
+a bramkę zapala dziecko — żadne z czterech zabezpieczeń nie sięgało w dół drzewa.
+
+**Poprawka:** sygnał aktu zmieniającego dziedziczy się po rodzicu na całą gałąź,
+ale **wyłącznie wtedy, gdy własna numeracja paragrafów jest ciągła 1..k**. Drugi
+warunek jest sprawdzianem liczonym na każdym akcie, nie próbką: przy numeracji
+ciągłej luki nie ma z definicji, więc znacznik w treści jest cudzą numeracją.
+
+| próbka 2 000 aktów z kolejki (ziarno 20260917) | aktów |
+|---|---:|
+| przechodzi przed poprawką | 237 |
+| przechodzi po poprawce | **358** |
+| dołożonych przez poprawkę | +121 (+51 %) |
+| z dołożonych — z dziurą we własnej numeracji | **0** |
+
+Sam sygnał dziedziczony, bez warunku ciągłości, przepuszczał 360 aktów — dwa z nich
+miały dziurę. Warunek ciągłości te dwa zatrzymał, kosztem niczego.
+
+Przeniesione na całą grupę: poprawka odblokowuje **około 2 700 z 45 541** uchwał.
+Reszta zostaje w kolejce, bo ma rzeczywistą dziurę w numeracji własnej — to inna
+wada (paragraf bez znaku § albo paragraf wchłonięty przez poprzednika), nie ta.
+
+Testy `baza/segmentacja/test_lokalne_jednostki.py` — 37 przechodzi, w tym
+`test_paragraf_poza_kolejnoscia_odklada_akt`, który pilnuje, żeby akt z § 7 po § 1
+nadal szedł do kolejki.
