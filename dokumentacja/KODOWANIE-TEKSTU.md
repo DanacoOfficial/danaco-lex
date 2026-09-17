@@ -129,3 +129,40 @@ w międzyczasie. **Dopóki pobieranie trwa, dyżur ma chodzić.**
 | Pozostało z wadą | 0 | 0 |
 
 Cofnięcie: `baza/robocze/kodowanie-*-20260916`.
+
+## Wyrażenie regularne na kolumnie tekstu prawa miejscowego — zapora, nie sam warunek
+
+**Wada zmierzona 17 września, 03:33.** Kontrola kodowania
+(`baza/naprawy/24_kodowanie_prawo_miejscowe.py`) puszczała wzorzec po całej
+kolumnie `prawo_miejscowe_budowa.tekst_aktu`. Najdłuższy akt ma **288 136 100
+znaków**; dopasowanie wzorca do takiej wartości żąda bufora ponad 1 GB, a serwer
+odmawia:
+
+```
+ERROR:  invalid memory alloc request size 1152593972
+FATAL:  terminating background worker "parallel worker" due to administrator command
+```
+
+Skutek był gorszy, niż wygląda: padało **całe zapytanie**, więc kontrola nie
+dawała wyniku dla żadnego aktu — nie tylko dla tego jednego. Zapis do bazy w tym
+czasie żaden nie szedł, więc danych to nie ruszyło.
+
+**Sam warunek `length(tekst) <= 40 000 000` nie wystarcza.** Planista może
+policzyć wzorzec przed warunkiem i wtedy pada tak samo — zmierzone: wersja płaska
+przewraca się po 29 sekundach. Działa dopiero zapora optymalizatora:
+
+```sql
+SELECT akt_id, tekst FROM (
+  SELECT akt_id, tekst FROM prawo_miejscowe_budowa.tekst_aktu
+   WHERE length(tekst) <= 40000000 OFFSET 0) z
+ WHERE z.tekst ~ '[…]'
+```
+
+`OFFSET 0` blokuje przeniesienie warunku, więc wzorzec widzi wyłącznie wiersze
+poniżej progu. Całą tabelę przechodzi wtedy w 4 min 33 s.
+
+**Akty ponad progiem nie znikają w ciszy** — jest ich 100 i każdy trafia do
+`kontrola/kodowanie-pm-odrzucone.tsv` z powodem `tekst-ponad-prog-kontroli-kodowania`.
+
+Pozostałe kolumny tekstu są bezpieczne: najdłuższe brzmienie ma 6,6 mln znaków,
+najdłuższa jednostka miejscowa 9,5 mln — rząd wielkości poniżej granicy alokacji.

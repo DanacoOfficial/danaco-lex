@@ -31,6 +31,14 @@ BIEG = os.environ.get("BIEG", "kodowanie-prawo-miejscowe-20260916")
 COFNIECIE = f"{KORZEN}/baza/robocze/{BIEG}"
 RAPORT = f"{KORZEN}/kontrola/kodowanie-pm-odrzucone.tsv"
 PACZKA = 500
+# Próg długości tekstu, powyżej którego nie puszczamy wyrażenia regularnego.
+# Najdłuższy akt prawa miejscowego ma 288 136 100 znaków; dopasowanie wzorca do
+# takiej wartości żąda bufora ponad 1 GB, a PostgreSQL odmawia:
+# „invalid memory alloc request size 1152593972" (17.09.2026, 03:33). Zapytanie
+# padało razem ze swoimi procesami pomocniczymi, czyli kontrola kodowania nie
+# dawała wyniku dla ŻADNEGO aktu, nie tylko dla tego jednego.
+# Akty powyżej progu nie znikają w ciszy — idą do raportu z powodem.
+PROG_TEKSTU = int(os.environ.get("DANACO_LIMIT_TEKSTU", "40000000"))
 
 
 def pliki_z_wada():
@@ -66,12 +74,33 @@ def napraw_plik(sciezka, raport, L):
 
 
 def napraw_baze(pol, raport, L):
+    # Akty ponad progiem: wymieniamy je z powodu, zanim cokolwiek policzymy.
     with pol.cursor() as k:
-        k.execute(f"SELECT akt_id, tekst FROM prawo_miejscowe_budowa.tekst_aktu "
-                  f"WHERE tekst ~ '[{kod.ZNAMIONA_PEWNE}]'")
-        wiersze = k.fetchall()
-    L["baza-znaleziono"] = len(wiersze)
+        k.execute("SELECT akt_id FROM prawo_miejscowe_budowa.tekst_aktu "
+                  "WHERE length(tekst) > %s", (PROG_TEKSTU,))
+        ponad = [w[0] for w in k.fetchall()]
+    for akt_id in ponad:
+        raport.write(f"akt_id={akt_id}\ttekst-ponad-prog-kontroli-kodowania\t{BIEG}\n")
+    L["baza-ponad-progiem"] = len(ponad)
+
+    # Kursor po stronie serwera: wierszy z wadą bywa dużo, a każdy niesie cały
+    # tekst aktu — fetchall wciągał je wszystkie do pamięci procesu naraz.
+    L["baza-znaleziono"] = 0
     partia = []
+    with pol.cursor(name="kodowanie_pm") as k:
+        k.itersize = 200
+        # Sam warunek długości nie wystarcza: planista i tak potrafi policzyć
+        # wyrażenie regularne przed nim i pada na najdłuższym akcie. `OFFSET 0`
+        # w podzapytaniu jest zaporą optymalizatora — dopiero wtedy wzorzec widzi
+        # wyłącznie wiersze poniżej progu. Zmierzone 17.09: wersja płaska padała
+        # po 29 s, wersja z zaporą przechodzi całą tabelę w 4 min 33 s.
+        k.execute(f"""
+            SELECT akt_id, tekst FROM (
+              SELECT akt_id, tekst FROM prawo_miejscowe_budowa.tekst_aktu
+               WHERE length(tekst) <= %s OFFSET 0) z
+             WHERE z.tekst ~ '[{kod.ZNAMIONA_PEWNE}]'""", (PROG_TEKSTU,))
+        wiersze = list(k)
+    L["baza-znaleziono"] = len(wiersze)
     for akt_id, tekst in wiersze:
         nowy = kod.napraw(tekst)
         if nowy == tekst:
