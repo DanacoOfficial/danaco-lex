@@ -178,3 +178,23 @@ na żywej bazie: `akt_miejscowy_adres_jednoznaczny`,
 `akt_resortowy_adres_jednoznaczny`, `akt_samorzadu_oznaczenie_jednoznaczne`.
 Od teraz duplikat nie wchodzi do bazy — nie trzeba go wykrywać po tym, że nie
 dostał numeru DanacoLex.
+
+## Dzienniki biegów znikają z dysku — zdarzenie do wyjaśnienia
+
+Między 04:10 a 05:00 liczba plików `.log` w `dzienniki/` spadła **492 → 128 → 57
+→ 33**, a w tym czasie zniknął też `/danaco/programy/postgresql-18/srodowisko.sh`
+(odtworzony, opis w `PRZEGLAD-RECZNY-20260917.md`). Kasowanie idzie od
+najstarszych; dzienniki dzisiejszych pętli na razie zostają.
+
+Żaden z moich biegów tego nie robi, a jedyna pętla sprzątająca w projekcie
+(`kontrola/potok_sprzatania.py`) usuwa wyłącznie PDF-y prawa miejscowego, których
+tekst stoi już w składzie — dziennik biegu nie jest w jej zasięgu.
+
+**Co z tego wynika praktycznie:** dziennik biegu nie jest trwałym zapisem ustaleń.
+Liczby, wykazy odrzutów i powody, które mają przetrwać, muszą iść do dokumentacji
+w repozytorium albo do rejestru w bazie — nie do pliku w `dzienniki/`.
+
+Stan wykazów na 05:00: `kontrola/*.tsv` — 46 plików, `dzienniki/braki-domykanie/`
+— 140 plików. Pobieranie mazowieckiego pracuje dalej, mimo że jego dziennik
+zniknął: proces pisze do skasowanego pliku, więc postęp widać już tylko po
+liczbie plików w składzie.
