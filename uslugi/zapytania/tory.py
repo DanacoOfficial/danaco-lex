@@ -14,6 +14,7 @@ po rangach.
 """
 from __future__ import annotations
 
+import os
 import json
 import math
 import re
@@ -759,6 +760,89 @@ class TorPelnotekstowy:
 
 
 # ───────────────────────────── tor wektorowy ────────────────────────────────
+
+
+class TorPrawaMiejscowego:
+    """Uchwały rad gmin, zarządzenia wójtów, rozstrzygnięcia nadzorcze — 11,5 mln
+    jednostek redakcyjnych prawa miejscowego.
+
+    Gałąź stała w bazie od początku, ale usługa jej nie pytała: tory opisowe
+    znały wyłącznie `akty` (Dz.U. i M.P.). Prawnik pytający o „opłata targowa
+    Czempiń" dostawał ustawę o opłatach, nigdy uchwały, która tę opłatę ustala.
+
+    Tor jest **osobną listą** składaną RRF-em razem z pozostałymi, a nie
+    domieszką do listy centralnej: prawo miejscowe odpowiada na inne pytania
+    i nie ma się przepychać z ustawą o ten sam wiersz wyniku. Trafienia mają
+    `rodzaj='jednostka-miejscowa'`, więc złożenie RAG (skład aktów centralnych)
+    ich nie dotyczy i nie zgłasza braku.
+
+    Podstawa: indeks `jednostka_miejscowa_tekst_tsv`
+    (GIN, `to_tsvector('polski', left(tekst, 200000))`).
+    """
+
+    MIN_LITER = 4
+    MAKS_SLOW = 6
+    TOP_RANKINGU = 400
+    # Galaz prawa miejscowego stoi jeszcze w schemacie budowy; `wspolne.schemat`
+    # doklada przyrostek publikacji, ktory dla `akty` jest juz pusty.
+    SCHEMAT = os.environ.get("LEX_SCHEMAT_PRAWO_MIEJSCOWE", "prawo_miejscowe_budowa")
+
+    def szukaj(self, zapytanie: str, ile: int = 10) -> list[Trafienie]:
+        pg = wspolne.postgres()
+        wiersz = pg.pytaj("SELECT plainto_tsquery('polski', %(q)s)::text AS t",
+                          {"q": zapytanie})
+        zap = (wiersz[0]["t"] if wiersz else "") or ""
+        if not zap.strip():
+            return []
+        pm = self.SCHEMAT
+        w = wspolne.schemat
+        wiersze = pg.pytaj(
+            f"""WITH ranking AS (
+                   SELECT j.id, j.akt_id, j.oznaczenie, j.sciezka,
+                          ts_rank_cd(to_tsvector('polski', left(j.tekst, 200000)),
+                                     %(zap)s::tsquery, 2|32) AS miara
+                     FROM {pm}.jednostka_redakcyjna j
+                    WHERE to_tsvector('polski', left(j.tekst, 200000)) @@ %(zap)s::tsquery
+                    ORDER BY miara DESC
+                    LIMIT %(top)s
+                 )
+                 SELECT r.id, i.nr, r.oznaczenie, r.sciezka, r.miara,
+                        a.przedmiot, a.typ, a.wojewodztwo, a.rok, a.pozycja, a.organ_surowy
+                   FROM ranking r
+                   JOIN {pm}.akt_miejscowy a ON a.id = r.akt_id
+                   -- numer DanacoLex jednostki stoi w rejestrze wspolnym, nie w tabeli
+                   LEFT JOIN {w('wspolne')}.indeks i
+                          ON i.schemat = '{pm}' AND i.tabela = 'jednostka_redakcyjna'
+                         AND i.klucz = r.id
+                  ORDER BY r.miara DESC, r.id
+                  LIMIT %(ile)s""",
+            {"zap": zap, "ile": ile, "top": self.TOP_RANKINGU},
+        )
+        return [
+            Trafienie(
+                x["id"],
+                self._etykieta(x),
+                "prawo-miejscowe",
+                float(x["miara"]),
+                akt_skrot=None,
+                eli=f'DzUrzWoj/{x["wojewodztwo"]}/{x["rok"]}/{x["pozycja"]}',
+                oznaczenie=x["sciezka"],
+                rodzaj="jednostka-miejscowa",
+                nr=x["nr"],
+            )
+            for x in wiersze
+        ]
+
+    @staticmethod
+    def _etykieta(x: dict) -> str:
+        organ = (x.get("organ_surowy") or "").strip().rstrip(",")
+        przedmiot = (x.get("przedmiot") or "").strip()
+        czlony = [x["sciezka"] or "", (x.get("typ") or "akt prawa miejscowego")]
+        if organ:
+            czlony.append(organ)
+        if przedmiot:
+            czlony.append(przedmiot[:160])
+        return " · ".join(c for c in czlony if c)
 
 
 class TorWektorowy:

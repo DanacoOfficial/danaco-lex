@@ -56,6 +56,7 @@ class Silnik:
         self.doslowny = tory.TorDoslowny()
         self.pelnotekstowy = tory.TorPelnotekstowy()
         self.wektorowy = tory.TorWektorowy()
+        self.miejscowy = tory.TorPrawaMiejscowego()
         self.sklad = zlozenie.Sklad()
 
     def rozgrzej(self) -> None:
@@ -78,6 +79,7 @@ class Silnik:
             ("indeks pełnotekstowy", lambda: self.pelnotekstowy.szukaj("rozgrzewka", 1)),
             ("model zanurzeń", lambda: self.wektorowy.szukaj("rozgrzewka",
                                                              "lex_przepisy", 1)),
+            ("prawo miejscowe", lambda: self.miejscowy.szukaj("rozgrzewka", 1)),
             ("indeks składu", lambda: self.sklad.jednostka(
                 zlozenie.KluczJednostki("KC", "1"))),
         ):
@@ -142,6 +144,13 @@ class Silnik:
             except Exception as blad:
                 pominieto.append(f"wektorowy niedostępny: {blad}")
             zegar.etap("tor_wektorowy")
+            # Prawo miejscowe idzie osobna lista: odpowiada na inne pytania niz
+            # ustawa i nie ma sie z nia przepychac o ten sam wiersz wyniku.
+            try:
+                listy["prawo-miejscowe"] = self.miejscowy.szukaj(tekst, limit)
+            except Exception as blad:
+                pominieto.append(f"prawo miejscowe niedostępne: {blad}")
+            zegar.etap("tor_prawa_miejscowego")
 
         zlozone = rrf.zloz(listy, na_czolo=czolo, limit=limit)
         zegar.etap("rrf")
