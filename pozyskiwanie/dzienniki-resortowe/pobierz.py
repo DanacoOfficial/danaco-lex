@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import os
 import re
 import ssl
 import sys
@@ -162,7 +163,9 @@ def zapisz_wykaz(katalog: str, rok: int, pozycje: list[dict]) -> None:
             klucz(wpis, "title"),
         ]
         wiersze.append("\t".join(p.replace("\t", " ").replace("\n", " ") for p in pola))
-    cel.write_text("\n".join(wiersze) + "\n", encoding="utf-8")
+    tymczasowy = cel.with_suffix(".tsv.tmp")
+    tymczasowy.write_text("\n".join(wiersze) + "\n", encoding="utf-8")
+    os.replace(tymczasowy, cel)
 
 
 def czytaj_rejestr() -> list[dict]:
@@ -193,6 +196,124 @@ def lata_publikatora(host: str, kod: str) -> list[int]:
             pole = klucz(wpis, "years")
             return [int(r) for r in re.findall(r"\d{4}", pole)]
     return []
+
+
+def sciezka_roznicy(data: str) -> Path:
+    """Plik z listą braków — poza składem, obok metryk roczników."""
+    return WYKAZY / f"_roznica-{data}.tsv"
+
+
+NAGLOWEK_ROZNICY = "tor\tskrot\tkatalog\trok\tpoz"
+
+
+def braki_publikatora(
+    host: str,
+    kod: str,
+    galaz: str,
+    katalog: str,
+    skrot: str,
+    od_roku: int,
+    do_roku: int,
+) -> tuple[list[tuple[str, str, str, int, str]], int]:
+    """Pozycje wykazu wydawcy, dla których na dysku nie ma treści.
+
+    Zwraca listę wierszy różnicy oraz liczbę pozycji deklarowanych przez wydawcę.
+    """
+    braki: list[tuple[str, str, str, int, str]] = []
+    deklarowane = 0
+    for rok in [r for r in lata_publikatora(host, kod) if od_roku <= r <= do_roku]:
+        pozycje = wykaz_rocznika(host, kod, rok)
+        zapisz_wykaz(katalog, rok, pozycje)
+        for wpis in pozycje:
+            if not do_pobrania(wpis):
+                continue
+            deklarowane += 1
+            poz = klucz(wpis, "pos")
+            cel = sciezka_aktu(galaz, katalog, skrot, rok, poz)
+            if not (cel.exists() and cel.stat().st_size > PROG_ZNAKOW):
+                braki.append(("eli", skrot, katalog, rok, poz))
+    return braki, deklarowane
+
+
+def zapisz_roznice(wiersze: list[tuple[str, str, str, int, str]], cel: Path) -> None:
+    """Dopisanie różnicy do wspólnego pliku — oba tory piszą do tego samego."""
+    cel.parent.mkdir(parents=True, exist_ok=True)
+    istniejace: list[str] = []
+    if cel.exists():
+        istniejace = [w for w in cel.read_text(encoding="utf-8").splitlines() if w.strip()]
+        istniejace = [w for w in istniejace if w != NAGLOWEK_ROZNICY]
+    nowe = [f"{t}\t{s}\t{k}\t{r}\t{int(p):05d}" for t, s, k, r, p in wiersze]
+    razem = sorted(dict.fromkeys(istniejace + nowe))
+    tymczasowy = cel.with_suffix(".tsv.tmp")
+    tymczasowy.write_text("\n".join([NAGLOWEK_ROZNICY] + razem) + "\n", encoding="utf-8")
+    os.replace(tymczasowy, cel)
+
+
+def roznica(wybrane: set[str] | None, od_roku: int, do_roku: int, data: str) -> None:
+    """Porównanie wykazu wydawcy z zawartością dysku dla toru ELI."""
+    cel = sciezka_roznicy(data)
+    for publikator in czytaj_rejestr():
+        skrot = publikator["skrot"]
+        if wybrane and skrot not in wybrane:
+            continue
+        if publikator["kod"].startswith("GOVPL_"):
+            continue
+        try:
+            wiersze, deklarowane = braki_publikatora(
+                publikator["host"],
+                publikator["kod"],
+                GALEZIE[publikator["grupa"]],
+                publikator["katalog"],
+                skrot,
+                od_roku,
+                do_roku,
+            )
+        except Exception as blad:
+            print(f"{skrot} BLAD roznicy: {blad}", flush=True)
+            continue
+        zapisz_roznice(wiersze, cel)
+        print(f"{skrot} deklarowane={deklarowane} brakuje={len(wiersze)}", flush=True)
+    print(f"roznica zapisana: {cel}", flush=True)
+
+
+def bieg_z_roznicy(plik: Path, tor: str = "eli") -> None:
+    """Pobranie dokładnie tych pozycji, które wskazuje plik różnicy."""
+    po_skrocie = {p["skrot"]: p for p in czytaj_rejestr()}
+    licznik = {"nowy": 0, "byl": 0, "pusty": 0, "blad": 0}
+    zadania: list[tuple[dict, int, str]] = []
+    for wiersz in plik.read_text(encoding="utf-8").splitlines():
+        if not wiersz.strip() or wiersz.startswith("tor\t"):
+            continue
+        pola = wiersz.split("\t")
+        if len(pola) < 5 or pola[0] != tor:
+            continue
+        publikator = po_skrocie.get(pola[1])
+        if publikator:
+            zadania.append((publikator, int(pola[3]), pola[4]))
+    with ThreadPoolExecutor(max_workers=WATKI) as pula:
+        zlecenia = [
+            pula.submit(
+                jeden_akt,
+                p["host"],
+                GALEZIE[p["grupa"]],
+                p["kod"],
+                p["katalog"],
+                p["skrot"],
+                rok,
+                poz,
+            )
+            for p, rok, poz in zadania
+        ]
+        for zlecenie in as_completed(zlecenia):
+            try:
+                licznik[zlecenie.result()[0]] += 1
+            except Exception:
+                licznik["blad"] += 1
+    print(
+        f"z roznicy: zadania={len(zadania)} nowe={licznik['nowy']} byly={licznik['byl']} "
+        f"puste={licznik['pusty']} bledy={licznik['blad']}",
+        flush=True,
+    )
 
 
 def bieg(wybrane: set[str] | None, od_roku: int, do_roku: int) -> None:
@@ -228,7 +349,14 @@ def bieg(wybrane: set[str] | None, od_roku: int, do_roku: int) -> None:
             with ThreadPoolExecutor(max_workers=WATKI) as pula:
                 zlecenia = {
                     pula.submit(
-                        jeden_akt, host, galaz, kod, katalog, skrot, rok, klucz(wpis, "pos")
+                        jeden_akt,
+                        host,
+                        galaz,
+                        kod,
+                        katalog,
+                        skrot,
+                        rok,
+                        klucz(wpis, "pos"),
                     ): klucz(wpis, "pos")
                     for wpis in pozycje
                     if do_pobrania(wpis)
@@ -257,9 +385,21 @@ def main() -> int:
     parser.add_argument("--publikatory", help="skróty po przecinku, np. MZ,KGP")
     parser.add_argument("--od-roku", type=int, default=1990)
     parser.add_argument("--do-roku", type=int, default=2026)
+    parser.add_argument(
+        "--roznica",
+        action="store_true",
+        help="tylko porownanie wykazu wydawcy z dyskiem, bez pobierania",
+    )
+    parser.add_argument("--data", default=time.strftime("%Y%m%d"), help="stempel pliku roznicy")
+    parser.add_argument("--z-roznicy", help="pobranie pozycji wskazanych plikiem roznicy")
     args = parser.parse_args()
     wybrane = {s.strip().lower() for s in args.publikatory.split(",")} if args.publikatory else None
-    bieg(wybrane, args.od_roku, args.do_roku)
+    if args.z_roznicy:
+        bieg_z_roznicy(Path(args.z_roznicy))
+    elif args.roznica:
+        roznica(wybrane, args.od_roku, args.do_roku, args.data)
+    else:
+        bieg(wybrane, args.od_roku, args.do_roku)
     return 0
 
 

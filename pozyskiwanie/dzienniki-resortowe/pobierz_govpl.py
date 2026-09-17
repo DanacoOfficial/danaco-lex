@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import os
 import subprocess
 import sys
 import tempfile
@@ -33,7 +34,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from pobierz import GALEZIE, PROG_ZNAKOW, WYKAZY, klucz, pobierz, sciezka_aktu  # noqa: E402
+from pobierz import (  # noqa: E402
+    GALEZIE,
+    PROG_ZNAKOW,
+    WYKAZY,
+    pobierz,
+    sciezka_aktu,
+    sciezka_roznicy,
+    zapisz_roznice,
+)
 
 REJESTR = Path(__file__).resolve().parent / "publikatory_govpl.tsv"
 DZIENNIK = Path(__file__).resolve().parents[2] / "dzienniki" / "dzienniki-resortowe-govpl.log"
@@ -167,7 +176,76 @@ def zapisz_wykaz(katalog: str, rok: int, pozycje: list[dict]) -> None:
                 )
             )
         )
-    cel.write_text("\n".join(wiersze) + "\n", encoding="utf-8")
+    tymczasowy = cel.with_suffix(".tsv.tmp")
+    tymczasowy.write_text("\n".join(wiersze) + "\n", encoding="utf-8")
+    os.replace(tymczasowy, cel)
+
+
+def roznica(wybrane: set[str] | None, data: str) -> None:
+    """Porownanie rejestru gov.pl z zawartoscia dysku; dopisuje do tego samego pliku."""
+    cel = sciezka_roznicy(data)
+    for publikator in czytaj_rejestr():
+        skrot = publikator["skrot"]
+        if wybrane and skrot not in wybrane:
+            continue
+        galaz, katalog = GALEZIE[publikator["grupa"]], publikator["katalog"]
+        try:
+            wszystkie = rekordy(publikator["pageId"])
+        except Exception as blad:
+            print(f"{skrot} BLAD rejestru: {blad}", flush=True)
+            continue
+        po_latach: dict[int, list[dict]] = {}
+        for rekord in wszystkie:
+            adres = rok_i_pozycja(rekord)
+            if adres:
+                po_latach.setdefault(adres[0], []).append(rekord)
+        wiersze: list[tuple[str, str, str, int, str]] = []
+        deklarowane = 0
+        for rok in sorted(po_latach):
+            zapisz_wykaz(katalog, rok, po_latach[rok])
+            for rekord in po_latach[rok]:
+                deklarowane += 1
+                poz = str(rok_i_pozycja(rekord)[1])
+                sciezka = sciezka_aktu(galaz, katalog, skrot, rok, poz)
+                if not (sciezka.exists() and sciezka.stat().st_size > PROG_ZNAKOW):
+                    wiersze.append(("govpl", skrot, katalog, rok, poz))
+        zapisz_roznice(wiersze, cel)
+        print(f"{skrot} deklarowane={deklarowane} brakuje={len(wiersze)}", flush=True)
+    print(f"roznica zapisana: {cel}", flush=True)
+
+
+def bieg_z_roznicy(plik: Path) -> None:
+    """Pobranie pozycji toru gov.pl wskazanych plikiem roznicy."""
+    po_skrocie = {p["skrot"]: p for p in czytaj_rejestr()}
+    potrzebne: dict[str, set[tuple[int, int]]] = {}
+    for wiersz in plik.read_text(encoding="utf-8").splitlines():
+        pola = wiersz.split("\t")
+        if len(pola) < 5 or pola[0] != "govpl":
+            continue
+        potrzebne.setdefault(pola[1], set()).add((int(pola[3]), int(pola[4])))
+    licznik = {
+        "nowy": 0,
+        "byl": 0,
+        "pusty": 0,
+        "bez_adresu": 0,
+        "bez_strony": 0,
+        "bez_zalacznika": 0,
+        "blad": 0,
+    }
+    for skrot, adresy in sorted(potrzebne.items()):
+        publikator = po_skrocie.get(skrot)
+        if not publikator:
+            continue
+        galaz, katalog = GALEZIE[publikator["grupa"]], publikator["katalog"]
+        wybrane = [r for r in rekordy(publikator["pageId"]) if rok_i_pozycja(r) in adresy]
+        with ThreadPoolExecutor(max_workers=WATKI) as pula:
+            zlecenia = [pula.submit(jeden_akt, galaz, katalog, skrot, rekord) for rekord in wybrane]
+            for zlecenie in as_completed(zlecenia):
+                try:
+                    licznik[zlecenie.result()[0]] += 1
+                except Exception:
+                    licznik["blad"] += 1
+        print(f"{skrot} z roznicy: zadania={len(wybrane)} stan={licznik}", flush=True)
 
 
 def bieg(wybrane: set[str] | None) -> None:
@@ -230,9 +308,17 @@ def bieg(wybrane: set[str] | None) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--publikatory", help="skróty po przecinku, np. ms,mf")
+    parser.add_argument("--roznica", action="store_true", help="tylko porownanie z dyskiem")
+    parser.add_argument("--data", default=time.strftime("%Y%m%d"), help="stempel pliku roznicy")
+    parser.add_argument("--z-roznicy", help="pobranie pozycji wskazanych plikiem roznicy")
     args = parser.parse_args()
     wybrane = {s.strip().lower() for s in args.publikatory.split(",")} if args.publikatory else None
-    bieg(wybrane)
+    if args.z_roznicy:
+        bieg_z_roznicy(Path(args.z_roznicy))
+    elif args.roznica:
+        roznica(wybrane, args.data)
+    else:
+        bieg(wybrane)
     return 0
 
 

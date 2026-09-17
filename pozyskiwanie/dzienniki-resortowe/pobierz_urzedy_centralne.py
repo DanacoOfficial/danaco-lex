@@ -66,6 +66,8 @@ PUBLIKATORY = {
         "rocznik": "https://bip.aw.gov.pl/bip/dziennik-urzedowy/dzienniki-urzedowe/{rok}",
         "wzor_rocznika": r"/bip/dziennik-urzedowy/dzienniki-urzedowe/(\d{4})\b",
     },
+    # Publikator dziala, ale odcina adres po serii pobran — pelny rocznik
+    # schodzi dopiero powtarzanymi obrotami: baza/robocze/petla-resortowe-gum.sh.
     "gum": {
         "rodzaj": "sip",
         "watki": 2,  # serwis odcina adres po serii równoległych zapytań
@@ -85,7 +87,12 @@ PUBLIKATORY = {
         "rocznik": "https://dziennikurzedowy.utk.gov.pl/du/dzienniki/{rok}",
         "wzor_rocznika": r"/du/dzienniki/(\d{4})\b",
     },
+    # 17.09.2026: host stat.gov.pl przyjmuje polaczenie na porcie 443, ale nie
+    # odpowiada na zadanie — z danaco-server publikator jest nieosiagalny
+    # (blokada po stronie wydawcy, nie zmiana adresu; adres nadal wlasciwy).
+    # Internet Archive nie ma tych stron, wiec droga zastepczej nie ma.
     "gus": {
+        "niedostepny": "blokada wydawcy, sprawdzone 17.09.2026",
         "rodzaj": "gus",
         "katalog": "glownego-urzedu-statystycznego",
         "nazwa": "Dziennik Urzędowy Głównego Urzędu Statystycznego",
@@ -111,7 +118,18 @@ def przez_gniazdo(adres: str) -> bytes:
     adres serwera głównego po serii zapytań (GUM). Tunel podnosi się poleceniem
     `ssh -i ~/.ssh/id_ed25519_vps -N -D <port> danaco-data`."""
     wynik = subprocess.run(
-        ["curl", "-sk", "-L", "--socks5-hostname", SOCKS, "--max-time", "90", "-A", KLIENT, adres],
+        [
+            "curl",
+            "-sk",
+            "-L",
+            "--socks5-hostname",
+            SOCKS,
+            "--max-time",
+            "90",
+            "-A",
+            KLIENT,
+            adres,
+        ],
         capture_output=True,
         timeout=120,
     )
@@ -308,6 +326,12 @@ def bieg(wybrane: set[str], tylko_licz: bool) -> None:
         if wybrane and skrot not in wybrane:
             continue
         katalog = publikator["katalog"]
+        powod = publikator.get("niedostepny")
+        if powod:
+            # Publikator odnotowany jako nieosiagalny — piszemy o tym wprost,
+            # zeby bieg nie milczal i nie wygladal na udany.
+            zapisz(f"{skrot} POMINIETY: publikator niedostepny ({powod})")
+            continue
         try:
             lata = roczniki(publikator)
         except Exception as blad:
@@ -348,7 +372,9 @@ def main() -> int:
     parser.add_argument("--publikatory", help="skróty po przecinku, np. wug,gus")
     parser.add_argument("--licz", action="store_true", help="policz pozycje, nie pobieraj")
     args = parser.parse_args()
-    wybrane = {s.strip().lower() for s in args.publikatory.split(",")} if args.publikatory else set()
+    wybrane = (
+        {s.strip().lower() for s in args.publikatory.split(",")} if args.publikatory else set()
+    )
     bieg(wybrane, args.licz)
     return 0
 

@@ -1,4 +1,6 @@
 # grupa	kod_eli	host	skrot	katalog	nazwa
+# 17.09.2026: sprawdzone z danaco-server — edu.cba.gov.pl nie odpowiada
+# (przekroczenie czasu na /api/eli/acts). Potwierdza to, co nizej:
 # CBA odpowiada wylacznie z adresu danaco-system — pobranie idzie stamtad,
 # a pliki trafiaja do skladu przez rsync. Roczniki 2007–2011 maja zeszyty
 # (Volume>0) i innym adresem tresci — text.html oddaje dla nich 404.

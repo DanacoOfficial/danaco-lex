@@ -15,8 +15,10 @@ source /danaco/programy/postgresql-18/srodowisko.sh
 PSQL=psql
 
 echo "$(date -Is) start budowy indeksu"
-$PSQL -v ON_ERROR_STOP=1 -c "SET maintenance_work_mem = '2GB';
-  CREATE INDEX CONCURRENTLY IF NOT EXISTS jednostka_miejscowa_tekst_gin
+# Dwa osobne polecenia: psql zlepia wiele polecen w jedna transakcje,
+# a CREATE INDEX CONCURRENTLY w transakcji dziala odmowa.
+$PSQL -v ON_ERROR_STOP=1 -c "ALTER ROLE lex_budowa SET maintenance_work_mem = '2GB'"
+$PSQL -v ON_ERROR_STOP=1 -c "CREATE INDEX CONCURRENTLY IF NOT EXISTS jednostka_miejscowa_tekst_gin
       ON prawo_miejscowe_budowa.jednostka_redakcyjna
    USING gin (to_tsvector('polski', left(tekst, 200000)))" && echo "$(date -Is) indeks zbudowany"
 
