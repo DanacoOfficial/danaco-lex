@@ -31,7 +31,21 @@ POZIOMY = ("paragraf", "zalacznik")
 
 WSTAW = """
 WITH do_nadania AS (
-  SELECT j.id, j.sciezka, i.adres_trwaly AS adres_aktu,
+  SELECT j.id, i.adres_trwaly AS adres_aktu,
+         -- Ścieżka nie jest w akcie jednoznaczna: 94 680 par jednostek dzieli
+         -- ścieżkę z inną jednostką tego samego aktu (najczęściej „zał. N",
+         -- gdy uchwała niesie załącznik własny i załącznik uchwały zmienianej).
+         -- Adres trwały musi być jednoznaczny, więc drugie i dalsze wystąpienie
+         -- dostaje przyrostek z identyfikatorem wiersza. Kolejność do tego nie
+         -- wystarcza: bywa w akcie powtórzona razem ze ścieżką (120 jednostek),
+         -- co jest osobnym znaleziskiem o samym materiale. Bez przyrostka
+         -- 138 402 jednostki zostawały bez numeru po cichu — wpis przepadał
+         -- na ON CONFLICT.
+         j.sciezka || CASE WHEN EXISTS (
+                            SELECT 1 FROM prawo_miejscowe_budowa.jednostka_redakcyjna w
+                             WHERE w.akt_id = j.akt_id AND w.sciezka = j.sciezka
+                               AND (w.kolejnosc, w.id) < (j.kolejnosc, j.id))
+                           THEN '~' || j.id::text ELSE '' END AS sciezka,
          row_number() OVER (ORDER BY a.nr, j.kolejnosc, j.id) AS lp
     FROM prawo_miejscowe_budowa.akt_miejscowy a
     JOIN prawo_miejscowe_budowa.jednostka_redakcyjna j ON j.akt_id = a.id
