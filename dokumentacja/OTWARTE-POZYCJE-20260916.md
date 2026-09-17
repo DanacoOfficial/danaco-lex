@@ -195,3 +195,28 @@ jest wadą zasobu:
 Rozporządzeń, zarządzeń i uchwał w mocy bez jednostek zostaje 10 844, z czego
 10 813 ma pobrany tekst — to jest właściwy zapas na rozszerzenie bramek
 (znaczniki z literą, indeksy górne), nie na kolejny bieg tą samą metodą.
+
+## Dopisek — pliki składu krótsze niż próg: 354 → 2
+
+Kontrola składu wskazywała 354 naruszenia, w tym 352 pliki poniżej 200 B.
+Rozstrzygnięto każdy po materiale wydawcy, bo PDF-ów po weryfikacji na dysku
+już nie ma (skorowidz źródeł: 6 635 plików, żadnego z tej listy).
+
+- **91 aktów centralnych (DzU, MP)** — plik urywał się na nagłówku.
+  `pozyskiwanie/eli-sejm/dociag_krotkie.py` wziął tekst od wydawcy: wszystkie 91
+  wydłużone (np. DU/2002/389: 199 B → 4 182 B). Baza dostała ten tekst biegiem
+  `baza/naprawy/44_tekst_po_dociagu_krotkich.py` — **+356 067 znaków**, rejestr
+  cofnięcia `naprawy.tekst_przed_dociagiem_20260917`. Bieg 38 tych aktów nie
+  ruszał, bo leżą w rejestrze rozcinania stron dziennika; tu wolno, bo materiał
+  jest wprost od wydawcy, nie z cięcia.
+- **261 plików dzienników wojewódzkich** — `pozyskiwanie/akty-lokalne/dociag_krotkie_woj.py`
+  pobrał je u wydawcy trzema drogami i puścił OCR-em: **255 jest u wydawcy
+  dokładnie tak krótkich**, 4 wydłużone (nadal poniżej progu), 2 to nie akty.
+  To strony-przekładki dziennika („1 strona na tabelkę"), metryki załączników
+  i tabele bez warstwy tekstowej, których OCR nie czyta. Krótkość jest
+  własnością dokumentu wydawcy, nie wadą składu.
+
+Wykaz 259 potwierdzonych leży w `kontrola/krotkie-potwierdzone-u-wydawcy.txt`
+i kontrola składu je pomija, podając powód. Po zmianie: **2 naruszenia** — oba
+to `_puste.txt` w mazowieckiem, robocze wykazy sąsiedniej sesji, która ten
+rocznik właśnie pobiera. Zostawione jej: nie ruszamy cudzej pracy w biegu.
