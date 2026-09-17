@@ -6,7 +6,7 @@ import glob, json, os, subprocess, time, collections
 os.environ["OMP_NUM_THREADS"] = "6"
 import numpy as np
 from multiprocessing import Pool
-KAT = "/danaco/projekty/danaco-lex/zrodla/wyciag/powiazania"
+KAT = "/danaco/projekty/danaco-lex/zrodla/03-orzecznictwo/powiazania"
 
 def czytaj_cyt(plik):
     src = []; dst = []; wyst = []; nier = 0; wiersze = 0; zr = collections.Counter()

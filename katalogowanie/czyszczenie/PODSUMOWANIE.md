@@ -18,7 +18,7 @@ Aby spełnić wymóg odzysku miejsca (df przed/po), zastosowano realne usunięci
 
 ## Co usunięto (największe pozycje)
 
-- `zrodla/wyciag/orzeczenia-wykaz.jsonl` + `orzeczenia-wykaz-v2.jsonl` — 2,1 G + 2,1 G (zastąpione v3)
+- `zrodla/03-orzecznictwo/korpus-wykaz.jsonl` + `orzeczenia-wykaz-v2.jsonl` — 2,1 G + 2,1 G (zastąpione v3)
 - `zrodla/wyciag/naprawa/orzeczenia-wyzsze.jsonl` — 2,0 G; `orz-wyzsze-v2/` — 1,9 G; `orz-wyzsze-poprawki/` — 11 M (złożone w wykaz v3)
 - `zrodla/wyciag/graf-cytowan-v2/` — 1,6 G; `zrodla/wyciag/autotezy-paczki/` — 1,6 G
 - `zrodla/wyciag/naprawa/tezy-zebrane.jsonl` — 1,2 G (patrz OSTRZEŻENIE niżej)
@@ -59,15 +59,15 @@ Pozycje spoza listy ZACHOWAJ, ale niejednoznacznie na liście USUŃ (zasada „w
 
 | Ścieżka | Rozmiar |
 |---|---:|
-| `zrodla/wyciag/orzeczenia/` (WSA/NSA/SN/SO/SA/... surowe teksty) | 8,5 G |
-| `zrodla/wyciag/akty-segregacja/` | 1,6 G |
-| `zrodla/wyciag/repozytorium/` | 513 M |
-| `zrodla/wyciag/powiazania/` | 233 M |
-| `zrodla/wyciag/interpretacje-podatkowe-wykaz.jsonl` | 174 M |
+| `zrodla/03-orzecznictwo/korpus/` (WSA/NSA/SN/SO/SA/... surowe teksty) | 8,5 G |
+| `zrodla/90-poza-baza/akty-segregacja/` | 1,6 G |
+| `zrodla/90-poza-baza/repozytorium/` | 513 M |
+| `zrodla/03-orzecznictwo/powiazania/` | 233 M |
+| `zrodla/90-poza-baza/interpretacje/interpretacje-podatkowe-wykaz.jsonl` | 174 M |
 | `zrodla/wyciag/naprawa/interpretacje-podatkowe.jsonl` | 168 M |
-| `zrodla/wyciag/pismiennictwo-segregacja/` | 105 M |
+| `zrodla/90-poza-baza/pismiennictwo-segregacja/` | 105 M |
 | drobne: `pismiennictwo.jsonl`, `przepisy-daty.czesc-odnosniki.jsonl`, `nie-orzeczenia.jsonl`, `PROBKA-*.jsonl`, `taksonomia-galezi-v2.json` | < 6 M |
 
 Interpretacje pominięto, bo kategoria „interpretacje" jest chroniona w innej postaci
-(`zrodla/interpretacje-eureka/**`) i zlecenie ich wprost nie wymieniało. Katalog
-`zrodla/wyciag/orzeczenia/` (8,5 G) to potencjalnie surowe źródła — decyzję zostawiono Operatorowi.
+(`zrodla/90-poza-baza/interpretacje/interpretacje-eureka/**`) i zlecenie ich wprost nie wymieniało. Katalog
+`zrodla/03-orzecznictwo/korpus/` (8,5 G) to potencjalnie surowe źródła — decyzję zostawiono Operatorowi.

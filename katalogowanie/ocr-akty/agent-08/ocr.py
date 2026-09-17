@@ -2,12 +2,12 @@ import json, os, re, subprocess, sys, time, urllib.request, shutil, statistics
 from concurrent.futures import ThreadPoolExecutor
 P='/danaco/projekty/danaco-lex/'; A=P+'katalogowanie/ocr-akty/agent-08/'; B=P+'.narzedzia/ocr/env/bin/'
 os.environ['OMP_THREAD_LIMIT']='1'
-PDF=P+'zrodla/akty-prawne/eli-O-przed2002/'; TXT=P+'zrodla/akty-prawne/eli-O-ocr/'
+PDF=P+'zrodla/01-akty-prawne/eli-O-przed2002/'; TXT=P+'zrodla/01-akty-prawne/eli-O-ocr/'
 PSM=os.environ.get('PSM','1')
 def log(*a):
     with open(A+'dziennik.log','a') as f: print(time.strftime('%H:%M:%S'),*a,file=f,flush=True)
 akty=[json.loads(l) for l in open(P+'katalogowanie/ocr-akty/paczki/paczka-08.jsonl')]
-rej=json.load(open(P+'zrodla/akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json'))
+rej=json.load(open(P+'zrodla/01-akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json'))
 for a in akty:
     t=rej.get(a['eli'],{}).get('texts') or []
     a['nazwa']=next((re.sub(r'\.pdf$','',x['fileName']) for x in t if x.get('type')=='O'),None)

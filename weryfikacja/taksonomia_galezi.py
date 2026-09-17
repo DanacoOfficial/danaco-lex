@@ -297,7 +297,7 @@ def main() -> None:
     podatkowe_w_adm: set[int] = set()
     adm_z_przepisami: set[int] = set()
     for plik in sorted(glob.glob(str(
-            PROJEKT / "zrodla/wyciag/powiazania/orzeczenie_przepisy.*.jsonl.zst"))):
+            PROJEKT / "zrodla/03-orzecznictwo/powiazania/orzeczenie_przepisy.*.jsonl.zst"))):
         proc = subprocess.Popen(["zstd", "-dc", plik], stdout=subprocess.PIPE)
         for surowa in proc.stdout:
             if not surowa.strip():
@@ -327,10 +327,10 @@ def main() -> None:
     slownik = zbuduj_slownik(rozklad, naklada)
 
     # --- wlasciwosc rzeczowa
-    wlasc = json.loads((PROJEKT / "zrodla/wyciag/taksonomia/wlasciwosc-rzeczowa.json")
+    wlasc = json.loads((PROJEKT / "zrodla/03-orzecznictwo/pomocnicze/taksonomia/wlasciwosc-rzeczowa.json")
                        .read_text(encoding="utf-8"))
     liczba_wydzialow = Counter()
-    for linia in open(PROJEKT / "zrodla/wyciag/taksonomia/wydzialy.jsonl",
+    for linia in open(PROJEKT / "zrodla/03-orzecznictwo/pomocnicze/taksonomia/wydzialy.jsonl",
                       encoding="utf-8"):
         liczba_wydzialow[json.loads(linia).get("rodzaj_spraw")] += 1
     pozycje = []

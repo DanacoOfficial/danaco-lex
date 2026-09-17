@@ -1,7 +1,7 @@
 import json, os, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 B='/danaco/projekty/danaco-lex/'
-reg=json.load(open(B+'zrodla/akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json'))
+reg=json.load(open(B+'zrodla/01-akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json'))
 akty=[json.loads(l) for l in open(B+'katalogowanie/ocr-akty/paczki/paczka-10.jsonl')]
 plan={}
 for a in akty:
@@ -18,7 +18,7 @@ def job(eli):
     if not names: return eli,'brak pliku O w rejestrze'
     rok,poz=eli.split('/')[1:]
     n=names[0]; stem=n[:-4] if n.lower().endswith('.pdf') else n
-    out=f'{B}zrodla/akty-prawne/eli-O-przed2002/DU/{rok}/{stem}.pdf'
+    out=f'{B}zrodla/01-akty-prawne/eli-O-przed2002/DU/{rok}/{stem}.pdf'
     if os.path.exists(out): return eli,'ok'
     os.makedirs(os.path.dirname(out),exist_ok=True)
     err=''

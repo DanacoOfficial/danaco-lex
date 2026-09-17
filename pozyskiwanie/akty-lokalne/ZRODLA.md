@@ -45,7 +45,7 @@ Metody HEAD zwracają 405.
 ## Pobieracz
 
 `pobierz.py` — 16 województw równolegle, 2 wątki na domenę, roczniki od najnowszego, pomija istniejące pliki,
-zapis przez `.part` + rename, zatrzymanie przy wolnym miejscu < 250 GiB. Wynik: `zrodla/akty-prawne/lokalne/{woj}/{rok}/{poz:05d}.pdf`
+zapis przez `.part` + rename, zatrzymanie przy wolnym miejscu < 250 GiB. Wynik: `zrodla/01-akty-prawne/lokalne/{woj}/{rok}/{poz:05d}.pdf`
 oraz `_wykaz.json` (bieżący rocznik: `_wykaz-RRRRMMDD.json`). Log: `pobieranie.log`.
 Wznowienie: `nohup python3 -u pobierz.py [woj ...] >> pobieranie.log 2>&1 &`.
 

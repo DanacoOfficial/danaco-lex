@@ -32,8 +32,8 @@ def ocr(pdf,n,tmp,psm='1',only=None):
     return out
 def job(eli):
     rok=eli.split('/')[1]; names=plan[eli]
-    stem=names[0][:-4]; pdf=f'{B}zrodla/akty-prawne/eli-O-przed2002/DU/{rok}/{stem}.pdf'
-    outp=f'{B}zrodla/akty-prawne/eli-O-ocr/DU/{rok}/{stem}.txt'
+    stem=names[0][:-4]; pdf=f'{B}zrodla/01-akty-prawne/eli-O-przed2002/DU/{rok}/{stem}.pdf'
+    outp=f'{B}zrodla/01-akty-prawne/eli-O-ocr/DU/{rok}/{stem}.txt'
     try:
         n=pages(pdf); ps,kod=warstwa(pdf,n); t='\f'.join(ps); sc,nw=score(t)
         if os.path.exists(f'wiersze/{stem}.json'): return json.load(open(f'wiersze/{stem}.json'))

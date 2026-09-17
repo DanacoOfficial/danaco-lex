@@ -11,7 +11,7 @@ import json
 import os
 import re
 
-WYKAZ = "/danaco/projekty/danaco-lex/zrodla/wyciag/orzeczenia-wykaz-v2.jsonl"
+WYKAZ = "/danaco/projekty/danaco-lex/zrodla/03-orzecznictwo/korpus-wykaz-v2.jsonl"
 MAPA = "/danaco/projekty/danaco-lex/zrodla/wyciag/naprawa/mapa-przepiec-duplikaty-WSA-NSA.jsonl"
 WYNIK = "/danaco/projekty/danaco-lex/zrodla/wyciag/naprawa/N14-v1"
 ROK_PLIKU = re.compile(r"/(\d{4})\.jsonl")

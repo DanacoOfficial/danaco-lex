@@ -20,8 +20,8 @@ import reguly_osi_czasu as reg
 KATALOG_WYNIKU = "/danaco/projekty/danaco-lex/zrodla/wyciag/naprawa"
 PLIK_WERSJE = os.path.join(KATALOG_WYNIKU, "akty-wersje.jsonl")
 PLIK_METRYKA = os.path.join(KATALOG_WYNIKU, "METRYKA-akty-wersje.json")
-PLIK_AKTY_ZRODLO = "/danaco/projekty/danaco-lex/zrodla/wyciag/akty/akty_zrodlo.0001.jsonl.zst"
-PLIK_AKTY = "/danaco/projekty/danaco-lex/zrodla/wyciag/akty/akty.0001.jsonl.zst"
+PLIK_AKTY_ZRODLO = "/danaco/projekty/danaco-lex/zrodla/01-akty-prawne/wykaz/akty/akty_zrodlo.0001.jsonl.zst"
+PLIK_AKTY = "/danaco/projekty/danaco-lex/zrodla/01-akty-prawne/wykaz/akty/akty.0001.jsonl.zst"
 
 # Status z rejestru, który oznacza, że akt przestał obowiązywać. Potrzebny, by odróżnić
 # „brak daty końca, bo akt nadal obowiązuje" od „brak daty końca, choć akt już nie
@@ -61,7 +61,7 @@ def czytaj_zst_jsonl(sciezka):
 
 
 RE_SKROT_JAK_ELI = __import__("re").compile(r"^(?:DU|MP)/\d{4}/\d+$")
-PLIK_TJ_POWIAZANIA = "/danaco/projekty/danaco-lex/zrodla/wyciag/akty/akty_tj_powiazania.0001.jsonl.zst"
+PLIK_TJ_POWIAZANIA = "/danaco/projekty/danaco-lex/zrodla/01-akty-prawne/wykaz/akty/akty_tj_powiazania.0001.jsonl.zst"
 
 
 def wczytaj_skroty():

@@ -28,9 +28,9 @@ KATALOG_WYNIKU = "/danaco/projekty/danaco-lex/zrodla/wyciag/naprawa"
 PLIK_CZESC = os.path.join(KATALOG_WYNIKU, "przepisy-daty.czesc-wersje.jsonl")
 PLIK_METRYKA = os.path.join(KATALOG_WYNIKU, "METRYKA-przepisy-daty-wersje.json")
 PLIK_WERSJE_AKTOW = os.path.join(KATALOG_WYNIKU, "akty-wersje.jsonl")
-KAT_ART = "/danaco/projekty/danaco-lex/zrodla/wyciag/artykuly"
-PLIK_AKTY_WERSJE = "/danaco/projekty/danaco-lex/zrodla/wyciag/akty/akty_wersje.0001.jsonl.zst"
-PLIK_AKTY_ZRODLO = "/danaco/projekty/danaco-lex/zrodla/wyciag/akty/akty_zrodlo.0001.jsonl.zst"
+KAT_ART = "/danaco/projekty/danaco-lex/zrodla/02-przepisy/artykuly"
+PLIK_AKTY_WERSJE = "/danaco/projekty/danaco-lex/zrodla/01-akty-prawne/wykaz/akty/akty_wersje.0001.jsonl.zst"
+PLIK_AKTY_ZRODLO = "/danaco/projekty/danaco-lex/zrodla/01-akty-prawne/wykaz/akty/akty_zrodlo.0001.jsonl.zst"
 
 # Indeks górny odnośnika sklejony z poprzednim znakiem („Art. 1.2)") zmienia się przy
 # każdym nowym tekście jednolitym, choć brzmienie przepisu zostaje to samo. Gdyby go nie

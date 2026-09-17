@@ -17,7 +17,7 @@ import os
 import subprocess
 import sys
 
-WYCIAG = "/danaco/projekty/danaco-lex/zrodla/wyciag/orzeczenia"
+WYCIAG = "/danaco/projekty/danaco-lex/zrodla/03-orzecznictwo/korpus"
 ORGANY_PIERWSZE = {"SN", "SA", "SO"}
 ROZMIAR_PACZKI = 1000
 ROZMIAR_PORCJI = 100

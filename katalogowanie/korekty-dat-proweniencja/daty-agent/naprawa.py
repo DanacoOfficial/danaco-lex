@@ -4,7 +4,7 @@ from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from regula_daty import rozstrzygnij, naglowek_dnia, glosy, dopuszczalna, RE_SLOWNA, _iso, _d
 
-KAT = "/danaco/projekty/danaco-lex/zrodla/wyciag/orzeczenia/"
+KAT = "/danaco/projekty/danaco-lex/zrodla/03-orzecznictwo/korpus/"
 TERMIN = datetime.datetime(2026, 9, 14, 18, 42, 30, tzinfo=datetime.timezone.utc)
 ZAKRES = {"A", "A2", "B", "B2", "C", "C2", "D"}
 

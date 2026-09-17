@@ -12,7 +12,7 @@ Wejście
   zrodla/06-komentarze/jednostki/komentarze-zakup-2026.jsonl.zst  4 671
   zrodla/05-linie-orzecznicze/jednostki/linie.0001.jsonl.zst      1 115
   zrodla/05-linie-orzecznicze/jednostki/linia_orzeczenia.0001.jsonl.zst  9 723
-  zrodla/wyciag/mapa-id-danaco.tsv    stare ``lex_nr`` → ``danaco_id``
+  zrodla/03-orzecznictwo/mapa-id-danaco.tsv    stare ``lex_nr`` → ``danaco_id``
 
 Przypięcie do przepisu: ``kodeks`` → ``akty.akt_oznaczenie`` (tylko oznaczenia
 jednoznaczne), ``numer_artykulu`` → ``akty.jednostka.numer_kanon``. Brak

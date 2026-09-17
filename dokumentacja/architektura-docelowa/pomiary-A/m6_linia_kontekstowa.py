@@ -4,7 +4,7 @@ powolujacych dany artykul) wobec autorytetu globalnego. Trzy przepisy kontrolne.
 import glob, json, subprocess, collections, time
 import numpy as np
 from multiprocessing import Pool
-KAT = "/danaco/projekty/danaco-lex/zrodla/wyciag/powiazania"
+KAT = "/danaco/projekty/danaco-lex/zrodla/03-orzecznictwo/powiazania"
 PRZEPISY = [("KC", "415"), ("KK", "286"), ("UPTU", "86")]
 
 def czytaj_przep(plik):

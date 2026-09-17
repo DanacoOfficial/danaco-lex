@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Mapa stare id -> danaco_id dla S3 (powiazania i graf uzywaja starego id).
 Wykaz v3/v4 nie niesie starego id; niosa je surowe rekordy korpusu
-zrodla/wyciag/orzeczenia/*/*.jsonl.zst (pola id + danaco_id) — 409 plikow, 8,5 GB.
+zrodla/03-orzecznictwo/korpus/*/*.jsonl.zst (pola id + danaco_id) — 409 plikow, 8,5 GB.
 Etap 2: pary z mapy dedup (id_usuniety -> danaco_id_ocalaly), zeby powiazania
-wskazujace usuniete bliznieta trafialy w ocalalego. Wynik: zrodla/wyciag/mapa-id-danaco.tsv"""
+wskazujace usuniete bliznieta trafialy w ocalalego. Wynik: zrodla/03-orzecznictwo/mapa-id-danaco.tsv"""
 import glob, json, os, subprocess, sys
 from concurrent.futures import ProcessPoolExecutor
-KORPUS = "zrodla/wyciag/orzeczenia"; WYJ = "zrodla/wyciag/mapa-id-danaco.tsv"
+KORPUS = "zrodla/03-orzecznictwo/korpus"; WYJ = "zrodla/03-orzecznictwo/mapa-id-danaco.tsv"
 MAPA = "zrodla/wyciag/naprawa/mapa-przepiec-duplikaty-WSA-NSA.jsonl"
 def z_pliku(p):
     pary = []

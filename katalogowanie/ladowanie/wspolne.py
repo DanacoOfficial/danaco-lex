@@ -34,12 +34,12 @@ SKRYPT = "katalogowanie/ladowanie/wspolne.py"
 # --- pliki kanoniczne (rozdz. 4.3) -----------------------------------------
 PLIKI = {
     "galezie": REPO / "zrodla/wyciag/naprawa/taksonomia-galezi-v2.json",
-    "sady": REPO / "zrodla/wyciag/taksonomia/sady.jsonl",
-    "drzewo_sadow": REPO / "zrodla/wyciag/taksonomia/drzewo-sadow.json",
-    "wydzialy": REPO / "zrodla/wyciag/taksonomia/wydzialy.jsonl",
-    "wlasciwosc_rzeczowa": REPO / "zrodla/wyciag/taksonomia/wlasciwosc-rzeczowa.json",
-    "wlasciwosc_miejscowa": REPO / "zrodla/wyciag/taksonomia/wlasciwosc-miejscowa.jsonl",
-    "kody_repertorium": REPO / "zrodla/wyciag/kody-repertorium.json",
+    "sady": REPO / "zrodla/03-orzecznictwo/pomocnicze/taksonomia/sady.jsonl",
+    "drzewo_sadow": REPO / "zrodla/03-orzecznictwo/pomocnicze/taksonomia/drzewo-sadow.json",
+    "wydzialy": REPO / "zrodla/03-orzecznictwo/pomocnicze/taksonomia/wydzialy.jsonl",
+    "wlasciwosc_rzeczowa": REPO / "zrodla/03-orzecznictwo/pomocnicze/taksonomia/wlasciwosc-rzeczowa.json",
+    "wlasciwosc_miejscowa": REPO / "zrodla/03-orzecznictwo/pomocnicze/taksonomia/wlasciwosc-miejscowa.jsonl",
+    "kody_repertorium": REPO / "zrodla/03-orzecznictwo/pomocnicze/kody-repertorium.json",
 }
 
 # Decyzja 46 z 15.09.2026: zatwierdzony jest słownik gałęzi v3 (pokrycie luki

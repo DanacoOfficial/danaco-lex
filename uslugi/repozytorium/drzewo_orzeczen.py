@@ -18,7 +18,7 @@ import subprocess
 import sys
 
 WYCIAG = "/danaco/projekty/danaco-lex/zrodla/wyciag"
-CEL = "/danaco/projekty/danaco-lex/zrodla/wyciag/repozytorium"
+CEL = "/danaco/projekty/danaco-lex/zrodla/90-poza-baza/repozytorium"
 
 
 def bezpieczna(n):

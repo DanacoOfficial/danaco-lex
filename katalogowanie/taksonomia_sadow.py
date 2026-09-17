@@ -15,7 +15,7 @@ import sqlite3
 import sys
 
 BAZA = "/danaco/projekty/danaco-lex/zrodla/instytucje/instytucje.db"
-CEL = "/danaco/projekty/danaco-lex/zrodla/wyciag/taksonomia"
+CEL = "/danaco/projekty/danaco-lex/zrodla/03-orzecznictwo/pomocnicze/taksonomia"
 
 # Szczeble sadow w kolejnosci od najwyzszego. Prokuratury i komornicy
 # stoja obok drzewa sadow, nie w nim.

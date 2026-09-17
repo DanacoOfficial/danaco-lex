@@ -10,7 +10,7 @@ niezgodne wykazy dat i nie dałoby się orzec, który jest prawdziwy.
 import json
 import re
 
-REJESTR = "/danaco/projekty/danaco-lex/zrodla/akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json"
+REJESTR = "/danaco/projekty/danaco-lex/zrodla/01-akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json"
 
 # Krawędzie z datą. Data przy krawędzi to data skutku dla aktu opisywanego, nie data
 # wydania aktu powiązanego — sprawdzone na Kodeksie karnym: przy DU/2022/1726 stoi

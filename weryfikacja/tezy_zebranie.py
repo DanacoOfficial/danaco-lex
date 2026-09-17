@@ -42,7 +42,7 @@ from pathlib import Path
 PROJEKT = Path("/danaco/projekty/danaco-lex")
 PISM = PROJEKT / "zrodla/wyciag/pismiennictwo"
 PORTAL = PROJEKT / "zrodla/orzeczenia/portal-ms-indeks"
-GPU = PROJEKT / "zrodla/autotezy-gpu"
+GPU = PROJEKT / "zrodla/04-tezy/autotezy-gpu"
 NAPRAWA = PROJEKT / "zrodla/wyciag/naprawa"
 ROBOCZY = Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/danaco-przebieg")
 

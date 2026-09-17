@@ -8,9 +8,9 @@ import json, os, subprocess, sys, time
 from urllib.parse import quote
 from concurrent.futures import ThreadPoolExecutor
 P = '/danaco/projekty/danaco-lex/'
-PDF = P + 'zrodla/akty-prawne/eli-O/MP'
-TXT = P + 'zrodla/akty-prawne/eli-O-tekst/MP'
-META = P + 'zrodla/akty-prawne/eli-rejestr/MP'
+PDF = P + 'zrodla/01-akty-prawne/eli-O/MP'
+TXT = P + 'zrodla/01-akty-prawne/eli-O-tekst/MP'
+META = P + 'zrodla/01-akty-prawne/eli-rejestr/MP'
 LOG = P + 'katalogowanie/pobieranie-mp/'
 BASES = ('https://api.sejm.gov.pl/eli', 'https://eli.gov.pl/api')
 

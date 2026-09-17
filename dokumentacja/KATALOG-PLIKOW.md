@@ -205,7 +205,7 @@ Pozostałe pliki `weryfikacja/` opisane w toku katalogowania; wszystkie z werdyk
 
 ## Usterki do naprawienia — wspólne dla kilkunastu plików
 
-**Ścieżki sprzed uporządkowania.** Kilkanaście plików wskazuje `zrodla/akty-prawne/`
+**Ścieżki sprzed uporządkowania.** Kilkanaście plików wskazuje `zrodla/01-akty-prawne/`
 i `zrodla/orzeczenia/`, gdy katalogi stoją dziś w `zrodla/01-akty-prawne/`
 i `zrodla/03-orzecznictwo/`. Dotyczy m.in. `eli_o_tekst_2010_2026.py`, `kio_scal_wykazy.py`,
 `kio_uzupelnij_luki.py`, `scal_komentarze_zakup.py`, `ocr-akty/*/ocr.py`.

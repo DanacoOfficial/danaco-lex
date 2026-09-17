@@ -1,7 +1,7 @@
 import json,os,time,urllib.request,concurrent.futures as cf,sys
 B='/danaco/projekty/danaco-lex/'
 akty=[json.loads(l) for l in open(B+'katalogowanie/ocr-akty/paczki/paczka-07.jsonl')]
-rej=json.load(open(B+'zrodla/akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json'))
+rej=json.load(open(B+'zrodla/01-akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json'))
 plan=[]
 for a in akty:
     r=rej.get(a['eli'],{})
@@ -14,7 +14,7 @@ def get(p):
     if not p['pliki']: return p['eli'],None,'brak pliku O w rejestrze'
     n=p['pliki'][0]
     base=n[:-4] if n.lower().endswith('.pdf') else n
-    out=f"{B}zrodla/akty-prawne/eli-O-przed2002/DU/{p['rok']}/{base}.pdf"
+    out=f"{B}zrodla/01-akty-prawne/eli-O-przed2002/DU/{p['rok']}/{base}.pdf"
     if os.path.exists(out) and os.path.getsize(out)>0: return p['eli'],out,'istnial'
     os.makedirs(os.path.dirname(out),exist_ok=True)
     err=''

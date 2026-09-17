@@ -6,15 +6,15 @@ roznymi kluczami: tekst jednolity, brzmienie pierwotne i reprezentant leza obok
 siebie jak trzy rozne akty. To zawyza liczbe aktow i rozszczepia tozsamosc.
 
 Skrypt sklada je z powrotem w lancuchy i wypisuje wynik do
-zrodla/wyciag/akty/lancuchy-wersji.jsonl.zst.
+zrodla/01-akty-prawne/wykaz/akty/lancuchy-wersji.jsonl.zst.
 """
 import collections
 import json
 import os
 import subprocess
 
-B = "/danaco/projekty/danaco-lex/zrodla/wyciag/akty/"
-HIST = "/danaco/projekty/danaco-lex/zrodla/wyciag/artykuly/"
+B = "/danaco/projekty/danaco-lex/zrodla/01-akty-prawne/wykaz/akty/"
+HIST = "/danaco/projekty/danaco-lex/zrodla/02-przepisy/artykuly/"
 
 
 def wczytaj(sciezka):

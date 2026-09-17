@@ -16,10 +16,10 @@ import re
 import subprocess
 from concurrent.futures import ProcessPoolExecutor
 
-PDF = "/danaco/projekty/danaco-lex/zrodla/akty-prawne/eli-O/DU"
-TEKST = "/danaco/projekty/danaco-lex/zrodla/akty-prawne/eli-O-tekst/DU"
-WYKAZ_AKTOW = "/danaco/projekty/danaco-lex/zrodla/wyciag/akty-wykaz.jsonl"
-WYNIK = "/danaco/projekty/danaco-lex/zrodla/akty-prawne/eli-O-tekst"
+PDF = "/danaco/projekty/danaco-lex/zrodla/01-akty-prawne/eli-O/DU"
+TEKST = "/danaco/projekty/danaco-lex/zrodla/01-akty-prawne/eli-O-tekst/DU"
+WYKAZ_AKTOW = "/danaco/projekty/danaco-lex/zrodla/01-akty-prawne/wykaz/akty-wykaz.jsonl"
+WYNIK = "/danaco/projekty/danaco-lex/zrodla/01-akty-prawne/eli-O-tekst"
 
 
 def przetworz(sciezka):

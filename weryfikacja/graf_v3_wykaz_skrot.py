@@ -8,7 +8,7 @@ Kolejne kroki wczytuja go do pamieci — jest o rzad wielkosci mniejszy od wykaz
 import json
 import os
 
-WYKAZ = "/danaco/projekty/danaco-lex/zrodla/wyciag/orzeczenia-wykaz-v2.jsonl"
+WYKAZ = "/danaco/projekty/danaco-lex/zrodla/03-orzecznictwo/korpus-wykaz-v2.jsonl"
 ROBOCZY = "/danaco/uzytkownik/danaco-root/tmp/claude-1001/-danaco-projekty-danaco-lex/9d66e8af-8f01-4c15-8a85-2e5bd2b152a2/scratchpad/n16"
 POLA = ("organ", "sad", "wydzial", "rodzaj", "data_wyroku", "galaz", "sygnatura_norm")
 

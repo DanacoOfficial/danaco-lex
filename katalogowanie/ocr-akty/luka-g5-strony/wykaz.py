@@ -2,9 +2,9 @@
 """Wykaz stron bez tekstu (<100 znaków) do OCR: postać O Dz.U. od 2002 oraz akty sprzed 2002 do ponownego OCR."""
 import csv, glob, json, os, re
 P = "/danaco/projekty/danaco-lex"
-AP = f"{P}/zrodla/akty-prawne"
+AP = f"{P}/zrodla/01-akty-prawne"
 w_mocy = {}
-for l in open(f"{P}/zrodla/wyciag/akty-wykaz.jsonl"):
+for l in open(f"{P}/zrodla/01-akty-prawne/wykaz/akty-wykaz.jsonl"):
     d = json.loads(l); w_mocy[d["eli"]] = d.get("w_mocy")
 def eli_z(nazwa):
     m = re.match(r"D(\d{4})(\d{4})", nazwa)

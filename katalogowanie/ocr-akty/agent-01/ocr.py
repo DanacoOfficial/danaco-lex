@@ -8,8 +8,8 @@ NN = '01'
 WORK = f'{P}/katalogowanie/ocr-akty/agent-{NN}'
 ENV = f'{P}/.narzedzia/ocr/env/bin'
 DIC = '/danaco/uzytkownik/danaco-root/tmp/claude-1001/-danaco-projekty-danaco-lex/00639d1a-413e-45e3-834a-886731930aa3/scratchpad/slownik/pl_PL'
-PDFDIR = f'{P}/zrodla/akty-prawne/eli-O-przed2002/DU'
-TXTDIR = f'{P}/zrodla/akty-prawne/eli-O-ocr/DU'
+PDFDIR = f'{P}/zrodla/01-akty-prawne/eli-O-przed2002/DU'
+TXTDIR = f'{P}/zrodla/01-akty-prawne/eli-O-ocr/DU'
 LOG = open(f'{WORK}/dziennik.log', 'a', buffering=1)
 lock = threading.Lock()
 os.environ['OMP_THREAD_LIMIT'] = '1'
@@ -146,7 +146,7 @@ def process(item, psm):
 def main():
     os.makedirs(f'{WORK}/tmp', exist_ok=True)
     t0 = time.time()
-    reg = json.load(open(f'{P}/zrodla/akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json'))
+    reg = json.load(open(f'{P}/zrodla/01-akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json'))
     acts = [json.loads(l) for l in open(f'{P}/katalogowanie/ocr-akty/paczki/paczka-{NN}.jsonl')]
     rows, files = [], {}
     for a in acts:

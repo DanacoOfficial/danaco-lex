@@ -4,7 +4,7 @@ Jeden wiersz na akt, nie na pozycję rejestru. Obwieszczenie ogłaszające tekst
 jednolity nie jest osobnym aktem — jest kolejnym brzmieniem aktu macierzystego
 i w wykazie występuje jako pozycja łańcucha, a nie jako własny wiersz.
 
-Wynik: zrodla/wyciag/akty-wykaz.jsonl
+Wynik: zrodla/01-akty-prawne/wykaz/akty-wykaz.jsonl
 """
 
 import collections

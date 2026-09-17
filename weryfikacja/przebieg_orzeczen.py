@@ -24,8 +24,8 @@ import sys
 from pathlib import Path
 
 PROJEKT = Path("/danaco/projekty/danaco-lex")
-WYCIAG_ORZ = PROJEKT / "zrodla/wyciag/orzeczenia"
-AUTOTEZY_GPU = PROJEKT / "zrodla/autotezy-gpu"
+WYCIAG_ORZ = PROJEKT / "zrodla/03-orzecznictwo/korpus"
+AUTOTEZY_GPU = PROJEKT / "zrodla/04-tezy/autotezy-gpu"
 ROBOCZY = Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/danaco-przebieg")
 
 

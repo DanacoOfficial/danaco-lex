@@ -113,7 +113,7 @@ wobec 164 434 w rejestrze), a nie z braku — **to trzeba zmierzyć, nie przyją
 | Dzienniki | `dzienniki/` 295 MB, ponad 150 plików płasko, `commit.log`, `commit2.log`, `commit3.log` |
 | Narzędzia | `.narzedzia/` 1,2 GB w projekcie (środowisko OCR) |
 | Poza projektem | sesyjne katalogi robocze `/danaco/uzytkownik/danaco-root/tmp/claude-1001/-danaco-projekty-danaco-lex/*` — **602 MB wytworów**, m.in. `etykiety-przepisy-v2.jsonl`, `etykiety-przepisy-trzy.jsonl`, `kandydaci.tsv`, `klucze-*.tsv`, słownik `pl_PL.dic`, **na który wskazuje `katalogowanie/ocr-akty/ZASADY.md`**; `danaco-core/baza-lex` (serwer PDF LEX) |
-| Ścieżki w kodzie | **ponad 40 skryptów** odwołuje się do starych nazw (`zrodla/akty-prawne`, `zrodla/orzeczenia/`), do katalogów sesyjnych albo do `/danaco/aktualizacje`, `/danaco/kopie` — po skasowaniu dowiązań lub katalogów sesyjnych przestaną działać |
+| Ścieżki w kodzie | **ponad 40 skryptów** odwołuje się do starych nazw (`zrodla/01-akty-prawne`, `zrodla/orzeczenia/`), do katalogów sesyjnych albo do `/danaco/aktualizacje`, `/danaco/kopie` — po skasowaniu dowiązań lub katalogów sesyjnych przestaną działać |
 
 **Wniosek z weryfikacji.** Z trzynastu etapów wydania drugiego domknięte są trzy (E1, E3, E4).
 Dwa największe biegi (E6 treść orzeczeń, E11 wektory tez) stoją w połowie, bo przerwano je

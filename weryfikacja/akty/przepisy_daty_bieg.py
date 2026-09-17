@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import przypisy_ujednoliconych as prz
 import reguly_osi_czasu as reg
 
-KATALOG_ELI_U = "/danaco/projekty/danaco-lex/zrodla/akty-prawne/eli-U"
+KATALOG_ELI_U = "/danaco/projekty/danaco-lex/zrodla/01-akty-prawne/eli-U"
 KATALOG_WYNIKU = "/danaco/projekty/danaco-lex/zrodla/wyciag/naprawa"
 PLIK_PRZEPISY = os.path.join(KATALOG_WYNIKU, "przepisy-daty.czesc-odnosniki.jsonl")
 PLIK_METRYKA = os.path.join(KATALOG_WYNIKU, "METRYKA-przepisy-daty-odnosniki.json")

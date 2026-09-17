@@ -5,7 +5,7 @@ import csv, json, subprocess, sys
 K = "katalogowanie/autotezy/paczka-korekcyjna-galezi"
 ids = {json.loads(l)["danaco_id"] for l in open("katalogowanie/autotezy/weryfikacja-paczki/blad-galezi-do-ekstrakcji.jsonl", encoding="utf-8") if l.strip()}
 wiersze = []
-for l in open("zrodla/wyciag/orzeczenia-wykaz-v4.jsonl", encoding="utf-8"):
+for l in open("zrodla/03-orzecznictwo/wykaz/orzeczenia-wykaz-v4.jsonl", encoding="utf-8"):
     if l.strip():
         r = json.loads(l)
         if r.get("danaco_id") in ids: wiersze.append(r)

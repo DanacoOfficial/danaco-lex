@@ -16,7 +16,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 API = "https://eureka.mf.gov.pl/api/public/v1"
-CEL = os.environ.get("CEL", "/danaco/projekty/danaco-lex/zrodla/interpretacje-eureka")
+CEL = os.environ.get("CEL", "/danaco/projekty/danaco-lex/zrodla/90-poza-baza/interpretacje/interpretacje-eureka")
 WYKAZ = os.path.join(CEL, "wykaz")
 DOK = os.path.join(CEL, "dokumenty")
 ODSTEP = float(os.environ.get("ODSTEP", "0"))

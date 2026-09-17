@@ -5,8 +5,8 @@ plan=json.load(open(A+'/plan.json')); slownik()
 def rob(p):
     t0=time.time()
     if not p['pliki']: return [p['eli'],'',0,'blad','','','brak pliku O w rejestrze']
-    base=p['pliki'][0][:-4]; pdf=f"{B}zrodla/akty-prawne/eli-O-przed2002/DU/{p['rok']}/{base}.pdf"
-    out=f"{B}zrodla/akty-prawne/eli-O-ocr/DU/{p['rok']}/{base}.txt"
+    base=p['pliki'][0][:-4]; pdf=f"{B}zrodla/01-akty-prawne/eli-O-przed2002/DU/{p['rok']}/{base}.pdf"
+    out=f"{B}zrodla/01-akty-prawne/eli-O-ocr/DU/{p['rok']}/{base}.txt"
     if not os.path.exists(pdf): return [p['eli'],'',0,'blad','','','brak PDF (pobieranie nieudane)']
     try:
         n=stron(pdf)

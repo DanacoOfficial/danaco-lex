@@ -8,7 +8,7 @@ Notatka robocza dla raportu końcowego. Wszystkie pliki korekt są OBOK wykazów
 |---|---|---|
 | Audyt źródeł v1.2 | `dokumentacja/STAN-POSIADANIA-I-LUKI-ZRODEL.md` | pełny audyt aktów i orzeczeń |
 | Korekty treści Portalu | `zrodla/wyciag/naprawa/korekty-portal-tresc.jsonl` | 44 319 z treścią, 117 bez |
-| **Wykaz v3 (Portal zastosowany)** | `zrodla/wyciag/orzeczenia-wykaz-v3.jsonl` | 2 554 847 rekordów, 0 „niepobrana”; **UWAGA: rozjazd `wc -l` vs parser — do sanity-checku przed uznaniem za kanoniczny** |
+| **Wykaz v3 (Portal zastosowany)** | `zrodla/03-orzecznictwo/korpus-wykaz-v3.jsonl` | 2 554 847 rekordów, 0 „niepobrana”; **UWAGA: rozjazd `wc -l` vs parser — do sanity-checku przed uznaniem za kanoniczny** |
 | Korekty tekstu aktów O | `zrodla/wyciag/naprawa/korekty-akty-O-tekst.jsonl` | 13 946 aktów; 12 055 bieżący, 1 891 nowelizowane, 150 słaby, 702 skan |
 | KIO wykaz scalony (przebudowa) | `zrodla/orzeczenia/kio-uzp/wykaz-scalony.jsonl` | 25 618 unikalnych |
 | Duplikaty pozostałe — raport | `zrodla/wyciag/naprawa/METRYKA-duplikaty-pozostale.json` | 86 076: 19 664 pewne, 66 412 do sprawdzenia |

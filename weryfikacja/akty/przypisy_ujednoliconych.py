@@ -1,6 +1,6 @@
 """Etap 2 gałęzi wersjonowania: daty na poziomie PRZEPISU z tekstów ujednoliconych.
 
-Teksty w zrodla/akty-prawne/eli-U to pliki PDF Kancelarii Sejmu. Część z nich niesie
+Teksty w zrodla/01-akty-prawne/eli-U to pliki PDF Kancelarii Sejmu. Część z nich niesie
 przy przepisie odnośnik postaci „W brzmieniu ustalonym przez art. 4 pkt 1 ustawy z dnia
 6 marca 2018 r. (Dz. U. poz. 650), która weszła w życie z dniem 30 kwietnia 2018 r.".
 Taki odnośnik jest jedynym miejscem w całym materiale, gdzie data zmiany stoi przy

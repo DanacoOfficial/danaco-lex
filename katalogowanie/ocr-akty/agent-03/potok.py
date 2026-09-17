@@ -5,8 +5,8 @@ BAZA = '/danaco/projekty/danaco-lex'
 ROB = f'{BAZA}/katalogowanie/ocr-akty/agent-03'
 ENV = f'{BAZA}/.narzedzia/ocr/env/bin'
 SLOW = '/danaco/uzytkownik/danaco-root/tmp/claude-1001/-danaco-projekty-danaco-lex/00639d1a-413e-45e3-834a-886731930aa3/scratchpad/slownik/'
-PDFDIR = f'{BAZA}/zrodla/akty-prawne/eli-O-przed2002/DU'
-TXTDIR = f'{BAZA}/zrodla/akty-prawne/eli-O-ocr/DU'
+PDFDIR = f'{BAZA}/zrodla/01-akty-prawne/eli-O-przed2002/DU'
+TXTDIR = f'{BAZA}/zrodla/01-akty-prawne/eli-O-ocr/DU'
 LOG = open(f'{ROB}/dziennik.log', 'a')
 
 

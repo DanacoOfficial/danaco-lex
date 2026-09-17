@@ -4,7 +4,7 @@
 1. Poprawka położenia: `powiazania/` (17,4 mln powołań, 6,4 mln cytowań — kanoniczne wg planu budowy)
    i `taksonomia/` (sądy, wydziały) należą do 03-orzecznictwo, nie do 90-poza-baza.
 2. Komentarze i linie (odłożone na koniec, bo pracowała w nich segmentacja):
-   zrodla/komentarze → 06-komentarze/ksiegi, pismiennictwo/komentarze* → 06-komentarze/jednostki,
+   zrodla/06-komentarze/zrodlowe → 06-komentarze/ksiegi, pismiennictwo/komentarze* → 06-komentarze/jednostki,
    pismiennictwo/linie*, linia_orzeczenia* → 05-linie-orzecznicze/jednostki.
 Każde przeniesienie: mv w obrębie jednego FS + dowiązanie w starej ścieżce. Nic nie kasuje.
 Użycie: drzewo_dopelnij.py [--na-sucho]

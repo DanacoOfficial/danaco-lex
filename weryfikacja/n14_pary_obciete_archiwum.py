@@ -16,7 +16,7 @@ import subprocess
 import sys
 import unicodedata
 
-ORZECZENIA = "/danaco/projekty/danaco-lex/zrodla/wyciag/orzeczenia"
+ORZECZENIA = "/danaco/projekty/danaco-lex/zrodla/03-orzecznictwo/korpus"
 WYNIK = "/danaco/projekty/danaco-lex/zrodla/wyciag/naprawa/N14-v1"
 ORGANY = ["WSA", "NSA"]
 PROG_PREFIKSU = 100                               # niżej prefiks niczego nie dowodzi (próg kadłubka)

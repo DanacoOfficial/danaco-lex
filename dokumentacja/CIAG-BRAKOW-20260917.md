@@ -26,7 +26,7 @@ ruszy następna, a bieg ma być wznawialny po zerwaniu.
    przestał odpowiadać** (przekroczenie czasu na `/api/public/v1/*`, strona WWW
    odpowiada 200). Do rozstrzygnięcia: odstęp, godziny nocne, nagłówki, droga
    przez stronę WWW zamiast API.
-   Zapis: `zrodla/interpretacje-eureka/dokumenty/<rok>/`.
+   Zapis: `zrodla/90-poza-baza/interpretacje/interpretacje-eureka/dokumenty/<rok>/`.
 
 2. **Orzecznictwo TSUE i Sądu UE (CELLAR)** — 102 803 sygnatur CELEX sektora 6
    ma polską wersję, u nas 18 019. Bieg trwa (`dzienniki/tsue-cellar.log`).

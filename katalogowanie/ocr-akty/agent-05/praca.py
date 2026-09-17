@@ -7,14 +7,14 @@ os.environ['OMP_THREAD_LIMIT'] = '1'
 P = '/danaco/projekty/danaco-lex/'
 AG = P + 'katalogowanie/ocr-akty/agent-05/'
 ENV = P + '.narzedzia/ocr/env/bin/'
-PDFD = P + 'zrodla/akty-prawne/eli-O-przed2002/DU/'
-TXTD = P + 'zrodla/akty-prawne/eli-O-ocr/DU/'
+PDFD = P + 'zrodla/01-akty-prawne/eli-O-przed2002/DU/'
+TXTD = P + 'zrodla/01-akty-prawne/eli-O-ocr/DU/'
 LOG = open(AG + 'dziennik.log', 'a')
 def log(*a):
     print(time.strftime('%H:%M:%S'), *a, file=LOG, flush=True)
 
 akty = [json.loads(l) for l in open(P + 'katalogowanie/ocr-akty/paczki/paczka-05.jsonl')]
-rej = json.load(open(P + 'zrodla/akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json'))
+rej = json.load(open(P + 'zrodla/01-akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json'))
 S = slownik.formy()
 
 def nazwy_O(eli):

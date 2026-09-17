@@ -10,8 +10,8 @@ plan=json.load(open(W+'plan.json'))
 def run(a):
     name=a['pliki'][0] if a['pliki'] else ''
     if not name: return [a['eli'],'',0,'blad',0,0,'brak pliku O w rejestrze']
-    pdf=f"{P}zrodla/akty-prawne/eli-O-przed2002/DU/{a['rok']}/{name}"
-    out=f"{P}zrodla/akty-prawne/eli-O-ocr/DU/{a['rok']}/{name[:-4]}.txt"
+    pdf=f"{P}zrodla/01-akty-prawne/eli-O-przed2002/DU/{a['rok']}/{name}"
+    out=f"{P}zrodla/01-akty-prawne/eli-O-ocr/DU/{a['rok']}/{name[:-4]}.txt"
     os.makedirs(os.path.dirname(out),exist_ok=True)
     if not os.path.exists(pdf): return [a['eli'],pdf,0,'blad',0,0,'brak pdf']
     try:

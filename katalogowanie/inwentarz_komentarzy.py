@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inwentarz zrodla/komentarze/** -> zrodla/komentarze/INWENTARZ.md (tytuł, akt, format, rozmiar, pełna księga)."""
+"""Inwentarz zrodla/06-komentarze/zrodlowe/** -> zrodla/06-komentarze/zrodlowe/INWENTARZ.md (tytuł, akt, format, rozmiar, pełna księga)."""
 import hashlib
 import os
 import re
@@ -8,7 +8,7 @@ import time
 from collections import defaultdict
 
 P = "/danaco/projekty/danaco-lex"
-K = f"{P}/zrodla/komentarze"
+K = f"{P}/zrodla/06-komentarze/zrodlowe"
 # rdzeń nazwy pliku -> (akt komentowany, pełna księga?, uwaga)
 KLASY = [
     (r"kodeks-cywilny-komentarz\.(epub|pdf)$", "k.c.", True, "Balwicka-Szczyrba, Sylwestrzak (red.), wyd. 2, WKP 2024, stan 1.07.2024"),
@@ -87,7 +87,7 @@ def main():
         k = rel.split("/")[0] if "/" in rel else "(katalog główny)"
         zbiorczo[k][0] += 1
         zbiorczo[k][1] += rozm
-    out = [f"# Inwentarz źródeł komentarzy — `zrodla/komentarze/`\n\nStan: {time.strftime('%Y-%m-%d %H:%M')} · plików: {len(wiersze)} · {sum(w[2] for w in wiersze)/1e6:.1f} MB · wygenerowano `katalogowanie/inwentarz_komentarzy.py`\n"]
+    out = [f"# Inwentarz źródeł komentarzy — `zrodla/06-komentarze/zrodlowe/`\n\nStan: {time.strftime('%Y-%m-%d %H:%M')} · plików: {len(wiersze)} · {sum(w[2] for w in wiersze)/1e6:.1f} MB · wygenerowano `katalogowanie/inwentarz_komentarzy.py`\n"]
     out.append("\n## Podkatalogi\n\n| Katalog | Plików | MB |\n|---|---:|---:|")
     for k, (n, b) in sorted(zbiorczo.items()):
         out.append(f"| `{k}` | {n} | {b/1e6:.1f} |")

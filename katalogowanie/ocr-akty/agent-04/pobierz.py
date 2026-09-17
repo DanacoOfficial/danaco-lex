@@ -1,7 +1,7 @@
 import json,os,subprocess,sys,time
 from concurrent.futures import ThreadPoolExecutor
 P='/danaco/projekty/danaco-lex/'
-reg=json.load(open(P+'zrodla/akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json'))
+reg=json.load(open(P+'zrodla/01-akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json'))
 akty=[json.loads(l) for l in open(P+'katalogowanie/ocr-akty/paczki/paczka-04.jsonl')]
 plan=[]
 for a in akty:
@@ -11,7 +11,7 @@ for a in akty:
 json.dump(plan,open('plan.json','w'),ensure_ascii=False)
 del reg
 def get(a,name):
-    out=f"{P}zrodla/akty-prawne/eli-O-przed2002/DU/{a['rok']}/{name}"
+    out=f"{P}zrodla/01-akty-prawne/eli-O-przed2002/DU/{a['rok']}/{name}"
     if not out.endswith('.pdf'): out+='.pdf'
     if os.path.exists(out): return a['eli'],name,'jest'
     os.makedirs(os.path.dirname(out),exist_ok=True)

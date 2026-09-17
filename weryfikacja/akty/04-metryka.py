@@ -8,7 +8,7 @@ normatywne Dziennika Ustaw pozostające w mocy — żeby dało się sprawdzić, 
 wykaz zgadza się z tym, co już zmierzono, a rozbieżność żeby była widoczna,
 a nie ukryta w sumie ogólnej.
 
-Wynik: zrodla/wyciag/METRYKA-akty-wykaz.json
+Wynik: zrodla/01-akty-prawne/wykaz/METRYKA-akty-wykaz.json
 """
 
 import collections

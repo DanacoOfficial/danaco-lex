@@ -50,6 +50,14 @@ KATALOGI = [
 R_ELI = re.compile(r"^(?P<lit>D|WDU|M|WMP)(?P<rok>\d{4})(?P<reszta>\d+)\.pdf$", re.I)
 
 
+def _bajtow(p: Path) -> int | None:
+    """Rozmiar pliku albo None, gdy plik zniknal miedzy spisem a zapisem wykazu."""
+    try:
+        return p.stat().st_size
+    except OSError:
+        return None
+
+
 def znakow(p: Path) -> int:
     try:
         return len(re.sub(r"\s", "", p.read_text(encoding="utf-8", errors="replace")))
@@ -158,7 +166,11 @@ def main() -> int:
 
     WYKAZ_BEZ.write_text(
         "sciezka_pdf\tbajtow\n"
-        + "".join(f"{p.relative_to(KORZEN)}\t{p.stat().st_size}\n" for p in bez_tekstu),
+        # Nad zrodlami pracuja rownolegle inne biegi: plik policzony przy budowie
+        # skorowidza potrafi zniknac, zanim dojdzie do zapisu wykazu. Brak pliku
+        # nie jest bledem tego biegu — pomijamy go.
+        + "".join(f"{p.relative_to(KORZEN)}\t{_bajtow(p)}\n"
+                  for p in bez_tekstu if _bajtow(p) is not None),
         encoding="utf-8")
     print(time.strftime("%H:%M:%S"), f"wykaz PDF-ow bez tekstu: {WYKAZ_BEZ}", flush=True)
 

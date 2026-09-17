@@ -4,7 +4,7 @@ import csv, os, re, subprocess, sys, time, tempfile
 from concurrent.futures import ThreadPoolExecutor
 P = "/danaco/projekty/danaco-lex"
 ROB = f"{P}/katalogowanie/ocr-akty/luka-g5-strony"
-OUT = f"{P}/zrodla/akty-prawne/eli-O-ocr-strony/DU"
+OUT = f"{P}/zrodla/01-akty-prawne/eli-O-ocr-strony/DU"
 BIN = f"{P}/.narzedzia/ocr/env/bin"
 SLOWNIK = "/danaco/uzytkownik/danaco-root/tmp/claude-1001/-danaco-projekty-danaco-lex/00639d1a-413e-45e3-834a-886731930aa3/scratchpad/slownik/pl_PL"
 ENV = {**os.environ, "OMP_THREAD_LIMIT": "1"}

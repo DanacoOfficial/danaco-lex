@@ -1,5 +1,5 @@
 import json, glob, subprocess, collections, sys
-pliki = sorted(glob.glob('/danaco/projekty/danaco-lex/zrodla/wyciag/powiazania/orzeczenie_przepisy.*.jsonl.zst'))
+pliki = sorted(glob.glob('/danaco/projekty/danaco-lex/zrodla/03-orzecznictwo/powiazania/orzeczenie_przepisy.*.jsonl.zst'))
 zr = collections.Counter(); pew = collections.Counter(); akt = collections.Counter()
 orz = set(); n = 0; orz_zr = collections.defaultdict(set); par = 0; brak_akt=0
 for p in pliki:

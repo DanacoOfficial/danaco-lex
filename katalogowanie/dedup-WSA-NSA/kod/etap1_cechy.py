@@ -32,7 +32,7 @@ from wspolne_dup import MAX_PROCESOW, ORGANY, wiersze_zst, wspolne  # noqa: E402
 import numpy as np  # noqa: E402
 
 WYJSCIE = sys.argv[1]
-KATALOG = sys.argv[2] if len(sys.argv) > 2 else "/danaco/projekty/danaco-lex/zrodla/wyciag/orzeczenia"
+KATALOG = sys.argv[2] if len(sys.argv) > 2 else "/danaco/projekty/danaco-lex/zrodla/03-orzecznictwo/korpus"
 
 
 def odczyty_z_tresci(tekst):

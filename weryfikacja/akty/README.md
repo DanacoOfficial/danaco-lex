@@ -20,8 +20,8 @@ krok 4 czyta wykaz złożony w kroku 3. Cały przebieg trwa około dwóch minut 
 | `01-indeks-plikow.py` | skan 97 400 plików treści: suma kontrolna, ekstrakcja tekstu, kontrola jakości | `wynik/indeks-plikow.jsonl` |
 | `01b-indeks-starych.py` | materiał starego systemu: teksty przepisane, wyciągi tekstów jednolitych, jednostki redakcyjne | `wynik/indeks-starych.jsonl` |
 | `02-duplikaty.py` | duplikaty bajtowe, łańcuchy tekstów jednolitych, część wspólna korpusów | `wynik/duplikaty.json`, `wynik/duplikaty-grupy.jsonl`, `wynik/lancuchy.json`, `wynik/lancuchy-usterki.json` |
-| `03-wykaz.py` | złożenie wykazu: jeden wiersz na akt | `zrodla/wyciag/akty-wykaz.jsonl` |
-| `04-metryka.py` | metryka wykazu wraz z kontrolą wobec wcześniejszych pomiarów | `zrodla/wyciag/METRYKA-akty-wykaz.json` |
+| `03-wykaz.py` | złożenie wykazu: jeden wiersz na akt | `zrodla/01-akty-prawne/wykaz/akty-wykaz.jsonl` |
+| `04-metryka.py` | metryka wykazu wraz z kontrolą wobec wcześniejszych pomiarów | `zrodla/01-akty-prawne/wykaz/METRYKA-akty-wykaz.json` |
 
 Moduł wspólny nazywa się `reguly.py`, a nie `wspolne.py`, ponieważ katalog
 nadrzędny `weryfikacja/` jest dzielony z weryfikacją orzeczeń, która ma tam

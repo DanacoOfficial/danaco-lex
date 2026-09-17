@@ -5,7 +5,7 @@ S=slownik.formy(); plan=json.load(open('plan.json'))
 rows=[]
 for eli,names in plan.items():
     stem=names[0][:-4]; rok=eli.split('/')[1]
-    pdf=f'{B}zrodla/akty-prawne/eli-O-przed2002/DU/{rok}/{stem}.pdf'; outp=f'{B}zrodla/akty-prawne/eli-O-ocr/DU/{rok}/{stem}.txt'
+    pdf=f'{B}zrodla/01-akty-prawne/eli-O-przed2002/DU/{rok}/{stem}.pdf'; outp=f'{B}zrodla/01-akty-prawne/eli-O-ocr/DU/{rok}/{stem}.txt'
     old=json.load(open(f'wiersze/{stem}.json'))
     n=pages(pdf); ps,kod=warstwa(pdf,n); lt='\f'.join(ps); sl,nl=score(lt)
     ot=open(outp).read(); so,_=score(ot)

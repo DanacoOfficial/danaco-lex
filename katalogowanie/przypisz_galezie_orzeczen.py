@@ -9,7 +9,7 @@ Rozstrzyganie wieloznacznosci: kody K, P, U i C znacza co innego w Trybunale
 Konstytucyjnym niz w sadzie powszechnym. Dlatego organ ma pierwszenstwo przed
 kodem tam, gdzie kod jest wieloznaczny.
 
-Wynik: zrodla/wyciag/galezie-orzeczen.jsonl.zst — po wierszu na orzeczenie.
+Wynik: zrodla/03-orzecznictwo/pomocnicze/galezie-orzeczen.jsonl.zst — po wierszu na orzeczenie.
 Pozycja bez rozstrzygniecia dostaje galaz null i powod, nigdy cichej pustki.
 """
 import collections

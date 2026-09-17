@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Luka N12: scalenie nowego materialu orzeczniczego w wykaz v4.
 
-Wejscie: zrodla/wyciag/orzeczenia-wykaz-v3.jsonl (baza), nowy material
+Wejscie: zrodla/03-orzecznictwo/korpus-wykaz-v3.jsonl (baza), nowy material
 (Portal MS, SN 2024-26, TSUE, TK, KIO, ETPCz), uzupelnienia SN P2,
 mapa deduplikacji WSA/NSA. Interpretacje Eureka pozostaja poza wykazem
 orzeczen (decyzja Operatora: baza ograniczona do 6 komponentow).
-Wyjscie: zrodla/wyciag/orzeczenia-wykaz-v4.jsonl + METRYKA-N12-v4.json.
+Wyjscie: zrodla/03-orzecznictwo/wykaz/orzeczenia-wykaz-v4.jsonl + METRYKA-N12-v4.json.
 Skrypt jest powtarzalny: nic nie kasuje i nie nadpisuje w zrodla/,
 poza wlasnymi produktami v4. Istniejace danaco_id z v3 zostaja bez zmian.
 """

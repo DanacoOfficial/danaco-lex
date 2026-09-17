@@ -6,7 +6,7 @@ Mierzy, ile dokumentow dzieli ten sam wektor po wyborze."""
 import collections, glob, json, os, subprocess, time
 from multiprocessing import Pool
 
-KAT = "/danaco/projekty/danaco-lex/zrodla/wyciag/powiazania"
+KAT = "/danaco/projekty/danaco-lex/zrodla/03-orzecznictwo/powiazania"
 
 def czytaj(plik):
     wynik = []  # (dok, {klucz: wystapien})

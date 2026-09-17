@@ -5,7 +5,7 @@ oraz liczba dokumentow dzielacych identyczny tekst wejsciowy. Odczyt strumieniow
 import collections, glob, json, os, subprocess, sys, time
 from multiprocessing import Pool
 
-KAT = "/danaco/projekty/danaco-lex/zrodla/wyciag/powiazania"
+KAT = "/danaco/projekty/danaco-lex/zrodla/03-orzecznictwo/powiazania"
 
 def przetworz(plik):
     klucz_art = collections.Counter()      # (akt, numer) -> liczba dokumentow

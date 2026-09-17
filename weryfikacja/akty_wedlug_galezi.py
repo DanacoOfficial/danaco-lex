@@ -31,7 +31,7 @@ def main() -> None:
     nazwy: list[str] = []
     galaz_po_id: list[int] = [0] * 3_200_000
     proc = subprocess.Popen(
-        ["zstd", "-dc", str(PROJEKT / "zrodla/wyciag/galezie-orzeczen.jsonl.zst")],
+        ["zstd", "-dc", str(PROJEKT / "zrodla/03-orzecznictwo/pomocnicze/galezie-orzeczen.jsonl.zst")],
         stdout=subprocess.PIPE)
     for surowa in proc.stdout:
         if not surowa.strip():
@@ -51,7 +51,7 @@ def main() -> None:
     orzeczen: dict[int, set] = defaultdict(set)
     n = 0
     for plik in sorted(glob.glob(str(
-            PROJEKT / "zrodla/wyciag/powiazania/orzeczenie_przepisy.*.jsonl.zst"))):
+            PROJEKT / "zrodla/03-orzecznictwo/powiazania/orzeczenie_przepisy.*.jsonl.zst"))):
         proc = subprocess.Popen(["zstd", "-dc", plik], stdout=subprocess.PIPE)
         for surowa in proc.stdout:
             if not surowa.strip():

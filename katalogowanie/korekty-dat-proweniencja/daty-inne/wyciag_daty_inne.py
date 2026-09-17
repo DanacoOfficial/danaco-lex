@@ -1,6 +1,6 @@
 import json,sys,subprocess,collections
 from multiprocessing import Pool
-KAT="/danaco/projekty/danaco-lex/zrodla/wyciag/orzeczenia/"
+KAT="/danaco/projekty/danaco-lex/zrodla/03-orzecznictwo/korpus/"
 cel=collections.defaultdict(set)
 for l in open("rozne_daty_inne.jsonl"):
     r=json.loads(l); cel[r["plik"]].add(r["danaco_id"])

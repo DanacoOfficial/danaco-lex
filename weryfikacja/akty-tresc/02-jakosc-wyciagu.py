@@ -5,7 +5,7 @@ krok 1 mierzy pliki źródłowe. Bez tej miary nie da się rozstrzygnąć, czy t
 w wyciągu jest gorszy od tego, co leży w plikach — a to jest warunek wskazania
 aktu do ponownego wczytania.
 
-Źródło: zrodla/wyciag/akty-segregacja/jednostki/<skrot>.jsonl — po jednym pliku
+Źródło: zrodla/90-poza-baza/akty-segregacja/jednostki/<skrot>.jsonl — po jednym pliku
 na akt, wiersz na jednostkę redakcyjną.
 
 Wynik: weryfikacja/akty-tresc/wynik/jakosc-wyciagu.jsonl — wiersz na akt.

@@ -62,7 +62,7 @@ def main() -> None:
     meta = {}
     akty = 0
     with (W / "etykiety-akty.jsonl").open("w", encoding="utf-8") as wa:
-        for linia in (KORZEN / "zrodla/wyciag/akty-wykaz.jsonl").open(encoding="utf-8"):
+        for linia in (KORZEN / "zrodla/01-akty-prawne/wykaz/akty-wykaz.jsonl").open(encoding="utf-8"):
             if not linia.strip():
                 continue
             r = json.loads(linia)
@@ -84,7 +84,7 @@ def main() -> None:
             akty += 1
     st = {"przepisy": 0, "bez_tytulu": 0, "nowelizacyjne": 0, "nienormatywne": 0, "bez_nazwy_aktu": 0}
     with (W / "etykiety-przepisy.jsonl").open("w", encoding="utf-8") as wp:
-        for plik in sorted(glob.glob(str(KORZEN / "zrodla/wyciag/artykuly/artykuly.000[1-5].jsonl.zst"))):
+        for plik in sorted(glob.glob(str(KORZEN / "zrodla/02-przepisy/artykuly/artykuly.000[1-5].jsonl.zst"))):
             proc = subprocess.Popen(["zstdcat", plik], stdout=subprocess.PIPE)
             for bajty in proc.stdout:
                 if not bajty.strip():

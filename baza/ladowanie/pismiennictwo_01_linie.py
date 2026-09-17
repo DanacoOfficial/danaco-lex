@@ -56,7 +56,7 @@ Wejście
   baza/dane-posrednie/cytowanie.tsv.zst            graf rozdz. 9.1: tor surowy + mocne v3
   zrodla/wyciag/naprawa/graf-cytowan-v3/…   przesłanki krawędzi, w tym słabe
   baza/dane-posrednie/przepis_glowny.tsv.zst       przepis główny orzeczenia (opis + miernik)
-  zrodla/wyciag/orzeczenia-wykaz-v4.jsonl   data, gałąź, organ, sygnatura
+  zrodla/03-orzecznictwo/wykaz/orzeczenia-wykaz-v4.jsonl   data, gałąź, organ, sygnatura
   zrodla/wyciag/pismiennictwo/linie…        1 115 linii źródłowych ze starej bazy
 
 Wyjście

@@ -2,7 +2,7 @@ import json, subprocess, glob, collections
 # linki dla wybranych id
 cele = {3,4,6,11,13,14,4301,4302,4311,4312}
 linki = collections.defaultdict(list)
-proc = subprocess.Popen(['zstd','-dc','/danaco/projekty/danaco-lex/zrodla/wyciag/powiazania/orzeczenie_przepisy.0001.jsonl.zst'], stdout=subprocess.PIPE)
+proc = subprocess.Popen(['zstd','-dc','/danaco/projekty/danaco-lex/zrodla/03-orzecznictwo/powiazania/orzeczenie_przepisy.0001.jsonl.zst'], stdout=subprocess.PIPE)
 for l in proc.stdout:
     d = json.loads(l)
     if d['orzeczenie_id'] in cele: linki[d['orzeczenie_id']].append((d['surowy'], d['akt_skrot'], d['numer'], d['paragraf'], d['zrodlo'], d['pewnosc']))

@@ -45,5 +45,5 @@ m = {
  }
 }
 json.dump(m, open(f"{P}/wynik/METRYKA-duplikaty-WSA-NSA.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-shutil.copyfile(f"{P}/wynik/METRYKA-duplikaty-WSA-NSA.json", "/danaco/projekty/danaco-lex/zrodla/wyciag/METRYKA-duplikaty-WSA-NSA.json")
+shutil.copyfile(f"{P}/wynik/METRYKA-duplikaty-WSA-NSA.json", "/danaco/projekty/danaco-lex/zrodla/03-orzecznictwo/naprawy/METRYKA-duplikaty-WSA-NSA.json")
 print(json.dumps(m["kontrola_koncowa"], ensure_ascii=False), m["przejete_do_ocalalych"])

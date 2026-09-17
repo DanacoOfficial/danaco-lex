@@ -7,7 +7,7 @@ Wejście: pierwsze 400 orzeczeń z plików SN/2022, SO/2019, SA/2018, WSA/2016, 
 import os, json, subprocess, statistics, itertools
 os.environ["OMP_NUM_THREADS"] = "2"
 from transformers import AutoTokenizer
-W = "/danaco/projekty/danaco-lex/zrodla/wyciag/orzeczenia"
+W = "/danaco/projekty/danaco-lex/zrodla/03-orzecznictwo/korpus"
 tok = AutoTokenizer.from_pretrained("/danaco/programy/modele/embedder")
 wyn = {}
 wszystkie = []
