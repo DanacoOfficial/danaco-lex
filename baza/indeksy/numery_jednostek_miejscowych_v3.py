@@ -87,7 +87,19 @@ def main() -> int:
                 ile = kur.rowcount
             pol.commit()
             zrobione += ile
+            # Numery aktów nie są ciągłe: po dzisiejszym przestawieniu sekwencji
+            # najstarsze akty mają numery od 174,7 mln, a nowe od 220 mln — między
+            # nimi leży 45 mln numerów, których nikt nie wydał. Krok stały kazałby
+            # przejść 2 295 pustych zakresów, więc przeskakujemy wprost do numeru
+            # najbliższego aktu powyżej bieżącego zakresu.
             biezacy += a.aktow
+            with pol.cursor() as kur:
+                kur.execute("SELECT min(nr) FROM prawo_miejscowe_budowa.akt_miejscowy"
+                            " WHERE nr >= %s", (biezacy,))
+                nastepny = kur.fetchone()[0]
+            if nastepny is None:
+                break
+            biezacy = max(biezacy, nastepny)
             if ile:
                 tempo = zrobione / max(time.monotonic() - start, 1)
                 print(f"akty do {biezacy} · nadane {zrobione} · {tempo:.0f}/s", flush=True)
