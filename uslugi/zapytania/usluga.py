@@ -57,6 +57,7 @@ class Silnik:
         self.pelnotekstowy = tory.TorPelnotekstowy()
         self.wektorowy = tory.TorWektorowy()
         self.miejscowy = tory.TorPrawaMiejscowego()
+        self.galezie = tory.TorGalezi()
         self.sklad = zlozenie.Sklad()
 
     def rozgrzej(self) -> None:
@@ -80,6 +81,7 @@ class Silnik:
             ("model zanurzeń", lambda: self.wektorowy.szukaj("rozgrzewka",
                                                              "lex_przepisy", 1)),
             ("prawo miejscowe", lambda: self.miejscowy.szukaj("rozgrzewka", 1)),
+            ("gałęzie", lambda: self.galezie.szukaj("rozgrzewka", 1)),
             ("indeks składu", lambda: self.sklad.jednostka(
                 zlozenie.KluczJednostki("KC", "1"))),
         ):
@@ -151,6 +153,11 @@ class Silnik:
             except Exception as blad:
                 pominieto.append(f"prawo miejscowe niedostępne: {blad}")
             zegar.etap("tor_prawa_miejscowego")
+            try:
+                listy["gałęzie"] = self.galezie.szukaj(tekst, limit)
+            except Exception as blad:
+                pominieto.append(f"gałęzie niedostępne: {blad}")
+            zegar.etap("tor_galezi")
 
         zlozone = rrf.zloz(listy, na_czolo=czolo, limit=limit)
         zegar.etap("rrf")

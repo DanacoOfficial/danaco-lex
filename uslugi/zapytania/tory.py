@@ -845,6 +845,66 @@ class TorPrawaMiejscowego:
         return " · ".join(c for c in czlony if c)
 
 
+class TorGalezi:
+    """Trzy gałęzie tytułowe: dzienniki resortowe, samorządy zawodowe, prawo UE.
+
+    Nie mają rozbioru na jednostki redakcyjne w tej samej postaci co akty
+    centralne, więc tor pyta o tytuł aktu i oddaje sam akt. Jedna lista dla
+    trzech gałęzi — razem to 148 tys. aktów, czyli rząd mniejszy niż prawo
+    miejscowe, a pytania do nich są tego samego rodzaju („komunikat Prezesa
+    GUS", „uchwała Krajowej Rady Radców Prawnych", „rozporządzenie Komisji").
+    """
+
+    SCHEMAT_RESORT = os.environ.get("LEX_SCHEMAT_RESORTOWE", "dzienniki_resortowe_budowa")
+    SCHEMAT_SAMORZAD = os.environ.get("LEX_SCHEMAT_SAMORZADY", "samorzady_budowa")
+    SCHEMAT_UE = os.environ.get("LEX_SCHEMAT_UE", "prawo_ue_budowa")
+
+    def szukaj(self, zapytanie: str, ile: int = 10) -> list[Trafienie]:
+        pg = wspolne.postgres()
+        wiersz = pg.pytaj("SELECT plainto_tsquery('polski', %(q)s)::text AS t",
+                          {"q": zapytanie})
+        zap = (wiersz[0]["t"] if wiersz else "") or ""
+        if not zap.strip():
+            return []
+        wiersze = pg.pytaj(
+            f"""(SELECT 'dziennik resortowy' AS galaz, r.id, NULL::bigint AS nr,
+                        r.tytul, r.eli AS adres,
+                        ts_rank_cd(to_tsvector('polski', coalesce(r.tytul,'')),
+                                   %(zap)s::tsquery, 2|32) AS miara
+                   FROM {self.SCHEMAT_RESORT}.akt_resortowy r
+                  WHERE to_tsvector('polski', coalesce(r.tytul,'')) @@ %(zap)s::tsquery
+                  ORDER BY miara DESC LIMIT %(ile)s)
+               UNION ALL
+                (SELECT 'samorząd zawodowy', s.id, s.nr, s.tytul, s.oznaczenie,
+                        ts_rank_cd(to_tsvector('polski', coalesce(s.tytul,'')),
+                                   %(zap)s::tsquery, 2|32)
+                   FROM {self.SCHEMAT_SAMORZAD}.akt s
+                  WHERE to_tsvector('polski', coalesce(s.tytul,'')) @@ %(zap)s::tsquery
+                  ORDER BY 6 DESC LIMIT %(ile)s)
+               UNION ALL
+                (SELECT 'prawo UE', u.id, u.nr, u.tytul, u.celex,
+                        ts_rank_cd(to_tsvector('polski', coalesce(u.tytul,'')),
+                                   %(zap)s::tsquery, 2|32)
+                   FROM {self.SCHEMAT_UE}.akt_ue u
+                  WHERE to_tsvector('polski', coalesce(u.tytul,'')) @@ %(zap)s::tsquery
+                  ORDER BY 6 DESC LIMIT %(ile)s)
+               ORDER BY miara DESC LIMIT %(ile)s""",
+            {"zap": zap, "ile": ile},
+        )
+        return [
+            Trafienie(
+                x["id"],
+                f'{x["galaz"]} · {(x["tytul"] or "")[:180]}',
+                "gałęzie",
+                float(x["miara"]),
+                eli=x["adres"],
+                rodzaj="akt-galezi",
+                nr=x["nr"],
+            )
+            for x in wiersze
+        ]
+
+
 class TorWektorowy:
     """Znaczenie, nie słowa. Kolekcje `lex_przepisy` i `lex_akty` w Qdrant.
 
