@@ -280,6 +280,12 @@ class Postgres:
         psycopg = self._psycopg
         if self._polaczenie is None or self._polaczenie.closed:
             self._polaczenie = psycopg.connect(self.dsn, autocommit=True)  # type: ignore[union-attr]
+            # Zapytanie, ktore trafi na brakujacy indeks, potrafi liczyc
+            # godzinami i zajac wszystkie watki uslugi — 17.09.2026 usluga
+            # stanela w ten sposob dwa razy, bo tor prawa miejscowego liczyl
+            # to_tsvector w locie po 31 mln jednostek. Limit zamienia zwis
+            # calej uslugi w blad jednego pytania.
+            self._polaczenie.execute("SET statement_timeout = '45s'")
         with self._polaczenie.cursor() as kursor:  # type: ignore[union-attr]
             kursor.execute(sql, parametry)
             if kursor.description is None:
