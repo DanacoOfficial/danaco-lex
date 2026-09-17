@@ -888,6 +888,17 @@ class TorGalezi:
                    FROM {self.SCHEMAT_UE}.akt_ue u
                   WHERE to_tsvector('polski', coalesce(u.tytul,'')) @@ %(zap)s::tsquery
                   ORDER BY 6 DESC LIMIT %(ile)s)
+               UNION ALL
+                (SELECT 'prawo UE, artykuł', j.id, i.nr,
+                        'art. ' || j.oznaczenie || ' · ' || coalesce(u2.tytul,''), u2.celex,
+                        ts_rank_cd(to_tsvector('polski', left(j.tekst, 200000)),
+                                   %(zap)s::tsquery, 2|32)
+                   FROM {self.SCHEMAT_UE}.jednostka_ue j
+                   JOIN {self.SCHEMAT_UE}.akt_ue u2 ON u2.id = j.akt_id
+                   LEFT JOIN wspolne.indeks i ON i.schemat = '{self.SCHEMAT_UE}'
+                         AND i.tabela = 'jednostka_ue' AND i.klucz = j.id
+                  WHERE to_tsvector('polski', left(j.tekst, 200000)) @@ %(zap)s::tsquery
+                  ORDER BY 6 DESC LIMIT %(ile)s)
                ORDER BY miara DESC LIMIT %(ile)s""",
             {"zap": zap, "ile": ile},
         )
