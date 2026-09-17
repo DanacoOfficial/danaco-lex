@@ -50,3 +50,32 @@ bramek rozbioru na tym materiale nic nie da, bo materiał nie jest aktem.
 
 Zapisane jako ustalenie, nie jako wykonana naprawa — samo cięcie wymaga biegu
 z rejestrem cofnięcia i sprawdzianem całości, jak poprzednio.
+
+## Dlaczego bieg rozcinania stron ich nie bierze
+
+Puściłem na tym materiale istniejący bieg `32_rozciecie_stron_dziennika.py`
+na sucho. Wynik: **aktów do rozcięcia 0**. Wszystkie 20 105 aktów ze znacznikiem
+`tekst-strony-dziennika-nie-aktu` odpada na bramkach, każdy z nazwanym powodem:
+
+| powód odrzutu bramki | aktów |
+|---|---:|
+| brak samodzielnego nagłówka numeru pozycji w treści | 8 546 |
+| nagłówki nie zgadzają się z żywą paginą | 6 518 |
+| Monitor międzywojenny (inny układ strony) | 2 361 |
+| część nie jest domknięta | 1 387 |
+| strona bez paginy | 1 123 |
+| żadna część nie jest domknięta | 159 |
+| dwa nagłówki tej samej pozycji | 11 |
+
+Bieg bierze granice pozycji **wyłącznie z tego, co wydawca wydrukował**: z żywej
+paginy i z samodzielnego nagłówka numeru pozycji. Gdy strona nie ma jednego albo
+drugiego, bieg nie zgaduje — i słusznie.
+
+Wniosek: ogona nie domknie ta metoda. Potrzebne jest inne źródło granicy, a jest
+nim **spis treści zeszytu**: pierwsza strona każdego zeszytu podaje numer
+pozycji, organ, datę i **stronę początkową**. Mając stronę początkową kolejnej
+pozycji, granicę da się postawić bez zgadywania nawet tam, gdzie nagłówka
+pozycji nie wydrukowano.
+
+To jest następna robota na tym materiale — z własnym rejestrem cofnięcia
+i sprawdzianem, że suma części odtwarza stronę co do znaku.
