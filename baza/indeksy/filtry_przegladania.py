@@ -69,8 +69,14 @@ def main() -> int:
             if kod is None:
                 continue
             nazwa = (nazwy or {}).get(kod, str(kod))
+            # Liczniki musza sie odswiezac: DO NOTHING zostawialo stan sprzed
+            # zmiany danych i katalog klamal (np. worek „powszechny" pokazywal
+            # 161 758 jeszcze dlugo po tym, jak zostalo w nim 18 159).
             pol.execute("INSERT INTO wspolne.filtr (kategoria, wymiar, kod, nazwa, ile, kolejnosc, bieg) "
-                        "VALUES (%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING",
+                        "VALUES (%s,%s,%s,%s,%s,%s,%s) "
+                        "ON CONFLICT (kategoria, wymiar, kod) DO UPDATE SET "
+                        "nazwa = EXCLUDED.nazwa, ile = EXCLUDED.ile, "
+                        "kolejnosc = EXCLUDED.kolejnosc, bieg = EXCLUDED.bieg",
                         (kategoria, wymiar, str(kod), nazwa, ile, i, BIEG))
 
     licznik = {}
