@@ -58,3 +58,24 @@ w oryginale.
 To odróżnia je od przypadku sprzed kilku godzin, gdzie 10 614 PDF-ów **miało**
 pełną warstwę tekstową, a my jej nie wyciągnęliśmy. Tam brakowało naszej pracy;
 tu brakuje tekstu u wydawcy i żadna nasza praca tego nie zmieni.
+
+## Zniknął plik środowiska PostgreSQL — odtworzony
+
+W trakcie pracy `psql` przestał startować:
+
+```
+psql: error while loading shared libraries: libpq.so.5: cannot open shared object file
+```
+
+Przyczyna: zniknął `/danaco/programy/postgresql-18/srodowisko.sh`, a bez niego
+powłoka nie zna ścieżki do bibliotek prefiksu. Sam PostgreSQL pracował przez
+cały czas — to był wyłącznie brak środowiska dla klienta, nie awaria serwera.
+
+Plik odtworzyłem z opisu w `baza/POLACZENIE.md` i z układu prefiksu: biblioteki
+klienta leżą w `usr/lib/x86_64-linux-gnu`, wtyczki serwera w `lib`. Sprawdzone
+uruchomieniem: `psql -d lex -U lex_budowa` odpowiada, `akty.akt` ma 164 434
+wiersze.
+
+Nie wiem, co ten plik skasowało — moje dzisiejsze usunięcia dotyczyły wyłącznie
+ścieżek w katalogu projektu (`baza/dane-posrednie`), a ten plik leży poza nim,
+w `/danaco/programy`. Zapisuję to jako zdarzenie, nie jako ustaloną przyczynę.
