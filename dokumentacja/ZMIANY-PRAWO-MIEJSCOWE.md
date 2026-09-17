@@ -56,3 +56,21 @@ Powiązanie mówi **że** uchwała A zmienia uchwałę B. Nie mówi jeszcze, **j
 do osi czasu na poziomie jednostki redakcyjnej potrzeba wyciągnięcia z treści
 poleceń nowelizacyjnych („§ 3 otrzymuje brzmienie", „skreśla się ust. 2")
 i nałożenia ich na tekst zmieniany. To następny krok, nie ten.
+
+## Pierwszy pożytek z grafu: stan prawny 22 639 aktów
+
+Akt, który ma nad sobą uchwałę zmieniającą, **jest zmieniony** — to wynika
+z samego istnienia powiązania, nie z domysłu. Przepisanie stanu prawnego tam,
+gdzie stał „nieustalony", a graf mówi „zmieniony":
+
+| stan prawny | przed | po |
+|---|---:|---:|
+| nieustalony | 715 395 | **692 756** |
+| zmieniony | 10 536 | **33 175** |
+| nie-podlega | 516 504 | 516 504 |
+| uchylony | 252 442 | 252 442 |
+| wchłonięty | 165 589 | 165 589 |
+
+Ruszone wyłącznie akty o stanie `nieustalony`: `uchylony` i `wchłonięty` mówią
+więcej niż `zmieniony`, więc ich nie nadpisujemy. Rejestr cofnięcia:
+`naprawy.stan_prawny_przed_20260917` ze stanem sprzed zapisu dla każdego aktu.
