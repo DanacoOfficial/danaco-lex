@@ -92,3 +92,25 @@ Rejestr cofnięcia `naprawy.tytul_samorzady_przed_20260917`.
 **Zauważone przy okazji:** wśród dwunastu samorządów nie ma Krajowej Izby Radców
 Prawnych. To luka źródłowa, nie wada zapisu — do domknięcia razem z pozostałymi
 publikatorami samorządowymi.
+
+## Tytuły dzienników resortowych — 1 256 odzyskanych, 629 nieczytelnych w składzie
+
+Ten sam skrypt, gałąź `--galaz resortowe`. Tu plik nie zaczyna się tytułem:
+przed nim stoi koperta podpisu elektronicznego („Tomasz Piotr Wyderka
+2021.01.13 16:14:08 +01'00'") i winieta dziennika. Tytuł zaczyna się dopiero
+w wierszu z nazwą rodzaju aktu (`ZARZĄDZENIE`, `DECYZJA`, `OBWIESZCZENIE`…),
+więc bieg wymaga takiego wiersza i bez niego nie zapisuje nic.
+
+| | aktów |
+|---|---:|
+| zbadanych (bez tytułu) | 1 885 |
+| **odczytanych i zapisanych** | **1 256** |
+| bez czytelnego tytułu w składzie | 629 |
+
+Te 629 to wiersze **rozstrzelone przez skład**: `M I N I S T R A K U L T U R Y`
+— jedna spacja między literami i jedna między wyrazami. Sklejenie daje
+`MINISTRAKULTURY`, a granic wyrazów nie da się odtworzyć bez słownika.
+**Lepszy jawny brak niż zlepek w bazie** — bieg rozpoznaje taki wiersz
+(ponad 30 % jednoliterowych wyrazów) i odkłada akt bez zapisu.
+
+Rejestr cofnięcia `naprawy.tytul_resortowe_przed_20260917`.
