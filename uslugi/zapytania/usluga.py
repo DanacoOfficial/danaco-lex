@@ -555,7 +555,7 @@ class Obsluga(BaseHTTPRequestHandler):
         if czesci[0] == "danacolex" and len(czesci) == 2:
             nr = wspolne.rozbierz_numer(czesci[1])
             if nr is None:
-                self._blad(400, "numer DanacoLex ma dziesięć cyfr")
+                self._blad(400, "numer DanacoLex to od pięciu do dziesięciu cyfr")
                 return
             byt = SILNIK.danacolex(nr)
             self._odpowiedz(200 if byt else 404,

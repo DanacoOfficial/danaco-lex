@@ -93,12 +93,20 @@ def numer(nr: int | str | None) -> str | None:
 
 
 def rozbierz_numer(tekst: str) -> int | None:
-    """Wyjmuje numer z postaci zewnętrznej albo z dziesięciu cyfr samych."""
+    """Wyjmuje numer z postaci zewnętrznej albo z samych cyfr.
+
+    Postać pokazywana ma zawsze dziesięć cyfr z zerami wiodącymi
+    (`[DanacoLex nr 0000922791]`), ale prawnik przepisujący numer do pisma
+    procesowego zera wiodące pomija — „DanacoLex 922791". Wymaganie równo
+    dziesięciu cyfr sprawiało, że **żaden** numer przepisany ręcznie się nie
+    rozwiązywał: w rejestrze nie ma ani jednego numeru dziesięciocyfrowego,
+    są sześcio-, siedmio- i dziewięciocyfrowe.
+    """
     m = RX_NUMER.search(tekst)
     if m:
         return int(m.group(1))
-    goly = tekst.strip()
-    return int(goly) if re.fullmatch(r"\d{10}", goly) else None
+    goly = tekst.strip().lstrip("0") or "0"
+    return int(goly) if re.fullmatch(r"\d{1,10}", goly) else None
 
 
 # ─────────────────────────── czytanie plików ────────────────────────────────

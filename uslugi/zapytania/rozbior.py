@@ -26,8 +26,10 @@ except ImportError:  # moduł wczytany wprost z pliku, bez pakietu na ścieżce
     _spec.loader.exec_module(_repertoria)  # type: ignore[union-attr]
 
 # Wyrażenia wprost z tabeli rozdz. 13.1.
-RX_DANACOLEX = re.compile(r"\[?DanacoLex nr (\d{10})\]?", re.IGNORECASE)
-RX_GOLY_NUMER = re.compile(r"^\s*(\d{10})\s*$")
+# Numer z zerami wiodacymi albo bez — prawnik przepisujacy go do pisma
+# procesowego zer nie pisze („DanacoLex 922791").
+RX_DANACOLEX = re.compile(r"\[?DanacoLex(?:\s+nr)?\s*(\d{5,10})\]?", re.IGNORECASE)
+RX_GOLY_NUMER = re.compile(r"^\s*(\d{5,10})\s*$")
 RX_ELI = re.compile(r"\b(?:ELI\s+)?(DU|MP)/(\d{4})/(\d+)\b", re.IGNORECASE)
 RX_PRZEPIS = re.compile(
     r"(?:^|\b)(?P<rodzaj>art\.?|§|ust\.?)\s*(?P<numer>\d+[a-z]*(?:[⁰¹²³⁴⁵⁶⁷⁸⁹]|\^\d+|_\d+)?)"
