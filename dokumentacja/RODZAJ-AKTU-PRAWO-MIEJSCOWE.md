@@ -49,16 +49,8 @@ z wykazu wydawcy wychodzi ta sama postać.
 
 ## Co zostaje do wykonania na danych
 
-Kod naprawia akty wczytywane od teraz. Te 229 607 już w bazie wymaga
-przeliczenia jednym zapisem — po stronie bazy wystarczy przepisać `typ`
-z `typ_surowy` wedle tej samej tablicy, z rejestrem cofnięcia. Nie wykonuję tego
-teraz, bo nie mam dostępu do bazy w tej turze; zapis do wykonania:
-
-1. rejestr `naprawy.typ_aktu_przed_<data>` ze stanem sprzed zmiany,
-2. przepisanie `typ` wyłącznie tam, gdzie jest puste, a `typ_surowy` rozpoznawalny,
-3. sprawdzian: liczba aktów z pustym `typ` i niepustym `typ_surowy` ma spaść do
-   liczby aktów, których słowa wydawcy tablica nie zna — tę resztę wymienić
-   z nazwy, nie zostawiać w ciszy.
+Kod naprawia akty wczytywane od teraz; akty już w bazie wymagały przeliczenia
+jednym zapisem. Przebieg i wynik — niżej.
 
 ## Wykonane na danych — 17 września
 
