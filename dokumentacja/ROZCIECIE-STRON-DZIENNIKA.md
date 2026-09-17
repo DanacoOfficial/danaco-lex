@@ -352,3 +352,29 @@ Zbiór z prawdą buduje się sam: dla każdej pozycji ze spisu treści znany jes
 organ i data, więc po rozcięciu można sprawdzić maszynowo, czy nagłówek części
 niesie ten organ i tę datę. Precyzję liczymy jako udział części, które ten
 sprawdzian przechodzą — bez ręcznego przeglądu.
+
+## Siódme źródło granicy — sam nagłówek numeru, bez paginy (17.09.2026)
+
+Grupa `brak-znacznika-poz` (8 546 aktów) ma pliki, które **zaczynają się
+samodzielnym numerem pozycji** (`242`, `730.`), więc nasuwa się warstwa oparta
+wyłącznie na nagłówkach, bez świadka w postaci paginy. Zbudowana i zmierzona na
+całym wykazie, z bramkami twardszymi niż paginowe: brak jakiegokolwiek `Poz.`
+w pliku, wykaz nagłówków równy co do joty składowi grupy, nagłówki rosnące,
+pierwszy otwierający plik, pozycja ostatnia niezapisywana.
+
+| | grup |
+|---|---:|
+| **rozciętych** | **1** |
+| poprawnych z tej jednej (miara tytułem) | 0 |
+| odrzut `plik-ma-pagine` | 6 727 |
+| odrzut `mniej-niz-dwa-naglowki` | 845 |
+| odrzut `przed-pierwszym-naglowkiem-stoi-tresc` | 249 |
+| odrzut `naglowki-nie-rownaja-sie-grupie` | 239 |
+| odrzut `naglowki-nie-rosna` | 145 |
+
+Powód zerowego zasięgu jest strukturalny, nie do obejścia luzowaniem bramek:
+w tekście pozycji stoją wiersze wyliczeń (`1.`, `2.`) nieodróżnialne od nagłówka
+numeru, więc warunek równości wykazu nagłówków ze składem grupy odpada prawie
+zawsze, a bez niego goły numer nie ma świadka. **Warstwa nie weszła; kod
+wycofany.** Siódme źródło granicy tym samym sprawdzone — obszar pozostaje
+zamknięty.
