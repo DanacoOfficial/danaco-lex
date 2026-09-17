@@ -41,6 +41,10 @@ CZLONY = [("wyrok", ("sentence", "wyrok")),
 
 def ujednolic(rodzaj: str) -> str | None:
     r = (rodzaj or "").lower()
+    # Zdjecie z reguly przed dopasowaniem, nie po: „sentencja z uzasadnieniem"
+    # zawiera slowo „uzasadnienie" i bez tego wyjatku trafialaby do uzasadnien.
+    if r.startswith("sentencja"):
+        return None
     for nazwa, slowa in CZLONY:
         if any(s in r for s in slowa):
             return nazwa if nazwa != rodzaj else None
