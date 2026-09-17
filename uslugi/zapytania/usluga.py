@@ -58,6 +58,7 @@ class Silnik:
         self.wektorowy = tory.TorWektorowy()
         self.miejscowy = tory.TorPrawaMiejscowego()
         self.galezie = tory.TorGalezi()
+        self.nadzor = tory.TorNadzoru()
         self.sklad = zlozenie.Sklad()
 
     def rozgrzej(self) -> None:
@@ -82,6 +83,7 @@ class Silnik:
                                                              "lex_przepisy", 1)),
             ("prawo miejscowe", lambda: self.miejscowy.szukaj("rozgrzewka", 1)),
             ("gałęzie", lambda: self.galezie.szukaj("rozgrzewka", 1)),
+            ("nadzór", lambda: self.nadzor.szukaj("rozgrzewka", 1)),
             ("indeks składu", lambda: self.sklad.jednostka(
                 zlozenie.KluczJednostki("KC", "1"))),
         ):
@@ -317,6 +319,11 @@ class Silnik:
             except Exception as blad:
                 pominieto.append(f"gałęzie niedostępne: {blad}")
             zegar.etap("tor_galezi")
+            try:
+                listy["nadzór"] = self.nadzor.szukaj(tekst, limit)
+            except Exception as blad:
+                pominieto.append(f"nadzór niedostępny: {blad}")
+            zegar.etap("tor_nadzoru")
 
         zlozone = rrf.zloz(listy, na_czolo=czolo, limit=limit)
         zegar.etap("rrf")

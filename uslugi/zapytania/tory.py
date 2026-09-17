@@ -938,6 +938,67 @@ class TorGalezi:
         ]
 
 
+class TorNadzoru:
+    """Rozstrzygnięcia nadzorcze wojewodów i uchwały kolegiów RIO — 56 tys. aktów.
+
+    Gałąź weszła do bazy 17.09.2026 i wcześniej nie istniała w niej wcale.
+    Prawnik samorządowy pyta o nią inaczej niż o ustawę: nie „co stanowi
+    przepis", tylko „czy wojewoda uchylał już taką uchwałę". Dlatego tor pyta
+    równolegle tytuł z przedmiotem (metryka niesie zwięzły opis, czego
+    rozstrzygnięcie dotyczy) i pełną treść.
+
+    Osobna lista, jak prawo miejscowe: rozstrzygnięcie nadzorcze nie ma się
+    przepychać z ustawą o ten sam wiersz wyniku.
+    """
+
+    SCHEMAT = os.environ.get("LEX_SCHEMAT_NADZOR", "nadzor_budowa")
+    NAZWA = {"rozstrzygniecie_nadzorcze": "rozstrzygnięcie nadzorcze",
+             "uchwala_rio": "uchwała kolegium RIO"}
+
+    def szukaj(self, zapytanie: str, ile: int = 10) -> list[Trafienie]:
+        pg = wspolne.postgres()
+        wiersz = pg.pytaj("SELECT plainto_tsquery('polski', %(q)s)::text AS t",
+                          {"q": zapytanie})
+        zap = (wiersz[0]["t"] if wiersz else "") or ""
+        if not zap.strip():
+            return []
+        wiersze = pg.pytaj(
+            f"""(SELECT a.id, a.nr, a.rodzaj, a.wojewodztwo, a.tytul, a.przedmiot,
+                        a.rok, a.pozycja,
+                        ts_rank_cd(to_tsvector('polski',
+                            coalesce(a.tytul,'') || ' ' || coalesce(a.przedmiot,'')),
+                            %(zap)s::tsquery, 2|32) AS miara
+                   FROM {self.SCHEMAT}.akt_nadzoru a
+                  WHERE to_tsvector('polski',
+                            coalesce(a.tytul,'') || ' ' || coalesce(a.przedmiot,''))
+                        @@ %(zap)s::tsquery
+                  ORDER BY miara DESC LIMIT %(ile)s)
+               UNION ALL
+                (SELECT a.id, a.nr, a.rodzaj, a.wojewodztwo, a.tytul, a.przedmiot,
+                        a.rok, a.pozycja,
+                        ts_rank_cd(to_tsvector('polski', left(t.tekst, 200000)),
+                                   %(zap)s::tsquery, 2|32)
+                   FROM {self.SCHEMAT}.tresc t
+                   JOIN {self.SCHEMAT}.akt_nadzoru a ON a.id = t.akt_id
+                  WHERE to_tsvector('polski', left(t.tekst, 200000)) @@ %(zap)s::tsquery
+                  ORDER BY 9 DESC LIMIT %(ile)s)
+               ORDER BY miara DESC LIMIT %(ile)s""",
+            {"zap": zap, "ile": ile})
+        return [
+            Trafienie(
+                x["id"],
+                f'{self.NAZWA.get(x["rodzaj"], x["rodzaj"])} · {x["wojewodztwo"]} '
+                f'{x["rok"]}/{x["pozycja"]} · {(x["przedmiot"] or x["tytul"] or "")[:180]}',
+                "nadzór",
+                float(x["miara"]),
+                eli=f'/nadzor/{x["wojewodztwo"]}/{x["rok"]}/{x["pozycja"]}',
+                rodzaj="akt-nadzoru",
+                nr=x["nr"],
+            )
+            for x in wiersze
+        ]
+
+
 class TorWektorowy:
     """Znaczenie, nie słowa. Kolekcje `lex_przepisy` i `lex_akty` w Qdrant.
 
