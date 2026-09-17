@@ -59,7 +59,15 @@ def pozycje(dzial: str):
             rok, poz = p.get("Year"), p.get("Position")
             if not rok or not poz:
                 continue
-            plik = os.path.join(katalog, str(rok), f"{int(poz):05d}.html")
+            # Dwa ksztalty nazwy u tego samego wydawcy: `02707.html` oraz
+            # `157-02707.html`, gdzie przedrostek to numer zeszytu dziennika.
+            # Szukanie wylacznie pierwszego ksztaltu zostawialo 4 685 plikow
+            # nietknietych na dysku i wygladalo to na brak u wydawcy.
+            katalog_roku = os.path.join(katalog, str(rok))
+            plik = os.path.join(katalog_roku, f"{int(poz):05d}.html")
+            if not os.path.exists(plik):
+                znalezione = glob.glob(os.path.join(katalog_roku, f"*-{int(poz):05d}.html"))
+                plik = znalezione[0] if znalezione else plik
             tekst = na_tekst(open(plik, encoding="utf-8", errors="replace").read()) \
                 if os.path.exists(plik) else None
             yield {
