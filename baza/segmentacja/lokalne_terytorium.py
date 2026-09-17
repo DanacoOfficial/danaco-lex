@@ -66,12 +66,23 @@ ORGANY_POZA_SAMORZADEM = re.compile(
 
 ZBEDNE_KONCOWKI = re.compile(r"\s+(?:I|II|III|IV|V)$")
 # Wtręty w nazwie jednostki, których rejestr TERC nie zna.
-ZBEDNE_WYRAZY = re.compile(r"\b(?:UZDROWISKOWEJ|UZDROWISKOWEGO)\b", re.IGNORECASE)
+ZBEDNE_WYRAZY = re.compile(
+    r"\b(?:UZDROWISKOWEJ|UZDROWISKOWEGO|STOŁECZNEGO|STOŁECZNEJ|STOŁECZNE|STOLECZNEGO)\b",
+    re.IGNORECASE)
 # Nazwa powiatu bywa podana siedzibą („RADY POWIATU W PIŃCZOWIE”), a rejestr zna
 # przymiotnik („pińczowski”). Porównywane są rdzenie po odcięciu tych końcówek.
 KONCOWKA_PRZYMIOTNIKA = re.compile(r"(?:owsk|sk|ck|dzk)i$")
 # „e” ruchome: Połaniec -> Połańcu, Bolesławiec -> Bolesławcu.
 E_RUCHOME = re.compile(r"(i?)e([ckł])$")
+# Odmiana nieregularna, ktorej porownanie przedrostkiem nie zniesie: miejscownik
+# „w Nowym MIEŚCIE nad Pilica" wobec mianownika rejestru „Nowe MIASTO nad Pilica"
+# ma wspolny przedrostek dlugosci 2 przy progu 4.
+ODMIANA_NIEREGULARNA = {
+    "miescie": "miasto",
+    "miescia": "miasto",
+    "miastem": "miasto",
+    "wsi": "wies",
+}
 
 
 @dataclasses.dataclass
@@ -106,10 +117,17 @@ class Przypiecie:
 
 
 def _warianty(nazwa: str) -> list[tuple[str, ...]]:
-    """Klucz nazwy i jego odmiana z „e” ruchomym, jeżeli nazwa je dopuszcza."""
+    """Klucz nazwy, jego odmiana z „e” ruchomym i postać po odmianie nieregularnej."""
     podstawa = _klucz(nazwa)
+    wyn = [podstawa]
     ruchome = tuple(E_RUCHOME.sub(r"\1\2", w) for w in podstawa)
-    return [podstawa] if ruchome == podstawa else [podstawa, ruchome]
+    if ruchome != podstawa:
+        wyn.append(ruchome)
+    for wariant in list(wyn):
+        mianownik = tuple(ODMIANA_NIEREGULARNA.get(w, w) for w in wariant)
+        if mianownik != wariant:
+            wyn.append(mianownik)
+    return wyn
 
 
 def _klucz(nazwa: str) -> tuple[str, ...]:

@@ -104,3 +104,20 @@ wada (paragraf bez znaku § albo paragraf wchłonięty przez poprzednika), nie t
 Testy `baza/segmentacja/test_lokalne_jednostki.py` — 37 przechodzi, w tym
 `test_paragraf_poza_kolejnoscia_odklada_akt`, który pilnuje, żeby akt z § 7 po § 1
 nadal szedł do kolejki.
+
+## Bieg na całości — wykonany 17 września
+
+Grupa została otwarta na nowo (`powod` z przedrostkiem `ponowiony po dziedziczeniu
+sygnalu zmiany:`, 45 601 wierszy) i rozbiór przeszedł po niej biegiem
+`segmentacja-prawo-miejscowe-2026-09-17-luka`:
+
+| | aktów |
+|---|---:|
+| wzięte do rozbioru | 45 567 |
+| **pocięte** | **8 900** |
+| jednostek redakcyjnych | **225 391** (§ 57 207, ust. 37 234, pkt, lit., zał.) |
+| zostaje w kolejce — luka w numeracji własnej | 28 600 |
+| zostaje — pominięty numer stoi jako wiersz treści | 7 917 |
+
+Zasięg wyszedł wyżej niż szacunek z próbki (2 700): próbka trafiała w roczniki
+z gorszym OCR. Reszta kolejki to dwie inne wady, opisane osobno.
