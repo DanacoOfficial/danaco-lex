@@ -59,3 +59,35 @@ teraz, bo nie mam dostępu do bazy w tej turze; zapis do wykonania:
 3. sprawdzian: liczba aktów z pustym `typ` i niepustym `typ_surowy` ma spaść do
    liczby aktów, których słowa wydawcy tablica nie zna — tę resztę wymienić
    z nazwy, nie zostawiać w ciszy.
+
+## Wykonane na danych — 17 września
+
+Przepisanie słowa wydawcy do kolumny znormalizowanej, dwa przebiegi, rejestr
+cofnięcia `naprawy.typ_aktu_przed_20260917` ze stanem sprzed zapisu:
+
+| | aktów |
+|---|---:|
+| przebieg pierwszy (uchwała, zarządzenie, porozumienie, rozstrzygnięcie nadzorcze, …) | **212 097** |
+| przebieg drugi (aneks, wyrok, komunikat, umowa, protokół, zestawienie, „Uchwala" bez ogonka) | **5 272** |
+| **razem** | **217 369** |
+
+Stan po naprawie:
+
+| | aktów |
+|---|---:|
+| akty bez rodzaju, **bo wydawca też go nie podał** | 17 510 |
+| akty bez rodzaju mimo słowa wydawcy — słowo spoza tablicy | **604** |
+| akty bez rodzaju razem | 18 114 (było 229 607) |
+
+Te 604 to nazwy, które rodzajem aktu nie są albo są nim tylko pozornie:
+`Załącznik` 168, `Budżet` 61, `Inny` 61, `Lista` 53, `Ustawa` 41, `Rejestr` 37,
+`Zarzadzenie` 30, `Sprostowanie` 27, `Wypowiedzenie porozumienia` 16,
+`Oświadczenie` 15, `Statut` 15, `Program` 14. **Nie dopisuję ich do tablicy
+w ciemno**: „Ustawa" w dzienniku wojewódzkim to prawie na pewno błąd wykazu,
+a „Załącznik" i „Budżet" to nie rodzaj aktu, tylko część innego aktu. Każdą
+z tych grup trzeba obejrzeć w treści, zanim dostanie własną nazwę.
+
+Rozkład rodzajów po naprawie: uchwała 1 329 170, zarządzenie 69 967,
+porozumienie 47 383, rozstrzygnięcie-nadzorcze 41 686, postanowienie 32 782,
+obwieszczenie 27 363, aneks 17 883, sprawozdanie 15 933, wyrok 14 665,
+rozporządzenie 12 395.
