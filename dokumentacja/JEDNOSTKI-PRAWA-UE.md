@@ -60,11 +60,28 @@ Bez klucza obcego do `akt_ue` — jego założenie wymaga zamka na tabeli aktów
 a ta stała wtedy pod budową indeksu `CONCURRENTLY`. Spójność pilnuje bieg,
 który jako jedyny wstawia wiersze.
 
+## Bieg na całości — wykonany 17 września
+
+| | |
+|---|---:|
+| aktów zbadanych | 107 209 |
+| **aktów pociętych** | **78 709 (73 %)** |
+| **artykułów** | **568 072** |
+| odrzut: mniej niż dwa znaczniki | 21 440 |
+| odrzut: luka albo powrót w numeracji | 6 684 |
+| odrzut: pierwszy artykuł nie ma numeru 1 | 210 |
+| odrzut: artykuł dłuższy niż próg | 157 |
+| odrzut: artykuł bez treści | 9 |
+
+Numery DanacoLex nadaje `baza/indeksy/numery_jednostek_ue.py` z tej samej
+sekwencji co reszta składu; rodzaj `jednostka_ue` dopisany do ograniczenia
+`wspolne.indeks_rodzaj_check`. Adres trwały idzie konwencją aktów centralnych
+(`/prawo-ue/<celex>/art-12`), nie miejscową (`§ 4` ze spacją).
+
 ## Co zostaje do zrobienia
 
-1. **Numery DanacoLex** dla jednostek UE — `wspolne.indeks` ich jeszcze nie zna,
-   więc adres trwały artykułu unijnego nie istnieje.
-2. **Indeks pełnotekstowy** nad `jednostka_ue.tekst` i tor w usłudze zapytań
-   (dziś tor gałęzi pyta o sam tytuł aktu).
-3. Akty odrzucone przez bramkę numeracji — sprawdzić, ile z nich to teksty
+1. **Indeks pełnotekstowy** nad `jednostka_ue.tekst` — zakłada go pętla
+   `baza/robocze/indeksy-pelnotekstowe-galezi.sh` po zakończeniu biegu
+   wektorowego (CONCURRENTLY czeka na starsze migawki).
+2. Akty odrzucone przez bramkę numeracji — sprawdzić, ile z nich to teksty
    skonsolidowane, w których numeracja wraca przez kolejne wersje.

@@ -25,8 +25,11 @@ RODZAJ = "jednostka_ue"
 
 WSTAW = """
 WITH do_nadania AS (
+  -- Adres trwaly idzie konwencja aktow centralnych (`/akty/DU/2006/1/par-1`),
+  -- czyli bez spacji i kropek: `art. 12` -> `art-12`. Sciezka w tabeli zostaje
+  -- czytelna dla czlowieka, adres ma byc znosny w URL-u.
   SELECT j.id, i.adres_trwaly AS adres_aktu,
-         j.sciezka || CASE WHEN EXISTS (
+         replace(replace(j.sciezka, 'art. ', 'art-'), ' ', '-') || CASE WHEN EXISTS (
                             SELECT 1 FROM prawo_ue_budowa.jednostka_ue w
                              WHERE w.akt_id = j.akt_id AND w.sciezka = j.sciezka
                                AND (w.kolejnosc, w.id) < (j.kolejnosc, j.id))
