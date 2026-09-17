@@ -128,6 +128,22 @@ def main() -> int:
         "SELECT rodzaj, count(*) FROM orzecznictwo.orzeczenie WHERE rodzaj IS NOT NULL "
         "GROUP BY 1 ORDER BY 2 DESC LIMIT 20").fetchall())
 
+    # Tresc i tezy — dwa pytania, ktore uzytkownik zadaje najczesciej przy orzeczeniu
+    wstaw("orzeczenia", "tresc", [
+        ("Dokumenty z treścią", pol.execute(
+            "SELECT count(*) FROM orzecznictwo.orzeczenie WHERE znakow_tresci > 0").fetchone()[0]),
+        ("Dokumenty bez treści", pol.execute(
+            "SELECT count(*) FROM orzecznictwo.orzeczenie WHERE znakow_tresci = 0").fetchone()[0]),
+    ])
+    wstaw("orzeczenia", "tezy", [
+        ("Dokumenty z tezami", pol.execute(
+            "SELECT count(DISTINCT orzeczenie_nr) FROM pismiennictwo.teza "
+            " WHERE orzeczenie_nr IS NOT NULL").fetchone()[0]),
+    ])
+    wstaw("orzeczenia", "dziedzina", pol.execute(
+        "SELECT galaz, count(*) FROM orzecznictwo.orzeczenie WHERE galaz IS NOT NULL "
+        "GROUP BY 1 ORDER BY 2 DESC LIMIT 30").fetchall())
+
     # Filtry wzorow pism — podstawa prawna wzoru, wprost z jego tytulu
     wstaw("wzory", "podstawa", pol.execute(
         "SELECT coalesce(podstawa,'bez podstawy w tytule'), count(*) FROM wzory_budowa.wzor "
