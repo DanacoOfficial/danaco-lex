@@ -51,6 +51,7 @@ POLKI = [
     ("prawo-ue", "Prawo Unii Europejskiej", 3, None),
     ("dzienniki-resortowe", "Dzienniki urzędowe ministrów i urzędów centralnych", 4, None),
     ("samorzady-zawodowe", "Samorządy zawodowe", 5, None),
+    ("nadzor", "Nadzór nad samorządem terytorialnym", 6, None),
     ("krajowe-dziedziny", "Dziedziny prawa", 1, "prawo-krajowe"),
     ("krajowe-rodzaje", "Rodzaje aktów", 2, "prawo-krajowe"),
     ("krajowe-kodeksy", "Ustawy kodeksowe", 3, "prawo-krajowe"),
@@ -59,6 +60,8 @@ POLKI = [
     ("ue-rodzaje", "Rodzaje aktów", 1, "prawo-ue"),
     ("resortowe-publikatory", "Publikatory", 1, "dzienniki-resortowe"),
     ("samorzady-izby", "Izby i samorządy", 1, "samorzady-zawodowe"),
+    ("nadzor-rodzaje", "Rodzaje rozstrzygnięć", 1, "nadzor"),
+    ("nadzor-wojewodztwa", "Województwa", 2, "nadzor"),
 ]
 
 
@@ -155,6 +158,28 @@ def main() -> int:
         licznik[klucz] = pol.execute(
             "SELECT count(*) FROM wspolne.polka WHERE poziom=%s", (poziom,)).fetchone()[0]
 
+    # Nadzor nad samorzadem: rozstrzygniecia nadzorcze wojewodow i uchwaly
+    # kolegiow RIO. Dwa piora podzialu — rodzaj rozstrzygniecia i wojewodztwo —
+    # bo prawnik pyta albo „co uchylil wojewoda", albo „co sie dzialo u nas".
+    pol.execute("""
+        INSERT INTO wspolne.polka (poziom, rodzic, kod, nazwa, aktow, kolejnosc, bieg)
+        SELECT 'rodzaj-nadzoru', 'nadzor-rodzaje', rodzaj,
+               CASE rodzaj WHEN 'rozstrzygniecie_nadzorcze'
+                             THEN 'Rozstrzygnięcia nadzorcze wojewodów'
+                           ELSE 'Uchwały kolegiów regionalnych izb obrachunkowych' END,
+               count(*), row_number() OVER (ORDER BY count(*) DESC), %s
+          FROM nadzor_budowa.akt_nadzoru GROUP BY rodzaj
+        ON CONFLICT DO NOTHING""", (BIEG,))
+    pol.execute("""
+        INSERT INTO wspolne.polka (poziom, rodzic, kod, nazwa, aktow, kolejnosc, bieg)
+        SELECT 'wojewodztwo-nadzoru', 'nadzor-wojewodztwa', wojewodztwo,
+               initcap(replace(wojewodztwo, '-', ' ')), count(*),
+               row_number() OVER (ORDER BY count(*) DESC), %s
+          FROM nadzor_budowa.akt_nadzoru GROUP BY wojewodztwo
+        ON CONFLICT DO NOTHING""", (BIEG,))
+    licznik["nadzoru"] = pol.execute(
+        "SELECT count(*) FROM wspolne.polka WHERE poziom LIKE '%%nadzoru'").fetchone()[0]
+
     # Licznik na polce: dla galezi — ile aktow jest w tej galezi (nie suma dzieci,
     # bo akt wisi pod kilkoma haslami naraz i suma klamalaby), dla polek srodkowych
     # — ile pozycji ma polka.
@@ -163,7 +188,8 @@ def main() -> int:
             ("prawo-miejscowe", "SELECT count(*) FROM prawo_miejscowe_budowa.akt_miejscowy"),
             ("prawo-ue", "SELECT count(*) FROM prawo_ue_budowa.akt_ue"),
             ("dzienniki-resortowe", "SELECT count(*) FROM dzienniki_resortowe_budowa.akt_resortowy"),
-            ("samorzady-zawodowe", "SELECT count(*) FROM samorzady_budowa.akt")):
+            ("samorzady-zawodowe", "SELECT count(*) FROM samorzady_budowa.akt"),
+            ("nadzor", "SELECT count(*) FROM nadzor_budowa.akt_nadzoru")):
         pol.execute("UPDATE wspolne.polka SET aktow = (" + zapytanie + ") WHERE kod = %s", (kod,))
     pol.execute("""
         UPDATE wspolne.polka p SET aktow = s.ile
