@@ -81,6 +81,44 @@ def adres_pdf(opis: dict[str, list[str]]) -> str | None:
     return None
 
 
+def wykaz_z_partii(stan: Path) -> list[dict]:
+    """Odczytuje kandydatow ze wszystkich partii zapisanych w katalogu stanu."""
+    zebrane: list[dict] = []
+    widziane: set[str] = set()
+    nazwa = stan.name.removeprefix("oai-")
+    for plik in sorted(stan.glob("partia-*.xml")):
+        try:
+            drzewo = ElementTree.fromstring(plik.read_bytes())
+        except ElementTree.ParseError:
+            continue
+        for rekord in drzewo.iter(f"{{{PRZESTRZENIE['oai']}}}record"):
+            opis = pola(rekord)
+            czy, powod = kandydat(opis)
+            if not czy:
+                continue
+            identyfikator = rekord.findtext(
+                f"{{{PRZESTRZENIE['oai']}}}header/{{{PRZESTRZENIE['oai']}}}identifier"
+            )
+            if identyfikator in widziane:
+                continue
+            widziane.add(identyfikator)
+            zebrane.append(
+                {
+                    "zrodlo": nazwa,
+                    "identyfikator": identyfikator,
+                    "tytul": (opis.get("title") or [None])[0],
+                    "autorzy": opis.get("creator", []),
+                    "rok": (opis.get("date") or [None])[0],
+                    "jezyk": (opis.get("language") or [None])[0],
+                    "licencja": powod,
+                    "slowa_kluczowe": opis.get("subject", []),
+                    "adresy": opis.get("identifier", []),
+                    "pdf": adres_pdf(opis),
+                }
+            )
+    return zebrane
+
+
 def zbierz(nazwa: str, adres_bazowy: str, limit_partii: int = PARTIE) -> None:
     stan = KORZEN / "stan" / f"oai-{nazwa}"
     stan.mkdir(parents=True, exist_ok=True)
@@ -155,6 +193,9 @@ def zbierz(nazwa: str, adres_bazowy: str, limit_partii: int = PARTIE) -> None:
         if znacznik is None:
             break
 
+    # Wykaz powstaje ze WSZYSTKICH zapisanych partii, nie tylko z tych pobranych teraz;
+    # inaczej wznowiony bieg nadpisalby wykaz samym swoim odcinkiem.
+    zebrane = wykaz_z_partii(stan)
     linie = "\n".join(json.dumps(p, ensure_ascii=False) for p in zebrane) + "\n"
     zapisz_atomowo(wykaz, linie.encode("utf-8"))
     print(f"{nazwa}: wykaz {wykaz} ({len(zebrane)} pozycji) {licznik}", flush=True)

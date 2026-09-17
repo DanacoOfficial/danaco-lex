@@ -2,6 +2,7 @@
 import json
 import os
 import ssl
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -67,11 +68,13 @@ def pobierz(url, dane=None, proby=5, limit=180):
 
 
 def zapisz(sciezka, dane):
-    """Zapis atomowy: plik tymczasowy obok celu, potem przemianowanie."""
+    """Zapis atomowy: plik tymczasowy obok celu, potem przemianowanie.
+    Nazwa tymczasowa niesie numer procesu i watku - nad jednym katalogiem bywa
+    kilka biegow naraz i wspolna nazwa .part konczy sie wyscigiem."""
     if os.path.exists(sciezka):
         return False
     os.makedirs(os.path.dirname(sciezka), exist_ok=True)
-    tymczasowy = sciezka + ".part"
+    tymczasowy = f"{sciezka}.{os.getpid()}.{threading.get_ident()}.part"
     with open(tymczasowy, "wb") as f:
         f.write(dane)
         f.flush()

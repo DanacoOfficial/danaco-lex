@@ -42,12 +42,22 @@ def main():
                                if w.strip() and json.loads(w).get("grupa") == grupa)
         z_sieci = len(gotowe) - z_dysku
         brak = sorted(wszystkie - gotowe, key=int)
+        # Pozycje sprawdzane w kilku kanalach maja kilka czastkowych wykazow
+        # niedostepnych. Zbieramy powody ze wszystkich i laczymy w jeden
+        # wiersz, zeby bylo widac, gdzie pozycji faktycznie szukano.
         powody = {}
-        for plik in os.listdir(ROBOCZE):
-            if plik.startswith("_niedostepne-u-wydawcy-") and grupa in plik:
-                for w in wiersze(plik)[1:]:
-                    if len(w) >= 4:
-                        powody[w[0]] = w
+        for plik in sorted(os.listdir(ROBOCZE)):
+            if not (plik.startswith("_niedostepne-") and grupa in plik):
+                continue
+            if plik == "_niedostepne-u-wydawcy.tsv":
+                continue
+            for w in wiersze(plik)[1:]:
+                if len(w) >= 4:
+                    poprzedni = powody.get(w[0])
+                    if poprzedni and w[3] not in poprzedni[3]:
+                        poprzedni[3] = poprzedni[3] + "; " + w[3]
+                    elif not poprzedni:
+                        powody[w[0]] = list(w)
         for nr in brak:
             w = powody.get(nr)
             if w:

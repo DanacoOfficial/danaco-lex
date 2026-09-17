@@ -163,7 +163,9 @@ def main():
     with open(os.path.join(ROBOCZE, f"pobrane-snpl-{GRUPA}.jsonl"), "w",
               encoding="utf-8") as f:
         f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in raport)
-    with open(os.path.join(ROBOCZE, f"_niedostepne-u-wydawcy-{GRUPA}.tsv"), "w",
+    # Wlasny plik, a nie wspolny z biegiem SAOS: pozycja niedostepna w obu
+    # kanalach ma miec w zbiorczym wykazie oba powody, nie tylko ostatni.
+    with open(os.path.join(ROBOCZE, f"_niedostepne-snpl-{GRUPA}.tsv"), "w",
               encoding="utf-8") as f:
         f.write("nr\tsygnatura\tdata\tpowod\n")
         f.writelines("\t".join(x) + "\n" for x in sorted(niedostepne))

@@ -32,14 +32,15 @@ def nazwa(p):
 def na_tekst(sciezka_pdf, sciezka_txt):
     if os.path.exists(sciezka_txt):
         return
+    tymczasowy = f"{sciezka_txt}.{os.getpid()}.part"
     wynik = subprocess.run(
-        ["pdftotext", "-layout", "-enc", "UTF-8", sciezka_pdf, sciezka_txt + ".part"],
+        ["pdftotext", "-layout", "-enc", "UTF-8", sciezka_pdf, tymczasowy],
         capture_output=True,
         timeout=300,
         check=False,
     )
-    if wynik.returncode == 0 and os.path.exists(sciezka_txt + ".part"):
-        os.replace(sciezka_txt + ".part", sciezka_txt)
+    if wynik.returncode == 0 and os.path.exists(tymczasowy):
+        os.replace(tymczasowy, sciezka_txt)
 
 
 def wolne_ok():

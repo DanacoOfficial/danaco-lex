@@ -214,8 +214,12 @@ odpowiedź trzeba sprawdzać rocznikiem i rodzajem; śląskie dla starszych rocz
 pliku pojedynczego aktu, tylko całą księgę dziennika — naiwne pobieranie dałoby około 165 GB
 duplikatów.
 
-Wykazy: 38 243 rozstrzygnięć nadzorczych z 13 wojewodów i 10 960 uchwał kolegiów RIO
-z 9 izb. Treść w przeważającej części w HTML, bez potrzeby OCR.
+Wynik: **39 920 rozstrzygnięć nadzorczych z wykazu 40 097** (15 wojewodów, brak 14)
+oraz **13 993 uchwały kolegiów RIO z wykazu 15 931** (bieg trwa). Treść w przeważającej
+części w HTML, bez potrzeby OCR; 687 pozycji nadzorczych i 389 RIO przyszło jako księgi
+dziennika do rozcięcia w obróbce.
+
+To zbiór, którego w bazie nie było wcale.
 
 Mazowieckie pominięte celowo — pracuje tam osobny bieg. Kujawsko-pomorskie: host nie
 odpowiada, pętla dalej próbuje.
