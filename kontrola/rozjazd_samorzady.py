@@ -62,7 +62,7 @@ SAMORZADY: dict[str, dict] = {
               "stan": "ogłasza sześć plików i tyle — uchwał Krajowej Rady nie publikuje"},
     "nipip": {"zawod": "pielęgniarki i położne", "wydawca": 2907,
               "stan": "pobrane; „wydawca” to wszystkie wpisy serwisu — oznaczenie "
-                      "aktu niesie 303, reszta to aktualności"},
+                      "aktu niesie 294, reszta to aktualności"},
     "kif":   {"zawod": "fizjoterapeuci", "wydawca": 525, "stan": "pobrane"},
     "kirm":  {"zawod": "ratownicy medyczni", "wydawca": 398, "stan": "pobrane"},
 }

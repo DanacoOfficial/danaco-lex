@@ -175,17 +175,23 @@ nieprawdą: skład niesie tam inny, krótszy tekst (pkt 2).
 
 Konwencja docelowa: postać **względna** wobec korzenia projektu.
 
-**Zapisu ścieżek nie dokończono i jest to rozstrzygnięcie, nie awaria.** Zmierzone:
-przepisanie samej ścieżki w `akty.akt_tekst` idzie **19 wierszy na sekundę**, bo
-wiersz tej tabeli niesie cały tekst aktu; przy jednoczesnym `autovacuum` partia
-5 000 wierszy nie domknęła się w kwadrans. Po tej samej tabeli pisze sześć biegów.
-Dla porównania te same 33 tys. znaczników wad w `akty.akt` — wiersze krótkie —
-weszły w **8,6 sekundy**.
+**Zapis ścieżek wykonany w całości.** Sprawdzone w bazie: ścieżek bezwzględnych
+zostało **zero**, wszystkie 162 423 wiersze niosą postać względną. Rejestr
+cofnięcia ma 93 324 wiersze — 83 820 notacji i 9 504 wskaźniki martwe, czyli
+komplet. Dziennik biegu (`wspolne.dziennik_biegow`, id 318) melduje 88 322
+przestawienia.
 
-Zapisano 5 000 wierszy rejestru i 4 613 przestawień (3 862 notacja, 751 wskaźniki
-martwe), po czym bieg zatrzymano. Reszta czeka na okno bez autovacuum i bez sześciu
-biegów: ten sam skrypt z argumentem `martwe` (9 504 wskaźniki) albo `wszystko`
-(plus 83 tys. notacji), bieg wznawialny po rejestrze, rejestr ten sam.
+**Uwaga metodyczna wyniesiona z tego biegu.** Przez kwadrans odczytywałem stan
+rejestru jako 5 000 wierszy i na tej podstawie uznałem bieg za niedokończony —
+mylnie. Przepisanie wiersza w `akty.akt_tekst` idzie **19 wierszy na sekundę**
+(wiersz niesie cały tekst aktu, a po tabeli pisze sześć biegów), więc partia
+5 000 domyka się kilka minut i **między commitami licznik nie drgnie**. Płaski
+licznik nie jest dowodem, że bieg stoi — tak samo jak cisza nie jest dowodem
+powodzenia. Rozstrzyga dziennik biegu i pomiar stanu docelowego, nie obserwacja
+rejestru w trakcie.
+
+Dla porównania: te same 33 tys. znaczników wad w `akty.akt` — wiersze krótkie —
+weszły w **8,6 sekundy**.
 
 Każdy akt centralny ma plik kanoniczny w składzie: sprawdzone dla wszystkich
 164 285 wierszy, zero braków.
@@ -275,8 +281,6 @@ W `zrodla/` nic nie skasowano.
 | dołożenie załączników z bufora PDF | 2 154 | wymaga rozstrzygnięcia, czy doklejać pdftotext do czystego HTML-a, czy składać akt od nowa |
 | pochodzenie 34 621 aktów centralnych | 34 621 | nieodtwarzalne — bufory skasowane; luka nazwana, nie milcząca |
 | pochodzenie `DzUrzWoj` | 1 377 422 plików | działka biegu prawa miejscowego |
-| ujednolicenie notacji ścieżek | 83 tys. wskaźników | 19 wierszy/s na żywej tabeli — czeka na okno |
-| przestawienie 9 504 martwych wskaźników | 8 366 pozostałych | jw.; rozstrzygnięcie zapadło, zostaje zapis |
 
 ## 8. Co przekazać dalej
 
@@ -293,3 +297,34 @@ W `zrodla/` nic nie skasowano.
   `kontrola/sklad-strony-dziennika-pozostaje-20260917.tsv`.
 - **`POCHODZENIE-v2.tsv` stoi obok, nikt go jeszcze nie czyta.** Przełączenie
   czytelników na jeden kształt wiersza zostaje decyzją Operatora.
+
+## 9. Stan na 17.09.2026, godz. 01:30 — co przejęły biegi równoległe
+
+Ustalenia tego dokumentu zostały podjęte przez inne biegi jeszcze tej nocy.
+Przeliczone na żywym materiale, nie przepisane z ich meldunków:
+
+| pozycja | było | jest |
+|---|---:|---:|
+| akty z tekstem strony dziennika | 25 886 | 20 105 (rozcięto 5 781) |
+| ubytek objętości — poniżej 50 % | 1 133 | 303 |
+| ubytek objętości — 50–90 % | 991 | 254 |
+
+Bieg `rozciecie-stron-dziennika` (`baza/naprawy/32_…`) rozcina wykaz z pkt 3.
+Bieg `sklad-zrodlem-prawdy-2026-09-16` dołożył załączniki z bufora PDF wydawcy —
+**58,3 mln znaków w 1 594 aktach** — i osobno poprawił dobór źródła regułą
+„zapowiedź nie wygrywa z treścią", czyli dokładnie tak, jak rozstrzyga pkt 2.
+
+**1 567 moich znaczników ubytku przestało opisywać stan faktyczny.** Zdjąłem je
+biegiem `zdjecie-wad-ubytku-2026-09-17`
+(`baza/naprawy/33_zdejmij_wady_ubytku_domkniete.py`) — ale wyłącznie tam, gdzie
+**ponowny pomiar** pokazał plik składu na co najmniej 90 % objętości bufora
+wydawcy; w 557 aktach ubytek nadal stoi i znacznik zostaje. Zdjęte znaczniki wraz
+z obiema miarami leżą w `naprawy.wady_zdjete_20260917`; cofnięcie w metryce biegu.
+Znacznik, który przestał być prawdziwy, jest gorszy niż brak znacznika.
+
+`akty.akt_tekst` ma 162 423 wiersze wobec 164 285 z chwili pomiaru — 1 862 wiersze
+wycofał bieg `sklad-zrodlem-prawdy` jako przepisania poza swoją działką
+(`41_cofnij_teksty_jednolite.py`, własny dziennik odwrotu). Liczby w pkt 1–5 mają
+godzinę 16.09 i do nich się odnoszą.
+
+Sprawdzian po tych zmianach: osiem znaczników, osiem zgodności rejestr ↔ `akty.akt`.

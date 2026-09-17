@@ -165,7 +165,11 @@ Pomiar na całości 164 285 wierszy, nie na próbce:
   niesie **inny, krótszy** tekst, więc wskaźnik zostaje jako zapis pochodzenia;
 - pochodzenie aktów centralnych pokryte w całości: 129 576 zapisów z chwili
   wytworzenia, 213 odtworzonych, 34 621 luk **nazwanych** (bufory skasowane);
-- 33 722 znaczniki wad zapisane addytywnie, rejestr cofnięcia w `naprawy`.
+- 33 722 znaczniki wad zapisane addytywnie, rejestr cofnięcia w `naprawy`;
+  ścieżki ujednolicone w całości — zero bezwzględnych, 9 504 martwe rozstrzygnięte;
+- stan na 17.09 godz. 01:30: biegi równoległe rozcięły 5 781 stron dziennika
+  i dołożyły załączniki do 1 594 aktów; 1 567 znaczników ubytku zdjętych po
+  **ponownym pomiarze**, 557 zostaje (`naprawy.wady_zdjete_20260917`).
 
 **Nie kasować `zrodla/01-akty-prawne/eli-sejm-pdf`** — jedyny nośnik załączników
 1 133 aktów.
