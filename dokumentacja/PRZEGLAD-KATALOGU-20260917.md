@@ -114,3 +114,25 @@ pamiętać osobno. Teraz każdy chodzi w kółko i bierze materiał, gdy tylko d
 | `baza/robocze/petla-numerowania.sh` | nadaje numery DanacoLex nowym jednostkom | `dzienniki/petla-numerowania.log` |
 
 Łańcuch jest zamknięty: pobranie → wyciąg → wczytanie → cięcie → numer.
+
+## Wskaźniki źródła prowadzące donikąd — 260 805 aktów
+
+Przy sprawdzaniu powiązania uchylającego otworzyłem plik, który baza podaje jako
+źródło aktu, i dostałem „nie ma takiego pliku". Sprawdzone szerzej: **260 805
+aktów miejscowych** miało w `plik_zrodlowy` ścieżkę do gałęzi `DUW`, której
+w składzie nie ma — nazwa została z czasów przed przemianowaniem gałęzi na
+`DzUrzWoj`. Treść aktów jest na miejscu, ale wskaźnik do niej był martwy: nie dało
+się odtworzyć bazy ze składu ani sprawdzić aktu wobec pliku.
+
+Poprawione w dwóch krokach, bo pierwszy był mój błąd:
+
+1. Przepisanie `DUW` → `DzUrzWoj` wraz z przedrostkiem nazwy pliku. Nazwę
+   województwa wziąłem z kolumny `wojewodztwo`, a ta niesie polskie znaki
+   („małopolskie") — ścieżki w składzie są bez nich. 129 241 ścieżek wyszło
+   wtedy błędnych.
+2. Poprawka: nazwa województwa brana z **segmentu samej ścieżki** (ten jest
+   zawsze bez znaków diakrytycznych). Po niej ścieżek z polskimi znakami: **0**,
+   ścieżek do nieistniejącej gałęzi `DUW`: **0**.
+
+Rejestr cofnięcia: `naprawy.sciezki_duw_przed_20260917` ze ścieżką sprzed zmiany
+dla każdego z 260 805 aktów.

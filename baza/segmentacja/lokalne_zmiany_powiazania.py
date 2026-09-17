@@ -33,6 +33,15 @@ import psycopg
 BIEG = os.environ.get("BIEG", "zmiany-prawo-miejscowe-20260917")
 OKNO = 4000
 
+# Rola powiązania. `zmienia` bierze akty, których przedmiot mówi o zmianie;
+# `uchyla` te, które mówią o uchyleniu („uchylenia uchwały nr …", „traci moc").
+# Wzorzec wskazania celu jest ten sam — uchwała uchylająca powołuje uchylaną
+# tak samo jak zmieniająca powołuje zmienianą.
+ROLE = {
+    "zmienia": "a.przedmiot ~* 'zmieniaj|o zmianie'",
+    "uchyla": "a.przedmiot ~* 'uchyl|traci moc'",
+}
+
 MIESIACE = {m: i + 1 for i, m in enumerate(
     ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca",
      "sierpnia", "września", "października", "listopada", "grudnia"])}
@@ -62,6 +71,20 @@ SELECT k.akt_id, k.wojewodztwo, k.glowa
  LIMIT %s
 """
 
+# Kandydaci dla roli innej niż `zmienia` liczą się wprost z tabeli aktów —
+# wykaz `zmiany_kandydaci_20260917` obejmuje wyłącznie akty zmieniające.
+SKAD_ROLA = """
+SELECT a.id, a.wojewodztwo, left(t.tekst, %s)
+  FROM prawo_miejscowe_budowa.akt_miejscowy a
+  JOIN prawo_miejscowe_budowa.tekst_aktu t ON t.akt_id = a.id
+ WHERE a.id > %s
+   AND {warunek}
+   AND NOT EXISTS (SELECT 1 FROM prawo_miejscowe_budowa.powiazanie_aktu p
+                    WHERE p.akt_id = a.id)
+ ORDER BY a.id
+ LIMIT %s
+"""
+
 
 def cel(tekst: str):
     m = R_CEL.search(tekst)
@@ -85,13 +108,19 @@ def main() -> int:
     ap.add_argument("--na-sucho", action="store_true")
     ap.add_argument("--wczytaj", action="store_true")
     ap.add_argument("--probka", type=int, default=0)
+    ap.add_argument("--rola", choices=sorted(ROLE), default="zmienia")
     a = ap.parse_args()
     licz = Counter()
+    rola = a.rola
     with psycopg.connect(os.environ["DANACO_LEX_DSN"]) as pol:
         zapis = pol.cursor()
         ostatni, i = 0, 0
         while True:
-            zapis.execute(SKAD, (ostatni, 2000))
+            if rola == "zmienia":
+                zapis.execute(SKAD, (ostatni, 2000))
+            else:
+                zapis.execute(SKAD_ROLA.format(warunek=ROLE[rola]),
+                              (OKNO, ostatni, 2000))
             partia = zapis.fetchall()
             if not partia:
                 break
@@ -127,8 +156,8 @@ def main() -> int:
                         INSERT INTO prawo_miejscowe_budowa.powiazanie_aktu
                           (akt_id, akt_docelowy_id, rola, docelowy_numer,
                            docelowy_data_podjecia, zrodlo_odnosnika, pewnosc, bieg)
-                        VALUES (%s,%s,'zmienia',%s,%s,%s,1.000,%s)""",
-                        (akt_id, trafienia[0][0], numer, data, BIEG, BIEG))
+                        VALUES (%s,%s,%s,%s,%s,%s,1.000,%s)""",
+                        (akt_id, trafienia[0][0], rola, numer, data, BIEG, BIEG))
             if a.wczytaj:
                 pol.commit()
             print(f"{i} · {dict(licz)}", flush=True)
