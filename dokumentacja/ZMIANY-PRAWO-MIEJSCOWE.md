@@ -1,0 +1,58 @@
+# Graf zmian w prawie miejscowym — która uchwała zmienia którą
+
+| | |
+|---|---|
+| Stan | zbudowany 17 września 2026 r. |
+| Tabela | `prawo_miejscowe_budowa.powiazanie_aktu` |
+| Bieg | `zmiany-prawo-miejscowe-20260917` |
+| Narzędzie | `baza/segmentacja/lokalne_zmiany_powiazania.py` |
+
+## Po co
+
+Prawo centralne ma oś czasu: jednostka wie, od kiedy do kiedy brzmiała tak,
+a nie inaczej, i który akt ją zmienił (2 265 658 brzmień). Prawo miejscowe nie
+miało jej wcale — uchwała zmieniająca leżała obok zmienianej jako osobny akt
+i nic ich nie łączyło. Tabela powiązań stała pusta, choć **131 531 aktów**
+mówi w przedmiocie, że coś zmienia.
+
+## Skąd wskazanie celu
+
+Z treści aktu, nie z przedmiotu. Przedmiot niesie numer i datę zmienianej
+uchwały tylko w 9 574 przypadkach; zdanie wprowadzające w treści — „W uchwale
+Nr XLVI/296/2022 Rady Gminy Rogowo z dnia 28 grudnia 2022 r. wprowadza się
+następujące zmiany" — w znacznie większej części.
+
+## Wynik
+
+| | |
+|---|---:|
+| aktów zmieniających przejrzanych | 82 354 |
+| **powiązań w bazie** | **78 656** |
+| bez wskazania celu w treści | 26 851 |
+| cel wskazany, ale nie ma go w bazie | 18 941 |
+| więcej niż jeden kandydat (odrzucone) | 3 449 |
+| akt wskazuje sam siebie (odrzucone) | 724 |
+
+## Dwa sita, które zdjęły 4 210 powiązań
+
+Po biegu sprawdziłem grafu dwoma pytaniami, na które odpowiedź musi być zerowa:
+
+1. **Czy cel jest starszy od zmiany?** 38 powiązań wskazywało uchwałę podjętą
+   *później* niż akt, który ją rzekomo zmienia — to niemożliwe.
+2. **Czy organ wykonawczy zmienia uchwałę rady?** Burmistrz, wójt, prezydent
+   i zarząd nie zmieniają uchwał rady — ich zarządzenia tylko je wykonują
+   i powołują w podstawie prawnej. Wzorzec brał to powołanie za cel zmiany.
+
+Oba przypadki zdjęte, razem 4 210 wierszy, do rejestru
+`naprawy.powiazania_zdjete_20260917` z powodem. Cofnięcie to wstawienie ich
+z powrotem z tego rejestru.
+
+Różnice w nazwie organu wynikające z odmiany („Rady Miasta Wisła" wobec „Rady
+Miasta Wisły") zostawiam — to ten sam organ, a nie cudza uchwała.
+
+## Czego ten graf jeszcze nie daje
+
+Powiązanie mówi **że** uchwała A zmienia uchwałę B. Nie mówi jeszcze, **jak** —
+do osi czasu na poziomie jednostki redakcyjnej potrzeba wyciągnięcia z treści
+poleceń nowelizacyjnych („§ 3 otrzymuje brzmienie", „skreśla się ust. 2")
+i nałożenia ich na tekst zmieniany. To następny krok, nie ten.

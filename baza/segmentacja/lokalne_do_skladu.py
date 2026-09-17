@@ -46,7 +46,10 @@ def zadania() -> list[tuple[Path, Path]]:
     return pary
 
 
-def przerob(para: tuple[Path, Path]) -> str:
+def przerob(para: tuple[Path, Path]) -> tuple[str, str, str]:
+    """Zwraca (wynik, ścieżka pdf, powód) — nazwa odrzuconego pliku musi
+    trafić do dziennika. Bieg z 17.09 podał samo „blad=167" i nie było wiadomo,
+    które akty odpadły; znalazły się dopiero przy ręcznym przeglądzie."""
     pdf, cel = para
     cel.parent.mkdir(parents=True, exist_ok=True)
     tymczasowy = cel.with_suffix(".txt.roboczy")
@@ -58,12 +61,12 @@ def przerob(para: tuple[Path, Path]) -> str:
         tresc = tymczasowy.read_text(encoding="utf-8", errors="replace")
         if len(tresc.strip()) < PROG_ZNAKOW:
             tymczasowy.unlink(missing_ok=True)
-            return "krotki"
+            return "krotki", str(pdf), f"tekst ponizej {PROG_ZNAKOW} znakow"
         tymczasowy.replace(cel)
-        return "ok"
-    except Exception:
+        return "ok", str(pdf), ""
+    except Exception as blad:
         tymczasowy.unlink(missing_ok=True)
-        return "blad"
+        return "blad", str(pdf), f"{type(blad).__name__}: {blad}"
 
 
 def main() -> int:
@@ -72,15 +75,24 @@ def main() -> int:
     if not pary:
         return 0
     liczniki = {"ok": 0, "krotki": 0, "blad": 0}
+    odrzuty = KORZEN / "kontrola" / "lokalne-do-skladu-odrzuty.tsv"
+    odrzuty.parent.mkdir(parents=True, exist_ok=True)
+    rejestr = odrzuty.open("w", encoding="utf-8")
+    rejestr.write("plik\twynik\tpowod\n")
     start = time.time()
     with multiprocessing.Pool(12) as pula:
-        for i, wynik in enumerate(pula.imap_unordered(przerob, pary, chunksize=32), 1):
+        for i, (wynik, plik, powod) in enumerate(
+                pula.imap_unordered(przerob, pary, chunksize=32), 1):
             liczniki[wynik] += 1
+            if wynik != "ok":
+                rejestr.write(f"{plik}\t{wynik}\t{powod}\n")
             if i % 5000 == 0:
                 print(f"{time.strftime('%F %T')} POSTEP {i}/{len(pary)} "
                       f"ok={liczniki['ok']} krotkie={liczniki['krotki']} "
                       f"bledy={liczniki['blad']} czas={int(time.time()-start)}s", flush=True)
+    rejestr.close()
     print(f"{time.strftime('%F %T')} KONIEC {liczniki}", flush=True)
+    print(f"wykaz odrzutow: {odrzuty}", flush=True)
     return 0
 
 
