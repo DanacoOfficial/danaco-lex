@@ -41,10 +41,24 @@ CREATE TABLE IF NOT EXISTS wspolne.polka (
     UNIQUE (poziom, kod))
 """
 
+# Drzewo ma trzy pietra, nie jedno klikniecie do kodeksu:
+#   prawo krajowe / miejscowe / UE / resortowe / samorzadowe
+#     -> dziedziny (hasla wydawcy), rodzaje aktow, ustawy kodeksowe
+#       -> akt -> jednostka
 POLKI = [
-    ("kodeksy", "Kodeksy", 1),
-    ("hasla", "Hasła przedmiotowe wydawcy", 2),
-    ("terytorium", "Prawo miejscowe po terytorium", 3),
+    ("prawo-krajowe", "Prawo krajowe — Dziennik Ustaw i Monitor Polski", 1, None),
+    ("prawo-miejscowe", "Prawo miejscowe", 2, None),
+    ("prawo-ue", "Prawo Unii Europejskiej", 3, None),
+    ("dzienniki-resortowe", "Dzienniki urzędowe ministrów i urzędów centralnych", 4, None),
+    ("samorzady-zawodowe", "Samorządy zawodowe", 5, None),
+    ("krajowe-dziedziny", "Dziedziny prawa", 1, "prawo-krajowe"),
+    ("krajowe-rodzaje", "Rodzaje aktów", 2, "prawo-krajowe"),
+    ("krajowe-kodeksy", "Ustawy kodeksowe", 3, "prawo-krajowe"),
+    ("terytorium", "Województwa", 1, "prawo-miejscowe"),
+    ("miejscowe-rodzaje", "Rodzaje aktów", 2, "prawo-miejscowe"),
+    ("ue-rodzaje", "Rodzaje aktów", 1, "prawo-ue"),
+    ("resortowe-publikatory", "Publikatory", 1, "dzienniki-resortowe"),
+    ("samorzady-izby", "Izby i samorządy", 1, "samorzady-zawodowe"),
 ]
 
 
@@ -61,15 +75,15 @@ def main() -> int:
         pol.execute("DELETE FROM wspolne.polka WHERE bieg = %s", (BIEG,))
 
     licznik = {}
-    for kod, nazwa, kolejnosc in POLKI:
+    for kod, nazwa, kolejnosc, rodzic in POLKI:
         pol.execute("INSERT INTO wspolne.polka (poziom, rodzic, kod, nazwa, kolejnosc, bieg) "
-                    "VALUES ('polka', NULL, %s, %s, %s, %s) ON CONFLICT DO NOTHING",
-                    (kod, nazwa, kolejnosc, BIEG))
+                    "VALUES ('polka', %s, %s, %s, %s, %s) ON CONFLICT DO NOTHING",
+                    (rodzic, kod, nazwa, kolejnosc, BIEG))
 
     # 1. Kodeksy — skrot wlasny, nie zastepczy adres `DU2026.1046`
     pol.execute("""
         INSERT INTO wspolne.polka (poziom, rodzic, kod, nazwa, aktow, nr, adres, kolejnosc, bieg)
-        SELECT 'kodeks', 'kodeksy', a.skrot, coalesce(a.nazwa_potoczna, a.tytul), 1,
+        SELECT 'kodeks', 'krajowe-kodeksy', a.skrot, a.tytul, 1,
                a.nr, i.adres_trwaly, row_number() OVER (ORDER BY a.skrot), %s
           FROM akty.akt a
           LEFT JOIN wspolne.indeks i ON i.schemat='akty' AND i.tabela='akt' AND i.klucz=a.id
@@ -82,7 +96,7 @@ def main() -> int:
     # 2. Hasla przedmiotowe — licznik po aktach w mocy
     pol.execute("""
         INSERT INTO wspolne.polka (poziom, rodzic, kod, nazwa, aktow, kolejnosc, bieg)
-        SELECT 'haslo', 'hasla', h.id::text, h.nazwa, count(*) FILTER (WHERE a.w_mocy),
+        SELECT 'haslo', 'krajowe-dziedziny', h.id::text, h.nazwa, count(*) FILTER (WHERE a.w_mocy),
                row_number() OVER (ORDER BY count(*) FILTER (WHERE a.w_mocy) DESC), %s
           FROM wspolne.haslo_przedmiotowe h
           JOIN akty.akt_haslo ah ON ah.haslo_id = h.id
@@ -103,6 +117,59 @@ def main() -> int:
         ON CONFLICT DO NOTHING""", (BIEG,))
     licznik["wojewodztw"] = pol.execute(
         "SELECT count(*) FROM wspolne.polka WHERE poziom='wojewodztwo'").fetchone()[0]
+
+    # 4. Rodzaje aktow — wprost ze slownika wydawcy (`akty.akt.typ`)
+    pol.execute("""
+        INSERT INTO wspolne.polka (poziom, rodzic, kod, nazwa, aktow, kolejnosc, bieg)
+        SELECT 'rodzaj', 'krajowe-rodzaje', lower(typ), typ, count(*) FILTER (WHERE w_mocy),
+               row_number() OVER (ORDER BY count(*) DESC), %s
+          FROM akty.akt WHERE typ IS NOT NULL AND typ <> '' GROUP BY typ
+        ON CONFLICT DO NOTHING""", (BIEG,))
+    pol.execute("""
+        INSERT INTO wspolne.polka (poziom, rodzic, kod, nazwa, aktow, kolejnosc, bieg)
+        SELECT 'rodzaj-miejscowy', 'miejscowe-rodzaje', typ, initcap(typ), count(*),
+               row_number() OVER (ORDER BY count(*) DESC), %s
+          FROM prawo_miejscowe_budowa.akt_miejscowy WHERE typ IS NOT NULL AND typ <> ''
+         GROUP BY typ ON CONFLICT DO NOTHING""", (BIEG,))
+    pol.execute("""
+        INSERT INTO wspolne.polka (poziom, rodzic, kod, nazwa, aktow, kolejnosc, bieg)
+        SELECT 'rodzaj-ue', 'ue-rodzaje', rodzaj, initcap(rodzaj), count(*),
+               row_number() OVER (ORDER BY count(*) DESC), %s
+          FROM prawo_ue_budowa.akt_ue WHERE rodzaj IS NOT NULL AND rodzaj <> ''
+         GROUP BY rodzaj ON CONFLICT DO NOTHING""", (BIEG,))
+    pol.execute("""
+        INSERT INTO wspolne.polka (poziom, rodzic, kod, nazwa, aktow, kolejnosc, bieg)
+        SELECT 'publikator', 'resortowe-publikatory', p.kod_eli, p.nazwa, count(r.id),
+               row_number() OVER (ORDER BY count(r.id) DESC), %s
+          FROM dzienniki_resortowe_budowa.publikator p
+          LEFT JOIN dzienniki_resortowe_budowa.akt_resortowy r ON r.publikator_id = p.id
+         GROUP BY p.kod_eli, p.nazwa ON CONFLICT DO NOTHING""", (BIEG,))
+    pol.execute("""
+        INSERT INTO wspolne.polka (poziom, rodzic, kod, nazwa, aktow, kolejnosc, bieg)
+        SELECT 'samorzad', 'samorzady-izby', samorzad, upper(samorzad), count(*),
+               row_number() OVER (ORDER BY count(*) DESC), %s
+          FROM samorzady_budowa.akt GROUP BY samorzad ON CONFLICT DO NOTHING""", (BIEG,))
+    for poziom, klucz in (("rodzaj", "rodzajow_krajowych"), ("rodzaj-miejscowy", "rodzajow_miejscowych"),
+                          ("rodzaj-ue", "rodzajow_ue"), ("publikator", "publikatorow"),
+                          ("samorzad", "samorzadow")):
+        licznik[klucz] = pol.execute(
+            "SELECT count(*) FROM wspolne.polka WHERE poziom=%s", (poziom,)).fetchone()[0]
+
+    # Licznik na polce: dla galezi — ile aktow jest w tej galezi (nie suma dzieci,
+    # bo akt wisi pod kilkoma haslami naraz i suma klamalaby), dla polek srodkowych
+    # — ile pozycji ma polka.
+    for kod, zapytanie in (
+            ("prawo-krajowe", "SELECT count(*) FROM akty.akt"),
+            ("prawo-miejscowe", "SELECT count(*) FROM prawo_miejscowe_budowa.akt_miejscowy"),
+            ("prawo-ue", "SELECT count(*) FROM prawo_ue_budowa.akt_ue"),
+            ("dzienniki-resortowe", "SELECT count(*) FROM dzienniki_resortowe_budowa.akt_resortowy"),
+            ("samorzady-zawodowe", "SELECT count(*) FROM samorzady_budowa.akt")):
+        pol.execute("UPDATE wspolne.polka SET aktow = (" + zapytanie + ") WHERE kod = %s", (kod,))
+    pol.execute("""
+        UPDATE wspolne.polka p SET aktow = s.ile
+          FROM (SELECT rodzic, count(*) AS ile FROM wspolne.polka
+                 WHERE rodzic IS NOT NULL GROUP BY rodzic) s
+         WHERE p.kod = s.rodzic AND p.poziom = 'polka' AND p.rodzic IS NOT NULL""")
 
     if a.wykonaj:
         pol.commit()

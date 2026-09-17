@@ -101,8 +101,8 @@ class Silnik:
         ile = min(int((pytania.get("limit") or ["200"])[0]), 1000)
         if not sciezka:
             wiersze = pg.pytaj(
-                "SELECT kod, nazwa, kolejnosc FROM wspolne.polka WHERE poziom='polka' "
-                "ORDER BY kolejnosc")
+                "SELECT kod, nazwa FROM wspolne.polka "
+                " WHERE poziom='polka' AND rodzic IS NULL ORDER BY kolejnosc")
             return {"polki": [{"kod": w["kod"], "nazwa": w["nazwa"],
                                "adres": f"/przegladaj/{w['kod']}"} for w in wiersze]}
         if sciezka[0] == "haslo" and len(sciezka) == 2:
@@ -123,8 +123,11 @@ class Silnik:
         return {"polka": sciezka[0], "pozycji": len(wiersze),
                 "pozycje": [{"kod": w["kod"], "nazwa": w["nazwa"], "aktow": w["aktow"],
                              "nr": wspolne.numer(w["nr"]) if w["nr"] else None,
-                             "adres": w["adres"] or (f"/przegladaj/haslo/{w['kod']}"
-                                                     if w["poziom"] == "haslo" else None)}
+                             "adres": (w["adres"]
+                                       or (f"/przegladaj/haslo/{w['kod']}"
+                                           if w["poziom"] == "haslo" else None)
+                                       or (f"/przegladaj/{w['kod']}"
+                                           if w["poziom"] == "polka" else None))}
                             for w in wiersze]}
 
     # ───────────────────────────── zapytanie ────────────────────────────

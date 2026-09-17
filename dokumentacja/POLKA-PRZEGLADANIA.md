@@ -15,6 +15,30 @@ Baza umiała **szukać** (po treści, po adresie, po znaczeniu), ale nie umiała
 **pokazać półek**. Użytkownik, który chce kliknąć „Kodeks cywilny" albo „podatki",
 nie miał gdzie kliknąć: jedynym podziałem był publikator i rok (`DzU/2005/1398`).
 
+## Kształt drzewa
+
+Jedno kliknięcie **nie** prowadzi do kodeksu. Drzewo ma trzy piętra nad aktem:
+
+```
+Prawo krajowe — Dziennik Ustaw i Monitor Polski   164 434 akty
+├── Dziedziny prawa                               1 363 pozycje
+│     ordery, odznaczenia i odznaki  11 483 · umowy międzynarodowe 9 418
+│     ochrona przyrody 2 039 · sędziowie 1 988 · pomoc finansowa 1 795 …
+├── Rodzaje aktów                                 46 pozycji
+│     Rozporządzenie 21 172 · Postanowienie 16 993 · Obwieszczenie 9 774 …
+└── Ustawy kodeksowe                              14 pozycji
+      „Ustawa z dnia 23 kwietnia 1964 r. — Kodeks cywilny" …
+Prawo miejscowe                                   1 674 630 aktów
+├── Województwa 16   └── Rodzaje aktów 22
+Prawo Unii Europejskiej                           108 209 aktów  └── Rodzaje 29
+Dzienniki urzędowe ministrów i urzędów centralnych 28 409        └── Publikatory 41
+Samorządy zawodowe                                11 420         └── Izby 12
+```
+
+**Nazwy są urzędowe, nie skrótowe.** Kodeks stoi jako
+„Ustawa z dnia 23 kwietnia 1964 r. — Kodeks cywilny", a nie „KC"; skrót zostaje
+w polu `kod` jako klucz techniczny, do adresowania.
+
 ## Co zbudowano — wyłącznie z danych wydawcy
 
 `wspolne.polka`, bieg `polka-przegladania-2026-09-17`
