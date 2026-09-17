@@ -73,3 +73,34 @@ To jest zadanie do wykonania, nie do doklejenia na końcu innego biegu.
 Numerów nie blokuje: wszystkie 9 673 083 jednostki mają numer DanacoLex,
 a kopia ma własny, więc zdjęcie poddrzewa będzie musiało zdjąć też jego wpisy
 z `wspolne.indeks`.
+
+## Zdjęte 17 września — bieg `45_kopie_jednostek_miejscowych.py`
+
+Warunek zdjęcia był podwójny i oba człony musiały być spełnione: treść korzenia
+identyczna co do md5 **oraz** poddrzewo kopii o identycznym zbiorze par
+(ścieżka, odcisk treści) jak poddrzewo jednostki zachowanej. Sprawdzian wypadł
+tak: **14 624 kopie, wszystkie 14 624 z poddrzewem zgodnym, zero rozbieżnych**.
+Kopia nie niosła więc ani jednej jednostki, której nie ma pod zachowanym
+korzeniem.
+
+| | |
+|---|---:|
+| zdjęte jednostki (korzenie wraz z poddrzewami) | **67 257** |
+| zdjęte wpisy rejestru numerów | 14 624 |
+| jednostek miejscowych po biegu | 30 285 490 |
+
+Sprawdziany po biegu, wszystkie na całej tabeli:
+
+| sprawdzian | wynik |
+|---|---:|
+| powtórzone (ścieżka + kolejność) w akcie | **0** |
+| jednostki wskazujące na nieistniejącego rodzica | **0** |
+| wpisy rejestru numerów bez wiersza jednostki | **0** |
+| akty, które straciły wszystkie jednostki | **0** |
+
+Zachowywana była zawsze jednostka o najmniejszym `id`, czyli wstawiona
+najwcześniej.
+
+**Cofnięcie:** rejestr `naprawy.jednostki_kopie_zdjete_20260917` trzyma każdy
+zdjęty wiersz w całości jako jsonb wraz z jego wpisem w `wspolne.indeks`.
+Przywrócenie to wstawienie ich z powrotem z tego rejestru.
