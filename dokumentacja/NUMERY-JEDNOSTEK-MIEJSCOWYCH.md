@@ -71,3 +71,21 @@ godzinę: partię wybierała warunkiem „nie ma jeszcze w rejestrze" na całej 
 30,35 mln wierszy. Pierwsza partia poszła po trzech sekundach (74 763/s), druga
 liczyła minuty — każda kolejna przeglądała tabelę od nowa. Wersja druga idzie
 zakresami numerów aktów i trzyma 51–71 tys. wierszy na sekundę do końca.
+
+## Wada, którą ten bieg ujawnił: dwa liczniki numerów
+
+Wersja druga rozdawała numery własnym licznikiem od 200 000 000, nie ruszając
+sekwencji `wspolne.danacolex_nr_seq`. Sekwencja została na 177 998 509, więc
+pierwszy ładowacz, który po niej sięgnął — samorządy zawodowe — dostał numery
+leżące już w rejestrze. Wpisy do `wspolne.indeks` przepadały wtedy po cichu na
+`ON CONFLICT DO NOTHING`, a akt bez wpisu w rejestrze nie ma numeru DanacoLex
+i nie da się go odszukać.
+
+Wykryła to bramka `wspolne.sprawdz_indeks`: „wstawiono 500 aktów, a w indeksie
+przybyło 0 wpisów" — bieg przerwany, nic nie weszło. Bramka zrobiła dokładnie to,
+po co stoi.
+
+Naprawa: sekwencja przestawiona ponad wszystkie wydane numery
+(`setval` na 220 000 000), a wersja trzecia biegu
+(`numery_jednostek_miejscowych_v3.py`) bierze numery **z tej samej sekwencji co
+wszystkie inne byty**. Jeden licznik, nie dwa.
