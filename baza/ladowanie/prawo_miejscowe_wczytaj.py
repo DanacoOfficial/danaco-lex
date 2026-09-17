@@ -138,6 +138,16 @@ def _uzupelnij(rekord: dict, wykaz: dict | None) -> None:
         rekord["data_podjecia"] = wykaz["promulgation"][:10]
     if not rekord.get("typ_surowy") and wykaz.get("type"):
         rekord["typ_surowy"] = wykaz["type"]
+    # Wykaz wydawcy podaje rodzaj aktu słowem („Uchwała", „Zarządzenie",
+    # „Porozumienie"), a kolumna `typ` trzyma postać znormalizowaną. Dotąd
+    # uzupełniany był wyłącznie `typ_surowy`, więc 229 607 aktów miało rodzaj
+    # zapisany u wydawcy i puste pole własne — filtr „rodzaj aktu" w kaskadzie
+    # ich nie widział. Normalizujemy tą samą tablicą, której używa rozbiór
+    # nagłówka, więc nazwy są jedne dla całej gałęzi.
+    if not rekord.get("typ") and rekord.get("typ_surowy"):
+        znormalizowany, _ = ln._rozpoznaj_typ(rekord["typ_surowy"])
+        if znormalizowany:
+            rekord["typ"] = znormalizowany
     if not rekord.get("numer_aktu") and tytul:
         t = R_TYTUL_NR.search(tytul)
         if t:
