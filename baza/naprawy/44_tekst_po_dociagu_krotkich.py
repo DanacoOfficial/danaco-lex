@@ -60,7 +60,28 @@ def main() -> int:
                                 WHERE a.eli = %s AND t.postac = 'tekst ogloszony'""", (eli,))
                 w = kur.fetchone()
                 if not w:
+                    # Akt bez wiersza tekstu w bazie: treść odzyskaliśmy dziś
+                    # (OCR skanu), więc wiersz trzeba założyć, a nie pominąć.
                     licz["brak-wiersza"] += 1
+                    if not zapis:
+                        continue
+                    kur.execute("SELECT id FROM akty.akt WHERE eli = %s", (eli,))
+                    a = kur.fetchone()
+                    if not a:
+                        continue
+                    kur.execute("""INSERT INTO akty.akt_tekst
+                                     (akt_id, postac, tekst, zrodlo_plik,
+                                      odpowiada_stanowi_biezacemu, powod_oceny,
+                                      sposob_wydobycia)
+                                   VALUES (%s,'tekst ogloszony',%s,%s,false,
+                                           'tekst ogloszony, nie brzmienie biezace',
+                                           'ocr-skanu-2026-09-17')
+                                   ON CONFLICT DO NOTHING""",
+                                (a[0], tekst, str(plik.relative_to(KORZEN))))
+                    kur.execute("""UPDATE akty.akt
+                                      SET brak_tekstu_powod = NULL
+                                    WHERE id = %s""", (a[0],))
+                    licz["wiersz-zalozony"] = licz.get("wiersz-zalozony", 0) + 1
                     continue
                 akt_id, przed = w
                 if len(tekst) <= len(przed):

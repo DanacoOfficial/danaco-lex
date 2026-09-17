@@ -1,0 +1,78 @@
+# Przegląd katalogu projektu po zawartości — 17 września 2026
+
+Polecenie Operatora: sprawdzić pliki po zawartości, nie po nazwie, naprawić, co
+trzeba, i usunąć zbędne. Poniżej ustalenia i wykonanie, liczbami.
+
+## Co jest w katalogu
+
+Przejrzane **3 002 344 pliki**, postać rozpoznana z pierwszych bajtów:
+
+| postać | plików |
+|---|---:|
+| tekst | 2 769 582 |
+| html | 73 590 |
+| binarny nierozpoznany (archiwa środowisk, indeksy bazy) | 70 856 |
+| pdf | 33 520 |
+| gzip | 29 402 |
+| xml | 14 760 |
+| zstd | 5 229 |
+| rtf | 1 976 |
+| pusty | 1 511 |
+| pozostałe (program, docx, office, obrazy, sqlite) | 1 918 |
+
+Skład tekstu jednolitego: **1 971 504 pliki `.txt`, zero PDF-ów.**
+
+## Trzy wady znalezione i naprawione
+
+### 1. PDF-y z gotowym tekstem, którego nikt nie wyciągnął
+
+11 030 PDF-ów prawa miejscowego miało warstwę tekstową, a ich treści w składzie
+nie było. Dotychczasowe kontrole tego nie widziały, bo porównywały skład
+z wykazem wydawcy i z bazą — nigdy z tym, co leży w katalogu źródeł.
+Wyciąg dał **10 614 aktów**; skład 1 960 037 → 1 971 504.
+
+### 2. Wyciąg nie zapisywał, co odrzucił
+
+`lokalne_do_skladu.py` kończył się komunikatem `blad=167` i ani jedną nazwą
+pliku. Poprawione: każdy odrzut trafia teraz do
+`kontrola/lokalne-do-skladu-odrzuty.tsv` z powodem. Po poprawce wyszło, że
+odrzutów jest **175** i wszystkie mają tę samą przyczynę.
+
+### 3. 175 PDF-ów urwanych w pobraniu
+
+Plik zaczyna się prawidłowo, kończy w środku strumienia, bez tablicy odsyłaczy.
+`qpdf --check`: „file is damaged". Pobieraczka pomija pozycje, których plik już
+jest na dysku, więc uszkodzony plik blokował ponowne pobranie w nieskończoność.
+Przeniesione do `zrodla/kwarantanna/2026-09-17-pdf-uszkodzone` z opisem, co
+i dlaczego; kolejny przebieg pobrania weźmie te pozycje od nowa. Tak samo
+załatwiony `DU/2007/189` — 413 MB urwanego skanu, pobierany ponownie.
+
+## Baza
+
+| naprawa | liczba |
+|---|---:|
+| akty centralne bez wiersza tekstu, choć plik składu jest | **1 869 wierszy założonych, +166,7 mln znaków** |
+| akty ze znacznikiem `nie-wczytano`, którego wydawca nie potwierdza | 4 → znacznik poprawiony na `brak-w-eli` |
+| akty ogłoszone tylko skanem | 12 odzyskanych OCR-em |
+| duplikaty aktów miejscowych z biegu `…-dobor` | **2 614 zdjętych** wraz z 44 587 jednostkami |
+| akty centralne bez treści po wszystkim | **142** — tyle, ile wydawca nie ma |
+
+Duplikaty rozpoznano po tym, że nie dostały numeru DanacoLex: adres trwały był
+już zajęty przez akt wczytany wcześniej. Treść w każdej parze identyczna co do
+odcisku md5 — sprawdzone przed zdjęciem, rejestr cofnięcia
+`naprawy.akty_miejscowe_duble_20260917` wraz z jednostkami i tekstami.
+
+## Usunięte jako zbędne
+
+| co | rozmiar |
+|---|---:|
+| `baza/dane-posrednie/akty/tekst` — pamięć podręczna pełnych tekstów | 3,7 GB |
+| `baza/dane-posrednie/powolania`, `powolania-v2` — wsad grafu powołań, już w bazie (12,66 mln wierszy) | 1,2 GB |
+
+Sprawdzone przed usunięciem: 400 losowych plików pamięci podręcznej wobec
+składu — 335 identycznych co do bajtu, 65 starszych od składu, **zero takich,
+których w składzie nie ma**. Wszystko poszło do kosza, nie w niebyt.
+
+Zostaje `baza/robocze/kodowanie-prawo-miejscowe-20260916` (4,7 GB, 72 663 pliki)
+— to kopie sprzed naprawy kodowania, czyli droga odwrotu tamtego biegu. Kasować
+dopiero, gdy naprawa zostanie przyjęta.
