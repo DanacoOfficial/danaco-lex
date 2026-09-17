@@ -71,7 +71,10 @@ SELECT w.nazwa, (to_regclass(w.nazwa) IS NOT NULL) AS jest
     ('pismiennictwo.teza_tsv'), ('pismiennictwo.autoteza_tsv'),
     ('pismiennictwo.komentarz_tsv'), ('pismiennictwo.linia_tsv'),
     ('akty.akt_tytul_trgm'), ('wspolne.sad_nazwa_trgm'),
-    ('orzecznictwo.orzeczenie_sygnatura_trgm'), ('wspolne.indeks_rodzaj')
+    ('orzecznictwo.orzeczenie_sygnatura_trgm'), ('wspolne.indeks_rodzaj'),
+    -- dołożone po rozdz. 11: indeksy wyrażeniowe aktów i porządek linii
+    ('akty.akt_tekst_tsv'), ('akty.akt_tytul_tsv'), ('akty.jednostka_tytul_tsv'),
+    ('orzecznictwo.kolejka_przepis_glowny_akt'), ('pismiennictwo.linia_jednostka_porzadek')
   ) AS w(nazwa);
 
 -- @blok: slownik

@@ -73,3 +73,12 @@ SELECT indexrelid::regclass AS indeks, pg_size_pretty(pg_relation_size(indexreli
   FROM pg_index WHERE indexrelid::regclass::text LIKE '%tsv'
      OR indexrelid::regclass::text LIKE '%trgm'
  ORDER BY pg_relation_size(indexrelid) DESC;
+
+-- 9. Orzeczenia — treść. 2,87 mln orzeczeń, 45,3 mld znaków: największy zbiór
+-- w bazie i jedyny cel z rozdz. 11, który do 17.09.2026 nie miał indeksu
+-- pełnotekstowego w ogóle. Wyszukiwanie po treści orzeczenia szło dotąd wyłącznie
+-- przez tezy (`teza_tsv`, `autoteza_tsv`), więc orzeczenie bez tezy było
+-- niewidoczne. Indeks po wyrażeniu, bez kolumny `tsv` — przepisanie tej tabeli
+-- zamknęłoby usługę na godziny.
+CREATE INDEX CONCURRENTLY IF NOT EXISTS orzeczenie_tsv
+  ON orzecznictwo.orzeczenie USING gin (to_tsvector('polski', left(tresc, 1000000)));

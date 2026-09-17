@@ -146,9 +146,20 @@ def test_wykaz_obecnosci_pokrywa_zakladane_indeksy():
 
 
 def test_gin_dla_kazdego_celu_pelnotekstowego():
+    """Każdy cel pełnotekstowy ma GIN — nad kolumną `tsv` albo nad wyrażeniem.
+
+    Sprawdzian pisany był pod jeden kształt (`USING gin (tsv)`), a plan rozdz. 11
+    świadomie odszedł od kolumny `tsv` wszędzie poza brzmieniami: kolumna
+    GENERATED STORED przepisuje tabelę pod wyłącznym zamkiem, co na orzeczeniach
+    (45,3 mld znaków) zamknęłoby usługę na godziny. Liczy się więc obecność GIN-u
+    dla celu, nie jego postać — powód stoi w nagłówku `11-gin.sql`.
+    """
     gin = re.sub(r"\s+", " ", (INDEKSY / "11-gin.sql").read_text(encoding="utf-8"))
+    kolumny = re.sub(r"\s+", " ", (INDEKSY / "11-gin-kolumny.sql").read_text(encoding="utf-8"))
     for cel in buduj_indeksy.CELE_TSV:
-        assert f"ON {cel.pelna} USING gin (tsv)" in gin, f"brak GIN dla {cel.pelna}"
+        nad_kolumna = f"ON {cel.pelna} USING gin (tsv)" in gin + kolumny
+        nad_wyrazeniem = f"ON {cel.pelna} USING gin (to_tsvector(" in gin
+        assert nad_kolumna or nad_wyrazeniem, f"brak GIN dla {cel.pelna}"
 
 
 def test_kolejnosc_krokow_rozdzialu_11():
