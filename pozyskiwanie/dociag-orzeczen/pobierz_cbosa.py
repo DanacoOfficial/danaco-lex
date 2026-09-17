@@ -13,8 +13,11 @@ pierwszy bieg). Dziala wylacznie **odeslanie formularza** `/cbo/query`:
 POST na `/cbo/search` z polem `sygnatura`, z ciasteczkiem sesji i naglowkiem
 Referer.
 
-Wydawca odcina adres po serii zadan — osiem watkow zablokowalo nas po dwustu.
-Idziemy dwoma watkami z odstepem.
+Wydawca odcina adres po serii zadan i prog jest niski: osiem watkow zablokowalo
+nas po dwustu zadaniach, dwa watki z odstepem 0,6 s — rowniez po dwustu (41 %
+zadan konczylo sie wtedy odmowa). Idziemy jednym watkiem co dwie sekundy, a po
+odmowie bieg czeka kwadrans zamiast dokladac zadan — dokladanie przedluza
+odciecie.
 
 Zapis: jeden plik na numer DanacoLex w `zrodla/03-orzecznictwo/cbosa/<nr>.txt`.
 Wznawialne — gotowy plik jest pomijany.
@@ -31,10 +34,10 @@ import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-CEL = "/danaco/projekty/danaco-lex/zrodla/03-orzecznictwo/cbosa"
+CEL = os.environ.get("CEL", "/danaco/projekty/danaco-lex/zrodla/03-orzecznictwo/cbosa")
 WYKAZ = os.environ.get("WYKAZ", "/danaco/projekty/danaco-lex/zrodla/03-orzecznictwo/cbosa-do-pobrania.tsv")
-WATKI = int(os.environ.get("WATKI", "2"))
-ODSTEP = float(os.environ.get("ODSTEP", "0.6"))
+WATKI = int(os.environ.get("WATKI", "1"))
+ODSTEP = float(os.environ.get("ODSTEP", "2.0"))
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140 Safari/537.36"}
 
 ODNOSNIK = re.compile(r'<a href="(/doc/[A-Z0-9]+)"[^>]*>(.{0,120}?)</a>', re.S)
@@ -111,6 +114,7 @@ def jeden(zadanie: tuple[str, str]) -> None:
         licznik["ok"] += 1
     except Exception:
         licznik["blad"] += 1
+        time.sleep(900)   # odmowa = odciecie adresu, nie usterka pozycji
     if sum(licznik.values()) % 200 == 0:
         print(time.strftime("%H:%M:%S"), licznik, flush=True)
 
