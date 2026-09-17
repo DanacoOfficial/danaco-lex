@@ -57,9 +57,6 @@ class Silnik:
         self.doslowny = tory.TorDoslowny()
         self.pelnotekstowy = tory.TorPelnotekstowy()
         self.wektorowy = tory.TorWektorowy()
-        self.miejscowy = tory.TorPrawaMiejscowego()
-        self.galezie = tory.TorGalezi()
-        self.nadzor = tory.TorNadzoru()
         self.sklad = zlozenie.Sklad()
 
     def rozgrzej(self) -> None:
@@ -82,9 +79,6 @@ class Silnik:
             ("indeks pełnotekstowy", lambda: self.pelnotekstowy.szukaj("rozgrzewka", 1)),
             ("model zanurzeń", lambda: self.wektorowy.szukaj("rozgrzewka",
                                                              "lex_przepisy", 1)),
-            ("prawo miejscowe", lambda: self.miejscowy.szukaj("rozgrzewka", 1)),
-            ("gałęzie", lambda: self.galezie.szukaj("rozgrzewka", 1)),
-            ("nadzór", lambda: self.nadzor.szukaj("rozgrzewka", 1)),
             ("indeks składu", lambda: self.sklad.jednostka(
                 zlozenie.KluczJednostki("KC", "1"))),
         ):
@@ -304,15 +298,20 @@ class Silnik:
             # najwolniejszego toru, nie suma piatki. Kazdy tor ma wlasne
             # polaczenie do bazy — `wspolne.postgres()` trzyma je w pamieci
             # watku, wiec rownoleglosc nie dzieli jednego gniazda.
+            # Tory po pelnej tresci zostaly zdjete 17.09.2026. Powod nie byl
+            # wydajnosciowy, tylko merytoryczny: pytanie „odpowiedzialnosc
+            # czlonka zarzadu" dawalo 7 996 trafien w samym prawie miejscowym,
+            # a w 2,87 mln orzeczen bylyby ich dziesiatki tysiecy. Nikt tego nie
+            # przejrzy, a ranking po nakladaniu sie slow tego nie ratuje, bo
+            # w kazdym orzeczeniu polowa slow jest ta sama.
+            #
+            # Zbiory boczne wracaja do wyszukiwania **krotkim wektorem na
+            # dokument** — numer, nazwa aktu, tytul znaczeniowy — tak samo jak
+            # przepisy. Pelny tekst zostaje wylacznie jako doscisniecie
+            # wewnatrz zbioru juz zawezonego kategoria i filtrami.
             zadania = {
                 "pełnotekstowy": lambda: self.pelnotekstowy.szukaj(tekst, limit * 2),
                 "wektorowy": lambda: self.wektorowy.szukaj(tekst, kolekcja, limit * 2),
-                # Prawo miejscowe i nadzor ida osobnymi listami: odpowiadaja na
-                # inne pytania niz ustawa i nie maja sie z nia przepychac o ten
-                # sam wiersz wyniku.
-                "prawo-miejscowe": lambda: self.miejscowy.szukaj(tekst, limit),
-                "gałęzie": lambda: self.galezie.szukaj(tekst, limit),
-                "nadzór": lambda: self.nadzor.szukaj(tekst, limit),
             }
             with futures.ThreadPoolExecutor(max_workers=len(zadania)) as pula:
                 zlecone = {nazwa: pula.submit(bieg) for nazwa, bieg in zadania.items()}
