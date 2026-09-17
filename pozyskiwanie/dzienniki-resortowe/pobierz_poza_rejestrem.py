@@ -95,9 +95,10 @@ def wykaz_wug(kfg: dict, rok: int) -> list[tuple[int, str]]:
 def wykaz_utk(kfg: dict, rok: int) -> list[tuple[int, str]]:
     """Strona rocznika UTK z listowaniem po stronach (`?page=N`).
 
-    Nazwa pliku ma postac `DU<rok><poz>000-sig.pdf` albo `DU<rok><poz>00-sig.pdf`
-    — liczba zer bywa rozna, wiec numer pozycji bierzemy z przedrostka po roku,
-    obcinajac koncowe zera dopiero po dopasowaniu calosci.
+    Nazwa pliku ma postac `DU<rok><poz:04d><wydanie:02d>-sig.pdf`: po roku stoi
+    czterocyfrowy numer pozycji i dwucyfrowy numer wydania pliku. Obcinanie
+    koncowych zer dawalo dobry wynik tylko dla wydania `00` — przy wydaniu `01`
+    i dalszych numer pozycji urastal stokrotnie (poz. 55 czytana jako 5501).
     """
     wynik: dict[int, str] = {}
     for strona in range(1, 40):
@@ -113,7 +114,7 @@ def wykaz_utk(kfg: dict, rok: int) -> list[tuple[int, str]]:
             break
         nowe = 0
         for sciezka, ogon in znalezione:
-            poz = int(ogon.rstrip("0") or "0")
+            poz = int(ogon[:-2] or "0") if len(ogon) > 2 else int(ogon)
             if poz and poz not in wynik:
                 wynik[poz] = urllib.parse.urljoin(kfg["baza"], sciezka)
                 nowe += 1
