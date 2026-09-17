@@ -10,12 +10,20 @@
 | Duplikaty | 492 | 0 | usunięte po przepięciu odesłań |
 | Bez sygnatury | 598 | 577 | zapis `Sygn. akt` z nagłówka (bieg 53) |
 | Worek `powszechny` | 18 127 | 13 626 | szersze okno rozpoznania sądu |
+| Bez wskazania sądu | 506 264 | 270 028 | nazwa sądu z komparycji (bieg 56) |
+| Nazwy rodzajów | 77 wariantów | 4 + wyjątki | ujednolicenie słowników (bieg 57) |
 | Bez treści | 10 713 | 2 548 | dociąg z Portalu MS, SAOS, HUDOC, własnego dysku |
 
 Szczeble sądów po wszystkich biegach: sądy okręgowe 419 011, apelacyjne
 191 266, rejonowe 175 508. Nierozpoznanych zostaje 18 069 — to dokumenty
 zaczynające się od słowa „Uzasadnienie", bez komparycji i bez nazwy sądu
 w całym tekście, o repertorium dwuznacznym (`C`, `K`, `P`).
+
+Konkretny sąd ma teraz 236 236 orzeczeń więcej: Sąd Okręgowy w Łodzi 59 348,
+w Warszawie 37 490, Sąd Apelacyjny w Warszawie 28 864. Odrzuconych sprawdzianem
+szczebla: 51 648 — to orzeczenia, w których nazwa sądu innego szczebla pada
+wcześniej niż własna (apelacja wymienia sąd rejonowy, od którego wniesiono
+środek). Lepsza luka niż przypisanie sprawy do sądu, który jej nie rozstrzygał.
 
 ## Dwa ustalenia, które kosztowały najwięcej czasu
 
