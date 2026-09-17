@@ -359,11 +359,13 @@ def test_przeskok_ponad_prog_nadal_odklada():
     assert "luka w numeracji" in w.powod_odrzucenia
 
 
-def test_przeskok_nie_przykrywa_paragrafu_bez_znaku_paragrafu():
+def test_paragraf_bez_znaku_paragrafu_zostaje_odzyskany():
     """Pominiętemu numerowi zginął znak §, a wiersz otwiera własną treść.
 
-    `30. Dla terenów oznaczonych…` to paragraf, któremu skład zjadł `§`. Przeskok
+    `3. Dla terenów oznaczonych…` to paragraf, któremu skład zjadł `§`. Przeskok
     wchłonąłby go w treść paragrafu poprzedniego, czyli cicho zgubił przepis.
+    Trzeci przebieg dopisuje znak, bo numer wiersza jest dokładnie tym, którego
+    numeracja oczekuje — paragraf wraca jako własna jednostka.
     """
     tekst = (
         "    § 1. Dla terenu oznaczonego symbolem K.1 MN ustala się przeznaczenie.\n"
@@ -372,8 +374,25 @@ def test_przeskok_nie_przykrywa_paragrafu_bez_znaku_paragrafu():
         "    § 4. Uchwała wchodzi w życie po upływie 14 dni od dnia ogłoszenia.\n"
     )
     w = lj.segmentuj(tekst)
+    assert w.powod_odrzucenia is None
+    assert [j.oznaczenie for j in w.jednostki if j.poziom == "paragraf"] == ["1", "2", "3", "4"]
+    assert w.jednostki[2].tekst.startswith("Dla terenów oznaczonych symbolami K.3")
+
+
+def test_goly_numer_poza_kolejnoscia_nie_dostaje_znaku():
+    """Wiersz `4.` po § 1 jest pominiętym numerem, ale nie tym oczekiwanym (2).
+
+    Znaku nie dopisujemy: dopisanie zrobiłoby z wyliczenia paragraf i zostawiło
+    lukę 2, 3. Akt zostaje w kolejce do ręki.
+    """
+    tekst = (
+        "    § 1. Dla terenu oznaczonego symbolem K.1 MN ustala się przeznaczenie.\n"
+        "    4. Dla terenów oznaczonych symbolami K.3 ZI ustala się zieleń izolacyjną.\n"
+        "    § 5. Uchwała wchodzi w życie po upływie 14 dni od dnia ogłoszenia.\n"
+    )
+    w = lj.segmentuj(tekst)
     assert w.jednostki == []
-    assert "paragraf bez znaku" in w.powod_odrzucenia
+    assert w.powod_odrzucenia is not None
 
 
 def test_przytoczenie_w_cudzyslowie_zostaje_w_paragrafie_zmieniajacym():

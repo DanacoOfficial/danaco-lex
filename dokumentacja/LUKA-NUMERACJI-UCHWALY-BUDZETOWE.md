@@ -121,3 +121,32 @@ sygnalu zmiany:`, 45 601 wierszy) i rozbiór przeszedł po niej biegiem
 
 Zasięg wyszedł wyżej niż szacunek z próbki (2 700): próbka trafiała w roczniki
 z gorszym OCR. Reszta kolejki to dwie inne wady, opisane osobno.
+
+## Paragraf, któremu zginął znak § — trzeci przebieg rozbioru (17.09.2026)
+
+Druga co do wielkości grupa odrzutu, `pominięty numer stoi w korpusie jako wiersz
+treści — paragraf bez znaku §`, to ta sama uchwała budżetowa widziana z drugiej
+strony: skład albo OCR gubi sam znak, zostaje `2. Określa się limity wydatków…`.
+Bramka słusznie nie pozwalała przykryć takiego wiersza treścią poprzednika — ale
+zostawiała akt w kolejce zamiast odzyskać przepis.
+
+**Rozstrzyga numeracja, nie kształt wiersza.** Trzeci przebieg rozbioru (wchodzi
+tylko po odrzuceniu z tego jednego powodu) dopisuje `§` przed gołym numerem
+**wyłącznie wtedy, gdy ten numer jest następnym oczekiwanym numerem paragrafu**
+i nigdzie w korpusie nie stoi ze znakiem. Wiersz o numerze innym niż oczekiwany
+zostaje nietknięty — to wyliczenie w treści ustępu, nie paragraf.
+
+| próbka 2 000 aktów z tej grupy (ziarno 20260917) | aktów |
+|---|---:|
+| przechodzi przed zmianą | **0** |
+| przechodzi po zmianie | **1 263** (63,2 %) |
+| zostaje w kolejce | 720 |
+
+Sprawdzone w treści na `DzUrzWoj-kujawsko-pomorskie_2016_04889`: wiersz
+`2. Określa się limity wydatków na programy inwestycyjne…` stoi między `§ 1.`
+a `§ 3.` i jest paragrafem drugim — rozbiór go odzyskuje. W tym samym akcie
+wiersz `2. Ustala się wydatki w kwocie 5.000 zł…` stoi po `§ 8.`, gdzie numeracja
+oczekuje 9 — znaku nie dostaje i zostaje ustępem, tak jak powinien.
+
+Testy: `test_paragraf_bez_znaku_paragrafu_zostaje_odzyskany` (odzysk) oraz
+`test_goly_numer_poza_kolejnoscia_nie_dostaje_znaku` (zakaz), 38 przechodzi.

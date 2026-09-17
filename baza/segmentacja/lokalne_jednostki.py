@@ -119,6 +119,8 @@ WZ_PARAGRAF_W_KORPUSIE = re.compile(
 # Znacznik paragrafu, któremu skład albo OCR zjadł znak `§`: zostaje goły numer
 # z kropką (`30. Dla terenów oznaczonych…`) albo znak podmieniony na cyfrę czy literę.
 # Taki wiersz wygląda jak ustęp, więc przeskok numeru mógłby go cicho przykryć.
+POWOD_BEZ_ZNAKU = ("pominięty numer stoi w korpusie jako wiersz treści — "
+                   "paragraf bez znaku §")
 WZ_PARAGRAF_BEZ_ZNAKU = re.compile(
     r"(?m)^[ \t]*(?:[$8S5]\s*)?(\d{1,3})\s*\.\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ])")
 
@@ -551,14 +553,56 @@ def segmentuj(tekst: str, przedmiot: str | None = None) -> Wynik:
         drugi = _rozbierz(tekst, przedmiot, wytnij_tabele=True)
         if drugi.powod_odrzucenia is None:
             return drugi
+    # Trzeci przebieg: paragraf, ktoremu sklad albo OCR zjadl znak `§`. Wchodzi
+    # wylacznie po odrzuceniu wlasnie z tego powodu i wylacznie wtedy, gdy goly
+    # numer stoi dokladnie tam, gdzie numeracja go oczekuje — patrz `_dopisz_znak`.
+    if wynik.powod_odrzucenia == POWOD_BEZ_ZNAKU:
+        trzeci = _rozbierz(tekst, przedmiot, wytnij_tabele=False, dopisz_znak=True)
+        if trzeci.powod_odrzucenia is None:
+            return trzeci
     return wynik
 
 
-def _rozbierz(tekst: str, przedmiot: str | None, wytnij_tabele: bool) -> Wynik:
+def _dopisz_znak(korpus_w: list[str]) -> list[str]:
+    """Dopisz `§` przed golym numerem, ktory stoi dokladnie na swoim miejscu.
+
+    Skladowi i OCR-owi zdarza sie zgubic sam znak paragrafu; zostaje wiersz
+    `30. Dla terenow oznaczonych...`, nieodrozninalny od ustepu. Rozstrzyga
+    numeracja, nie ksztalt wiersza: znak dopisujemy tylko wtedy, gdy numer golego
+    wiersza jest **nastepnym oczekiwanym numerem paragrafu**, a tego numeru nie ma
+    nigdzie w korpusie ze znakiem `§`. Wiersz o numerze innym niz oczekiwany
+    zostaje nietkniety — to wyliczenie w tresci, nie paragraf.
+    """
+    korpus = "\n".join(korpus_w)
+    ze_znakiem = {int(n) for n in WZ_PARAGRAF_W_KORPUSIE.findall(korpus)}
+    if not ze_znakiem:
+        return korpus_w
+    nastepny = min(ze_znakiem)
+    wyn = []
+    for wiersz in korpus_w:
+        t = WZ_PARAGRAF_W_KORPUSIE.match(wiersz.lstrip())
+        if t:
+            numer = int(t.group(1))
+            nastepny = max(nastepny, numer) + 1
+            wyn.append(wiersz)
+            continue
+        goly = WZ_PARAGRAF_BEZ_ZNAKU.match(wiersz)
+        if goly and int(goly.group(1)) == nastepny and nastepny not in ze_znakiem:
+            wyn.append(re.sub(r"^([ \t]*)(?:[$8S5]\s*)?(\d{1,3})", r"\1§ \2", wiersz, count=1))
+            nastepny += 1
+            continue
+        wyn.append(wiersz)
+    return wyn
+
+
+def _rozbierz(tekst: str, przedmiot: str | None, wytnij_tabele: bool,
+              dopisz_znak: bool = False) -> Wynik:
     """Jeden przebieg rozbioru."""
     tekst = _znormalizuj(tekst)
     korpus_w, zalaczniki = podziel_na_korpus_i_zalaczniki(tekst)
     korpus_w = _obetnij_podpis(korpus_w)
+    if dopisz_znak:
+        korpus_w = _dopisz_znak(korpus_w)
     if wytnij_tabele:
         korpus_w, bloki = _wytnij_bloki_tabelaryczne(korpus_w, przedmiot)
         for numer, blok in enumerate(bloki, start=1):
@@ -713,12 +757,7 @@ def _rozbierz(tekst: str, przedmiot: str | None, wytnij_tabele: bool) -> Wynik:
                 j.oznaczenie == numer and j.tekst.startswith(otwiera) for j in jednostki
             )
             if otwiera and not wzieta:
-                return Wynik(
-                    [],
-                    "pominięty numer stoi w korpusie jako wiersz treści — "
-                    "paragraf bez znaku §",
-                    miara,
-                )
+                return Wynik([], POWOD_BEZ_ZNAKU, miara)
 
     czesc_normatywna = _sklej(korpus_w[pierwszy_paragraf_w:])
     # Zwrot zmieniajacy stoi w paragrafie, ktory zmiane wprowadza, a cudza numeracja
