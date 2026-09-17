@@ -81,6 +81,18 @@ def pozycje(dzial: str):
             }
 
 
+def zdjete(db) -> set:
+    """Pozycje zdjete jako duplikat miedzy dzialami. Ten sam akt stoi w wykazie
+    `nadzorcze` i w wykazie `rio` tego samego wojewodztwa, wiec bez tego rejestru
+    kazdy kolejny bieg wstawialby go z powrotem."""
+    rej = db.execute(
+        "SELECT to_regclass('naprawy.nadzor_duplikaty_20260917')").fetchone()[0]
+    if not rej:
+        return set()
+    return {tuple(r) for r in db.execute(
+        "SELECT rodzaj, wojewodztwo, rok, pozycja FROM naprawy.nadzor_duplikaty_20260917")}
+
+
 def main() -> None:
     a = argparse.ArgumentParser()
     a.add_argument("--na-sucho", action="store_true")
@@ -89,7 +101,10 @@ def main() -> None:
 
     with psycopg.connect(DSN, autocommit=False) as db:
         for dzial in DZIALY:
-            wiersze = list(pozycje(dzial))
+            odpadki = zdjete(db)
+            wiersze = [p for p in pozycje(dzial)
+                       if (p["rodzaj"], p["wojewodztwo"], p["rok"], p["pozycja"])
+                       not in odpadki]
             z_trescia = sum(1 for p in wiersze if p["tekst"])
             print(f"{dzial}: metryk {len(wiersze)}, z trescia {z_trescia}")
             if not w.wykonaj:
