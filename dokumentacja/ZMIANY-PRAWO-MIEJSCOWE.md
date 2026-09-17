@@ -74,3 +74,34 @@ gdzie stał „nieustalony", a graf mówi „zmieniony":
 Ruszone wyłącznie akty o stanie `nieustalony`: `uchylony` i `wchłonięty` mówią
 więcej niż `zmieniony`, więc ich nie nadpisujemy. Rejestr cofnięcia:
 `naprawy.stan_prawny_przed_20260917` ze stanem sprzed zapisu dla każdego aktu.
+
+## Druga rola grafu: uchylenie
+
+Ten sam wzorzec wskazania celu obsługuje uchwały uchylające — uchwała
+uchylająca powołuje uchylaną tak samo, jak zmieniająca powołuje zmienianą.
+Bieg `uchylenia-prawo-miejscowe-20260917` (`--rola uchyla`):
+
+| | |
+|---|---:|
+| aktów uchylających przejrzanych | 12 835 |
+| **powiązań `uchyla`** | **3 791** |
+| bez wskazania celu w treści | 7 914 |
+| cel poza bazą | 2 103 |
+| więcej niż jeden kandydat (odrzucone) | 208 |
+
+Sprawdzone ręcznie na losowej parze: uchwała Nr XI/65/2020 Rady Gminy Rychliki
+z 26 listopada 2020 r. (poz. 4798) niesie w tytule „oraz uchylenia Uchwały
+Nr X/55/2020 Rady Gminy Rychliki z dnia 30 października 2020 roku", a wskazany
+cel to poz. 4424 — właśnie uchwała Nr X/55/2020 z 30 października 2020 r.
+tej samej rady, o tym samym przedmiocie. Powiązanie prawidłowe.
+
+Stan prawny celów: **810 aktów** z `nieustalony`/`zmieniony` na `uchylony`.
+Rejestr cofnięcia `naprawy.stan_prawny_uchylony_20260917`.
+
+| stan prawny | po obu biegach |
+|---|---:|
+| nieustalony | 693 219 |
+| nie-podlega | 516 504 |
+| uchylony | 253 252 |
+| wchłonięty | 165 589 |
+| zmieniony | 33 104 |
