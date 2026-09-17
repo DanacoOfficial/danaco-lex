@@ -3,7 +3,7 @@
 
 3 519 z 11 420 aktow samorzadow zawodowych ma `tytul` pusty — wydawca nie daje
 metryki, a ladowacz brал tytul wylacznie z niej. Bez tytulu akt jest niewidoczny
-dla wyszukiwania po tytule (`TorGalezi`) i dla kazdego wykazu.
+dla wyszukiwania i dla kazdego wykazu.
 
 Tytul stoi w pierwszych wierszach pliku skladu, w postaci drukowanej przez organ:
 
