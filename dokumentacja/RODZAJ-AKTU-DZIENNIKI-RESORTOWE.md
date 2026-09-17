@@ -36,3 +36,29 @@ tytuł aktu. 1 167 wpisów resortowych to zeszyty podszywające się pod pozycje
 Nie zgaduję dla nich rodzaju: dopóki pod adresem leży zeszyt, każdy rodzaj
 byłby zmyślony. Te akty czekają na to samo rozcięcie po spisie treści, które
 opisuje `ROZCIECIE-STRON-DZIENNIKA.md`.
+
+## Samorządy zawodowe — domknięte do zera
+
+W `samorzady_budowa.akt` 225 aktów nie miało rodzaju: nazwa pliku składu niesie
+człon rodzaju między kodem organu a rokiem (`…-krdl-uchwala-iv_2016_85`), ale
+NRA i NIA składają go bez tego członu (`SamorzadZaw-nra-kza_2025_1`). Rodzaj stoi
+wtedy w pierwszym wierszu treści — sprawdzone w pliku:
+
+```
+Uchwała Nr 1
+Krajowego Zjazdu Adwokatury
+z dnia 27 czerwca 2025 roku
+```
+
+Rodzaj wzięty z pierwszego wiersza treści. **Aktów bez rodzaju: 0.**
+Rejestr cofnięcia `naprawy.rodzaj_samorzady_przed_20260917`.
+
+| rodzaj | aktów |
+|---|---:|
+| uchwała | 8 313 |
+| stanowisko | 2 683 |
+| apel | 356 |
+| zarządzenie | 28 |
+| obwieszczenie | 27 |
+| regulamin | 12 |
+| oświadczenie | 1 |
