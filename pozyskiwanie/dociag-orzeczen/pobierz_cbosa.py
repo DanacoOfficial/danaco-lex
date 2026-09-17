@@ -5,10 +5,16 @@
 konczy sie w polowie sentencji. Zrodlem bylo `wyciag-starej-bazy`, ktory dla
 tych pozycji przywiozl same metryki.
 
-CBOSA (orzeczenia.nsa.gov.pl) wystawia pelne teksty. Droga: `/cbo/search?q=`
-z sygnatura, potem odnosnik `/doc/<id>`, ktorego napis zgadza sie z sygnatura —
-**strona wyszukiwania niesie takze pasek najnowszych orzeczen**, wiec branie
-pierwszego `/doc/` z brzegu daje cudze orzeczenie (sprawdzone).
+CBOSA (orzeczenia.nsa.gov.pl) wystawia pelne teksty, ale **nie da sie go pytac
+adresem**: `/cbo/search?q=...` i `/cbo/find?sygnatura=...` oddaja HTTP 200 ze
+strona, ktora ignoruje zapytanie i pokazuje pasek najnowszych orzeczen — branie
+pierwszego `/doc/` z brzegu daje cudze orzeczenie (sprawdzone, tak wygladal
+pierwszy bieg). Dziala wylacznie **odeslanie formularza** `/cbo/query`:
+POST na `/cbo/search` z polem `sygnatura`, z ciasteczkiem sesji i naglowkiem
+Referer.
+
+Wydawca odcina adres po serii zadan — osiem watkow zablokowalo nas po dwustu.
+Idziemy dwoma watkami z odstepem.
 
 Zapis: jeden plik na numer DanacoLex w `zrodla/03-orzecznictwo/cbosa/<nr>.txt`.
 Wznawialne — gotowy plik jest pomijany.
@@ -27,11 +33,13 @@ from concurrent.futures import ThreadPoolExecutor
 
 CEL = "/danaco/projekty/danaco-lex/zrodla/03-orzecznictwo/cbosa"
 WYKAZ = os.environ.get("WYKAZ", "/danaco/projekty/danaco-lex/zrodla/03-orzecznictwo/cbosa-do-pobrania.tsv")
-WATKI = int(os.environ.get("WATKI", "6"))
-ODSTEP = float(os.environ.get("ODSTEP", "0.15"))
+WATKI = int(os.environ.get("WATKI", "2"))
+ODSTEP = float(os.environ.get("ODSTEP", "0.6"))
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140 Safari/537.36"}
 
 ODNOSNIK = re.compile(r'<a href="(/doc/[A-Z0-9]+)"[^>]*>(.{0,120}?)</a>', re.S)
+SZUKAJ = "https://orzeczenia.nsa.gov.pl/cbo/search"
+FORMULARZ = "https://orzeczenia.nsa.gov.pl/cbo/query"
 SKRYPT = re.compile(r"<(script|style)\b.*?</\1>", re.I | re.S)
 BLOKOWE = re.compile(r"</(p|div|br|tr|li|h[1-6])\s*/?>", re.I)
 ZNACZNIK = re.compile(r"<[^>]+>")
@@ -49,10 +57,23 @@ def wolno():
         _ostatnie[0] = time.monotonic()
 
 
-def pobierz(url: str) -> str:
+_otwieracz = urllib.request.build_opener(
+    urllib.request.HTTPCookieProcessor(__import__("http.cookiejar", fromlist=["x"]).CookieJar()))
+
+
+def pobierz(url: str, dane: bytes | None = None) -> str:
     wolno()
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=45) as r:
+    naglowki = {**UA, "Referer": FORMULARZ}
+    if dane is not None:
+        naglowki["Content-Type"] = "application/x-www-form-urlencoded"
+    with _otwieracz.open(urllib.request.Request(url, data=dane, headers=naglowki),
+                         timeout=60) as r:
         return r.read().decode("utf-8", "replace")
+
+
+def sesja() -> None:
+    """Formularz zaklada ciasteczko sesji; bez niego POST oddaje pasek nowosci."""
+    pobierz(FORMULARZ)
 
 
 def na_tekst(surowe: str) -> str:
@@ -73,8 +94,8 @@ def jeden(zadanie: tuple[str, str]) -> None:
         licznik["pominiete"] += 1
         return
     try:
-        wynik = pobierz("https://orzeczenia.nsa.gov.pl/cbo/search?q="
-                        + urllib.parse.quote(sygnatura))
+        wynik = pobierz(SZUKAJ, urllib.parse.urlencode(
+            {"sygnatura": sygnatura, "odmiana": "on", "submit": "szukaj"}).encode())
         cel = next((m.group(1) for m in ODNOSNIK.finditer(wynik)
                     if norm(m.group(2)).startswith(norm(sygnatura) + "-")), None)
         if not cel:
@@ -96,6 +117,7 @@ def jeden(zadanie: tuple[str, str]) -> None:
 
 def main() -> int:
     os.makedirs(CEL, exist_ok=True)
+    sesja()
     zadania = [w.rstrip("\n").split("\t")[:2] for w in open(WYKAZ, encoding="utf-8") if w.strip()]
     print(f"zadan: {len(zadania)}", flush=True)
     with ThreadPoolExecutor(WATKI) as pula:
