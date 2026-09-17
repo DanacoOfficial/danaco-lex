@@ -23,11 +23,15 @@ import os
 import psycopg
 
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
-BIEG = "organ-inny-2026-09-17"
+BIEG = "organ-inny-2026-09-17b"
+# Okno 1 500 znakow bierze komparycje, ale czesc dokumentow zaczyna sie od
+# formularza uzasadnienia albo od wykazu przepisow i nazwa sadu pada dopiero
+# dalej. Rozszerzenie do 6 000 znakow dodaje 6 064 rozpoznania na 24 133
+# nierozpoznanych — nie zmieniajac reguly ani pierwszenstwa.
 REGULA = """
-  CASE WHEN position('sąd apelacyjn' in lower(left(tresc, 1500))) > 0 THEN 'SA'
-       WHEN position('sąd okręgow'   in lower(left(tresc, 1500))) > 0 THEN 'SO'
-       WHEN position('sąd rejonow'   in lower(left(tresc, 1500))) > 0 THEN 'SR'
+  CASE WHEN position('sąd apelacyjn' in lower(left(tresc, 6000))) > 0 THEN 'SA'
+       WHEN position('sąd okręgow'   in lower(left(tresc, 6000))) > 0 THEN 'SO'
+       WHEN position('sąd rejonow'   in lower(left(tresc, 6000))) > 0 THEN 'SR'
   END"""
 
 
@@ -41,7 +45,7 @@ def main() -> None:
         db.execute("SET statement_timeout = '900s'")
         for szczebel, ile in db.execute(
                 f"SELECT coalesce({REGULA}, 'brak'), count(*) "
-                "FROM orzecznictwo.orzeczenie WHERE organ = 'inny' "
+                "FROM orzecznictwo.orzeczenie WHERE organ IN ('inny', 'powszechny') "
                 "GROUP BY 1 ORDER BY 2 DESC"):
             print(f"  {szczebel:<5} {ile}")
         if not w.wykonaj:
@@ -50,11 +54,11 @@ def main() -> None:
                       (nr bigint PRIMARY KEY, organ_przed text, organ_po text, bieg text)""")
         db.execute(f"""INSERT INTO naprawy.organ_inny_20260917
                        SELECT nr, organ, {REGULA}, %s FROM orzecznictwo.orzeczenie
-                       WHERE organ = 'inny' AND {REGULA} IS NOT NULL
+                       WHERE organ IN ('inny', 'powszechny') AND {REGULA} IS NOT NULL
                        ON CONFLICT (nr) DO NOTHING""", (BIEG,))
         zmiany = db.execute("""UPDATE orzecznictwo.orzeczenie o SET organ = r.organ_po
                                FROM naprawy.organ_inny_20260917 r
-                               WHERE r.nr = o.nr AND r.bieg = %s AND o.organ = 'inny'""",
+                               WHERE r.nr = o.nr AND r.bieg = %s AND o.organ IN ('inny', 'powszechny')""",
                             (BIEG,)).rowcount
         db.commit()
         print(f"przepisano: {zmiany}")
