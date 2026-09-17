@@ -73,6 +73,9 @@ który jako jedyny wstawia wiersze.
 | odrzut: artykuł dłuższy niż próg | 157 |
 | odrzut: artykuł bez treści | 9 |
 
+**Jednostek w bazie: 583 394, ponumerowanych: 583 394 — bez reszty.**
+Adresy trwałe przestawione na postać `/prawo-ue/<celex>/art-12`.
+
 Numery DanacoLex nadaje `baza/indeksy/numery_jednostek_ue.py` z tej samej
 sekwencji co reszta składu; rodzaj `jednostka_ue` dopisany do ograniczenia
 `wspolne.indeks_rodzaj_check`. Adres trwały idzie konwencją aktów centralnych
