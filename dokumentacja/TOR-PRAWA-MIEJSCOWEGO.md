@@ -78,3 +78,28 @@ SELECT a.id, a.wojewodztwo, a.rok, a.pozycja, a.typ, left(a.przedmiot, 90)
 Miara do policzenia po dobudowaniu `jednostka_miejscowa_tekst_tsv`: udział pytań,
 w których właściwy akt stoi w pierwszej dziesiątce toru, i średnie miejsce
 trafienia — tak samo jak w `ZAPYTANIA-ODNIESIENIA.md` dla aktów centralnych.
+
+
+## Pierwszy pomiar — poziom aktu, 17.09.2026
+
+Zestaw odniesienia (200 pytań, prawda z materiału) przepuszczony przez indeks
+`akt_miejscowy_przedmiot_tsv` — czyli po **przedmiocie i organie aktu**, bo
+indeks nad treścią jednostek jeszcze się buduje.
+
+| miara | wynik |
+|---|---:|
+| pytań | 200 |
+| pytań bez `tsquery` (same stopwordy) | 0 |
+| **trafienie w pierwszej dziesiątce** | **0,5250** |
+| średnie miejsce trafienia | **2,09** |
+
+Dla porównania tor centralny na własnym zestawie: 0,919 trafienia i 1,32 miejsca
+(`ZAPYTANIA-ODNIESIENIA.md`) — ale tam pytanie idzie po brzmieniach przepisów,
+a nie po samym opisie aktu.
+
+Odczyt: gdy właściwy akt w ogóle wpada do dziesiątki, stoi w niej wysoko
+(średnio drugi). Połowa pytań go nie znajduje, bo przedmiot jednego aktu bywa
+co do słowa taki sam jak przedmiot kilkuset innych („uchwalenia budżetu gminy
+na 2017 rok") — na poziomie aktu nie ma czym rozróżnić. To jest dokładnie ta
+praca, którą wykona indeks nad treścią jednostek: rozróżnia nie opis, lecz
+przepis. Pomiar do powtórzenia po jego dobudowaniu.
