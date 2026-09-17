@@ -103,6 +103,31 @@ def main() -> int:
         ("Akty korporacyjne", pol.execute("SELECT count(*) FROM samorzady_budowa.akt").fetchone()[0]),
     ])
 
+    # Filtry orzeczen — organ orzekajacy w ukladzie, ktory wskazal Operator:
+    # najpierw wielkie organy nazwane wprost, potem szczeble sadow powszechnych.
+    ORGANY = {
+        "WSA": "Wojewódzkie sądy administracyjne", "NSA": "Naczelny Sąd Administracyjny",
+        "SN": "Sąd Najwyższy", "SO": "Sądy okręgowe", "SR": "Sądy rejonowe",
+        "SA": "Sądy apelacyjne", "KIO": "Krajowa Izba Odwoławcza",
+        "TSUE": "Trybunał Sprawiedliwości", "TK": "Trybunał Konstytucyjny",
+        "ETPCz": "Europejski Trybunał Praw Człowieka",
+        "powszechny": "Sądy powszechne — szczebel nierozpoznany", "inny": "Inne organy",
+    }
+    wstaw("orzeczenia", "organ", pol.execute(
+        "SELECT organ, count(*) FROM orzecznictwo.orzeczenie GROUP BY 1 ORDER BY 2 DESC").fetchall(),
+        ORGANY)
+    wstaw("orzeczenia", "sad", pol.execute(
+        "SELECT s.nazwa, count(*) FROM orzecznictwo.orzeczenie o JOIN wspolne.sad s ON s.id=o.sad_id "
+        "GROUP BY 1 ORDER BY 2 DESC LIMIT 80").fetchall())
+    wstaw("orzeczenia", "dekada", pol.execute(
+        "SELECT (extract(year FROM data_orzeczenia)::int/10*10)::text || '–' "
+        "       || (extract(year FROM data_orzeczenia)::int/10*10+9)::text, count(*) "
+        "  FROM orzecznictwo.orzeczenie WHERE data_orzeczenia IS NOT NULL "
+        " GROUP BY 1 ORDER BY 1 DESC").fetchall())
+    wstaw("orzeczenia", "rodzaj", pol.execute(
+        "SELECT rodzaj, count(*) FROM orzecznictwo.orzeczenie WHERE rodzaj IS NOT NULL "
+        "GROUP BY 1 ORDER BY 2 DESC LIMIT 20").fetchall())
+
     # Filtry wzorow pism — podstawa prawna wzoru, wprost z jego tytulu
     wstaw("wzory", "podstawa", pol.execute(
         "SELECT coalesce(podstawa,'bez podstawy w tytule'), count(*) FROM wzory_budowa.wzor "

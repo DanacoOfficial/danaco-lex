@@ -84,3 +84,31 @@ najszerszego, `wyjątki` zdejmują zachłanność rdzenia.
 
 Sprawdzian jest jawny: `--diagnoza` wypisuje 25 najcięższych wzorców razem
 z tym, co złapały — tak znaleziono wszystkie trzy.
+
+
+## Filtry orzeczeń — `GET /kategorie/orzeczenia`
+
+Organ orzekający w tym samym układzie co u wzorca, liczby nasze:
+
+| organ | orzeczeń |
+|---|---:|
+| Wojewódzkie sądy administracyjne | 1 468 131 |
+| Sądy powszechne — szczebel nierozpoznany | 453 738 |
+| Naczelny Sąd Administracyjny | 307 617 |
+| Sąd Najwyższy | 204 213 |
+| Sądy okręgowe | 160 855 |
+| Sądy apelacyjne | 94 238 |
+| Inne organy | 58 115 |
+| Krajowa Izba Odwoławcza | 47 713 |
+| Sądy rejonowe | 37 105 |
+| Trybunał Sprawiedliwości | 18 019 |
+| Trybunał Konstytucyjny | 11 984 |
+| Europejski Trybunał Praw Człowieka | 9 576 |
+
+Drugi wymiar to **konkretny sąd** (80 pozycji z rejestru `wspolne.sad`):
+WSA w Warszawie 430 221, NSA 307 430, SN 204 239, WSA w Gliwicach 130 049…
+Trzeci i czwarty: dekada orzeczenia i rodzaj orzeczenia.
+
+**453 738 orzeczeń ma tylko kategorię „powszechny" bez szczebla** — to ta sama
+luka, co 506 506 orzeczeń bez przypisanego sądu. Wzorzec rozbija je na sądy
+okręgowe, rejonowe i apelacyjne; u nas czekają na rozpoznanie po sygnaturze.
