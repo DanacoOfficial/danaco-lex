@@ -39,6 +39,18 @@ WZORY = {
     # nr 44 Krajowego Zjazdu Adwokatury z 2025 r.
     "SamorzadZaw": re.compile(r"^SamorzadZaw-[a-z0-9-]+_\d{4}_\d+[a-z]?\.txt$"),
 }
+# Pliki krótsze niż próg, dla których materiał wydawcy sprawdzono ponownie
+# (`pozyskiwanie/akty-lokalne/dociag_krotkie_woj.py`) i okazał się dokładnie tak
+# krótki: strony-przekładki dziennika, metryki załączników, tabele bez warstwy
+# tekstowej, których OCR nie czyta. Krótkość jest tu własnością dokumentu
+# wydawcy, nie wadą składu — wykaz trzyma je poza naruszeniami.
+POTWIERDZONE_KROTKIE = {
+    w.strip() for w in
+    (Path(__file__).resolve().parents[1] / "kontrola"
+     / "krotkie-potwierdzone-u-wydawcy.txt").read_text(encoding="utf-8").split()
+} if (Path(__file__).resolve().parents[1] / "kontrola"
+      / "krotkie-potwierdzone-u-wydawcy.txt").exists() else set()
+
 TOWARZYSZACE = {"CZYTAJ-TO.md", "POCHODZENIE.tsv", "POCHODZENIE-v2.tsv",
                 "KWARANTANNA.tsv", "CZYSZCZENIE.tsv"}
 
@@ -65,7 +77,7 @@ def main() -> int:
         plikow += 1
         if sciezka.stat().st_nlink > 1:
             wady.append(f"dowiazanie twarde: {wzgledna}")
-        if sciezka.stat().st_size < PROG_ZNAKOW:
+        if sciezka.stat().st_size < PROG_ZNAKOW and str(wzgledna) not in POTWIERDZONE_KROTKIE:
             wady.append(f"tresc ponizej {PROG_ZNAKOW} B: {wzgledna}")
         galaz = wzgledna.parts[0]
         wzor = WZORY.get(galaz)
