@@ -224,3 +224,18 @@ Wykaz 259 potwierdzonych leży w `kontrola/krotkie-potwierdzone-u-wydawcy.txt`
 i kontrola składu je pomija, podając powód. Po zmianie: **2 naruszenia** — oba
 to `_puste.txt` w mazowieckiem, robocze wykazy sąsiedniej sesji, która ten
 rocznik właśnie pobiera. Zostawione jej: nie ruszamy cudzej pracy w biegu.
+
+## Dopisek — pozycja „1 630 aktów DzUrzMin czeka na wczytanie" jest zamknięta
+
+Agent publikatorów resortowych meldował ją kilkakrotnie jako otwartą. Sprawdzone
+wprost w bazie 17 września: `dzienniki_resortowe_budowa.akt_resortowy` ma
+**DzUrzMin 19 441** i **DzUrzCentr 8 968** — tyle samo, ile plików leży w składzie.
+Materiał wczytała sesja równoległa, zanim ten bieg sięgnął po niego drugi raz.
+
+Przy okazji wyszła wada ładowacza, której nie widać bez próby: klucz jednoznaczny
+`akt_resortowy_adres_idx` obejmuje `bieg`, więc **ten sam materiał wczytany pod
+nowym znacznikiem biegu wchodzi drugi raz**. Mój bieg `dzienniki-resortowe-2026-09-17`
+zdublował w ten sposób 28 409 wierszy; cofnąłem go w całości
+(`--cofnij dzienniki-resortowe-2026-09-17`), duplikatów po cofnięciu zero.
+Dokładka do gałęzi resortowej musi iść **pod tym samym znacznikiem biegu**,
+bo dopiero wtedy `ON CONFLICT (oznaczenie, bieg) DO NOTHING` pomija to, co już jest.
