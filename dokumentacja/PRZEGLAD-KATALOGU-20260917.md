@@ -161,3 +161,20 @@ przyjmie, a nie tylko rejestr numerów odmówi mu numeru.
 Ta sama wada siedzi w ładowaczu dzienników resortowych
 (`akt_resortowy_adres_idx` obejmuje `bieg`); tam ujawniła się dziś przy moim
 biegu i została cofnięta, ale klucza jeszcze nie poprawiono.
+
+### Ta sama wada w trzech ładowaczach — zamknięta we wszystkich
+
+Klucz jednoznaczny ze znacznikiem biegu miały trzy ładowacze. Każdy wpuszczał
+ten sam akt drugi raz, gdy bieg powtórzono pod nową nazwą:
+
+| gałąź | klucz przed | klucz po | duble znalezione |
+|---|---|---|---:|
+| prawo miejscowe | `(klucz, bieg)` | `(wojewodztwo, rok, pozycja)` | 2 614 + 601 |
+| dzienniki resortowe | `(klucz, bieg)` | `(publikator_id, rok, pozycja)` | 28 409 (cofnięte tego samego dnia) |
+| samorządy zawodowe | `(oznaczenie, bieg)` | `(oznaczenie)` | 0 — zdążyliśmy przed |
+
+Do każdej tabeli doszedł klucz jednoznaczny bez `bieg`, zakładany `CONCURRENTLY`
+na żywej bazie: `akt_miejscowy_adres_jednoznaczny`,
+`akt_resortowy_adres_jednoznaczny`, `akt_samorzadu_oznaczenie_jednoznaczne`.
+Od teraz duplikat nie wchodzi do bazy — nie trzeba go wykrywać po tym, że nie
+dostał numeru DanacoLex.

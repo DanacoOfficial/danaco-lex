@@ -148,7 +148,11 @@ def wczytaj(pol, samorzad: str, bieg: str, partia: int) -> dict:
                 f"INSERT INTO {SCHEMAT}.akt (nr, oznaczenie, samorzad, organ, kadencja,"
                 " rodzaj, rok, numer, tytul, data_aktu, plik_skladu, bieg)"
                 " VALUES (nextval('wspolne.danacolex_nr_seq'),%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)"
-                " ON CONFLICT (oznaczenie, bieg) DO NOTHING RETURNING id, nr",
+                # Klucz bez znacznika biegu — oznaczenie wydawcy jest
+                # jednoznaczne samo w sobie, a klucz z biegiem wpuszczał ten sam
+                # akt drugi raz przy kolejnym biegu (wada wspólna trzem
+                # ładowaczom, zmierzona 17.09).
+                " ON CONFLICT (oznaczenie) DO NOTHING RETURNING id, nr",
                 (oznaczenie, rozbiór["samorzad"], rozbiór["organ"], rozbiór["kadencja"],
                  rozbiór["rodzaj"], rozbiór["rok"], rozbiór["numer"],
                  (opis.get("tytul") or None), data_z(opis),

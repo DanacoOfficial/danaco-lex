@@ -192,7 +192,12 @@ def wczytaj_akty(polaczenie_bazy, publikator: dict, bieg: str) -> tuple[int, int
                           (klucz, publikator_id, eli, rok, pozycja, adres_publikacyjny,
                            typ, tytul, data_ogloszenia, plik_zrodlowy, bieg)
                         VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
-                        ON CONFLICT (klucz, bieg) DO NOTHING
+                        -- Klucz jednoznaczny bez znacznika biegu: ten sam akt
+                        -- wczytany drugim biegiem wchodził dotąd po raz drugi
+                        -- (17.09 zdublował tak 28 409 wierszy, cofnięte).
+                        -- Adres pozycji rozstrzyga sam z siebie; pilnuje tego
+                        -- `akt_resortowy_adres_jednoznaczny`.
+                        ON CONFLICT (publikator_id, rok, pozycja) DO NOTHING
                         RETURNING id""",
                     (klucz, publikator_id, eli, rok, poz, adres, typ, tytul, data, plik, bieg),
                 )
