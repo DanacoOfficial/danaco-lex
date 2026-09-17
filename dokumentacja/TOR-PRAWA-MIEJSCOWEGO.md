@@ -57,8 +57,24 @@ Schemat gałęzi bierze się z `LEX_SCHEMAT_PRAWO_MIEJSCOWE` (domyślnie
 `prawo_miejscowe_budowa`) — po przemianowaniu na produkcję wystarczy zmienna,
 bez zmiany kodu.
 
-## Czego ten dokument jeszcze nie mówi
+## Zestaw odniesienia — gotowy, pomiar czeka na indeks
 
-Pomiaru trafności toru — jest do wykonania po dobudowaniu indeksów, tym samym
-zestawem odniesienia co `ZAPYTANIA-ODNIESIENIA.md`, ale z pytaniami o materię
-lokalną (opłaty, plany zagospodarowania, statuty, regulaminy).
+`kontrola/zapytania-odniesienia-miejscowe.tsv` — 200 pytań z **prawdą znaną
+z materiału**, nie wymyślonych: zapytaniem jest przedmiot losowo wybranego aktu
+(45–120 znaków, bez uchwał zmieniających, tylko akty z rozbiorem redakcyjnym),
+a poprawną odpowiedzią ten właśnie akt. Ziarno losowania `20260917`, dobór
+`ORDER BY md5(id || '20260917')`, żeby zestaw dał się odtworzyć co do wiersza:
+
+```sql
+SELECT a.id, a.wojewodztwo, a.rok, a.pozycja, a.typ, left(a.przedmiot, 90)
+  FROM prawo_miejscowe_budowa.akt_miejscowy a
+ WHERE a.przedmiot IS NOT NULL AND length(a.przedmiot) BETWEEN 45 AND 120
+   AND a.przedmiot !~* 'zmian|zmieniaj'
+   AND EXISTS (SELECT 1 FROM prawo_miejscowe_budowa.jednostka_redakcyjna j
+                WHERE j.akt_id = a.id)
+ ORDER BY md5(a.id::text || '20260917') LIMIT 200;
+```
+
+Miara do policzenia po dobudowaniu `jednostka_miejscowa_tekst_tsv`: udział pytań,
+w których właściwy akt stoi w pierwszej dziesiątce toru, i średnie miejsce
+trafienia — tak samo jak w `ZAPYTANIA-ODNIESIENIA.md` dla aktów centralnych.
