@@ -76,3 +76,27 @@ których w składzie nie ma**. Wszystko poszło do kosza, nie w niebyt.
 Zostaje `baza/robocze/kodowanie-prawo-miejscowe-20260916` (4,7 GB, 72 663 pliki)
 — to kopie sprzed naprawy kodowania, czyli droga odwrotu tamtego biegu. Kasować
 dopiero, gdy naprawa zostanie przyjęta.
+
+## Zgodność gałęzi po naprawach
+
+| gałąź | pliki | baza | rejestr | stan |
+|---|---:|---:|---:|---|
+| Dz.U. i M.P. | 164 316 | 164 434 | 164 434 | rozjazd 118 |
+| Prawo miejscowe | 1 659 157 | 1 658 713 | 1 658 713 | rozjazd 444 |
+| Prawo UE | 108 209 | 108 209 | 108 209 | zgodne |
+| Dzienniki resortowe | 28 409 | 28 409 | 28 409 | zgodne |
+| Samorządy zawodowe | 11 420 | 11 420 | 11 420 | zgodne |
+
+Oba rozjazdy mają nazwane przyczyny, żaden nie jest cichy:
+
+- **118 aktów centralnych w bazie bez pliku składu** — wydawca nie ma ich treści
+  w żadnej postaci. Sprawdzone wprost u wydawcy na próbie: `MP/1945/107`
+  oddaje 404 na `text.pdf`, a metryka `DU/2004/702` mówi wprost
+  `"textHTML":false,"textPDF":false`. Znacznik `brak-w-eli` niesie 134 akty,
+  `tylko-skan` 13, `tylko-brzmienie-oglaszane` 1.
+- **444 pliki składu bez wiersza w bazie** — ładowacz odrzucił je z powodem
+  `plik pusty albo za krótki` i wpisał do `prawo_miejscowe_budowa.kolejka_reczna`.
+  To strony-przekładki dziennika i metryki załączników, sprawdzone u wydawcy:
+  krótkie są u niego, nie u nas.
+
+Baza i rejestr numerów zgadzają się w każdej gałęzi co do sztuki.
