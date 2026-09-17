@@ -285,7 +285,11 @@ class Postgres:
             # stanela w ten sposob dwa razy, bo tor prawa miejscowego liczyl
             # to_tsvector w locie po 31 mln jednostek. Limit zamienia zwis
             # calej uslugi w blad jednego pytania.
-            self._polaczenie.execute("SET statement_timeout = '45s'")
+            # Osiem sekund, nie czterdziesci piec: tory ida po kolei, wiec jeden
+            # tor na brakujacym indeksie opoznia **cala** odpowiedz o swoj limit.
+            # Przy 45 s pytanie o prawo miejscowe trwalo ponad minute, choc samo
+            # liczylo sie 0,3 s — reszte zjadl tor nadzoru czekajacy na indeks.
+            self._polaczenie.execute("SET statement_timeout = '8s'")
         with self._polaczenie.cursor() as kursor:  # type: ignore[union-attr]
             kursor.execute(sql, parametry)
             if kursor.description is None:
