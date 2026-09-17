@@ -93,6 +93,17 @@ R_NUMER_IARP = re.compile(r"\bO" + KRESKA + r"0*(\d+)[A-Za-z]?" + KRESKA
 # bierzemy, nie z daty.
 R_NUMER_KIDL = re.compile(
     r"\b(?:nr\s*)?(\d+[a-zA-Z]?)\s*(-?P)?\s*/\s*([IVXL]+)\s*/\s*(\d{4})", re.I)
+# Zjazdy KIDL ogłaszają uchwały w innym układzie niż Rada: nagłówek to sama
+# nazwa zjazdu z miastem i datą obrad, a oznaczenie ma postać „Uchwała nr N",
+# bez kadencji i bez roku przy numerze. Rok bierzemy z linii zjazdu (to
+# oznaczenie wydawcy, nie data rozpoznana z obrazu), kadencję z liczby rzymskiej
+# przed nazwą zjazdu. Bez tej reguły 1 740 uchwał zjazdowych odpadało
+# z powodem „nagłówek nieczytelny" (KIDL, 17.09.2026).
+R_ZJAZD_KIDL = re.compile(
+    r"\b([IVXL]+)\s+Krajowy\s+Zjazd\s+Diagnost[oó]w\s+Laboratoryjnych(.{0,200}?)(\d{4})\s*rok",
+    re.I | re.S)
+R_UCHWALA_NR = re.compile(r"\bUchwa[łl][ay]?\s*(?:nr|Nr)?\s*(\d+[a-zA-Z]?)", re.I)
+
 R_NUMER_KILW = re.compile(r"\bNr\s*(\d+[a-zA-Z]?)\s*/\s*(\d{4})\s*/\s*([IVXL]+)", re.I)
 
 # Nastawy wydawców. `organy` to etykieta z nagłówka aktu -> człon nazwy pliku;
@@ -180,9 +191,16 @@ WYDAWCY: dict[str, dict] = {
         "wzor_pliku": r"\.pdf|/get-file/",
         "numer": "kidl",
         "stron": 60,
+        # Wydawca pisze organ raz w dopełniaczu pod oznaczeniem („Uchwała
+        # Krajowej Rady…"), raz w mianowniku wersalikami nad nim („KRAJOWA RADA
+        # DIAGNOSTÓW LABORATORYJNYCH"). Druga postać nie była rozpoznawana i
+        # zabierała 116 aktów Rady (KIDL, 17.09.2026).
         "organy": (("Prezydium Krajowej Rady Diagnostów Laboratoryjnych", "pkrdl"),
+                   ("Prezydium Krajowej Rady", "pkrdl"),
                    ("Krajowej Rady Diagnostów Laboratoryjnych", "krdl"),
-                   ("Krajowego Zjazdu Diagnostów Laboratoryjnych", "kzdl")),
+                   ("Krajowa Rada Diagnostów Laboratoryjnych", "krdl"),
+                   ("Krajowego Zjazdu Diagnostów Laboratoryjnych", "kzdl"),
+                   ("Krajowy Zjazd Diagnostów Laboratoryjnych", "kzdl")),
     },
     "pirp": {
         "nazwa": "Polska Izba Rzeczników Patentowych",
@@ -239,8 +257,15 @@ def oznaczenie(samorzad: str, organy: tuple, tekst: str,
     if rodzaj is None:
         m = R_RODZAJ.search(glowa)
         if m is None:
-            return None
-        rodzaj = m.group(1).lower().translate(BEZ_OGONKOW)
+            # Układ zjazdowy KIDL nie zaczyna wiersza od rodzaju aktu — nad
+            # oznaczeniem stoi nazwa zjazdu z datą obrad. Rodzaj jest tu znany
+            # z samego układu: zjazd ogłasza uchwały.
+            if wzor_numeru == "kidl" and R_ZJAZD_KIDL.search(glowa):
+                rodzaj = "uchwala"
+            else:
+                return None
+        else:
+            rodzaj = m.group(1).lower().translate(BEZ_OGONKOW)
     if wzor_numeru == "iarp":
         m = R_NUMER_IARP.search(glowa_numeru)
         if m is None:
@@ -249,7 +274,15 @@ def oznaczenie(samorzad: str, organy: tuple, tekst: str,
     elif wzor_numeru == "kidl":
         m = R_NUMER_KIDL.search(glowa_numeru)
         if m is None:
+            z = R_ZJAZD_KIDL.search(glowa)
+            u = R_UCHWALA_NR.search(glowa_numeru)
+            if z and u:
+                czlony = [samorzad, "kzdl", "uchwala", z.group(1).lower()]
+                return (f"SamorzadZaw-{'-'.join(czlony)}"
+                        f"_{z.group(3)}_{u.group(1).lower()}.txt", zalacznik)
             return None
+        if m is None:
+            m = None
         numer_txt, kadencja, rok_txt = m.group(1), m.group(3), m.group(4)
         if m.group(2):
             organy = (("", "pkrdl"),) + organy
@@ -281,6 +314,9 @@ def oznaczenie(samorzad: str, organy: tuple, tekst: str,
     # nazwa organu stoi nad oznaczeniem, nie pod nim.
     data = re.search(r"\bz\s+dnia\b", glowa, re.I)
     okno = glowa[:data.start()] if data else glowa[:400]
+    # Nagłówek bywa łamany w kolumnie, więc nazwa organu ma w środku nowe wiersze
+    # i wielokrotne spacje. Porównujemy na tekście ze scalonymi białymi znakami.
+    okno = re.sub(r"\s+", " ", okno)
     for etykieta, kod in organy:
         if etykieta.lower() in okno.lower():
             czlony = [samorzad, kod, rodzaj]
@@ -376,6 +412,11 @@ def main() -> int:
     ap.add_argument("--samorzad", required=True, choices=sorted(WYDAWCY))
     ap.add_argument("--spis", action="store_true",
                     help="tylko policz, co jest do wzięcia; nic nie pobieraj")
+    # Bieg po 2 695 pozycjach z rozpoznaniem obrazu trwa godziny, a pozycje są
+    # od siebie niezależne: każda to inny plik o innej nazwie. Podział na paczki
+    # pozwala puścić kilka procesów naraz bez ryzyka, że dwa piszą ten sam plik.
+    ap.add_argument("--modul", type=int, default=1, help="na ile paczek dzielimy wykaz")
+    ap.add_argument("--reszta", type=int, default=0, help="którą paczkę bierze ten proces")
     a = ap.parse_args()
 
     nastawy = WYDAWCY[a.samorzad]
@@ -399,7 +440,11 @@ def main() -> int:
 
     with tempfile.TemporaryDirectory(prefix=f"{a.samorzad}-") as tmp, \
             przeglad.open("a", encoding="utf-8") as odrzuty:
-        for i, (klucz, adres) in enumerate(sorted(zebrane.items()), 1):
+        pozycje = [(k, w) for n, (k, w) in enumerate(sorted(zebrane.items()))
+                   if a.modul <= 1 or n % a.modul == a.reszta]
+        if a.modul > 1:
+            print(f"paczka {a.reszta}/{a.modul}: {len(pozycje)} pozycji", flush=True)
+        for i, (klucz, adres) in enumerate(pozycje, 1):
             trwaly = skany / klucz if klucz.lower().endswith(".pdf") else None
             # Skan raz pobrany zostaje na dysku, wiec powtorka biegu czyta go
             # stamtad zamiast obciazac serwer wydawcy drugi raz.
@@ -454,7 +499,7 @@ def main() -> int:
             plik.write_text(tekst, encoding="utf-8")
             liczniki["tekst"] += 1
             if i % 50 == 0:
-                print(f"  {i}/{len(zebrane)} · {liczniki}", flush=True)
+                print(f"  {i}/{len(pozycje)} · {liczniki}", flush=True)
             time.sleep(ODSTEP)
 
     # Załączniki dopisujemy po pobraniu wszystkiego: uchwała bywa na liście
