@@ -298,3 +298,57 @@ wyłącznie skład kanoniczny w `zrodla/00-tekst-jednolity`.
   krawędziowe osobno trzymają próg; złożone ze sobą dały część otwierającą się
   winietą gazety. Bramka twardego sprawdzianu w skrypcie wychwyciła to szybciej
   niż pomiar precyzji, bo działa na każdym akcie, nie na próbce z prawdą.
+
+## Warstwa, której brakuje: spis treści zeszytu (projekt, 17.09.2026)
+
+Ogon 20 105 aktów odpada na bramkach istniejących warstw, bo każda z nich pyta
+o to samo: czy strona ma paginę i samodzielny nagłówek pozycji. Powody odrzutu,
+zmierzone biegiem na sucho 17 września:
+
+| powód | aktów |
+|---|---:|
+| `brak-znacznika-poz` | 8 546 |
+| `naglowki-nie-zgadzaja-sie-z-pagina` | 6 518 |
+| `monitor-miedzywojenny` (wyłączony świadomie) | 2 361 |
+| `czesc-nie-jest-domknieta` | 1 387 |
+| `strona-bez-paginy` | 1 123 |
+| `zadna-czesc-nie-jest-domknieta` | 159 |
+| `dwa-naglowki-tej-samej-pozycji` | 11 |
+
+Istnieje trzeci element składu drukowany przez wydawcę, którego dotąd nie
+używamy: **spis treści zeszytu**. Stoi na pierwszej stronie i podaje dla każdej
+pozycji numer, organ, datę i **stronę początkową**. Dowód z materiału —
+`DzUrzWoj-podlaskie_2010_21-00400.txt` (opis w `ZESZYT-PODLASKIE-2010-DOWOD.md`):
+
+```
+394 – nr XXXVII/218/09 Rady Miasta Grajewo z dnia 22 września 2009 r. w sprawie
+      zmian w budżecie miasta Grajewo na 2009 r. …………………………… 1752
+…
+400 – nr XXXV/189/09 Rady Miejskiej w Surażu z dnia 24 września 2009 r. ……… 1793
+```
+
+### Reguła warstwy
+
+1. **Rozpoznanie spisu**: ciąg wierszy postaci
+   `<numer pozycji> <myślnik> <opis> <wielokropek> <numer strony>`, rosnący po
+   numerze pozycji i niemalejący po numerze strony, dłuższy niż dwie pozycje.
+2. **Granica**: początek pozycji N to pierwsze wystąpienie paginy o numerze
+   strony równym stronie ze spisu; koniec — znak przed początkiem pozycji N+1.
+3. **Sprawdzian całości** (ten sam co w `rozetnij`): suma długości części równa
+   się długości pliku co do znaku.
+4. **Sprawdzian zgodności**: nagłówek pozycji odczytany z treści musi zgadzać się
+   z organem i datą ze spisu treści. Rozbieżność → cała grupa do kolejki.
+5. **Domknięcie**: pozycja ostatnia w pliku zostaje urwana i nie wchodzi, tak jak
+   dziś w `domkniete`.
+
+### Czego ta warstwa nie rusza
+
+Międzywojennego Monitora Polskiego (2 361 aktów) — tam pierwsza strona niesie
+winietę gazety, nie spis treści, i grupa ma zostać wyłączona jak dotąd.
+
+### Miara przed wdrożeniem
+
+Zbiór z prawdą buduje się sam: dla każdej pozycji ze spisu treści znany jest
+organ i data, więc po rozcięciu można sprawdzić maszynowo, czy nagłówek części
+niesie ten organ i tę datę. Precyzję liczymy jako udział części, które ten
+sprawdzian przechodzą — bez ręcznego przeglądu.
