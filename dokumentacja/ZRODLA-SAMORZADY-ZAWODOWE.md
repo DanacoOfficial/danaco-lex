@@ -274,11 +274,27 @@ i indeks zgadzają się co do sztuki wszędzie poza KIDL.
 | razem | 18 419 | 11 279 | 10 569 |
 | w tym KIDL | 2 695 | 710 | 0 |
 
-**KIDL jest jedynym rozjazdem i jest nim świadomie.** Pierwsze pobranie ruszyło,
-zanim dołożono regułę numeracji tego wydawcy, więc trzeba je powtórzyć od zera —
-powtórka trwa (`dzienniki/samorzad-kidl.log`). Do bazy nie wczytujemy niczego
-w trakcie pobrania: wczytanie idzie po zakończeniu, a po nim kontrola rozjazdu
-biegnie ponownie.
+**KIDL domknięty 17 września.** Kontrola kończy się zdaniem „Skład i baza zgadzają
+się co do sztuki dla każdego samorządu": 11 420 aktów, wszędzie skład = baza =
+treść = indeks.
+
+Powodem, dla którego KIDL stał na 710 z 2 695, nie było pobieranie, tylko reguła
+nagłówka. Wydawca ogłasza uchwały w trzech układach, a rozpoznawany był jeden:
+
+1. zjazd — nad oznaczeniem stoi nazwa zjazdu z miastem i datą obrad („II Krajowy
+   Zjazd Diagnostów Laboratoryjnych, Katowice 8–9 grudnia 2006 roku / Uchwała nr 9"),
+   rodzaju nie ma na początku wiersza, numer bez kadencji i roku;
+2. rada wersalikami — „KRAJOWA RADA DIAGNOSTÓW LABORATORYJNYCH" w mianowniku, gdy
+   reguła szukała dopełniacza („Krajowej Rady…");
+3. rodzaj w tym samym wierszu co numer, nie na początku wiersza.
+
+Po dołożeniu trzech reguł: skład 710 → **851**, nierozpoznanych nagłówków 870 → 720.
+Rok bierzemy z linii zjazdu — to oznaczenie wydawcy, nie data rozpoznana z obrazu —
+a bezpiecznik 1989–2027 zostaje.
+
+Zostaje 720 plików bez czytelnego oznaczenia; wykaz z powodem stoi w
+`zrodla/90-poza-baza/samorzady/kidl/do-przegladu.tsv`. To w większości stanowiska,
+klauzule informacyjne i załączniki bez powołanej uchwały.
 
 Cztery samorządy nie mają zbioru do pobrania i każdy ma na to powód zapisany,
 nie ciszę: KRN nie publikuje (dział w BIP pusty), PIIB trzyma akty za logowaniem

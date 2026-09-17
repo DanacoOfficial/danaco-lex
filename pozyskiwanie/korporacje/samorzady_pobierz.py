@@ -262,6 +262,19 @@ def oznaczenie(samorzad: str, organy: tuple, tekst: str,
             # z samego układu: zjazd ogłasza uchwały.
             if wzor_numeru == "kidl" and R_ZJAZD_KIDL.search(glowa):
                 rodzaj = "uchwala"
+            elif wzor_numeru == "kidl" and R_NUMER_KIDL.search(glowa_numeru):
+                # Część uchwał KRDL ma nad oznaczeniem samą nazwę organu
+                # wersalikami („KRAJOWA RADA DIAGNOSTÓW LABORATORYJNYCH"),
+                # a rodzaj stoi w tym samym wierszu co numer, nie na początku
+                # wiersza. Bierzemy go sprzed numeru, a gdy go tam nie ma —
+                # z rodzaju aktu, który ten organ wydaje.
+                przed = glowa_numeru[:R_NUMER_KIDL.search(glowa_numeru).start()]
+                m2 = None
+                for nazwa_rodzaju in RODZAJE:
+                    i = przed.lower().rfind(nazwa_rodzaju.lower())
+                    if i >= 0 and (m2 is None or i > m2[0]):
+                        m2 = (i, nazwa_rodzaju)
+                rodzaj = (m2[1] if m2 else "Uchwała").lower().translate(BEZ_OGONKOW)
             else:
                 return None
         else:
