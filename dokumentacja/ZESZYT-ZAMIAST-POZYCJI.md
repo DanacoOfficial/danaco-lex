@@ -65,3 +65,36 @@ pozycji, organ, datę i stronę początkową.
 
 Nic nie usuwam i nic nie nadpisuję: plik z całym zeszytem jest dziś jedynym
 nośnikiem treści tych pozycji i musi przetrwać do rozcięcia.
+
+## Zasięg zmierzony szerzej — 17 września, godz. 04:30
+
+Ta sama miara (pliki o identycznej treści w obrębie rocznika) na dalszych
+województwach:
+
+| rocznik 2010 | plików | w grupach powtórzonych |
+|---|---:|---:|
+| śląskie | 4 809 | 312 |
+| podlaskie | 4 067 | 252 |
+| lubuskie | 1 996 | 218 |
+| świętokrzyskie | 3 944 | 181 |
+| wielkopolskie | 2 954 | 97 |
+| lubelskie | 2 776 | 42 |
+| warmińsko-mazurskie | 2 924 | 19 |
+| dolnośląskie | 4 240 | 15 |
+| pomorskie | 2 574 | 5 |
+| zachodniopomorskie | 2 574 | 5 |
+| **łódzkie** | 3 853 | **0** |
+| **kujawsko-pomorskie** | 2 966 | **0** |
+
+| rocznik 2008 | plików | w grupach powtórzonych |
+|---|---:|---:|
+| opolskie | 2 470 | **786** |
+| małopolskie | 6 723 | 418 |
+| podkarpackie | 2 863 | 48 |
+
+Wada nie jest równomierna: dwa województwa mają zero, a opolskie w 2008 r. ma
+niemal co trzeci plik powtórzony. Zależy to od tego, jak wydawca udostępniał
+archiwum — zeszytem w jednym pliku czy pozycjami.
+
+Przykład z lubuskiego 2010: trzy pliki po 227 950 bajtów, każdy niesie cały
+zeszyt Nr 38 z 6 maja 2010 r. wraz ze spisem treści.
