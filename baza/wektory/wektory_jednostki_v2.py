@@ -92,6 +92,7 @@ SELECT j.id, j.nr, j.poziom, j.oznaczenie, j.numer_kanon, j.tytul,
   JOIN akty.brzmienie b ON b.jednostka_id = j.id AND upper_inf(b.obowiazuje)
  WHERE a.w_mocy AND NOT j.uchylony AND j.poziom IN ('art', 'par')
    AND j.nr <= %(cutoff)s
+   AND (%(modul)s = 1 OR (j.nr %% %(modul)s) = %(reszta)s)
  ORDER BY j.nr
 """
 
@@ -163,7 +164,7 @@ def wypisz_etykiety(plik: str, prog: float) -> dict:
     with psycopg.connect(DSN, autocommit=True) as con:
         cutoff = cutoff_teraz(con)
         with con.cursor(row_factory=dict_row) as cur:
-            cur.execute(SQL_CEL, {"cutoff": cutoff})
+            cur.execute(SQL_CEL, {"cutoff": cutoff, "modul": a.modul, "reszta": a.reszta})
             wiersze = cur.fetchall()
     wypisanych = odrzuconych = 0
     with open(plik, "w", encoding="utf-8") as f:
@@ -193,14 +194,15 @@ def wypisz_etykiety(plik: str, prog: float) -> dict:
     return dane
 
 
-def bieg(sucho: bool, watki: int, wsad: int, prog: float) -> dict:
+def bieg(sucho: bool, watki: int, wsad: int, prog: float,
+         modul: int = 1, reszta: int = 0) -> dict:
     import psycopg
     from psycopg.rows import dict_row
 
     with psycopg.connect(DSN, autocommit=True) as con:
         cutoff = cutoff_teraz(con)
         with con.cursor(row_factory=dict_row) as cur:
-            cur.execute(SQL_CEL, {"cutoff": cutoff})
+            cur.execute(SQL_CEL, {"cutoff": cutoff, "modul": modul, "reszta": reszta})
             wiersze = cur.fetchall()
     print(f"cutoff nr <= {cutoff} · kandydatów art/par: {len(wiersze)}", flush=True)
 
@@ -289,6 +291,12 @@ def main() -> int:
                     help="wypisz etykiety do jsonl dla RunPod (nie licz wektorów)")
     ap.add_argument("--zatwierdz", action="store_true")
     ap.add_argument("--watki", type=int, default=8)
+    # Podzial biegu na rozlaczne czesci po reszcie z dzielenia numeru DanacoLex.
+    # Jeden proces liczy 8 watkami i zajmuje ok. 790 % procesora z 2 400 %
+    # dostepnych — reszta maszyny stoi. Dziesiec czesci po dwa watki wypelnia ja
+    # bez wchodzenia sobie w droge; kazda czesc wznawia sie osobno.
+    ap.add_argument("--modul", type=int, default=1)
+    ap.add_argument("--reszta", type=int, default=0)
     ap.add_argument("--wsad", type=int, default=256)
     ap.add_argument("--prog-jakosci", type=float, default=0.6)
     a = ap.parse_args()
@@ -298,7 +306,7 @@ def main() -> int:
     if a.wczytaj and not a.zatwierdz:
         raise SystemExit("ODMOWA: --wczytaj wymaga --zatwierdz.")
     return 0 if bieg(sucho=not a.wczytaj, watki=a.watki, wsad=a.wsad,
-                     prog=a.prog_jakosci) else 0
+                     prog=a.prog_jakosci, modul=a.modul, reszta=a.reszta) else 0
 
 
 if __name__ == "__main__":
