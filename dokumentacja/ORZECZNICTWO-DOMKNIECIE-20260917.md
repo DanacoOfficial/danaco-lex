@@ -40,6 +40,19 @@ Słownik gałęzi v3 wskazuje 60 kodów repertorium, których nie umiał przypis
 nie da się wyprowadzić z danych, bo nie występują wśród orzeczeń przypisanych;
 wymagają wykazu repertoriów od sądów, nie zgadywania.
 
+## Zmierzone i odrzucone — drugi adres wyjściowy dla CBOSA
+
+Rozdzielenie wykazu na trzy adresy (serwer + dwa VPS-y) po jednym wątku co dwie
+sekundy miało dać trzykrotne przyspieszenie bez zbliżania się do progu odcięcia.
+**Nie działa: CBOSA odpowiada VPS-om tylko na `GET /cbo/query` (200), a na
+`POST /cbo/search` zrywa połączenie** (`RemoteDisconnected`, a po chwili 000 na
+obu punktach). Wyszukiwanie jest więc dostępne wyłącznie spod adresu serwera.
+Biegi na VPS-ach zatrzymane, żeby nie dobijać wydawcy bez pożytku.
+
+Wniosek: 106 628 urwanych orzeczeń schodzi jednym strumieniem, ~1 700 na godzinę
+minus kwadranse pauzy po odmowach — czyli rząd trzech dób. Szybciej się nie da
+bez zgody wydawcy albo adresu, którego nie zna.
+
 ## Czego nie da się odzyskać
 
 - **577 orzeczeń NSA z lat 1988–1990** nie ma sygnatury nigdzie w dokumencie —
