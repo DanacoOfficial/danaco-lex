@@ -9,7 +9,13 @@
 | Bez rodzaju | 36 088 | 14 801 | rodzaj z nagłówka (bieg 55) |
 | Duplikaty | 492 | 0 | usunięte po przepięciu odesłań |
 | Bez sygnatury | 598 | 577 | zapis `Sygn. akt` z nagłówka (bieg 53) |
+| Worek `powszechny` | 18 127 | 13 626 | szersze okno rozpoznania sądu |
 | Bez treści | 10 713 | 2 548 | dociąg z Portalu MS, SAOS, HUDOC, własnego dysku |
+
+Szczeble sądów po wszystkich biegach: sądy okręgowe 419 011, apelacyjne
+191 266, rejonowe 175 508. Nierozpoznanych zostaje 18 069 — to dokumenty
+zaczynające się od słowa „Uzasadnienie", bez komparycji i bez nazwy sądu
+w całym tekście, o repertorium dwuznacznym (`C`, `K`, `P`).
 
 ## Dwa ustalenia, które kosztowały najwięcej czasu
 
