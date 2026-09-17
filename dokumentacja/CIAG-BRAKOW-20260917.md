@@ -193,6 +193,14 @@ licencja stoi przy każdej pozycji, a czego licencji ustalić się nie da, tego 
 tak odpadło 1 616 rekordów prawniczych z repozytoriów i 88 z Biblioteki Nauki mimo
 znacznika otwartości. Zbiór: `zrodla/06-komentarze/otwarte/`.
 
+Dwa ograniczenia po stronie wydawców. **CEON nie odda pełnych tekstów maszynowo** —
+pobranie pliku, także przez REST, wraca stroną z CAPTCHĄ; to zabezpieczenie dostępu,
+więc go nie obchodzimy. Z CEON-u zostaje 3 173 pozycji samych metadanych z ustaloną
+licencją; pełne teksty stamtąd wymagałyby zgody wydawcy. **RUJ odciął nasz adres** —
+nie odpowiada nawet na `verb=Identify`, więc to nie dławienie do przeczekania; 158
+pobranych partii i znacznik wznowienia leżą na dysku, podejście za dzień czy dwa
+dociągnie od miejsca przerwania. AMUR i Repozytorium UŁ pobierają się bez przeszkód.
+
 ### 5a. Rozstrzygnięcia nadzorcze wojewodów i uchwały kolegiów RIO — pobieranie ruszyło
 
 Kanał: `POST /api/SearchLegalAct` na dziennikach wojewódzkich, z zapasowym wykazem ELI
