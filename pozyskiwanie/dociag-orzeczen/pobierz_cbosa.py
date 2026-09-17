@@ -19,7 +19,7 @@ zadan konczylo sie wtedy odmowa). Idziemy jednym watkiem co dwie sekundy, a po
 odmowie bieg czeka kwadrans zamiast dokladac zadan — dokladanie przedluza
 odciecie.
 
-Zapis: jeden plik na numer DanacoLex w `zrodla/03-orzecznictwo/cbosa/<nr>.txt`.
+Zapis: jeden plik na numer DanacoLex w `zrodla/orzecznictwo/cbosa/<nr>.txt`.
 Wznawialne — gotowy plik jest pomijany.
 """
 from __future__ import annotations
@@ -34,8 +34,8 @@ import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-CEL = os.environ.get("CEL", "/danaco/projekty/danaco-lex/zrodla/03-orzecznictwo/cbosa")
-WYKAZ = os.environ.get("WYKAZ", "/danaco/projekty/danaco-lex/zrodla/03-orzecznictwo/cbosa-do-pobrania.tsv")
+CEL = os.environ.get("CEL", "/danaco/projekty/danaco-lex/zrodla/orzecznictwo/cbosa")
+WYKAZ = os.environ.get("WYKAZ", "/danaco/projekty/danaco-lex/zrodla/orzecznictwo/cbosa-do-pobrania.tsv")
 WATKI = int(os.environ.get("WATKI", "1"))
 ODSTEP = float(os.environ.get("ODSTEP", "2.0"))
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140 Safari/537.36"}
@@ -75,8 +75,21 @@ def pobierz(url: str, dane: bytes | None = None) -> str:
 
 
 def sesja() -> None:
-    """Formularz zaklada ciasteczko sesji; bez niego POST oddaje pasek nowosci."""
-    pobierz(FORMULARZ)
+    """Formularz zaklada ciasteczko sesji; bez niego POST oddaje pasek nowosci.
+
+    Gdy wydawca ma nas odcietych, samo wejscie na formularz konczy sie zerwaniem
+    polaczenia. Bieg ma wtedy **czekac**, a nie umierac — inaczej dozorca
+    wznawia go co pol godziny i za kazdym razem trafia w to samo.
+    """
+    for proba in range(96):          # dwie doby czekania kwadransami
+        try:
+            pobierz(FORMULARZ)
+            return
+        except Exception as blad:
+            print(f"{time.strftime('%H:%M:%S')} wydawca nie odpowiada "
+                  f"({type(blad).__name__}) — czekam kwadrans", flush=True)
+            time.sleep(900)
+    raise SystemExit("wydawca nie odpowiada od dwoch dob")
 
 
 def na_tekst(surowe: str) -> str:
