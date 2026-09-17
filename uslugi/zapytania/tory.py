@@ -899,6 +899,28 @@ class TorGalezi:
                          AND i.tabela = 'jednostka_ue' AND i.klucz = j.id
                   WHERE to_tsvector('polski', left(j.tekst, 200000)) @@ %(zap)s::tsquery
                   ORDER BY 6 DESC LIMIT %(ile)s)
+               UNION ALL
+                (SELECT 'dziennik resortowy, ' || j.poziom, j.id, i.nr,
+                        j.sciezka || ' · ' || coalesce(r2.tytul,''), r2.eli,
+                        ts_rank_cd(to_tsvector('polski', left(j.tekst, 200000)),
+                                   %(zap)s::tsquery, 2|32)
+                   FROM {self.SCHEMAT_RESORT}.jednostka_redakcyjna j
+                   JOIN {self.SCHEMAT_RESORT}.akt_resortowy r2 ON r2.id = j.akt_id
+                   LEFT JOIN wspolne.indeks i ON i.schemat = '{self.SCHEMAT_RESORT}'
+                         AND i.tabela = 'jednostka_redakcyjna' AND i.klucz = j.id
+                  WHERE to_tsvector('polski', left(j.tekst, 200000)) @@ %(zap)s::tsquery
+                  ORDER BY 6 DESC LIMIT %(ile)s)
+               UNION ALL
+                (SELECT 'samorząd zawodowy, ' || j.poziom, j.id, i.nr,
+                        j.sciezka || ' · ' || coalesce(s2.tytul,''), s2.oznaczenie,
+                        ts_rank_cd(to_tsvector('polski', left(j.tekst, 200000)),
+                                   %(zap)s::tsquery, 2|32)
+                   FROM {self.SCHEMAT_SAMORZAD}.jednostka_redakcyjna j
+                   JOIN {self.SCHEMAT_SAMORZAD}.akt s2 ON s2.id = j.akt_id
+                   LEFT JOIN wspolne.indeks i ON i.schemat = '{self.SCHEMAT_SAMORZAD}'
+                         AND i.tabela = 'jednostka_redakcyjna' AND i.klucz = j.id
+                  WHERE to_tsvector('polski', left(j.tekst, 200000)) @@ %(zap)s::tsquery
+                  ORDER BY 6 DESC LIMIT %(ile)s)
                ORDER BY miara DESC LIMIT %(ile)s""",
             {"zap": zap, "ile": ile},
         )
