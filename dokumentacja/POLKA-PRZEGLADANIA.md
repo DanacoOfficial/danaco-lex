@@ -67,17 +67,32 @@ czytane od najwęższego do najszerszego, pierwsze trafienie wygrywa.
 | gałąź | haseł | aktów |
 |---|---:|---:|
 | Administracyjne | 146 | 33 907 |
-| Konstytucyjne i ustrojowe | 65 | 31 430 |
-| Gospodarcze | 138 | 19 259 |
-| Finansowe i podatkowe | 121 | 19 211 |
-| Cywilne | 36 | 13 518 |
-| Pracy i ubezpieczeń społecznych | 78 | 10 529 |
-| Zawodowe i dyscyplinarne | 29 | 6 432 |
-| Międzynarodowe i europejskie | 21 | 5 558 |
+| Konstytucyjne i ustrojowe | 64 | 30 470 |
+| Finansowe i podatkowe | 120 | 19 193 |
+| Gospodarcze | 133 | 19 054 |
+| Międzynarodowe i europejskie | 32 | 16 723 |
+| Pracy i ubezpieczeń społecznych | 60 | 9 655 |
+| Zawodowe i dyscyplinarne | 30 | 6 466 |
 | Karne | 28 | 4 040 |
+| Cywilne | 34 | 3 995 |
 | Rodzinne i opiekuńcze | 25 | 2 011 |
-| **przypisane razem** | **687** | **145 895** |
-| **bez gałęzi** | **676** | **32 112** |
+| **przypisane razem** | **672** | **145 514** |
+| **bez gałęzi** | **691** | **32 493** |
+
+### Trzy błędy złapane na własnej mapie
+
+Pierwsze wydanie mapy miało wady, które widać było dopiero po przejrzeniu, co
+złapał każdy wzorzec (`--diagnoza` pokazuje wzorzec → hasła → ciężar):
+
+| błąd | skutek | poprawka |
+|---|---|---|
+| ogólne `umow` w gałęzi cywilnej | **„umowy międzynarodowe", 9 418 aktów, szło do prawa cywilnego** | gałąź międzynarodowa czytana przed cywilną |
+| rdzeń `prac` | „współpraca zagraniczna" i „opracowanie" wpadały do prawa pracy | wzorce dokładne (`pracow`, `kodeks pracy`, `czas pracy`…) plus wyjątki `wspolprac`, `opracow` |
+| rdzeń `cywiln` | „służba cywilna", „obrona cywilna", „lotnictwo cywilne" szły do prawa cywilnego | wyjątki gałęzi |
+
+Stąd w kodzie trzeci element każdej pozycji leksykonu: **wyjątki**, które zdejmują
+zachłanność rdzenia. Sprawdzian jest jawny i powtarzalny — `--diagnoza` wypisuje
+dwadzieścia pięć najcięższych wzorców z tym, co złapały.
 
 **82 % ciężaru zasobu ma gałąź.** Pozostałe 676 haseł to długi ogon (średnio
 47 aktów na hasło) — stoją nadal na półce „Dziedziny prawa" i **nie dostają
