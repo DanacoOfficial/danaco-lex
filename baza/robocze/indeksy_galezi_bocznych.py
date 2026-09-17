@@ -15,6 +15,11 @@ DSN = "host=127.0.0.1 dbname=lex user=lex_budowa"
 # limicie czasu i opoznia cala odpowiedz uslugi.
 INDEKSY = [
     ("nadzor_tresc_gin", "nadzor_budowa.tresc", "tekst"),
+    # Metryka nadzoru: tor pyta tytul **razem** z przedmiotem, wiec indeks musi
+    # stac na tym samym zlaczeniu. Bez niego tor przeszukiwal 56 tys. wierszy
+    # licząc tsvector w locie i zajmowal 18 s przy 2 s na samej tresci.
+    ("nadzor_metryka_gin", "nadzor_budowa.akt_nadzoru",
+     "coalesce(tytul,'') || ' ' || coalesce(przedmiot,'')"),
     ("jednostka_ue_tekst_gin", "prawo_ue_budowa.jednostka_ue", "tekst"),
     ("jednostka_resort_tekst_gin", "dzienniki_resortowe_budowa.jednostka_redakcyjna", "tekst"),
     ("jednostka_samorzad_tekst_gin", "samorzady_budowa.jednostka_redakcyjna", "tekst"),
@@ -38,8 +43,10 @@ for nazwa, tabela, kolumna in INDEKSY:
                 # go, zeby nastepna proba zaczela czysto.
                 db.execute(f"DROP INDEX CONCURRENTLY IF EXISTS {schemat}.{nazwa}")
                 db.execute("SET lock_timeout = '2s'")
+                wyrazenie = (f"left({kolumna}, 200000)" if kolumna.isidentifier()
+                             else f"({kolumna})")
                 db.execute(f"CREATE INDEX CONCURRENTLY {nazwa} ON {tabela} "
-                           f"USING gin (to_tsvector('polski', left({kolumna}, 200000)))")
+                           f"USING gin (to_tsvector('polski', {wyrazenie}))")
                 db.execute(f"ANALYZE {tabela}")
             print(f"{nazwa} gotowy w probie {proba}", flush=True)
             break
