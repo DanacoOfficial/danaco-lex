@@ -23,6 +23,7 @@ import json
 import os
 import re
 import subprocess
+import threading
 import time
 from collections.abc import Iterator
 from pathlib import Path
@@ -325,16 +326,23 @@ def _cytuj_psql(wartosc: Any) -> str:
     return "'" + str(wartosc).replace("\\", "\\\\").replace("'", "''") + "'"
 
 
-_pg: Postgres | None = None
+_pg_watku = threading.local()
 _tryb: tuple[str, float] | None = None
 _TRYB_WAZNY_SEK = 30.0
 
 
 def postgres() -> Postgres:
-    global _pg
-    if _pg is None:
-        _pg = Postgres()
-    return _pg
+    """Polaczenie **na watek**, nie jedno na caly proces.
+
+    Jedna instancja trzyma jedno gniazdo, wiec tory puszczone obok siebie
+    ustawialy sie w kolejke do tego samego polaczenia i rownoleglosc nic nie
+    dawala — pomiar: piec torow po kolei 2,6 s, te same tory „rownolegle"
+    tez 2,5 s. Wlasne polaczenie na watek zdejmuje te kolejke.
+    """
+    pol = getattr(_pg_watku, "pol", None)
+    if pol is None:
+        pol = _pg_watku.pol = Postgres()
+    return pol
 
 
 def tryb(odswiez: bool = False) -> str:

@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from concurrent import futures
 import sys
 import threading
 import time
@@ -297,33 +298,30 @@ class Silnik:
         if not czolo:
             # Zapytanie opisowe albo adresowane bez trafienia: dwa tory równolegle.
             kolekcja = "lex_akty" if r.rodzaj == "akt" else "lex_przepisy"
-            try:
-                listy["pełnotekstowy"] = self.pelnotekstowy.szukaj(tekst, limit * 2)
-            except Exception as blad:  # tor niedostępny nie może wywrócić zapytania
-                pominieto.append(f"pełnotekstowy niedostępny: {blad}")
-            zegar.etap("tor_pelnotekstowy")
-            try:
-                listy["wektorowy"] = self.wektorowy.szukaj(tekst, kolekcja, limit * 2)
-            except Exception as blad:
-                pominieto.append(f"wektorowy niedostępny: {blad}")
-            zegar.etap("tor_wektorowy")
-            # Prawo miejscowe idzie osobna lista: odpowiada na inne pytania niz
-            # ustawa i nie ma sie z nia przepychac o ten sam wiersz wyniku.
-            try:
-                listy["prawo-miejscowe"] = self.miejscowy.szukaj(tekst, limit)
-            except Exception as blad:
-                pominieto.append(f"prawo miejscowe niedostępne: {blad}")
-            zegar.etap("tor_prawa_miejscowego")
-            try:
-                listy["gałęzie"] = self.galezie.szukaj(tekst, limit)
-            except Exception as blad:
-                pominieto.append(f"gałęzie niedostępne: {blad}")
-            zegar.etap("tor_galezi")
-            try:
-                listy["nadzór"] = self.nadzor.szukaj(tekst, limit)
-            except Exception as blad:
-                pominieto.append(f"nadzór niedostępny: {blad}")
-            zegar.etap("tor_nadzoru")
+            # Tory szly po kolei i czas odpowiedzi byl **suma** wszystkich, choc
+            # zaden nie czeka na wynik drugiego: 2,6 s z czego 1,6 s nadzor,
+            # 0,7 s prawo miejscowe. Ida teraz obok siebie, wiec czas to czas
+            # najwolniejszego toru, nie suma piatki. Kazdy tor ma wlasne
+            # polaczenie do bazy — `wspolne.postgres()` trzyma je w pamieci
+            # watku, wiec rownoleglosc nie dzieli jednego gniazda.
+            zadania = {
+                "pełnotekstowy": lambda: self.pelnotekstowy.szukaj(tekst, limit * 2),
+                "wektorowy": lambda: self.wektorowy.szukaj(tekst, kolekcja, limit * 2),
+                # Prawo miejscowe i nadzor ida osobnymi listami: odpowiadaja na
+                # inne pytania niz ustawa i nie maja sie z nia przepychac o ten
+                # sam wiersz wyniku.
+                "prawo-miejscowe": lambda: self.miejscowy.szukaj(tekst, limit),
+                "gałęzie": lambda: self.galezie.szukaj(tekst, limit),
+                "nadzór": lambda: self.nadzor.szukaj(tekst, limit),
+            }
+            with futures.ThreadPoolExecutor(max_workers=len(zadania)) as pula:
+                zlecone = {nazwa: pula.submit(bieg) for nazwa, bieg in zadania.items()}
+                for nazwa, przyszly in zlecone.items():
+                    try:  # tor niedostepny nie moze wywrocic zapytania
+                        listy[nazwa] = przyszly.result()
+                    except Exception as blad:
+                        pominieto.append(f"{nazwa} niedostępny: {blad}")
+            zegar.etap("tory_rownolegle")
 
         zlozone = rrf.zloz(listy, na_czolo=czolo, limit=limit)
         zegar.etap("rrf")

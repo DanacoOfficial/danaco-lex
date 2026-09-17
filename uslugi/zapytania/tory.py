@@ -790,7 +790,7 @@ class TorPrawaMiejscowego:
     # Wybieramy 20 tys., bo polowa jednostek ma 4 tys. znakow i miesci sie
     # w calosci; dluzsze sa oceniane po poczatku, ale **znajdowane nadal po
     # calosci** — przycina to ranking, nie zakres wyszukiwania.
-    DLUGOSC_OCENY = 20000
+    DLUGOSC_OCENY = 2000
     TOP_RANKINGU = 400
     # Galaz prawa miejscowego stoi jeszcze w schemacie budowy; `wspolne.schemat`
     # doklada przyrostek publikacji, ktory dla `akty` jest juz pusty.
@@ -808,7 +808,7 @@ class TorPrawaMiejscowego:
         wiersze = pg.pytaj(
             f"""WITH ranking AS (
                    SELECT j.id, j.akt_id, j.oznaczenie, j.sciezka,
-                          ts_rank_cd(to_tsvector('polski', left(j.tekst, 20000)),
+                          ts_rank_cd(to_tsvector('polski', left(j.tekst, 2000)),
                                      %(zap)s::tsquery, 2|32) AS miara
                      FROM {pm}.jednostka_redakcyjna j
                     WHERE to_tsvector('polski', left(j.tekst, 200000)) @@ %(zap)s::tsquery
@@ -900,7 +900,7 @@ class TorGalezi:
                UNION ALL
                 (SELECT 'prawo UE, artykuł', j.id, i.nr,
                         'art. ' || j.oznaczenie || ' · ' || coalesce(u2.tytul,''), u2.celex,
-                        ts_rank_cd(to_tsvector('polski', left(j.tekst, 20000)),
+                        ts_rank_cd(to_tsvector('polski', left(j.tekst, 2000)),
                                    %(zap)s::tsquery, 2|32)
                    FROM {self.SCHEMAT_UE}.jednostka_ue j
                    JOIN {self.SCHEMAT_UE}.akt_ue u2 ON u2.id = j.akt_id
@@ -911,7 +911,7 @@ class TorGalezi:
                UNION ALL
                 (SELECT 'dziennik resortowy, ' || j.poziom, j.id, i.nr,
                         j.sciezka || ' · ' || coalesce(r2.tytul,''), r2.eli,
-                        ts_rank_cd(to_tsvector('polski', left(j.tekst, 20000)),
+                        ts_rank_cd(to_tsvector('polski', left(j.tekst, 2000)),
                                    %(zap)s::tsquery, 2|32)
                    FROM {self.SCHEMAT_RESORT}.jednostka_redakcyjna j
                    JOIN {self.SCHEMAT_RESORT}.akt_resortowy r2 ON r2.id = j.akt_id
@@ -922,7 +922,7 @@ class TorGalezi:
                UNION ALL
                 (SELECT 'samorząd zawodowy, ' || j.poziom, j.id, i.nr,
                         j.sciezka || ' · ' || coalesce(s2.tytul,''), s2.oznaczenie,
-                        ts_rank_cd(to_tsvector('polski', left(j.tekst, 20000)),
+                        ts_rank_cd(to_tsvector('polski', left(j.tekst, 2000)),
                                    %(zap)s::tsquery, 2|32)
                    FROM {self.SCHEMAT_SAMORZAD}.jednostka_redakcyjna j
                    JOIN {self.SCHEMAT_SAMORZAD}.akt s2 ON s2.id = j.akt_id
@@ -985,7 +985,7 @@ class TorNadzoru:
                UNION ALL
                 (SELECT a.id, a.nr, a.rodzaj, a.wojewodztwo, a.tytul, a.przedmiot,
                         a.rok, a.pozycja,
-                        ts_rank_cd(to_tsvector('polski', left(t.tekst, 20000)),
+                        ts_rank_cd(to_tsvector('polski', left(t.tekst, 2000)),
                                    %(zap)s::tsquery, 2|32)
                    FROM {self.SCHEMAT}.tresc t
                    JOIN {self.SCHEMAT}.akt_nadzoru a ON a.id = t.akt_id
