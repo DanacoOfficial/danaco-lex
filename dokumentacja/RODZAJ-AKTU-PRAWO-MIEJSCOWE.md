@@ -83,3 +83,23 @@ Rozkład rodzajów po naprawie: uchwała 1 329 170, zarządzenie 69 967,
 porozumienie 47 383, rozstrzygnięcie-nadzorcze 41 686, postanowienie 32 782,
 obwieszczenie 27 363, aneks 17 883, sprawozdanie 15 933, wyrok 14 665,
 rozporządzenie 12 395.
+
+## Przedmiot aktu odczytany z treści — 17 września
+
+42 532 akty miejscowe nie miały pola `przedmiot`: wykaz wydawcy go nie podał,
+a rozbiór nagłówka nie rozpoznał, bo plik zaczyna się skanem albo tabelą. Dla
+użytkownika to akt bez opisu — lista wyników pokazuje sam numer i organ.
+
+Przedmiot stoi w samym akcie, w zwrocie, którym wydawca tytułuje każdą uchwałę
+(`w sprawie uchwalenia miejscowego planu zagospodarowania przestrzennego …`).
+`baza/naprawy/48_przedmiot_z_tresci.py` bierze **pierwszy taki zwrot z głowy
+pliku** (3 000 znaków) i ucina go na końcu zdania. Zwrot spoza głowy jest
+powołaniem cudzego aktu, nie własnym przedmiotem — dlatego głowa, nie cały tekst.
+
+| | aktów |
+|---|---:|
+| zbadanych | 42 532 |
+| **odczytanych i zapisanych** | **34 347** |
+| bez zwrotu „w sprawie" w głowie pliku | 8 185 |
+
+Rejestr cofnięcia `naprawy.przedmiot_przed_20260917`.
