@@ -62,3 +62,33 @@ Rejestr cofnięcia `naprawy.rodzaj_samorzady_przed_20260917`.
 | obwieszczenie | 27 |
 | regulamin | 12 |
 | oświadczenie | 1 |
+
+## Tytuły samorządów zawodowych odzyskane ze składu — 17 września
+
+3 519 z 11 420 aktów samorządów zawodowych miało `tytul` pusty: wydawca nie daje
+metryki, a ładowacz brał tytuł wyłącznie z niej. Bez tytułu akt jest niewidoczny
+dla wyszukiwania po tytule i dla każdego wykazu.
+
+Tytuł stoi w pierwszych wierszach pliku składu w postaci drukowanej przez organ.
+`baza/naprawy/47_tytuly_samorzadow.py` bierze wiersze niepuste od początku,
+kończąc na zdaniu „w sprawie …" albo przed „Na podstawie …" (to już podstawa
+prawna, nie tytuł). **Odczytanych 3 519 z 3 519. Aktów bez tytułu: 0.**
+
+| samorząd | aktów |
+|---|---:|
+| kidl | 851 |
+| pibr | 845 |
+| iarp | 674 |
+| kif | 308 |
+| nipip | 294 |
+| kirm | 247 |
+| kilw | 245 |
+| nra | 48 |
+| kidp | 4 |
+| pirp | 3 |
+
+Rejestr cofnięcia `naprawy.tytul_samorzady_przed_20260917`.
+
+**Zauważone przy okazji:** wśród dwunastu samorządów nie ma Krajowej Izby Radców
+Prawnych. To luka źródłowa, nie wada zapisu — do domknięcia razem z pozostałymi
+publikatorami samorządowymi.
