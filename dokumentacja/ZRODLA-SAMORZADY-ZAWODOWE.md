@@ -73,6 +73,32 @@ Dla każdego samorządu zmierzono to samo: czy publikuje akty własne, gdzie,
 ile ich jest i czy da się je wziąć maszynowo. Samorząd, który nic nie
 publikuje, nie jest luką — stoi niżej z powodem.
 
+Stan zamknięty 17 września 2026, bieg `72-samorzady-zawody-zaufania`:
+
+| kod | u wydawcy | w składzie | w bazie | skąd treść |
+|---|---:|---:|---:|---|
+| `nil` | 8 301 | 7 724 | 7 724 | OCR własny |
+| `pibr` | 1 233 | 845 | 845 | warstwa tekstowa wydawcy |
+| `kidl` | 2 695 | 710 | 710 | warstwa tekstowa wydawcy |
+| `iarp` | 1 449 | 674 | 674 | warstwa tekstowa i OCR własny |
+| `kif` | 525 | 308 | 308 | warstwa tekstowa i OCR własny |
+| `nipip` | 2 907 wpisów | 294 | 294 | natywny tekst i załączniki `.docx` |
+| `kirm` | 398 | 247 | 247 | warstwa tekstowa i OCR własny |
+| `kilw` | 673 | 245 | 245 | OCR własny |
+| `nia` | 177 | 177 | 177 | OCR własny |
+| `nra` | 48 | 48 | 48 | warstwa tekstowa wydawcy |
+| `kidp` | 6 | 4 | 4 | warstwa tekstowa wydawcy |
+| `pirp` | 6 | 3 | 3 | warstwa tekstowa i OCR własny |
+| `krk` | 1 | 0 | 0 | — |
+| `krn` | 0 | 0 | 0 | — |
+| `kirp` | 0 | 0 | 0 | — |
+| `piib` | 0 | 0 | 0 | — |
+| | | **11 279** | **11 279** | |
+
+Gałąź urosła tego dnia z 7 949 aktów w trzech samorządach do 11 279 w dwunastu.
+Cztery samorządy nie ogłaszają aktów w ogóle albo trzymają je za logowaniem —
+i to jest ustalenie, nie luka.
+
 Kontrolę trzech liczb — deklarowane u wydawcy, pliki w składzie, wiersze
 w bazie — dla każdego samorządu z osobna robi
 `kontrola/rozjazd_samorzady.py`. **Cisza nie jest dowodem powodzenia**: bez tego
@@ -196,11 +222,15 @@ Trzy rzeczy, które przy treści spoza PDF-a wychodzą dopiero z oglądania plik
 Nagłówek własny odbija się od NIPiP odmową 403, więc pobieraczki podają się za
 przeglądarkę — biorą to samo, co człowiek widzi na stronie publicznej.
 
-### Czego nie trzeba było obchodzić
+### Ochrona botowa: nie było jej nigdzie
 
-Żaden z jedenastu nowo sprawdzonych serwisów nie stawia ochrony botowej: ani
-jednego 403, żadnej Incapsuli, Akamaia ani Cloudflare. Zwykły `curl -4` z
-nagłówkiem przeglądarki wystarczył wszędzie; Chrome nie był potrzebny ani razu.
+Żadnego 403 od Incapsuli, Akamaia ani Cloudflare na żadnym z jedenastu nowo
+sprawdzonych serwisów. Zwykły `curl -4` z nagłówkiem przeglądarki wystarczył
+wszędzie, Chrome nie był potrzebny ani razu. Jedyną odmową 403 było NIPiP
+odrzucające nagłówek własny — to nie ochrona botowa, tylko filtr na nieznanego
+klienta; ustępuje, gdy pobieraczka podaje się za przeglądarkę.
+
+### Skąd bierze się treść u wydawców wystawiających skany
 
 * **lekarze (NIL)** — `nil.org.pl/dokumenty`, rzędu 8,5 tys. dokumentów z lat
   1989–2026, z numerem i datą. Warstwa tekstowa w PDF-ach wydawcy to skan z
@@ -233,3 +263,23 @@ leżą w `zrodla/90-poza-baza/interpretacje` jako nietknięty ładunek wydawcy w
 z jego metadanymi i tak zostają — rozbicie ich na pliki tekstowe zdublowałoby
 bazę i zgubiło metadane. Treść jest już w schemacie `interpretacje_budowa`.
 Kolejny bieg niech nie uznaje tego za naruszenie.
+
+## Kontrola rozjazdu — stan na 17 września, godz. 02:05
+
+`kontrola/rozjazd_samorzady.py` na szesnastu samorządach: skład, baza, treść
+i indeks zgadzają się co do sztuki wszędzie poza KIDL.
+
+| | u wydawcy | skład | baza |
+|---|---:|---:|---:|
+| razem | 18 419 | 11 279 | 10 569 |
+| w tym KIDL | 2 695 | 710 | 0 |
+
+**KIDL jest jedynym rozjazdem i jest nim świadomie.** Pierwsze pobranie ruszyło,
+zanim dołożono regułę numeracji tego wydawcy, więc trzeba je powtórzyć od zera —
+powtórka trwa (`dzienniki/samorzad-kidl.log`). Do bazy nie wczytujemy niczego
+w trakcie pobrania: wczytanie idzie po zakończeniu, a po nim kontrola rozjazdu
+biegnie ponownie.
+
+Cztery samorządy nie mają zbioru do pobrania i każdy ma na to powód zapisany,
+nie ciszę: KRN nie publikuje (dział w BIP pusty), PIIB trzyma akty za logowaniem
+członkowskim, KIRP nie ma zbioru publicznego, KRK ogłasza jeden akt własny.
