@@ -85,3 +85,19 @@ sekwencji co reszta składu; rodzaj `jednostka_ue` dopisany do ograniczenia
    wektorowego (CONCURRENTLY czeka na starsze migawki).
 2. Akty odrzucone przez bramkę numeracji — sprawdzić, ile z nich to teksty
    skonsolidowane, w których numeracja wraca przez kolejne wersje.
+
+## Pułapka zapamiętana: `ANALYZE` po wsadzie
+
+Nadawanie numerów stanęło po 296 880 wierszach — jedna partia liczyła ponad
+dwadzieścia minut zamiast minuty. Przyczyna nie była w obciążeniu maszyny, tylko
+w statystykach: świeżo wsadzona tabela `jednostka_ue` nie była jeszcze
+zanalizowana, więc planista szacował wynik złączenia na **3 wiersze** i wybierał
+`Materialize` całej strony rejestru, przeglądaną dla każdego wiersza z osobna.
+
+Po `ANALYZE prawo_ue_budowa.jednostka_ue; ANALYZE wspolne.indeks;` plan zmienia
+się na `Index Only Scan` po kluczu rejestru dla każdego wiersza — czyli to, co
+powinno być od początku.
+
+**Reguła:** po każdym wsadzie do nowej tabeli `ANALYZE` przed pierwszym biegiem,
+który tę tabelę łączy z rejestrem. Autovacuum zrobi to sam, ale dopiero po progu
+i zwykle za późno.
