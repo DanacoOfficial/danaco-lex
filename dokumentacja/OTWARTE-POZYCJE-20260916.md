@@ -239,3 +239,30 @@ zdublował w ten sposób 28 409 wierszy; cofnąłem go w całości
 (`--cofnij dzienniki-resortowe-2026-09-17`), duplikatów po cofnięciu zero.
 Dokładka do gałęzi resortowej musi iść **pod tym samym znacznikiem biegu**,
 bo dopiero wtedy `ON CONFLICT (oznaczenie, bieg) DO NOTHING` pomija to, co już jest.
+
+## Stan na 17 września, godz. 04:40
+
+| zbiór | aktów w bazie |
+|---|---:|
+| Prawo miejscowe | 1 660 466 |
+| Dziennik Ustaw i Monitor Polski | 164 434 |
+| Prawo Unii Europejskiej | 108 209 |
+| Dzienniki resortowe i centralne | 28 409 |
+| Samorządy zawodowe | 11 420 |
+| **Razem** | **1 972 938** |
+
+Skład: **1 973 264 pliki tekstowe**, zero PDF-ów.
+
+Co się zmieniło przez noc:
+
+| praca | wynik |
+|---|---|
+| Tekst wyciągnięty z PDF-ów, które go miały | **+12 105 aktów** prawa miejscowego |
+| Wiersze tekstu założone z plików składu | **1 869 aktów, +166,7 mln znaków** |
+| Duplikaty aktów miejscowych zdjęte | 2 614 aktów, 44 587 jednostek |
+| Powtórzone jednostki zdjęte | 67 257 |
+| Numery DanacoLex dla jednostek miejscowych | **9 746 684**, bez numeru 0 |
+| Graf zmian prawa miejscowego | **78 615 powiązań** (nowa zdolność) |
+| Akty w mocy bez tekstu | 1 453 → **33**, każdy z powodem u wydawcy |
+| PDF-y urwane w pobraniu | 187 w kwarantannie, do ponownego pobrania |
+| Zbędne dane pośrednie | 4,9 GB do kosza |
