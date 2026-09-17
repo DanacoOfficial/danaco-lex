@@ -57,6 +57,13 @@ def zbierz() -> dict[int, str]:
         nr = int(d["nr"])
         if len(tresc) > len(wynik.get(nr, "")):
             wynik[nr] = tresc
+    # Trzeci sklad: teksty odzyskane z wlasnego dysku (wyciag starej bazy,
+    # uzupelnienia SN, HUDOC) — czysty tekst nazwany numerem DanacoLex.
+    for plik in glob.glob(os.path.join(ZRODLA, "dociag-bez-tresci", "tresc", "*", "*.txt")):
+        tresc = open(plik, encoding="utf-8", errors="replace").read().strip()
+        nr = int(os.path.basename(plik)[:-4])
+        if len(tresc) > len(wynik.get(nr, "")):
+            wynik[nr] = tresc
     return {nr: t for nr, t in wynik.items() if len(t) > 200}
 
 
