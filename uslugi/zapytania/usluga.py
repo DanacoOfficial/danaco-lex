@@ -128,6 +128,95 @@ class Silnik:
                 filtry[w["wymiar"]].append({"nazwa": w["nazwa"], "ile": w["ile"]})
         return {"kategoria": sciezka[0], "filtry": filtry}
 
+    # Zasoby: kategoria + wybrane kryteria + szukanie w wynikach, jak w oknie
+    # „Zasoby" serwisu. Zwraca wybrane kryteria, liczbe wynikow, wyniki i liczniki
+    # filtrow **przeliczone dla biezacego wyboru**, nie dla calosci.
+    KRYTERIA = {
+        "orzeczenia": {
+            "organ": "o.organ = %(organ)s",
+            "sad": "s.nazwa = %(sad)s",
+            "dziedzina": "o.galaz = %(dziedzina)s",
+            "rodzaj": "o.rodzaj = %(rodzaj)s",
+            "rok": "extract(year FROM o.data_orzeczenia) = %(rok)s::int",
+            "tresc": "(%(tresc)s <> 'tak' OR o.znakow_tresci > 0)",
+        },
+        "akty-prawne": {
+            "rodzaj": "a.typ = %(rodzaj)s",
+            "publikator": "a.publikator = %(publikator)s",
+            "w-mocy": "(%(w-mocy)s <> 'tak' OR a.w_mocy)",
+            "rok": "a.rok = %(rok)s::int",
+        },
+    }
+
+    def zasoby(self, pytania: dict) -> dict:
+        pg = wspolne.postgres()
+        pobierz = lambda k, d=None: (pytania.get(k) or [d])[0]
+        kategoria = pobierz("kategoria", "orzeczenia")
+        if kategoria not in self.KRYTERIA:
+            return {"blad": f"nieznana kategoria: {kategoria}",
+                    "dostepne": sorted(self.KRYTERIA)}
+        ile = min(int(pobierz("limit", "20")), 100)
+        warunki, dane = [], {}
+        for nazwa, wzor in self.KRYTERIA[kategoria].items():
+            wartosc = pobierz(nazwa)
+            if wartosc:
+                warunki.append(wzor)
+                dane[nazwa] = wartosc
+        fraza = pobierz("fraza")
+        if fraza:
+            dane["fraza"] = fraza
+        gdzie = " AND ".join(warunki) or "true"
+
+        if kategoria == "orzeczenia":
+            if fraza:
+                warunki.append("o.tresc ILIKE '%%' || %(fraza)s || '%%'")
+                gdzie = " AND ".join(warunki)
+            zrodlo = ("FROM orzecznictwo.orzeczenie o "
+                      "LEFT JOIN wspolne.sad s ON s.id = o.sad_id WHERE " + gdzie)
+            wynikow = pg.pytaj("SELECT count(*) AS ile " + zrodlo, dane)[0]["ile"]
+            wiersze = pg.pytaj(
+                "SELECT o.nr, o.sygnatura, o.data_orzeczenia, o.rodzaj, o.organ, "
+                "       s.nazwa AS sad, left(o.tresc, 300) AS zapowiedz " + zrodlo +
+                " ORDER BY o.data_orzeczenia DESC NULLS LAST LIMIT %(ile)s", {**dane, "ile": ile})
+            wyniki = [{"nr": wspolne.numer(w["nr"]), "sygnatura": w["sygnatura"],
+                       "data": str(w["data_orzeczenia"]) if w["data_orzeczenia"] else None,
+                       "rodzaj": w["rodzaj"], "organ": w["organ"], "sad": w["sad"],
+                       "zapowiedz": (w["zapowiedz"] or "").strip()} for w in wiersze]
+            filtry = {
+                "organ": pg.pytaj("SELECT o.organ AS nazwa, count(*) AS ile " + zrodlo +
+                                  " GROUP BY 1 ORDER BY 2 DESC LIMIT 12", dane),
+                "rodzaj": pg.pytaj("SELECT o.rodzaj AS nazwa, count(*) AS ile " + zrodlo +
+                                   " GROUP BY 1 ORDER BY 2 DESC LIMIT 10", dane),
+                "dziedzina": pg.pytaj("SELECT o.galaz AS nazwa, count(*) AS ile " + zrodlo +
+                                      " GROUP BY 1 ORDER BY 2 DESC LIMIT 12", dane),
+            }
+        else:
+            if fraza:
+                warunki.append("a.tytul ILIKE '%%' || %(fraza)s || '%%'")
+                gdzie = " AND ".join(warunki)
+            zrodlo = "FROM akty.akt a WHERE " + gdzie
+            wynikow = pg.pytaj("SELECT count(*) AS ile " + zrodlo, dane)[0]["ile"]
+            wiersze = pg.pytaj(
+                "SELECT a.nr, a.eli, a.skrot, a.tytul, a.typ, a.rok, a.w_mocy " + zrodlo +
+                " ORDER BY a.rok DESC, a.pozycja DESC LIMIT %(ile)s", {**dane, "ile": ile})
+            wyniki = [{"nr": wspolne.numer(w["nr"]) if w["nr"] else None, "eli": w["eli"],
+                       "skrot": w["skrot"], "tytul": w["tytul"], "rodzaj": w["typ"],
+                       "rok": w["rok"], "w_mocy": w["w_mocy"]} for w in wiersze]
+            filtry = {
+                "rodzaj": pg.pytaj("SELECT a.typ AS nazwa, count(*) AS ile " + zrodlo +
+                                   " GROUP BY 1 ORDER BY 2 DESC LIMIT 12", dane),
+                "publikator": pg.pytaj("SELECT a.publikator AS nazwa, count(*) AS ile " + zrodlo +
+                                       " GROUP BY 1 ORDER BY 2 DESC", dane),
+            }
+        return {
+            "kategoria": kategoria,
+            "kryteria": [{"wymiar": k, "wartosc": v} for k, v in dane.items() if k != "ile"],
+            "wynikow": wynikow,
+            "wyniki": wyniki,
+            "filtry": {k: [{"nazwa": r["nazwa"], "ile": r["ile"]} for r in v if r["nazwa"]]
+                       for k, v in filtry.items()},
+        }
+
     def przegladaj(self, sciezka: list[str], pytania: dict) -> dict:
         """Polki przegladania: dziedziny, rodzaje, ustawy kodeksowe, terytorium."""
         pg = wspolne.postgres()
@@ -447,6 +536,10 @@ class Obsluga(BaseHTTPRequestHandler):
         # Przegladanie bez znajomosci numeru: polki wydawcy — kodeksy, hasla
         # przedmiotowe, terytorium. `/przegladaj` daje polki, `/przegladaj/<kod>`
         # ich zawartosc, `/przegladaj/haslo/<id>` akty opisane danym haslem.
+        if czesci and czesci[0] == "zasoby":
+            self._odpowiedz(200, SILNIK.zasoby(pytania))
+            return
+
         if czesci and czesci[0] == "kategorie":
             self._odpowiedz(200, SILNIK.kategorie(czesci[1:], pytania))
             return
