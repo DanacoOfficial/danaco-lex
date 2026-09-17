@@ -40,6 +40,8 @@ REPOZYTORIA = {
 
 # Przerwa miedzy partiami; wydawca, ktory dlawi, wymaga dluzszej.
 PAUZA = float(os.environ.get("DANACO_OAI_PAUZA", "1.0"))
+# Gorny pulap partii jednego biegu; bieg jest wznawialny, wiec pulap tylko dzieli prace.
+PARTIE = int(os.environ.get("DANACO_OAI_PARTIE", "400"))
 
 PRZESTRZENIE = {
     "oai": "http://www.openarchives.org/OAI/2.0/",
@@ -79,7 +81,7 @@ def adres_pdf(opis: dict[str, list[str]]) -> str | None:
     return None
 
 
-def zbierz(nazwa: str, adres_bazowy: str, limit_partii: int = 400) -> None:
+def zbierz(nazwa: str, adres_bazowy: str, limit_partii: int = PARTIE) -> None:
     stan = KORZEN / "stan" / f"oai-{nazwa}"
     stan.mkdir(parents=True, exist_ok=True)
     wykaz = KORZEN / "wykaz" / f"oai-{nazwa}.jsonl"

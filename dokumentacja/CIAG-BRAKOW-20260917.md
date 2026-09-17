@@ -110,6 +110,25 @@ Druga droga dla tych 5 144: SAOS wydaje pełny tekst części z nich. Pobieracz
 `baza/robocze/petla-orzeczenia-saos.sh`, dziennik `dzienniki/orzeczenia-saos.log`.
 Na próbie 25 pozycji SAOS oddał 14 pełnych tekstów.
 
+Z wyciągu starej bazy i HUDOC (5 201 pozycji) **4 260 pokryto z własnego dysku** —
+indeks Portalu, `sn/`, `sn-p2-uzupelnienia/` i `etpcz-hudoc/` już te treści miały,
+trzeba było tylko zbudować wiązanie po sygnaturze i dacie. ETPCz domknięte w całości:
+brakujące 165 to sprawy zakomunikowane i decyzje, dla których HUDOC nie prowadzi wersji
+polskiej (142 angielskie, 23 francuskie — język odnotowany przy każdej pozycji).
+
+Pozostałe 767 pozycji SN i SA zmierza do wyniku „niedostępne u wydawcy", i to
+sprawdzone, a nie przyjęte: SAOS buduje indeksy poprawnie, ale naszych sygnatur w nich
+nie ma, a baza orzeczeń sn.pl jest wyborem, nie pełnym repertorium — 41 % naszych braków
+to izba karna (KK, KKN), 34 % stare orzeczenia cywilne (CK, CKN), których ta baza nie
+publikuje.
+
+Trzy rzeczy o wydawcach, warte zapamiętania: `api.saos.org.pl` nie istnieje już w DNS
+(działa `www.saos.org.pl/api`); wyszukiwarka HUDOC `app/query/results` oddaje dziś 404,
+choć punkt pobierania treści po itemid działa; zapory obu serwisów reagują odwrotnie na
+podpis przeglądarki — HUDOC odrzuca własny podpis i wymaga `Mozilla/5.0`, SAOS odrzuca
+`Mozilla/5.0` i przepuszcza domyślny podpis urllib. SAOS dławi powyżej trzech
+równoległych żądań: przy ośmiu wątkach bieg idzie wolniej niż przy trzech.
+
 ### 1. Eureka — punkt API milczy, bieg czeka
 
 Od około 05:00 dnia 17.09.2026 `/api/public/v1/*` nie odpowiada: połączenie TLS
