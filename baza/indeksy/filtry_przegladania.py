@@ -85,6 +85,7 @@ def main() -> int:
         ("linie", "Linie orzecznicze", "SELECT count(*) FROM pismiennictwo.linia"),
         ("komentarze", "Komentarze i publikacje", "SELECT count(*) FROM pismiennictwo.komentarz"),
         ("interpretacje", "Interpretacje podatkowe", "SELECT count(*) FROM interpretacje_budowa.interpretacja"),
+        ("wzory", "Wzory pism", "SELECT count(*) FROM wzory_budowa.wzor"),
     ]
     for kod, nazwa, zapytanie in kategorie:
         ile = pol.execute(zapytanie).fetchone()[0]
@@ -101,6 +102,13 @@ def main() -> int:
         ("Dzienniki resortowe", pol.execute("SELECT count(*) FROM dzienniki_resortowe_budowa.akt_resortowy").fetchone()[0]),
         ("Akty korporacyjne", pol.execute("SELECT count(*) FROM samorzady_budowa.akt").fetchone()[0]),
     ])
+
+    # Filtry wzorow pism — podstawa prawna wzoru, wprost z jego tytulu
+    wstaw("wzory", "podstawa", pol.execute(
+        "SELECT coalesce(podstawa,'bez podstawy w tytule'), count(*) FROM wzory_budowa.wzor "
+        "GROUP BY 1 ORDER BY 2 DESC LIMIT 40").fetchall())
+    wstaw("wzory", "zbior", pol.execute(
+        "SELECT zbior, count(*) FROM wzory_budowa.wzor GROUP BY 1 ORDER BY 2 DESC").fetchall())
 
     # Filtry dla aktow prawnych
     wstaw("akty-prawne", "obowiazywanie", pol.execute(OBOWIAZYWANIE).fetchall(), NAZWY_OBOWIAZYWANIA)

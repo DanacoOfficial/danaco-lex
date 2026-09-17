@@ -28,9 +28,30 @@ z licznikami.** Zbudowane na naszych danych, liczniki wyliczone z góry
 | Linie orzecznicze | 553 466 |
 | Interpretacje podatkowe | 29 176 |
 | Komentarze i publikacje | 8 049 |
+| **Wzory pism** | **92** |
 
-Czego u nas nie ma wobec wzorca: Strefa szkoleń, Wzory i narzędzia, Procedury,
-Prawo.pl, Pomniki prawa, Projekty ustaw.
+Czego u nas nie ma wobec wzorca: Strefa szkoleń, Procedury, Prawo.pl,
+Pomniki prawa, Projekty ustaw.
+
+## Wzory pism — z książki na pozycje
+
+W składzie leżał **jeden plik EPUB** („Wzory pism procesowych w sprawach karnych
+dla obrońców i pełnomocników z objaśnieniami") i nic z niego nie wchodziło do
+bazy — kategoria była pusta, choć materiał był.
+
+Granicy wzoru nie zgadujemy: bierzemy ją **ze spisu treści wydawcy**, tak samo
+jak granicę pozycji dziennika bierzemy z paginy. `baza/ladowanie/wzory_pism_wczytaj.py`
+czyta kotwice spisu i tnie treść od kotwicy wzoru do kotwicy następnego.
+
+| | |
+|---|---:|
+| wzorów | **92** |
+| z podstawą prawną w tytule (`art. 23a k.p.k.`) | **87** |
+| znaków treści | 544 265 |
+
+Tabela `wzory_budowa.wzor`; filtry kategorii: podstawa prawna i zbiór.
+Pozycje typu „1. Wniosek o zawieszenie postępowania — art. 22 k.p.k.",
+„2. Wniosek o skierowanie sprawy do mediacji — art. 23a k.p.k.".
 
 ## Filtry — `GET /kategorie/akty-prawne`
 
