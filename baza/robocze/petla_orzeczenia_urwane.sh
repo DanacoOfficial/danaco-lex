@@ -4,6 +4,12 @@
 # wiec wczytywanie musi chodzic obok nich, a nie czekac na ich koniec.
 set -u
 cd /danaco/projekty/danaco-lex || exit 1
+# Biegi puszczone przed przebudowa drzewa zrodel pisza jeszcze pod stare
+# sciezki (`zrodla/03-orzecznictwo`). Przenosimy to, co tam wyladuje, zanim
+# wczytamy — inaczej material zostaje w katalogu, ktorego nikt juz nie czyta.
+STARE=/danaco/projekty/danaco-lex/zrodla/03-orzecznictwo/dociag-bez-tresci/tresc
+NOWE=/danaco/projekty/danaco-lex/zrodla/orzecznictwo/dociag-bez-tresci/tresc
+
 for _ in $(seq 1 144); do   # doba
   /danaco/programy/srodowiska/lex/bin/python \
       baza/ladowanie/orzeczenia_urwane_wczytaj.py --wykonaj
