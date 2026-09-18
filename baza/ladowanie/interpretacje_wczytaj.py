@@ -2,7 +2,7 @@
 """Wczytanie interpretacji podatkowych (Eureka MF) do `interpretacje_budowa`.
 
 Wejściem jest to, co pobrał `pozyskiwanie/interpretacje-2022/pobierz_eureka.py`:
-  * wykaz wydawcy      — zrodla/90-poza-baza/interpretacje/interpretacje-eureka/wykaz/*.jsonl
+  * wykaz wydawcy      — zrodla/poza-baza/interpretacje/interpretacje-eureka/wykaz/*.jsonl
   * dokumenty w całości — .../dokumenty/<rok>/<miesiac>/<ID_INFORMACJI>.json.gz
 
 Wykaz jest kompletny (130 749 pozycji), dokumentów mamy część — różnica między
@@ -35,7 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import wspolne as wsp                                               # noqa: E402
 
 KORZEN = Path(__file__).resolve().parents[2]
-ZRODLO = KORZEN / "zrodla" / "90-poza-baza" / "interpretacje" / "interpretacje-eureka"
+ZRODLO = KORZEN / "zrodla" / "poza-baza" / "interpretacje" / "interpretacje-eureka"
 DSN = os.environ.get("DANACO_LEX_DSN", "postgresql://lex_budowa@127.0.0.1:5432/lex")
 SCHEMAT = "interpretacje_budowa"
 SKRYPT = "baza/ladowanie/interpretacje_wczytaj.py"
@@ -170,8 +170,21 @@ def rozbierz(p: Path) -> dict:
 
 def wczytaj_dokumenty(pol, bieg: str, partia: int) -> dict:
     pliki = sorted(ZRODLO.glob("dokumenty/*/*/*.json.gz"))
-    liczniki = {"pliki": len(pliki), "wczytane": 0, "odrzucone": 0, "bez_tresci": 0}
-    log(f"dokumenty: {len(pliki)} plików do przerobienia")
+    # Pomijamy dokumenty, ktore juz sa w bazie — **niezaleznie od biegu**.
+    # Warunek `ON CONFLICT (id_informacji, bieg)` milczy tylko przy tym samym
+    # biegu; przy nowej nazwie biegu ten sam dokument wchodzi drugi raz z nowym
+    # numerem, a wpis do rejestru odpada na zajetym adresie `/interpretacje/<id>`.
+    # Powstaje wtedy interpretacja bez numeru DanacoLex i zabezpieczenie slusznie
+    # przerywa bieg. Sprawdzenie po `id_informacji` czyni bieg wznawialnym pod
+    # dowolna nazwa.
+    with pol.cursor() as kur0:
+        kur0.execute(f"SELECT id_informacji FROM {SCHEMAT}.interpretacja")
+        maja = {w[0] for w in kur0.fetchall()}
+    pominiete = [x for x in pliki if x.name.split(".")[0] in maja]
+    pliki = [x for x in pliki if x.name.split(".")[0] not in maja]
+    liczniki = {"pliki": len(pliki), "wczytane": 0, "odrzucone": 0, "bez_tresci": 0,
+                "juz_w_bazie": len(pominiete)}
+    log(f"dokumenty: {len(pliki)} do przerobienia, {len(pominiete)} juz w bazie")
     with pol.cursor() as kur:
         przed = wsp.stan_indeksu(kur, SCHEMAT)
         w_partii = 0
