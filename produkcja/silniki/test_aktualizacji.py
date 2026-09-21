@@ -25,7 +25,11 @@ import json
 import os
 from pathlib import Path
 
-import psycopg
+import pytest
+
+# Test pyta bazę, więc potrzebuje psycopg. Biegacz testów pracuje w środowisku
+# narzędziowym, gdzie psycopg nie ma — wtedy test się pomija, zamiast wywracać zestaw.
+psycopg = pytest.importorskip("psycopg")
 
 KORZEN = Path(__file__).resolve().parents[2]
 DSN = (os.environ.get("DANACO_LEX_DSN") or os.environ.get("LEX_DSN")
