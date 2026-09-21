@@ -19,7 +19,7 @@ to JSON, nie ma stron, formularzy ani stylów. Nasłuch wyłącznie na 127.0.0.1
 | `GET /akty/{eli}/{jednostka}/brzmienia` | adres trwały | wszystkie brzmienia z zakresami dat |
 | `GET /orzeczenia/{nr}` | numer | orzeczenie z treścią, tezami, przepisem głównym |
 | `GET /orzeczenia/{nr}/linia` | numer | linie, do których należy orzeczenie |
-| `GET /repozytorium/{drzewo}/{sciezka}` | rozdz. 14 | dzieci węzła z licznikami albo liście |
+| `GET /repozytorium/{drzewo}/{sciezka}` | — | zdjęte 21.09.2026 z indeksem przejściowym; wraca z nowym silnikiem |
 | `GET /stan` | — | liczby z ostatniego biegu; nigdy nie liczy na żywo |
 
 Uruchomienie:
@@ -649,18 +649,11 @@ class Obsluga(BaseHTTPRequestHandler):
             return
 
         if czesci[0] == "repozytorium":
-            from uslugi.repozytorium import czytaj
-
-            drzewo = czesci[1] if len(czesci) > 1 else ""
-            sciezka = czesci[2:]
-            if not drzewo:
-                self._odpowiedz(200, czytaj.drzewa())
-                return
-            strona = int(pytania.get("strona", ["1"])[0])
-            stan_tezy = pytania.get("stan_tezy", [None])[0]
-            wynik = czytaj.wezel(drzewo, sciezka, strona=strona, stan_tezy=stan_tezy)
-            self._odpowiedz(200 if wynik else 404,
-                            wynik or {"blad": f"brak węzła {drzewo}/{'/'.join(sciezka)}"})
+            # Przeglądanie drzewa stało na indeksie przejściowym SQLite, zdjętym
+            # 21.09.2026 razem z jego budowaniem. Wraca z nowym silnikiem, który
+            # weźmie drzewo z PostgreSQL — do tego czasu punkt mówi prawdę.
+            self._blad(501, "przeglądanie repozytorium wraca z nowym silnikiem "
+                            "(indeks przejściowy zdjęty 21.09.2026)")
             return
 
         self._blad(404, f"nieznany punkt: /{'/'.join(czesci)}")
