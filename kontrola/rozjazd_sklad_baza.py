@@ -8,6 +8,12 @@ zgodność bajtowa, różnica wyłącznie w białych znakach, rozjazd treści.
 Odciski liczy baza (`md5`), żeby nie przesyłać treści 164 tys. aktów przez
 połączenie. Postać znormalizowana to ciągi białych znaków ściśnięte do spacji.
 
+Czego się spodziewać po 21.09.2026: biblioteka jest nowsza od bazy. Naprawa 133 zdjęła
+z 31 886 plików napis „Pokaż całość" (ogon zrzutu strony wydawcy), a naprawa 135 dołożyła
+metryczkę 1 028 aktom — metryczka nie wchodzi do porównania (odcinana przed odciskiem),
+ale zdjęty napis już tak. Te pozycje wyjdą jako rozjazd i **to jest poprawny wynik**:
+baza niesie starszą treść i zostanie zbudowana od nowa z biblioteki.
+
 Użycie: python-lex kontrola/rozjazd_sklad_baza.py [plik_wyniku.tsv]
 """
 import hashlib
@@ -40,6 +46,17 @@ def sciezka_skladu(eli: str) -> str:
     return f"{SKLAD}/{katalog}/{rok}/{skrot}_{rok}_{poz}.txt"
 
 
+def tresc_pliku(tekst: str) -> str:
+    """Sam dokument, bez metryczki biblioteki.
+
+    Plik biblioteki zaczyna się metryczką, a baza niesie goły tekst ogłoszony — bez
+    odcięcia metryczki każde porównanie odcisków wychodziłoby na rozjazd.
+    """
+    znacznik = "\nTreść:\n"
+    i = tekst.find(znacznik)
+    return tekst[i + len(znacznik):] if i >= 0 else tekst
+
+
 def odciski(tekst: str) -> tuple[str, str]:
     surowy = hashlib.md5(tekst.encode("utf-8")).hexdigest()
     zwarty = BIALE.sub(" ", tekst).strip()
@@ -59,7 +76,7 @@ def main() -> None:
             continue
         with open(plik, encoding="utf-8", errors="replace") as f:
             tekst = f.read()
-        md5_sklad, md5_sklad_zwarty = odciski(tekst)
+        md5_sklad, md5_sklad_zwarty = odciski(tresc_pliku(tekst))
         if md5_sklad == md5_baza:
             licznik["zgodny"] += 1
             continue
