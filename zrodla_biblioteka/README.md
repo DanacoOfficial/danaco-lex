@@ -79,7 +79,8 @@ Instancje w `orzeczenia/`: `sad-najwyzszy`, `naczelny-sad-administracyjny`,
 | Pytanie | Polecenie |
 |---|---|
 | co i ile tu leży | `python-lex kontrola/drzewo_zrodel.py` → `dokumentacja/DRZEWO-BIBLIOTEKI.md` |
-| czy nazwy i układ trzymają regułę | `python-lex kontrola/kontrola_skladu.py` |
+| czy nazwy i układ aktów trzymają regułę | `python-lex kontrola/kontrola_skladu.py` |
+| czy każdy plik ma metryczkę i znacznik treści | `python-lex kontrola/umowa_biblioteki.py` |
 | czy orzeczenia zgadzają się z bazą | `python-lex kontrola/pliki_orzeczen.py` |
 | czy akty oznaczają jednostki w treści | `python-lex kontrola/akty_bez_oznaczen.py` |
 | czy poza biblioteką nie leży materiał źródłowy | `python-lex kontrola/straznik_zrodel.py` |
