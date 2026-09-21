@@ -16,6 +16,13 @@ pośredni zniknęła; zostało to, co czyta bibliotekę albo bazę. Katalogi naz
 czym są. Wyniki biegów, dzienniki i rejestry GUS leżą poza projektem. Zestaw testów:
 153 przeszły, 75 pominiętych (baza, model, rejestr TERC), zero błędów.
 
+**Odcisk przestał udawać numer** (naprawa 140). Odcisk treści zapisany szesnastkowo bywa
+złożony z samych cyfr i wtedy nazwa wygląda jak numer DanacoLex — a numer w nazwie znaczy
+„baza zna tę pozycję". 799 takich nazw dostało znacznik `odc-`. Bieg rusza wyłącznie liczby,
+które **są** odciskiem, sprawdzonym `blake2b`: pierwsza postać biegu brała za odcisk każdą
+liczbę bez potwierdzenia w metryczce i przemianowałaby 117 680 plików, niszcząc numery
+(próba: 297 z 300 takich liczb to numery, bo metryczka nazywa je „Identyfikator Danaco").
+
 **Punkt odniesienia dla nowych silników zmierzony** (`produkcja/bramka/wskaznik_trafien.py`,
 21.09.2026 w nocy, na dzisiejszej — niepełnej — warstwie wektorowej): zapytania adresowane
 idą torem dosłownym i trafiają prawie zawsze (A1 1,000, A2 0,985, A3 0,977 trafienia@1),
