@@ -28,6 +28,9 @@ KORZEN = Path(__file__).resolve().parents[1]
 _spec = importlib.util.spec_from_file_location("nazwy", KORZEN / "baza" / "nazwy_galezi.py")
 nazwy = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(nazwy)
+_spec_m = importlib.util.spec_from_file_location("miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
 SKLAD = KORZEN / "zrodla_biblioteka"
 WYNIK = KORZEN / "dokumentacja" / "ZAMKNIECIE-ZRODEL.md"
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
@@ -35,7 +38,8 @@ DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_bu
 # Wykazy wydawców skasowano 21.09.2026 (decyzja Operatora) — były zdjęciem katalogu
 # wydawcy z dnia pobrania. Pomiar kompletności wymaga świeżego pobrania wykazów do tej
 # ścieżki; spis braków z 21.09 stoi na trwałe w `zrodla_biblioteka/README.md`.
-WYKAZY = Path(os.environ.get("DANACO_LEX_WYKAZY") or KORZEN / "ewidencja" / "wykazy-wydawcow")
+WYKAZY = Path(os.environ.get("DANACO_LEX_WYKAZY")
+               or miejsca.ROBOCZE / "wykazy-wydawcow")
 
 
 def wczytaj_json(sciezka: Path):

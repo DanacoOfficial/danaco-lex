@@ -56,7 +56,7 @@ ZERO_WIODACE = re.compile(r"_\d{4}_0\d{1,5}(?=[.-])")
 # tekstowej, których OCR nie czyta. Krótkość jest tu własnością dokumentu
 # wydawcy, nie wadą składu — wykaz trzyma je poza naruszeniami.
 # Wykaz leży w ewidencji składu (19.09.2026: wykazy poza zrodla/ i poza kodem): ścieżki względem zrodla_biblioteka/akty.
-WYKAZ_KROTKICH = KORZEN / "ewidencja" / "akty" / "KROTKIE-POTWIERDZONE-U-WYDAWCY.txt"
+WYKAZ_KROTKICH = miejsca.roboczy("KROTKIE-POTWIERDZONE-U-WYDAWCY.txt")
 POTWIERDZONE_KROTKIE = {
     w.split("\t")[0].strip() for w in WYKAZ_KROTKICH.read_text(encoding="utf-8").splitlines()
     if w.strip() and not w.startswith("#")
