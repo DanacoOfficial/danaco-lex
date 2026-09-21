@@ -16,6 +16,12 @@ pośredni zniknęła; zostało to, co czyta bibliotekę albo bazę. Katalogi naz
 czym są. Wyniki biegów, dzienniki i rejestry GUS leżą poza projektem. Zestaw testów:
 153 przeszły, 75 pominiętych (baza, model, rejestr TERC), zero błędów.
 
+**Punkt odniesienia dla nowych silników zmierzony** (`produkcja/bramka/wskaznik_trafien.py`,
+21.09.2026 w nocy, na dzisiejszej — niepełnej — warstwie wektorowej): zapytania adresowane
+idą torem dosłownym i trafiają prawie zawsze (A1 1,000, A2 0,985, A3 0,977 trafienia@1),
+zapytania opisowe idą wektorem i trafiają rzadko (C 0,683, D-bliskie 0,503, D-opisowe 0,268,
+B 0,127). Nowa warstwa nie może być gorsza od tych liczb — to warunek wejścia z `CLAUDE.md`.
+
 **Następny krok to budowa bazy od nowa z biblioteki** — kolejność i warunki
 w `dokumentacja/ZRODLA-ZAMKNIECIE-I-UKLAD.md`, rozdział 5.
 
