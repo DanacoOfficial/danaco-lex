@@ -31,8 +31,12 @@ Stan na 21.09.2026 (`kontrola/drzewo_zrodel.py`):
    niesie go baza na usłudze.
 4. **Każdy plik zaczyna się metryczką**, a treść stoi pod wierszem `Treść:`. Metryczka
    aktu niesie oznaczenie, tytuł, **status: obowiązujący albo uchylony**, daty i nowelizacje;
-   metryczka orzeczenia — sygnaturę, sąd, rodzaj, datę i numer DanacoLex. Gdy baza statusu
-   nie zna, wiersza nie ma — statusu się nie zmyśla.
+   metryczka orzeczenia — sygnaturę, sąd, rodzaj, datę i numer DanacoLex; metryczka
+   interpretacji — `Organ:`, bo interpretację wydaje organ administracji skarbowej,
+   a nie sąd. Gdy baza statusu nie zna, wiersza nie ma — statusu się nie zmyśla.
+   Gdy metryczka powstała z samej nazwy pliku (bo baza tej pozycji nie zna), mówi to
+   wprost wierszem `Metryczka: niepełna`. Wymóg dotyczy sześciu gałęzi dokumentów;
+   `pismiennictwo` niesie zbiory o własnej postaci — „wedle zbioru".
 5. **Nowelizacja to osobny plik**, bo jest osobną pozycją publikacyjną. Który akt zmienia
    i kiedy — stoi w metryczce aktu zmienianego (`Nowelizacje`, `Zmieniany przez`,
    `Tekst jednolity`) i zmieniającego.
