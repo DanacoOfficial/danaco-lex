@@ -11,14 +11,14 @@ Katalog źródeł prawa wyznaczają art. 87 i 91 Konstytucji.
 
 | Źródło prawa | Publikator | Gałąź składu | Schemat w bazie |
 |---|---|---|---|
-| Konstytucja, ustawy, rozporządzenia | Dziennik Ustaw | `DzU/` | `akty` |
-| Akty prawa wewnętrznego, uchwały, obwieszczenia | Monitor Polski | `MP/` | `akty` |
-| Ratyfikowane umowy międzynarodowe | Dziennik Ustaw | `DzU/` | `akty` |
-| Prawo organizacji międzynarodowej | Dziennik Urzędowy UE | `DzUrzUE/` | — |
-| Akty prawa miejscowego | dzienniki urzędowe województw | `DzUrzWoj/` | `prawo_miejscowe_budowa` |
-| Akty resortowe | dzienniki urzędowe ministrów | `DzUrzMin/` | — |
-| Akty urzędów centralnych | dzienniki urzędowe urzędów | `DzUrzCentr/` | — |
-| Akty samorządów zawodowych | zbiory uchwał samorządów | `SamorzadZaw/` | — |
+| Konstytucja, ustawy, rozporządzenia | Dziennik Ustaw | `dziennik-ustaw/` | `akty` |
+| Akty prawa wewnętrznego, uchwały, obwieszczenia | Monitor Polski | `monitor-polski/` | `akty` |
+| Ratyfikowane umowy międzynarodowe | Dziennik Ustaw | `dziennik-ustaw/` | `akty` |
+| Prawo organizacji międzynarodowej | Dziennik Urzędowy UE | `dziennik-urzedowy-unii-europejskiej/` | — |
+| Akty prawa miejscowego | dzienniki urzędowe województw | `dzienniki-urzedowe-wojewodztw/` | `prawo_miejscowe_budowa` |
+| Akty resortowe | dzienniki urzędowe ministrów | `dzienniki-urzedowe-ministrow/` | — |
+| Akty urzędów centralnych | dzienniki urzędowe urzędów | `dzienniki-urzedowe-urzedow-centralnych/` | — |
+| Akty samorządów zawodowych | zbiory uchwał samorządów | `samorzady-zawodowe/` | — |
 | Interpretacje podatkowe | Krajowa Informacja Skarbowa | — | `interpretacje_budowa` |
 
 Obok prawodawstwa baza prowadzi orzecznictwo (`orzecznictwo`) oraz piśmiennictwo
