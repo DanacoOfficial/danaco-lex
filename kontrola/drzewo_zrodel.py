@@ -63,7 +63,7 @@ def main() -> int:
         if len(drugi) > 40:
             wiersze.append(f"- … i {len(drugi) - 40} dalszych")
     wiersze += ["", "## Kontrola zasady składu", ""]
-    wiersze.append(f"Plików innych niż `.txt` poza kwarantanną: **{len(obce)}**.")
+    wiersze.append(f"Plików innych niż `.txt`: **{len(obce)}**.")
     wiersze += [f"- `{o}`" for o in obce[:50]]
     WYNIK.write_text("\n".join(wiersze) + "\n", encoding="utf-8")
     print(f"zapisano {WYNIK}; plików spoza .txt: {len(obce)}")

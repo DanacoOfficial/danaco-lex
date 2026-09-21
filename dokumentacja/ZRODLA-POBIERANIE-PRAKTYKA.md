@@ -19,7 +19,7 @@ Dokument towarzyszący `ZRODLA-KANALY.md`. Tamten mówi **skąd i czy wolno**, t
 ## 1. Zasada nadrzędna: do składu wyłącznie się dopisuje
 
 Powtórzenie biegu **nie wymaga czyszczenia katalogu** — każdy pobieracz pomija pliki
-już zapisane. Plik wadliwy odkłada się do kwarantanny poza składem, **nie kasuje**.
+już zapisane. Plik wadliwy schodzi do katalogu zdjętych poza projektem, **nie kasuje się**.
 
 **Żadnego `rm`, `rmtree` ani `shutil.move` na ścieżkach pod `zrodla_biblioteka/`** — ani
 w kodzie, ani z ręki. Pliki robocze (PDF-y, bufory) trzymaj w `tempfile` poza składem.
@@ -34,7 +34,7 @@ sam pobieracz niczego nie kasuje.
 **Odzysk z kosza zostawia ślad w nazwie** (`2026-09-16T16-07-41-…_DzUrzCentr-abw_2019_00025.txt`),
 a taka nazwa nie jest adresem publikacyjnym, więc do składu nie należy. Po tamtym odzysku
 w ABW i GUM stało po dwa egzemplarze każdego aktu — identyczne co do bajtu (SHA-256,
-508 par); egzemplarze z przedrostkiem odłożono do `zrodla_biblioteka/kwarantanna/`.
+508 par); egzemplarze z przedrostkiem odłożono do kwarantanny (skasowanej 21.09.2026).
 
 ## 2. Droga tekstowa — nie trzymamy PDF-ów
 
@@ -49,7 +49,7 @@ pokrycie. Idzie do `_puste.txt` i jest pomijana przy wznowieniu.
 Tekst trafia **wprost do składu**, bez katalogu pośredniego:
 `zrodla_biblioteka/akty/DzUrzWoj/<województwo>/<rok>/DzUrzWoj-<województwo>_<rok>_<pozycja>.txt` (pozycja bez zer wiodących);
 pozycja z numerem zeszytu zapisuje się jako `<zeszyt>-<pozycja>`. Wykazy roczników
-i spisy pozycji bez warstwy tekstowej idą osobno, do `ewidencja/` — **to nie jest treść aktu**.
+i spisy pozycji bez warstwy tekstowej idą osobno, poza projekt — **to nie jest treść aktu**.
 
 ## 3. Równoległość — sufit ustala serwis, nie nasza maszyna
 

@@ -82,6 +82,7 @@ Instancje w `orzeczenia/`: `sad-najwyzszy`, `naczelny-sad-administracyjny`,
 | czy nazwy i układ trzymają regułę | `python-lex kontrola/kontrola_skladu.py` |
 | czy orzeczenia zgadzają się z bazą | `python-lex kontrola/pliki_orzeczen.py` |
 | czy akty oznaczają jednostki w treści | `python-lex kontrola/akty_bez_oznaczen.py` |
+| czy poza biblioteką nie leży materiał źródłowy | `python-lex kontrola/straznik_zrodel.py` |
 | czy źródła są domknięte wobec wykazów wydawców | `python-lex kontrola/zamkniecie_zrodel.py` (wykazy skasowane — kończy się kodem 2) |
 
 Opis stanu i tego, czego brakuje: `dokumentacja/ZRODLA-ZAMKNIECIE-I-UKLAD.md`.

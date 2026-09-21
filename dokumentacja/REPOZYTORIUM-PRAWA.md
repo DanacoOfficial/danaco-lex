@@ -38,10 +38,10 @@ da się odtworzyć bazę od zera (ustalenia Operatora z 19.09.2026):
 | `zrodla_biblioteka/interpretacje-podatkowe/<rok>/` | interpretacje podatkowe i pisma MF (1982–2016 z eureki, 2022–2026 z KIS) | `<sygnatura>_<data>_<DanacoLex>.txt`; eureka bez numeru DanacoLex — nadaje go wczytanie |
 | `zrodla_biblioteka/wzory-pism/` | wzory pism | `<nr>_<tytuł>.txt` |
 | `zrodla_biblioteka/pismiennictwo/` | pozostałe piśmiennictwo | — |
-| `zrodla_biblioteka/kwarantanna/` | pliki odłożone: wadliwe, zastąpione, cudze | — |
 
 Wykazy, metryki i dzienniki pochodzenia (`.tsv`, `.jsonl`, `.md`) leżą poza składem,
-w `ewidencja/`. Układ składu odwzorowuje wydawcę; układ wedle dziedzin daje usługa.
+poza projektem (`baza/miejsca.py`). Układ składu odwzorowuje wydawcę; układ wedle
+dziedzin daje usługa.
 
 Zasady, których pilnuje `kontrola/kontrola_skladu.py`:
 

@@ -132,4 +132,4 @@ Rozszerzenia: .txt 95
 
 ## Kontrola zasady składu
 
-Plików innych niż `.txt` poza kwarantanną: **0**.
+Plików innych niż `.txt`: **0**.

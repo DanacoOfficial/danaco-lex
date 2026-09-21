@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Orzeczenie stoi w gałęzi swojej instancji — wedle organu z metryczki.
+"""Pismo organu podatkowego wychodzi z gałęzi orzeczeń; rozjazd organów — zmierzony.
 
-Biegi przepisujące paczki rozstrzygały instancję z pól rekordu paczki. Gdy pola były
-puste albo rozjechane, plik szedł do `sady-powszechne-szczebel-nieustalony`, choć
-w jego własnej metryczce stoi „Sąd Okręgowy w Łodzi" albo „Sąd Rejonowy w Legionowie".
-Ten bieg czyta wiersz `Sąd:` gotowego pliku i przenosi go tam, gdzie należy — także
-pisma organów podatkowych, których naprawa 132 nie znała (Szef KAS, Dyrektor Izby
-Administracji Skarbowej).
+Dwie rzeczy w jednym biegu, bo obie czyta się z tej samej metryczki:
 
-Nazwa pliku nie zmienia się; przy zbiegu nazw dokłada się odcisk treści. Plik, którego
-metryczka mówi tylko „Sąd powszechny" albo nic, zostaje na miejscu — instancji się
-nie zgaduje.
+1. **Przenosi** pisma organów podatkowych, których naprawa 132 nie znała (Szef KAS,
+   Dyrektor Izby Administracji Skarbowej). Przeniesienie wymaga potwierdzenia w treści
+   („INTERPRETACJA INDYWIDUALNA", „WIĄŻĄCA INFORMACJA…"), nie samej nazwy organu.
+
+2. **Mierzy rozjazd organu**: plik stoi w gałęzi jednej instancji, a wiersz `Sąd:`
+   nazywa inną. Takich plików jest ~21 tys. i **nie są przenoszone**: próba z 21.09.2026
+   pokazała, że myli się tam metryczka, nie katalog — „III Ca 1713/19" (sygnatura Sądu
+   Okręgowego) ma w metryczce „Trybunał Konstytucyjny", bo kolumna `organ` w bazie
+   zastanej jest dla tych wierszy błędna. Przeniesienie pogorszyłoby stan. Rozjazd idzie
+   do wykazu jako wada do rozstrzygnięcia przy budowie bazy od nowa — wtedy instancję
+   rozstrzyga sygnatura z kodem repertorium, nie kolumna `organ`.
 
     python-lex baza/naprawy/134_instancja_wedle_metryczki.py --na-sucho
     python-lex baza/naprawy/134_instancja_wedle_metryczki.py --wykonaj
@@ -56,11 +59,20 @@ W_ORGAN_PODATKOWY = re.compile(
     r"|Dyrektor\s+Krajowej\s+Informacji\s+Skarbowej|Dyrektor\s+Izby\s+(Skarbowej|Celnej)"
     r"|Minister(?:stwo)?\s+Finansów|Naczelnik\s+Urzędu)", re.IGNORECASE)
 W_SAD = re.compile(r"^Sąd:\s*(.*)$", re.MULTILINE)
+# Treść potwierdza, że to pismo organu, a nie wyrok sądu w sprawie interpretacji.
+W_TRESC_PISMA = re.compile(
+    r"(INTERPRETACJA\s+INDYWIDUALNA|WIĄŻĄCA\s+INFORMACJA|Na\s+podstawie\s+art\.\s*14b"
+    r"|zmian[ay]\s+interpretacji\s+indywidualnej)", re.IGNORECASE)
 W_DATA = re.compile(r"^Data:\s*(\d{4})-\d{2}-\d{2}", re.MULTILINE)
 
 
 def instancja_pliku(naglowek: str) -> tuple[str, str] | None:
-    """(gałąź docelowa, powód) z wiersza `Sąd:` albo None, gdy nie ma czego rozstrzygać."""
+    """(gałąź docelowa, powód) z metryczki albo None, gdy nie ma czego rozstrzygać.
+
+    Powód `organ-podatkowy` znaczy „przenieś"; `rozjazd-organu` znaczy „zapisz w wykazie,
+    nie ruszaj" — wtedy gałąź docelowa jest tą, którą *nazywa metryczka*, a nie tą,
+    do której plik ma iść.
+    """
     m = W_SAD.search(naglowek)
     if not m:
         return None
@@ -68,10 +80,12 @@ def instancja_pliku(naglowek: str) -> tuple[str, str] | None:
     if not sad or sad.lower() in {"sąd powszechny", "sąd", "nieustalony"}:
         return None
     if W_ORGAN_PODATKOWY.search(sad):
+        if not W_TRESC_PISMA.search(naglowek):
+            return ("interpretacje-podatkowe", "organ-bez-potwierdzenia-w-tresci")
         return ("interpretacje-podatkowe", "organ-podatkowy")
     for wzor, galaz in SADY:
         if wzor in sad:
-            return (galaz, "sad-z-metryczki")
+            return (galaz, "rozjazd-organu")
     return None
 
 
@@ -94,6 +108,11 @@ def przetworz(zadanie: tuple[str, bool]) -> tuple[Counter, list[str]]:
         galaz, powod = wynik
         if galaz == biezaca:
             liczby["na-swoim-miejscu"] += 1
+            continue
+        if powod != "organ-podatkowy":
+            # Rozjazd organu i organ bez potwierdzenia w treści tylko się zapisuje.
+            liczby[powod] += 1
+            wiersze.append(f"{zrodlo}\t{galaz}\t{powod}")
             continue
         rok_m = W_DATA.search(naglowek)
         rok = rok_m.group(1) if rok_m else (czesci[1] if len(czesci) > 1 else "rok-nieustalony")
