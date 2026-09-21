@@ -54,8 +54,8 @@ POZYCJE = [
         "skrot-aktu-docelowego",
         "adresowanie",
         KRYTYCZNA,
-        "Akty samoistne po przepięciu UPOL bez skrótu i bez nazwy potocznej — "
-        "nie ma czym rozwiązać adresu",
+        ("Akty samoistne po przepięciu UPOL bez skrótu i bez nazwy potocznej — "
+        "nie ma czym rozwiązać adresu"),
         """select count(distinct a.id) from akty.akt a
            join naprawy.przypiecie_jednostka_20260915 p on p.akt_id = a.id
            where coalesce(a.skrot, '') = ''
@@ -85,8 +85,8 @@ POZYCJE = [
         "akt-z-jednostkami-bez-rozbioru",
         "tresc-aktow",
         KRYTYCZNA,
-        "Akty obowiązujące z tekstem, typu mającego jednostki redakcyjne "
-        "(rozporządzenie, ustawa, dekret, zarządzenie, uchwała), bez rozbioru",
+        ("Akty obowiązujące z tekstem, typu mającego jednostki redakcyjne "
+        "(rozporządzenie, ustawa, dekret, zarządzenie, uchwała), bez rozbioru"),
         # Pozycja zawężona 15.09.2026. Poprzednia liczyła wszystkie akty bez
         # jednostek — także postanowienia, obwieszczenia, komunikaty i ogłoszenia,
         # które jednostek redakcyjnych nie mają i mieć nie będą. Przy tamtej
@@ -102,8 +102,8 @@ POZYCJE = [
         "orzeczenie-tk-w-tabeli-aktow",
         "tresc-aktow",
         SREDNIA,
-        "Wyroki Trybunału Konstytucyjnego stojące w `akty.akt` — wada modelu, "
-        "nie zaległość rozbioru",
+        ("Wyroki Trybunału Konstytucyjnego stojące w `akty.akt` — wada modelu, "
+        "nie zaległość rozbioru"),
         # Wyrok Trybunału nie jest aktem normatywnym w sensie tej tabeli: nie ma
         # jednostek redakcyjnych, nie ma brzmień, nie podlega nowelizacji, a kolumna
         # `w_mocy` znaczy przy nim co innego niż przy ustawie. Dopóki tam stoją,
@@ -117,8 +117,8 @@ POZYCJE = [
         "akt-bez-jednostek-redakcyjnych",
         "tresc-aktow",
         NISKA,
-        "Akty obowiązujące z tekstem, których typ jednostek redakcyjnych nie ma "
-        "(postanowienie, obwieszczenie, komunikat, ogłoszenie) — nie ma czego rozbierać",
+        ("Akty obowiązujące z tekstem, których typ jednostek redakcyjnych nie ma "
+        "(postanowienie, obwieszczenie, komunikat, ogłoszenie) — nie ma czego rozbierać"),
         """select count(*) from akty.akt a
            join akty.akt_tekst t on t.akt_id = a.id
            where a.w_mocy
@@ -139,8 +139,8 @@ POZYCJE = [
         "akt-w-mocy-tekst-nie-wczytany",
         "tresc-aktow",
         WYSOKA,
-        "Akty obowiązujące i nienowelizowane, przy których rejestr ELI ma postać "
-        "tekstową, a tekstu nie wczytano — zaległość, nie granica źródła",
+        ("Akty obowiązujące i nienowelizowane, przy których rejestr ELI ma postać "
+        "tekstową, a tekstu nie wczytano — zaległość, nie granica źródła"),
         """select count(*) from akty.akt a where a.w_mocy
            and a.brak_tekstu_powod = 'nie-wczytano'""",
         0,
@@ -149,8 +149,8 @@ POZYCJE = [
         "akt-w-mocy-tylko-skan",
         "tresc-aktow",
         SREDNIA,
-        "Akty obowiązujące, przy których rejestr zna wyłącznie postać obrazową — "
-        "tekst wymaga OCR-u, nie pobrania",
+        ("Akty obowiązujące, przy których rejestr zna wyłącznie postać obrazową — "
+        "tekst wymaga OCR-u, nie pobrania"),
         """select count(*) from akty.akt a where a.w_mocy
            and a.brak_tekstu_powod in ('tylko-skan', 'ocr-nieuzyteczny')""",
         None,
@@ -159,8 +159,8 @@ POZYCJE = [
         "akt-w-mocy-tylko-brzmienie-oglaszane",
         "tresc-aktow",
         SREDNIA,
-        "Akty obowiązujące i nowelizowane, przy których rejestr ma wyłącznie "
-        "postać `H` — brzmienie sprzed nowelizacji, którego wziąć nie wolno",
+        ("Akty obowiązujące i nowelizowane, przy których rejestr ma wyłącznie "
+        "postać `H` — brzmienie sprzed nowelizacji, którego wziąć nie wolno"),
         """select count(*) from akty.akt a where a.w_mocy
            and a.brak_tekstu_powod = 'tylko-brzmienie-oglaszane'""",
         None,
@@ -204,8 +204,8 @@ POZYCJE = [
         "wada-tekstu-nieaktualna",
         "tresc-aktow",
         NISKA,
-        "Akty niosące wadę `najlepszy-tekst:*` mimo dobrego tekstu w bazie — "
-        "ślad po dawnym wyborze postaci, do sprzątnięcia",
+        ("Akty niosące wadę `najlepszy-tekst:*` mimo dobrego tekstu w bazie — "
+        "ślad po dawnym wyborze postaci, do sprzątnięcia"),
         """select count(*) from akty.akt a
            where a.wady && array['najlepszy-tekst-wadliwy',
                                  'najlepszy-tekst:zaslepka-html',
@@ -226,8 +226,8 @@ POZYCJE = [
         "orzeczenie-bez-tresci-z-kluczem",
         "tresc-orzeczen",
         KRYTYCZNA,
-        "Orzeczenia bez treści, które mają sygnaturę i datę — dopasowalne do plików "
-        "źródłowych — treść bierze się z plików biblioteki, bo paczki zdjęto)",
+        ("Orzeczenia bez treści, które mają sygnaturę i datę — dopasowalne do plików "
+        "źródłowych — treść bierze się z plików biblioteki, bo paczki zdjęto)"),
         """select count(*) from orzecznictwo.orzeczenie
            where coalesce(znakow_tresci, 0) = 0
              and sygnatura_norm is not null and data_orzeczenia is not null""",
@@ -237,9 +237,9 @@ POZYCJE = [
         "orzeczenie-tresc-poza-baza",
         "tresc-orzeczen",
         WYSOKA,
-        "Orzeczenia oznaczone jako `tresc-jeszcze-niepobrana` — w większości "
+        ("Orzeczenia oznaczone jako `tresc-jeszcze-niepobrana` — w większości "
         "zaległość wczytania, nie pobrania (pliki: TSUE 14 094/14 094, "
-        "ETPCz 6 217/9 576; razem 20 311 z 23 670 leży w `zrodla/`)",
+        "ETPCz 6 217/9 576; razem 20 311 z 23 670 leży w `zrodla/`)"),
         """select count(*) from orzecznictwo.orzeczenie
            where wady && array['tresc-jeszcze-niepobrana']""",
         0,
@@ -312,8 +312,8 @@ POZYCJE = [
         "teza-bez-wektora",
         "wektory",
         KRYTYCZNA,
-        "Tezy poza wyszukiwaniem po znaczeniu — różnica wobec liczby punktów "
-        "w kolekcji pod aliasem `tezy`",
+        ("Tezy poza wyszukiwaniem po znaczeniu — różnica wobec liczby punktów "
+        "w kolekcji pod aliasem `tezy`"),
         # Do kolekcji nie wchodzą tezy oznaczone jako duplikat ani wstrzymane
         # decyzją 35 (`do_ponownej_ekstrakcji`), więc różnica liczona wobec
         # wszystkich tez pokazywałaby brak, którego nie ma.
@@ -328,8 +328,8 @@ POZYCJE = [
         "orzeczenie-bez-wektora",
         "wektory",
         KRYTYCZNA,
-        "Orzeczenia poza wyszukiwaniem po znaczeniu — różnica wobec liczby punktów "
-        "w kolekcji pod aliasem `orzeczenia`",
+        ("Orzeczenia poza wyszukiwaniem po znaczeniu — różnica wobec liczby punktów "
+        "w kolekcji pod aliasem `orzeczenia`"),
         # Wektor orzeczenia liczy się z jego treści, a treści w bazie nie ma —
         # dopóki nie wejdzie, ta pozycja mierzy zaległość wczytania, nie liczenia.
         ("qdrant:orzeczenia",
@@ -341,8 +341,8 @@ POZYCJE = [
         "jednostka-bez-wektora",
         "wektory",
         WYSOKA,
-        "Jednostki w mocy i nieuchylone bez wektora — różnica wobec liczby punktów "
-        "w kolekcji pod aliasem `przepisy`",
+        ("Jednostki w mocy i nieuchylone bez wektora — różnica wobec liczby punktów "
+        "w kolekcji pod aliasem `przepisy`"),
         # Poprzednia postać tej pozycji odejmowała od liczby jednostek stałą 90043
         # wpisaną w zapytanie. Miara stała więc w miejscu niezależnie od tego, ile
         # punktów naprawdę jest w kolekcji, i liczyła wszystkie jednostki, także
@@ -358,8 +358,8 @@ POZYCJE = [
         "kolekcja-testowa-qdrant",
         "wektory",
         NISKA,
-        "Punkty w kolekcjach testowych Qdranta (`lex_przepisy_rozczl`, "
-        "`lex_przepisy_trzy`) — do skasowania po decyzji o postaci wektora",
+        ("Punkty w kolekcjach testowych Qdranta (`lex_przepisy_rozczl`, "
+        "`lex_przepisy_trzy`) — do skasowania po decyzji o postaci wektora"),
         # Pozycja stała dotąd jako „poza-baza" z pustym zapytaniem, więc rejestr
         # o niej wspominał, ale niczego nie mierzył. Liczbę punktów da się
         # odczytać z Qdranta tak samo jak dla kolekcji produkcyjnych.
@@ -460,8 +460,8 @@ def zapisz_md(wyniki: list[dict], chwila: str) -> None:
     wiersze = [
         "# Rejestr luk bazy `lex`",
         "",
-        f"Pomiar: **{chwila}** · pozycji: **{len(wyniki)}** · "
-        f"otwartych: **{sum(1 for w in wyniki if w['stan'] == 'otwarte')}**",
+        (f"Pomiar: **{chwila}** · pozycji: **{len(wyniki)}** · "
+        f"otwartych: **{sum(1 for w in wyniki if w['stan'] == 'otwarte')}**"),
         "",
         "Rejestr powstaje z `kontrola/rejestr_luk.py`. Każda pozycja ma zapytanie",
         "mierzące, wartość graniczną i wagę. Pozycje bez granicy są mierzone",

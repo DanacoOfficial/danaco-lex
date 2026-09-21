@@ -157,8 +157,8 @@ _ORGANY = [
     (rf"SAD{_INFL}\s+NAJWYZSZ{_INFL}", "SN"),
     (rf"TRYBUNAL{_INFL}\s+KONSTYTUCYJN{_INFL}", "TK"),
     (rf"(?:EUROPEJSK{_INFL}\s+)?TRYBUNAL{_INFL}\s+PRAW\s+CZLOWIEKA", "ETPCz"),
-    (rf"TRYBUNAL{_INFL}\s+SPRAWIEDLIWOSCI(?:\s+UNII\s+EUROPEJSKIEJ|\s+WSPOLNOT\s+EUROPEJSKICH"
-     rf"|\s+UE\b|\s+WE\b)?", "TSUE"),
+    ((rf"TRYBUNAL{_INFL}\s+SPRAWIEDLIWOSCI(?:\s+UNII\s+EUROPEJSKIEJ|\s+WSPOLNOT\s+EUROPEJSKICH"
+     rf"|\s+UE\b|\s+WE\b)?"), "TSUE"),
     (rf"SAD{_INFL}\s+(?:PIERWSZEJ\s+INSTANCJI|UNII\s+EUROPEJSKIEJ)", "TSUE"),
     (rf"KRAJOW{_INFL}\s+IZB{_INFL}\s+ODWOLAWCZ{_INFL}", "KIO"),
     (rf"NACZELN{_INFL}\s+SAD{_INFL}\s+ADMINISTRACYJN{_INFL}", "NSA"),
@@ -166,8 +166,8 @@ _ORGANY = [
     (rf"SAD{_INFL}\s+APELACYJN{_INFL}", "SA"),
     (rf"SAD{_INFL}\s+OKREGOW{_INFL}", "SO"),
     (rf"SAD{_INFL}\s+REJONOW{_INFL}", "SR"),
-    (rf"SAD{_INFL}(?:\s+(?:OCHRONY\s+)?KONKURENCJI\s+I\s+KONSUMENTOW|\s+GOSPODARCZ{_INFL}"
-     rf"|\s+WOJSKOW{_INFL}|\s+DYSCYPLINARN{_INFL}|\s+PRACY\b)?", None),
+    ((rf"SAD{_INFL}(?:\s+(?:OCHRONY\s+)?KONKURENCJI\s+I\s+KONSUMENTOW|\s+GOSPODARCZ{_INFL}"
+     rf"|\s+WOJSKOW{_INFL}|\s+DYSCYPLINARN{_INFL}|\s+PRACY\b)?"), None),
     (rf"TRYBUNAL{_INFL}", None),
     (r"SOKIK\b", None),
     (r"TSUE\b|TSWE\b|ETS\b|TS\b", "TSUE"),

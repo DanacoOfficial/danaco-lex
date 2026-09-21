@@ -936,8 +936,8 @@ def sprawdz_graf(baza: Baza, raport: Raport, limit_s: int) -> dict:
 BRAKI = [
     ("orzeczenia bez gałęzi prawa (`galaz IS NULL`)", "orzecznictwo.orzeczenie",
      "galaz IS NULL", OCZEKIWANE["orzeczenia_bez_galezi"],
-     "naprawa N5 zamknięta słownikiem gałęzi v3 (decyzja 46): pokrycie 97,89 %; "
-     "reszty nie da się wyprowadzić z metryki — kod spoza starej bazy albo brak sygnatury"),
+     ("naprawa N5 zamknięta słownikiem gałęzi v3 (decyzja 46): pokrycie 97,89 %; "
+     "reszty nie da się wyprowadzić z metryki — kod spoza starej bazy albo brak sygnatury")),
     ("orzeczenia bez sądu (`sad_id IS NULL`)", "orzecznictwo.orzeczenie",
      "sad_id IS NULL", 506_506, "każda pozycja ma wiersz w `wspolne.kolejka_reczna`"),
     ("orzeczenia bez wydziału (`wydzial_id IS NULL`)", "orzecznictwo.orzeczenie",
@@ -946,9 +946,9 @@ BRAKI = [
      "tresc IS NULL", None, "ładowanie treści z korpusów to osobny bieg `orzeczenia_tresc.py`"),
     ("orzeczenia bez przepisu głównego", "orzecznictwo.orzeczenie",
      "przepis_glowny_id IS NULL", 868_296 + 60_277,
-     "868 296 ze źródłem `brak` (863 409 nie ma w źródle żadnego powołania, "
+     ("868 296 ze źródłem `brak` (863 409 nie ma w źródle żadnego powołania, "
      "5 231 ma powołanie nierozwiązywalne) + 60 277 `jednostka-poza-aktem`, "
-     "czyli przepis wskazany, ale jednostki nie ma w `akty.jednostka`"),
+     "czyli przepis wskazany, ale jednostki nie ma w `akty.jednostka`")),
     ("orzeczenia ze źródłem przepisu głównego `brak`", "orzecznictwo.orzeczenie",
      "przepis_glowny_zrodlo = 'brak'", 868_296, "zgodne z metryką etapu 8.1"),
     ("orzeczenia bez źródła przepisu głównego (`jednostka-poza-aktem`)",
@@ -966,8 +966,8 @@ BRAKI = [
      None, ""),
     ("komentarze bez jednostki (`jednostka_id IS NULL`)", "pismiennictwo.komentarz",
      "jednostka_id IS NULL", None,
-     "927 skrótów aktów nie ma jeszcze odpowiednika w `akty.akt_oznaczenie`; "
-     "komentarz zostaje z powodem w kolejce"),
+     ("927 skrótów aktów nie ma jeszcze odpowiednika w `akty.akt_oznaczenie`; "
+     "komentarz zostaje z powodem w kolejce")),
     ("komentarze oznaczone jako duplikat starej bazy", "pismiennictwo.komentarz",
      "duplikat_starej_bazy", 997, "oznaczone, nie usuwane (decyzja Operatora)"),
     ("linie bez przypiętej jednostki", "pismiennictwo.linia", "jednostka_id IS NULL",
@@ -982,9 +982,9 @@ BRAKI = [
     # = 747 362 co do wiersza, i żaden z 20 785 wierszy odzysku tam nie wpadł.
     ("tezy bez klasyfikacji postaci (`postac IS NULL`)", "pismiennictwo.teza",
      "postac IS NULL", 0,
-     "112 448 autotez dostało `postac = 'teza'` 15.09 (`baza/naprawy/02-autotezy-postac.sql`), "
+     ("112 448 autotez dostało `postac = 'teza'` 15.09 (`baza/naprawy/02-autotezy-postac.sql`), "
      "43 887 tez Portalu tak samo — źródło nie niesie u nich `postac`; regułę ma "
-     "dziś ładowacz (`POSTAC_DOMYSLNA`), proweniencję niesie `pochodzenie`"),
+     "dziś ładowacz (`POSTAC_DOMYSLNA`), proweniencję niesie `pochodzenie`")),
 ]
 
 
@@ -1105,22 +1105,22 @@ def formatuj(wartosc) -> str:
 # Kto domyka daną czerwoną kontrolę — dopisywane do sekcji „Co blokuje publikację".
 KTO_DOMYKA = [
     ("kolejka ręczna = 1 107 478",
-     "rozdz. 7 — ładowacz tez ma zapisywać odkład do "
-     "`wspolne.kolejka_reczna`, a nie tylko do metryki pliku"),
+     ("rozdz. 7 — ładowacz tez ma zapisywać odkład do "
+     "`wspolne.kolejka_reczna`, a nie tylko do metryki pliku")),
     ("`orzecznictwo.cytowanie` wobec metryki",
-     "rozdz. 9.1 — agent grafu: policzyć, ile krawędzi odpadło na więzie obcym "
-     "(cel spoza wykazu v4) i zapisać liczbę w metryce"),
+     ("rozdz. 9.1 — agent grafu: policzyć, ile krawędzi odpadło na więzie obcym "
+     "(cel spoza wykazu v4) i zapisać liczbę w metryce")),
     ("graf — krawędzi ze źródła",
      "rozdz. 9.1 — agent grafu: tablica rozjechała się z własną metryką ładowacza"),
     ("graf — przesłanka krawędzi",
-     "rozdz. 9.1 — dołożyć kolumnę `przeslanka` do `orzecznictwo.cytowanie`, "
-     "inaczej reguły 80 640 krawędzi nie da się wymusić w bazie ani sprawdzić"),
+     ("rozdz. 9.1 — dołożyć kolumnę `przeslanka` do `orzecznictwo.cytowanie`, "
+     "inaczej reguły 80 640 krawędzi nie da się wymusić w bazie ani sprawdzić")),
     ("gałęzie prawa niezatwierdzone",
-     "Operator — zatwierdzenie słownika gałęzi v3; do tego czasu plan 15 zakazuje "
-     "zmiany nazw schematów"),
+     ("Operator — zatwierdzenie słownika gałęzi v3; do tego czasu plan 15 zakazuje "
+     "zmiany nazw schematów")),
     ("autotezy wstrzymane z nadanym numerem",
-     "rozdz. 10 — rejestr DanacoLex pomija autotezy z "
-     "`powod_wstrzymania = 'blad-galezi-bez-zakotwiczenia'` (decyzja 35)"),
+     ("rozdz. 10 — rejestr DanacoLex pomija autotezy z "
+     "`powod_wstrzymania = 'blad-galezi-bez-zakotwiczenia'` (decyzja 35)")),
     ("numer DanacoLex — rodzaj `autoteza`",
      "rozdz. 10 — ta sama przyczyna co wyżej: 446 numerów nadanych wbrew decyzji 35"),
 ]

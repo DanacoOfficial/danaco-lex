@@ -83,9 +83,9 @@ def main() -> int:
     # Kategorie dokumentow
     kategorie = [
         ("akty-prawne", "Akty prawne",
-         "SELECT (SELECT count(*) FROM akty.akt)+(SELECT count(*) FROM prawo_miejscowe_budowa.akt_miejscowy)"
+         ("SELECT (SELECT count(*) FROM akty.akt)+(SELECT count(*) FROM prawo_miejscowe_budowa.akt_miejscowy)"
          "+(SELECT count(*) FROM prawo_ue_budowa.akt_ue)+(SELECT count(*) FROM dzienniki_resortowe_budowa.akt_resortowy)"
-         "+(SELECT count(*) FROM samorzady_budowa.akt)"),
+         "+(SELECT count(*) FROM samorzady_budowa.akt)")),
         ("orzeczenia", "Orzeczenia i pisma urzędowe", "SELECT count(*) FROM orzecznictwo.orzeczenie"),
         ("tezy", "Tezy z piśmiennictwa", "SELECT count(*) FROM pismiennictwo.teza"),
         ("linie", "Linie orzecznicze", "SELECT count(*) FROM pismiennictwo.linia"),

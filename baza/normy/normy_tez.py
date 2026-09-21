@@ -106,24 +106,24 @@ DSN = os.environ.get("LEX_DSN", "host=127.0.0.1 dbname=lex user=lex_budowa")
 # wejdzie do warstwy 1 — kod etapu 2 i 5 ma je czytać stąd, nie przepisywać.
 # --------------------------------------------------------------------------------------
 ZALOZENIA_DO_POTWIERDZENIA = (
-    "ROZSTRZYGNIĘTE 15.09 (decyzja Operatora „lepiej kiepska teza niż żadna”): do warstwy 1 "
+    ("ROZSTRZYGNIĘTE 15.09 (decyzja Operatora „lepiej kiepska teza niż żadna”): do warstwy 1 "
     "wchodzą także tezy z bramka='nie-przeszla' (33 840 tez, 17 032 orzeczeń), z flagą "
     "`kontrola-cytatu` do odróżnienia w wyświetleniu. Zostaje warunek postac='teza' "
     "i duplikat_do IS NULL; autotezy z pismiennictwo.autoteza tylko do_publikacji. "
-    "Tezy odfiltrowane zostają w tabelach norm z oznaczeniem.",
+    "Tezy odfiltrowane zostają w tabelach norm z oznaczeniem."),
     "DO POTWIERDZENIA: norma z teza-yaml jest normą tezy bazy zastanej.",
-    "DO POTWIERDZENIA: Portal <references> NIE jest normą tezy (to przepisy całego "
-    "orzeczenia); normą tezy Portalu jest wyłącznie <legalBasis>.",
-    "DO POTWIERDZENIA: akty historyczne („k.k. z 1969 r.”, „d.k.p.k.”) tylko przy jawnym "
-    "zapisie; data orzeczenia nie wybiera aktu.",
-    "DO POTWIERDZENIA: metoda heurystyczna rozbioru wchodzi do warstwy 1 tylko, gdy "
-    "weryfikacja próby da ≥ 98 % trafnych przypięć.",
-    "DO POTWIERDZENIA: warstwa 2 to orzeczenie.przepis_glowny_id; warstwa 3 to "
-    "orzecznictwo.powolanie BEZ zrodlo='tekst'.",
-    "DO POTWIERDZENIA: w warstwie 1 norma wiodąca (pierwszy człon normy) idzie przed "
-    "poboczną.",
-    "DO POTWIERDZENIA: skróty „u.o.k.k.”/„uokik” bez roku → ustawa z 16.02.2007 "
-    "(DU/2007/331); „art. 8 uokik” w znaczeniu ustawy z 2000 r. da fałszywe przypięcie.",
+    ("DO POTWIERDZENIA: Portal <references> NIE jest normą tezy (to przepisy całego "
+    "orzeczenia); normą tezy Portalu jest wyłącznie <legalBasis>."),
+    ("DO POTWIERDZENIA: akty historyczne („k.k. z 1969 r.”, „d.k.p.k.”) tylko przy jawnym "
+    "zapisie; data orzeczenia nie wybiera aktu."),
+    ("DO POTWIERDZENIA: metoda heurystyczna rozbioru wchodzi do warstwy 1 tylko, gdy "
+    "weryfikacja próby da ≥ 98 % trafnych przypięć."),
+    ("DO POTWIERDZENIA: warstwa 2 to orzeczenie.przepis_glowny_id; warstwa 3 to "
+    "orzecznictwo.powolanie BEZ zrodlo='tekst'."),
+    ("DO POTWIERDZENIA: w warstwie 1 norma wiodąca (pierwszy człon normy) idzie przed "
+    "poboczną."),
+    ("DO POTWIERDZENIA: skróty „u.o.k.k.”/„uokik” bez roku → ustawa z 16.02.2007 "
+    "(DU/2007/331); „art. 8 uokik” w znaczeniu ustawy z 2000 r. da fałszywe przypięcie."),
 )
 
 PROG_METODY_HEURYSTYCZNEJ = 0.98

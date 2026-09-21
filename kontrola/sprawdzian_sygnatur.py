@@ -97,10 +97,10 @@ NIE_SYGNATURY = [
     "I 12/20", "i 12/20", "renta 3/4", "kara 2/3 wymiaru", "zasiedzenie 20/30 lat",
     "podatek 23/8 procent", "Uchwała nr 123/20", "Uchwała Nr XII/123/2020", "Sprawa 123/20",
     "Sygn. akt 12/20", "ca 12/20", "art. 12/20 kc",
-    "W niniejszej sprawie postanowieniem z dnia 29 czerwca 2004 r. (sygn. akt II SA/Wr 2831/03) "
-    "Wojewódzki Sąd Administracyjny oddalił",
-    "Wyrok Sądu Apelacyjnego w Warszawie z dnia 19 września 2018 r., sygn. akt I ACa 470/17, "
-    "orzeka, że strona, która przegrała",
+    ("W niniejszej sprawie postanowieniem z dnia 29 czerwca 2004 r. (sygn. akt II SA/Wr 2831/03) "
+    "Wojewódzki Sąd Administracyjny oddalił"),
+    ("Wyrok Sądu Apelacyjnego w Warszawie z dnia 19 września 2018 r., sygn. akt I ACa 470/17, "
+    "orzeka, że strona, która przegrała"),
 ]
 
 
