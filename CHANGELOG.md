@@ -176,6 +176,13 @@ pomyliła baza zastana — wpisała numer sprawy sądowej o tę interpretację.
 i 193 024 interpretacji; bez numeru stoi 344 910 orzeczeń i 295 249 interpretacji —
 to materiał dociągnięty po ostatnim wczytaniu, do wprowadzenia przy budowie bazy od nowa.
 
+**Trzy kontrole liczyły zera albo nie wstawały** — wszystkie z tego samego powodu:
+katalogi publikatorów noszą pełne nazwy, a bramka wejścia stoi w `produkcja/bramka/`.
+Poprawione: `kontrola/zgodnosc_galezi.py` (liczyło zera), `kontrola/metryka_bazy.py`
+(każda gałąź i każde województwo wychodziło na zero plików), `kontrola/sprawdzian_sygnatur.py`
+i `produkcja/bramka/wskaznik_trafien.py` (korzeń projektu o poziom za wysoko),
+`kontrola/rozjazd_samorzady.py` (wymagał zmiennej środowiska). Wszystkie przechodzą.
+
 **Kontrole zamykające**: skład aktów 2 035 863 plików — po dołożeniu metryczek
 (naprawa 135) kontrola przechodzi **czysto**, wcześniej 14 naruszeń progu długości;
 treść aktów wobec bazy (`kontrola/rozjazd_sklad_baza.py`, przepięty: odcina metryczkę
