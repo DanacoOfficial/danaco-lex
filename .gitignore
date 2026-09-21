@@ -1,48 +1,40 @@
-# Materiał źródłowy. Nigdy do repozytorium.
-# 21.09.2026: katalog przemianowany na zrodla_biblioteka; /zrodla to dowiązanie
-# zgodności dla żywych usług, do zdjęcia po przepisaniu ścieżek w kodzie.
-/zrodla_biblioteka/
-# Opis biblioteki to dokumentacja, nie materiał — wchodzi do repozytorium.
-!/zrodla_biblioteka/
+# Biblioteka źródeł — majątek, nigdy do repozytorium. Do gita wchodzi tylko jej opis,
+# bo umowa o bibliotece musi być wersjonowana razem z kodem.
 /zrodla_biblioteka/*
 !/zrodla_biblioteka/README.md
-/zrodla
 
-# Migawka bazy zastanej i paczki przenosin — materiał odniesienia, odłożony na bok.
-/stara-baza/
+# Dane produkcyjne: klaster PostgreSQL, skład Qdranta, archiwum WAL, kopie, sekrety.
+/bazy-danych/
 
-# Wyniki biegow weryfikacji i naprawy — to dane, nie kod. Kod zostaje.
-/weryfikacja/**/wynik/
-/weryfikacja/**/wyniki/
-/weryfikacja/**/dziennik/
-/weryfikacja/**/*.jsonl
-/weryfikacja/**/*.json
-/weryfikacja/**/*.zst
-!/weryfikacja/**/konfiguracja*.json
+# Wyniki biegów, wykazy i metryki leżą poza projektem (baza/miejsca.py). Gdy jakiś
+# bieg mimo to zapisze coś do projektu, to nie wchodzi do repozytorium.
+/kontrola/**/*.jsonl
+/kontrola/**/*.tsv
+/kontrola/**/*.txt
+/kontrola/**/*.lst
+/kontrola/**/*.sha256
+*.przed-*
+*.pkl
 
-# Wytwory: indeksy, wektory, bufory pobierania.
-# (Blok /bazy/** usuniety 16.09.2026 — katalog nie istnieje, dane produkcyjne
-#  leza w /bazy-danych/, ignorowanym nizej.)
-/pobrane/
-/tmp/
-# Indeks przejściowy usługi zapytań (rozdz. 13) — odtwarzalny z zrodla/
-# poleceniem `python -m uslugi.zapytania.buduj_indeksy`; rząd 4 GB.
-/uslugi/indeksy/
+# Stan biegów aktualizacji produkcji — kod i odpisy jednostek zostają, stan nie.
+/produkcja/aktualizacje/dodane/
+/produkcja/aktualizacje/cofniete/
 
-# Sekrety — do ~/.sekrety, nigdy do projektu.
+# Sekrety — nigdy do projektu.
 *.env
+!/produkcja/**/*.env.wzor
 .env
 *.pem
 *.key
 id_ed25519*
 *-api.conf
 
-# Środowiska i bufory języków.
+# Środowiska i bufory narzędzi.
 .venv/
+venv/
+node_modules/
 __pycache__/
 *.py[cod]
-node_modules/
-/target/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
@@ -52,120 +44,3 @@ node_modules/
 *.lock
 *.pid
 *.out
-/.narzedzia/
-
-# Dane robocze w katalogowanie/ — wyniki biegów, nie kod (kanoniczne dane leżą w zrodla/).
-/katalogowanie/autotezy/wyniki/
-/katalogowanie/autotezy/wyniki-poprawione/
-/katalogowanie/autotezy/komplet-do-odbioru/*.jsonl
-/katalogowanie/dedup-WSA-NSA/wynik/*.jsonl
-/katalogowanie/korekty-dat-proweniencja/**/*.jsonl
-/katalogowanie/ocr-akty/**/slowa.txt
-/katalogowanie/ocr-akty/**/strony-do-ocr.tsv
-/katalogowanie/ocr-akty/**/formy.pkl
-/katalogowanie/pobieranie-*/**/*.jsonl
-/katalogowanie/pobieranie-*/**/*.tsv
-/katalogowanie/**/pobrane/
-/katalogowanie/**/venv/
-/pozyskiwanie/tk/ids-do-pobrania.txt
-/katalogowanie/autotezy/paczka-korekcyjna-galezi/paczki/
-/katalogowanie/autotezy/paczka-korekcyjna-galezi/wykaz-1229.*
-/katalogowanie/korekty-dat-proweniencja/**/*.json
-/katalogowanie/ocr-akty/**/wyniki.tsv
-*.pkl
-
-# Kopie zapasowe hardlink przed poprawkami (dane, nie kod).
-/katalogowanie/autotezy/komplet-do-odbioru/*.jsonl.*
-*.przed-*
-/katalogowanie/autotezy/korekta-galezi/teksty*
-/katalogowanie/autotezy/korekta-galezi/ids.json
-
-# Wektory — surowe pliki policzone na podach (odtwarzalne).
-/zrodla/wyciag/wektory/*.f32
-/zrodla/wyciag/wektory/*.pozycja
-/zrodla/wyciag/wektory/etykiety-*.jsonl
-/zrodla/wyciag/wektory/s?.jsonl
-/zrodla/wyciag/wektory/shard-*.jsonl
-/zrodla/wyciag/wektory/skrot-eli.json
-
-# Wyniki pośrednie ładowania rozdz. 8–9 — dane, nie kod. Metryki i próbki zostają.
-/baza/dane-posrednie/*.tsv
-/baza/dane-posrednie/*.tsv.zst
-/baza/dane-posrednie/powolania/
-/baza/dane-posrednie/powolania-czesci/
-!/baza/dane-posrednie/METRYKA-*.json
-!/baza/dane-posrednie/KONTROLA-*.json
-!/baza/dane-posrednie/PROBKA-*.jsonl
-
-# Wyniki pośrednie ładowania rozdz. 5 (akty) — pełne teksty i materiał brzmień.
-# To dane, nie kod: 3,2 GB odtwarzalne biegiem `baza/ladowanie/akty_tekst.py`
-# i `akty_jednostki.py`. Metryki biegów leżą w `dzienniki/`.
-/baza/dane-posrednie/akty/
-
-# Wyniki pośrednie rozdz. 8 v2 — 578 MB TSV, odtwarzalne biegiem powołań.
-/baza/dane-posrednie/powolania-v2/
-
-# Zrzuty rejestru DanacoLex do COPY — dane, nie dziennik (293 MB).
-# Suma kontrolna obok zostaje, bo waży 87 bajtów i pozwala sprawdzić zrzut.
-
-# ---- Porzadek katalogu (sprzatanie 15.09.2026) ----------------------------
-# Dane posrednie budowy: 5,1 GB TSV/JSONL odtwarzalne z `zrodla/`.
-/baza/dane-posrednie/
-# Wykazy OCR wczytywane przez ladowarki aktow (25 MB).
-# Dzienniki biegow: artefakty uruchomieniowe, nie kod.
-# Dane produkcyjne i kopie — nigdy do repozytorium.
-/bazy-danych/
-# Cache narzedzi.
-__pycache__/
-*.pyc
-.ruff_cache/
-.pytest_cache/
-
-# ---- Wciagniecie kodu katalogowanie/ weryfikacja/ kontrola/ (16.09.2026) ----
-# Zasada: do repozytorium wchodzi KOD (.py .sh .ts .sql), SCHEMATY, TESTY
-# i DOKUMENTACJA (.md). Wyniki biegow — teksty tez, wykazy, oceny, bufory
-# postepu, wyciagi OCR — sa danymi odtwarzalnymi z `zrodla/` i zostaja poza.
-/katalogowanie/**/*.jsonl
-/katalogowanie/**/*.json
-/katalogowanie/**/*.tsv
-/katalogowanie/**/*.txt
-/katalogowanie/**/*.sha256
-/katalogowanie/**/*.zst
-/katalogowanie/**/*.err
-/katalogowanie/ocr-akty/*/metody/
-/katalogowanie/ocr-akty/*/wiersze/
-/katalogowanie/autotezy/reczne/
-/katalogowanie/autotezy/*/wyniki/
-/katalogowanie/autotezy/*/paczki/
-/kontrola/**/*.jsonl
-/kontrola/**/*.json
-/kontrola/**/*.tsv
-/kontrola/**/*.txt
-/kontrola/**/*.sha256
-/weryfikacja/**/*.tsv
-/weryfikacja/**/*.txt
-/weryfikacja/**/*.sha256
-/dokumentacja/architektura-docelowa/**/*.txt
-/dokumentacja/architektura-docelowa/**/*.jsonl
-/dokumentacja/architektura-docelowa/**/*.tsv
-
-# Znaczniki biegow (pliki bez rozszerzenia, stan uruchomienia).
-/katalogowanie/autotezy/**/STOP
-/katalogowanie/autotezy/**/ZAREZERWOWANE-DO
-/katalogowanie/ocr-akty/*/start
-# Bufor postepu pobierania TK — stan biegu, nie kod (byl omylkowo sledzony).
-/pozyskiwanie/tk/postep-pelny.json
-
-# Warstwa produkcyjna: kod silnikow, skrypty i ODPISY jednostek systemd naleza
-# do repozytorium (sa jedynym opisem tego, co stoi na produkcji). Poza gitem
-# zostaja tylko sekrety i stan biegow aktualizacji.
-/produkcja/**/*.env
-!/produkcja/**/*.env.wzor
-/produkcja/aktualizacje/dodane/
-/produkcja/aktualizacje/cofniete/
-
-# Wykazy robocze kontroli — dane biegów, nie kod
-kontrola/*.lst
-
-# Katalogi cofnięcia biegów naprawczych — dane, nie kod
-/baza/robocze/
