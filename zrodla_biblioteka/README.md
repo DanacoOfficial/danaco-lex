@@ -11,8 +11,8 @@ Stan na 21.09.2026 (`kontrola/drzewo_zrodel.py`):
 | Gałąź | Plików `.txt` |
 |---|---:|
 | `akty` | 2 035 863 |
-| `orzeczenia` | 2 874 919 |
-| `interpretacje-podatkowe` | 488 168 |
+| `orzeczenia` | 2 874 814 |
+| `interpretacje-podatkowe` | 488 273 |
 | `pismiennictwo` | 45 731 |
 | `komentarze` | 8 049 |
 | `linie-orzecznicze` | 1 115 |
