@@ -1,9 +1,9 @@
 # Repozytorium prawa Danaco LEX
 
 Dokument opisuje, co repozytorium zawiera, jak jest zbudowane i jakimi regułami
-się rządzi. Stan liczbowy: `dokumentacja/METRYKA-BAZY.md` (odświeżany poleceniem
-`python3 kontrola/metryka_bazy.py`), drzewo składu: `dokumentacja/DRZEWO-BIBLIOTEKI.md`
-(`python3 kontrola/drzewo_zrodel.py`).
+się rządzi. Stan liczbowy bazy: `python-lex kontrola/metryka_bazy.py` (wynik do katalogu
+biegów), drzewo biblioteki: `dokumentacja/DRZEWO-BIBLIOTEKI.md`
+(`python-lex kontrola/drzewo_zrodel.py`).
 
 ## Zakres: prawo obowiązujące w Rzeczypospolitej Polskiej
 
@@ -47,9 +47,9 @@ Zasady, których pilnuje `kontrola/kontrola_skladu.py`:
 
 1. **Jeden akt w jednym wydaniu = jeden plik w jednym miejscu.** Bez dowiązań,
    bez kopii w katalogach roboczych, bez drugiego składu obok.
-2. **Wyłącznie pliki tekstowe.** PDF jest postacią przejściową i znika po
-   wyciągnięciu treści; pętla `kontrola/potok_sprzatania.py` usuwa te, dla
-   których tekst już stoi w składzie.
+2. **Wyłącznie pliki tekstowe.** PDF i HTML są postacią przejściową: po wyciągnięciu
+   treści do `.txt` materiał pobrania schodzi poza projekt. W bibliotece od 21.09.2026
+   nie ma ani jednego pliku innego niż `.txt` (`kontrola/umowa_biblioteki.py`).
 3. **Nazwa pliku to oznaczenie publikacyjne nadane przez wydawcę.** Nigdy nasze
    oznaczenie, bez przyrostków, bez nazwy Danaco i bez zer wiodących:
    `DzU_1997_553.txt`, `DzUrzWoj-zachodniopomorskie_2025_1853.txt`,
