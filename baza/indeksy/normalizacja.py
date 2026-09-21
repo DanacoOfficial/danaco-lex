@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Normalizacja numeru przepisu — wspólna dla toru dosłownego poza bazą i w bazie.
 
-Tor dosłowny działa dziś na pliku `zrodla/wyciag/wektory/indeks-doslowny.json`
+Tor dosłowny działa dziś na pliku pliku indeksu dosłownego z katalogu roboczego (`baza/miejsca.py`)
 (55 164 klucze, zapytania adresowane 4/4). Indeks w PostgreSQL ma go zastąpić,
 więc obie strony muszą normalizować numer tak samo — inaczej wyniki się rozjadą.
 

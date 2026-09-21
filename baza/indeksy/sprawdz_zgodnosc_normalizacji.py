@@ -5,7 +5,7 @@
 sam wynik — inaczej tor dosłowny w PostgreSQL zwróci co innego niż plik
 `indeks-doslowny.json`, który zastępuje, i nikt tego nie zauważy do zapytania
 użytkownika. Testy jednostkowe sprawdzają obie strony osobno; ten skrypt porównuje
-je na wszystkich oznaczeniach z `zrodla/wyciag/wektory/etykiety-przepisy.jsonl`.
+je na wszystkich oznaczeniach z pliku etykiet przepisów z katalogu roboczego (`baza/miejsca.py`).
 
 Działa na dowolnej bazie z wczytanym `00-funkcje.sql` — także na klastrze suchej
 próby. Niczego nie zmienia: zakłada tabelę tymczasową w swojej sesji.

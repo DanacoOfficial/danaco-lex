@@ -6,13 +6,13 @@
 #   manifesty  — manifesty i metryki (osobno, do wglądu bez rozpakowania dużych archiwów)
 #   kod        — kod, dokumentacja, dzienniki, historia gita
 #   qdrant     — migawki kolekcji lex_przepisy i lex_akty przez HTTP
-#   zrodla     — cały skład `zrodla/` wedle kategorii, `ewidencja/` i produkty pośrednie `baza/dane-posrednie/`
+#   zrodla     — cała biblioteka `zrodla_biblioteka/` wedle gałęzi
 #   baza-fizyczna — pg_basebackup klastra: podstawa odtworzenia do punktu w czasie
 #   baza       — pg_dump katalogowy, równolegle, kompresja zstd (czeka na ciszę ładowania)
 #   sumy       — sumy kontrolne i metryka KOPIA.json
 #   wszystko   — wszystko po kolei
 #
-# Nic nie trafia na dysk systemowy (decyzja 18). Nic w `zrodla/` nie jest kasowane.
+# Nic nie trafia na dysk systemowy (decyzja 18). Nic w bibliotece nie jest kasowane.
 set -uo pipefail
 
 PROJEKT=/danaco/projekty/danaco-lex
@@ -53,7 +53,7 @@ sprawdz_miejsce() {
 
 # spakuj <katalog-wyjsciowy> <nazwa-archiwum> <katalog-bazowy> <ścieżka...>
 # Ścieżki względne wobec katalogu bazowego. Dowiązań NIE rozwijamy: stare ścieżki
-# `zrodla/wyciag/...` to dowiązania do nowego drzewa — rozwinięcie zdublowałoby dane.
+# Biblioteka nie ma dowiązań — kopia bierze pliki wprost z zrodla_biblioteka/.
 spakuj() {
 	local wyjscie=$1 nazwa=$2 baza=$3
 	shift 3
@@ -90,7 +90,7 @@ etap_manifesty() {
 	local lista="$KOPIA/manifesty-lista.txt"
 	(
 		cd "$PROJEKT" || exit 1
-		find zrodla ewidencja -maxdepth 4 \( -name 'MANIFEST*' -o -name 'METRYKA*' -o -name 'USTALENIA*' \
+		find zrodla_biblioteka -maxdepth 4 \( -name 'MANIFEST*' -o -name 'METRYKA*' -o -name 'USTALENIA*' \
 			-o -name 'POKRYCIE*' -o -name 'HORYZONT*' -o -name 'WIDOK-*' -o -name 'DRZEWO.md' \
 			-o -name 'README.md' -o -name 'KONTROLA.md' \) -size -64M -print0 |
 			sort -z >"$lista.z"
@@ -105,9 +105,9 @@ etap_manifesty() {
 
 etap_kod() {
 	sprawdz_miejsce
-	# Całe repozytorium bez źródeł, bez produktów pośrednich i bez indeksu SQLite usługi.
+	# Całe repozytorium bez biblioteki — kod, opisy i warstwa produkcyjna to kilka MB.
 	spakuj "$KOPIA" "kod-i-dokumentacja.tar.zst" "$PROJEKT" \
-		--exclude='./zrodla' --exclude='./ewidencja' --exclude='./baza/dane-posrednie' --exclude='./uslugi/indeksy' .
+		--exclude='./zrodla_biblioteka' --exclude='./.git' .
 }
 
 etap_qdrant() {
@@ -149,9 +149,9 @@ etap_zrodla() {
 	sprawdz_miejsce
 	local Z="$KOPIA/zrodla"
 	mkdir -p "$Z"
-	# Układ z 19.09.2026: `zrodla/` to majątek — wyłącznie dokumenty .txt ułożone wedle kategorii
-	# repozytorium; wykazy, metryki i mapy identyfikatorów leżą w `ewidencja/`. Każda kategoria idzie
-	# osobnym archiwum, żeby odtworzenie jednej nie wymagało rozpakowania całości.
+	# Układ z 21.09.2026: `zrodla_biblioteka/` to majątek — wyłącznie dokumenty .txt ułożone
+	# wedle gałęzi repozytorium wydawcy. Każda gałąź idzie osobnym archiwum, żeby odtworzenie
+	# jednej nie wymagało rozpakowania całości.
 
 	# 1. Orzeczenia z tezami i autotezami — treść ze starej bazy i z biegów GPU; nie do pobrania ponownie.
 	spakuj "$Z" "01-orzeczenia.tar.zst" "$PROJEKT" zrodla_biblioteka/orzeczenia
@@ -166,19 +166,11 @@ etap_zrodla() {
 	# 4. Akty prawne — skład wedle publikatora (pobierania wstrzymane, więc to też majątek).
 	spakuj "$Z" "04-akty.tar.zst" "$PROJEKT" zrodla_biblioteka/akty
 
-	# 5. Ewidencja i kwarantanna — wykazy, pochodzenie plików, mapy identyfikatorów, odłożone pliki.
-	spakuj "$Z" "05-ewidencja-i-kwarantanna.tar.zst" "$PROJEKT" ewidencja zrodla/kwarantanna
-
-	# 6. Produkty pośrednie budowy — wsad ładowaczy.
-	if [ -d "$PROJEKT/baza/dane-posrednie" ]; then
-		spakuj "$Z" "06-produkty-posrednie-budowy.tar.zst" "$PROJEKT" baza/dane-posrednie
-	fi
-
-	# Kontrola kompletności: każdy katalog najwyższego poziomu `zrodla/` musi trafić do któregoś archiwum.
+	# Kontrola kompletności: każda gałąź biblioteki musi trafić do któregoś archiwum.
 	local k
-	for k in "$PROJEKT"/zrodla/*/; do
+	for k in "$PROJEKT"/zrodla_biblioteka/*/; do
 		case "$(basename "$k")" in
-			orzeczenia|komentarze|linie-orzecznicze|wzory-pism|pismiennictwo|interpretacje-podatkowe|akty|kwarantanna) ;;
+			orzeczenia|komentarze|linie-orzecznicze|wzory-pism|pismiennictwo|interpretacje-podatkowe|akty) ;;
 			*) blad "zrodla_biblioteka/$(basename "$k") nie jest objęty żadnym archiwum kopii" ;;
 		esac
 	done
@@ -194,7 +186,7 @@ cicho() {
 	[ "${akt:-9}" = "0" ] || return 1
 	# Ładowacze uruchomione, ale chwilowo liczące poza bazą — patrzymy też na procesy.
 	if ps -eo comm=,args= |
-		awk '$1 ~ /^python/ && $0 ~ /(baza\/ladowanie\/|wstaw_89\.py)/ {znaleziono=1} END {exit !znaleziono}'; then
+		awk '$1 ~ /^python/ && $0 ~ /baza\/ladowanie\// {znaleziono=1} END {exit !znaleziono}'; then
 		return 1
 	fi
 	return 0

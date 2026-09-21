@@ -3,7 +3,7 @@
 
 Adresowane: „art. 415 kc" ma zwrócić art. 415 Kodeksu cywilnego na pozycji 1.
 Opisowe: parafraza tytułu artykułu — tak, jak pyta prawnik (decyzja Operatora 37).
-Wynik do zrodla/wyciag/wektory/KONTROLA.md; progu nie deklarujemy, zapisujemy pomiar.
+Wynik do katalogu roboczego (baza/miejsca.py)/KONTROLA.md; progu nie deklarujemy, zapisujemy pomiar.
 """
 import json
 import sys

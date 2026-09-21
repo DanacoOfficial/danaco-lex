@@ -197,7 +197,7 @@ def liczebnik(n: int, jeden: str, kilka: str, wiele: str) -> str:
 
 
 class TorDoslowny:
-    """Zapytania adresowane. Pomiar z `zrodla/wyciag/wektory/KONTROLA.md`: 4/4.
+    """Zapytania adresowane. Pomiar z 15.09.2026: 4/4 (zrzut zdjęty 21.09).
 
     Indeks dosłowny buduje `uslugi/zapytania/tory.py --buduj` (55 164 klucze).
     Indeksy sygnatur i numerów DanacoLex wracają z nowym silnikiem — budowanie

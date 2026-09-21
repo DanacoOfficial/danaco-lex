@@ -474,7 +474,7 @@ def main() -> int:
     p.add_argument("--probka", type=int, help="weź N wierszy źródła; wymusza sucho")
     p.add_argument("--bieg", help="bieg norm; domyślnie z pokolenie_aktywne")
     p.add_argument("--z-pliku", dest="z_pliku", help="etap wektor: czytaj etykiety z tego pliku")
-    p.add_argument("--wy", help="katalog wyjścia (domyślnie zrodla/wyciag/wektory)")
+    p.add_argument("--wy", help="katalog wyjścia (domyślnie katalog roboczy z baza/miejsca.py)")
     p.add_argument("--watki", type=int, default=12, help="wątki ONNX (etap wektor)")
     a = p.parse_args()
     if a.probka is not None and a.wykonaj:

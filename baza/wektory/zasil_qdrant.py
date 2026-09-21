@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Zakłada kolekcje lex_przepisy, lex_akty i lex_tezy w Qdrant i zasila je wektorami BGE-M3.
 
-Wejście: zrodla/wyciag/wektory/etykiety-{przepisy,akty}.jsonl + wektory-{...}.f32
+Wejście: pliki etykiet i wektorów z katalogu roboczego (`baza/miejsca.py`); dawne
+zrodla/wyciag zdjęto 21.09.2026 razem z surowcem starej bazy
 (float32, 1024 wymiary, znormalizowane). Ładunek punktu wg planu rozdz. 12.2.
 Idempotentny: ponowne uruchomienie nadpisuje punkty o tych samych identyfikatorach.
 """

@@ -6,8 +6,8 @@ PyTorch 7,1 etykiety/s, ONNX Runtime 18,6 etykiety/s. Wyjście jest identyczne �
 `sentence_embedding` eksportu to ten sam CLS z normalizacją, cosinus z wektorem
 PyTorcha wynosi 1,0 na próbie kontrolnej.
 
-Wejście  `zrodla/wyciag/wektory/etykiety-{zbior}-v2.jsonl`
-Wyjście  `zrodla/wyciag/wektory/wektory-{zbior}-v2.f32` (float32, 1024, znormalizowane)
+Wejście  `katalogu roboczego (baza/miejsca.py)/etykiety-{zbior}-v2.jsonl`
+Wyjście  `katalogu roboczego (baza/miejsca.py)/wektory-{zbior}-v2.f32` (float32, 1024, znormalizowane)
 
 Bieg jest wznawialny: liczba gotowych wektorów wynika z rozmiaru pliku wyjścia.
 Wewnątrz partii etykiety idą do modelu **posortowane po długości**, a wracają

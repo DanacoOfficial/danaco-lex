@@ -36,7 +36,7 @@ w kolumnie `skrot` w ogóle nie nosi.
    błąd.
 2. `akty.akt.skrot` — 964 skróty aktów wczytanych do bazy. Skład rozstrzyga,
    co w ogóle jest do pokazania.
-3. `zrodla/wyciag/wektory/skrot-eli.json` — 287 par ze skróconego wykazu;
+3. plik `skrot-eli.json` z katalogu roboczego — 287 par ze skróconego wykazu;
    dokłada 137 kluczy, których `akty.akt` nie ma: alias `KRO` obok kodowego
    `KRIO` oraz wersalikowe postaci pełnych nazw
    (`PRAWO-O-POSTEPOWANIU-PRZED-SADAMI-ADMINISTRACYJNYMI`), dzięki czemu

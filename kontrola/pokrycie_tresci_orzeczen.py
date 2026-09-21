@@ -6,7 +6,7 @@ wynosi zero w każdym wierszu. Adnotacja `brak-u-zrodla` na 2,71 mln pozycji
 mówi tylko tyle, że treści nie było w **wyciągu starej bazy**, z którego wiersze
 powstały — a nie, że treści nie ma nigdzie.
 
-W `zrodla/orzecznictwo/` leży ponad 20 GB treści z czterech torów. Ten
+Treść orzeczeń leży w bibliotece (`zrodla_biblioteka/orzeczenia/`). Ten
 pomiar odpowiada na pytanie, ile z tego da się przypiąć do wierszy bazy — i
 tym samym, czy „orzeczenia bez treści" to granica korpusu, czy zaległość
 wczytania.
