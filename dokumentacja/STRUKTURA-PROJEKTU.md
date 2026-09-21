@@ -5,6 +5,13 @@ do repozytorium i czy da się je odtworzyć, gdyby przepadły.
 
 Stan: 16.09.2026. Dokument opisowy — przy zmianie układu katalogów popraw go.
 
+> **21.09.2026: ten opis jest częściowo nieaktualny.** Katalogi `pozyskiwanie/`,
+> `katalogowanie/` i `weryfikacja/` zdjęto 18.09 po domknięciu źródeł. Dzisiejszy
+> stan katalogów, odpowiedź na pytanie, gdzie czego szukać, oraz układ docelowy
+> wzorowany na danaco-lex-instytucje: `dokumentacja/ZRODLA-ZAMKNIECIE-I-UKLAD.md`.
+> Pomiar zamknięcia źródeł: `kontrola/zamkniecie_zrodel.py`, wynik
+> `ewidencja/ZAMKNIECIE-ZRODEL.md`.
+
 ## Jak czytać tabelę
 
 - **Majątek trwały** — gdyby przepadł, odtworzenie kosztuje tygodnie pracy albo
