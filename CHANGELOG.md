@@ -16,23 +16,6 @@ pośredni zniknęła; zostało to, co czyta bibliotekę albo bazę. Katalogi naz
 czym są. Wyniki biegów, dzienniki i rejestry GUS leżą poza projektem. Zestaw testów:
 153 przeszły, 75 pominiętych (baza, model, rejestr TERC), zero błędów.
 
-**Odcisk przestał udawać numer** (naprawa 140). Odcisk treści zapisany szesnastkowo bywa
-złożony z samych cyfr i wtedy nazwa wygląda jak numer DanacoLex — a numer w nazwie znaczy
-„baza zna tę pozycję". 799 takich nazw dostało znacznik `odc-`. Bieg rusza wyłącznie liczby,
-które **są** odciskiem, sprawdzonym `blake2b`: pierwsza postać biegu brała za odcisk każdą
-liczbę bez potwierdzenia w metryczce i przemianowałaby 117 680 plików, niszcząc numery
-(próba: 297 z 300 takich liczb to numery, bo metryczka nazywa je „Identyfikator Danaco").
-
-Po tej poprawce `kontrola/pliki_orzeczen.py` wraca do czystego wyniku: 2 529 894 orzeczenia
-bazy mają po jednym poprawnie nazwanym pliku, 10 plików baza nie zna — tyle samo, ile przed
-przemianowaniami.
-
-**Punkt odniesienia dla nowych silników zmierzony** (`produkcja/bramka/wskaznik_trafien.py`,
-21.09.2026 w nocy, na dzisiejszej — niepełnej — warstwie wektorowej): zapytania adresowane
-idą torem dosłownym i trafiają prawie zawsze (A1 1,000, A2 0,985, A3 0,977 trafienia@1),
-zapytania opisowe idą wektorem i trafiają rzadko (C 0,683, D-bliskie 0,503, D-opisowe 0,268,
-B 0,127). Nowa warstwa nie może być gorsza od tych liczb — to warunek wejścia z `CLAUDE.md`.
-
 **Następny krok to budowa bazy od nowa z biblioteki** — kolejność i warunki
 w `dokumentacja/ZRODLA-ZAMKNIECIE-I-UKLAD.md`, rozdział 5.
 
@@ -267,6 +250,23 @@ Plików z licznikiem w nazwie nie ma już ani jednego.
 Kontrola umowy sprawdza też nazwy i przyjmuje dwie postacie, które mówią prawdę zamiast
 zmyślać: `bez-daty` w miejscu nieznanej daty i `eureka-<id>` jako odcisk pozycji, której
 u wydawcy szuka się tylko po jego identyfikatorze.
+
+**Odcisk przestał udawać numer** (naprawa 140). Odcisk treści zapisany szesnastkowo bywa
+złożony z samych cyfr i wtedy nazwa wygląda jak numer DanacoLex — a numer w nazwie znaczy
+„baza zna tę pozycję". 799 takich nazw dostało znacznik `odc-`. Bieg rusza wyłącznie liczby,
+które **są** odciskiem, sprawdzonym `blake2b`: pierwsza postać biegu brała za odcisk każdą
+liczbę bez potwierdzenia w metryczce i przemianowałaby 117 680 plików, niszcząc numery
+(próba: 297 z 300 takich liczb to numery, bo metryczka nazywa je „Identyfikator Danaco").
+
+Po tej poprawce `kontrola/pliki_orzeczen.py` wraca do czystego wyniku: 2 529 894 orzeczenia
+bazy mają po jednym poprawnie nazwanym pliku, 10 plików baza nie zna — tyle samo, ile przed
+przemianowaniami.
+
+**Punkt odniesienia dla nowych silników zmierzony** (`produkcja/bramka/wskaznik_trafien.py`,
+21.09.2026 w nocy, na dzisiejszej — niepełnej — warstwie wektorowej): zapytania adresowane
+idą torem dosłownym i trafiają prawie zawsze (A1 1,000, A2 0,985, A3 0,977 trafienia@1),
+zapytania opisowe idą wektorem i trafiają rzadko (C 0,683, D-bliskie 0,503, D-opisowe 0,268,
+B 0,127). Nowa warstwa nie może być gorsza od tych liczb — to warunek wejścia z `CLAUDE.md`.
 
 ### Zdjęte wcześniej tego dnia
 
