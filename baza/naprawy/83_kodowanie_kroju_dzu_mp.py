@@ -25,6 +25,7 @@ brzmienia przepisów, tytuły jednostek i aktów, teksty złożone — wiersze z
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import os
 import re
 from pathlib import Path
@@ -33,8 +34,13 @@ import psycopg
 
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
 KWARANTANNA = KORZEN / "zrodla" / "kwarantanna" / "2026-09-19-kodowanie-kroju"
-WYKAZ = KORZEN / "ewidencja" / "akty" / "KODOWANIE-KROJU-20260919.tsv"
+WYKAZ = ROBOCZE / "akty" / "KODOWANIE-KROJU-20260919.tsv"
 REJESTR = "naprawy.kodowanie_kroju_20260919"
 REJESTR_RESZTA = "naprawy.kodowanie_kroju_reszta_20260919"
 WZORZEC_SQL = "[´˝ƒÊ]|[[:alpha:]]∏[[:alpha:]]"

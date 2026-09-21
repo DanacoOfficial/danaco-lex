@@ -16,6 +16,7 @@ już być w bazie pod właściwą sygnaturą).
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import os
 import re
 from pathlib import Path
@@ -24,8 +25,13 @@ import psycopg
 
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
 REJESTR = "naprawy.sygnatura_ze_smieciami_20260919"
-WYKAZ = KORZEN / "ewidencja" / "orzeczenia" / "SYGNATURA-ZE-SMIECIAMI-20260919.nr.txt"
+WYKAZ = ROBOCZE / "orzeczenia" / "SYGNATURA-ZE-SMIECIAMI-20260919.nr.txt"
 RX_METRYKA = re.compile(r"^\s*(?:[^\d\n]*?)Sąd (?:Okręgowy|Rejonowy|Apelacyjny|Najwyższy)[^\d\n]*?"
                         r"(\d{4}-\d{2}-\d{2}) ((?:[IVXL]+ )?[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]+(?: [A-Za-z]+)? \d{1,6}/\d{2}) "
                         r"Stan prawny")

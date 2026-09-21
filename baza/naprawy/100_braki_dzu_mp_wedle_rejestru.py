@@ -22,9 +22,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
 AKTY = KORZEN / "zrodla" / "akty"
 KANALY = KORZEN / "zrodla" / "poza-baza" / "kanaly" / "akty-prawne"
-POCHODZENIE = KORZEN / "ewidencja" / "akty" / "POCHODZENIE-v2.tsv"
+POCHODZENIE = ROBOCZE / "akty" / "POCHODZENIE-v2.tsv"
 _spec = importlib.util.spec_from_file_location("n82", Path(__file__).with_name("82_ujednolicone_na_wydanie.py"))
 n82 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(n82)

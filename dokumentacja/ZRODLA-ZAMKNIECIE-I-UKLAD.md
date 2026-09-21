@@ -1,5 +1,11 @@
 # Źródła: czy etap jest zamknięty i gdzie co leży
 
+> **21.09.2026 — rozstrzygnięcie Operatora.** Biblioteka zostaje zamknięta z brakami:
+> mazowieckiego (88 269) i interpretacji 2022–2025 (71 676) nie dociągamy, bo w godzinę
+> tego nie da się pobrać. Wykazy wydawców (`ewidencja/poza-baza`, 7,7 GB) skasowane —
+> były zdjęciem katalogu z dnia pobrania. Spis braków stoi na trwałe
+> w `zrodla_biblioteka/README.md`.
+
 Stan na 21.09.2026. Liczby pochodzą z pomiaru `kontrola/zamkniecie_zrodel.py`
 (pełna tabela: `ewidencja/ZAMKNIECIE-ZRODEL.md`) — nie są przepisane z pamięci ani
 z wcześniejszych opracowań.

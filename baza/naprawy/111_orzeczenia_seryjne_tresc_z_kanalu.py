@@ -32,13 +32,18 @@ import psycopg
 
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
 KOSZ = Path("/danaco/kosz") / str(KORZEN).lstrip("/")
 _spec = importlib.util.spec_from_file_location("n110", Path(__file__).with_name("110_dublety_rozne_sygnatury.py"))
 n110 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(n110)
 REJESTR_TRESCI = "naprawy.orzeczenia_tresc_z_kanalu_20260919"
-WYKAZ = KORZEN / "ewidencja" / "orzeczenia" / "SERYJNE-Z-KANALU-20260919.nr.txt"
-PRZENIESIENIA = KORZEN / "ewidencja" / "PRZENIESIENIA-kanaly.tsv"
+WYKAZ = ROBOCZE / "orzeczenia" / "SERYJNE-Z-KANALU-20260919.nr.txt"
+PRZENIESIENIA = ROBOCZE / "PRZENIESIENIA-kanaly.tsv"
 ORZECZENIA = KORZEN / "zrodla" / "orzeczenia"
 
 

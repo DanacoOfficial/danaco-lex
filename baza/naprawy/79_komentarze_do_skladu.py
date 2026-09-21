@@ -14,6 +14,7 @@ Plik istniejący nie jest nadpisywany. Położenia: `ewidencja/komentarze/pliki.
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import os
 import re
 import unicodedata
@@ -23,8 +24,13 @@ from pathlib import Path
 import psycopg
 
 KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
 SKLAD = KORZEN / "zrodla" / "komentarze"
-WYKAZ = KORZEN / "ewidencja" / "komentarze" / "pliki.tsv"
+WYKAZ = ROBOCZE / "komentarze" / "pliki.tsv"
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 # Skrót kodeksu w bazie → (katalog, nazwa aktu, gdy baza jej nie zna). Nazwy katalogów jak adresy strony.
 AKTY = {

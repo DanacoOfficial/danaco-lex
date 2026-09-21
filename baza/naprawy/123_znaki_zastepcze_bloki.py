@@ -19,6 +19,7 @@ Droga odwrotu: przywróć pliki z kwarantanny i wyrównaj bazę naprawami 85/86/
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import os
 import re
 import subprocess
@@ -26,10 +27,15 @@ from collections import Counter
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
 AKTY = KORZEN / "zrodla" / "akty"
 KWARANTANNA = KORZEN / "zrodla" / "kwarantanna" / "2026-09-19-znaki-zastepcze"
-WYKAZ = KORZEN / "ewidencja" / "akty" / "ZNAKI-ZASTEPCZE-BLOKI-20260919.tsv"
-ZMIENIONE = KORZEN / "ewidencja" / "akty" / "ZNAKI-ZASTEPCZE-BLOKI-20260919.zmienione.txt"
+WYKAZ = ROBOCZE / "akty" / "ZNAKI-ZASTEPCZE-BLOKI-20260919.tsv"
+ZMIENIONE = ROBOCZE / "akty" / "ZNAKI-ZASTEPCZE-BLOKI-20260919.zmienione.txt"
 RG = "/danaco/programy/narzedzia/rg"
 FFFD = "�"
 BLOK = re.compile(FFFD + r"(?:[ \t]*" + FFFD + r")+")           # ≥2 znaki z rzędu (z ewentualnymi spacjami)

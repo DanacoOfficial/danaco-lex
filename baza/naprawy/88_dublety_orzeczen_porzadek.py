@@ -19,6 +19,7 @@ pliki trzeba zbudować lub przebudować (nowe główne i ich dotychczasowe głó
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import os
 import re
 from collections import Counter, defaultdict
@@ -28,8 +29,13 @@ import psycopg
 
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
 REJESTR = "naprawy.dublety_orzeczen_20260919"
-WYKAZ = KORZEN / "ewidencja" / "orzeczenia" / "DUBLETY-PORZADEK-20260919.nr.txt"
+WYKAZ = ROBOCZE / "orzeczenia" / "DUBLETY-PORZADEK-20260919.nr.txt"
 PROG = 0.8
 RX_SLOWO = re.compile(r"\w+")
 

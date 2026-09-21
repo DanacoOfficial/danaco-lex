@@ -17,6 +17,7 @@ Rejestr `naprawy.nazwy_skladu_aktow_20260919` (katalog, stara, nowa) pozwala cof
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import os
 import re
 import shutil
@@ -28,6 +29,11 @@ import psycopg
 
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
 SKLAD = KORZEN / "zrodla" / "akty"
 GALEZIE = ("DzU", "MP", "DzUrzWoj", "DzUrzMin", "DzUrzCentr", "DzUrzUE", "SamorzadZaw")
 WYKAZY = ("POCHODZENIE.tsv", "POCHODZENIE-v2.tsv", "KWARANTANNA.tsv")
@@ -82,7 +88,7 @@ def plan() -> tuple[list[tuple[str, str, str]], list[str], list[str], Counter]:
 
 def przepisz_wykazy(mapa: dict[str, str]) -> None:
     for nazwa in WYKAZY:
-        sciezka = KORZEN / "ewidencja" / "akty" / nazwa
+        sciezka = ROBOCZE / "akty" / nazwa
         if not sciezka.exists():
             continue
         kopia = sciezka.with_name(sciezka.stem + ".przed-62" + sciezka.suffix)

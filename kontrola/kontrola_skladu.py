@@ -9,11 +9,15 @@ Kod wyjścia 1, gdy cokolwiek narusza regułę — nadaje się do biegu kontroln
 """
 from __future__ import annotations
 
+import importlib.util
 import re
 import sys
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[1]
+_spec = importlib.util.spec_from_file_location("nazwy", KORZEN / "baza" / "nazwy_galezi.py")
+nazwy = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(nazwy)
 SKLAD = KORZEN / "zrodla" / "akty"
 PROG_ZNAKOW = 200
 
@@ -55,7 +59,7 @@ POTWIERDZONE_KROTKIE = {
     if w.strip() and not w.startswith("#")
 } if WYKAZ_KROTKICH.exists() else set()
 
-TOWARZYSZACE = {"CZYTAJ-TO.md", "POCHODZENIE.tsv", "POCHODZENIE-v2.tsv",
+TOWARZYSZACE = {"README.md", "CZYTAJ-TO.md", "POCHODZENIE.tsv", "POCHODZENIE-v2.tsv",
                 "KWARANTANNA.tsv", "CZYSZCZENIE.tsv"}
 
 
@@ -83,7 +87,8 @@ def main() -> int:
             wady.append(f"dowiazanie twarde: {wzgledna}")
         if sciezka.stat().st_size < PROG_ZNAKOW and str(wzgledna) not in POTWIERDZONE_KROTKIE:
             wady.append(f"tresc ponizej {PROG_ZNAKOW} B: {wzgledna}")
-        galaz = wzgledna.parts[0]
+        # Katalog gałęzi nosi pełną nazwę publikatora, a wzór nazwy pliku stoi pod skrótem.
+        galaz = nazwy.skrot(wzgledna.parts[0])
         wzor = WZORY.get(galaz)
         if wzor is None:
             wady.append(f"galaz spoza konwencji: {wzgledna}")

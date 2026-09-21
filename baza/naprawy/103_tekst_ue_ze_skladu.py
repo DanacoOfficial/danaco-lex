@@ -11,6 +11,7 @@ tekstem z CELLAR; baza niosła dalej stary tekst. Tu: tekst i liczba znaków z p
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import os
 import re
 from pathlib import Path
@@ -19,7 +20,12 @@ import psycopg
 
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 KORZEN = Path(__file__).resolve().parents[2]
-POCHODZENIE = KORZEN / "ewidencja" / "akty" / "POCHODZENIE-v2.tsv"
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
+POCHODZENIE = ROBOCZE / "akty" / "POCHODZENIE-v2.tsv"
 REJESTR = "naprawy.tekst_ue_ze_skladu_20260919"
 RX = re.compile(r"^DzUrzUE_\d{4}_(.+)\.txt$")
 

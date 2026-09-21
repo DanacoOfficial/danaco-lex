@@ -16,6 +16,7 @@ tekst bez zmian. Rejestr cofnięcia `naprawy.html_w_tresci_20260919` (nr, stara 
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import os
 import re
 from collections import Counter, defaultdict
@@ -26,8 +27,13 @@ import psycopg
 
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
 REJESTR = "naprawy.html_w_tresci_20260919"
-WYKAZ = KORZEN / "ewidencja" / "orzeczenia" / "HTML-W-TRESCI-20260919.nr.txt"
+WYKAZ = ROBOCZE / "orzeczenia" / "HTML-W-TRESCI-20260919.nr.txt"
 BLOKOWE = {"p", "div", "br", "tr", "li", "h1", "h2", "h3", "h4", "h5", "h6", "table", "section", "article", "ul",
            "ol", "dt", "dd", "blockquote", "hr", "tbody", "thead", "caption"}
 POMIJANE = {"head", "style", "script", "title"}

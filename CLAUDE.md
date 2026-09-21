@@ -7,8 +7,8 @@ zakładaj katalogów tego projektu — Operator kasuje to, co nie stoi u swojego
 
 | Zasób | Ścieżka |
 |---|---|
-| Skład źródeł — majątek, **wyłącznie `.txt`**, jeden dokument = jeden plik | `zrodla/` |
-| Wykazy, metryki, pochodzenie plików, mapy identyfikatorów (nie-dokumenty) | `ewidencja/` |
+| Biblioteka źródeł — majątek, **wyłącznie `.txt`**, jeden dokument = jeden plik | `zrodla_biblioteka/` (opis: jej `README.md`) |
+| Ślad zmian | git i `CHANGELOG.md` — katalogu z rejestrami nie ma (21.09.2026) |
 | Klaster PostgreSQL (baza `lex`) | `bazy-danych/postgresql-18` |
 | Skład wektorowy Qdranta | `bazy-danych/qdrant/storage` |
 | Migawki Qdranta | `bazy-danych/qdrant-migawki` |

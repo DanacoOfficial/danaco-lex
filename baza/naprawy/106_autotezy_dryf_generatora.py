@@ -20,6 +20,7 @@ Rejestr `naprawy.autoteza_dryf_20260919`; numery orzeczeń do przebudowy plików
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import os
 import re
 from collections import Counter
@@ -29,8 +30,13 @@ import psycopg
 
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
 REJESTR = "naprawy.autoteza_dryf_20260919"
-WYKAZ = KORZEN / "ewidencja" / "orzeczenia" / "AUTOTEZY-DRYF-20260919.nr.txt"
+WYKAZ = ROBOCZE / "orzeczenia" / "AUTOTEZY-DRYF-20260919.nr.txt"
 WYBOR = r"teza ~ 'Wpisz tutaj' OR teza ~ ' si[ê´] ' OR teza ~ '!!|\?\?|Serio|drodzy państwo|Trzymamy nerwy'"
 RX_WPISZ = re.compile(r"\s*[(\[]?\s*Wpisz tutaj")
 RX_DRYF = re.compile(r"!!|\?\?| si[ê´] |\bSerio\b|drodzy państwo|Podpisuję si|Trzymamy nerwy|Co ja |ja odbieram")

@@ -28,8 +28,13 @@ import psycopg
 
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
 REJESTR = "naprawy.litery_ze_znakow_zastepczych_20260919"
-WYKAZ = KORZEN / "ewidencja" / "orzeczenia" / "LITERY-ZE-ZNAKOW-ZASTEPCZYCH-20260919.nr.txt"
+WYKAZ = ROBOCZE / "orzeczenia" / "LITERY-ZE-ZNAKOW-ZASTEPCZYCH-20260919.nr.txt"
 LITERY = "ąćęłńóśźż"
 RX_WYRAZ = re.compile(r"[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]*�[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż�]*")
 _spec = importlib.util.spec_from_file_location("n102", Path(__file__).with_name("102_rozstrzelone_litery_krojow.py"))

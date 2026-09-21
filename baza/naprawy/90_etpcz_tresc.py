@@ -16,6 +16,7 @@ Numery do przebudowy plików: `ewidencja/orzeczenia/ETPCZ-TRESC-20260919.nr.txt`
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import os
 from collections import Counter, defaultdict
@@ -25,11 +26,16 @@ import psycopg
 
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
 KANAL = KORZEN / "zrodla" / "orzeczenia" / "etpcz-hudoc"
 TRESC = KORZEN / "zrodla" / "orzeczenia" / "wykaz" / "_staging" / "etpcz-TRESC.jsonl"
-METADANE = KORZEN / "ewidencja" / "orzeczenia" / "etpcz-hudoc" / "metadane.jsonl"
+METADANE = ROBOCZE / "orzeczenia" / "etpcz-hudoc" / "metadane.jsonl"
 REJESTR = "naprawy.etpcz_tresc_20260919"
-WYKAZ = KORZEN / "ewidencja" / "orzeczenia" / "ETPCZ-TRESC-20260919.nr.txt"
+WYKAZ = ROBOCZE / "orzeczenia" / "ETPCZ-TRESC-20260919.nr.txt"
 
 
 def data_hudoc(m: dict) -> str | None:

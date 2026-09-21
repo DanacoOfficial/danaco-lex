@@ -21,6 +21,7 @@ Z `--baza` tekst aktu nadzoru tej pozycji dostaje tekst nowego pliku; stary traf
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import os
 import re
 from datetime import datetime, timezone
@@ -30,6 +31,11 @@ import psycopg
 
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
 SKLAD = KORZEN / "zrodla" / "akty" / "DzUrzWoj"
 REJESTR = "naprawy.nadzor_tekst_ze_skladu_20260919"
 # Wzorce „$" → „§" z biegu 123 Dz.U. (dawniej baza/czyszczenie/paragraf_z_dolara.py), bez wzorca na cyfrę 8 i literę S.
@@ -212,7 +218,7 @@ def main() -> int:
         wyciete.append((poz, cel, tresc, stare))
     if not w.wykonaj:
         return 0
-    with (KORZEN / "ewidencja" / "akty" / "POCHODZENIE-v2.tsv").open("a", encoding="utf-8") as pochodzenie:
+    with (ROBOCZE / "akty" / "POCHODZENIE-v2.tsv").open("a", encoding="utf-8") as pochodzenie:
         for poz, cel, tresc, stare in wyciete:
             for stary in stare:
                 KWARANTANNA.mkdir(parents=True, exist_ok=True)

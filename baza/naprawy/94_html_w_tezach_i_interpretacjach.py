@@ -24,11 +24,16 @@ import psycopg
 
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
 _spec = importlib.util.spec_from_file_location("n93", Path(__file__).with_name("93_html_w_tresci_orzeczen.py"))
 n93 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(n93)
 REJESTR = "naprawy.html_w_tekstach_20260919"
-WYKAZ = KORZEN / "ewidencja" / "orzeczenia" / "HTML-W-TEZACH-20260919.nr.txt"
+WYKAZ = ROBOCZE / "orzeczenia" / "HTML-W-TEZACH-20260919.nr.txt"
 WZOR = r"<(p|br|div|span|td|tr)[ >/]|</(p|td|tr|span|div)>"
 CELE = [("pismiennictwo.teza", "id", "teza", "orzeczenie_nr"), ("interpretacje_budowa.tresc", "interpretacja_id", "tresc", None)]
 

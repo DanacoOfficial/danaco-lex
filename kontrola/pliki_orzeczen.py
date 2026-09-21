@@ -23,10 +23,15 @@ from pathlib import Path
 import psycopg
 
 KORZEN = Path(__file__).resolve().parents[1]
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
 _spec = importlib.util.spec_from_file_location("n68", KORZEN / "baza" / "naprawy" / "68_orzeczenia_do_skladu.py")
 n68 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(n68)
-WYKAZ = KORZEN / "ewidencja" / "orzeczenia" / "PLIKI.tsv"
+WYKAZ = ROBOCZE / "orzeczenia" / "PLIKI.tsv"
 
 
 def main() -> int:

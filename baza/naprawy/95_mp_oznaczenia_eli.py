@@ -25,6 +25,11 @@ import urllib.request
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
 MP = KORZEN / "zrodla" / "akty" / "MP"
 KWARANTANNA = KORZEN / "zrodla" / "kwarantanna" / "2026-09-19-mp-oznaczenia-eli"
 RX_SLOWO = re.compile(r"[^\W\d_]{4,}")
@@ -93,7 +98,7 @@ def main() -> int:
             if len(RX_SLOWO.findall(tekst)) < 100:
                 tekst = n82.ocr(pdf, bufor)
             cel.write_text(tekst, encoding="utf-8")
-            with (KORZEN / "ewidencja" / "akty" / "POCHODZENIE-v2.tsv").open("a", encoding="utf-8") as poch:
+            with (ROBOCZE / "akty" / "POCHODZENIE-v2.tsv").open("a", encoding="utf-8") as poch:
                 poch.write(f"{cel.name}\tMP\t{cel.relative_to(KORZEN)}\thttps://api.sejm.gov.pl/eli/acts/{x['ELI']}/text.pdf"
                            f"\t95_mp_oznaczenia_eli\t2026-09-19\tpobranie\twariant ELI bez pliku w składzie\n")
             print(f"pobrano {cel.name} ({len(tekst)} znaków)")

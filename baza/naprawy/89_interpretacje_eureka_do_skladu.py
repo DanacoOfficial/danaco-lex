@@ -17,15 +17,21 @@ Pliki spoza eureki (24 orzeczenia z portalu MS) zostają na miejscu.
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import re
 import subprocess
 from collections import Counter
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
 ZRODLO = KORZEN / "zrodla" / "orzeczenia" / "bez-pliku-zrodlowego"
 SKLAD = KORZEN / "zrodla" / "interpretacje-podatkowe"
-WYKAZ = KORZEN / "ewidencja" / "interpretacje" / "EUREKA-DO-SKLADU-20260919.tsv"
+WYKAZ = ROBOCZE / "interpretacje" / "EUREKA-DO-SKLADU-20260919.tsv"
 RX_POLE = re.compile(r"^(Sygnatura|Sad|Rodzaj|Data|Danaco ID|Zrodlo):\s*(.*)$")
 RX_ZNAKI = re.compile(r"[^\w.-]+")
 RX_DATA = re.compile(r"^\d{4}-\d{2}-\d{2}$")

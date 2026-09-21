@@ -23,6 +23,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
 AKTY = KORZEN / "zrodla" / "akty"
 _spec = importlib.util.spec_from_file_location("braki", Path(__file__).with_name("65_braki_dziennikow_wojewodzkich.py"))
 braki = importlib.util.module_from_spec(_spec)
@@ -97,7 +102,7 @@ def main() -> int:
             KWARANTANNA.mkdir(parents=True, exist_ok=True)
             os.rename(sciezka, KWARANTANNA / sciezka.name)
             sciezka.write_text(nowy, encoding="utf-8")
-            with (KORZEN / "ewidencja" / "akty" / "POCHODZENIE-v2.tsv").open("a", encoding="utf-8") as poch:
+            with (ROBOCZE / "akty" / "POCHODZENIE-v2.tsv").open("a", encoding="utf-8") as poch:
                 poch.write(f"{sciezka.name}\t{sciezka.relative_to(AKTY).parts[0]}\t{sciezka.relative_to(KORZEN)}\t{url}"
                            f"\t67_wymiana_uszkodzonych_dzu_ue\t{teraz}\tponowne-pobranie\twymiana uszkodzonego pliku\n")
     return 0

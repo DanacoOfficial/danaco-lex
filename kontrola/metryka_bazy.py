@@ -12,8 +12,13 @@ from datetime import datetime
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[1]
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
 SKLAD = KORZEN / "zrodla" / "akty"
-WYNIK = KORZEN / "ewidencja" / "METRYKA-BAZY.md"
+WYNIK = ROBOCZE / "METRYKA-BAZY.md"
 
 WOJ = {
     "dolnoslaskie": "dolnośląskie", "kujawsko-pomorskie": "kujawsko-pomorskie",

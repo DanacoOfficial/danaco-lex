@@ -15,6 +15,7 @@ kategorii czegoś brakuje.
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import os
 from collections import defaultdict
@@ -24,13 +25,17 @@ from pathlib import Path
 import psycopg
 
 KORZEN = Path(__file__).resolve().parents[1]
+_spec = importlib.util.spec_from_file_location("nazwy", KORZEN / "baza" / "nazwy_galezi.py")
+nazwy = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(nazwy)
 SKLAD = KORZEN / "zrodla"
-WYNIK = KORZEN / "ewidencja" / "ZAMKNIECIE-ZRODEL.md"
+WYNIK = KORZEN / "dokumentacja" / "ZAMKNIECIE-ZRODEL.md"
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 
-# Wykazy wydawców leżą dziś w gałęzi kanałów. Gdy skład zostanie przełożony,
-# zmienia się wyłącznie ta stała.
-WYKAZY = KORZEN / "ewidencja" / "poza-baza" / "kanaly" / "akty-prawne"
+# Wykazy wydawców skasowano 21.09.2026 (decyzja Operatora) — były zdjęciem katalogu
+# wydawcy z dnia pobrania. Pomiar kompletności wymaga świeżego pobrania wykazów do tej
+# ścieżki; spis braków z 21.09 stoi na trwałe w `zrodla_biblioteka/README.md`.
+WYKAZY = Path(os.environ.get("DANACO_LEX_WYKAZY") or KORZEN / "ewidencja" / "wykazy-wydawcow")
 
 
 def wczytaj_json(sciezka: Path):
@@ -54,7 +59,7 @@ def liczba(n: int) -> str:
 
 def nazwy_plikow(galaz: str, poziom2: bool = False):
     """Nazwy plików gałęzi składu; poziom2 → {podkatalog: {nazwy}}."""
-    kor = SKLAD / "akty" / galaz
+    kor = SKLAD / "akty" / nazwy.katalog(galaz)
     if not poziom2:
         out: set[str] = set()
         for rok in os.scandir(kor):
@@ -72,7 +77,7 @@ def nazwy_plikow(galaz: str, poziom2: bool = False):
 
 def ile_plikow(galaz: str) -> int:
     """Liczba plików gałęzi składu, bez założeń co do głębokości katalogów."""
-    return sum(1 for _ in (SKLAD / "akty" / galaz).rglob("*.txt"))
+    return sum(1 for _ in (SKLAD / "akty" / nazwy.katalog(galaz)).rglob("*.txt"))
 
 
 def akty_centralne(w: list[str]) -> bool:
@@ -231,6 +236,11 @@ KATEGORIE = {
 
 
 def main() -> int:
+    if not WYKAZY.is_dir():
+        print(f"Nie ma wykazów wydawców w {WYKAZY}.\n"
+              "Pomiar kompletności bez nich się nie da — trzeba je pobrać od wydawców.\n"
+              "Stan zamknięcia z 21.09.2026 i spis braków: zrodla_biblioteka/README.md")
+        return 2
     a = argparse.ArgumentParser()
     a.add_argument("--kategoria", choices=sorted(KATEGORIE), action="append")
     arg = a.parse_args()

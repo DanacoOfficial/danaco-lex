@@ -20,8 +20,13 @@ import psycopg
 
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
 REJESTR = "naprawy.tezy_cp1250_20260919"
-WYKAZ = KORZEN / "ewidencja" / "orzeczenia" / "TEZY-CP1250-20260919.nr.txt"
+WYKAZ = ROBOCZE / "orzeczenia" / "TEZY-CP1250-20260919.nr.txt"
 WZOR = r"(u¿y|tak¿e|zosta³|nale¿|mo¿e| siê |okreœl|¿e )"
 _spec = importlib.util.spec_from_file_location("n84", Path(__file__).with_name("84_kodowanie_cp1250_dzienniki.py"))
 n84 = importlib.util.module_from_spec(_spec)

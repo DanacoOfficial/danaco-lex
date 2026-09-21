@@ -38,10 +38,15 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[2]
-REJESTR_ELI = KORZEN / "ewidencja" / "poza-baza" / "kanaly" / "akty-prawne" / "eli-rejestr-2026" / "rejestr-20260915.json"
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
+REJESTR_ELI = ROBOCZE / "poza-baza" / "kanaly" / "akty-prawne" / "eli-rejestr-2026" / "rejestr-20260915.json"
 KWARANTANNA = KORZEN / "zrodla" / "kwarantanna" / "2026-09-19-wspolne-strony"
-WYKAZ = KORZEN / "ewidencja" / "akty" / "WSPOLNE-STRONY-20260919.tsv"
-POCHODZENIE = KORZEN / "ewidencja" / "akty" / "POCHODZENIE-v2.tsv"
+WYKAZ = ROBOCZE / "akty" / "WSPOLNE-STRONY-20260919.tsv"
+POCHODZENIE = ROBOCZE / "akty" / "POCHODZENIE-v2.tsv"
 RODZAJE = re.compile(r"^\s*(USTAWA|DEKRET|ROZPORZĄDZENIE|ROZPORZADZENIE|OBWIESZCZENIE|UCHWAŁA|ZARZĄDZENIE|OŚWIADCZENIE|"
                      r"UMOWA|KONWENCJA|POSTANOWIENIE|ORZECZENIE|WYROK|ROZKAZ|OKÓLNIK|KOMUNIKAT|PROTOKÓŁ|TRAKTAT|"
                      r"POROZUMIENIE|UKŁAD|DEKLARACJA|STATUT|REGULAMIN|INSTRUKCJA|ZAWIADOMIENIE|OGŁOSZENIE|"

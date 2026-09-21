@@ -37,9 +37,14 @@ import psycopg
 
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
 AKTY = KORZEN / "zrodla" / "akty"
 KWARANTANNA = KORZEN / "zrodla" / "kwarantanna" / "2026-09-19-szyfr-kroju"
-EW = KORZEN / "ewidencja" / "akty"
+EW = ROBOCZE / "akty"
 RG = "/danaco/programy/narzedzia/rg"
 # Znaki, które w polskim tekście się nie zdarzają, a w szyfrze są literami — po nich poznaje się wyraz szyfru.
 RX_SZYFR = re.compile(r"[ǌǇƚƐƌƉŶŵŬĞĚĐďĂ]")

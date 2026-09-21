@@ -27,6 +27,7 @@ osobno wobec składu, a obecność plików składu potwierdza się przed wykonan
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import os
 import subprocess
 from collections import Counter
@@ -34,7 +35,7 @@ from pathlib import Path
 
 KORZEN = Path("/danaco/projekty/danaco-lex")
 ZRODLA = KORZEN / "zrodla"
-EWIDENCJA = KORZEN / "ewidencja"
+EWIDENCJA = ROBOCZE
 WYKAZ = EWIDENCJA / "PRZENIESIENIA-kanaly.tsv"
 KOSZ_WYKAZ = EWIDENCJA / "KOSZ-kanaly.tsv"
 KWARANTANNA = ZRODLA / "kwarantanna" / "2026-09-19-orkiestra"

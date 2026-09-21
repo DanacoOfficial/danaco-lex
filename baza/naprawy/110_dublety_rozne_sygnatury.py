@@ -28,6 +28,7 @@ przepięte przez naprawę 99 z D na G (19.09.2026: zero). Numery D i G do przebu
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import difflib
 import os
 import re
@@ -39,9 +40,14 @@ import psycopg
 
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
 REJESTR = "naprawy.dublety_rozne_sygnatury_20260919"
-WYKAZ = KORZEN / "ewidencja" / "orzeczenia" / "DUBLETY-ROZNE-SYGNATURY-20260919.nr.txt"
-KOPIE = KORZEN / "ewidencja" / "orzeczenia" / "SERYJNE-TRESC-GLOWNEGO-20260919.tsv"
+WYKAZ = ROBOCZE / "orzeczenia" / "DUBLETY-ROZNE-SYGNATURY-20260919.nr.txt"
+KOPIE = ROBOCZE / "orzeczenia" / "SERYJNE-TRESC-GLOWNEGO-20260919.tsv"
 RX_SCISK = re.compile(r"[\s.]+")
 NAGLOWEK = 800
 KOPIA = 0.995  # podobieństwo treści bez sygnatury, od którego to tekst orzeczenia głównego („[pic]” itp.)

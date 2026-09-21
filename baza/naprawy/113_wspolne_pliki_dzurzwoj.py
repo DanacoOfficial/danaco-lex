@@ -43,11 +43,16 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
 SKLAD = KORZEN / "zrodla" / "akty" / "DzUrzWoj"
 KWARANTANNA = KORZEN / "zrodla" / "kwarantanna" / "2026-09-19-wspolne-pliki-dzurzwoj"
-POCHODZENIE = KORZEN / "ewidencja" / "akty" / "POCHODZENIE-v2.tsv"
-WYKAZ = KORZEN / "ewidencja" / "akty" / "DzUrzWoj" / "WSPOLNE-PLIKI-20260919.tsv"
-ZMIENIONE = KORZEN / "ewidencja" / "akty" / "DzUrzWoj" / "WSPOLNE-PLIKI-20260919.zmienione.txt"
+POCHODZENIE = ROBOCZE / "akty" / "POCHODZENIE-v2.tsv"
+WYKAZ = ROBOCZE / "akty" / "DzUrzWoj" / "WSPOLNE-PLIKI-20260919.tsv"
+ZMIENIONE = ROBOCZE / "akty" / "DzUrzWoj" / "WSPOLNE-PLIKI-20260919.zmienione.txt"
 RX = re.compile(r"^DzUrzWoj-(.+)_(\d{4})_(\d+)-(\d+)\.txt$")
 RX_ROZSTRZELONY = re.compile(r"^([ \t]*)(\d(?:[ \t]{1,6}\d){1,4})[ \t]*$", re.MULTILINE)
 RX_PRZENIESIENIE = re.compile(r"[a-ząćęłńóśźż]-$")

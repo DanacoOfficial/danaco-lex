@@ -18,6 +18,7 @@ do `sygnatura`, a jej postać wersalikami ze zwężonymi odstępami do `sygnatur
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import os
 import re
 from collections import Counter
@@ -27,8 +28,13 @@ import psycopg
 
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
 REJESTR = "naprawy.sygnatura_z_naglowka_20260919"
-WYKAZ = KORZEN / "ewidencja" / "orzeczenia" / "SYGNATURA-Z-NAGLOWKA-20260919.nr.txt"
+WYKAZ = ROBOCZE / "orzeczenia" / "SYGNATURA-Z-NAGLOWKA-20260919.nr.txt"
 RX_NAGLOWEK = re.compile(r"^\s*(?:\S+ )?(?:Wojewódzki Sąd Administracyjny[^\n]*?|Naczelny Sąd Administracyjny|"
                          r"Sąd (?:Apelacyjny|Okręgowy|Rejonowy)[^\n]*?)\s+(\d{4}-\d{2}-\d{2})\s+([^\n]+?)\s*\n")
 RX_SYGNATURA = re.compile(r"^(?:[IVXL]+|\d+)?\s*[A-ZŁŚŻ][A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż./ -]{0,20}?\s*\d{1,6}/\d{2,4}$")

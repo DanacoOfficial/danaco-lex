@@ -21,6 +21,7 @@ Stary tekst do rejestru `naprawy.autoteza_wyciek_20260919`. Pliki orzeczeń z ta
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import os
 import re
 from collections import Counter
@@ -30,9 +31,14 @@ import psycopg
 
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
 REJESTR = "naprawy.autoteza_wyciek_20260919"
 FLAGA = "wyciek-generatora"
-WYKAZ = KORZEN / "ewidencja" / "orzeczenia" / "AUTOTEZY-WYCIEK-20260919.tsv"
+WYKAZ = ROBOCZE / "orzeczenia" / "AUTOTEZY-WYCIEK-20260919.tsv"
 SEPARATOR = re.compile(r"\n?[ \t]*={10,}")
 PRZEPIS = re.compile(r"[”\"]?\s*\n\s*\n\s*PRZEPIS:")
 ZNACZNIKI = re.compile(r"###(?:TEZA|KONIEC)###\s*")

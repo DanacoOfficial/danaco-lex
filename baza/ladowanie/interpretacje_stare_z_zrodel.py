@@ -27,6 +27,7 @@ Bieg jest wznawialny: plik z numerem w nazwie wypada z zakresu, a `ON CONFLICT
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import datetime as dt
 import json
 import os
@@ -38,13 +39,18 @@ from pathlib import Path
 import psycopg
 
 KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
 BAZA = KORZEN / "zrodla" / "interpretacje-podatkowe"
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 SCHEMAT = "interpretacje_budowa"
 SKRYPT = "baza/ladowanie/interpretacje_stare_z_zrodel.py"
 BIEG_DOMYSLNY = "interpretacje-stare-zrodla-20260919"
 REJESTR = "naprawy.interpretacje_stare_zrodla_20260919"
-WYKAZ = KORZEN / "ewidencja" / "interpretacje" / "STARE-ZRODLA-20260919.tsv"
+WYKAZ = ROBOCZE / "interpretacje" / "STARE-ZRODLA-20260919.tsv"
 
 RX_NUM = re.compile(r"_[0-9]+\.txt$")          # nazwa z numerem DanacoLex = już wczytane
 RX_ID = re.compile(r"^Identyfikator Danaco:\s*(.*)$")

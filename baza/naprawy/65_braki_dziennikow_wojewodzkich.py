@@ -15,6 +15,7 @@ Mazowieckie (Akamai) i kujawsko-pomorskie (odpowiada tylko z danaco-system) wyma
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import http.client
 import json
 import re
@@ -30,8 +31,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
 SKLAD = KORZEN / "zrodla" / "akty" / "DzUrzWoj"
-POCHODZENIE = KORZEN / "ewidencja" / "akty" / "POCHODZENIE-v2.tsv"
+POCHODZENIE = ROBOCZE / "akty" / "POCHODZENIE-v2.tsv"
 UA = "Mozilla/5.0 (X11; Linux x86_64) DanacoLEX/1.0"
 CTX = ssl.create_default_context()
 CTX.check_hostname = False

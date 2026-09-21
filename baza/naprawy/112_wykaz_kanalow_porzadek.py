@@ -19,6 +19,7 @@ Stary wykaz do `ewidencja/PRZENIESIENIA-kanaly.tsv.przed-112`. Bez `--wykonaj` t
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import ast
 import os
 import re
@@ -30,10 +31,15 @@ import psycopg
 
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 KORZEN = Path(__file__).resolve().parents[2]
-PRZENIESIENIA = KORZEN / "ewidencja" / "PRZENIESIENIA-kanaly.tsv"
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
+PRZENIESIENIA = ROBOCZE / "PRZENIESIENIA-kanaly.tsv"
 ORZECZENIA = KORZEN / "zrodla" / "orzeczenia"
 CELEX = "zrodla/orzeczenia/tsue-cellar/_celex.txt"
-CELEX_DOKAD = KORZEN / "ewidencja" / "orzeczenia" / "tsue-cellar" / "_celex.txt"
+CELEX_DOKAD = ROBOCZE / "orzeczenia" / "tsue-cellar" / "_celex.txt"
 KWARANTANNA = KORZEN / "zrodla" / "kwarantanna" / "2026-09-19-kanaly-uszkodzone"
 SZ = str.maketrans("şŞ", "żŻ")
 RX_PIERWOWZOR = re.compile(r"pierwowzór: (\S+\.txt)")
@@ -59,7 +65,7 @@ def pliki_orzeczen() -> dict[int, str]:
 def pociete_pierwowzory() -> dict[str, str]:
     """Nazwa pliku składu pociętego naprawą 109 albo 113 → dopisek z miejscem oryginału."""
     wynik = {}
-    ew = KORZEN / "ewidencja" / "akty"
+    ew = ROBOCZE / "akty"
     for nazwa in ("WSPOLNE-STRONY-20260919.tsv", "WSPOLNE-STRONY-20260919-szpalty.tsv"):
         for linia in (ew / nazwa).read_text(encoding="utf-8").splitlines()[1:]:
             pliki, powod = linia.split("\t")

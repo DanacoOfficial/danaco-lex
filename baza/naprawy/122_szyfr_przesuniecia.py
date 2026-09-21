@@ -42,9 +42,14 @@ import psycopg
 
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
 AKTY = KORZEN / "zrodla" / "akty"
 KWARANTANNA = KORZEN / "zrodla" / "kwarantanna" / "2026-09-19-szyfr-przesuniecia"
-EW = KORZEN / "ewidencja" / "akty"
+EW = ROBOCZE / "akty"
 RG = "/danaco/programy/narzedzia/rg"
 STERUJACE = re.compile(r"[\x03-\x08\x0b\x0e-\x1f]")
 PRZESUNIECIE = {chr(c): chr(c + 29) for c in range(0x03, 0x5E) if c != 0x20 and chr(c) not in "\t\n\x0c\r"}

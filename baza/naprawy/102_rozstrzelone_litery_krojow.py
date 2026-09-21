@@ -27,6 +27,11 @@ import psycopg
 
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
 _spec = importlib.util.spec_from_file_location("n84", Path(__file__).with_name("84_kodowanie_cp1250_dzienniki.py"))
 n84 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(n84)
@@ -34,7 +39,7 @@ _spec = importlib.util.spec_from_file_location("n83", Path(__file__).with_name("
 n83 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(n83)
 REJESTR = "naprawy.rozstrzelone_litery_20260919"
-WYKAZ = KORZEN / "ewidencja" / "orzeczenia" / "ROZSTRZELONE-LITERY-20260919.nr.txt"
+WYKAZ = ROBOCZE / "orzeczenia" / "ROZSTRZELONE-LITERY-20260919.nr.txt"
 RX_SLOWO = re.compile(r"[a-ząćęłńóśźż]+")
 RX_ROZSTRZELONE = re.compile(r"([A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]+) ([13]) ([a-ząćęłńóśźż]*)")
 WYBOR_SQL = "tresc ~ ' si[ê´] '"

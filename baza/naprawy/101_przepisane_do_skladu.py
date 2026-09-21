@@ -15,6 +15,7 @@ plik json (z uwagami przepisującego) do `ewidencja/akty/przepisane/`.
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import os
 import re
@@ -22,11 +23,16 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
 KANAL = KORZEN / "zrodla" / "poza-baza" / "kanaly" / "akty-prawne" / "przepisane"
 AKTY = KORZEN / "zrodla" / "akty"
 KWARANTANNA = KORZEN / "zrodla" / "kwarantanna" / "2026-09-19-przepisane-zamiast-ocr"
-EWIDENCJA = KORZEN / "ewidencja" / "akty" / "przepisane"
-POCHODZENIE = KORZEN / "ewidencja" / "akty" / "POCHODZENIE-v2.tsv"
+EWIDENCJA = ROBOCZE / "akty" / "przepisane"
+POCHODZENIE = ROBOCZE / "akty" / "POCHODZENIE-v2.tsv"
 RX = re.compile(r"^(DU|MP)_(\d{4})_(\d+)\.json$")
 
 

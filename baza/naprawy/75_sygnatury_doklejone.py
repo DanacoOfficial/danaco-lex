@@ -26,10 +26,15 @@ from pathlib import Path
 import psycopg
 
 KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 REJESTR = "naprawy.sygnatura_doklejona_20260919"
 KWARANTANNA = KORZEN / "zrodla" / "kwarantanna" / "2026-09-19-sygnatura-doklejona"
-WYKAZ_NOWY = KORZEN / "ewidencja" / "orzeczenia" / "pliki-poprawki-20260919.tsv"
+WYKAZ_NOWY = ROBOCZE / "orzeczenia" / "pliki-poprawki-20260919.tsv"
 RX_KONCOWKA = re.compile(r"(?<=[0-9])(upr)?([a-ząćęłńóśźż]{3,})\s*$")
 
 
@@ -74,7 +79,7 @@ def main() -> int:
         print(f"baza: poprawiono {n} sygnatur")
     pliki = {z[0] for z in zmiany if not z[5]}
     stare = {}
-    for wykaz in sorted((KORZEN / "ewidencja" / "orzeczenia").glob("pliki-czesc-*.tsv")):
+    for wykaz in sorted((ROBOCZE / "orzeczenia").glob("pliki-czesc-*.tsv")):
         for linia in wykaz.open(encoding="utf-8"):
             nr, sciezka, _ = linia.rstrip("\n").split("\t")
             if int(nr) in pliki:

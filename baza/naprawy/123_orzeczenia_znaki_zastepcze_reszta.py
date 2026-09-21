@@ -24,6 +24,7 @@ Zapis wyłącznie addytywny (dopisanie do `wady`), idempotentny, wznawialny. `sy
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import os
 import re
 from collections import Counter
@@ -33,7 +34,12 @@ import psycopg
 
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 KORZEN = Path(__file__).resolve().parents[2]
-WYKAZ = KORZEN / "ewidencja" / "orzeczenia" / "ZNAKI-ZASTEPCZE-RESZTA-20260919.tsv"
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
+WYKAZ = ROBOCZE / "orzeczenia" / "ZNAKI-ZASTEPCZE-RESZTA-20260919.tsv"
 REJESTR_FFFD = "naprawy.orzeczenia_znaki_zastepcze_20260919"
 REJESTR_BRAK = "naprawy.orzeczenia_brak_tresci_flaga_20260919"
 WADA_FFFD = "znaki-zastepcze-w-tresci"

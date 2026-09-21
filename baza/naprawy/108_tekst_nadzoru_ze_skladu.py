@@ -19,6 +19,7 @@ pozycji albo cały zeszyt — naprawa 113), ani plikiem, który po naprawie 113 
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import os
 import re
 from collections import Counter
@@ -28,9 +29,14 @@ import psycopg
 
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
 SKLAD = KORZEN / "zrodla" / "akty" / "DzUrzWoj"
 REJESTR = "naprawy.nadzor_tekst_ze_skladu_20260919"
-WYKAZ = KORZEN / "ewidencja" / "akty" / "NADZOR-ROZNY-OD-SKLADU-20260919.tsv"
+WYKAZ = ROBOCZE / "akty" / "NADZOR-ROZNY-OD-SKLADU-20260919.tsv"
 PROG = 0.6
 RX_SZKIELET = re.compile(r"[^a-z0-9]+")
 
@@ -57,7 +63,7 @@ def main() -> int:
     w = a.parse_args()
     liczby, rozne, katalogi = Counter(), [], {}
     tylko = {int(x.split("\t")[0]) for x in WYKAZ.read_text(encoding="utf-8").splitlines()[1:]} if w.z_wykazu else None
-    wykaz_wspolnych = KORZEN / "ewidencja" / "akty" / "DzUrzWoj" / "WSPOLNE-PLIKI-20260919-tura2.tsv"
+    wykaz_wspolnych = ROBOCZE / "akty" / "DzUrzWoj" / "WSPOLNE-PLIKI-20260919-tura2.tsv"
     wspolne = {w.split("\t")[0] for w in wykaz_wspolnych.read_text(encoding="utf-8").splitlines()[1:]
                if not w.endswith("\twycięta")} if wykaz_wspolnych.exists() else set()
     with psycopg.connect(DSN) as c:

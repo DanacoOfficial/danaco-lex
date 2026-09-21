@@ -15,7 +15,7 @@ from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[1]
 ZRODLA = KORZEN / "zrodla"
-WYNIK = KORZEN / "ewidencja" / "DRZEWO.md"
+WYNIK = KORZEN / "dokumentacja" / "DRZEWO-BIBLIOTEKI.md"
 OPISY = {
     "akty": "akty prawne wedle publikatora i roku: `<publikator>_<rok>_<pozycja>.txt`",
     "orzeczenia": "orzeczenia wedle instancji i roku: `<sygnatura>_<data>_<DanacoLex>.txt` z tezami i autotezami; obok resztki kanałów (paczki z rekordami spoza bazy)",
