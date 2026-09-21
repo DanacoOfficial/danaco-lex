@@ -71,7 +71,6 @@ SELECT w.nazwa, (to_regclass(w.nazwa) IS NOT NULL) AS jest
   ) AS w(nazwa);
 
 -- @blok: slownik
--- Słownik polszczyzny z rozdz. 3.2 — bez niego tor pełnotekstowy nie ma sensu.
-SELECT (SELECT count(*) FROM pg_ts_config WHERE cfgname = 'polski') AS konfiguracja,
-       to_tsvector('polski', 'zobowiązania')::text AS temat_zobowiazania,
-       (to_tsvector('polski', 'czyn niedozwolony') @@ to_tsquery('polski', 'dozwolony')) AS wada_przedrostka;
+-- Słownik polszczyzny zostaje, choć tor pełnotekstowy zdjęto 18.09.2026: normalizacja
+-- zapytań i rozbiór skrótów korzystają z tej samej konfiguracji.
+SELECT (SELECT count(*) FROM pg_ts_config WHERE cfgname = 'polski') AS konfiguracja;
