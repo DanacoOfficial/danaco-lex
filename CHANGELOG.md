@@ -171,6 +171,21 @@ administracji skarbowej do interpretacji.
 którego już nie ma. Teraz mówią, gdzie co leży dzisiaj i co zostało do zrobienia w trzech
 krokach: baza od nowa z biblioteki, krótkie wektory, przedsionek z bramką.
 
+**Umowa biblioteki policzona plik po pliku i dociągnięta** (nowa kontrola
+`kontrola/umowa_biblioteki.py`, naprawa 135). Na 5 453 940 plików umowy nie trzymało
+20 089: 16 878 interpretacji eureki w starym układzie metryczki (`Sad:`, `Danaco ID:`,
+sekcja `TEZA` pod kreską, bez wiersza `Treść:`), 1 028 aktów bez metryczki (goły tekst
+uchwały), 1 140 orzeczeń z pustą sekcją treści, 3 plików odłożonych do obejrzenia.
+Po naprawie: interpretacje eureki stoją w układzie biblioteki i pod nazwą wedle umowy
+(`<sygnatura>_<data>_<DanacoLex>.txt` zamiast `<DanacoLex>_<sygnatura>.txt`), akty mają
+metryczkę z oznaczenia wydawcy w nazwie pliku i jawny wiersz „Metryczka: niepełna",
+a orzeczenia bez treści mówią to wprost zamiast milczeć pustą sekcją.
+
+Gałąź `pismiennictwo` jest z wymogu metryczki wyjęta — niesie zbiory o własnej postaci
+(teksty otwarte wyjęte z PDF-ów, zrzuty autotez, biuletyny Izb SN) i umowa mówi o niej
+„wedle zbioru". Kontrola to teraz uwzględnia, więc jej liczby mierzą wady, nie różnicę
+konwencji.
+
 ### Zdjęte wcześniej tego dnia
 
 Zacommitowano zaległości z 18–19.09: zdjęcie toru pełnotekstowego z indeksów, usługi

@@ -64,6 +64,11 @@ def przepisz_eureke(tekst: str) -> str | None:
         return None
     ogon = "\n".join(wiersze[i:]).strip()
     teza = re.sub(r"^TEZA\s*\n-+\s*\n?", "", ogon).strip()
+    # Ostrożnie: plik eureki, w którym poza tezą stoi jeszcze inna sekcja
+    # (UZASADNIENIE, POUCZENIE, DECYZJA), niesie treść — takiego nie tykamy,
+    # bo zdanie „treści nie ma u źródła" byłoby nieprawdą.
+    if re.search(r"^[A-ZĄĆĘŁŃÓŚŹŻ]{4,}\s*$", teza, re.MULTILINE):
+        return None
     czesci = [f"Sygnatura: {pola.get('Sygnatura', '')}", f"Sąd: {pola.get('Sąd', '')}",
               f"Rodzaj: {pola.get('Rodzaj', '')}", f"Data: {pola.get('Data', '')}",
               f"DanacoLex: {pola.get('DanacoLex', '')}", f"Źródło: {pola.get('Źródło', '')}", ""]
@@ -82,7 +87,9 @@ def metryczka_aktu(wzgledna: Path, tekst: str) -> str:
     pozycja = czlony[-1] if len(czlony) > 2 else ""
     naglowek = [f"Oznaczenie: {skrot} {rok} poz. {pozycja}".rstrip(),
                 f"Publikator: {wzgledna.parts[1]}"]
-    if len(wzgledna.parts) > 3:
+    # Wiersz „Podział" ma sens tylko tam, gdzie publikator dzieli się jeszcze na
+    # województwo albo urząd (wtedy ścieżka ma o jeden poziom więcej niż rocznik).
+    if len(wzgledna.parts) > 4:
         naglowek.append(f"Podział: {wzgledna.parts[2]}")
     naglowek += [f"Rok: {rok}", f"Pozycja: {pozycja}",
                  "Metryczka: niepełna — baza nie zna tej pozycji (21.09.2026)", "",
@@ -110,11 +117,50 @@ def nazwa_interpretacji(pola_tekst: str, stara: str) -> str | None:
     return None if nowa == stara else nowa
 
 
+def popraw_podzial(rejestr: Path, wykonaj: bool) -> Counter:
+    """Zdejmuje wiersz `Podział:` równy rocznikowi — pomyłka pierwszego biegu 135.
+
+    Publikator bez podziału (Dziennik Ustaw, Monitor Polski) dostał `Podział: <rok>`,
+    bo liczony był nie ten człon ścieżki. Wiersz schodzi; reszta metryczki zostaje.
+    """
+    liczby: Counter[str] = Counter()
+    with rejestr.open(encoding="utf-8") as wejscie:
+        next(wejscie)
+        for wiersz in wejscie:
+            czesci = wiersz.rstrip("\n").split("\t")
+            if len(czesci) < 2 or czesci[1] != "metryczka-z-nazwy-pliku":
+                continue
+            sciezka = BIBLIOTEKA / czesci[0]
+            if not sciezka.is_file():
+                liczby["pliku-nie-ma"] += 1
+                continue
+            tekst = sciezka.read_text(encoding="utf-8", errors="replace")
+            rok = re.search(r"^Rok:\s*(\S+)$", tekst, re.MULTILINE)
+            podzial = re.search(r"^Podział:\s*(\S+)$", tekst, re.MULTILINE)
+            if not (rok and podzial and rok.group(1) == podzial.group(1)):
+                liczby["bez-zmiany"] += 1
+                continue
+            nowy = re.sub(r"^Podział:\s*\S+\n", "", tekst, count=1, flags=re.MULTILINE)
+            liczby["zdjety-podzial"] += 1
+            if wykonaj:
+                sciezka.write_text(nowy, encoding="utf-8")
+    return liczby
+
+
 def main() -> int:
     a = argparse.ArgumentParser()
     a.add_argument("--wykonaj", action="store_true")
+    a.add_argument("--popraw-podzial", action="store_true",
+                   help="tylko poprawka: zdejmij wiersz Podział równy rocznikowi")
     a.add_argument("--wykaz", type=Path, default=WYKAZ)
     arg = a.parse_args()
+
+    if arg.popraw_podzial:
+        liczby = popraw_podzial(REJESTR, arg.wykonaj)
+        print("na sucho" if not arg.wykonaj else "wykonane")
+        for klucz in sorted(liczby):
+            print(f"{klucz:34} {liczby[klucz]}")
+        return 0
 
     zadania: dict[str, set[str]] = {}
     with arg.wykaz.open(encoding="utf-8") as wejscie:
