@@ -2,6 +2,10 @@
 # 21.09.2026: katalog przemianowany na zrodla_biblioteka; /zrodla to dowiązanie
 # zgodności dla żywych usług, do zdjęcia po przepisaniu ścieżek w kodzie.
 /zrodla_biblioteka/
+# Opis biblioteki to dokumentacja, nie materiał — wchodzi do repozytorium.
+!/zrodla_biblioteka/
+/zrodla_biblioteka/*
+!/zrodla_biblioteka/README.md
 /zrodla
 
 # Migawka bazy zastanej i paczki przenosin — materiał odniesienia, odłożony na bok.
