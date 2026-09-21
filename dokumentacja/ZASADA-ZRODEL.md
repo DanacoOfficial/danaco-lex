@@ -5,21 +5,22 @@ człowieka i agenta.
 
 ## Reguła
 
-1. **Materiał źródłowy prawa mieszka wyłącznie w `zrodla_biblioteka/`.** Treść aktu, orzeczenia, tezy,
-   komentarza, interpretacji — bez względu na format (PDF, HTML, RTF, DOC, TXT, XML, JSON,
-   JSONL, parquet, archiwum) — ma jedno miejsce: właściwy katalog pod `zrodla_biblioteka/`
-   (`akty-prawne`, `przepisy`, `orzecznictwo`, `tezy`, `linie-orzecznicze`,
-   `komentarze`, `poza-baza`; teksty jednolite aktów: `teksty`).
+1. **Materiał źródłowy prawa mieszka wyłącznie w `zrodla_biblioteka/`.** Treść aktu,
+   orzeczenia, tezy, komentarza, interpretacji ma jedno miejsce: właściwą gałąź biblioteki
+   (`akty`, `orzeczenia`, `interpretacje-podatkowe`, `komentarze`, `linie-orzecznicze`,
+   `wzory-pism`, `pismiennictwo`). Od 21.09.2026 **wyłącznie w postaci `.txt`**, jeden
+   dokument w jednym pliku, z metryczką — pobrany PDF czy HTML jest materiałem do
+   przepisania, nie pozycją biblioteki. Zasady i układ: `zrodla_biblioteka/README.md`.
 
-2. **Katalog roboczy nigdy nie jest miejscem przechowania.** `katalogowanie/`, `weryfikacja/`,
-   `kontrola/`, `baza/dane-posrednie/`, `dzienniki/`, katalog podręczny agenta — służą do
-   przetworzenia pliku, nie do jego trzymania. Plik źródłowy, który tam wpadł, przenosi się do
+2. **Katalog roboczy nigdy nie jest miejscem przechowania.** Katalog biegów poza projektem
+   (`baza/miejsca.py`), `kontrola/`, katalog podręczny agenta — służą do przetworzenia
+   pliku, nie do jego trzymania. Plik źródłowy, który tam wpadł, przenosi się do
    `zrodla_biblioteka/` **od razu po pobraniu**, a nie „przy okazji sprzątania". Jeżeli proces potrzebuje go
    w miejscu, w którym leżał — po przeniesieniu zostawia się tam dowiązanie.
 
 3. **Przed usunięciem jakiegokolwiek katalogu obowiązkowo puszcza się strażnika.**
 
-       python3 kontrola/straznik_zrodel.py <katalog do usunięcia>
+       python-lex kontrola/straznik_zrodel.py <katalog do usunięcia>
 
    Kod wyjścia 0 — wolno kasować. Kod wyjścia 1 — w katalogu jest materiał źródłowy; najpierw
    przenieś go do `zrodla_biblioteka/`, dopiero potem kasuj. Bez tego sprawdzenia nie kasuje się nic.
