@@ -26,8 +26,8 @@ a dwie są niesprawdzalne, bo nie mamy wykazu, wobec którego można by je spraw
 | Wzory pism | **zamknięte** — 95 = 95 |
 | Dzienniki wojewódzkie | **dziura: 88 269 pozycji mazowieckiego** + 334 pozycje w ośmiu innych województwach |
 | Interpretacje podatkowe | **dziura: 71 676 pozycji z lat 2022–2025** |
-| Tezy do orzeczeń | **dziura: 17 266 tez urzędowych niewczytanych** i 181 348 tez wskazujących orzeczenia, których nie mamy |
-| Piśmiennictwo otwarte | **dziura: 19 449 tekstów leży w składzie, ale nie weszło do bazy** |
+| Tezy do orzeczeń | **domknięte w bibliotece 21.09** — 16 878 pism podatkowych do interpretacji, 57 012 tez dopisanych do plików orzeczeń, 452 689 tez bez orzeczenia jako własne pliki; do bazy wejdą przy jej budowie |
+| Piśmiennictwo otwarte | **w bibliotece komplet** (31 828 tekstów); 19 449 czeka na wczytanie przy budowie bazy |
 | Dzienniki resortowe | **dziura: 1 242 pozycje** wobec wykazów 41 publikatorów |
 | Orzeczenia | **prawie zamknięte** — 492 pozycje wobec horyzontu, 1 900 w bazie bez treści |
 | Akty samorządów zawodowych | **niesprawdzalne** — 11 420 plików, ale nie ma wykazu wydawcy |
