@@ -1,6 +1,6 @@
 # Drzewo składu źródeł — Danaco LEX
 
-Stan na 2026-09-21 22:58 UTC, policzony z dysku (`kontrola/drzewo_zrodel.py`). Zasada: w bibliotece wyłącznie dokumenty `.txt`; wykazy i metryki biegów leżą poza projektem.
+Stan na 2026-09-21 23:24 UTC, policzony z dysku (`kontrola/drzewo_zrodel.py`). Zasada: w bibliotece wyłącznie dokumenty `.txt`; wykazy i metryki biegów leżą poza projektem.
 
 | Kategoria | Plików | Objętość | Zawartość |
 |---|---:|---:|---|
@@ -8,7 +8,7 @@ Stan na 2026-09-21 22:58 UTC, policzony z dysku (`kontrola/drzewo_zrodel.py`). Z
 | `interpretacje-podatkowe/` | 488 268 | 7,4 GB | interpretacje podatkowe wedle roku: `<sygnatura>_<data>_<DanacoLex>.txt` (eureka 1982–2016 bez numeru) |
 | `komentarze/` | 8 049 | 0,1 GB | komentarze do przepisów wedle aktu: `art-<nr>_<autor>_<DanacoLex>.txt` |
 | `linie-orzecznicze/` | 1 115 | 0,0 GB | linie orzecznicze redakcji wedle dziedziny |
-| `orzeczenia/` | 2 874 191 | 42,3 GB | orzeczenia wedle instancji i roku: `<sygnatura>_<data>_<DanacoLex>.txt` z tezami i autotezami; pliki bez numeru to pozycje, których baza jeszcze nie zna |
+| `orzeczenia/` | 2 874 008 | 42,3 GB | orzeczenia wedle instancji i roku: `<sygnatura>_<data>_<DanacoLex>.txt` z tezami i autotezami; pliki bez numeru to pozycje, których baza jeszcze nie zna |
 | `pismiennictwo/` | 45 729 | 2,3 GB | piśmiennictwo otwarte, źródłowe wydania komentarzy, autotezy i biuletyny Izb SN |
 | `wzory-pism/` | 95 | 0,0 GB | wzory pism wedle zbioru: `<nr>_<tytuł>.txt` |
 
@@ -99,9 +99,9 @@ Rozszerzenia: .txt 1 115
 
 ## `orzeczenia/`
 
-Rozszerzenia: .txt 2 874 191
+Rozszerzenia: .txt 2 874 008
 
-- `wojewodzkie-sady-administracyjne/` — 1 611 081
+- `wojewodzkie-sady-administracyjne/` — 1 610 898
 - `naczelny-sad-administracyjny/` — 388 246
 - `sady-okregowe/` — 279 336
 - `sad-najwyzszy/` — 237 980

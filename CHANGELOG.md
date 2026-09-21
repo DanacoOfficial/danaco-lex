@@ -132,7 +132,7 @@ idą do `pismiennictwo/tezy-bez-orzeczenia/<rok>/`, orzeczenia do swoich instanc
 Portal MS treść i braki, SN, uzupełnienia SN — 806 plików, 29 GB) zdjęte z gałęzi
 orzeczeń: bieg 131 domknął przepisywanie (5 739 orzeczeń z sygnaturą, 112 308 bez
 sygnatury, 2,79 mln rekordów biblioteka już miała, 175 392 rozpoznane po treści).
-Biblioteka: 5 453 127 plików, 130,8 GB, zero plików spoza `.txt`.
+Biblioteka: 5 453 127 plików  130 8 GB  zero plików spoza `.txt`.
 
 **Interpretacje wyszły z gałęzi orzeczeń** (naprawa 132). Paczka korpusu niesie obok
 wyroków interpretacje indywidualne, wiążące informacje stawkowe i akcyzowe oraz
