@@ -9,6 +9,9 @@ to, co dotyczy **każdego** pliku biblioteki, w siedmiu gałęziach:
     przeczyta,
   * jest wiersz `Treść:` albo `Teza:` — wiadomo, gdzie kończy się metryka, a zaczyna
     dokument; pliki tezowe bez treści niosą `Teza:` i jawne zdanie o braku treści,
+    a gałąź `pismiennictwo` jest z tego wymogu wyjęta: niesie zbiory o własnej postaci
+    (teksty otwarte wyjęte z PDF-ów, zrzuty autotez, biuletyny) i umowa mówi o niej
+    „wedle zbioru", nie „wedle metryczki",
   * plik nie jest pusty (próg 200 B).
 
 Pomiar, nie naprawa: wypisuje liczby i wykaz do katalogu biegów (`baza/miejsca.py`).
@@ -33,6 +36,10 @@ miejsca = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(miejsca)
 
 BIBLIOTEKA = KORZEN / "zrodla_biblioteka"
+# Gałęzie, w których każdy plik jest dokumentem prawnym z metryczką. `pismiennictwo`
+# celowo poza: tam stoją zbiory o własnej postaci (patrz opis biblioteki).
+GALEZIE_Z_METRYCZKA = ("akty", "orzeczenia", "interpretacje-podatkowe", "komentarze",
+                       "linie-orzecznicze", "wzory-pism")
 WYKAZ = miejsca.roboczy("biblioteka") / "UMOWA-BIBLIOTEKI.tsv"
 PROG_ZNAKOW = 200
 
@@ -64,6 +71,8 @@ def zbadaj(katalog: str) -> tuple[Counter, list[str]]:
         if stat.st_size < PROG_ZNAKOW:
             liczby["za-krotki"] += 1
             wiersze.append(f"{wzgledna}\tza-krotki")
+        if wzgledna.parts[0] not in GALEZIE_Z_METRYCZKA:
+            continue
         with sciezka.open(encoding="utf-8", errors="replace") as plik:
             poczatek = plik.read(4096)
         if not W_METRYCZKA.match(poczatek):
