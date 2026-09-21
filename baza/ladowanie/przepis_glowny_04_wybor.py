@@ -46,8 +46,8 @@ from wspolne_89 import (
     zapisz_zst,
 )
 
-TEZY = ZRODLA / "04-tezy" / "tezy-zebrane.jsonl"
-AUTOTEZY = ZRODLA / "04-tezy" / "autotezy-komplet-20260915.jsonl"
+TEZY = ZRODLA / "tezy" / "tezy-zebrane.jsonl"
+AUTOTEZY = ZRODLA / "tezy" / "autotezy-komplet-20260915.jsonl"
 WYKAZ_V4 = WYCIAG / "orzeczenia-wykaz-v4.jsonl"
 WYCINKI = ROBOCZE / "powolania"
 

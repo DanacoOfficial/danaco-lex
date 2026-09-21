@@ -33,7 +33,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 krok36 = importlib.import_module("36_sklad_z_wydawcy")
 
 KORZEN = "/danaco/projekty/danaco-lex"
-SKLAD = f"{KORZEN}/zrodla/00-tekst-jednolity"
+SKLAD = f"{KORZEN}/zrodla/teksty"
 POCHODZENIE = f"{SKLAD}/POCHODZENIE-v2.tsv"
 WYKAZ_WEJSCIA = f"{KORZEN}/kontrola/sklad-centralne-ponizej-progu-20260916.txt"
 WYKAZ = f"{KORZEN}/kontrola/sklad-sam-tytul-20260916.tsv"

@@ -27,7 +27,7 @@ import zipfile
 import psycopg
 
 KORZEN = pathlib.Path(__file__).resolve().parents[2]
-ZRODLO = KORZEN / "zrodla/90-poza-baza/wzory-pism"
+ZRODLO = KORZEN / "zrodla/poza-baza/wzory-pism"
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 BIEG = "wzory-pism-2026-09-17"
 

@@ -21,7 +21,7 @@ przystąpienia — najstarsza pozycja pochodzi z 1951 r.
 
 Różnica — 7 300 sygnatur — to akty, dla których CELLAR ma po polsku wyłącznie
 zawiadomienie metadanych, bez żadnej postaci treści. Wykazy stoją w
-`zrodla/01-akty-prawne/eurlex-wykazy/`: `_bez-tresci-po-polsku.tsv` (7 296
+`ewidencja/poza-baza/kanaly/akty-prawne/eurlex-wykazy/`: `_bez-tresci-po-polsku.tsv` (7 296
 sygnatur sektorów 0–3) i `_bez-tresci-sektory-4E.tsv` (4 sygnatury sektora 4).
 
 ## Sektory 4 i E — dociągnięte 16 września 2026
@@ -50,7 +50,7 @@ z metadanymi w `eurlex-metadane/`. Do dociągu wystarczyło wywołanie
 Pokrycie EuroVoc: sektor 4 — 717 z 720, sektor E — 2 043 z 2 043.
 
 Orzecznictwo TSUE (sektor 6) jest osobnym zbiorem, w
-`zrodla/03-orzecznictwo/tsue-cellar`, i tej dokumentacji nie dotyczy.
+kanał CELLAR orzecznictwa TSUE (`zrodla/orzeczenia/TSUE`), i tej dokumentacji nie dotyczy.
 
 ## Licencja
 
@@ -64,7 +64,7 @@ i oznaczenie wprowadzonych zmian. Zbiór nadaje się do produktu odpłatnego.
 ## Konwencja nazw plików
 
 ```
-zrodla/00-tekst-jednolity/DzUrzUE/<rok>/<CELEX>.txt
+zrodla/akty/DzUrzUE/<rok>/DzUrzUE_<rok>_<CELEX>.txt
 ```
 
 Nazwa pliku to **CELEX** — oznaczenie nadane przez Urząd Publikacji UE, np.
@@ -83,7 +83,7 @@ Wersja skonsolidowana ma własny CELEX z datą, na którą tekst jest ujednolico
 (`02016R0679-20160504`), więc jest **osobnym plikiem i osobnym aktem** — tak jak
 tekst jednolity Dziennika Ustaw jest osobną pozycją dziennika.
 
-Wykazy sygnatur i metadane leżą **poza składem**, w `zrodla/01-akty-prawne/`
+Wykazy sygnatur i metadane leżą **poza składem**, w `ewidencja/poza-baza/kanaly/akty-prawne/`
 (`eurlex-wykazy/`, `eurlex-metadane/`). Skład trzyma wyłącznie treść.
 
 ## Punkty dostępowe
@@ -163,7 +163,7 @@ Każdy akt ma numer DanacoLex i wpis w `wspolne.indeks` pod rodzajem `akt_ue`,
 z adresem trwałym `/prawo-ue/<CELEX>`.
 
 Odesłania polskich aktów do dyrektyw pochodzą z pola `directives` rejestru ELI
-Sejmu (`zrodla/01-akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json`) —
+Sejmu (`ewidencja/poza-baza/kanaly/akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json`) —
 to deklaracja polskiego wydawcy, że akt wdraża daną dyrektywę.
 
 ## Narzędzia
@@ -187,7 +187,7 @@ i podjąć bez strat.
    na każdym z trzech formatów odpowiada 404, zostaje samo zawiadomienie
    metadanych. W większości decyzje w sprawach koncentracji (`…M…`), których
    Urząd Publikacji po polsku nie ogłosił. Wykaz:
-   `zrodla/01-akty-prawne/eurlex-wykazy/_bez-tresci-po-polsku.tsv`.
+   `ewidencja/poza-baza/kanaly/akty-prawne/eurlex-wykazy/_bez-tresci-po-polsku.tsv`.
    **Nie szukać tego drugi raz w CELLAR** — jeżeli kiedyś, to w EUR-Lex WWW
    albo w wersji angielskiej z tłumaczeniem, co jest osobną decyzją.
 

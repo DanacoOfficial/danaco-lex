@@ -300,7 +300,7 @@ def kandydaci(pol, probka: int = 0, reszta: int | None = None, modul: int = 1):
 
 
 def zbadaj(row: dict) -> tuple[list[dict] | None, str | None]:
-    plik = KORZEN / "zrodla/01-akty-prawne" / row["sciezka"]
+    plik = KORZEN / "zrodla/akty-prawne" / row["sciezka"]
     if not plik.exists():
         return None, "brak-pliku-html"
     try:

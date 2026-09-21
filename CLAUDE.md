@@ -7,6 +7,8 @@ zakładaj katalogów tego projektu — Operator kasuje to, co nie stoi u swojego
 
 | Zasób | Ścieżka |
 |---|---|
+| Skład źródeł — majątek, **wyłącznie `.txt`**, jeden dokument = jeden plik | `zrodla/` |
+| Wykazy, metryki, pochodzenie plików, mapy identyfikatorów (nie-dokumenty) | `ewidencja/` |
 | Klaster PostgreSQL (baza `lex`) | `bazy-danych/postgresql-18` |
 | Skład wektorowy Qdranta | `bazy-danych/qdrant/storage` |
 | Migawki Qdranta | `bazy-danych/qdrant-migawki` |
@@ -15,6 +17,8 @@ zakładaj katalogów tego projektu — Operator kasuje to, co nie stoi u swojego
 | Hasła i tokeny | `bazy-danych/sekrety` |
 | Obieg aktualizacji | `produkcja/aktualizacje` |
 | Odpisy jednostek systemd | `produkcja/jednostki` |
+
+Układ `zrodla/` (ustalony z Operatorem 19.09.2026): `akty/<publikator>/<rok>/<publikator>_<rok>_<pozycja>.txt` (jak repozytorium wydawcy, bez zer wiodących), `orzeczenia/<instancja>/<rok>/<sygnatura>_<data>_<DanacoLex>.txt` (w pliku metryczka, `Teza:`, `Autoteza:`, `Przepis:`, `Treść:`), `komentarze/<akt>/`, `linie-orzecznicze/<dziedzina>/`, `interpretacje-podatkowe/<rok>/`, `wzory-pism/<zbiór>/`. Podział wedle dziedzin prawa niesie baza na usłudze, nie katalog. Pliku w `zrodla/` nie nadpisuje się — wadliwy idzie do `zrodla/kwarantanna/`.
 
 Poza projektem zostają tylko rzeczy, których przenieść się nie da: prawdziwe jednostki systemd
 w `/etc/systemd/system` (w projekcie są ich odpisy) oraz obraz Qdranta w składzie dockera.
@@ -47,3 +51,21 @@ Kopię robi `baza/kopia/kopia_zapasowa.sh`, migawkę Qdranta `POST /collections/
 
 Nad tą bazą bywa naraz kilka sesji. Przed dłuższym biegiem sprawdź `pg_stat_activity`, a zmiany
 schematu uzgodnij — dwie równoległe podmiany tego samego schematu kończą się stanem pośrednim.
+
+
+## ⛔ Usługi wyszukiwania pracują na niepełnej bazie
+
+`uslugi/` i `most/` stoją na materiale sprzed domknięcia źródeł (18.09.2026):
+wektory pokrywają 5 % przepisów i 0 % orzecznictwa, indeksy pełnotekstowe GIN
+skasowane. **Wyników tych usług nie traktować jako miarodajnych.** Po przebudowie
+bazy oba silniki idą do napisania od nowa — wedle architektury Operatora: krótkie
+wektory (numer artykułu, nazwa aktu, tytuł znaczeniowy osobno) i numer DanacoLex,
+bez toru pełnotekstowego. Szczegóły: `uslugi/UWAGA-NIEPELNA-BAZA.md`.
+
+**Tor pełnotekstowy jest zdjęty i nie wraca.** 18.09.2026 usunięto indeksy GIN,
+skrypty toru, klasę `TorPelnotekstowy`, kolumnę `akty.brzmienie.tsv` i wyzwalacz
+`brzmienie_tsv_odswiez`. Usługi odpowiadają torem wektorowym i dosłownym — zwracają
+mniej niż przed zmianą i **tak ma być**. Zgłoszenie „czegoś brakuje, usługa działa
+gorzej" nie jest podstawą do przywracania; podstawą byłby wyłącznie nowy pomiar na
+`kontrola/wskaznik/zapytania-D.jsonl`. Liczby i pełne uzasadnienie:
+`dokumentacja/WYSZUKIWANIE-ZALOZENIA-OPERATORA.md`, rozdział „Tor pełnotekstowy zdjęty".

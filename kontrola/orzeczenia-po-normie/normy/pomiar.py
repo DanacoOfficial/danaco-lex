@@ -34,7 +34,7 @@ mapa = {}
 yaml_old = set()
 tz = [json.loads(l) for l in open(T+'teza_yaml.jsonl')]
 yaml_old = {r['orzeczenie_id'] for r in tz}
-with open('/danaco/projekty/danaco-lex/zrodla/03-orzecznictwo/mapa-id-danaco.tsv') as f:
+with open('/danaco/projekty/danaco-lex/zrodla/orzecznictwo/mapa-id-danaco.tsv') as f:
     next(f)
     for w in f:
         a, _, b = w.rstrip('\n').partition('\t')

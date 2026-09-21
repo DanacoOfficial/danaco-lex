@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Odbudowa powiazan akt zmieniajacy -> akt zmieniany z rejestru ELI Sejmu.
 
-Zrodlo: zrodla/01-akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json,
+Zrodlo: zrodla/akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json,
 pole references. Zapis wylacznie addytywny, oba akty rozpoznane po ELI.
 
 Tryby: probe (bez zapisu) | zaladuj
@@ -11,7 +11,7 @@ import json, sys, os, collections
 import psycopg
 
 DSN = "host=127.0.0.1 port=5432 dbname=lex user=lex_budowa"
-REJESTR = "/danaco/projekty/danaco-lex/zrodla/01-akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json"
+REJESTR = "/danaco/projekty/danaco-lex/zrodla/akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json"
 BIEG = "powiazania-eli-2026-09-16"
 BRAKI = "/danaco/projekty/danaco-lex/kontrola/brakujace-akty-zmieniajace.tsv"
 

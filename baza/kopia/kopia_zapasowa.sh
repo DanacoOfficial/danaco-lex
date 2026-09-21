@@ -6,7 +6,8 @@
 #   manifesty  — manifesty i metryki (osobno, do wglądu bez rozpakowania dużych archiwów)
 #   kod        — kod, dokumentacja, dzienniki, historia gita
 #   qdrant     — migawki kolekcji lex_przepisy i lex_akty przez HTTP
-#   zrodla     — materiał nieodtwarzalny ze `zrodla/` i produkty pośrednie `baza/dane-posrednie/`
+#   zrodla     — cały skład `zrodla/` wedle kategorii, `ewidencja/` i produkty pośrednie `baza/dane-posrednie/`
+#   baza-fizyczna — pg_basebackup klastra: podstawa odtworzenia do punktu w czasie
 #   baza       — pg_dump katalogowy, równolegle, kompresja zstd (czeka na ciszę ładowania)
 #   sumy       — sumy kontrolne i metryka KOPIA.json
 #   wszystko   — wszystko po kolei
@@ -89,7 +90,7 @@ etap_manifesty() {
 	local lista="$KOPIA/manifesty-lista.txt"
 	(
 		cd "$PROJEKT" || exit 1
-		find zrodla -maxdepth 4 \( -name 'MANIFEST*' -o -name 'METRYKA*' -o -name 'USTALENIA*' \
+		find zrodla ewidencja -maxdepth 4 \( -name 'MANIFEST*' -o -name 'METRYKA*' -o -name 'USTALENIA*' \
 			-o -name 'POKRYCIE*' -o -name 'HORYZONT*' -o -name 'WIDOK-*' -o -name 'DRZEWO.md' \
 			-o -name 'README.md' -o -name 'KONTROLA.md' \) -size -64M -print0 |
 			sort -z >"$lista.z"
@@ -106,13 +107,23 @@ etap_kod() {
 	sprawdz_miejsce
 	# Całe repozytorium bez źródeł, bez produktów pośrednich i bez indeksu SQLite usługi.
 	spakuj "$KOPIA" "kod-i-dokumentacja.tar.zst" "$PROJEKT" \
-		--exclude='./zrodla' --exclude='./baza/dane-posrednie' --exclude='./uslugi/indeksy' .
+		--exclude='./zrodla' --exclude='./ewidencja' --exclude='./baza/dane-posrednie' --exclude='./uslugi/indeksy' .
 }
 
 etap_qdrant() {
 	sprawdz_miejsce
 	local kol nazwa rc=0
-	for kol in lex_przepisy lex_akty; do
+	# Kolekcje czytamy z serwera. Wpisane na sztywno „lex_przepisy lex_akty" pomijały
+	# cztery z sześciu kolekcji — kopia obejmuje majątek, nie wybrane szuflady.
+	local kolekcje
+	kolekcje=$(curl -sS "$QDRANT/collections" |
+		python3 -c 'import sys,json; print(" ".join(sorted(k["name"] for k in json.load(sys.stdin)["result"]["collections"])))' 2>/dev/null)
+	if [ -z "${kolekcje:-}" ]; then
+		blad "qdrant: nie udało się odczytać wykazu kolekcji"
+		return 1
+	fi
+	log "kolekcje do zabezpieczenia: $kolekcje"
+	for kol in $kolekcje; do
 		log "migawka Qdrant: $kol"
 		nazwa=$(curl -sS -X POST "$QDRANT/collections/$kol/snapshots?wait=true" |
 			python3 -c 'import sys,json; print(json.load(sys.stdin)["result"]["name"])' 2>/dev/null)
@@ -136,69 +147,41 @@ etap_qdrant() {
 
 etap_zrodla() {
 	sprawdz_miejsce
-	local Z="$KOPIA/zrodla-nieodtwarzalne"
+	local Z="$KOPIA/zrodla"
 	mkdir -p "$Z"
+	# Układ z 19.09.2026: `zrodla/` to majątek — wyłącznie dokumenty .txt ułożone wedle kategorii
+	# repozytorium; wykazy, metryki i mapy identyfikatorów leżą w `ewidencja/`. Każda kategoria idzie
+	# osobnym archiwum, żeby odtworzenie jednej nie wymagało rozpakowania całości.
 
-	# 1. Wyciąg z nieistniejącej już starej bazy lex.db (decyzja 34) — nie do pobrania.
-	spakuj "$Z" "01-ze-starej-bazy.tar.zst" "$PROJEKT" \
-		zrodla/03-orzecznictwo/korpus \
-		zrodla/03-orzecznictwo/bez-pliku-zrodlowego \
-		zrodla/03-orzecznictwo/standardyprawa-z-bazy \
-		zrodla/02-przepisy \
-		zrodla/01-akty-prawne/wykaz/akty
+	# 1. Orzeczenia z tezami i autotezami — treść ze starej bazy i z biegów GPU; nie do pobrania ponownie.
+	spakuj "$Z" "01-orzeczenia.tar.zst" "$PROJEKT" zrodla/orzeczenia
 
-	# 2. Archiwa Danaco i materiał przepisany ręcznie — nie ma tego w sieci.
-	spakuj "$Z" "02-archiwa-danaco.tar.zst" "$PROJEKT" \
-		zrodla/03-orzecznictwo/archiwum-rtf-danaco \
-		zrodla/01-akty-prawne/archiwum-rtf \
-		zrodla/01-akty-prawne/rtf-import-20260914 \
-		zrodla/01-akty-prawne/przepisane
+	# 2. Piśmiennictwo — komentarze kupione, linie redakcyjne, wzory pism, pozostałe zbiory redakcyjne.
+	spakuj "$Z" "02-pismiennictwo.tar.zst" "$PROJEKT" \
+		zrodla/komentarze zrodla/linie-orzecznicze zrodla/wzory-pism zrodla/pismiennictwo
 
-	# 3. Tezy i autotezy — bieg GPU, którego na tym serwerze nie da się powtórzyć (brak karty).
-	spakuj "$Z" "03-tezy-i-autotezy.tar.zst" "$PROJEKT" \
-		zrodla/04-tezy
+	# 3. Interpretacje podatkowe.
+	spakuj "$Z" "03-interpretacje.tar.zst" "$PROJEKT" zrodla/interpretacje-podatkowe
 
-	# 4. Komentarze — 12 zakupionych ksiąg; odtworzenie znaczy ponowny zakup.
-	spakuj "$Z" "04-komentarze-i-linie.tar.zst" "$PROJEKT" \
-		zrodla/06-komentarze \
-		zrodla/05-linie-orzecznicze
+	# 4. Akty prawne — skład wedle publikatora (pobierania wstrzymane, więc to też majątek).
+	spakuj "$Z" "04-akty.tar.zst" "$PROJEKT" zrodla/akty
 
-	# 5. Wynik napraw i wykazy kanoniczne — godziny pracy, nie pobranie.
-	spakuj "$Z" "05-naprawy-i-wykazy.tar.zst" "$PROJEKT" \
-		zrodla/03-orzecznictwo/naprawy \
-		zrodla/03-orzecznictwo/wykaz \
-		zrodla/03-orzecznictwo/graf-cytowan \
-		zrodla/03-orzecznictwo/pomocnicze \
-		zrodla/03-orzecznictwo/mapa-id-danaco.tsv \
-		zrodla/01-akty-prawne/wykaz \
-		zrodla/01-akty-prawne/wersje-tekstow \
-		zrodla/01-akty-prawne/eli-O-tekst \
-		zrodla/01-akty-prawne/eli-O-ocr \
-		zrodla/01-akty-prawne/eli-O-ocr-strony
+	# 5. Ewidencja i kwarantanna — wykazy, pochodzenie plików, mapy identyfikatorów, odłożone pliki.
+	spakuj "$Z" "05-ewidencja-i-kwarantanna.tar.zst" "$PROJEKT" ewidencja zrodla/kwarantanna
 
-	# 6. Materiał poza bazą i wyciąg roboczy (etykiety wektorowe, indeks DanacoLex).
-	spakuj "$Z" "06-poza-baza-i-wyciag.tar.zst" "$PROJEKT" \
-		zrodla/90-poza-baza \
-		zrodla/wyciag/wektory \
-		zrodla/wyciag/baza-finalna \
-		zrodla/wyciag/indeks-danacolex.tsv \
-		zrodla/wyciag/MANIFEST-BAZY.json \
-		zrodla/wyciag/HORYZONT-KOMPLETNOSCI.json \
-		zrodla/DRZEWO.md
+	# 6. Produkty pośrednie budowy — wsad ładowaczy.
+	if [ -d "$PROJEKT/baza/dane-posrednie" ]; then
+		spakuj "$Z" "06-produkty-posrednie-budowy.tar.zst" "$PROJEKT" baza/dane-posrednie
+	fi
 
-	# 7. Produkty pośrednie budowy — wsad ładowaczy rozdz. 8–9.
-	spakuj "$Z" "07-produkty-posrednie-budowy.tar.zst" "$PROJEKT" \
-		baza/dane-posrednie
-
-	# 8. Reszta katalogów nieodtwarzalnych, których DRZEWO.md nie wymienia
-	#    (powstały później albo są wynikiem rozdzielenia eli-T regułą S4).
-	spakuj "$Z" "08-uzupelnienie.tar.zst" "$PROJEKT" \
-		zrodla/03-orzecznictwo/powiazania \
-		zrodla/03-orzecznictwo/tk-eli-t \
-		zrodla/03-orzecznictwo/sokik-klauzule \
-		zrodla/03-orzecznictwo/METRYKA.md \
-		zrodla/01-akty-prawne/eli-T-stara-konwencja \
-		zrodla/01-akty-prawne/METRYKA.md
+	# Kontrola kompletności: każdy katalog najwyższego poziomu `zrodla/` musi trafić do któregoś archiwum.
+	local k
+	for k in "$PROJEKT"/zrodla/*/; do
+		case "$(basename "$k")" in
+			orzeczenia|komentarze|linie-orzecznicze|wzory-pism|pismiennictwo|interpretacje-podatkowe|akty|kwarantanna) ;;
+			*) blad "zrodla/$(basename "$k") nie jest objęty żadnym archiwum kopii" ;;
+		esac
+	done
 }
 
 # Czy trwa ładowanie? Zwraca 0, gdy cicho.
@@ -284,6 +267,89 @@ etap_baza() {
 		     where c.relkind = 'r' and n.nspname not in ('pg_catalog','information_schema')
 		     order by 1" >"$KOPIA/baza/LICZBY-PRODUKCJI.tsv" 2>/dev/null
 	log "liczby produkcji: $(wc -l <"$KOPIA/baza/LICZBY-PRODUKCJI.tsv") tabel"
+
+	# Majątek gałąź po gałęzi — liczone dokładnie, nie z reltuples.
+	# Powód: „akty.akt" to WYŁĄCZNIE akty centralne (Dz.U., M.P.), a prawo
+	# miejscowe, unijne, resortowe, nadzór i samorządy zawodowe stoją w osobnych
+	# schematach. Kopia sprawdzona po samym `akty.akt` mówiłaby, że wszystko jest,
+	# gdy brakuje 82 % zbioru.
+	psql -h $DSN_HOST -p $DSN_PORT -U "$DSN_UZYTKOWNIK" -d $DSN_BAZA -X -A -F$'\t' -t -c "
+		select 'akty centralne (Dz.U., M.P.)', count(*) from akty.akt
+		union all select 'prawo miejscowe', count(*) from prawo_miejscowe_budowa.akt_miejscowy
+		union all select 'prawo UE', count(*) from prawo_ue_budowa.akt_ue
+		union all select 'nadzor i RIO', count(*) from nadzor_budowa.akt_nadzoru
+		union all select 'dzienniki resortowe', count(*) from dzienniki_resortowe_budowa.akt_resortowy
+		union all select 'samorzady zawodowe', count(*) from samorzady_budowa.akt
+		union all select 'orzeczenia', count(*) from orzecznictwo.orzeczenie
+		union all select 'tezy', count(*) from pismiennictwo.teza
+		union all select 'komentarze', count(*) from pismiennictwo.komentarz
+		union all select 'linie orzecznicze', count(*) from pismiennictwo.linia
+		" >"$KOPIA/baza/MAJATEK.tsv" 2>"$KOPIA/baza/MAJATEK-bledy.txt"
+	if [ -s "$KOPIA/baza/MAJATEK.tsv" ]; then
+		log "majątek objęty kopią:"
+		awk -F'\t' '{printf "    %-32s %12s\n", $1, $2; suma+=$2}
+		     END {printf "    %-32s %12s\n", "RAZEM (bez orzeczen i pismiennictwa)", "patrz wyzej"}' \
+			"$KOPIA/baza/MAJATEK.tsv"
+	else
+		blad "nie udało się policzyć majątku — patrz baza/MAJATEK-bledy.txt"
+	fi
+
+	# Czy zrzut logiczny objął KAŻDY schemat, który jest w bazie.
+	psql -h $DSN_HOST -p $DSN_PORT -U "$DSN_UZYTKOWNIK" -d $DSN_BAZA -X -A -t \
+		-c "select nspname from pg_namespace where nspname !~ '^pg_'
+		     and nspname <> 'information_schema' order by 1" >"$KOPIA/baza/SCHEMATY-BAZY.txt" 2>/dev/null
+	local brak=""
+	while read -r sch; do
+		[ -z "$sch" ] && continue
+		grep -q " $sch\." "$KOPIA/baza/SPIS-ZRZUTU.txt" 2>/dev/null || brak="$brak $sch"
+	done <"$KOPIA/baza/SCHEMATY-BAZY.txt"
+	if [ -n "$brak" ]; then
+		blad "zrzut logiczny pomija schematy:$brak"
+	else
+		log "zrzut logiczny obejmuje wszystkie schematy bazy"
+	fi
+}
+
+# --- kopia fizyczna klastra (podstawa odtworzenia do punktu w czasie) --------
+# pg_dump daje zrzut logiczny — odtwarza stan z chwili zrzutu i nic ponadto.
+# Dopiero kopia fizyczna klastra plus archiwum WAL pozwala cofnąć bazę do
+# dowolnej minuty po niej. Dlatego od 18.09.2026 robimy oba: fizyczną jako
+# podstawę odtworzenia, logiczną jako drugą drogę (czytelną, przenośną między
+# wersjami serwera).
+etap_baza_fizyczna() {
+	log "--- kopia fizyczna klastra (pg_basebackup) ---"
+	# Katalog celu musi być pusty, więc dziennik biegu leży OBOK niego, nie w nim.
+	mkdir -p "$KOPIA"
+	rm -rf "$KOPIA/baza-fizyczna"
+
+	# Segment, od którego WAL będzie potrzebny do odtworzenia tej kopii.
+	# Zapisany PRZED kopią, więc jest zachowawczy — nigdy nie za późny.
+	local od_segmentu
+	od_segmentu=$(psql -h $DSN_HOST -p $DSN_PORT -U "$DSN_UZYTKOWNIK" -d $DSN_BAZA -X -A -t \
+		-c "select pg_walfile_name(pg_current_wal_lsn())" 2>/dev/null)
+	log "WAL potrzebny od segmentu: ${od_segmentu:-?}"
+
+	local rc
+	pg_basebackup -h $DSN_HOST -p $DSN_PORT -U "$DSN_UZYTKOWNIK" \
+		-D "$KOPIA/baza-fizyczna" -Ft -Xstream -R \
+		--compress=zstd:$ZSTD_POZIOM --checkpoint=fast --progress \
+		>"$KOPIA/pg_basebackup.log" 2>&1
+	rc=$?
+	if [ $rc -ne 0 ]; then
+		blad "pg_basebackup kod $rc — patrz pg_basebackup.log"
+		tail -5 "$KOPIA/pg_basebackup.log"
+		return 1
+	fi
+
+	# Od tej chwili przycinanie archiwum WAL ma trzymać wszystko od tego segmentu,
+	# a nie ostatnie szesnaście — inaczej odtworzenie do punktu w czasie nie ma
+	# z czego odtwarzać. Czyta to `produkcja/silniki/przycinaj_wal.sh`.
+	if [ -n "$od_segmentu" ]; then
+		echo "$od_segmentu" >"$PROJEKT/bazy-danych/wal-archiwum/PUNKT-ODCIECIA"
+		log "punkt odcięcia archiwum WAL ustawiony na $od_segmentu"
+	fi
+
+	log "kopia fizyczna: $(du -sh "$KOPIA/baza-fizyczna" | cut -f1)"
 }
 
 etap_sumy() {
@@ -336,6 +402,7 @@ kod) etap_kod ;;
 qdrant) etap_qdrant ;;
 zrodla) etap_zrodla ;;
 baza) etap_baza ;;
+baza-fizyczna) etap_baza_fizyczna ;;
 sumy) etap_sumy ;;
 wszystko)
 	etap_przygotuj
@@ -343,6 +410,7 @@ wszystko)
 	etap_kod
 	etap_qdrant
 	etap_zrodla
+	etap_baza_fizyczna
 	etap_baza
 	etap_sumy
 	log "KONIEC. Błędy: $(cat "$KOPIA/BLEDY.txt" 2>/dev/null || echo brak)"

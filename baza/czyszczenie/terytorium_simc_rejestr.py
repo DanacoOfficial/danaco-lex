@@ -7,7 +7,7 @@ ja dopiero rejestr miejscowosci: solectwa, obreby i miejscowosci wymienione w uc
 naleza do jednej z gmin-kandydatek.
 
 Tabela `prawo_miejscowe_budowa.miejscowosc` istniala i byla pusta. Bieg wczytuje do niej
-urzedowy rejestr SIMC z `zrodla/90-poza-baza/teryt`, a potem rozstrzyga kolejke.
+urzedowy rejestr SIMC z `zrodla/poza-baza/teryt`, a potem rozstrzyga kolejke.
 
 Reguly rozstrzygania:
 
@@ -51,7 +51,7 @@ KORZEN = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file_
 S = "prawo_miejscowe_budowa"
 POLACZENIE = os.environ["DANACO_LEX_DSN"]
 BIEG = "terytorium-simc-2026-09-16"
-KATALOG_TERYT = os.path.join(KORZEN, "zrodla", "90-poza-baza", "teryt")
+KATALOG_TERYT = os.path.join(KORZEN, "zrodla", "poza-baza", "teryt")
 GRUPA = "nazwa wskazuje kilka gmin, powiatu nie ma w treści aktu"
 # Kandydaci wypisani w powodzie sprzed biegu v2: "Czarna (1801032), Czarna (1803032)".
 WZ_KANDYDAT = re.compile(r"([A-ZŁŚŻŹĆÓĄĘŃ][^(),]*?)\s*\((\d{7})\)")

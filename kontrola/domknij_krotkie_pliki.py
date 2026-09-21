@@ -4,7 +4,7 @@
 Kontrola składu wskazuje 352 pliki poniżej 200 B. Każdy z nich jest jednym
 z trzech: aktem urwanym na nagłówku, samą metryką załącznika albo aktem, który
 u wydawcy naprawdę ma dwa zdania. Rozróżnia je wyłącznie porównanie z materiałem
-wydawcy, więc dla każdego pliku sięgamy po PDF-a z `zrodla/01-akty-prawne` i
+wydawcy, więc dla każdego pliku sięgamy po PDF-a z `zrodla/akty-prawne` i
 wyciągamy tekst warstwą tekstową, a gdy jej nie ma — OCR-em.
 
 Podmiana wyłącznie wtedy, gdy wynik jest DŁUŻSZY od obecnego; inaczej plik
@@ -18,8 +18,8 @@ import tempfile
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[1]
-SKLAD = KORZEN / "zrodla" / "00-tekst-jednolity"
-ZRODLA = KORZEN / "zrodla" / "01-akty-prawne"
+SKLAD = KORZEN / "zrodla" / "teksty"
+ZRODLA = KORZEN / "zrodla" / "akty-prawne"
 WYKAZ = KORZEN / "kontrola" / "naruszenia-skladu.txt"
 RAPORT = KORZEN / "kontrola" / "krotkie-pliki-domkniecie-v2.tsv"
 PROG = 200

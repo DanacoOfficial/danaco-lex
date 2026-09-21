@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[1]
-SKLAD = KORZEN / "zrodla" / "00-tekst-jednolity"
+SKLAD = KORZEN / "zrodla" / "akty"
 PROG_ZNAKOW = 200
 
 WZORY = {
@@ -23,13 +23,14 @@ WZORY = {
     # Do 2011 r. dzienniki wojewódzkie ogłaszano zeszytami, więc oznaczenie
     # pozycji ma postać <zeszyt>-<pozycja>; od 2012 sama pozycja.
     "DzUrzWoj": re.compile(r"^DzUrzWoj-[a-z-]+_\d{4}_\d+(-\d+)?\.txt$"),
-    # Prawo UE: nazwa to sygnatura CELEX wydawcy. Ukośnik, którego nie przyjmuje
-    # system plików (11957E/TXT), zapisujemy podkreśleniem: 11957E_TXT.txt.
-    # Sygnatura CELEX: sektory 1-9 zaczynaja sie cyfra (32020R0852), sektory 4 i E
-    # — konwencje miedzy panstwami czlonkowskimi oraz akty EOG — litera (E2020G0917(03)).
-    "DzUrzUE": re.compile(r"^[0-9A-Z][0-9]{4}[A-Z][A-Z0-9_()-]*\.txt$"),
+    # Prawo UE: w miejscu pozycji sygnatura CELEX wydawcy (DzUrzUE_2016_32016R0679.txt,
+    # jeden schemat nazw od 19.09.2026). Ukośnik, którego nie przyjmuje system plików
+    # (11957E/TXT), zapisujemy podkreśleniem. Sygnatura CELEX: sektory 1-9 zaczynaja sie
+    # cyfra (32020R0852), sektory 4 i E — konwencje miedzy panstwami czlonkowskimi
+    # oraz akty EOG — litera (E2020G0917(03)).
+    "DzUrzUE": re.compile(r"^DzUrzUE_\d{4}_[0-9A-Z][0-9]{4}[A-Z][A-Z0-9_()-]*\.txt$"),
     # Dzienniki resortowe: katalog publikatora jak w DzUrzWoj, w nazwie pliku
-    # skrót urzędowy publikatora (DzUrzMin-mz_2024_00001.txt).
+    # skrót urzędowy publikatora (DzUrzMin-mz_2024_1.txt).
     "DzUrzMin": re.compile(r"^DzUrzMin-[a-z0-9-]+_\d{4}_\d+\.txt$"),
     "DzUrzCentr": re.compile(r"^DzUrzCentr-[a-z0-9-]+_\d{4}_\d+\.txt$"),
     # Akty samorządów zawodowych. Publikatora nie ma — te samorządy nie wydają
@@ -39,17 +40,20 @@ WZORY = {
     # nr 44 Krajowego Zjazdu Adwokatury z 2025 r.
     "SamorzadZaw": re.compile(r"^SamorzadZaw-[a-z0-9-]+_\d{4}_\d+[a-z]?\.txt$"),
 }
+# Zero wiodące to nasze dopełnienie numeru — poza siedmiocyfrowym oznaczeniem ELI wydawcy (numer dziennika i pozycja,
+# gdy pozycja w roczniku nie jest jednoznaczna: MP/1946/0480091, MP/2000/0230469).
+ZERO_WIODACE = re.compile(r"_\d{4}_0\d{1,5}(?=[.-])")
 # Pliki krótsze niż próg, dla których materiał wydawcy sprawdzono ponownie
 # (`pozyskiwanie/akty-lokalne/dociag_krotkie_woj.py`) i okazał się dokładnie tak
 # krótki: strony-przekładki dziennika, metryki załączników, tabele bez warstwy
 # tekstowej, których OCR nie czyta. Krótkość jest tu własnością dokumentu
 # wydawcy, nie wadą składu — wykaz trzyma je poza naruszeniami.
+# Wykaz leży w ewidencji składu (19.09.2026: wykazy poza zrodla/ i poza kodem): ścieżki względem zrodla/akty.
+WYKAZ_KROTKICH = KORZEN / "ewidencja" / "akty" / "KROTKIE-POTWIERDZONE-U-WYDAWCY.txt"
 POTWIERDZONE_KROTKIE = {
-    w.strip() for w in
-    (Path(__file__).resolve().parents[1] / "kontrola"
-     / "krotkie-potwierdzone-u-wydawcy.txt").read_text(encoding="utf-8").split()
-} if (Path(__file__).resolve().parents[1] / "kontrola"
-      / "krotkie-potwierdzone-u-wydawcy.txt").exists() else set()
+    w.split("\t")[0].strip() for w in WYKAZ_KROTKICH.read_text(encoding="utf-8").splitlines()
+    if w.strip() and not w.startswith("#")
+} if WYKAZ_KROTKICH.exists() else set()
 
 TOWARZYSZACE = {"CZYTAJ-TO.md", "POCHODZENIE.tsv", "POCHODZENIE-v2.tsv",
                 "KWARANTANNA.tsv", "CZYSZCZENIE.tsv"}
@@ -81,8 +85,13 @@ def main() -> int:
             wady.append(f"tresc ponizej {PROG_ZNAKOW} B: {wzgledna}")
         galaz = wzgledna.parts[0]
         wzor = WZORY.get(galaz)
-        if wzor and not wzor.match(sciezka.name):
+        if wzor is None:
+            wady.append(f"galaz spoza konwencji: {wzgledna}")
+        elif not wzor.match(sciezka.name):
             wady.append(f"nazwa niezgodna z konwencja {galaz}: {wzgledna}")
+        elif galaz != "DzUrzUE" and ZERO_WIODACE.search(sciezka.name):
+            # Jeden schemat nazw od 19.09.2026: numer pozycji bez zer wiodących.
+            wady.append(f"pozycja z zerem wiodacym: {wzgledna}")
 
     print(f"Skład: {plikow} plików w {SKLAD}")
     for galaz in sorted(k.name for k in SKLAD.iterdir() if k.is_dir()):

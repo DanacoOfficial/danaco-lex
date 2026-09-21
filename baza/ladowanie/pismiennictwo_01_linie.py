@@ -56,7 +56,7 @@ Wejście
   baza/dane-posrednie/cytowanie.tsv.zst            graf rozdz. 9.1: tor surowy + mocne v3
   zrodla/wyciag/naprawa/graf-cytowan-v3/…   przesłanki krawędzi, w tym słabe
   baza/dane-posrednie/przepis_glowny.tsv.zst       przepis główny orzeczenia (opis + miernik)
-  zrodla/03-orzecznictwo/wykaz/orzeczenia-wykaz-v4.jsonl   data, gałąź, organ, sygnatura
+  zrodla/orzecznictwo/wykaz/orzeczenia-wykaz-v4.jsonl   data, gałąź, organ, sygnatura
   zrodla/wyciag/pismiennictwo/linie…        1 115 linii źródłowych ze starej bazy
 
 Wyjście
@@ -109,7 +109,7 @@ except ImportError:  # pragma: no cover
 
 LINIE = WYCIAG / "pismiennictwo" / "linie.0001.jsonl.zst"
 LINIA_ORZECZENIA = WYCIAG / "pismiennictwo" / "linia_orzeczenia.0001.jsonl.zst"
-TEKSTY = ZRODLA / "05-linie-orzecznicze" / "teksty-md"
+TEKSTY = ZRODLA / "linie-orzecznicze" / "teksty-md"
 WYKAZ_V4 = WYCIAG / "orzeczenia-wykaz-v4.jsonl"
 GRAF_V3 = WYCIAG / "naprawa" / "graf-cytowan-v3" / "krawedzie-v3-rozstrzygniecia.jsonl.zst"
 KRAWEDZIE = ROBOCZE / "cytowanie.tsv.zst"

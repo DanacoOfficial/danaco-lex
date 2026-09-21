@@ -59,7 +59,7 @@ import psycopg
 KORZEN = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(KORZEN / "baza" / "ladowanie"))
 
-TEZY = KORZEN / "zrodla/04-tezy/tezy-zebrane.jsonl"
+TEZY = KORZEN / "zrodla/tezy/tezy-zebrane.jsonl"
 METRYKA = KORZEN / "dzienniki" / "METRYKA-tezy-duplikaty-odzysk.json"
 METRYKA_SUCHO = KORZEN / "dzienniki" / "METRYKA-tezy-duplikaty-odzysk-sucho.json"
 DSN = os.environ.get("LEX_DSN") or os.environ.get("DANACO_LEX_DSN") \

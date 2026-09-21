@@ -99,9 +99,9 @@ import wspolne_89 as W  # noqa: E402
 
 KORZEN = W.KORZEN
 SLOWNIK_JAWNY = Path(__file__).with_name("normy_tez_slownik.tsv")
-PORTAL_TRESC = KORZEN / "zrodla" / "03-orzecznictwo" / "portal-ms-tresc"
-POWIAZANIA = KORZEN / "zrodla" / "03-orzecznictwo" / "powiazania"
-MAPA_ID = KORZEN / "zrodla" / "03-orzecznictwo" / "mapa-id-danaco.tsv"
+PORTAL_TRESC = KORZEN / "zrodla" / "orzecznictwo" / "portal-ms-tresc"
+POWIAZANIA = KORZEN / "zrodla" / "orzecznictwo" / "powiazania"
+MAPA_ID = KORZEN / "zrodla" / "orzecznictwo" / "mapa-id-danaco.tsv"
 DSN = os.environ.get("LEX_DSN", "host=127.0.0.1 dbname=lex user=lex_budowa")
 
 # --------------------------------------------------------------------------------------

@@ -23,8 +23,8 @@ import time
 import psycopg
 
 KORZEN = "/danaco/projekty/danaco-lex"
-SKLAD = f"{KORZEN}/zrodla/00-tekst-jednolity/DzUrzWoj"
-sys.path.insert(0, f"{KORZEN}/pozyskiwanie/eli-sejm/narzedzia-tekstu")
+SKLAD = f"{KORZEN}/zrodla/teksty/DzUrzWoj"
+sys.path.insert(0, f"{KORZEN}/baza/narzedzia-tekstu")
 import kodowanie_cp1250 as kod
 
 BIEG = os.environ.get("BIEG", "kodowanie-prawo-miejscowe-20260916")

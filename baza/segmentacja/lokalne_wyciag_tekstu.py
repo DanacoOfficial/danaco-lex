@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Wyciąg warstwy tekstowej z PDF-ów prawa miejscowego.
 
-Czyta zrodla/01-akty-prawne/lokalne/<wojewodztwo>/<rok>/<pozycja>.pdf,
-zapisuje zrodla/01-akty-prawne/lokalne-tekst/<wojewodztwo>/<rok>/<pozycja>.txt.
+Czyta zrodla/akty-prawne/lokalne/<wojewodztwo>/<rok>/<pozycja>.pdf,
+zapisuje zrodla/akty-prawne/lokalne-tekst/<wojewodztwo>/<rok>/<pozycja>.txt.
 Bieg jest wznawialny: pliki z gotowym tekstem są pomijane.
 Skrypt niczego nie kasuje — kasacja PDF-ów to osobna decyzja po sprawdzeniu.
 """
@@ -17,8 +17,8 @@ import time
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[2]
-ZRODLO = KORZEN / "zrodla" / "01-akty-prawne" / "lokalne"
-CEL = KORZEN / "zrodla" / "01-akty-prawne" / "lokalne-tekst"
+ZRODLO = KORZEN / "zrodla" / "akty-prawne" / "lokalne"
+CEL = KORZEN / "zrodla" / "akty-prawne" / "lokalne-tekst"
 DZIENNIK = KORZEN / "dzienniki" / "prawo-miejscowe-wyciag.log"
 
 # Roczniki 2022 i 2023 skasowano decyzją Operatora; bierzemy tylko pełne.

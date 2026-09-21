@@ -1,5 +1,5 @@
 import json, collections, sys
-p='/danaco/projekty/danaco-lex/zrodla/04-tezy/tezy-zebrane.jsonl'
+p='/danaco/projekty/danaco-lex/zrodla/tezy/tezy-zebrane.jsonl'
 keys=collections.Counter(); poch=collections.Counter(); norma_nn=collections.Counter()
 rodzaj=collections.defaultdict(collections.Counter); zt=collections.defaultdict(collections.Counter)
 pew=collections.Counter(); bram=collections.Counter()

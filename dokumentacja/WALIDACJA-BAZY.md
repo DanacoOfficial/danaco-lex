@@ -87,7 +87,7 @@ mark: dokument wynikowy — liczby zmierzone, nie przepisane
 | autotezy wstrzymane decyzją 35 (`do_ponownej_ekstrakcji`) | 446 | 446 | **zielony** |  |
 | autotezy wstrzymane, a mimo to `do_publikacji` | 0 | 0 | **zielony** | decyzja 35 — zostają w komplecie, oznaczone, poza publikacją |
 | autotezy wstrzymane z nadanym numerem DanacoLex | 0 | 0 | **zielony** | decyzja 35 — numeru nie dostają; kolumna zwrotna `pismiennictwo.autoteza.nr` ma zostać pusta |
-| `klauzula_orzeczenia` v1 nieużyta w budowie — tablice w bazie | 0 | 0 | **zielony** | błędna w 100 % (kontrola S5); materiał leży w `zrodla/90-poza-baza/klauzule` |
+| `klauzula_orzeczenia` v1 nieużyta w budowie — tablice w bazie | 0 | 0 | **zielony** | błędna w 100 % (kontrola S5); materiał leży w `zrodla/poza-baza/klauzule` |
 | biegi ładujące klauzule w `wspolne.dziennik_biegow` | 0 | 0 | **zielony** |  |
 | fragmenty uzasadnienia w `pismiennictwo.teza` | 747 362 | 747 362 | **zielony** | liczone osobno, nie podnoszą stanu tezy (decyzja 43) |
 | orzeczenia w stanie `z-teza` bez tezy postaci `teza` | 0 | 0 | **zielony** | decyzja 43: sam fragment uzasadnienia nie daje stanu `z-teza` |

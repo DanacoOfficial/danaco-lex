@@ -26,7 +26,7 @@ sys.path.insert(0, str(KORZEN / "baza" / "ladowanie"))
 
 import psycopg  # noqa: E402
 
-TEZY = KORZEN / "zrodla/04-tezy/tezy-zebrane.jsonl"
+TEZY = KORZEN / "zrodla/tezy/tezy-zebrane.jsonl"
 DSN = os.environ.get("LEX_DSN") or os.environ.get("DANACO_LEX_DSN") \
     or "postgresql://lex_budowa@127.0.0.1/lex"
 

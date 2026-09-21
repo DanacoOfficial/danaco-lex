@@ -1,15 +1,41 @@
 ---
 name: PLAN-PRAC-15-09
-opis: Pełny plan prac — wszystko ustalone z Operatorem 15.09.2026 (sesja wieczorna)
+opis: Ustalenia architektoniczne z Operatorem 15.09.2026, przejrzane i zaktualizowane 18.09.2026
 data: 2026-09-15
-stan: plan wykonawczy; część w toku przez agentów (patrz dzienniki/ORKIESTRACJA-15-09-stan.md)
+zaktualizowany: 2026-09-18
+stan: rozdziały 1-3 i 9-10 obowiązują; 4-5 i 13 opisują stan sprzed domknięcia źródeł
 ---
 
 # Plan prac Danaco LEX — ustalenia 15.09.2026
 
-Dokument trwały na wypadek utraty sesji. Stan agentów i ID: `dzienniki/ORKIESTRACJA-15-09-stan.md`.
+> **Przegląd z 18.09.2026.** Źródła zostały domknięte (opis:
+> `DOMKNIECIE-ZRODEL-20260918.md`), więc część opisów stanu w tym dokumencie
+> przestała być prawdziwa. Ustalenia **architektoniczne** stoją bez zmian — i to
+> one są tu najcenniejsze. Każdy rozdział ma niżej znacznik aktualności.
+> Kolejność dalszych prac: `PRZEKAZANIE-SESJI-20260918.md`.
+>
+> | Rozdział | Stan na 18.09 |
+> |---|---|
+> | 1. Postać wektora | **obowiązuje** (jedna poprawka: kolekcja) |
+> | 2. Drzewo aktów | **obowiązuje**, 87 330 powiązań w bazie |
+> | 3. Słownik aliasów | **gotowe**, 522 warianty |
+> | 4. Treść orzeczeń | **nieaktualne** — treść wczytana |
+> | 5. Dociąganie orzeczeń | **bezprzedmiotowe** — pobierania wstrzymane |
+> | 6-8. Tezy, wektory, karty | **otwarte, bez zmian** |
+> | 9. Reguły jakości | **obowiązuje — czytać zawsze** |
+> | 10. Wejście na produkcję | **obowiązuje** |
+> | 11-12. Podjednostki, naprawy | **otwarte, bez zmian** |
+> | 13. Infrastruktura | **wykonane**, jedna poprawka |
 
-## 1. Postać wektora przepisu (ROZSTRZYGNIĘTE)
+Dokument trwały na wypadek utraty sesji.
+
+## 1. Postać wektora przepisu (ROZSTRZYGNIĘTE — OBOWIĄZUJE)
+
+> **Poprawka 18.09:** wektory nazwane ma kolekcja **`lex_przepisy_trzy`**
+> (`['akt','numer','tytul']`), a nie `lex_przepisy_v2`. Sprawdzone wprost
+> w Qdrancie: `lex_przepisy` (produkcyjna) i `lex_przepisy_v2` mają po jednym
+> wektorze bezimiennym. Dowód pomiarowy dla tej postaci:
+> `kontrola/wskaznik/TRZY-WEKTORY-20260915.json`.
 
 Kolekcja `lex_przepisy_v2`, klucz punktu = `jednostka.nr` (numer DanacoLex, ten sam co w
 `norma_tezy` i `lex_tezy_v1`). **Named vectors — trzy wektory na JEDNYM punkcie**, nie trzy
@@ -37,7 +63,7 @@ nagłówka artykułu, nie nazwy aktu — w nowej postaci go nie ma.
 Ranking/łączenie: ważona kombinacja (nie OR/max — to robi śmietnik). Regułę łączenia
 sprawdzić w `uslugi/zapytania/tory.py` przed liczeniem masowym.
 
-## 2. Drzewo aktów prawnych (SPEC — dokumentacja/DRZEWO-AKTOW-PRAWNYCH.md)
+## 2. Drzewo aktów prawnych (OBOWIĄZUJE — 87 330 powiązań w bazie) (SPEC — dokumentacja/DRZEWO-AKTOW-PRAWNYCH.md)
 
 `dziedzina prawa → ustawa macierzysta → satelity (nowelizacje, rozporządzenia, obwieszczenia)`.
 Satelita wisi pod ustawą, której dotyczy — nie w śmietniku. W wyszukiwarce „Prawo przewozowe"
@@ -49,20 +75,35 @@ Odnośnik jest w treści satelity (regularny): „W ustawie z dnia D … (Dz. U.
 6067 ustaw macierzystych, ~28 tys. satelitów do przypięcia. Rozwiązuje naraz: śmietnik
 wektorowy, dokumenty bez tytułu, repozytorium, ranking.
 
-## 3. Słownik aliasów skrótów (GOTOWE)
+## 3. Słownik aliasów skrótów (GOTOWE — 522 warianty, potwierdzone 18.09)
 
 `wspolne.alias_skrotu` — 522 warianty dla 201 aktów (kodeksy, „Prawo…", ważne ustawy).
 KC = k.c. = k. c. = kc = kodeks cywilny = kodeksu cywilnego → jeden akt_id. To **słownik przy
 rozbiorze zapytania**, nie wektor (model nie wie, że KC=kodeks cywilny). Wpięcie do
 `uslugi/zapytania/skroty.py` opisane, do wdrożenia przez przedsionek.
 
-## 4. Treść orzeczeń (W TOKU ~82%)
+## 4. Treść orzeczeń (NIEAKTUALNE — wczytane)
 
-Wczytanie z korpusu `zrodla/03-orzecznictwo/korpus` (8,5 GB, pokrycie 94,9%) narzędziem
+> **Stan na 18.09:** treść ma **2 860 108 orzeczeń**, bez treści zostało
+> **10 704**. Zdanie niżej („kolumna `tresc` była pusta we wszystkich 2,87 mln")
+> opisuje stan z 15.09 i już nie obowiązuje. Z tych 10 704 część to orzeczenia,
+> którym 18.09 zdjęto treść, bo zamiast wyroku miały stronę blokady Cloudflare
+> (rejestr: `naprawy.smieci_cloudflare_20260918`).
+
+### Opis pierwotny (15.09)
+
+Wczytanie z korpusu `zrodla/orzecznictwo/korpus` (8,5 GB, pokrycie 94,9%) narzędziem
 `orzeczenia_wykaz.py --tryb wstaw --tylko-tresc`. Kolumna `tresc` była pusta we wszystkich
 2,87 mln — wykaz ładowano z `--bez-tresci`. To zaległość wczytania, nie brak materiału.
 
-## 5. Dociąganie orzeczeń (ZABLOKOWANE — decyzja Operatora)
+## 5. Dociąganie orzeczeń (BEZPRZEDMIOTOWE — pobierania wstrzymane 18.09)
+
+> **Nie wznawiać bez wyraźnego polecenia Operatora.** 18.09 wstrzymano wszystkie
+> pobierania i skasowano skrypty pobierające — lokalnie i na trzech VPS-ach.
+> Cel „3,2 mln" jest nieaktualny. Wiedza niżej (blokada CBOSA w `robots.txt`,
+> wyczerpanie Portalu MS) zostaje wartościowa, gdyby Operator wrócił do tematu.
+
+### Opis pierwotny (15.09)
 
 Cel 3,2 mln. Jedyna duża luka: **CBOSA WSA+NSA 2021-2026 ≈ 543 tys.** z pełną treścią (baza
 urywa się na 2020). Sądy powszechne (SN/SA/SO/SR) wyczerpane — Portal MS to sufit, nowych ~208.
@@ -89,7 +130,14 @@ Klucz w `bazy-danych/sekrety/produkcja/DANACO_RUNPOD_API_KEY` (rotowany, stary u
 (jawne teksty prawa). **Jedno ujście do Qdranta po naszej stronie** (Qdrant tylko na 127.0.0.1;
 pody odsyłają pliki przez SSH). Bez zgody na wydatek+wysyłkę — liczymy na CPU.
 
-## 9. Reguły jakości (do silnika testującego, rozdział 5)
+## 9. Reguły jakości (OBOWIĄZUJE — czytać zawsze)
+
+> **Potwierdzone własnym błędem 18.09.** Reguła „poprawka, po której miara NIE
+> drgnęła, jest podejrzana" zadziałała co do joty: czyszczenie treści zgłosiło
+> „znalezione 1 411, poprawione 1 410" i zostało ogłoszone jako zamknięte.
+> Ta jedna sztuka różnicy była sygnałem, że wzorzec obejmuje tylko cudzysłowy
+> proste, a Word wstawia drukarskie. Właściwy wynik: osiem plików, siedem
+> oczyszczonych, ósmy celowo nietknięty (prawidłowy tekst angielski).
 
 Dziś 10+ „luk" okazało się wadami POMIARU, nie danych. Reguły:
 - Miara stanu nie może stać na adnotacji opisującej decyzję (nazwa powodu odrzutu, `najlepszy_tekst`,
@@ -110,7 +158,13 @@ pokolenie zostaje jako droga odwrotu (cofnięcie w sekundy, nie odtwarzanie z mi
 Silnik synchronizacji `produkcja/silniki/synchronizacja.py`: advisory-lock, migawka jako twarda
 bramka, retencja 1 pokolenie, odmowa gdy usługa czyta kolekcję po nazwie a nie przez alias.
 **Warunek przed swapem: wskaźnik trafień nowej kolekcji ≥ starej** (`kontrola/wskaznik_trafien.py`,
-1849 zapytań). Usługa dziś czyta `lex_przepisy` po nazwie — przełączyć na alias `przepisy`
+zbiór zapytań `kontrola/wskaznik/zapytania-D.jsonl`, 149 zapytań z rozstrzygniętym wzorcem).
+
+> **Uwaga 18.09:** katalog `kontrola/` został omyłkowo skasowany przy sprzątaniu
+> projektu i **odzyskany z kosza tego samego dnia** — wróciły narzędzia (27 plików),
+> zbiór zapytań i 18 pomiarów decyzyjnych. Zrzuty pomiarowe (55 MB) zostały w koszu
+> świadomie. Bez `wskaznik_trafien.py` nie da się spełnić warunku wejścia na
+> produkcję, więc **tego katalogu nie kasować**. Usługa dziś czyta `lex_przepisy` po nazwie — przełączyć na alias `przepisy`
 PRZED swapem (osobno, dziś bez skutku bo alias=ta sama kolekcja).
 
 ## 11. Podjednostki ust/pkt/lit (W TOKU)
@@ -125,10 +179,11 @@ potwierdzenie Operatora czy wchodzą do wektorów.
 - Typ aktu: `typ='Rozporządzenie'` a treść „USTAWA" — poprawka typu, wpływa na cięcie i drzewo.
 - Orzeczenia TK w `akty.akt` (1865) — wada modelu, przenieść do orzecznictwa (osobne zadanie).
 
-## 13. Infrastruktura (ZROBIONE 15.09)
+## 13. Infrastruktura (ZROBIONE 15.09 — jedna poprawka 18.09)
 
 - Wszystkie dane danaco-lex pod `/danaco/projekty/danaco-lex/bazy-danych/` (PG, Qdrant, sekrety,
   WAL, migawki). Kontekst serwera w `~/.claude/kontekst`, CLAUDE.md serwera w `~/.claude/`.
 - Kopia+migawka sprawdzona odtworzeniem (`bazy-danych/lex-migawka`).
-- Przycinanie WAL: jednostka `danaco-lex-przycinaj-wal.service` (okno 16 segmentów).
+- Przycinanie WAL: dziś działa jako skrypt `produkcja/silniki/przycinaj_wal.sh`
+  (stan sprawdzony 18.09), nie jako jednostka systemd.
 - BRAK kopii poza serwerem — jedyna kopia na tym samym dysku co baza.

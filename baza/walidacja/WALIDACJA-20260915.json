@@ -46,7 +46,7 @@
   ],
   "sekund": 2.1,
   "kod_wyjscia": 0,
-  "wyjscie": "Tryb --policz: liczę wiersze kanonicznych plików, nic nie zapisuję.\n  [1] Akty prawne (z tekstem): policzono 155039, manifest 155039 — zgodne (zrodla/01-akty-prawne/wykaz/akty-wykaz.jsonl)\n  [2] Przepisy (jednostki + oś czasu): policzono 982284, manifest 982284 — zgodne (zrodla/02-przepisy/artykuly/artykuly.000{1..5}.jsonl.zst)\n  [3] Orzeczenia (wykaz v4): policzono 2871304, manifest 2871304 — zgodne (zrodla/03-orzecznictwo/wykaz/orzeczenia-wykaz-v4.jsonl)\n  [4] Tezy: policzono 1107478, manifest 1107478 — zgodne (zrodla/04-tezy/tezy-zebrane.jsonl)\n  [5] Linie orzecznicze: policzono 1115, manifest 1115 — zgodne (zrodla/05-linie-orzecznicze/jednostki/linie.0001.jsonl.zst)\n  [6] Komentarze: policzono 8049, manifest 8049 — zgodne (zrodla/06-komentarze/jednostki/komentarze.0001.jsonl.zst + zrodla/06-komentarze/jednostki/komentarze-zakup-2026.jsonl.zst)\n",
+  "wyjscie": "Tryb --policz: liczę wiersze kanonicznych plików, nic nie zapisuję.\n  [1] Akty prawne (z tekstem): policzono 155039, manifest 155039 — zgodne (zrodla/akty-prawne/wykaz/akty-wykaz.jsonl)\n  [2] Przepisy (jednostki + oś czasu): policzono 982284, manifest 982284 — zgodne (zrodla/przepisy/artykuly/artykuly.000{1..5}.jsonl.zst)\n  [3] Orzeczenia (wykaz v4): policzono 2871304, manifest 2871304 — zgodne (zrodla/orzecznictwo/wykaz/orzeczenia-wykaz-v4.jsonl)\n  [4] Tezy: policzono 1107478, manifest 1107478 — zgodne (zrodla/tezy/tezy-zebrane.jsonl)\n  [5] Linie orzecznicze: policzono 1115, manifest 1115 — zgodne (zrodla/linie-orzecznicze/jednostki/linie.0001.jsonl.zst)\n  [6] Komentarze: policzono 8049, manifest 8049 — zgodne (zrodla/komentarze/jednostki/komentarze.0001.jsonl.zst + zrodla/komentarze/jednostki/komentarze-zakup-2026.jsonl.zst)\n",
   "zgodnych": 6
  },
  "ladowanie_w_toku": {
@@ -88,7 +88,7 @@
    "jednostki bez aktu": 0
   },
   "mapa_id": {
-   "plik": "/danaco/projekty/danaco-lex/zrodla/03-orzecznictwo/mapa-id-danaco.tsv",
+   "plik": "/danaco/projekty/danaco-lex/zrodla/orzecznictwo/mapa-id-danaco.tsv",
    "par": 3181383,
    "roznych_danaco_id": 2708665,
    "najwyzszy_danaco_id_w_mapie": 170020553,
@@ -422,7 +422,7 @@
    "wierszy_bez_wyroku": 5770,
    "sygnatur_unikalnych": 5194,
    "nadal_brak_sygnatur_unikalnych": 4126,
-   "plik": "/danaco/projekty/danaco-lex/zrodla/90-poza-baza/klauzule/METRYKA-klauzula_orzeczenia-v2.json"
+   "plik": "/danaco/projekty/danaco-lex/zrodla/poza-baza/klauzule/METRYKA-klauzula_orzeczenia-v2.json"
   }
  },
  "kontrole": [
@@ -760,7 +760,7 @@
    "oczekiwane": 0,
    "zmierzone": 0,
    "werdykt": "zielony",
-   "uwaga": "błędna w 100 % (kontrola S5); materiał leży w `zrodla/90-poza-baza/klauzule`"
+   "uwaga": "błędna w 100 % (kontrola S5); materiał leży w `zrodla/poza-baza/klauzule`"
   },
   {
    "grupa": "C",

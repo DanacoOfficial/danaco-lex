@@ -1,8 +1,9 @@
 # Repozytorium prawa Danaco LEX
 
 Dokument opisuje, co repozytorium zawiera, jak jest zbudowane i jakimi regułami
-się rządzi. Stan liczbowy: `zrodla/METRYKA-BAZY.md` (odświeżany poleceniem
-`python3 kontrola/metryka_bazy.py`).
+się rządzi. Stan liczbowy: `ewidencja/METRYKA-BAZY.md` (odświeżany poleceniem
+`python3 kontrola/metryka_bazy.py`), drzewo składu: `ewidencja/DRZEWO.md`
+(`python3 kontrola/drzewo_zrodel.py`).
 
 ## Zakres: prawo obowiązujące w Rzeczypospolitej Polskiej
 
@@ -17,6 +18,7 @@ Katalog źródeł prawa wyznaczają art. 87 i 91 Konstytucji.
 | Akty prawa miejscowego | dzienniki urzędowe województw | `DzUrzWoj/` | `prawo_miejscowe_budowa` |
 | Akty resortowe | dzienniki urzędowe ministrów | `DzUrzMin/` | — |
 | Akty urzędów centralnych | dzienniki urzędowe urzędów | `DzUrzCentr/` | — |
+| Akty samorządów zawodowych | zbiory uchwał samorządów | `SamorzadZaw/` | — |
 | Interpretacje podatkowe | Krajowa Informacja Skarbowa | — | `interpretacje_budowa` |
 
 Obok prawodawstwa baza prowadzi orzecznictwo (`orzecznictwo`) oraz piśmiennictwo
@@ -24,8 +26,22 @@ prawnicze: tezy, autotezy, linie orzecznicze i komentarze (`pismiennictwo`).
 
 ## Skład tekstowy
 
-Majątkiem źródłowym projektu jest `zrodla/00-tekst-jednolity` — treść aktów
-w plikach tekstowych. Z niego da się odtworzyć bazę od zera.
+Majątkiem źródłowym projektu jest `zrodla/` — wyłącznie pliki `.txt`, z których
+da się odtworzyć bazę od zera (ustalenia Operatora z 19.09.2026):
+
+| Katalog | Zawartość | Nazwa pliku |
+|---|---|---|
+| `zrodla/akty/<publikator>/<rok>/` | akty prawne, układ jak w repozytorium wydawcy | `<publikator>_<rok>_<pozycja>.txt`, bez zer wiodących; prawo UE z CELEX w miejscu pozycji |
+| `zrodla/orzeczenia/<instancja>/<rok>/` | orzeczenia z uzasadnieniem, tezami i autotezami | `<sygnatura>_<data>_<DanacoLex>.txt` |
+| `zrodla/komentarze/<akt>/` | komentarze do przepisów | `art-<nr>_<autor>_<DanacoLex>.txt` |
+| `zrodla/linie-orzecznicze/<dziedzina>/` | linie orzecznicze redakcji | `<tytuł>_<DanacoLex>.txt` |
+| `zrodla/interpretacje-podatkowe/<rok>/` | interpretacje podatkowe i pisma MF (1982–2016 z eureki, 2022–2026 z KIS) | `<sygnatura>_<data>_<DanacoLex>.txt`; eureka bez numeru DanacoLex — nadaje go wczytanie |
+| `zrodla/wzory-pism/` | wzory pism | `<nr>_<tytuł>.txt` |
+| `zrodla/pismiennictwo/` | pozostałe piśmiennictwo | — |
+| `zrodla/kwarantanna/` | pliki odłożone: wadliwe, zastąpione, cudze | — |
+
+Wykazy, metryki i dzienniki pochodzenia (`.tsv`, `.jsonl`, `.md`) leżą poza składem,
+w `ewidencja/`. Układ składu odwzorowuje wydawcę; układ wedle dziedzin daje usługa.
 
 Zasady, których pilnuje `kontrola/kontrola_skladu.py`:
 
@@ -35,10 +51,12 @@ Zasady, których pilnuje `kontrola/kontrola_skladu.py`:
    wyciągnięciu treści; pętla `kontrola/potok_sprzatania.py` usuwa te, dla
    których tekst już stoi w składzie.
 3. **Nazwa pliku to oznaczenie publikacyjne nadane przez wydawcę.** Nigdy nasze
-   oznaczenie, bez przyrostków i bez nazwy Danaco: `DzU_1997_553.txt`,
-   `DzUrzWoj-zachodniopomorskie_2025_01853.txt`.
+   oznaczenie, bez przyrostków, bez nazwy Danaco i bez zer wiodących:
+   `DzU_1997_553.txt`, `DzUrzWoj-zachodniopomorskie_2025_1853.txt`,
+   `DzUrzUE_2016_32016R0679.txt`.
 4. **Metryka oznacza konkretne wydanie.** Pod daną metryką leży dokładnie to
-   wydanie i nic innego.
+   wydanie i nic innego — także nie tekst ujednolicony Kancelarii Sejmu
+   (stopka „©Kancelaria Sejmu"), który jest opracowaniem, a nie wydaniem.
 5. **Sposób wykonania nie ma znaczenia.** Tekst wyciągnięty z HTML-a, z PDF-a,
    z rozpoznania skanu czy złożony z kilku plików jest tekstem tego wydania
    i nosi jego metrykę.
@@ -88,4 +106,5 @@ wydawców.
 - **Przypisanie zapada tylko wtedy, gdy jest jednoznaczne.** Materiał wątpliwy
   idzie do kolejki, nie do bazy.
 - **Kanały pozyskania** wraz z drogami zapasowymi opisuje
-  `dokumentacja/KANALY-POZYSKANIA.md`.
+  `dokumentacja/ZRODLA-KANALY.md`, a praktykę pobierania
+  `dokumentacja/ZRODLA-POBIERANIE-PRAKTYKA.md`.

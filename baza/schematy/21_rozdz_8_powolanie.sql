@@ -1,6 +1,6 @@
 -- Rozdz. 8.2 — powiązania orzeczenie–przepis (powołania).
--- Źródło: zrodla/03-orzecznictwo/naprawy/N14-v1/powiazania-v2 (przepięte, 15 414 678),
--- klucz obcy orzeczenia to STARE `id`, odwzorowane przez zrodla/03-orzecznictwo/mapa-id-danaco.tsv.
+-- Źródło: zrodla/orzecznictwo/naprawy/N14-v1/powiazania-v2 (przepięte, 15 414 678),
+-- klucz obcy orzeczenia to STARE `id`, odwzorowane przez zrodla/orzecznictwo/mapa-id-danaco.tsv.
 
 CREATE TABLE IF NOT EXISTS orzecznictwo.powolanie (
   orzeczenie_nr bigint  NOT NULL REFERENCES orzecznictwo.orzeczenie(nr) ON DELETE CASCADE,

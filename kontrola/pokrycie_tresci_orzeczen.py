@@ -6,7 +6,7 @@ wynosi zero w każdym wierszu. Adnotacja `brak-u-zrodla` na 2,71 mln pozycji
 mówi tylko tyle, że treści nie było w **wyciągu starej bazy**, z którego wiersze
 powstały — a nie, że treści nie ma nigdzie.
 
-W `zrodla/03-orzecznictwo/` leży ponad 20 GB treści z czterech torów. Ten
+W `zrodla/orzecznictwo/` leży ponad 20 GB treści z czterech torów. Ten
 pomiar odpowiada na pytanie, ile z tego da się przypiąć do wierszy bazy — i
 tym samym, czy „orzeczenia bez treści" to granica korpusu, czy zaległość
 wczytania.
@@ -30,7 +30,7 @@ from pathlib import Path
 import psycopg
 
 KORZEN = Path(__file__).resolve().parent.parent
-ZRODLA = KORZEN / "zrodla" / "03-orzecznictwo"
+ZRODLA = KORZEN / "zrodla" / "orzecznictwo"
 WYNIK = KORZEN / "kontrola" / "luki" / "POKRYCIE-TRESCI-ORZECZEN.json"
 
 DSN = (

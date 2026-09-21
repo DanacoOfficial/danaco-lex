@@ -66,7 +66,7 @@ Trzy ustalenia, każde wystarczające samo w sobie:
 
 1. **Źródłowych PDF-ów nie ma.** `pozyskiwanie/akty-lokalne/pobierz_tekst_vps.py` zapisuje
    w nagłówku: „PDF trafia do bufora, pdftotext robi z niego tekst, PDF znika". W składzie
-   `zrodla/01-akty-prawne/lokalne` zostało 56 PDF-ów przy 1,63 mln plików tekstu. Ponowne
+   `zrodla/akty-prawne/lokalne` zostało 56 PDF-ów przy 1,63 mln plików tekstu. Ponowne
    wydobycie wymagałoby pobrania ok. 43 tys. PDF-ów z serwerów szesnastu wydawców.
 2. **Równoległy bieg nad aktami centralnymi zmierzył tę samą drogę na skanach, które już
    ma na dysku**: cięcie strony na łamy przed OCR-em wyprostowało 1 akt na 24 (ok. 4 %),

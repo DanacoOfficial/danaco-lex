@@ -68,7 +68,7 @@ Wedle rodzaju: 21 445 tekstów skonsolidowanych, 21 149 rozporządzeń, 20 556 d
 12 651 rozporządzeń wykonawczych, 3 465 dyrektyw, 3 406 traktatów.
 
 Czego brakuje: reszty. W źródłach na dysku leży wykaz **421 255 pozycji CELEX**
-(`zrodla/01-akty-prawne/eurlex-wykazy`, 88 plików TSV od rocznika 1951) i **389 647 rekordów
+(`zrodla/akty-prawne/eurlex-wykazy`, 88 plików TSV od rocznika 1951) i **389 647 rekordów
 metadanych** (`eurlex-metadane`, 181 MB JSONL). Katalog `zrodla/prawo-ue-cellar`,
 do którego ma spłynąć reszta treści z repozytorium CELLAR, jest **pusty** — pobieranie
 nie ruszyło. Czyli: skatalogowane mamy wszystko, z tekstem jedną czwartą.
@@ -82,7 +82,7 @@ a obok nich **6 534 oświadczenia rządowe** o ratyfikacji i wejściu w życie. 
 
 Orzecznictwo europejskie: **18 019 wyroków TSUE, wszystkie z treścią**, oraz **9 576
 orzeczeń ETPCz, z czego 8 679 z treścią**. Dociąg TSUE do około 102 tysięcy jest w toku,
-a w `zrodla/03-orzecznictwo/tsue-cellar` leży już 19 591 plików o łącznej objętości 1,9 GB.
+a w `zrodla/orzecznictwo/tsue-cellar` leży już 19 591 plików o łącznej objętości 1,9 GB.
 
 Jedna rzecz sprawdziła się gorzej, niż zakładało zlecenie, i muszę to powiedzieć od razu,
 bo na tym stoi połowa moich propozycji. Powołań orzeczenie→przepis jest faktycznie
@@ -680,15 +680,15 @@ pozycja, publikator, typ, organ, przedmiot, `jednostka_teryt`, `poziom_obowiazyw
 `podstawa_prawna`, `organ`, `miejscowosc` (101 242), `jednostka_terytorialna` (2 875).
 
 **Czego brakuje.** Nie tyle danych, ile domknięcia. Dokumentacja projektu ma osobny plik
-`WSTRZYMANE-PRAWO-MIEJSCOWE.md`, więc bieg był świadomie zatrzymany i trzeba wiedzieć,
+opisie wstrzymania z 16.09 (skasowany 18.09), więc bieg był świadomie zatrzymany i trzeba wiedzieć,
 dlaczego, zanim się go wznowi. Brakuje wektorów — prawo miejscowe nie ma swojej kolekcji
 w Qdrancie. Brakuje też, i to jest najtrudniejsze, wiarygodnej informacji o uchyleniu:
 uchwała gminna bywa uchylana rozstrzygnięciem nadzorczym wojewody albo wyrokiem sądu
 administracyjnego, a te dane są rozproszone. Mamy jednak 1 603 670 orzeczeń administracyjnych,
 więc część uchyleń da się wyprowadzić z naszego własnego orzecznictwa przez powołania.
 
-**Jak zbudować.** Warstwa danych: dokończenie biegu budowy wedle planu z
-`dokumentacja/PLAN-PRAWO-MIEJSCOWE.md`, wejście na produkcję do schematu `prawo_miejscowe`
+**Jak zbudować.** Warstwa danych: dokończenie biegu budowy prawa miejscowego (zasięg zbioru i drogi
+pozyskania: `dokumentacja/ZRODLA-KANALY.md`), wejście na produkcję do schematu `prawo_miejscowe`
 przemianowaniem, wektoryzacja do nowej kolekcji `lex_miejscowe` — przy 1,68 miliona aktów
 i osadzeniach BGE-M3 przez ONNX na procesorze trzeba to potraktować jako bieg wielodniowy,
 a nie jako operację jednego popołudnia, i zawęzić do aktów obowiązujących.
@@ -743,7 +743,7 @@ w bazie 108 209. Brakuje w szczególności sektora 6 (orzecznictwo, 102 803 pozy
 wobec 18 019 wyroków w bazie) oraz uzupełnienia sektora 3 (101 214 w wykazie wobec 69 882
 w bazie). Katalog `zrodla/prawo-ue-cellar` jest pusty — pobieranie treści aktów
 z repozytorium CELLAR nie ruszyło. Dla orzecznictwa TSUE jest lepiej: w
-`zrodla/03-orzecznictwo/tsue-cellar` leży 19 591 plików, 1,9 GB, więc dociąg jest w toku.
+`zrodla/orzecznictwo/tsue-cellar` leży 19 591 plików, 1,9 GB, więc dociąg jest w toku.
 Brakuje też wektorów — prawo unijne nie ma kolekcji w Qdrancie.
 
 Skąd to wziąć: z repozytorium CELLAR Urzędu Publikacji Unii Europejskiej, przez punkt
@@ -867,8 +867,8 @@ możliwą kombinacją.
 
 **Jak zbudować.** Warstwa danych: dokończenie wektoryzacji jednostek redakcyjnych aktów
 w mocy — to jest bieg na procesorze, wielodniowy, i należy go zaplanować jako taki;
-doświadczenie z `dokumentacja/WEKTORY-NA-PODACH.md` mówi, że przy większej skali opłaca się
-wynająć pody. Warstwa logiki: pobranie kandydatów dwoma torami, złożenie przez RRF,
+doświadczenie z liczenia wektorów `lex_przepisy_v2` na dziesięciu podach RunPod (opis
+skasowany 18.09) mówi, że przy większej skali opłaca się wynająć pody. Warstwa logiki: pobranie kandydatów dwoma torami, złożenie przez RRF,
 przestawienie rerankerem lokalnie, zbudowanie okna kontekstu i jedno wywołanie modelu przez
 API z twardym poleceniem, że każde zdanie odpowiedzi ma nieść odsyłacz do źródła, a brak
 podstawy w materiale ma skutkować odpowiedzią „nie znalazłem". Nad tym bramka sprawdzająca
@@ -1089,7 +1089,7 @@ w żadnym systemie na polskim rynku.
 
 **Z czego.** `prawo_ue_budowa.odeslanie_polskie` (42 936 wierszy wiążących identyfikator ELI
 polskiego aktu z numerem CELEX dyrektywy, wraz z jej datą i tytułem — to jest rdzeń produktu
-i on już jest wczytany), wykaz sektora 7 w źródłach (`zrodla/01-akty-prawne/eurlex-wykazy`,
+i on już jest wczytany), wykaz sektora 7 w źródłach (`zrodla/akty-prawne/eurlex-wykazy`,
 **16 966 pozycji** krajowych środków wykonawczych), `prawo_ue_budowa.akt_ue` (3 465 dyrektyw),
 `akty.akt` (80 031 aktów w mocy z identyfikatorem ELI), `akty.jednostka` (1 966 570),
 18 019 wyroków TSUE z treścią, `orzecznictwo.powolanie` (12 661 002) do wyprowadzenia
@@ -1389,7 +1389,7 @@ Każde pytanie ma odpowiedź „tak" albo „nie".
 Trzy rzeczy zostawiam jako niedomknięte, bo nie dało się ich rozstrzygnąć odczytem bazy.
 
 Po pierwsze, **powód wstrzymania prawa miejscowego**. Jest osobny dokument
-`WSTRZYMANE-PRAWO-MIEJSCOWE.md` i zanim zaplanuje się wejście 1,68 miliona aktów
+stanie biegów prawa miejscowego i zanim zaplanuje się wejście 1,68 miliona aktów
 na produkcję, ktoś musi go przeczytać i powiedzieć, czy przeszkoda zniknęła.
 
 Po drugie, **stan licencji na zasoby wtórne**. Kolumny `licencja` są w tabelach komentarzy

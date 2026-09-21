@@ -1,5 +1,5 @@
 import json, subprocess, collections, re
-p='/danaco/projekty/danaco-lex/zrodla/04-tezy/autotezy_ai.0001.jsonl.zst'
+p='/danaco/projekty/danaco-lex/zrodla/tezy/autotezy_ai.0001.jsonl.zst'
 proc=subprocess.Popen(['zstd','-dc',p],stdout=subprocess.PIPE)
 n=0; norma=0; st=collections.Counter(); zr=collections.Counter(); forma=collections.Counter(); orz=set(); dl=[]
 for l in proc.stdout:

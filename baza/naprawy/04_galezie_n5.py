@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """N5 — wczytanie gałęzi prawa dla orzeczeń, które jej nie miały.
 
-Materiał: `zrodla/03-orzecznictwo/pomocnicze/orzeczenia-galezie-v3.jsonl`
+Materiał: `zrodla/orzecznictwo/pomocnicze/orzeczenia-galezie-v3.jsonl`
 (381 782 wiersze luki, z tego 321 211 z przypisaną gałęzią wiodącą; kontrola
 na próbie wyłączonej z nauki: trafność 0,99998).
 
@@ -22,7 +22,7 @@ from pathlib import Path
 import psycopg
 
 KORZEN = Path(__file__).resolve().parents[2]
-PLIK = KORZEN / "zrodla/03-orzecznictwo/pomocnicze/orzeczenia-galezie-v3.jsonl"
+PLIK = KORZEN / "zrodla/orzecznictwo/pomocnicze/orzeczenia-galezie-v3.jsonl"
 DSN = os.environ.get("LEX_DSN") or "postgresql://lex_budowa@127.0.0.1/lex"
 
 

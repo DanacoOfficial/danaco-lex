@@ -37,7 +37,7 @@ import rozbior_stron_dziennika as rozbior
 KORZEN = Path(__file__).resolve().parents[2]
 DSN = os.environ.get("LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 WYKAZ = KORZEN / "kontrola/sklad-strony-dziennika-20260916.tsv"
-SKLAD = KORZEN / "zrodla/00-tekst-jednolity"
+SKLAD = KORZEN / "zrodla/teksty"
 BIEG = "rozciecie-stron-dziennika-2026-09-17"
 KOPIE = KORZEN / "baza/robocze" / BIEG
 WADA = "tekst-strony-dziennika-nie-aktu"

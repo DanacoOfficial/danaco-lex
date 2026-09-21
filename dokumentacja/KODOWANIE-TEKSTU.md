@@ -166,3 +166,34 @@ poniżej progu. Całą tabelę przechodzi wtedy w 4 min 33 s.
 
 Pozostałe kolumny tekstu są bezpieczne: najdłuższe brzmienie ma 6,6 mln znaków,
 najdłuższa jednostka miejscowa 9,5 mln — rząd wielkości poniżej granicy alokacji.
+
+## Drugie podejście, 19.09.2026 — co zostało po biegach 22–24
+
+Po przebudowie składu (`zrodla/akty`) obie wady wróciły w pomiarze, bo biegi 22–24 zostawiły część materiału:
+
+| | Akty centralne — naprawa 83 | Prawo miejscowe — naprawa 84 |
+|---|---|---|
+| Co zostało | 786 plików Dz.U./M.P. 2000–2009 i 788 tekstów w bazie: bieg 22 brał tekst tylko przy udziale glifów > 0,2 % | 72 tys. plików: bieg 24 zmieniał wyłącznie wiersze ze znamieniem pewnym, więc wiersze z samymi `¹ ³ ñ` („Za³¹cznik”, „s¹”, „zadañ”, „Rozdzia³”, „z³”) zostały zepsute |
+| Nowa reguła | zamiana słowo po słowie (teksty kilkujęzyczne w kolumnach jednego wiersza); `ç ê` → ć ź zawsze, bo francuskie litery są w tych plikach zepsute inaczej (`è`→`¯`, `ê`→`˘`, `ç`→`˜`, `à`→ samodzielne `∫`); `à` → ą poza słowami francuskimi; w wierszu ze wzorem (`∑`, `∗`) tylko słowa z polskimi glifami | w pliku z pomyłką (≥ 3 słowa z `¹ ³ ñ` w środku) każde słowo z tymi znakami przy literze; w pozostałych tylko `¹ ³` w środku słowa (na końcu bywa przypisem: „lokalnych¹”); jednostka miary (`m³`, także sklejona „m³wody”) nietknięta |
+| Baza | `akty.akt_tekst`, `akty.brzmienie`, `akty.jednostka.tytul`, `akty.akt_tekst_zlozony` (rejestry `naprawy.kodowanie_kroju_*_20260919`) | `prawo_miejscowe_budowa.tekst_aktu`, `…jednostka_redakcyjna`, `nadzor_budowa.tresc` (rejestr `naprawy.kodowanie_cp1250_20260919`) |
+| Oryginały plików | `zrodla/kwarantanna/2026-09-19-kodowanie-kroju/` | `zrodla/kwarantanna/2026-09-19-kodowanie-cp1250/` |
+
+Ta sama mapa glifów kroju co w `naprawa_kodowania.py` wyszła niezależnie z częstości znaków i słów — to potwierdza
+tabelę wyżej. Pułapka nowa: apostrof `´` w nazwiskach („Oates´a”, „L´UNION”) — dlatego tekst całego aktu dostaje
+zamianę tylko przy co najmniej 5 glifach kroju, a pojedyncze jednostki tylko z glifami `´ ˝ ƒ Ê` albo `∏` wewnątrz słowa.
+
+## „ş” w miejscu „ż” i „°”, 19.09.2026 wieczorem — naprawy 114 i 116
+
+Trzecia rodzina: krój PDF, w którym pdftotext oddaje „ż” jako „ş” (s z cedyllą, U+015F), „Ż” jako „Ş”, a w części
+Dz.U. 2015–2021 także znak stopnia „°” jako „ş” („20şC”, „16ş42'”). Polszczyzna „ş” nie zna, ale znają je nazwy
+rumuńskie w aktach UE i umowach („Timişoara”, „Bucureşti”) — dlatego:
+
+- naprawa 114 (tylko dzienniki wojewódzkie): wyraz z „ş” zmienia się na wyraz z „ż”, gdy wynik jest w słowniku
+  (wyrazy z 200 tys. treści orzeczeń); przy co najmniej trzech potwierdzonych wyrazach, stanowiących połowę wyrazów
+  z „ş” w pliku, zmieniają się wszystkie (cząstki przeniesień, nazwy własne). Plik z literami rumuńskimi albo
+  tureckimi obok „ş” (także mojibake UTF-8 „Ĺş” = „ź” w załącznikach XML) zostaje bez zmian. Wynik: 527 plików,
+  207 723 zamiany; oryginały w `zrodla/kwarantanna/2026-09-19-s-cedilla/`;
+- naprawa 116 (cały skład aktów): „ş” zaraz po cyfrze → „°”; 296 wystąpień w 74 plikach; oryginały
+  w `zrodla/kwarantanna/2026-09-19-s-cedilla-stopien/`.
+
+Bazę wyrównują naprawy 85, 86 i 103 z plików składu.

@@ -8,11 +8,11 @@ przy rozwiązywaniu przepisu) i **nie niesie treści komentarza** ani flag
 utraconych rekordów, więc półprodukt go nie spełnia.
 
 Wejście
-  zrodla/06-komentarze/jednostki/komentarze.0001.jsonl.zst        3 378
-  zrodla/06-komentarze/jednostki/komentarze-zakup-2026.jsonl.zst  4 671
-  zrodla/05-linie-orzecznicze/jednostki/linie.0001.jsonl.zst      1 115
-  zrodla/05-linie-orzecznicze/jednostki/linia_orzeczenia.0001.jsonl.zst  9 723
-  zrodla/03-orzecznictwo/mapa-id-danaco.tsv    stare ``lex_nr`` → ``danaco_id``
+  zrodla/komentarze/jednostki/komentarze.0001.jsonl.zst        3 378
+  zrodla/komentarze/jednostki/komentarze-zakup-2026.jsonl.zst  4 671
+  zrodla/linie-orzecznicze/jednostki/linie.0001.jsonl.zst      1 115
+  zrodla/linie-orzecznicze/jednostki/linia_orzeczenia.0001.jsonl.zst  9 723
+  zrodla/orzecznictwo/mapa-id-danaco.tsv    stare ``lex_nr`` → ``danaco_id``
 
 Przypięcie do przepisu: ``kodeks`` → ``akty.akt_oznaczenie`` (tylko oznaczenia
 jednoznaczne), ``numer_artykulu`` → ``akty.jednostka.numer_kanon``. Brak
@@ -51,15 +51,15 @@ DZIENNIKI = KORZEN / "dzienniki"
 SCHEMAT_SQL = KORZEN / "baza" / "schematy" / "21_rozdz_9_pismiennictwo.sql"
 
 PLIK_KOMENTARZE = {
-    "stara-baza": ZRODLA / "06-komentarze" / "jednostki" / "komentarze.0001.jsonl.zst",
+    "stara-baza": ZRODLA / "komentarze" / "jednostki" / "komentarze.0001.jsonl.zst",
     "zakup-2026": ZRODLA
-    / "06-komentarze"
+    / "komentarze"
     / "jednostki"
     / "komentarze-zakup-2026.jsonl.zst",
 }
-PLIK_LINIE = ZRODLA / "05-linie-orzecznicze" / "jednostki" / "linie.0001.jsonl.zst"
+PLIK_LINIE = ZRODLA / "linie-orzecznicze" / "jednostki" / "linie.0001.jsonl.zst"
 PLIK_POWIAZANIA = (
-    ZRODLA / "05-linie-orzecznicze" / "jednostki" / "linia_orzeczenia.0001.jsonl.zst"
+    ZRODLA / "linie-orzecznicze" / "jednostki" / "linia_orzeczenia.0001.jsonl.zst"
 )
 PLIK_MAPA = ZRODLA / "wyciag" / "mapa-id-danaco.tsv"
 

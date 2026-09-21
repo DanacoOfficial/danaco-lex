@@ -4,7 +4,7 @@
 Trzy liczby muszą się zgadzać albo różnica musi mieć zapisany powód:
 
     wydawca   ile pozycji wystawia wydawca (zmierzone biegiem `--spis`)
-    skład     ile plików tekstowych leży w zrodla/00-tekst-jednolity/SamorzadZaw
+    skład     ile plików tekstowych leży w zrodla/akty/SamorzadZaw
     baza      ile wierszy stoi w samorzady_budowa.akt
 
 Cisza nie jest dowodem powodzenia: bieg, który zamelduje sukces i zostawi
@@ -30,8 +30,8 @@ import sys
 import psycopg
 
 KORZEN = pathlib.Path(__file__).resolve().parents[1]
-SKLAD = KORZEN / "zrodla" / "00-tekst-jednolity" / "SamorzadZaw"
-POZA = KORZEN / "zrodla" / "90-poza-baza" / "samorzady"
+SKLAD = KORZEN / "zrodla" / "teksty" / "SamorzadZaw"
+POZA = KORZEN / "zrodla" / "poza-baza" / "samorzady"
 SCHEMAT = "samorzady_budowa"
 
 # Wszystkie szesnaście samorządów zawodów zaufania publicznego.

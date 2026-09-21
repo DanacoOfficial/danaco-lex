@@ -37,7 +37,7 @@ import unicodedata
 import psycopg
 
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
-SIMC = "/danaco/projekty/danaco-lex/zrodla/90-poza-baza/teryt/SIMC_Urzedowy_2026-09-16.csv"
+SIMC = "/danaco/projekty/danaco-lex/zrodla/poza-baza/teryt/SIMC_Urzedowy_2026-09-16.csv"
 BIEG = "teryt-wlasciwosci-2026-09-17"
 
 

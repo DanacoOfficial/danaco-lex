@@ -14,7 +14,7 @@ def drzewo():
     try:
         return lt.DrzewoTerytorialne(lt.domyslny_terc())
     except FileNotFoundError:
-        pytest.skip("brak rejestru TERC w zrodla/90-poza-baza/teryt")
+        pytest.skip("brak rejestru TERC w zrodla/poza-baza/teryt")
 
 
 def test_rada_gminy_w_mianowniku(drzewo):

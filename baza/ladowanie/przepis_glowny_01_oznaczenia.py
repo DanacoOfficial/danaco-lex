@@ -5,7 +5,7 @@ wskazują akt: skrót, tytuł wersalikami, adres publikatora, adres ISAP.
 
 Wejście
   zrodla/wyciag/wektory/skrot-eli.json         287 skrótów rozstrzygniętych
-  zrodla/01-akty-prawne/wykaz/akty-wykaz.jsonl 155 039 aktów rejestru ELI
+  zrodla/akty-prawne/wykaz/akty-wykaz.jsonl 155 039 aktów rejestru ELI
 
 Wyjście
   baza/dane-posrednie/akt_oznaczenie.tsv   oznaczenie, rodzaj, eli
@@ -34,10 +34,10 @@ from wspolne_89 import (
     warianty_tytulu,
 )
 
-WYKAZ_AKTOW = ZRODLA / "01-akty-prawne" / "wykaz" / "akty-wykaz.jsonl"
+WYKAZ_AKTOW = ZRODLA / "akty-prawne" / "wykaz" / "akty-wykaz.jsonl"
 SKROT_ELI = WYCIAG / "wektory" / "skrot-eli.json"
 ARTYKULY = sorted(
-    (ZRODLA / "02-przepisy" / "artykuly").glob("artykuly.000?.jsonl.zst")
+    (ZRODLA / "przepisy" / "artykuly").glob("artykuly.000?.jsonl.zst")
 )
 
 RE_ADRES = re.compile(r"nr\s+(\d+)\s+poz\.\s*(\d+)", re.IGNORECASE)

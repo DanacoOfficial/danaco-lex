@@ -1,6 +1,6 @@
 """Pomiar: czy tytuł aktu mieści się w 100 znakach reguły wektorowania i ile powiązań da się przełożyć na ELI.
 
-Wejście: zrodla/01-akty-prawne/wykaz/akty-wykaz.jsonl, akty/akty.0001.jsonl.zst, akty/akty_aliasy.0001.jsonl.zst,
+Wejście: zrodla/akty-prawne/wykaz/akty-wykaz.jsonl, akty/akty.0001.jsonl.zst, akty/akty_aliasy.0001.jsonl.zst,
          powiazania/orzeczenie_przepisy.*.jsonl.zst (tylko pola akt_skrot i numer)
 Wyjście: wyniki/02_tytuly_i_tozsamosc_aktow.json
 """

@@ -13,7 +13,7 @@ mark: plan wykonawczy — zastępuje PLAN-DOMKNIECIA-BAZY 2.0.0 i PLAN-PRAC-15-0
 |---|---|
 | Dokument | plan wykonawczy domknięcia bazy `lex` jako produktu: źródła, porządek, obróbka, wektory, produkcja, odbiór |
 | Podstawa faktyczna | pomiar bazy, Qdranta, dysku i dzienników z 15.09.2026, godz. 19:20–19:45 (rozdz. 1) |
-| Poprzednie wydania | `PLAN-DOMKNIECIA-BAZY.md` 2.0.0 (17:11), `PLAN-PRAC-15-09.md` (18:51), `DRZEWO-AKTOW-PRAWNYCH.md` (18:47) |
+| Poprzednie wydania | `PLAN-DOMKNIECIA-BAZY.md` 2.0.0 — skasowany 18.09; `PLAN-PRAC-15-09.md` (rozdz. 1-3 i 9-10 nadal obowiązują), `DRZEWO-AKTOW-PRAWNYCH.md` |
 | Kolejność nadrzędna (zlecenie Operatora) | **1. źródła domknięte** (akty i orzecznictwo dociągnięte z sieci) → **2. sprzątanie** (źródła przy źródłach, nic rozrzucone po serwerze) → 3. obróbka → 4. wektory → 5. produkcja → 6. odbiór |
 | Limit orkiestracji | najwyżej **3 orkiestracje równolegle**, w każdej najwyżej **5 agentów równolegle**; koordynator pracuje równolegle z nimi |
 | Limit modelu agenta | najwyżej **Opus 4.8** (rozdz. 2.2) |
@@ -113,7 +113,7 @@ wobec 164 434 w rejestrze), a nie z braku — **to trzeba zmierzyć, nie przyją
 | Dzienniki | `dzienniki/` 295 MB, ponad 150 plików płasko, `commit.log`, `commit2.log`, `commit3.log` |
 | Narzędzia | `.narzedzia/` 1,2 GB w projekcie (środowisko OCR) |
 | Poza projektem | sesyjne katalogi robocze `/danaco/uzytkownik/danaco-root/tmp/claude-1001/-danaco-projekty-danaco-lex/*` — **602 MB wytworów**, m.in. `etykiety-przepisy-v2.jsonl`, `etykiety-przepisy-trzy.jsonl`, `kandydaci.tsv`, `klucze-*.tsv`, słownik `pl_PL.dic`, **na który wskazuje `katalogowanie/ocr-akty/ZASADY.md`**; `danaco-core/baza-lex` (serwer PDF LEX) |
-| Ścieżki w kodzie | **ponad 40 skryptów** odwołuje się do starych nazw (`zrodla/01-akty-prawne`, `zrodla/orzeczenia/`), do katalogów sesyjnych albo do `/danaco/aktualizacje`, `/danaco/kopie` — po skasowaniu dowiązań lub katalogów sesyjnych przestaną działać |
+| Ścieżki w kodzie | **ponad 40 skryptów** odwołuje się do starych nazw (`zrodla/akty-prawne`, `zrodla/orzeczenia/`), do katalogów sesyjnych albo do `/danaco/aktualizacje`, `/danaco/kopie` — po skasowaniu dowiązań lub katalogów sesyjnych przestaną działać |
 
 **Wniosek z weryfikacji.** Z trzynastu etapów wydania drugiego domknięte są trzy (E1, E3, E4).
 Dwa największe biegi (E6 treść orzeczeń, E11 wektory tez) stoją w połowie, bo przerwano je
@@ -292,7 +292,7 @@ Czas: około 2 h, w tym migawka z odtworzeniem.
 
 ## 5. Etap 1 — Źródła: akty prawne
 
-Orkiestracja **A**, pięciu agentów. Cel etapu: każdy akt z rejestru ELI ma w `zrodla/01-akty-prawne`
+Orkiestracja **A**, pięciu agentów. Cel etapu: każdy akt z rejestru ELI ma w `zrodla/akty-prawne`
 najlepszą dostępną postać tekstu albo nazwany powód, dlaczego jej nie ma, a baza ma to wczytane.
 
 | Krok | Agent i model | Zadanie | Wejście | Wynik | Bramka |
@@ -356,14 +356,14 @@ nic nie jest rozrzucone po serwerze, a za dwa tygodnie da się z nich odbudować
 | 3.C1 | C1 `opus-4-8` | **Spis rozproszenia poza projektem**: katalogi sesyjne `/danaco/uzytkownik/danaco-root/tmp/claude-1001/-danaco-projekty-danaco-lex/*` (602 MB), `/danaco/uzytkownik/root/tmp`, `danaco-core/baza-lex`, `danaco-core/baza-lex-data`, `danaco-core/wspolne-data`; dla każdego pliku: czy należy do LEX, czy odwołuje się do niego kod, czy da się go odtworzyć, miejsce docelowe | `dokumentacja/porzadek/ROZPROSZENIE.json` |
 | 3.C2 | C2 `opus-4-8` | **Spis ścieżek w kodzie**: każde odwołanie do starych nazw w `zrodla/`, do katalogów sesyjnych, do `/danaco/aktualizacje`, `/danaco/kopie`, `/danaco/bazy-danych`, `/danaco/qdrant`; mapa stara → kanoniczna | `dokumentacja/porzadek/SCIEZKI.json` |
 | 3.C3 | C3 `opus-4-8` | **Manifest źródeł**: dla każdego katalogu `zrodla/`: skąd, kiedy pobrano, skrypt pobrania z `pozyskiwanie/` albo `katalogowanie/`, licencja, liczba plików i rekordów, suma kontrolna drzewa, czy wczytane i którym ładowaczem | `zrodla/MANIFEST-ZRODEL.json` (projekt) |
-| 3.C4 | C4 `haiku` | **Klasyfikacja katalogów projektu**: źródło, wytwór odtwarzalny, wytwór nieodtwarzalny, kod, dziennik, zbędne — dla `zrodla/wyciag`, `zrodla/90-poza-baza`, `bazy/robocze`, pustych `bazy/*`, `uslugi/indeksy`, `.narzedzia`, `dzienniki`, `katalogowanie`, `baza/naprawa`, `err18.log`, 117 dowiązań i 9 starych nazw w `zrodla/` | `dokumentacja/porzadek/KLASYFIKACJA.json` |
+| 3.C4 | C4 `haiku` | **Klasyfikacja katalogów projektu**: źródło, wytwór odtwarzalny, wytwór nieodtwarzalny, kod, dziennik, zbędne — dla `zrodla/wyciag`, `zrodla/poza-baza`, `bazy/robocze`, pustych `bazy/*`, `uslugi/indeksy`, `.narzedzia`, `dzienniki`, `katalogowanie`, `baza/naprawa`, `err18.log`, 117 dowiązań i 9 starych nazw w `zrodla/` | `dokumentacja/porzadek/KLASYFIKACJA.json` |
 | 3.C5 | C5 `opus-4-8` | **Git**: podział pozostałych zmian na commity, stan 33 dokumentów i 23 plików `instytucje-*` (czy należą do `danaco-lex-instytucje`), `.gitignore` dla wytworów, `gitleaks` na historii | `dokumentacja/porzadek/GIT.md` |
 
 ### 7.2 Układ docelowy
 
 | Katalog | Zawiera | Nie zawiera |
 |---|---|---|
-| `zrodla/01-akty-prawne` … `06-komentarze`, `90-poza-baza` | wyłącznie materiał pobrany ze świata, w postaci surowej, z `README.md` i wpisem w manifeście | wytworów, wektorów, pamięci podręcznych, starych nazw |
+| `zrodla/akty-prawne` … `komentarze`, `poza-baza` | wyłącznie materiał pobrany ze świata, w postaci surowej, z `README.md` i wpisem w manifeście | wytworów, wektorów, pamięci podręcznych, starych nazw |
 | `zrodla/MANIFEST-ZRODEL.json`, `zrodla/ZRODLA.md` | jedyny opis źródeł, generowany skryptem `katalogowanie/metryki_katalogow.py` | ręcznie przepisanych liczb |
 | `bazy/wytwory/` | wykazy, etykiety, pliki `.f32`, TSV do wczytania — wszystko, co da się odtworzyć z `zrodla/` i kodu | źródeł |
 | `bazy-danych/` | klaster, Qdrant, migawki, WAL, sekrety | bez zmian |
@@ -380,7 +380,7 @@ nic nie jest rozrzucone po serwerze, a za dwa tygodnie da się z nich odbudować
 | 3.A1 | A1 `haiku` | **ratunek z katalogów sesyjnych**: pliki LEX z 3.C1 do `zrodla/` albo `bazy/wytwory/` | 0 odwołań kodu do katalogów sesyjnych |
 | 3.A2 | A2 `haiku` | **wytwory z `zrodla/`** do `bazy/wytwory/`: `zrodla/wyciag/wektory`, `wyciag/naprawa`, `wyciag/tezy-paczki`; pliki `*-porzucone.f32` i `*-zbedne-*.f32` do kosza | `zrodla/` bez wytworów wg 3.C4 |
 | 3.A3 | A3 `haiku` | **scalenie starych nazw w `zrodla/`**: 9 starych nazw i 117 dowiązań — dopiero po 3.B2 | 0 dowiązań w `zrodla/` |
-| 3.A4 | A4 `haiku` | **wyniki agentów w kodzie**: `katalogowanie/ocr-akty/agent-*` (wyniki do `zrodla/01-akty-prawne/eli-O-ocr`, logi do `dzienniki/agenci`), `katalogowanie/dedup-WSA-NSA`, `katalogowanie/pobieranie-*` → `pozyskiwanie/` | `katalogowanie/` zawiera wyłącznie kod |
+| 3.A4 | A4 `haiku` | **wyniki agentów w kodzie**: `katalogowanie/ocr-akty/agent-*` (wyniki do `zrodla/akty-prawne/eli-O-ocr`, logi do `dzienniki/agenci`), `katalogowanie/dedup-WSA-NSA`, `katalogowanie/pobieranie-*` → `pozyskiwanie/` | `katalogowanie/` zawiera wyłącznie kod |
 | 3.A5 | A5 `haiku` | **dzienniki i korzeń**: `dzienniki/` na trzy podkatalogi, `err18.log`, `commit*.log`, `baza/naprawa` ↔ `baza/naprawy`, puste `bazy/*` | korzeń projektu bez plików roboczych |
 | 3.B1 | B1 `opus-4-8` | **jeden moduł ścieżek**: stałe `KORZEN`, `ZRODLA_*`, `WYTWORY`, `DZIENNIKI` w jednym pliku wspólnym dla `baza/`, `katalogowanie/`, `kontrola/`, `uslugi/`, `pozyskiwanie/` | test importu wszystkich modułów |
 | 3.B2 | B2 `opus-4-8` | **przepięcie ponad 40 skryptów** na moduł ścieżek wg mapy 3.C2 | `rg` — 0 odwołań do starych ścieżek i katalogów sesyjnych |

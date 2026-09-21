@@ -1,6 +1,6 @@
 """Przypięcie aktu prawa miejscowego do jednostki podziału terytorialnego.
 
-Źródłem drzewa jest rejestr TERC z GUS (`zrodla/90-poza-baza/teryt/TERC_Urzedowy_*.csv`).
+Źródłem drzewa jest rejestr TERC z GUS (`zrodla/poza-baza/teryt/TERC_Urzedowy_*.csv`).
 Z nazwy organu wydającego wyprowadzana jest jednostka samorządu: gmina, powiat albo
 województwo. Nazwy odmienione dopasowywane są porównaniem przedrostków wyraz po wyrazie.
 
@@ -24,7 +24,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lokalne_naglowek import bez_znakow
 
-KATALOG_TERYT = "/danaco/projekty/danaco-lex/zrodla/90-poza-baza/teryt"
+KATALOG_TERYT = "/danaco/projekty/danaco-lex/zrodla/poza-baza/teryt"
 
 RODZAJE_GMIN = {"1": "gmina miejska", "2": "gmina wiejska", "3": "gmina miejsko-wiejska"}
 

@@ -97,7 +97,7 @@ def main() -> None:
     tytuly = {}
     wykaz = (
         Path(__file__).resolve().parents[2]
-        / "zrodla/01-akty-prawne/wykaz/akty-wykaz.jsonl"
+        / "zrodla/akty-prawne/wykaz/akty-wykaz.jsonl"
     )
     with open(wykaz, encoding="utf-8") as plik:
         for wiersz in plik:

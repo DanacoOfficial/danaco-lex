@@ -17,8 +17,8 @@ import sys
 import time
 
 KORZEN = "/danaco/projekty/danaco-lex"
-SKLAD = f"{KORZEN}/zrodla/00-tekst-jednolity"
-sys.path.insert(0, f"{KORZEN}/pozyskiwanie/eli-sejm/narzedzia-tekstu")
+SKLAD = f"{KORZEN}/zrodla/teksty"
+sys.path.insert(0, f"{KORZEN}/baza/narzedzia-tekstu")
 import naprawa_kodowania as nk
 
 BIEG = os.environ.get("BIEG", "kodowanie-sklad-20260916")

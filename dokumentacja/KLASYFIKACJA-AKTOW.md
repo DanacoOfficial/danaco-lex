@@ -32,7 +32,7 @@ Z tej zasady wynikają trzy zakazy:
 | Przypisanie hasła do aktu (wiele-do-wielu) | `akty.akt_haslo` |
 | Ładowarka | `baza/ladowanie/hasla_wydawcy.py` |
 | Źródło słownika | `https://api.sejm.gov.pl/eli/keywords` |
-| Źródło haseł aktu | pole `keywords` metryki `https://api.sejm.gov.pl/eli/acts/<publikator>/<rok>/<pozycja>`, hurtem z `zrodla/01-akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json` |
+| Źródło haseł aktu | pole `keywords` metryki `https://api.sejm.gov.pl/eli/acts/<publikator>/<rok>/<pozycja>`, hurtem z `zrodla/akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json` |
 | Akty bez klasyfikacji wydawcy | `wspolne.kolejka_dziedzin` |
 
 Nazwa hasła zapisywana jest **dokładnie tak, jak podaje wydawca** — bez poprawiania
@@ -75,3 +75,20 @@ wyprowadzić z haseł wydawcy bez naszej interpretacji**, a ta jest zakazana. Po
 `rodzaj aktu` jest dostępny wprost: `akty.akt.typ` odpowiada słownikowi `/eli/types`.
 Decyzja o dwóch najwyższych piętrach należy do Operatora i wymaga wskazania źródła
 zewnętrznego — ten dokument jej nie rozstrzyga.
+
+## Stan prawny aktu miejscowego — słownik obowiązujący
+
+Ustalone 16.09.2026 (biegi `stan-miejscowy-20260916`, `-v2-`, `-v3-`; skrypty
+`baza/naprawy/37` … `41`). Przeniesione tu 18.09 z `PRAWO-MIEJSCOWE.md`, gdy ten
+dokument został zastąpiony przez `ZRODLA-KANALY.md`.
+
+| Wartość `akt_miejscowy.stan_prawny` | Znaczenie | `stan_pewnosc` |
+|---|---|---|
+| `uchylony` | akt utracił moc | `fakt` albo `wnioskowanie` |
+| `zmieniony` | stwierdzono nieważność albo uchylono **część** aktu | `fakt` |
+| `nie-podlega` | akt z natury jednorazowy — wykonuje się i wygasa, nikt go nie uchyla (budżet, absolutorium, nadanie nazwy, rozstrzygnięcie nadzoru, wyrok, sprawozdanie) | `natura-aktu` |
+| `wchloniety` | akt zmieniający — po wejściu w życie nie ma bytu samodzielnego, jego treść żyje w akcie macierzystym | `natura-aktu` |
+| `nieustalony` | nie wiemy — i to jest uczciwa odpowiedź, nie luka do zasypania domysłem | `null` |
+
+`nieustalony` nie może znaczyć naraz „obowiązuje", „wygasł", „nie podlega" i „nie wiemy".
+Kolumny `stan_zrodlo` i `stan_pewnosc` mówią, skąd wartość pochodzi; `stan_data` — od kiedy.

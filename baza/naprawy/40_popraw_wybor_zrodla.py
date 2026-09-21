@@ -39,7 +39,7 @@ import psycopg
 from psycopg.types.json import Jsonb
 
 KORZEN = "/danaco/projekty/danaco-lex"
-SKLAD = f"{KORZEN}/zrodla/00-tekst-jednolity"
+SKLAD = f"{KORZEN}/zrodla/teksty"
 POCHODZENIE = f"{SKLAD}/POCHODZENIE-v2.tsv"
 ROZJAZD = f"{KORZEN}/kontrola/rozjazd-sklad-baza-20260916.tsv"
 BIEG = "sklad-zrodlem-prawdy-2026-09-16"

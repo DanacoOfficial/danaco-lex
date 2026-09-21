@@ -6,7 +6,7 @@ DZIURA
 ------
 2 711 702 wiersze orzecznictwo.orzeczenie mają `znakow_tresci = 0`, pustą `tresc`
 i wadę `brak-u-zrodla` (treści nie było w wyciągu, nie że nie ma jej nigdzie).
-W `zrodla/03-orzecznictwo/` leży treść w czterech torach. Ten ładowacz przypina
+W `zrodla/orzecznictwo/` leży treść w czterech torach. Ten ładowacz przypina
 ją do wiersza po kluczu `upper(sygnatura_norm) | data_orzeczenia` i zdejmuje wadę.
 
 TORY (priorytet malejąco — przy tym samym kluczu wygrywa mocniejszy tor)
@@ -59,7 +59,7 @@ if str(TU) not in sys.path:
 import orzeczenia_tresc as T  # z_xpart, z_html, sprzataj — nie dublujemy ekstraktorów
 
 KORZEN = TU.parents[1]
-ZRODLA = KORZEN / "zrodla" / "03-orzecznictwo"
+ZRODLA = KORZEN / "zrodla" / "orzecznictwo"
 DZIENNIKI = KORZEN / "dzienniki"
 RAPORT_DOMYSLNY = Path(
     "/danaco/uzytkownik/danaco-root/tmp/claude-1001/"

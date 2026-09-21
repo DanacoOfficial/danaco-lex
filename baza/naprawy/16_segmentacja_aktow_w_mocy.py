@@ -83,7 +83,7 @@ import psycopg
 KORZEN = Path(__file__).resolve().parents[2]
 DSN = os.environ.get("LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 DZIENNIK = KORZEN / "dzienniki"
-N6 = KORZEN / "zrodla/02-przepisy/przepisy-v2/pelny"
+N6 = KORZEN / "zrodla/przepisy/przepisy-v2/pelny"
 PEWNOSC = "ciecie-aktu"
 
 POZIOM = {"Rozporządzenie": "par", "Zarządzenie": "par", "Uchwała": "par",

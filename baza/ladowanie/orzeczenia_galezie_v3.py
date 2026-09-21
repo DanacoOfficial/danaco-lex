@@ -3,7 +3,7 @@
 
 CO ROZSTRZYGA DECYZJA 46 (`dokumentacja/DECYZJE-OPERATORA.md`)
 --------------------------------------------------------------
-Słownik gałęzi v3 (`zrodla/03-orzecznictwo/pomocnicze/slownik-galezi-v3.json`)
+Słownik gałęzi v3 (`zrodla/orzecznictwo/pomocnicze/slownik-galezi-v3.json`)
 jest **zatwierdzony** na podstawie warunkowego upoważnienia Operatora:
 pokrycie luki 84,13 %, kolizji 0, trafność na próbie wyłączonej z nauki 0,99998.
 Taksonomia v2 kontroli nie przeszła i zatwierdzona nie jest — z niej pochodzą
@@ -16,7 +16,7 @@ Skrypt robi dwie rzeczy, w jednej transakcji:
    To zdejmuje warunek publikacji C6 z `baza/walidacja/walidacja_budowy.py`.
 
 2. **Wczytuje przypisania gałęzi** z
-   `zrodla/03-orzecznictwo/pomocnicze/orzeczenia-galezie-v3.jsonl`
+   `zrodla/orzecznictwo/pomocnicze/orzeczenia-galezie-v3.jsonl`
    (381 782 rekordy luki, z czego 321 211 z przypisaniem) do
    `orzecznictwo.orzeczenie.galaz`, złączeniem po `danaco_id = orzeczenie.nr`.
    Należało to do rozdz. 6–7 i nie zostało wykonane.
@@ -50,8 +50,8 @@ from pathlib import Path
 import psycopg
 
 REPO = Path(__file__).resolve().parents[2]
-PRZYPISANIA = REPO / "zrodla/03-orzecznictwo/pomocnicze/orzeczenia-galezie-v3.jsonl"
-SLOWNIK = REPO / "zrodla/03-orzecznictwo/pomocnicze/slownik-galezi-v3.json"
+PRZYPISANIA = REPO / "zrodla/orzecznictwo/pomocnicze/orzeczenia-galezie-v3.jsonl"
+SLOWNIK = REPO / "zrodla/orzecznictwo/pomocnicze/slownik-galezi-v3.json"
 
 DSN_DOMYSLNY = "host=127.0.0.1 port=5432 dbname=lex user=lex_budowa"
 ETAP = "galezie-v3"
@@ -59,7 +59,7 @@ SKRYPT = "baza/ladowanie/orzeczenia_galezie_v3.py"
 
 # Pole źródłowe gałęzi ma nieść podstawę zatwierdzenia — wymóg zadania.
 ZRODLO_SLOWNIKA = (
-    "decyzja 46 · zrodla/03-orzecznictwo/pomocnicze/slownik-galezi-v3.json"
+    "decyzja 46 · zrodla/orzecznictwo/pomocnicze/slownik-galezi-v3.json"
 )
 
 
@@ -140,7 +140,7 @@ def main() -> int:
                             'podstawa', 'decyzja 46 z 15.09.2026',
                             'nazwy_galezi_z', 'taksonomia-galezi-v2.json (sama niezatwierdzona)')
                     WHERE slownik = 'galaz'""",
-                ("zrodla/03-orzecznictwo/pomocnicze/slownik-galezi-v3.json",
+                ("zrodla/orzecznictwo/pomocnicze/slownik-galezi-v3.json",
                  str(slownik.get("wersja") or "3.0.0")))
             metryka["galezie"] = {
                 "niezatwierdzonych_przed": przed_niezatw,

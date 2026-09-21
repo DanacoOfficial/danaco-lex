@@ -29,7 +29,7 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 KORZEN = Path("/danaco/projekty/danaco-lex")
-SKLAD = KORZEN / "zrodla" / "00-tekst-jednolity"
+SKLAD = KORZEN / "zrodla" / "teksty"
 BIEG = "domkniecie-pdf-bez-tekstu-20260916"
 COFNIECIE = KORZEN / "baza" / "robocze" / BIEG
 PROG = 200

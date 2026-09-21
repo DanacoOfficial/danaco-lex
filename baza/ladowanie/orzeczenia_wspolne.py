@@ -29,28 +29,28 @@ DZIENNIKI = KORZEN / "dzienniki"
 # Ścieżki podajemy w postaci ustalonej przez drzewo źródeł (decyzja 36).
 # Stare ścieżki `zrodla/wyciag/...` są dowiązaniami do tych samych plików.
 
-WYKAZ_V4 = ZRODLA / "03-orzecznictwo/wykaz/orzeczenia-wykaz-v4.jsonl"
-KORPUS = ZRODLA / "03-orzecznictwo/korpus"
-MAPA_ID = ZRODLA / "03-orzecznictwo/mapa-id-danaco.tsv"
-INDEKS_SADOW = ZRODLA / "03-orzecznictwo/pomocnicze/indeks-sadow.jsonl"
-GALEZIE_ORZECZEN = ZRODLA / "03-orzecznictwo/pomocnicze/galezie-orzeczen.jsonl.zst"
-MAPA_PRZEPIEC = ZRODLA / "03-orzecznictwo/naprawy/mapa-przepiec-duplikaty-WSA-NSA.jsonl"
-TAKSONOMIA = ZRODLA / "03-orzecznictwo/pomocnicze/taksonomia"
+WYKAZ_V4 = ZRODLA / "orzecznictwo/wykaz/orzeczenia-wykaz-v4.jsonl"
+KORPUS = ZRODLA / "orzecznictwo/korpus"
+MAPA_ID = ZRODLA / "orzecznictwo/mapa-id-danaco.tsv"
+INDEKS_SADOW = ZRODLA / "orzecznictwo/pomocnicze/indeks-sadow.jsonl"
+GALEZIE_ORZECZEN = ZRODLA / "orzecznictwo/pomocnicze/galezie-orzeczen.jsonl.zst"
+MAPA_PRZEPIEC = ZRODLA / "orzecznictwo/naprawy/mapa-przepiec-duplikaty-WSA-NSA.jsonl"
+TAKSONOMIA = ZRODLA / "orzecznictwo/pomocnicze/taksonomia"
 SADY = TAKSONOMIA / "sady.jsonl"
 WYDZIALY = TAKSONOMIA / "wydzialy.jsonl"
 DRZEWO_SADOW = TAKSONOMIA / "drzewo-sadow.json"
 
-TEZY_ZEBRANE = ZRODLA / "04-tezy/tezy-zebrane.jsonl"
-AUTOTEZY_KOMPLET = ZRODLA / "04-tezy/autotezy-komplet-20260915.jsonl"
+TEZY_ZEBRANE = ZRODLA / "tezy/tezy-zebrane.jsonl"
+AUTOTEZY_KOMPLET = ZRODLA / "tezy/autotezy-komplet-20260915.jsonl"
 
 # Katalogi nowego materiału N12 — treść orzeczeń spoza wyciągu starej bazy.
 NOWY_MATERIAL = {
-    "portal-ms-indeks": ZRODLA / "03-orzecznictwo/portal-ms-tresc",
-    "kio-uzp": ZRODLA / "03-orzecznictwo/kio-uzp",
-    "tk-ipo": ZRODLA / "03-orzecznictwo/tk-ipo",
-    "tsue-cellar": ZRODLA / "03-orzecznictwo/tsue-cellar",
-    "etpcz-hudoc": ZRODLA / "03-orzecznictwo/etpcz-hudoc",
-    "sn": ZRODLA / "03-orzecznictwo/sn",
+    "portal-ms-indeks": ZRODLA / "orzecznictwo/portal-ms-tresc",
+    "kio-uzp": ZRODLA / "orzecznictwo/kio-uzp",
+    "tk-ipo": ZRODLA / "orzecznictwo/tk-ipo",
+    "tsue-cellar": ZRODLA / "orzecznictwo/tsue-cellar",
+    "etpcz-hudoc": ZRODLA / "orzecznictwo/etpcz-hudoc",
+    "sn": ZRODLA / "orzecznictwo/sn",
 }
 
 # Katalogi korpusu wyciągu starej bazy — pierwszy człon pola `plik`.

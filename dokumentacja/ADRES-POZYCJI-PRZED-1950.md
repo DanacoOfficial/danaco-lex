@@ -65,4 +65,5 @@ polem — dziś ta część adresu istnieje wyłącznie w polu `eli` i w nazwie 
 ## Powiązane
 
 - `dokumentacja/REPOZYTORIUM-PRAWA.md` — zasady nazewnictwa w składzie
-- `dokumentacja/ROZJAZD-SKLAD-BAZA-20260916.md` — pomiar rozjazdu treści
+- rozjazd składu z bazą dla aktów centralnych — zmierzony i naprawiony 16.09.2026;
+  opisy skasowano 18.09 jako tematy zamknięte, rejestr cofnięcia został w schemacie `naprawy`

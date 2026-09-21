@@ -28,7 +28,7 @@ import time
 from pathlib import Path
 
 KORZEN = Path("/danaco/projekty/danaco-lex")
-SKLAD = KORZEN / "zrodla" / "00-tekst-jednolity"
+SKLAD = KORZEN / "zrodla" / "teksty"
 BIEG = "scalenie-niemozliwy-rocznik-20260916"
 COFNIECIE = KORZEN / "baza" / "robocze" / BIEG
 REJESTR = KORZEN / "dzienniki" / f"{BIEG}.tsv"

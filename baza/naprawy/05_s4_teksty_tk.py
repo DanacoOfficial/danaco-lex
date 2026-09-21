@@ -32,7 +32,7 @@ from pathlib import Path
 import psycopg
 
 KORZEN = Path(__file__).resolve().parents[2]
-KLASY = KORZEN / "zrodla/90-poza-baza/weryfikacja-S3-S5/S4-eli-t-klasyfikacja.jsonl"
+KLASY = KORZEN / "zrodla/poza-baza/weryfikacja-S3-S5/S4-eli-t-klasyfikacja.jsonl"
 DSN = os.environ.get("LEX_DSN") or "postgresql://lex_budowa@127.0.0.1/lex"
 WADA = "pozycja-orzecznicza-w-rejestrze-aktow"
 

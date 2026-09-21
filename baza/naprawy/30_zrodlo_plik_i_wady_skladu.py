@@ -30,7 +30,7 @@ GALAZ = {"DU": "DzU", "DzU": "DzU", "MP": "MP"}
 
 def kanoniczna(publikator: str, rok: int, pozycja: int) -> str:
     g = GALAZ[publikator]
-    return f"zrodla/00-tekst-jednolity/{g}/{rok}/{g}_{rok}_{pozycja}.txt"
+    return f"zrodla/teksty/{g}/{rok}/{g}_{rok}_{pozycja}.txt"
 
 
 def zaloz_rejestry(pol: psycopg.Connection) -> None:

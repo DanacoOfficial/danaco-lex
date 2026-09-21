@@ -8,8 +8,8 @@ człowieka i agenta.
 1. **Materiał źródłowy prawa mieszka wyłącznie w `zrodla/`.** Treść aktu, orzeczenia, tezy,
    komentarza, interpretacji — bez względu na format (PDF, HTML, RTF, DOC, TXT, XML, JSON,
    JSONL, parquet, archiwum) — ma jedno miejsce: właściwy katalog pod `zrodla/`
-   (`01-akty-prawne`, `02-przepisy`, `03-orzecznictwo`, `04-tezy`, `05-linie-orzecznicze`,
-   `06-komentarze`, `90-poza-baza`; teksty jednolite aktów: `00-tekst-jednolity`).
+   (`akty-prawne`, `przepisy`, `orzecznictwo`, `tezy`, `linie-orzecznicze`,
+   `komentarze`, `poza-baza`; teksty jednolite aktów: `teksty`).
 
 2. **Katalog roboczy nigdy nie jest miejscem przechowania.** `katalogowanie/`, `weryfikacja/`,
    `kontrola/`, `baza/dane-posrednie/`, `dzienniki/`, katalog podręczny agenta — służą do
@@ -38,7 +38,7 @@ budowana wielokrotnie i za każdym razem zostawało z niej mniej.
 
 Dowód, że mechanizm działał do ostatniej chwili: w składzie tekstów jednolitych leży 10 812
 plików tekstowych Dziennika Urzędowego Województwa Zachodniopomorskiego, a odpowiadających im
-PDF-ów nie ma nigdzie na dysku — ani w `zrodla/01-akty-prawne/lokalne/zachodniopomorskie`
+PDF-ów nie ma nigdzie na dysku — ani w `zrodla/akty-prawne/lokalne/zachodniopomorskie`
 (są tam wyłącznie wykazy JSON), ani w koszu. Źródło przepadło, został wytwór. Odtworzenie
 wymaga ponownego pobrania z `e-dziennik.szczecin.uw.gov.pl`.
 
@@ -80,7 +80,7 @@ Stąd reguła, obowiązująca każdy bieg i każdego agenta:
    PDF-y zachodniopomorskiego — 16 724 pliki, bezpowrotnie. Skrypty, które muszą
    usunąć plik roboczy, robią to poza `zrodla/`, po pełnej ścieżce.
 1. **Do składu wyłącznie się dopisuje.** Żadnego `rm`, `rmtree`, `shutil.move` ani
-   „sprzątania katalogu" na ścieżkach pod `zrodla/00-tekst-jednolity` — także wtedy,
+   „sprzątania katalogu" na ścieżkach pod `zrodla/` — także wtedy,
    gdy celem jest poprawienie własnej wcześniejszej nazwy pliku albo katalogu.
    Zła nazwa jest wadą do naprawienia przemianowaniem pod nadzorem, nie powodem
    do skasowania katalogu i pobrania go od nowa.

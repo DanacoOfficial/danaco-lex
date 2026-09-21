@@ -14,7 +14,7 @@ Dwie postacie numeru, obie indeksowane jako alias tej samej jednostki:
 Bez obu aliasów powołanie na art. 398(9) KPC nie trafiłoby w jednostkę.
 
 Wejście
-  zrodla/02-przepisy/artykuly/artykuly.000{1..5}.jsonl.zst   982 284
+  zrodla/przepisy/artykuly/artykuly.000{1..5}.jsonl.zst   982 284
   baza/dane-posrednie/akt_oznaczenie.tsv
 
 Wyjście
@@ -44,7 +44,7 @@ from wspolne_89 import (
     wczytaj_oznaczenia,
 )
 
-ARTYKULY = sorted((ZRODLA / "02-przepisy" / "artykuly").glob("artykuly.000?.jsonl.zst"))
+ARTYKULY = sorted((ZRODLA / "przepisy" / "artykuly").glob("artykuly.000?.jsonl.zst"))
 
 
 def main() -> None:

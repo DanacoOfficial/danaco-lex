@@ -15,7 +15,7 @@ import time
 import psycopg
 
 KORZEN = "/danaco/projekty/danaco-lex"
-SKLAD = f"{KORZEN}/zrodla/00-tekst-jednolity"
+SKLAD = f"{KORZEN}/zrodla/teksty"
 SKROT = {"DU": "DzU", "MP": "MP"}
 TYPY = ("Umowa międzynarodowa", "Oświadczenie rządowe", "Konwencja",
         "Protokół", "Układ", "Porozumienie", "Traktat", "Statut", "Umowa",
@@ -42,7 +42,7 @@ def main():
         partia = []
         for akt_id, pub, rok, poz, nowelizowany in akty:
             s = SKROT[pub]
-            wzgledna = f"zrodla/00-tekst-jednolity/{s}/{rok}/{s}_{rok}_{poz}.txt"
+            wzgledna = f"zrodla/teksty/{s}/{rok}/{s}_{rok}_{poz}.txt"
             pelna = f"{KORZEN}/{wzgledna}"
             if not os.path.exists(pelna):
                 L["brak-pliku"] += 1

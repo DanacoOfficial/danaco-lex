@@ -26,8 +26,8 @@ WYJSCIE = WYCIAG / "baza-finalna"
 
 # Ścieżki kanoniczne po przebudowie drzewa zrodla/ (15.09 00:52, zrodla/DRZEWO.md);
 # stare ścieżki zrodla/wyciag/... to dowiązania symboliczne do tych samych plików.
-ORZECZENIA_V4 = "zrodla/03-orzecznictwo/wykaz/orzeczenia-wykaz-v4.jsonl"
-ORZECZENIA_V3 = "zrodla/03-orzecznictwo/wykaz/orzeczenia-wykaz-v3.jsonl"
+ORZECZENIA_V4 = "zrodla/orzecznictwo/wykaz/orzeczenia-wykaz-v4.jsonl"
+ORZECZENIA_V3 = "zrodla/orzecznictwo/wykaz/orzeczenia-wykaz-v3.jsonl"
 ID_ORZECZEN = 3
 
 
@@ -111,7 +111,7 @@ def sprawdz_istnienie(manifest: dict) -> dict[int, list[Path]]:
     return pliki
 
 
-AUTOTEZY_PODY = "zrodla/04-tezy/autotezy-komplet-20260915.jsonl"
+AUTOTEZY_PODY = "zrodla/tezy/autotezy-komplet-20260915.jsonl"
 ID_TEZ = 4
 
 # Reguły budowy — poprawiane w budowie, nie w źródłach (decyzje Operatora 30, 34, 35; kontrole S3–S5).
@@ -119,7 +119,7 @@ REGULY_BUDOWY = [
     "tezy: tezy z flagą bramka-cytatu:nie-przeszla ZOSTAJĄ (reguła 30 — kontrole tylko oznaczają), pewność niska",
     "autotezy z podów: rekord z do_ponownej_ekstrakcji=true (błąd gałęzi k.k./k.c., decyzja 35) "
     "NIE wchodzi do publikacji — orzeczenie zostaje, teza wstrzymana do regeneracji",
-    "S3: klucze obce w powiązaniach i grafie to stare id → złączać przez zrodla/03-orzecznictwo/mapa-id-danaco.tsv",
+    "S3: klucze obce w powiązaniach i grafie to stare id → złączać przez zrodla/orzecznictwo/mapa-id-danaco.tsv",
     "S5: klauzula_orzeczenia błędne w 100 % → wykluczone z budowy",
     "S4: eli-T zawiera 1 121 orzeczeń TK i 380 plików starej konwencji → filtr przy komponencie aktów",
     "interpretacje Eureka i interpretacje-podatkowe: poza 6 komponentami — nie wchodzą do wykazu orzeczeń",

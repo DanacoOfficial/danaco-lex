@@ -401,7 +401,8 @@ miękkości wynosi zero; przy `art. 1` doważa 414 jednostek zamiast je wyrzuci�
 **Żaden człon nie jest domyślnie włączony.** Każdy uruchamia się dopiero wtedy,
 gdy zapytanie albo użytkownik podał wartość. Każdy, gdy działa, pokazuje przy
 sobie licznik „w tym bez wartości: N" i pozwala je włączyć z powrotem jednym
-kliknięciem. Ta reguła jest wykonaniem ustalenia z `OTWARTE-POZYCJE-20260916.md`:
+kliknięciem. Ta reguła jest wykonaniem ustalenia z 16.09 (spis otwartych pozycji
+skasowany 18.09 jako zastąpiony przez `DOMKNIECIE-ZRODEL-20260918.md`):
 cisza nie jest dowodem powodzenia.
 
 ---

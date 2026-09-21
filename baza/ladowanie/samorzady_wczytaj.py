@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Wczytanie aktów samorządów zawodowych ze składu do `samorzady_budowa`.
 
-Wejściem jest gałąź `zrodla/00-tekst-jednolity/SamorzadZaw/<samorzad>/`, w której
+Wejściem jest gałąź `zrodla/teksty/SamorzadZaw/<samorzad>/`, w której
 nazwa pliku jest oznaczeniem aktu u wydawcy, oraz wykazy wydawcy z
-`zrodla/90-poza-baza/samorzady/<samorzad>/wykaz.jsonl` — stamtąd biorą się tytuł
+`zrodla/poza-baza/samorzady/<samorzad>/wykaz.jsonl` — stamtąd biorą się tytuł
 i data, których sama nazwa pliku nie niesie.
 
 Skąd pochodzi treść, zapisujemy wprost: NRA ma warstwę tekstową wydawcy, NIL i NIA
@@ -33,8 +33,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import wspolne as wsp                                               # noqa: E402
 
 KORZEN = Path(__file__).resolve().parents[2]
-SKLAD = KORZEN / "zrodla" / "00-tekst-jednolity" / "SamorzadZaw"
-WYKAZY = KORZEN / "zrodla" / "90-poza-baza" / "samorzady"
+SKLAD = KORZEN / "zrodla" / "teksty" / "SamorzadZaw"
+WYKAZY = KORZEN / "zrodla" / "poza-baza" / "samorzady"
 DSN = os.environ.get("DANACO_LEX_DSN", "postgresql://lex_budowa@127.0.0.1:5432/lex")
 SCHEMAT = "samorzady_budowa"
 SKRYPT = "baza/ladowanie/samorzady_wczytaj.py"

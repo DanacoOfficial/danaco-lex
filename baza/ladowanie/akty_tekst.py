@@ -6,7 +6,7 @@ w pełnym brzmieniu. Żaden tekst nie jest tu skracany, streszczany ani cięty.
 
 Reguła doboru postaci, stosowana w tej kolejności dla każdego aktu:
 
-  1. `U`      — tekst ujednolicony, `zrodla/01-akty-prawne/eli-U`
+  1. `U`      — tekst ujednolicony, `zrodla/akty-prawne/eli-U`
   2. `T`      — tekst jednolity ogłoszony, `eli-T`, po odsianiu zanieczyszczeń S4
   3. `O`      — tekst ogłoszony wydobyty z PDF, `eli-O-tekst/{DU,MP}`,
                 gdy akt nienowelizowany albo nowelizowany ze stanem nieustalonym
@@ -506,7 +506,7 @@ def wydobadz(kandydat: dict) -> str:
 def _z_html(sciezka: str) -> str:
     """Tekst aktu z HTML-a rejestru, złożony z jednostek redakcyjnych.
 
-    Korzysta z parsera `pozyskiwanie/eli-sejm/parsuj_eli_html.py`, który czyta
+    Korzysta z parsera `baza/narzedzia-tekstu/parsuj_eli_html.py`, który czyta
     semantykę wprost z klas znacznika (`unit_arti`, `unit_para`, `unit_pass`),
     zamiast odgadywać ją z układu. Oznaczenie jednostki wraca na początek jej
     akapitu, żeby złożony tekst czytało się tak, jak tekst ogłoszony.
@@ -525,7 +525,7 @@ def _z_html(sciezka: str) -> str:
 @lru_cache(maxsize=1)
 def _parser_html():
     """Parser HTML-a ELI wczytany raz na proces — leży poza pakietem ładowania."""
-    sciezka = w.KORZEN / "pozyskiwanie" / "eli-sejm" / "parsuj_eli_html.py"
+    sciezka = w.KORZEN / "baza" / "narzedzia-tekstu" / "parsuj_eli_html.py"
     opis = importlib.util.spec_from_file_location("parsuj_eli_html", sciezka)
     modul = importlib.util.module_from_spec(opis)
     opis.loader.exec_module(modul)

@@ -46,8 +46,8 @@ import sys
 import psycopg
 
 KORZEN = "/danaco/projekty/danaco-lex"
-ZRODLA = f"{KORZEN}/zrodla/01-akty-prawne"
-SKLAD = f"{KORZEN}/zrodla/00-tekst-jednolity"
+ZRODLA = f"{KORZEN}/zrodla/akty-prawne"
+SKLAD = f"{KORZEN}/zrodla/teksty"
 POCHODZENIE = f"{SKLAD}/POCHODZENIE-v2.tsv"
 ROZJAZD = f"{KORZEN}/kontrola/rozjazd-sklad-baza-20260916.tsv"
 BIEG = "sklad-zrodlem-prawdy-2026-09-16"
@@ -65,7 +65,7 @@ def parser_html():
     global _parser
     if _parser is None:
         opis = importlib.util.spec_from_file_location(
-            "parsuj_eli_html", f"{KORZEN}/pozyskiwanie/eli-sejm/parsuj_eli_html.py"
+            "parsuj_eli_html", f"{KORZEN}/baza/narzedzia-tekstu/parsuj_eli_html.py"
         )
         modul = importlib.util.module_from_spec(opis)
         opis.loader.exec_module(modul)

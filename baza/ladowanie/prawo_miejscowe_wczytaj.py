@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Wczytanie aktów prawa miejscowego do schematu `prawo_miejscowe_budowa`.
 
-Wejściem są teksty z `zrodla/00-tekst-jednolity/DzUrzWoj/<wojewodztwo>/<rok>/` oraz wykazy
-`zrodla/01-akty-prawne/lokalne/<wojewodztwo>/<rok>/_wykaz*.json`. Nagłówek rozbiera
+Wejściem są teksty z `zrodla/teksty/DzUrzWoj/<wojewodztwo>/<rok>/` oraz wykazy
+`zrodla/akty-prawne/lokalne/<wojewodztwo>/<rok>/_wykaz*.json`. Nagłówek rozbiera
 `baza/segmentacja/lokalne_naglowek.py`, terytorium przypina `lokalne_terytorium.py`.
 
 Zapisy są wyłącznie addytywne: każdy wiersz niesie `bieg`, cofnięcie to DELETE po biegu.
@@ -27,8 +27,8 @@ sys.path.insert(0, str(KORZEN / "baza" / "segmentacja"))
 import lokalne_naglowek as ln
 import lokalne_terytorium as lt
 
-TEKSTY = KORZEN / "zrodla" / "00-tekst-jednolity" / "DzUrzWoj"
-WYKAZY = KORZEN / "zrodla" / "01-akty-prawne" / "lokalne"
+TEKSTY = KORZEN / "zrodla" / "teksty" / "DzUrzWoj"
+WYKAZY = KORZEN / "zrodla" / "akty-prawne" / "lokalne"
 DSN = os.environ.get("DANACO_LEX_DSN", "postgresql://lex_budowa@127.0.0.1:5432/lex")
 SCHEMAT = "prawo_miejscowe_budowa"
 

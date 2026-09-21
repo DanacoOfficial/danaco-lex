@@ -3,7 +3,7 @@
 
 Agent N9 zastosował mapę zastąpień i wyłuskał teksty z PDF-ów: 1 105 aktów
 dostało zastępnik lepszy od tego, co było (zaślepki HTML, pliki bez warstwy
-liter). Produkt leży w `zrodla/01-akty-prawne/wykaz/akty-tekst-v3/`, ale do
+liter). Produkt leży w `zrodla/akty-prawne/wykaz/akty-tekst-v3/`, ale do
 bazy nie został wczytany.
 
 Wczytujemy wyłącznie tam, gdzie werdykt N9 to `zysk`, a nowy plik da się
@@ -24,8 +24,8 @@ from pathlib import Path
 import psycopg
 
 KORZEN = Path(__file__).resolve().parents[2]
-MAPA = KORZEN / "zrodla/01-akty-prawne/wykaz/akty-tekst-v3/n9-zastosowanie-mapy.jsonl"
-V3 = KORZEN / "zrodla/01-akty-prawne/wykaz/akty-tekst-v3/akty-tekst-v3.jsonl"
+MAPA = KORZEN / "zrodla/akty-prawne/wykaz/akty-tekst-v3/n9-zastosowanie-mapy.jsonl"
+V3 = KORZEN / "zrodla/akty-prawne/wykaz/akty-tekst-v3/akty-tekst-v3.jsonl"
 DSN = os.environ.get("LEX_DSN") or "postgresql://lex_budowa@127.0.0.1/lex"
 
 

@@ -38,9 +38,9 @@ from pathlib import Path
 KORZEN = Path(__file__).resolve().parents[1]
 ZRODLA = KORZEN / "zrodla"
 W = ZRODLA / "wyciag" / "wektory"
-WYKAZ = ZRODLA / "01-akty-prawne" / "wykaz" / "akty-wykaz.jsonl"
-AKTY_ZRODLO = ZRODLA / "01-akty-prawne" / "wykaz" / "akty" / "akty_zrodlo.0001.jsonl.zst"
-AKTY_ALIASY = ZRODLA / "01-akty-prawne" / "wykaz" / "akty" / "akty_aliasy.0001.jsonl.zst"
+WYKAZ = ZRODLA / "akty-prawne" / "wykaz" / "akty-wykaz.jsonl"
+AKTY_ZRODLO = ZRODLA / "akty-prawne" / "wykaz" / "akty" / "akty_zrodlo.0001.jsonl.zst"
+AKTY_ALIASY = ZRODLA / "akty-prawne" / "wykaz" / "akty" / "akty_aliasy.0001.jsonl.zst"
 # Warstwa poprawki imienników (reguła v3: pokrycie zbioru numerów jednostek,
 # czas, pierwszeństwo aktu nieuchylonego) — `baza/segmentacja/rozwiazywanie_skrotow_v3.py`.
 POPRAWKA_SKROTOW = KORZEN / "baza" / "dane-posrednie" / "skroty-v3" / "poprawka-skrotow.jsonl"

@@ -22,10 +22,10 @@ Co robi ta wersja
 
 Progi (polecenie): udzial >= 0,60 uzywalne, >= 0,90 pewne, minimum 20 probek na klucz.
 
-Wejscie:  zrodla/03-orzecznictwo/wykaz/orzeczenia-wykaz-v4.jsonl  (2 871 304 wiersze)
+Wejscie:  zrodla/orzecznictwo/wykaz/orzeczenia-wykaz-v4.jsonl  (2 871 304 wiersze)
 Wyjscie (NOWE pliki, nic nie nadpisuja cudzej pracy):
-  zrodla/03-orzecznictwo/pomocnicze/slownik-galezi-v3.json      — mapy + metryki + kontrola
-  zrodla/03-orzecznictwo/pomocnicze/orzeczenia-galezie-v3.jsonl — wiersz na KAZDY rekord z luki
+  zrodla/orzecznictwo/pomocnicze/slownik-galezi-v3.json      — mapy + metryki + kontrola
+  zrodla/orzecznictwo/pomocnicze/orzeczenia-galezie-v3.jsonl — wiersz na KAZDY rekord z luki
                                                                   (przypisany albo z powodem braku)
 Tylko czyta v4. Nie dotyka baza/, uslugi/.
 """
@@ -38,8 +38,8 @@ from collections import Counter, defaultdict
 import orjson
 
 KORZEN = "/danaco/projekty/danaco-lex"
-V4 = f"{KORZEN}/zrodla/03-orzecznictwo/wykaz/orzeczenia-wykaz-v4.jsonl"
-POM = f"{KORZEN}/zrodla/03-orzecznictwo/pomocnicze"
+V4 = f"{KORZEN}/zrodla/orzecznictwo/wykaz/orzeczenia-wykaz-v4.jsonl"
+POM = f"{KORZEN}/zrodla/orzecznictwo/pomocnicze"
 SLOWNIK = f"{POM}/slownik-galezi-v3.json"
 PRZYPISANIA = f"{POM}/orzeczenia-galezie-v3.jsonl"
 

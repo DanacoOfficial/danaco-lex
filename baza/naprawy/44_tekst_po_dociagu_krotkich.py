@@ -22,7 +22,7 @@ from pathlib import Path
 import psycopg
 
 KORZEN = Path(__file__).resolve().parents[2]
-SKLAD = KORZEN / "zrodla" / "00-tekst-jednolity"
+SKLAD = KORZEN / "zrodla" / "teksty"
 REJESTR = """
 CREATE TABLE IF NOT EXISTS naprawy.tekst_przed_dociagiem_20260917 (
   akt_id bigint PRIMARY KEY,

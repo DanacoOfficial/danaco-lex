@@ -1,7 +1,7 @@
 import json, re, glob, collections, sys, os
 from multiprocessing import Pool
 ids=set()
-with open('/danaco/projekty/danaco-lex/zrodla/04-tezy/tezy-zebrane.jsonl') as f:
+with open('/danaco/projekty/danaco-lex/zrodla/tezy/tezy-zebrane.jsonl') as f:
     for line in f:
         if '"portal-orzeczen"' in line[:200] or line.startswith('{"teza_id": "portal:'):
             r=json.loads(line)
@@ -32,7 +32,7 @@ def work(p):
                 out.append({'id':pid,'references':refs,'legalBases':lbs,'thesis':ths})
     return p,c,out
 if __name__=='__main__':
-    files=sorted(glob.glob('/danaco/projekty/danaco-lex/zrodla/03-orzecznictwo/portal-ms-tresc/*.jsonl'))
+    files=sorted(glob.glob('/danaco/projekty/danaco-lex/zrodla/orzecznictwo/portal-ms-tresc/*.jsonl'))
     tot=collections.Counter()
     print('ids',len(ids),flush=True)
     with open('/tmp/normy/portal_ref.jsonl','w') as w, Pool(10) as pool:

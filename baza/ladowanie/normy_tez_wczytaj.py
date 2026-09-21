@@ -14,9 +14,9 @@ Cztery źródła normy
 `autoteza-ai-baza`    `pismiennictwo.teza.norma`, pochodzenie `autoteza-ai-baza`
 `autoteza-gpu`        `pismiennictwo.teza.norma`, pochodzenie `autoteza-gpu`
 `autoteza`            `pismiennictwo.autoteza.norma` (+ osobne `akt_prawny`)
-`portal-legalbasis`   `<legalBasis>` z XML `zrodla/03-orzecznictwo/portal-ms-tresc`,
+`portal-legalbasis`   `<legalBasis>` z XML `zrodla/orzecznictwo/portal-ms-tresc`,
                       dopasowane po `teza_id = 'portal:<id>'`
-`teza-yaml`           `zrodla/03-orzecznictwo/powiazania/orzeczenie_przepisy.*.jsonl.zst`
+`teza-yaml`           `zrodla/orzecznictwo/powiazania/orzeczenie_przepisy.*.jsonl.zst`
                       dla tez bazy zastanej
 ====================  ===========================================================
 

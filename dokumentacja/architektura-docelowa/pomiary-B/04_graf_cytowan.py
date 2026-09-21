@@ -1,6 +1,6 @@
 """Pomiar grafu cytowań między orzeczeniami: rozmiar, rozstrzygalność celu, rozkład stopni, czas PageRank.
 
-Wejście: zrodla/03-orzecznictwo/powiazania/orzeczenie_cytuje.*.jsonl.zst (6,4 mln wierszy)
+Wejście: zrodla/orzecznictwo/powiazania/orzeczenie_cytuje.*.jsonl.zst (6,4 mln wierszy)
 Wyjście: wyniki/04_graf_cytowan.json
 """
 import os

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Wyciąg tekstu z PDF-ów prawa miejscowego wprost do składu jednolitego.
 
-Poprzedni wyciąg zapisywał do lokalne-tekst, a skład stoi w 00-tekst-jednolity.
+Poprzedni wyciąg zapisywał do lokalne-tekst, a skład stoi w teksty.
 Po przeniesieniu składu tamten katalog jest pusty, więc stary skrypt przerabiał
 wszystko od nowa i tworzył drugą kopię tekstu. Ten pisze od razu tam, gdzie
 tekst ma leżeć, i pomija akty, które w składzie już są.
@@ -15,8 +15,8 @@ import time
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[2]
-ZRODLO = KORZEN / "zrodla" / "01-akty-prawne" / "lokalne"
-SKLAD = KORZEN / "zrodla" / "00-tekst-jednolity" / "DzUrzWoj"
+ZRODLO = KORZEN / "zrodla" / "akty-prawne" / "lokalne"
+SKLAD = KORZEN / "zrodla" / "teksty" / "DzUrzWoj"
 
 KODY = {
     "dolnoslaskie": "DS", "kujawsko-pomorskie": "KP", "lubelskie": "LU",

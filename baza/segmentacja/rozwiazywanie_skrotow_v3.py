@@ -61,8 +61,8 @@ from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[1]
 ZRODLA = KORZEN / "zrodla"
-WYKAZ = ZRODLA / "01-akty-prawne" / "wykaz" / "akty-wykaz.jsonl"
-AKTY = ZRODLA / "01-akty-prawne" / "wykaz" / "akty"
+WYKAZ = ZRODLA / "akty-prawne" / "wykaz" / "akty-wykaz.jsonl"
+AKTY = ZRODLA / "akty-prawne" / "wykaz" / "akty"
 AKTY_ZRODLO = AKTY / "akty_zrodlo.0001.jsonl.zst"
 AKTY_ALIASY = AKTY / "akty_aliasy.0001.jsonl.zst"
 AKTY_WERSJE = AKTY / "akty_wersje.0001.jsonl.zst"

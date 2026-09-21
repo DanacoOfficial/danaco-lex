@@ -3,7 +3,7 @@
 """Wczytanie do akty.akt_tekst treści aktów leżących już w składzie tekstowym.
 
 Materiał jest na dysku — brakuje wyłącznie wczytania. Postać urzędową rozstrzyga
-wykaz pochodzenia (zrodla/00-tekst-jednolity/POCHODZENIE.tsv) po katalogu źródłowym:
+wykaz pochodzenia (zrodla/teksty/POCHODZENIE.tsv) po katalogu źródłowym:
 eli-T → tekst jednolity, reszta → tekst ogłoszony. Materiał eli-U to tekst
 ujednolicony rejestru ELI — nikt go nie ogłosił, więc do `akty.akt_tekst` nie
 wchodzi (dokumentacja/POSTACIE-TEKSTU.md) i bieg go pomija.
@@ -17,7 +17,7 @@ import psycopg
 
 DSN = "host=127.0.0.1 port=5432 dbname=lex user=lex_budowa"
 KOREN = "/danaco/projekty/danaco-lex"
-SKLAD = f"{KOREN}/zrodla/00-tekst-jednolity"
+SKLAD = f"{KOREN}/zrodla/teksty"
 POCHODZENIE = f"{SKLAD}/POCHODZENIE.tsv"
 BIEG = "teksty-ze-skladu-2026-09-16"
 PARTIA = 300
@@ -98,7 +98,7 @@ def main():
     cur.execute("""INSERT INTO wspolne.dziennik_biegow (etap, skrypt, start, wejscie, metryka)
                    VALUES ('teksty-ze-skladu','baza/ladowanie/teksty_ze_skladu.py', now(), %s, %s)
                    RETURNING id""",
-                (len(z_plikiem), json.dumps({"bieg": BIEG, "zrodlo": "zrodla/00-tekst-jednolity"})))
+                (len(z_plikiem), json.dumps({"bieg": BIEG, "zrodlo": "zrodla/teksty"})))
     bieg_id = cur.fetchone()[0]
     con.commit()
 

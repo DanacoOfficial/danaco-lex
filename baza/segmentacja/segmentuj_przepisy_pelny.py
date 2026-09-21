@@ -24,7 +24,7 @@ Wznawianie: praca podzielona na części po `--na-czesc` aktów. Część zapisu
 własny plik atomowo (`.part` → `rename`), więc gotowa część jest zawsze cała.
 Powtórzony bieg pomija części, których pliki już leżą.
 
-Wyjście: `zrodla/02-przepisy/przepisy-v2/pelny/`.
+Wyjście: `zrodla/przepisy/przepisy-v2/pelny/`.
 """
 
 from __future__ import annotations
@@ -48,21 +48,21 @@ sys.path.insert(0, str(KORZEN / "baza" / "segmentacja"))
 import segmentuj_przepisy as sp  # silnik segmentacji z pilotażu
 
 ZLACZENIE_52 = KORZEN / "baza/dane-posrednie/akty/akty-tekst.jsonl"
-ARTYKULY = str(KORZEN / "zrodla/02-przepisy/artykuly/artykuly.0*.jsonl.zst")
+ARTYKULY = str(KORZEN / "zrodla/przepisy/artykuly/artykuly.0*.jsonl.zst")
 OZNACZENIA = KORZEN / "baza/dane-posrednie/akt_oznaczenie.tsv"
 KATALOGI_O = [
-    KORZEN / "zrodla/01-akty-prawne/eli-O-tekst",
-    KORZEN / "zrodla/01-akty-prawne/eli-O-ocr",
+    KORZEN / "zrodla/akty-prawne/eli-O-tekst",
+    KORZEN / "zrodla/akty-prawne/eli-O-ocr",
 ]
-KATALOG_O_STRONY = KORZEN / "zrodla/01-akty-prawne/eli-O-ocr-strony"
+KATALOG_O_STRONY = KORZEN / "zrodla/akty-prawne/eli-O-ocr-strony"
 KANDYDACI_V3 = [
-    KORZEN / "zrodla/01-akty-prawne/wykaz/akty-tekst-v3",
-    KORZEN / "zrodla/01-akty-prawne/akty-tekst-v3",
-    KORZEN / "zrodla/02-przepisy/akty-tekst-v3",
+    KORZEN / "zrodla/akty-prawne/wykaz/akty-tekst-v3",
+    KORZEN / "zrodla/akty-prawne/akty-tekst-v3",
+    KORZEN / "zrodla/przepisy/akty-tekst-v3",
     KORZEN / "baza/dane-posrednie/akty/akty-tekst-v3",
 ]
 
-WYJSCIE = KORZEN / "zrodla/02-przepisy/przepisy-v2/pelny"
+WYJSCIE = KORZEN / "zrodla/przepisy/przepisy-v2/pelny"
 CZESCI = WYJSCIE / "czesci"
 POSTEP = WYJSCIE / "POSTEP.log"
 
@@ -736,7 +736,7 @@ def kontrola_dopasowania() -> dict:
     rozjazdów jest górnym oszacowaniem.
     """
     wykaz: dict[str, dict] = {}
-    sciezka = KORZEN / "zrodla/01-akty-prawne/wykaz/akty-wykaz.jsonl"
+    sciezka = KORZEN / "zrodla/akty-prawne/wykaz/akty-wykaz.jsonl"
     for wiersz in sciezka.open(encoding="utf-8"):
         d = json.loads(wiersz)
         wykaz[d["eli"]] = d

@@ -818,7 +818,7 @@ class Sklad:
 def _czytaj_z_przesunieciem(nazwa_pliku: str, przesuniecie: int,
                             dlugosc: int) -> str | None:
     """Czyta jeden rekord tezy wprost z pliku źródłowego po przesunięciu bajtowym."""
-    katalog = wspolne.ZRODLA / "04-tezy"
+    katalog = wspolne.ZRODLA / "tezy"
     sciezka = katalog / nazwa_pliku
     if not sciezka.exists():
         return None

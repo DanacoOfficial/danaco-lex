@@ -28,7 +28,7 @@ import re
 import psycopg
 
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
-ZRODLA = "/danaco/projekty/danaco-lex/zrodla/01-akty-prawne"
+ZRODLA = "/danaco/projekty/danaco-lex/zrodla/akty-prawne"
 BIEG = "nadzor-2026-09-17"
 DZIALY = {"nadzorcze": "rozstrzygniecie_nadzorcze", "rio": "uchwala_rio"}
 

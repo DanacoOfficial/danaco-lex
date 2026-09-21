@@ -66,12 +66,12 @@ def main() -> int:
     zdjac, licznik = [], {"domkniete": 0, "ubytek-nadal": 0, "brak-bufora": 0, "nieczytelne": 0}
     for akt_id, pub, rok, poz, wada in rows:
         g = GALAZ[pub]
-        bufor = glob.glob(f"{KORZEN}/zrodla/01-akty-prawne/eli-sejm-pdf/bufor-*/{pub}_{rok}_{poz}.tekst.txt")
+        bufor = glob.glob(f"{KORZEN}/zrodla/akty-prawne/eli-sejm-pdf/bufor-*/{pub}_{rok}_{poz}.tekst.txt")
         if not bufor:
             licznik["brak-bufora"] += 1
             continue
         zrodlo = znakow(bufor[0])
-        sklad = znakow(f"{KORZEN}/zrodla/00-tekst-jednolity/{g}/{rok}/{g}_{rok}_{poz}.txt")
+        sklad = znakow(f"{KORZEN}/zrodla/teksty/{g}/{rok}/{g}_{rok}_{poz}.txt")
         if zrodlo <= 0 or sklad < 0:
             licznik["nieczytelne"] += 1
             continue

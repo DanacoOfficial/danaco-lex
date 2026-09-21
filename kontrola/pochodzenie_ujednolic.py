@@ -26,7 +26,7 @@ import sys
 from datetime import datetime
 
 KORZEN = "/danaco/projekty/danaco-lex"
-SKLAD = f"{KORZEN}/zrodla/00-tekst-jednolity"
+SKLAD = f"{KORZEN}/zrodla/teksty"
 POLA = ["plik", "galaz", "sciezka_skladu", "zrodlo", "narzedzie", "czas", "pewnosc", "uwaga"]
 NAZWA = re.compile(r"^([A-Za-z]+(?:-[a-z]+)?)_(\d{4})_(\d+)\.txt$")
 
@@ -111,7 +111,7 @@ def dopisz_nazwane_luki(zapis: csv.DictWriter, indeks: dict[str, str],
     for nazwa, rel in indeks.items():
         if nazwa in opisane:
             continue
-        galaz = rel.split("/")[2] if rel.startswith("zrodla/00-tekst-jednolity/") else ""
+        galaz = rel.split("/")[2] if rel.startswith("zrodla/teksty/") else ""
         if galaz not in LUKI_WOLNO:
             continue
         czas = datetime.fromtimestamp(

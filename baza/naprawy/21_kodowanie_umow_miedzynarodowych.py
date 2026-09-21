@@ -16,7 +16,7 @@ import time
 import psycopg
 
 KORZEN = "/danaco/projekty/danaco-lex"
-sys.path.insert(0, f"{KORZEN}/pozyskiwanie/eli-sejm/narzedzia-tekstu")
+sys.path.insert(0, f"{KORZEN}/baza/narzedzia-tekstu")
 import naprawa_kodowania as nk
 
 COFNIECIE = f"{KORZEN}/baza/robocze/cofniecie-kodowania-20260916"

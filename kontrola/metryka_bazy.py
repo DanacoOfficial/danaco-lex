@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Metryka bazy Danaco LEX — bieżący stan składu plikowego i bazy danych.
 
-Wynik: zrodla/METRYKA-BAZY.md, obok składu 00-tekst-jednolity.
+Wynik: ewidencja/METRYKA-BAZY.md (wykazy i metryki nie leżą w zrodla/, gdzie są wyłącznie dokumenty .txt).
 Uruchamiaj po każdym większym biegu; dokument nadpisuje się w całości.
 """
 from __future__ import annotations
@@ -12,8 +12,8 @@ from datetime import datetime
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[1]
-SKLAD = KORZEN / "zrodla" / "00-tekst-jednolity"
-WYNIK = KORZEN / "zrodla" / "METRYKA-BAZY.md"
+SKLAD = KORZEN / "zrodla" / "akty"
+WYNIK = KORZEN / "ewidencja" / "METRYKA-BAZY.md"
 
 WOJ = {
     "dolnoslaskie": "dolnośląskie", "kujawsko-pomorskie": "kujawsko-pomorskie",

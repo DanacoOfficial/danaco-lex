@@ -47,7 +47,7 @@ from pathlib import Path
 import psycopg
 
 KORZEN = Path(__file__).resolve().parents[2]
-N6 = KORZEN / "zrodla/02-przepisy/przepisy-v2/pelny"
+N6 = KORZEN / "zrodla/przepisy/przepisy-v2/pelny"
 DSN = os.environ.get("LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 ZNACZNIK = "n6-segmentacja-pelna"
 RODZAJ = {"art": "art", "par": "par", "§": "par", "paragraf": "par"}

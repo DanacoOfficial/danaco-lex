@@ -6,7 +6,7 @@ Wyjście: wyniki/08_kierunek_czasu_cytowan.json
 """
 import json, glob, subprocess, os, time
 from collections import Counter
-W = "/danaco/projekty/danaco-lex/zrodla/03-orzecznictwo/powiazania"
+W = "/danaco/projekty/danaco-lex/zrodla/orzecznictwo/powiazania"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "wyniki")
 t0 = time.time()
 

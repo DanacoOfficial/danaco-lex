@@ -32,7 +32,7 @@ import sys
 import psycopg
 
 KORZEN = "/danaco/projekty/danaco-lex"
-SKLAD = f"{KORZEN}/zrodla/00-tekst-jednolity"
+SKLAD = f"{KORZEN}/zrodla/teksty"
 POCHODZENIE = f"{SKLAD}/POCHODZENIE-v2.tsv"
 BIEG = "tekst-ogloszony-pod-wydaniem-scalonym-2026-09-17"
 COFNIECIE = f"{KORZEN}/baza/robocze/{BIEG}"

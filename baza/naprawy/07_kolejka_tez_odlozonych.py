@@ -32,7 +32,7 @@ from pathlib import Path
 import psycopg
 
 KORZEN = Path(__file__).resolve().parents[2]
-TEZY = KORZEN / "zrodla/04-tezy/tezy-zebrane.jsonl"
+TEZY = KORZEN / "zrodla/tezy/tezy-zebrane.jsonl"
 DSN = os.environ.get("LEX_DSN") or "postgresql://lex_budowa@127.0.0.1/lex"
 ETAP = "pismiennictwo-tezy"
 POWOD_EUREKA = "pozycja-interpretacyjna-poza-wykazem-orzeczen"

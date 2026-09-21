@@ -6,7 +6,7 @@ Budowa nadała numer wszystkim 46 967 — `wspolne.indeks` rodzaju `autoteza` mi
 46 967 zamiast 46 521, a `pismiennictwo.autoteza.nr` był wypełniony u wszystkich.
 
 Skrypt:
-  1. czyta źródło prawdy `zrodla/04-tezy/autotezy-komplet-20260915.jsonl`
+  1. czyta źródło prawdy `zrodla/tezy/autotezy-komplet-20260915.jsonl`
      i wyjmuje z niego pary `(danaco_id, pozycja)` pozycji wstrzymanych;
   2. sprawdza, że te pary wskazują dokładnie te wiersze, które ładowacz
      oznaczył `powod_wstrzymania = 'blad-galezi-bez-zakotwiczenia'` — przy

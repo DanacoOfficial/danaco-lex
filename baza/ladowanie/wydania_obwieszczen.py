@@ -14,10 +14,10 @@ import psycopg
 
 DSN = "host=127.0.0.1 port=5432 dbname=lex user=lex_budowa"
 KOREN = "/danaco/projekty/danaco-lex"
-REJESTR = f"{KOREN}/zrodla/01-akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json"
+REJESTR = f"{KOREN}/zrodla/akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json"
 LISTA = f"{KOREN}/kontrola/brakujace-akty-zmieniajace.lst"
-SKLAD = f"{KOREN}/zrodla/00-tekst-jednolity"
-HTMLD = f"{KOREN}/zrodla/01-akty-prawne/eli-html-wydania"
+SKLAD = f"{KOREN}/zrodla/teksty"
+HTMLD = f"{KOREN}/zrodla/akty-prawne/eli-html-wydania"
 BIEG = "wydania-obwieszczen-2026-09-16"
 PARTIA = 500
 

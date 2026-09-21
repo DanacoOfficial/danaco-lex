@@ -1,9 +1,9 @@
 """Pomiar skutku reguły wektorowania: ile orzeczeń dzieli ten sam tekst wejściowy wektora.
 
 Wejście (tylko odczyt):
-  zrodla/03-orzecznictwo/korpus/<organ>/*.jsonl.zst   - mapa id -> danaco_id, organ
-  zrodla/03-orzecznictwo/korpus-wykaz.jsonl           - duplikaty (duplikat_do)
-  zrodla/03-orzecznictwo/powiazania/orzeczenie_przepisy.*.jsonl.zst - 17,4 mln powiązań
+  zrodla/orzecznictwo/korpus/<organ>/*.jsonl.zst   - mapa id -> danaco_id, organ
+  zrodla/orzecznictwo/korpus-wykaz.jsonl           - duplikaty (duplikat_do)
+  zrodla/orzecznictwo/powiazania/orzeczenie_przepisy.*.jsonl.zst - 17,4 mln powiązań
 Wyjście: wyniki/01_koszyki_przepisow.json
 """
 import json, os, re, subprocess, sys, time, glob, hashlib

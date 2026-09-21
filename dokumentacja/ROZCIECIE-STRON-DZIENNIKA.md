@@ -12,7 +12,8 @@ mark: opracowanie wykonawcze
 Pod 25 885 aktami centralnymi leżał tekst całej strony dziennika, a nie treść
 pozycji — wada `tekst-strony-dziennika-nie-aktu` nazwana biegiem
 `zrodlo-plik-i-wady-skladu-2026-09-16` i opisana w
-`ROZJAZD-SKLAD-BAZA-20260916.md`, rozdział 3. Ten dokument opisuje bieg
+biegu `sklad-zrodlem-prawdy-2026-09-16` (opisy obu biegów skasowano 18.09 jako
+tematy zamknięte). Ten dokument opisuje bieg
 `rozciecie-stron-dziennika-2026-09-17`, który rozciął z nich **5 780 aktów**
 w **3 181 grupach** — trzema przejściami.
 
@@ -276,8 +277,8 @@ UPDATE akty.akt a SET wady = array_append(a.wady, 'tekst-strony-dziennika-nie-ak
  WHERE r.akt_id = a.id AND r.bieg = 'rozciecie-stron-dziennika-2026-09-17';
 ```
 
-W `zrodla/01-akty-prawne` nic nie skasowano i nic nie zmieniono — bieg rusza
-wyłącznie skład kanoniczny w `zrodla/00-tekst-jednolity`.
+W `zrodla/akty-prawne` nic nie skasowano i nic nie zmieniono — bieg rusza
+wyłącznie skład kanoniczny w `zrodla/teksty`.
 
 ## Co przekazać dalej
 
@@ -318,7 +319,8 @@ zmierzone biegiem na sucho 17 września:
 Istnieje trzeci element składu drukowany przez wydawcę, którego dotąd nie
 używamy: **spis treści zeszytu**. Stoi na pierwszej stronie i podaje dla każdej
 pozycji numer, organ, datę i **stronę początkową**. Dowód z materiału —
-`DzUrzWoj-podlaskie_2010_21-00400.txt` (opis w `ZESZYT-PODLASKIE-2010-DOWOD.md`):
+`DzUrzWoj-podlaskie_2010_21-00400.txt`, 646 806 bajtów — pod adresem jednej
+pozycji leży cały zeszyt Nr 21 z 2010 r., a jego pierwsza strona to spis treści:
 
 ```
 394 – nr XXXVII/218/09 Rady Miasta Grajewo z dnia 22 września 2009 r. w sprawie

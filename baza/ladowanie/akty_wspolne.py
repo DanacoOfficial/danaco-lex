@@ -37,21 +37,21 @@ ETAP = "akty"
 # Ścieżki w postaci ustalonej przez drzewo źródeł (decyzja 36); stare
 # `zrodla/wyciag/...` są dowiązaniami do tych samych i-węzłów.
 
-WYKAZ = ZRODLA / "01-akty-prawne/wykaz/akty-wykaz.jsonl"
+WYKAZ = ZRODLA / "akty-prawne/wykaz/akty-wykaz.jsonl"
 ARTYKULY = [
-    ZRODLA / f"02-przepisy/artykuly/artykuly.000{i}.jsonl.zst" for i in range(1, 6)
+    ZRODLA / f"przepisy/artykuly/artykuly.000{i}.jsonl.zst" for i in range(1, 6)
 ]
 HISTORYCZNE = [
-    ZRODLA / f"02-przepisy/artykuly/artykuly_historyczne.000{i}.jsonl.zst"
+    ZRODLA / f"przepisy/artykuly/artykuly_historyczne.000{i}.jsonl.zst"
     for i in (1, 2)
 ]
-OS_CZASU = ZRODLA / "02-przepisy/N7-v1/przepisy-daty-v1.jsonl"
+OS_CZASU = ZRODLA / "przepisy/N7-v1/przepisy-daty-v1.jsonl"
 
 # Tablice bazy zastanej: rozwiązanie `akt_skrot` → ELI oraz daty wersji.
-AKTY_ZRODLO = ZRODLA / "01-akty-prawne/wykaz/akty/akty_zrodlo.0001.jsonl.zst"
-AKTY_WERSJE = ZRODLA / "01-akty-prawne/wykaz/akty/akty_wersje.0001.jsonl.zst"
-AKTY_ALIASY = ZRODLA / "01-akty-prawne/wykaz/akty/akty_aliasy.0001.jsonl.zst"
-AKTY_METRYKI = ZRODLA / "01-akty-prawne/wykaz/akty/akty.0001.jsonl.zst"
+AKTY_ZRODLO = ZRODLA / "akty-prawne/wykaz/akty/akty_zrodlo.0001.jsonl.zst"
+AKTY_WERSJE = ZRODLA / "akty-prawne/wykaz/akty/akty_wersje.0001.jsonl.zst"
+AKTY_ALIASY = ZRODLA / "akty-prawne/wykaz/akty/akty_aliasy.0001.jsonl.zst"
+AKTY_METRYKI = ZRODLA / "akty-prawne/wykaz/akty/akty.0001.jsonl.zst"
 
 # Warstwa poprawki nad `akty_zrodlo` — skróty rozwiązywane na akty-imienniki
 # ze złych lat. Produkt `baza/segmentacja/napraw_imienniki_skrotow.py`; nieobecność
@@ -63,25 +63,25 @@ _POPRAWKA_ROBOCZA = KORZEN / "baza/dane-posrednie/skroty-v3/poprawka-skrotow.jso
 POPRAWKA_SKROTOW = _POPRAWKA_REPO if _POPRAWKA_REPO.exists() else _POPRAWKA_ROBOCZA
 
 # Korpusy treści — reguła doboru z 5.2.
-ELI_U = ZRODLA / "01-akty-prawne/eli-U"
-ELI_T = ZRODLA / "01-akty-prawne/eli-T"
-ELI_O_TEKST = ZRODLA / "01-akty-prawne/eli-O-tekst"
-ELI_SEJM_HTML = ZRODLA / "01-akty-prawne/eli-sejm-html"
-ELI_O_OCR = ZRODLA / "01-akty-prawne/eli-O-ocr"
-ELI_O_OCR_STRONY = ZRODLA / "01-akty-prawne/eli-O-ocr-strony"
-UZUPELNIENIA = ZRODLA / "01-akty-prawne/eli-uzupelnienia-2026-09-14"
+ELI_U = ZRODLA / "akty-prawne/eli-U"
+ELI_T = ZRODLA / "akty-prawne/eli-T"
+ELI_O_TEKST = ZRODLA / "akty-prawne/eli-O-tekst"
+ELI_SEJM_HTML = ZRODLA / "akty-prawne/eli-sejm-html"
+ELI_O_OCR = ZRODLA / "akty-prawne/eli-O-ocr"
+ELI_O_OCR_STRONY = ZRODLA / "akty-prawne/eli-O-ocr-strony"
+UZUPELNIENIA = ZRODLA / "akty-prawne/eli-uzupelnienia-2026-09-14"
 MAPA_ZASTAPIEN = UZUPELNIENIA / "mapa-zastapien.jsonl"
 
 # Rejestr ELI — źródło przypisania nazwy pliku do adresu aktu. Plik źródłowy,
 # nie produkt pośredni: indeksy w `weryfikacja/` bywają sprzątane między biegami.
-REJESTR_ELI = ZRODLA / "01-akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json"
+REJESTR_ELI = ZRODLA / "akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json"
 # Produkt kontroli zbiorów — filtr S4 (manifest: zostawić, nie kasować).
-S4_WADY = ZRODLA / "90-poza-baza/weryfikacja-S3-S5/S4-wady-plikow.jsonl"
+S4_WADY = ZRODLA / "poza-baza/weryfikacja-S3-S5/S4-wady-plikow.jsonl"
 # Rozstrzygnięcie po rejestrze ELI, co w `eli-T` nie jest tekstem jednolitym:
 # wiersz na każdy z 13 444 plików, pole `do_wydzielenia`. Zastępuje filtr
 # budowany z wad S4, który nie znał 320 orzeczeń TK o sufiksie `L`.
 ELI_T_KLASYFIKACJA = (
-    ZRODLA / "90-poza-baza/weryfikacja-S3-S5/S4-eli-t-klasyfikacja.jsonl"
+    ZRODLA / "poza-baza/weryfikacja-S3-S5/S4-eli-t-klasyfikacja.jsonl"
 )
 OCR_WYKAZY = KORZEN / "baza/ladowanie/ocr-wykazy"
 

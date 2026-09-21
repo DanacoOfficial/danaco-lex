@@ -12,7 +12,7 @@ import json, random, re, sys
 import psycopg
 
 DSN = "host=127.0.0.1 port=5432 dbname=lex user=lex_budowa"
-REJESTR = "/danaco/projekty/danaco-lex/zrodla/01-akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json"
+REJESTR = "/danaco/projekty/danaco-lex/ewidencja/poza-baza/kanaly/akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json"
 PROBKA = int(sys.argv[1]) if len(sys.argv) > 1 else 200
 
 rej = json.load(open(REJESTR, encoding="utf-8"))

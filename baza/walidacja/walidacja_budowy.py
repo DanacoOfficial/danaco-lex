@@ -7,7 +7,7 @@ Cztery grupy kontroli:
      kanonicznych plików; te same liczby sprawdzane w tablicach bazy.
   B. **Integralność** — zero niezwalidowanych więzów obcych, zero osieroconych
      tez, powołań, cytowań, komentarzy i linii; odwzorowanie stare `id` →
-     `danaco_id` z `zrodla/03-orzecznictwo/mapa-id-danaco.tsv`.
+     `danaco_id` z `zrodla/orzecznictwo/mapa-id-danaco.tsv`.
   C. **Reguły wiążące** z `dokumentacja/STAN-BUDOWY.md` — tezy wczytane raz,
      autotezy wstrzymane poza publikacją, `klauzula_orzeczenia` v1 nieużyta,
      fragment uzasadnienia nie jest tezą (decyzja 43), graf cytowań.
@@ -53,10 +53,10 @@ from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[1]
 MANIFEST = KORZEN / "zrodla" / "wyciag" / "MANIFEST-BAZY.json"
-MAPA_ID = KORZEN / "zrodla" / "03-orzecznictwo" / "mapa-id-danaco.tsv"
+MAPA_ID = KORZEN / "zrodla" / "orzecznictwo" / "mapa-id-danaco.tsv"
 METRYKA_GRAF = KORZEN / "baza" / "dane-posrednie" / "METRYKA-graf.json"
 METRYKA_POWIAZANIA = KORZEN / "dzienniki" / "rozdz8-powiazania.json"
-METRYKA_KLAUZUL = KORZEN / "zrodla" / "90-poza-baza" / "klauzule" / "METRYKA-klauzula_orzeczenia-v2.json"
+METRYKA_KLAUZUL = KORZEN / "zrodla" / "poza-baza" / "klauzule" / "METRYKA-klauzula_orzeczenia-v2.json"
 WYNIK_JSON = KORZEN / "baza" / "walidacja" / "wynik.json"
 WYNIK_MD = KORZEN / "dokumentacja" / "WALIDACJA-BAZY.md"
 WYNIK_PLANU = KORZEN / "baza" / "walidacja" / f"WALIDACJA-{date.today():%Y%m%d}.json"
@@ -104,7 +104,7 @@ OCZEKIWANE = {
 # `baza/naprawy/03_tezy_portal_odzysk.py` (`dzienniki/METRYKA-tezy-odzysk.json`).
 #
 # 908 464 nie jest „oczekiwaniem podkręconym pod pomiar" — wychodzi **ze
-# źródła** `zrodla/04-tezy/tezy-zebrane.jsonl` (1 107 478 rekordów; skan
+# źródła** `zrodla/tezy/tezy-zebrane.jsonl` (1 107 478 rekordów; skan
 # `dzienniki/tezy-skan-zrodla.log`) i rozlicza się co do sztuki:
 #
 #   baza zastana   950 369 = 752 129 wczytanych + 198 240 odkładu (Eureka)
@@ -747,7 +747,7 @@ def reguly_wiazace(baza: Baza, raport: Raport, limit_s: int) -> dict:
         raport.zero("C", "`klauzula_orzeczenia` v1 nieużyta w budowie — tablice w bazie",
                     len(nazwy),
                     "; ".join(nazwy) if nazwy else
-                    "błędna w 100 % (kontrola S5); materiał leży w `zrodla/90-poza-baza/klauzule`")
+                    "błędna w 100 % (kontrola S5); materiał leży w `zrodla/poza-baza/klauzule`")
 
     biegi_klauzul, blad = licz(
         baza, "wspolne.dziennik_biegow",

@@ -5,7 +5,7 @@ Kasujemy wylacznie PDF, dla ktorego znaleziono w skladzie plik tekstowy
 przechodzacy prog 200 znakow niebialych. PDF bez potwierdzonego tekstu zostaje
 i trafia do wykazu `bez-tekstu` — to material do ponownego OCR-u, nie smiec.
 
-Orzecznictwo (`zrodla/03-orzecznictwo`) jest poza zakresem i nie jest ruszane.
+Orzecznictwo (`zrodla/orzecznictwo`) jest poza zakresem i nie jest ruszane.
 
 Kasowanie idzie przez `/danaco/programy/bin/rm`, czyli do kosza, nie w niebyt.
 Kazdy plik zapisany w dzienniku przed usunieciem wraz ze sciezka jego tekstu.
@@ -23,27 +23,27 @@ import time
 from pathlib import Path
 
 KORZEN = Path("/danaco/projekty/danaco-lex")
-SKLAD = KORZEN / "zrodla" / "00-tekst-jednolity"
+SKLAD = KORZEN / "zrodla" / "teksty"
 DZIENNIK = KORZEN / "dzienniki" / "usuniete-pdf-akty-20260916.tsv"
 WYKAZ_BEZ = KORZEN / "kontrola" / "pdf-bez-tekstu-w-skladzie.tsv"
 RM = "/danaco/programy/bin/rm"
 PROG = 200
 
 KATALOGI = [
-    "zrodla/01-akty-prawne/eli-O-skany",
-    "zrodla/01-akty-prawne/eli-O-przed2002",
-    "zrodla/01-akty-prawne/eli-uzupelnienia-2026-09-14",
-    "zrodla/01-akty-prawne/eli-brakujace-wydania-20260916",
-    "zrodla/01-akty-prawne/dzienniki-resortowe-skany",
-    "zrodla/01-akty-prawne/eli-T",
-    "zrodla/01-akty-prawne/eli-T-stara-konwencja",
-    "zrodla/01-akty-prawne/eli-pdf-wydania",
+    "zrodla/akty-prawne/eli-O-skany",
+    "zrodla/akty-prawne/eli-O-przed2002",
+    "zrodla/akty-prawne/eli-uzupelnienia-2026-09-14",
+    "zrodla/akty-prawne/eli-brakujace-wydania-20260916",
+    "zrodla/akty-prawne/dzienniki-resortowe-skany",
+    "zrodla/akty-prawne/eli-T",
+    "zrodla/akty-prawne/eli-T-stara-konwencja",
+    "zrodla/akty-prawne/eli-pdf-wydania",
     # eli-U (teksty ujednolicone) zostaje: nie wchodzi do skladu, wiec nie ma w skladzie
     # tekstu, ktory by go zastapil — kasowanie zabralo by jedyny egzemplarz
-    "zrodla/01-akty-prawne/odzysk-20260916",
-    "zrodla/01-akty-prawne/lokalne",
+    "zrodla/akty-prawne/odzysk-20260916",
+    "zrodla/akty-prawne/lokalne",
     # samorzady zawodowe rozstrzyga osobny bieg — nazwy opisowe, dopasowanie po tresci
-    "zrodla/90-poza-baza/prawo-miejscowe-skany",
+    "zrodla/poza-baza/prawo-miejscowe-skany",
 ]
 
 # Nazwy PDF-ow wydawcy: D19750228.pdf, WMP19460270045.pdf, M19460092.pdf
@@ -99,7 +99,7 @@ def kandydaci(pdf: Path) -> list[str]:
         rok, reszta = m.group("rok"), m.group("reszta")
         k.append(f"{galaz}_{rok}_{int(reszta)}")   # nowa konwencja
         k.append(f"{galaz}_{rok}_{reszta}")        # archiwalna, siedmiocyfrowa
-    # lokalne: zrodla/01-akty-prawne/lokalne/<woj>/<rok>/00584.pdf
+    # lokalne: zrodla/akty-prawne/lokalne/<woj>/<rok>/00584.pdf
     czesci = pdf.parts
     if "lokalne" in czesci:
         i = czesci.index("lokalne")

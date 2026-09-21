@@ -1,6 +1,6 @@
 """Rozdz. 6 — wczytanie wykazu orzeczeń v4 z treścią do `orzecznictwo.orzeczenie`.
 
-Wejście kanoniczne: `zrodla/03-orzecznictwo/wykaz/orzeczenia-wykaz-v4.jsonl`
+Wejście kanoniczne: `zrodla/orzecznictwo/wykaz/orzeczenia-wykaz-v4.jsonl`
 (2 871 304 pozycje). Treść z `korpus/` i z katalogów nowego materiału N12.
 
 Treść waży 45 mld znaków i w pamięci się nie zmieści, więc bieg idzie tak:

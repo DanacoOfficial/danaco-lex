@@ -14,7 +14,7 @@ Stan: 16.09.2026. Dokument opisowy — przy zmianie układu katalogów popraw go
 
 | Katalog | Co w nim jest | Kto zapisuje | W gicie | Charakter |
 |---|---|---|---|---|
-| `zrodla/` | Materiał źródłowy: teksty aktów, orzecznictwo, tezy, komentarze. 568 GB | pozyskiwanie i katalogowanie | nie (ignorowany) | **majątek trwały** |
+| `zrodla/` | Skład źródłowy, wyłącznie `.txt`: akty, orzeczenia, komentarze, linie, interpretacje, wzory | pozyskiwanie i katalogowanie | nie (ignorowany) | **majątek trwały** |
 | `bazy-danych/` | Klaster PostgreSQL, skład Qdranta, migawki, archiwum WAL, kopie, sekrety. 60 GB | serwery baz danych | nie (ignorowany) | **majątek trwały** (dane) / wytwór (indeksy) |
 | `baza/` | Kod budowy bazy: schematy SQL, ładowarki, segmentacja, naprawy, walidacja. Pod spodem `dane-posrednie/` — 5 GB TSV/JSONL | człowiek i agenci | kod tak, `dane-posrednie/` nie | kod: **trwały**; dane pośrednie: odtwarzalne |
 | `pozyskiwanie/` | Pobieraczki źródeł: ELI Sejmu, TK, ETPCz, EurLex, akty lokalne, SN | człowiek i agenci | kod tak, bufory postępu nie | kod: **trwały** |
@@ -25,33 +25,36 @@ Stan: 16.09.2026. Dokument opisowy — przy zmianie układu katalogów popraw go
 | `produkcja/` | Warstwa produkcyjna: silniki aktualizacji, skrypty wdrożeniowe, **odpisy jednostek systemd**, odpisy konfiguracji serwerów | człowiek | tak (od 16.09.2026) | **trwały** — jedyny opis tego, co stoi na produkcji |
 | `most/` | Klienty i mosty do API LEX używane przez inne projekty Danaco | człowiek | tak | **trwały** |
 | `dokumentacja/` | Plany, decyzje Operatora, architektura docelowa, ten dokument | człowiek | tak | **trwały** |
+| `ewidencja/` | Wykazy, metryki i dzienniki pochodzenia składu `zrodla/` (TSV, MD) | narzędzia składu | nie | **trwały** — opis majątku |
 | `dzienniki/` | Dzienniki biegów i metryki uruchomień. 295 MB | wszystko, co biegnie | nie (poza `.gitkeep`) | artefakt uruchomieniowy |
 | `.narzedzia/` | Lokalne środowiska i binaria pomocnicze (mamba, OCR) | instalacja | nie | odtwarzalny |
 
-## Skład źródłowy: `zrodla/00-tekst-jednolity/`
+## Skład źródłowy: `zrodla/`
 
-Majątek źródłowy projektu: **treść aktów w plikach tekstowych, jeden akt w jednym
-wydaniu = jeden plik w jednym miejscu**, ułożona po publikatorach:
+Majątek źródłowy projektu (ustalenia Operatora z 19.09.2026): **wyłącznie pliki `.txt`,
+jeden dokument = jeden plik w jednym miejscu**. Z tego składu da się odtworzyć bazę od zera;
+każda dana w bazie ma w nim swój pierwowzór.
 
-| Gałąź | Publikator | Nazwa pliku |
+| Katalog | Zawartość | Nazwa pliku |
 |---|---|---|
-| `DzU/` | Dziennik Ustaw | `DzU_1997_553.txt` |
-| `MP/` | Monitor Polski | `MP_2020_586.txt` |
-| `DzUrzWoj/` | dzienniki urzędowe województw | `DzUrzWoj-zachodniopomorskie_2025_01853.txt` |
-| `DzUrzUE/` | Dziennik Urzędowy UE | identyfikator CELEX |
-| `DzUrzMin/` | dzienniki urzędowe ministrów | skrót publikatora |
-| `DzUrzCentr/` | dzienniki urzędów centralnych | skrót publikatora |
+| `akty/<publikator>/<rok>/` | akty prawne — gałęzie `DzU`, `MP`, `DzUrzWoj/<województwo>`, `DzUrzUE`, `DzUrzMin`, `DzUrzCentr`, `SamorzadZaw` | `DzU_1997_553.txt`, `DzUrzWoj-zachodniopomorskie_2025_1853.txt`, `DzUrzUE_2016_32016R0679.txt` |
+| `orzeczenia/<instancja>/<rok>/` | orzeczenia z uzasadnieniem, tezami i autotezami; instancje: SN, SA, SO, SR, WSA, NSA, TK, KIO, TSUE, ETPCz, inne, szczebel nieustalony | `<sygnatura>_<data>_<DanacoLex>.txt` |
+| `komentarze/<akt>/` | komentarze do przepisów | `art-<nr>_<autor>_<DanacoLex>.txt` |
+| `linie-orzecznicze/<dziedzina>/` | linie orzecznicze redakcji | `<tytuł>_<DanacoLex>.txt` |
+| `interpretacje-podatkowe/<rok>/` | interpretacje podatkowe i pisma Ministerstwa Finansów (1982–2016 z eureki, 2022–2026 z KIS) | `<sygnatura>_<data>_<DanacoLex>.txt`; eureka bez numeru DanacoLex — nadaje go wczytanie do bazy |
+| `wzory-pism/` | wzory pism | `<nr>_<tytuł>.txt` |
+| `pismiennictwo/` | pozostałe piśmiennictwo | — |
+| `kwarantanna/` | pliki odłożone: wadliwe, zastąpione, cudze pod numerem pozycji | — |
 
-Nazwa pliku to oznaczenie publikacyjne nadane przez wydawcę — nigdy nasze. Obok
-leżą `POCHODZENIE.tsv` (skąd wzięto każdy plik) i `KWARANTANNA.tsv` (pozycje
-odłożone do rozstrzygnięcia). Reguł pilnuje `kontrola/kontrola_skladu.py`.
-Pełny opis: `dokumentacja/REPOZYTORIUM-PRAWA.md`.
+Nazwa aktu to oznaczenie publikacyjne nadane przez wydawcę — nigdy nasze, bez zer wiodących.
+Wykazy, metryki i dzienniki pochodzenia leżą poza składem, w `ewidencja/`
+(np. `ewidencja/akty/POCHODZENIE-v2.tsv`, `ewidencja/DRZEWO.md`, `ewidencja/METRYKA-BAZY.md`).
+Reguł składu aktów pilnuje `kontrola/kontrola_skladu.py`, drzewo opisuje
+`kontrola/drzewo_zrodel.py`. Pełny opis: `dokumentacja/REPOZYTORIUM-PRAWA.md`.
 
-Docelowo ma to być **jedyny majątek źródłowy**, na którym opiera się baza: wszystko
-w `baza/` i `bazy-danych/` staje się wtedy wytworem odtwarzalnym z tego składu.
-Pozostałe podkatalogi `zrodla/` (`akty-prawne/`, `orzeczenia/`, `wyciag/` i starsze
-nazwy) to materiał zastany, z którego ten skład jest budowany — po domknięciu
-przejścia podlegają wycofaniu.
+Wszystko w `baza/` i `bazy-danych/` jest wytworem odtwarzalnym z tego składu.
+Katalog `zrodla/poza-baza/` to materiał zastany kanałów pobierania, wycofywany po przeniesieniu
+do składu (`ewidencja/PRZENIESIENIA-kanaly.tsv`).
 
 ## Zasada rozdziału kodu i danych
 

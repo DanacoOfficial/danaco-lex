@@ -21,7 +21,7 @@ from pathlib import Path
 import psycopg
 
 PROJEKT = Path("/danaco/projekty/danaco-lex")
-SKLAD = PROJEKT / "zrodla/00-tekst-jednolity"
+SKLAD = PROJEKT / "zrodla/akty"
 ZASTAPIONE = SKLAD / "_zastapione-ogloszony"
 DSN = "dbname=lex user=lex_budowa host=127.0.0.1 port=5432"
 DZIS = datetime.date.today()

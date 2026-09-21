@@ -40,7 +40,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[1]
-SKLAD = KORZEN / "zrodla" / "00-tekst-jednolity"
+SKLAD = KORZEN / "zrodla" / "teksty"
 KWARANTANNA = SKLAD / "KWARANTANNA.tsv"
 POWOD = "sam-naglowek-strony-bez-tresci-do-ponownego-pobrania"
 

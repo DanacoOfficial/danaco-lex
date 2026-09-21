@@ -16,7 +16,7 @@ z 1964 r.). Zakaz ma jednak sens wyłącznie dla aktów nowelizowanych: przy akc
 nienowelizowanym brzmienie ogłoszone i obowiązujące to ten sam tekst.
 
 Stąd trzy wartości zamiast jednej, wedle `postacie_w_rejestrze`
-z `zrodla/01-akty-prawne/wykaz/akty-wykaz.jsonl` i kolumny `czy_nowelizowany`:
+z `zrodla/akty-prawne/wykaz/akty-wykaz.jsonl` i kolumny `czy_nowelizowany`:
 
 * `nie-wczytano` — jest postać tekstowa, akt nienowelizowany: materiał zaległy;
 * `tylko-brzmienie-oglaszane` — jest postać tekstowa, akt nowelizowany:

@@ -6,7 +6,7 @@ do wycinka wybranego przez ``danaco_id % WYCINKOW``, żeby jedno orzeczenie
 nigdy nie rozpadło się na dwa wycinki.
 
 Klucz orzeczenia: pole ``orzeczenie_id`` jest **starym id bazy zastanej**, nie
-numerem DanacoLex — odwzorowanie przez ``zrodla/03-orzecznictwo/mapa-id-danaco.tsv``.
+numerem DanacoLex — odwzorowanie przez ``zrodla/orzecznictwo/mapa-id-danaco.tsv``.
 
 Wyjście
   baza/dane-posrednie/powolania/wycinek-NN.tsv    danaco_id, artykul_id, zrodlo, pewnosc, kolejnosc

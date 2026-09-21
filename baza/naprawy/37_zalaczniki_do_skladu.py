@@ -8,7 +8,7 @@ załącznik do rozporządzenia bywa całą jego treścią normatywną: tabelą s
 wykazem, wzorem formularza. W Dzienniku załącznik jest częścią tej samej
 pozycji, więc wchodzi do tego samego pliku, pod tę samą nazwę.
 
-Nośnikiem treści jest bufor pobierania `zrodla/01-akty-prawne/eli-sejm-pdf`
+Nośnikiem treści jest bufor pobierania `zrodla/akty-prawne/eli-sejm-pdf`
 (pary `*.tekst.txt` i `*.json`). Ogon załącznikowy wycinamy z bufora od
 pierwszego wiersza zaczynającego się od słowa „Załącznik", który leży za
 korpusem aktu — próg liczony znakami niebiałymi obecnego pliku składu.
@@ -39,7 +39,7 @@ import psycopg
 from psycopg.types.json import Jsonb
 
 KORZEN = "/danaco/projekty/danaco-lex"
-SKLAD = f"{KORZEN}/zrodla/00-tekst-jednolity"
+SKLAD = f"{KORZEN}/zrodla/teksty"
 POCHODZENIE = f"{SKLAD}/POCHODZENIE-v2.tsv"
 UBYTEK = f"{KORZEN}/kontrola/sklad-ubytek-objetosci-20260916.tsv"
 BIEG = "sklad-zrodlem-prawdy-2026-09-16"

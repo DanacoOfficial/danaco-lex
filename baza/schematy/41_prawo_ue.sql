@@ -50,7 +50,7 @@ CREATE TABLE IF NOT EXISTS prawo_ue_budowa.akt_ue (
   tytul          text,
   wersja_skonsolidowana boolean NOT NULL DEFAULT false,
   data_konsolidacji date,                    -- dla sektora 0: data, na którą tekst jest ujednolicony
-  plik_zrodlowy  text,                       -- ścieżka w zrodla/00-tekst-jednolity/DzUrzUE
+  plik_zrodlowy  text,                       -- ścieżka w zrodla/teksty/DzUrzUE
   postac_zrodla  text,                       -- xhtml | html | pdf-wyciag
   bieg           text        NOT NULL,
   CONSTRAINT akt_ue_sektor_chk CHECK (sektor IN ('0','1','2','3','4','E'))

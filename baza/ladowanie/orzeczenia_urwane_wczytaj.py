@@ -6,7 +6,7 @@ w polowie sentencji. Zrodlem byl `wyciag-starej-bazy`, ktory dla tych pozycji
 przywiozl metryke zamiast dokumentu.
 
 Dociag idzie dwoma kanalami, kazdy zapisuje plik nazwany numerem DanacoLex:
-CBOSA (sady administracyjne) do `zrodla/03-orzecznictwo/cbosa/`, sn.pl do
+CBOSA (sady administracyjne) do `zrodla/orzecznictwo/cbosa/`, sn.pl do
 `dociag-bez-tresci/tresc/urwane-SN/`.
 
 Wpisujemy **tylko wtedy, gdy nowy tekst jest dluzszy od tego, co stoi w bazie** —
@@ -27,7 +27,7 @@ import os
 import psycopg
 
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
-ZRODLA = "/danaco/projekty/danaco-lex/zrodla/03-orzecznictwo"
+ZRODLA = "/danaco/projekty/danaco-lex/zrodla/orzecznictwo"
 KATALOGI = [os.path.join(ZRODLA, "cbosa"),
             os.path.join(ZRODLA, "dociag-bez-tresci", "tresc", "urwane-SN"),
             os.path.join(ZRODLA, "dociag-bez-tresci", "tresc", "urwane-SO"),

@@ -21,9 +21,9 @@ import sys
 from pathlib import Path
 
 KORZEN = Path("/danaco/projekty/danaco-lex")
-SKLAD = KORZEN / "zrodla" / "00-tekst-jednolity"
+SKLAD = KORZEN / "zrodla" / "teksty"
 KWARANTANNA = KORZEN / "zrodla" / "kwarantanna"
-SAMORZADY = KORZEN / "zrodla" / "90-poza-baza" / "samorzady"
+SAMORZADY = KORZEN / "zrodla" / "poza-baza" / "samorzady"
 WYNIK = KORZEN / "kontrola" / "kwarantanna-zbiorcza.tsv"
 
 
