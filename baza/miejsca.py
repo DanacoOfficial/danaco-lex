@@ -26,7 +26,19 @@ ROBOCZE.mkdir(parents=True, exist_ok=True)
 
 
 def roboczy(*czesci: str) -> Path:
-    """Ścieżka wykazu biegu; katalog powstaje przy pierwszym użyciu."""
+    """Ścieżka **pliku** wykazu biegu; katalog nad nim powstaje przy pierwszym użyciu."""
     cel = ROBOCZE.joinpath(*czesci)
     cel.parent.mkdir(parents=True, exist_ok=True)
+    return cel
+
+
+def katalog_roboczy(*czesci: str) -> Path:
+    """Ścieżka **katalogu** biegu; sam katalog powstaje przy pierwszym użyciu.
+
+    Różnica wobec `roboczy` jest w tym, co powstaje: tam katalog nad plikiem, tu sam
+    katalog. Bez tego bieg, który dopiero układa nazwy plików, przewracał się na
+    nieistniejącym katalogu.
+    """
+    cel = ROBOCZE.joinpath(*czesci)
+    cel.mkdir(parents=True, exist_ok=True)
     return cel

@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import importlib.util
 import json
 import re
 import subprocess
@@ -46,7 +47,9 @@ from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KORZEN))
-sys.path.insert(0, str(KORZEN / "kontrola"))
+# Wskaźnik trafień to bramka wejścia na produkcję — stoi w `produkcja/bramka/`
+# (przeniesiony tam 21.09.2026), nie w `kontrola/`.
+sys.path.insert(0, str(KORZEN / "produkcja" / "bramka"))
 
 import psycopg
 import wskaznik_trafien as wt
@@ -55,7 +58,13 @@ from uslugi import wspolne
 from uslugi.zapytania import rozbior as rz
 from uslugi.zapytania import tory
 
-KAT = KORZEN / "kontrola" / "wskaznik"
+# Zbiór zapytań bramki wejścia przeniesiony 21.09.2026 do `produkcja/bramka/`;
+# wynik sprawdzianu idzie poza projekt (baza/miejsca.py).
+KAT = KORZEN / "produkcja" / "bramka"
+_spec_m = importlib.util.spec_from_file_location("miejsca", KORZEN / "baza" / "miejsca.py")
+_miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(_miejsca)
+WYNIKI = _miejsca.katalog_roboczy("bramka")
 
 # Zapisy sygnatury X, którymi prawnik ją wpisuje albo wkleja.
 WARIANTY = {
@@ -260,7 +269,7 @@ def main() -> int:
         print("   ", json.dumps(f, ensure_ascii=False))
 
     stempel = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
-    sciezka = KAT / f"SPRAWDZIAN-SYGNATUR-{stempel}.json"
+    sciezka = WYNIKI / f"SPRAWDZIAN-SYGNATUR-{stempel}.json"
     sciezka.write_text(json.dumps({"stempel": stempel, "pokrycie": p, "regresje": r,
                                    "nie_sygnatury": {"zapytan": len(NIE_SYGNATURY),
                                                      "uznane_za_sygnature": falszywe},

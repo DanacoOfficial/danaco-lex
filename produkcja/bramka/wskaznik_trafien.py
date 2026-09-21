@@ -39,7 +39,9 @@ from pathlib import Path
 
 import psycopg
 
-KORZEN = Path(__file__).resolve().parents[1]
+# Plik stoi w `produkcja/bramka/`, więc korzeń projektu jest dwa poziomy wyżej
+# (przeniesienie z 21.09.2026 zostawiło tu starą głębokość).
+KORZEN = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(KORZEN))
 
 from uslugi.zapytania.rozbior import klucz_sygnatury
