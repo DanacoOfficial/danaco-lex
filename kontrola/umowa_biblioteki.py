@@ -55,7 +55,10 @@ W_NAZWA_SYGNATURY = re.compile(
     # Po dacie może stać numer DanacoLex albo odcisk treści: ośmioznakowy (zbieg nazw)
     # albo szesnastoznakowy (zbieg rozstrzygnięty odciskiem z całej treści).
     r"^(?:[0-9A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż_.()-]+_(?:\d{4}-\d{2}-\d{2}|bez-daty)"
-    r"(?:_[0-9a-f]{8}(?:-[0-9a-f]{8})?|_[0-9a-f]{16}|_eureka-\d+_\d+|_\d+)?"
+    # `odc-` przed odciskiem, gdy odcisk złożyłby się z samych cyfr — inaczej nazwa
+    # udawałaby numer DanacoLex (naprawa 140).
+    r"(?:_(?:odc-)?[0-9a-f]{8}(?:-[0-9a-f]{8})?|_(?:odc-)?[0-9a-f]{16}"
+    r"|_eureka-\d+_\d+|_\d+)?"
     # Pozycja bez sygnatury: odcisk treści albo identyfikator zbioru źródłowego
     # (`eureka-<id>`), gdy tylko po nim można ją odnaleźć u wydawcy.
     # Dwa odciski po dywizie znaczą, że zbieg nazw rozstrzygnięto dwa razy.

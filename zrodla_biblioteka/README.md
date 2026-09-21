@@ -136,6 +136,10 @@ treści** w nazwie (`<sygnatura>_<data>_<odcisk>.txt`). Nic się nie nadpisuje. 
 (`…-2.txt`) nie używamy: nie mówi nic o dokumencie i wyczerpuje się przy setkach pozycji —
 dawne nazwy z licznikiem przemianowała naprawa 138.
 
+Odcisk złożony wyłącznie z cyfr dostaje znacznik `odc-`
+(`<sygnatura>_<data>_odc-90267158.txt`), bo bez niego nazwa udawałaby numer DanacoLex —
+a numer w nazwie znaczy „baza zna tę pozycję" i nie wolno go zmyślać (naprawa 140).
+
 ## Ile pozycji baza już zna
 
 Numer DanacoLex w nazwie pliku znaczy, że pozycja stoi w bazie. Reszta to materiał
