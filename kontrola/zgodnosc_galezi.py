@@ -20,7 +20,7 @@ from pathlib import Path
 import psycopg
 
 KORZEN = Path("/danaco/projekty/danaco-lex")
-SKLAD = KORZEN / "zrodla" / "teksty"
+SKLAD = KORZEN / "zrodla_biblioteka" / "teksty"
 DSN = os.environ.get("DANACO_LEX_DSN", "postgresql://lex_budowa@127.0.0.1:5432/lex")
 
 GALEZIE = [

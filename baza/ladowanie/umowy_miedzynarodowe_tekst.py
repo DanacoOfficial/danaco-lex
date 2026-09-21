@@ -42,7 +42,7 @@ def main():
         partia = []
         for akt_id, pub, rok, poz, nowelizowany in akty:
             s = SKROT[pub]
-            wzgledna = f"zrodla/teksty/{s}/{rok}/{s}_{rok}_{poz}.txt"
+            wzgledna = f"zrodla_biblioteka/teksty/{s}/{rok}/{s}_{rok}_{poz}.txt"
             pelna = f"{KORZEN}/{wzgledna}"
             if not os.path.exists(pelna):
                 L["brak-pliku"] += 1

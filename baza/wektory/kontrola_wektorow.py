@@ -13,7 +13,7 @@ import requests
 
 Q = "http://127.0.0.1:6333"
 MODEL = "/danaco/programy/modele/embedder"
-WYNIK = Path("zrodla/wyciag/wektory/KONTROLA.md")
+WYNIK = Path("zrodla_biblioteka/wyciag/wektory/KONTROLA.md")
 
 ADRESOWANE = [
     ("art. 415 kc", "art. 415", "Kodeks cywilny"),

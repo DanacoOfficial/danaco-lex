@@ -8,10 +8,10 @@ przy rozwiązywaniu przepisu) i **nie niesie treści komentarza** ani flag
 utraconych rekordów, więc półprodukt go nie spełnia.
 
 Wejście
-  zrodla/komentarze/jednostki/komentarze.0001.jsonl.zst        3 378
-  zrodla/komentarze/jednostki/komentarze-zakup-2026.jsonl.zst  4 671
-  zrodla/linie-orzecznicze/jednostki/linie.0001.jsonl.zst      1 115
-  zrodla/linie-orzecznicze/jednostki/linia_orzeczenia.0001.jsonl.zst  9 723
+  zrodla_biblioteka/komentarze/jednostki/komentarze.0001.jsonl.zst        3 378
+  zrodla_biblioteka/komentarze/jednostki/komentarze-zakup-2026.jsonl.zst  4 671
+  zrodla_biblioteka/linie-orzecznicze/jednostki/linie.0001.jsonl.zst      1 115
+  zrodla_biblioteka/linie-orzecznicze/jednostki/linia_orzeczenia.0001.jsonl.zst  9 723
   zrodla/orzecznictwo/mapa-id-danaco.tsv    stare ``lex_nr`` → ``danaco_id``
 
 Przypięcie do przepisu: ``kodeks`` → ``akty.akt_oznaczenie`` (tylko oznaczenia
@@ -46,7 +46,7 @@ from datetime import timezone as _strefa
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[2]
-ZRODLA = KORZEN / "zrodla"
+ZRODLA = KORZEN / "zrodla_biblioteka"
 DZIENNIKI = KORZEN / "dzienniki"
 SCHEMAT_SQL = KORZEN / "baza" / "schematy" / "21_rozdz_9_pismiennictwo.sql"
 

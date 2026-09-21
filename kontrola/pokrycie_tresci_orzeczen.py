@@ -30,7 +30,7 @@ from pathlib import Path
 import psycopg
 
 KORZEN = Path(__file__).resolve().parent.parent
-ZRODLA = KORZEN / "zrodla" / "orzecznictwo"
+ZRODLA = KORZEN / "zrodla_biblioteka" / "orzecznictwo"
 WYNIK = KORZEN / "kontrola" / "luki" / "POKRYCIE-TRESCI-ORZECZEN.json"
 
 DSN = (

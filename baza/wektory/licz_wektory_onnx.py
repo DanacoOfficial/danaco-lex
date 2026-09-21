@@ -28,7 +28,7 @@ import onnxruntime as ort
 from transformers import AutoTokenizer
 
 KORZEN = Path(__file__).resolve().parents[2]
-W = KORZEN / "zrodla" / "wyciag" / "wektory"
+W = KORZEN / "zrodla_biblioteka" / "wyciag" / "wektory"
 MODEL = "/danaco/programy/modele/embedder"
 WYMIAR = 1024
 WSAD = 32

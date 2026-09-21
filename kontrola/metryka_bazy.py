@@ -17,7 +17,7 @@ _spec_m = importlib.util.spec_from_file_location(
 miejsca = importlib.util.module_from_spec(_spec_m)
 _spec_m.loader.exec_module(miejsca)
 ROBOCZE = miejsca.ROBOCZE
-SKLAD = KORZEN / "zrodla" / "akty"
+SKLAD = KORZEN / "zrodla_biblioteka" / "akty"
 WYNIK = ROBOCZE / "METRYKA-BAZY.md"
 
 WOJ = {

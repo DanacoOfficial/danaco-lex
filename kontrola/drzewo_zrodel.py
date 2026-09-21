@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[1]
-ZRODLA = KORZEN / "zrodla"
+ZRODLA = KORZEN / "zrodla_biblioteka"
 WYNIK = KORZEN / "dokumentacja" / "DRZEWO-BIBLIOTEKI.md"
 OPISY = {
     "akty": "akty prawne wedle publikatora i roku: `<publikator>_<rok>_<pozycja>.txt`",

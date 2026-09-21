@@ -22,7 +22,7 @@ import onnxruntime as ort
 import requests
 from transformers import AutoTokenizer
 
-W = Path(__file__).resolve().parents[1] / "zrodla" / "wyciag" / "wektory"
+W = Path(__file__).resolve().parents[1] / "zrodla_biblioteka" / "wyciag" / "wektory"
 MODEL = "/danaco/programy/modele/embedder"
 QDRANT = "http://127.0.0.1:6333"
 KOLEKCJA = "lex_przepisy_rozczl"

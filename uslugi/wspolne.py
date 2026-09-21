@@ -30,7 +30,7 @@ from pathlib import Path
 from typing import Any
 
 KORZEN = Path(__file__).resolve().parents[1]
-ZRODLA = KORZEN / "zrodla"
+ZRODLA = KORZEN / "zrodla_biblioteka"
 WEKTORY = ZRODLA / "wyciag" / "wektory"
 INDEKSY = KORZEN / "uslugi" / "indeksy"
 DZIENNIKI = KORZEN / "dzienniki"

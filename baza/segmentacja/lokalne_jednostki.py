@@ -75,7 +75,7 @@ import re
 import sys
 import unicodedata
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "naprawy"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from dopasowanie_przyblizone import _bitap, znormalizuj
 
 # ── progi rozstrzygające, wszystkie w jednym miejscu ────────────────────────────

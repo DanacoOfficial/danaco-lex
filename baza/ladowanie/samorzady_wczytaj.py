@@ -33,8 +33,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import wspolne as wsp                                               # noqa: E402
 
 KORZEN = Path(__file__).resolve().parents[2]
-SKLAD = KORZEN / "zrodla" / "teksty" / "SamorzadZaw"
-WYKAZY = KORZEN / "zrodla" / "poza-baza" / "samorzady"
+SKLAD = KORZEN / "zrodla_biblioteka" / "teksty" / "SamorzadZaw"
+WYKAZY = KORZEN / "zrodla_biblioteka" / "poza-baza" / "samorzady"
 DSN = os.environ.get("DANACO_LEX_DSN", "postgresql://lex_budowa@127.0.0.1:5432/lex")
 SCHEMAT = "samorzady_budowa"
 SKRYPT = "baza/ladowanie/samorzady_wczytaj.py"

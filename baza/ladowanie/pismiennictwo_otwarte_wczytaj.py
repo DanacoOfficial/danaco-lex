@@ -26,7 +26,7 @@ import os
 import psycopg
 
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
-KORZEN = "/danaco/projekty/danaco-lex/zrodla/komentarze/otwarte"
+KORZEN = "/danaco/projekty/danaco-lex/zrodla_biblioteka/komentarze/otwarte"
 BIEG = "pismiennictwo-otwarte-2026-09-17"
 
 

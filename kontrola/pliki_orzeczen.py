@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Zgodność składu orzeczeń z bazą: jeden plik na każde orzeczenie główne, żadnego pliku dubletu, nazwa wedle bazy.
 
-Liczy z dysku (`zrodla/orzeczenia/<instancja>/<rok>/…_<DanacoLex>.txt`, katalogi instancji z naprawy 68) i z bazy
+Liczy z dysku (`zrodla_biblioteka/orzeczenia/<instancja>/<rok>/…_<DanacoLex>.txt`, katalogi instancji z naprawy 68) i z bazy
 (`orzecznictwo.orzeczenie`). Wynik: `ewidencja/orzeczenia/PLIKI.tsv` (DanacoLex → plik) i liczby na wyjściu:
   brak-pliku        — orzeczenie główne bez pliku,
   plik-dubletu      — plik orzeczenia, które jest dubletem,
@@ -28,7 +28,8 @@ _spec_m = importlib.util.spec_from_file_location(
 miejsca = importlib.util.module_from_spec(_spec_m)
 _spec_m.loader.exec_module(miejsca)
 ROBOCZE = miejsca.ROBOCZE
-_spec = importlib.util.spec_from_file_location("n68", KORZEN / "baza" / "naprawy" / "68_orzeczenia_do_skladu.py")
+_spec = importlib.util.spec_from_file_location(
+    "orzeczenia_do_biblioteki", KORZEN / "baza" / "ladowanie" / "orzeczenia_do_biblioteki.py")
 n68 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(n68)
 WYKAZ = ROBOCZE / "orzeczenia" / "PLIKI.tsv"

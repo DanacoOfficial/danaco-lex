@@ -21,7 +21,7 @@ import os
 import psycopg
 
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
-KATALOG = "/danaco/projekty/danaco-lex/zrodla/orzeczenia/etpcz-hudoc"
+KATALOG = "/danaco/projekty/danaco-lex/zrodla_biblioteka/orzeczenia/etpcz-hudoc"
 BIEG = "etpcz-tresci-2026-09-17"
 
 

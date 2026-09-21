@@ -11,8 +11,8 @@ import time
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[1]
-ZRODLO = KORZEN / "zrodla" / "akty-prawne" / "lokalne"
-SKLAD = KORZEN / "zrodla" / "teksty" / "DzUrzWoj"
+ZRODLO = KORZEN / "zrodla_biblioteka" / "akty-prawne" / "lokalne"
+SKLAD = KORZEN / "zrodla_biblioteka" / "teksty" / "DzUrzWoj"
 WYKAZ = KORZEN / "dzienniki" / "usuniete-pdf-20260916.tsv"
 ODSTEP = 240
 PROG_ZNAKOW = 500

@@ -2,7 +2,7 @@
 """Domknięcie interpretacji: wczytanie starego korpusu (eureka 1998–2016) ze składu.
 
 Naprawa 89 przeniosła 114 531 interpretacji eureki z lat 1998–2016 z
-`zrodla/orzeczenia/bez-pliku-zrodlowego` do `zrodla/interpretacje-podatkowe/<rok>/`,
+`zrodla_biblioteka/orzeczenia/bez-pliku-zrodlowego` do `zrodla_biblioteka/interpretacje-podatkowe/<rok>/`,
 świadomie bez numeru DanacoLex — bo nie było ich w bazie. Poza-baza z surowcem
 `.json.gz` została w międzyczasie sprzątnięta (0 plików), więc jedynym materiałem
 jest sam skład `.txt`. Ten skrypt domyka lukę: czyta pliki bez numeru DanacoLex
@@ -44,7 +44,7 @@ _spec_m = importlib.util.spec_from_file_location(
 miejsca = importlib.util.module_from_spec(_spec_m)
 _spec_m.loader.exec_module(miejsca)
 ROBOCZE = miejsca.ROBOCZE
-BAZA = KORZEN / "zrodla" / "interpretacje-podatkowe"
+BAZA = KORZEN / "zrodla_biblioteka" / "interpretacje-podatkowe"
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 SCHEMAT = "interpretacje_budowa"
 SKRYPT = "baza/ladowanie/interpretacje_stare_z_zrodel.py"

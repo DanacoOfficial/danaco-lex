@@ -50,8 +50,8 @@ from pathlib import Path
 import psycopg
 
 REPO = Path(__file__).resolve().parents[2]
-PRZYPISANIA = REPO / "zrodla/orzecznictwo/pomocnicze/orzeczenia-galezie-v3.jsonl"
-SLOWNIK = REPO / "zrodla/orzecznictwo/pomocnicze/slownik-galezi-v3.json"
+PRZYPISANIA = REPO / "zrodla_biblioteka/orzecznictwo/pomocnicze/orzeczenia-galezie-v3.jsonl"
+SLOWNIK = REPO / "zrodla_biblioteka/orzecznictwo/pomocnicze/slownik-galezi-v3.json"
 
 DSN_DOMYSLNY = "host=127.0.0.1 port=5432 dbname=lex user=lex_budowa"
 ETAP = "galezie-v3"
@@ -140,7 +140,7 @@ def main() -> int:
                             'podstawa', 'decyzja 46 z 15.09.2026',
                             'nazwy_galezi_z', 'taksonomia-galezi-v2.json (sama niezatwierdzona)')
                     WHERE slownik = 'galaz'""",
-                ("zrodla/orzecznictwo/pomocnicze/slownik-galezi-v3.json",
+                ("zrodla_biblioteka/orzecznictwo/pomocnicze/slownik-galezi-v3.json",
                  str(slownik.get("wersja") or "3.0.0")))
             metryka["galezie"] = {
                 "niezatwierdzonych_przed": przed_niezatw,

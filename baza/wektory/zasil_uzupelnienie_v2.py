@@ -27,7 +27,7 @@ import numpy as np
 import requests
 
 KORZEN = Path(__file__).resolve().parents[1]
-W = KORZEN / "zrodla" / "wyciag" / "wektory"
+W = KORZEN / "zrodla_biblioteka" / "wyciag" / "wektory"
 ETYKIETY = W / "etykiety-przepisy-v2-uzupelnienie.jsonl"
 WEKTORY = W / "wektory-przepisy-v2-uzupelnienie.f32"
 METRYKA = W / "METRYKA-uzupelnienie-v2.json"

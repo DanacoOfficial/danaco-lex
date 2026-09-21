@@ -14,7 +14,7 @@ import tor_doslowny as wzorzec
 import normalizacja as norm
 
 PLIK_INDEKSU = (Path(__file__).resolve().parents[3]
-                / "zrodla" / "wyciag" / "wektory" / "indeks-doslowny.json")
+                / "zrodla_biblioteka" / "wyciag" / "wektory" / "indeks-doslowny.json")
 
 PRZYPADKI = [
     ("415", "415"),

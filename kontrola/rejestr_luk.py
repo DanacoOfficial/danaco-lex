@@ -6,8 +6,8 @@ z manifestem. Ten rejestr odpowiada na inne: co dziś w bazie jest niepełne
 albo niepoprawne, jak bardzo i co trzeba zrobić, żeby to domknąć.
 
 Każda pozycja rejestru ma miarę (zapytanie SQL), wartość graniczną i wagę.
-Wynik trafia do `kontrola/luki/REJESTR-LUK.json` oraz do
-`dokumentacja/REJESTR-LUK.md`. Rejestr niczego w bazie nie zmienia.
+Czytelny wynik trafia do `dokumentacja/REJESTR-LUK.md`, surowy pomiar poza projekt
+(`baza/miejsca.py` — wyniki biegów nie leżą w repozytorium). Rejestr niczego nie zmienia.
 
 Uruchomienie:
 
@@ -16,6 +16,7 @@ Uruchomienie:
 from __future__ import annotations
 
 import json
+import importlib.util
 import os
 from datetime import datetime, timezone
 from pathlib import Path
@@ -25,7 +26,11 @@ from urllib.request import urlopen
 import psycopg
 
 KORZEN = Path(__file__).resolve().parent.parent
-WYNIK_JSON = KORZEN / "kontrola" / "luki" / "REJESTR-LUK.json"
+_spec_m = importlib.util.spec_from_file_location("miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+ROBOCZE = miejsca.ROBOCZE
+WYNIK_JSON = ROBOCZE / "REJESTR-LUK.json"
 WYNIK_MD = KORZEN / "dokumentacja" / "REJESTR-LUK.md"
 
 DSN = (

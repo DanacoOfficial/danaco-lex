@@ -103,17 +103,12 @@ node_modules/
 
 # Zrzuty rejestru DanacoLex do COPY — dane, nie dziennik (293 MB).
 # Suma kontrolna obok zostaje, bo waży 87 bajtów i pozwala sprawdzić zrzut.
-/dzienniki/*.csv
-/dzienniki/*.tsv
 
 # ---- Porzadek katalogu (sprzatanie 15.09.2026) ----------------------------
 # Dane posrednie budowy: 5,1 GB TSV/JSONL odtwarzalne z `zrodla/`.
 /baza/dane-posrednie/
 # Wykazy OCR wczytywane przez ladowarki aktow (25 MB).
-/baza/ladowanie/ocr-wykazy/
 # Dzienniki biegow: artefakty uruchomieniowe, nie kod.
-/dzienniki/*
-!/dzienniki/.gitkeep
 # Dane produkcyjne i kopie — nigdy do repozytorium.
 /bazy-danych/
 # Cache narzedzi.
@@ -167,7 +162,6 @@ __pycache__/
 
 # Wykazy robocze kontroli — dane biegów, nie kod
 kontrola/*.lst
-kontrola/naruszenia-skladu.txt
 
 # Katalogi cofnięcia biegów naprawczych — dane, nie kod
 /baza/robocze/

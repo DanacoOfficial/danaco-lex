@@ -15,8 +15,8 @@ import time
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[2]
-ZRODLO = KORZEN / "zrodla" / "akty-prawne" / "lokalne"
-SKLAD = KORZEN / "zrodla" / "teksty" / "DzUrzWoj"
+ZRODLO = KORZEN / "zrodla_biblioteka" / "akty-prawne" / "lokalne"
+SKLAD = KORZEN / "zrodla_biblioteka" / "teksty" / "DzUrzWoj"
 
 KODY = {
     "dolnoslaskie": "DS", "kujawsko-pomorskie": "KP", "lubelskie": "LU",

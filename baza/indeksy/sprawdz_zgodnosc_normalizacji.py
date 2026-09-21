@@ -21,7 +21,7 @@ from pathlib import Path
 import normalizacja as norm
 import polaczenie as pol
 
-ETYKIETY = pol.KORZEN / "zrodla" / "wyciag" / "wektory" / "etykiety-przepisy.jsonl"
+ETYKIETY = pol.KORZEN / "zrodla_biblioteka" / "wyciag" / "wektory" / "etykiety-przepisy.jsonl"
 
 
 def wczytaj_oznaczenia(ile: int | None) -> list[tuple[str, str]]:

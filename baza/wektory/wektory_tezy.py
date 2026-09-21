@@ -28,7 +28,7 @@ import time
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[1]
-W = KORZEN / "zrodla" / "wyciag" / "wektory"
+W = KORZEN / "zrodla_biblioteka" / "wyciag" / "wektory"
 QDRANT = "http://127.0.0.1:6333"
 KOLEKCJA = "lex_tezy"
 MODEL = "/danaco/programy/modele/embedder"

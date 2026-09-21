@@ -28,7 +28,7 @@ KORZEN = Path(__file__).resolve().parents[1]
 _spec = importlib.util.spec_from_file_location("nazwy", KORZEN / "baza" / "nazwy_galezi.py")
 nazwy = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(nazwy)
-SKLAD = KORZEN / "zrodla"
+SKLAD = KORZEN / "zrodla_biblioteka"
 WYNIK = KORZEN / "dokumentacja" / "ZAMKNIECIE-ZRODEL.md"
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 

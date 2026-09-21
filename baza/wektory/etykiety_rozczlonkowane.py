@@ -22,7 +22,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-W = Path(__file__).resolve().parents[1] / "zrodla" / "wyciag" / "wektory"
+W = Path(__file__).resolve().parents[1] / "zrodla_biblioteka" / "wyciag" / "wektory"
 ZRODLA = ("etykiety-przepisy-v2.jsonl", "etykiety-przepisy-v2-uzupelnienie.jsonl")
 
 

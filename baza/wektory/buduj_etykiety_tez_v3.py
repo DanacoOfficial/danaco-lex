@@ -30,7 +30,7 @@ from pathlib import Path
 import psycopg
 
 KORZEN = Path(__file__).resolve().parents[2]
-W = KORZEN / "zrodla" / "wyciag" / "wektory"
+W = KORZEN / "zrodla_biblioteka" / "wyciag" / "wektory"
 WYJSCIE = W / "etykiety-tezy3-v2.jsonl"
 METRYKA = W / "METRYKA-etykiety-tezy3.json"
 DSN = (os.environ.get("DANACO_LEX_DSN") or os.environ.get("LEX_DSN")

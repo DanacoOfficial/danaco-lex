@@ -154,17 +154,17 @@ etap_zrodla() {
 	# osobnym archiwum, żeby odtworzenie jednej nie wymagało rozpakowania całości.
 
 	# 1. Orzeczenia z tezami i autotezami — treść ze starej bazy i z biegów GPU; nie do pobrania ponownie.
-	spakuj "$Z" "01-orzeczenia.tar.zst" "$PROJEKT" zrodla/orzeczenia
+	spakuj "$Z" "01-orzeczenia.tar.zst" "$PROJEKT" zrodla_biblioteka/orzeczenia
 
 	# 2. Piśmiennictwo — komentarze kupione, linie redakcyjne, wzory pism, pozostałe zbiory redakcyjne.
 	spakuj "$Z" "02-pismiennictwo.tar.zst" "$PROJEKT" \
-		zrodla/komentarze zrodla/linie-orzecznicze zrodla/wzory-pism zrodla/pismiennictwo
+		zrodla_biblioteka/komentarze zrodla_biblioteka/linie-orzecznicze zrodla_biblioteka/wzory-pism zrodla_biblioteka/pismiennictwo
 
 	# 3. Interpretacje podatkowe.
-	spakuj "$Z" "03-interpretacje.tar.zst" "$PROJEKT" zrodla/interpretacje-podatkowe
+	spakuj "$Z" "03-interpretacje.tar.zst" "$PROJEKT" zrodla_biblioteka/interpretacje-podatkowe
 
 	# 4. Akty prawne — skład wedle publikatora (pobierania wstrzymane, więc to też majątek).
-	spakuj "$Z" "04-akty.tar.zst" "$PROJEKT" zrodla/akty
+	spakuj "$Z" "04-akty.tar.zst" "$PROJEKT" zrodla_biblioteka/akty
 
 	# 5. Ewidencja i kwarantanna — wykazy, pochodzenie plików, mapy identyfikatorów, odłożone pliki.
 	spakuj "$Z" "05-ewidencja-i-kwarantanna.tar.zst" "$PROJEKT" ewidencja zrodla/kwarantanna
@@ -179,7 +179,7 @@ etap_zrodla() {
 	for k in "$PROJEKT"/zrodla/*/; do
 		case "$(basename "$k")" in
 			orzeczenia|komentarze|linie-orzecznicze|wzory-pism|pismiennictwo|interpretacje-podatkowe|akty|kwarantanna) ;;
-			*) blad "zrodla/$(basename "$k") nie jest objęty żadnym archiwum kopii" ;;
+			*) blad "zrodla_biblioteka/$(basename "$k") nie jest objęty żadnym archiwum kopii" ;;
 		esac
 	done
 }

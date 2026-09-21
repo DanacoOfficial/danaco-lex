@@ -22,7 +22,7 @@ import sys
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[2]
-ZRODLA = KORZEN / "zrodla"
+ZRODLA = KORZEN / "zrodla_biblioteka"
 DZIENNIKI = KORZEN / "dzienniki"
 
 # --- Pliki kanoniczne (manifest bazy, 15.09.2026) ---------------------------

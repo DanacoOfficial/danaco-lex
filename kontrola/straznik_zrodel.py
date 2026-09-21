@@ -23,7 +23,7 @@ import re
 import sys
 
 KORZEN = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ZRODLA = os.path.join(KORZEN, "zrodla")
+ZRODLA = os.path.join(KORZEN, "zrodla_biblioteka")
 
 # Katalogi robocze sprawdzane, gdy nie wskazano innych.
 ROBOCZE = [

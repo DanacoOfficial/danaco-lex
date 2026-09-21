@@ -98,7 +98,7 @@ def main():
     cur.execute("""INSERT INTO wspolne.dziennik_biegow (etap, skrypt, start, wejscie, metryka)
                    VALUES ('teksty-ze-skladu','baza/ladowanie/teksty_ze_skladu.py', now(), %s, %s)
                    RETURNING id""",
-                (len(z_plikiem), json.dumps({"bieg": BIEG, "zrodlo": "zrodla/teksty"})))
+                (len(z_plikiem), json.dumps({"bieg": BIEG, "zrodlo": "zrodla_biblioteka/teksty"})))
     bieg_id = cur.fetchone()[0]
     con.commit()
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Wczytanie aktów z dzienników resortowych do schematu budowy.
 
-Źródłem metryki są wykazy roczne z `zrodla/akty-prawne/dzienniki-resortowe-wykazy`,
+Źródłem metryki są wykazy roczne z `zrodla_biblioteka/akty-prawne/dzienniki-resortowe-wykazy`,
 źródłem treści — pliki składu `zrodla/teksty/<galaz>/<katalog>/<rok>/`.
 
 Zapisy są addytywne: każdy wiersz niesie znacznik biegu, więc cofnięcie to
@@ -25,8 +25,8 @@ import psycopg
 
 KORZEN = Path(__file__).resolve().parents[2]
 REJESTR = KORZEN / "pozyskiwanie" / "dzienniki-resortowe" / "publikatory.tsv"
-SKLAD = KORZEN / "zrodla" / "teksty"
-WYKAZY = KORZEN / "zrodla" / "akty-prawne" / "dzienniki-resortowe-wykazy"
+SKLAD = KORZEN / "zrodla_biblioteka" / "teksty"
+WYKAZY = KORZEN / "zrodla_biblioteka" / "akty-prawne" / "dzienniki-resortowe-wykazy"
 
 SCHEMAT = "dzienniki_resortowe_budowa"
 GALEZIE = {"min": "DzUrzMin", "centr": "DzUrzCentr"}

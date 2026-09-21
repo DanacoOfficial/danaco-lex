@@ -25,7 +25,7 @@ from transformers import AutoTokenizer
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from etykiety_rozczlonkowane import utnij  # noqa: E402
 
-W = Path(__file__).resolve().parents[1] / "zrodla" / "wyciag" / "wektory"
+W = Path(__file__).resolve().parents[1] / "zrodla_biblioteka" / "wyciag" / "wektory"
 MODEL = "/danaco/programy/modele/embedder"
 QDRANT = "http://127.0.0.1:6333"
 KOLEKCJA = "lex_przepisy_trzy"

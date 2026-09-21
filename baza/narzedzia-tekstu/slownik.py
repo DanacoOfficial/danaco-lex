@@ -4,7 +4,7 @@ import pickle
 import random
 import re
 
-SKLAD="/danaco/projekty/danaco-lex/zrodla/akty"
+SKLAD="/danaco/projekty/danaco-lex/zrodla_biblioteka/akty"
 W=re.compile(r"[a-ząćęłńóśźż]{3,}")
 pliki=[]
 for k,_,f in os.walk(SKLAD):

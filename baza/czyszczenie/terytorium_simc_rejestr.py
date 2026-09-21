@@ -51,7 +51,7 @@ KORZEN = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file_
 S = "prawo_miejscowe_budowa"
 POLACZENIE = os.environ["DANACO_LEX_DSN"]
 BIEG = "terytorium-simc-2026-09-16"
-KATALOG_TERYT = os.path.join(KORZEN, "zrodla", "poza-baza", "teryt")
+KATALOG_TERYT = os.path.join(KORZEN, "zrodla_biblioteka", "poza-baza", "teryt")
 GRUPA = "nazwa wskazuje kilka gmin, powiatu nie ma w treści aktu"
 # Kandydaci wypisani w powodzie sprzed biegu v2: "Czarna (1801032), Czarna (1803032)".
 WZ_KANDYDAT = re.compile(r"([A-ZŁŚŻŹĆÓĄĘŃ][^(),]*?)\s*\((\d{7})\)")

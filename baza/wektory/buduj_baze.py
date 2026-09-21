@@ -20,14 +20,14 @@ import sys
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[1]
-WYCIAG = KORZEN / "zrodla" / "wyciag"
+WYCIAG = KORZEN / "zrodla_biblioteka" / "wyciag"
 MANIFEST = WYCIAG / "MANIFEST-BAZY.json"
 WYJSCIE = WYCIAG / "baza-finalna"
 
 # Ścieżki kanoniczne po przebudowie drzewa zrodla/ (15.09 00:52, zrodla/DRZEWO.md);
 # stare ścieżki zrodla/wyciag/... to dowiązania symboliczne do tych samych plików.
-ORZECZENIA_V4 = "zrodla/orzecznictwo/wykaz/orzeczenia-wykaz-v4.jsonl"
-ORZECZENIA_V3 = "zrodla/orzecznictwo/wykaz/orzeczenia-wykaz-v3.jsonl"
+ORZECZENIA_V4 = "zrodla_biblioteka/orzecznictwo/wykaz/orzeczenia-wykaz-v4.jsonl"
+ORZECZENIA_V3 = "zrodla_biblioteka/orzecznictwo/wykaz/orzeczenia-wykaz-v3.jsonl"
 ID_ORZECZEN = 3
 
 
@@ -111,7 +111,7 @@ def sprawdz_istnienie(manifest: dict) -> dict[int, list[Path]]:
     return pliki
 
 
-AUTOTEZY_PODY = "zrodla/tezy/autotezy-komplet-20260915.jsonl"
+AUTOTEZY_PODY = "zrodla_biblioteka/tezy/autotezy-komplet-20260915.jsonl"
 ID_TEZ = 4
 
 # Reguły budowy — poprawiane w budowie, nie w źródłach (decyzje Operatora 30, 34, 35; kontrole S3–S5).

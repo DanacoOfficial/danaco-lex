@@ -35,7 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import wspolne as wsp                                               # noqa: E402
 
 KORZEN = Path(__file__).resolve().parents[2]
-ZRODLO = KORZEN / "zrodla" / "poza-baza" / "interpretacje" / "interpretacje-eureka"
+ZRODLO = KORZEN / "zrodla_biblioteka" / "poza-baza" / "interpretacje" / "interpretacje-eureka"
 DSN = os.environ.get("DANACO_LEX_DSN", "postgresql://lex_budowa@127.0.0.1:5432/lex")
 SCHEMAT = "interpretacje_budowa"
 SKRYPT = "baza/ladowanie/interpretacje_wczytaj.py"

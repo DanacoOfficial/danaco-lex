@@ -24,7 +24,7 @@ sys.path.insert(0, str(TU))
 from zasil_qdrant import QDRANT, zasil  # noqa: E402
 
 KOLEKCJA = "lex_tezy_v3"
-W = TU.parents[1] / "zrodla" / "wyciag" / "wektory"
+W = TU.parents[1] / "zrodla_biblioteka" / "wyciag" / "wektory"
 ETYKIETY = W / "etykiety-autotezy3-v2.jsonl"
 WEKTORY = W / "wektory-autotezy3-v2.f32"
 

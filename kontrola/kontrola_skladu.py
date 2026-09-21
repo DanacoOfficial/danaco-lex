@@ -18,7 +18,10 @@ KORZEN = Path(__file__).resolve().parents[1]
 _spec = importlib.util.spec_from_file_location("nazwy", KORZEN / "baza" / "nazwy_galezi.py")
 nazwy = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(nazwy)
-SKLAD = KORZEN / "zrodla" / "akty"
+_spec_m = importlib.util.spec_from_file_location("miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+SKLAD = KORZEN / "zrodla_biblioteka" / "akty"
 PROG_ZNAKOW = 200
 
 WZORY = {
@@ -52,7 +55,7 @@ ZERO_WIODACE = re.compile(r"_\d{4}_0\d{1,5}(?=[.-])")
 # krótki: strony-przekładki dziennika, metryki załączników, tabele bez warstwy
 # tekstowej, których OCR nie czyta. Krótkość jest tu własnością dokumentu
 # wydawcy, nie wadą składu — wykaz trzyma je poza naruszeniami.
-# Wykaz leży w ewidencji składu (19.09.2026: wykazy poza zrodla/ i poza kodem): ścieżki względem zrodla/akty.
+# Wykaz leży w ewidencji składu (19.09.2026: wykazy poza zrodla/ i poza kodem): ścieżki względem zrodla_biblioteka/akty.
 WYKAZ_KROTKICH = KORZEN / "ewidencja" / "akty" / "KROTKIE-POTWIERDZONE-U-WYDAWCY.txt"
 POTWIERDZONE_KROTKIE = {
     w.split("\t")[0].strip() for w in WYKAZ_KROTKICH.read_text(encoding="utf-8").splitlines()
@@ -113,7 +116,7 @@ def main() -> int:
         print("\nPrzykłady:")
         for w in wady[:10]:
             print(f"  {w}")
-        wykaz = KORZEN / "kontrola" / "naruszenia-skladu.txt"
+        wykaz = miejsca.roboczy("naruszenia-skladu.txt")
         wykaz.write_text("\n".join(wady), encoding="utf-8")
         print(f"\nPełny wykaz: {wykaz}")
         return 1

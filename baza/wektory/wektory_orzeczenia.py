@@ -49,7 +49,7 @@ WYMIAR = 1024
 OKNO = 128                 # okno tokenów zapytania — dokument liczony w tym samym oknie
 NORMA_MAX = 120            # limit znaków wektora normy (norma-first, krótki)
 DSN = os.environ.get("LEX_DSN", "host=127.0.0.1 dbname=lex user=lex_budowa")
-BUFOR_KAT = KORZEN / "zrodla" / "wyciag" / "wektory"
+BUFOR_KAT = KORZEN / "zrodla_biblioteka" / "wyciag" / "wektory"
 
 SUPER = {"⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4",
          "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9"}

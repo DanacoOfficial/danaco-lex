@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gałęzie kanałowe orzecznictwa do układu instancja/rok: co materiał, co powtórzenie.
 
-W `zrodla/orzeczenia/` obok trzynastu gałęzi instancji stoi dwadzieścia jeden gałęzi
+W `zrodla_biblioteka/orzeczenia/` obok trzynastu gałęzi instancji stoi dwadzieścia jeden gałęzi
 nazwanych od miejsca pobrania (`archiwum-rtf-danaco`, `etpcz-hudoc`, `tsue-cellar`, …).
 Leżą tam pliki, które strumień kanałów oznaczył „zostaje", bo automat nie potwierdził,
 że ich treść jest już w składzie. Ten bieg rozstrzyga każdy plik osobno:

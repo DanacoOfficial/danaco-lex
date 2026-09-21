@@ -5,7 +5,7 @@ wskazują akt: skrót, tytuł wersalikami, adres publikatora, adres ISAP.
 
 Wejście
   zrodla/wyciag/wektory/skrot-eli.json         287 skrótów rozstrzygniętych
-  zrodla/akty-prawne/wykaz/akty-wykaz.jsonl 155 039 aktów rejestru ELI
+  zrodla_biblioteka/akty-prawne/wykaz/akty-wykaz.jsonl 155 039 aktów rejestru ELI
 
 Wyjście
   baza/dane-posrednie/akt_oznaczenie.tsv   oznaczenie, rodzaj, eli

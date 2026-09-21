@@ -1,6 +1,6 @@
 # Rejestr luk bazy `lex`
 
-Pomiar: **2026-09-19T14:52:27+00:00** · pozycji: **28** · otwartych: **12**
+Pomiar: **2026-09-21T20:06:33+00:00** · pozycji: **28** · otwartych: **12**
 
 Rejestr powstaje z `kontrola/rejestr_luk.py`. Każda pozycja ma zapytanie
 mierzące, wartość graniczną i wagę. Pozycje bez granicy są mierzone
@@ -13,10 +13,10 @@ informacyjnie — ich domknięcie wymaga decyzji o zakresie, nie samej naprawy.
 | krytyczna | tresc-aktow | Akty obowiązujące z tekstem, typu mającego jednostki redakcyjne (rozporządzenie, ustawa, dekret, zarządzenie, uchwała), bez rozbioru | 10977 | 0 | otwarte |
 | krytyczna | tresc-orzeczen | Orzeczenia bez treści w bazie — wyszukiwarka nie sięga do uzasadnienia | 2502 | 0 | otwarte |
 | krytyczna | tresc-orzeczen | Orzeczenia bez treści, które mają sygnaturę i datę — dopasowalne do plików źródłowych (pomiar: kontrola/pokrycie_tresci_orzeczen.py) | 1521 | 0 | otwarte |
-| krytyczna | wektory | Orzeczenia poza wyszukiwaniem po znaczeniu — różnica wobec liczby punktów w kolekcji pod aliasem `orzeczenia` | 2528645 | 0 | otwarte |
+| krytyczna | wektory | Orzeczenia poza wyszukiwaniem po znaczeniu — różnica wobec liczby punktów w kolekcji pod aliasem `orzeczenia` | 2529894 | 0 | otwarte |
 | krytyczna | wektory | Tezy poza wyszukiwaniem po znaczeniu — różnica wobec liczby punktów w kolekcji pod aliasem `tezy` | 894268 | 0 | otwarte |
 | wysoka | adresowanie | Skróty w postaci roboczej (wersaliki z łącznikami) zamiast zapisu prawniczego | 0 | 0 | domkniete |
-| wysoka | metadane-orzeczen | Orzeczenia bez znormalizowanej sygnatury — niedostępne dla toru sygnaturowego | 598 | 0 | otwarte |
+| wysoka | metadane-orzeczen | Orzeczenia bez znormalizowanej sygnatury — niedostępne dla toru sygnaturowego | 597 | 0 | otwarte |
 | wysoka | orzeczenia-po-normie | Rozebrane normy tezy bez ani jednego przypięcia do jednostki | 17195 | — | w-toku |
 | wysoka | orzeczenia-po-normie | Przypięcia normy bez rozwiązanej jednostki w składzie aktów | 0 | — | w-toku |
 | wysoka | tresc-aktow | Akty obowiązujące bez rozbioru na jednostki — niedostępne dla toru adresowego | 49518 | — | w-toku |

@@ -291,7 +291,7 @@ def wczytaj(con, bieg: str, zrodla: tuple[str, ...], na_sucho: bool,
         for o in s.ostrzezenia:
             print(f"  ostrzeżenie słownika: {o}", file=sys.stderr)
     powolania = _powolania(con)
-    metryka: dict = {"bieg": bieg, "na_sucho": na_sucho, "zrodla": {},
+    metryka: dict = {"bieg": bieg, "na_sucho": na_sucho, "zrodla_biblioteka": {},
                      "kiedy": dt.datetime.now().isoformat(timespec="seconds")}
     for nazwa in zrodla:
         t0 = time.monotonic()
@@ -369,7 +369,7 @@ def wczytaj(con, bieg: str, zrodla: tuple[str, ...], na_sucho: bool,
         licz["powody_nierozwiazania"] = dict(sorted(powody.items(), key=lambda t: -t[1])[:20])
         if odlozone:
             licz["odlozone"] = odlozone
-        metryka["zrodla"][nazwa] = licz
+        metryka["zrodla_biblioteka"][nazwa] = licz
         print(f"{nazwa}: {licz['wierszy']} wierszy, rozwiązanych {licz['rozwiazana']}, "
               f"przypięć {licz['przypiec']} (warstwa 1: {licz['do_warstwy_1']}), "
               f"{licz['sekund']} s")
@@ -411,7 +411,7 @@ def sprawdzenia(con, bieg: str) -> dict:
             "SELECT zrodlo_normy, count(*), count(*) FILTER (WHERE stan = 'rozwiazana'),"
             " count(*) FILTER (WHERE zgodna_z_powolaniem) FROM pismiennictwo.norma_tezy"
             " WHERE bieg = %s GROUP BY 1 ORDER BY 1", (bieg,))
-        w["zrodla"] = {z: {"wierszy": a, "rozwiazanych": b, "zgodna_z_powolaniem": c}
+        w["zrodla_biblioteka"] = {z: {"wierszy": a, "rozwiazanych": b, "zgodna_z_powolaniem": c}
                        for (z, a, b, c) in cur.fetchall()}
 
         # wiersze = niepuste normy w źródłach, w tej samej migawce
@@ -425,7 +425,7 @@ def sprawdzenia(con, bieg: str) -> dict:
         zrodlowe["autoteza"] = cur.fetchone()[0]
         w["wierszy_w_zrodlach"] = zrodlowe
         w["wierszy_zgodne_ze_zrodlem"] = all(
-            w["zrodla"].get(z, {}).get("wierszy") == ile for z, ile in zrodlowe.items())
+            w["zrodla_biblioteka"].get(z, {}).get("wierszy") == ile for z, ile in zrodlowe.items())
 
         cur.execute(
             "SELECT count(*) FROM pismiennictwo.norma_tezy_jednostka WHERE bieg = %s", (bieg,))
@@ -482,8 +482,8 @@ def sprawdzenia(con, bieg: str) -> dict:
     w["ocena"] = {
         "wiersze_rowne_zrodlom": w["wierszy_zgodne_ze_zrodlem"],
         "rozwiazanych_nie_mniej_niz_etap1": {
-            z: (w["zrodla"].get(z, {}).get("rozwiazanych", 0) >= m)
-            for z, m in o["rozwiazanych_min"].items() if z in w["zrodla"]},
+            z: (w["zrodla_biblioteka"].get(z, {}).get("rozwiazanych", 0) >= m)
+            for z, m in o["rozwiazanych_min"].items() if z in w["zrodla_biblioteka"]},
         "orzeczen_z_bazy_nie_mniej": w["orzeczen_z_bazy"] >= o["orzeczen_z_bazy_min"],
         "orzeczen_z_portalu_nie_mniej": w["orzeczen_z_portalu"] >= o["orzeczen_z_portalu_min"],
         "zero_wierszy_z_references": w["wierszy_z_references"] == 0,

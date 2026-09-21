@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[1]
-WYCIAG = KORZEN / "zrodla" / "wyciag"
+WYCIAG = KORZEN / "zrodla_biblioteka" / "wyciag"
 WYJSCIE = WYCIAG / "indeks-danacolex.tsv"
 START = 170_512_181
 

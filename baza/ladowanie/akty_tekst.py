@@ -6,7 +6,7 @@ w pełnym brzmieniu. Żaden tekst nie jest tu skracany, streszczany ani cięty.
 
 Reguła doboru postaci, stosowana w tej kolejności dla każdego aktu:
 
-  1. `U`      — tekst ujednolicony, `zrodla/akty-prawne/eli-U`
+  1. `U`      — tekst ujednolicony, `zrodla_biblioteka/akty-prawne/eli-U`
   2. `T`      — tekst jednolity ogłoszony, `eli-T`, po odsianiu zanieczyszczeń S4
   3. `O`      — tekst ogłoszony wydobyty z PDF, `eli-O-tekst/{DU,MP}`,
                 gdy akt nienowelizowany albo nowelizowany ze stanem nieustalonym

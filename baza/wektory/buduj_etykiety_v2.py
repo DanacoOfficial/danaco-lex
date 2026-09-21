@@ -36,7 +36,7 @@ import subprocess
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[1]
-ZRODLA = KORZEN / "zrodla"
+ZRODLA = KORZEN / "zrodla_biblioteka"
 W = ZRODLA / "wyciag" / "wektory"
 WYKAZ = ZRODLA / "akty-prawne" / "wykaz" / "akty-wykaz.jsonl"
 AKTY_ZRODLO = ZRODLA / "akty-prawne" / "wykaz" / "akty" / "akty_zrodlo.0001.jsonl.zst"

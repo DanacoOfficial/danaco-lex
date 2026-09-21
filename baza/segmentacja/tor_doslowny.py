@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[1]
-W = KORZEN / "zrodla" / "wyciag" / "wektory"
+W = KORZEN / "zrodla_biblioteka" / "wyciag" / "wektory"
 INDEKS = W / "indeks-doslowny.json"
 
 # potoczne skróty kodeksów -> skrót aktu w bazie

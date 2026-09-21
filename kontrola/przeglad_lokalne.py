@@ -23,7 +23,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 KORZEN = "/danaco/projekty/danaco-lex"
-SKLAD = f"{KORZEN}/zrodla/akty/DzUrzWoj"
+SKLAD = f"{KORZEN}/zrodla_biblioteka/akty/DzUrzWoj"
 UA = "Mozilla/5.0 (X11; Linux x86_64) DanacoLEX/1.0"
 ZNACZNIK = b'"IsTechnicalPosition":'
 LATA = range(int(os.environ.get("OD", "1999")), int(os.environ.get("DO", "2027")))

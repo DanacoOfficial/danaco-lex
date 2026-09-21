@@ -14,7 +14,7 @@ import numpy as np
 import requests
 
 KORZEN = Path(__file__).resolve().parents[2]
-W = KORZEN / "zrodla" / "wyciag" / "wektory"
+W = KORZEN / "zrodla_biblioteka" / "wyciag" / "wektory"
 QDRANT = "http://127.0.0.1:6333"
 WYMIAR = 1024
 

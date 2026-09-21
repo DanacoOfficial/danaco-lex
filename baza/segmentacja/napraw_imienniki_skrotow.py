@@ -35,7 +35,7 @@ try:
 except ImportError:  # pragma: no cover — baza bywa nieosiągalna
     pg = None
 
-ZRODLA = KORZEN / "zrodla"
+ZRODLA = KORZEN / "zrodla_biblioteka"
 W = ZRODLA / "wyciag" / "wektory"
 ARTYKULY = str(ZRODLA / "wyciag" / "artykuly" / "artykuly.000[1-5].jsonl.zst")
 ROBOCZE = KORZEN / "baza" / "dane-posrednie" / "skroty-v3"

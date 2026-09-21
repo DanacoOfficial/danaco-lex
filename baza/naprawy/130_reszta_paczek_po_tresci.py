@@ -130,6 +130,7 @@ def main() -> int:
     print(f"paczek: {len(zadania)}")
 
     liczby: Counter[str] = Counter()
+    WYKAZ.parent.mkdir(parents=True, exist_ok=True)
     with WYKAZ.open("w", encoding="utf-8") as wykaz:
         wykaz.write("paczka\tplik_paczki\tsygnatura\tdata\tznakow\n")
         with ProcessPoolExecutor(max_workers=arg.procesy, initializer=_przygotuj,

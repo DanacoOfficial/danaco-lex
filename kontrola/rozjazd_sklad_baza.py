@@ -19,7 +19,7 @@ import sys
 import psycopg
 
 KORZEN = "/danaco/projekty/danaco-lex"
-SKLAD = f"{KORZEN}/zrodla/akty"
+SKLAD = f"{KORZEN}/zrodla_biblioteka/akty"
 BIALE = re.compile(r"\s+")
 
 ZAPYTANIE = """

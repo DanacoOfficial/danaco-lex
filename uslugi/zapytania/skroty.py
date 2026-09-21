@@ -419,7 +419,7 @@ class Slownik:
             # `PrTel`, `RegSN`) wracają do aktu-imiennika ze złego rocznika —
             # i to musi być widać, a nie tylko domyślać się z liczby poprawek.
             "poprawka_dostepna": POPRAWKA_SKROTOW.exists(),
-            "zrodla": dict(self._zrodla),
+            "zrodla_biblioteka": dict(self._zrodla),
         }
 
 

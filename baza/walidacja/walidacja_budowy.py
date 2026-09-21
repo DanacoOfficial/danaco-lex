@@ -52,11 +52,11 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[1]
-MANIFEST = KORZEN / "zrodla" / "wyciag" / "MANIFEST-BAZY.json"
-MAPA_ID = KORZEN / "zrodla" / "orzecznictwo" / "mapa-id-danaco.tsv"
+MANIFEST = KORZEN / "zrodla_biblioteka" / "wyciag" / "MANIFEST-BAZY.json"
+MAPA_ID = KORZEN / "zrodla_biblioteka" / "orzecznictwo" / "mapa-id-danaco.tsv"
 METRYKA_GRAF = KORZEN / "baza" / "dane-posrednie" / "METRYKA-graf.json"
 METRYKA_POWIAZANIA = KORZEN / "dzienniki" / "rozdz8-powiazania.json"
-METRYKA_KLAUZUL = KORZEN / "zrodla" / "poza-baza" / "klauzule" / "METRYKA-klauzula_orzeczenia-v2.json"
+METRYKA_KLAUZUL = KORZEN / "zrodla_biblioteka" / "poza-baza" / "klauzule" / "METRYKA-klauzula_orzeczenia-v2.json"
 WYNIK_JSON = KORZEN / "baza" / "walidacja" / "wynik.json"
 WYNIK_MD = KORZEN / "dokumentacja" / "WALIDACJA-BAZY.md"
 WYNIK_PLANU = KORZEN / "baza" / "walidacja" / f"WALIDACJA-{date.today():%Y%m%d}.json"

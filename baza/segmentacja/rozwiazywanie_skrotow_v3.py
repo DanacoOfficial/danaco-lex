@@ -60,7 +60,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[1]
-ZRODLA = KORZEN / "zrodla"
+ZRODLA = KORZEN / "zrodla_biblioteka"
 WYKAZ = ZRODLA / "akty-prawne" / "wykaz" / "akty-wykaz.jsonl"
 AKTY = ZRODLA / "akty-prawne" / "wykaz" / "akty"
 AKTY_ZRODLO = AKTY / "akty_zrodlo.0001.jsonl.zst"

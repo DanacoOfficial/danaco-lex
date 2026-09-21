@@ -40,7 +40,7 @@ import re
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[1]
-W = KORZEN / "zrodla" / "wyciag" / "wektory"
+W = KORZEN / "zrodla_biblioteka" / "wyciag" / "wektory"
 DSN = "host=127.0.0.1 port=5432 dbname=lex user=lex_odczyt"
 
 PLIK_FINAL = W / "etykiety-przepisy-final.jsonl"

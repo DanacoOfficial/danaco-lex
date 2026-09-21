@@ -27,7 +27,7 @@ from collections.abc import Iterator
 from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[2]
-ZRODLA = KORZEN / "zrodla"
+ZRODLA = KORZEN / "zrodla_biblioteka"
 DZIENNIKI = KORZEN / "dzienniki"
 ROBOCZE = KORZEN / "baza" / "dane-posrednie" / "akty"
 

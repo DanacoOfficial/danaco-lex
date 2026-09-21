@@ -3,8 +3,8 @@
 
 Wejscie:
   zrodla/teksty/DzUrzUE/<rok>/<CELEX>.txt      tresc
-  zrodla/akty-prawne/eurlex-metadane/<rok>.jsonl        tytul, rodzaj, EuroVoc, powiazania
-  zrodla/akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json   pole `directives`
+  zrodla_biblioteka/akty-prawne/eurlex-metadane/<rok>.jsonl        tytul, rodzaj, EuroVoc, powiazania
+  zrodla_biblioteka/akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json   pole `directives`
 
 Zapis addytywny: kazdy wiersz niesie `bieg`, cofniecie to DELETE po biegu.
 Partiami z commitem, bez blokad wylacznych — nad baza chodza inne biegi.
@@ -27,9 +27,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import wspolne as wsp                                               # noqa: E402
 
 KORZEN = Path(__file__).resolve().parents[2]
-SKLAD = KORZEN / "zrodla" / "teksty" / "DzUrzUE"
-METADANE = KORZEN / "zrodla" / "akty-prawne" / "eurlex-metadane"
-REJESTR = (KORZEN / "zrodla" / "akty-prawne" / "eli-rejestr-2026"
+SKLAD = KORZEN / "zrodla_biblioteka" / "teksty" / "DzUrzUE"
+METADANE = KORZEN / "zrodla_biblioteka" / "akty-prawne" / "eurlex-metadane"
+REJESTR = (KORZEN / "zrodla_biblioteka" / "akty-prawne" / "eli-rejestr-2026"
            / "rejestr-164434-aktow.json")
 DSN = os.environ.get("DANACO_LEX_DSN",
                      "postgresql://lex_budowa@127.0.0.1:5432/lex")

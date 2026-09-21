@@ -14,7 +14,7 @@ import json
 import sys
 from pathlib import Path
 
-W = Path(__file__).resolve().parents[1] / "zrodla" / "wyciag" / "wektory"
+W = Path(__file__).resolve().parents[1] / "zrodla_biblioteka" / "wyciag" / "wektory"
 WYMIAR = 1024
 
 

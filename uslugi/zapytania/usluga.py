@@ -36,6 +36,7 @@ import threading
 import time
 import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
 
@@ -43,7 +44,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from uslugi import wspolne
 from uslugi.zapytania import rozbior as rz
-from uslugi.zapytania import rrf, skroty, tory, zlozenie
+from uslugi.zapytania import skroty, tory, zlozenie
 
 ADRES = "127.0.0.1"
 PORT = 8713
@@ -54,6 +55,49 @@ PROG_ADRESOWANE_MS = 10.0
 PROG_OPISOWE_MS = 120.0
 # Złożenie RAG plan liczy osobno: „rząd 20 ms na jednostkę".
 PROG_ZLOZENIA_MS = 20.0
+
+
+
+@dataclass
+class Zlozone:
+    """Byt po złożeniu: tożsamość, ślad toru i znamię trafienia adresowanego.
+
+    RRF zdjęto 21.09.2026 razem z torem pełnotekstowym: przy jednym torze
+    znaczeniowym nie ma czego składać rangami. Trafienie adresowane (numer
+    DanacoLex, sygnatura, adres) idzie na czoło i zwiera obwód, reszta zachowuje
+    kolejność toru.
+    """
+
+    trafienie: tory.Trafienie
+    adresowane: bool = False
+    tor: str = "wektorowy"
+
+    def jako_json(self) -> dict:
+        return {
+            **self.trafienie.jako_json(),
+            "adresowane": self.adresowane,
+            "tory": ["dosłowny"] if self.adresowane else [self.tor],
+        }
+
+
+def zloz_tory(listy: dict[str, list[tory.Trafienie]],
+              na_czolo: list[tory.Trafienie] | None = None,
+              limit: int = 10) -> list[Zlozone]:
+    """Trafienia adresowane w kolejności podania, potem tor znaczeniowy."""
+    zlozone: list[Zlozone] = []
+    zajete: set[str] = set()
+    for trafienie in na_czolo or []:
+        if trafienie.klucz in zajete:
+            continue
+        zajete.add(trafienie.klucz)
+        zlozone.append(Zlozone(trafienie, adresowane=True, tor="dosłowny"))
+    for nazwa, lista in listy.items():
+        for trafienie in lista:
+            if trafienie.klucz in zajete:
+                continue
+            zajete.add(trafienie.klucz)
+            zlozone.append(Zlozone(trafienie, tor=nazwa))
+    return zlozone[:limit]
 
 
 class Silnik:
@@ -329,8 +373,8 @@ class Silnik:
                         pominieto.append(f"{nazwa} niedostępny: {blad}")
             zegar.etap("tory_rownolegle")
 
-        zlozone = rrf.zloz(listy, na_czolo=czolo, limit=limit)
-        zegar.etap("rrf")
+        zlozone = zloz_tory(listy, na_czolo=czolo, limit=limit)
+        zegar.etap("zlozenie_torow")
 
         wyniki = []
         for pozycja in zlozone:

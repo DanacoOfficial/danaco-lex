@@ -59,7 +59,7 @@ if str(TU) not in sys.path:
 import orzeczenia_tresc as T  # z_xpart, z_html, sprzataj — nie dublujemy ekstraktorów
 
 KORZEN = TU.parents[1]
-ZRODLA = KORZEN / "zrodla" / "orzecznictwo"
+ZRODLA = KORZEN / "zrodla_biblioteka" / "orzecznictwo"
 DZIENNIKI = KORZEN / "dzienniki"
 RAPORT_DOMYSLNY = Path(
     "/danaco/uzytkownik/danaco-root/tmp/claude-1001/"

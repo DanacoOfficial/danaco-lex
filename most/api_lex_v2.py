@@ -454,7 +454,9 @@ def pakiet_z_uslugi(fraza: str, limity: dict, typy: set[str] | None, filtry: dic
         if typy is None or "artykul" in typy:
             if len(pak["przepisy"]) < lim_p:
                 r = rekord_przepisu(a, j, brzmienie(j["id"]))
-                r["_ranga"] = wynik.get("wynik_rrf") if isinstance(wynik.get("wynik_rrf"), (int, float)) else 1.0
+                # RRF zdjęty 21.09.2026 z usługą trzech torów; kolejność ustala
+                # usługa, a most zachowuje ją bez własnej rangi.
+                r["_ranga"] = 1.0
                 r["_warstwy"] = wynik.get("tory") or []
                 pak["przepisy"].append(r)
         if typy is None or "orzeczenie" in typy:
