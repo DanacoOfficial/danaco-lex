@@ -85,9 +85,29 @@ def metryczka_aktu(wzgledna: Path, tekst: str) -> str:
     if len(wzgledna.parts) > 3:
         naglowek.append(f"Podział: {wzgledna.parts[2]}")
     naglowek += [f"Rok: {rok}", f"Pozycja: {pozycja}",
-                 "Metryczka: niepełna — bazie nie jest znana ta pozycja (21.09.2026)", "",
+                 "Metryczka: niepełna — baza nie zna tej pozycji (21.09.2026)", "",
                  "Treść:"]
     return "\n".join(naglowek) + "\n" + tekst.strip() + "\n"
+
+
+def nazwa_interpretacji(pola_tekst: str, stara: str) -> str | None:
+    """`<sygnatura>_<data>_<DanacoLex>.txt` z metryczki przepisanego pliku.
+
+    Pliki eureki nosiły nazwę `<DanacoLex>_<sygnatura>.txt`, bez daty — odwrotnie niż
+    umowa biblioteki. Sygnatura idzie z ukośnikami zamienionymi na podkreślenie, jak
+    w pozostałych gałęziach.
+    """
+    pola = {m.group(1): m.group(2).strip()
+            for m in re.finditer(r"^(Sygnatura|Data|DanacoLex):\s*(.*)$", pola_tekst,
+                                 re.MULTILINE)}
+    syg, data, nr = pola.get("Sygnatura", ""), pola.get("Data", ""), pola.get("DanacoLex", "")
+    if not syg or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", data or ""):
+        return None
+    trzon = re.sub(r"[^0-9A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż_.-]", "", re.sub(r"[\s/]+", "_", syg))
+    if not trzon:
+        return None
+    nowa = f"{trzon}_{data}_{nr}.txt" if nr else f"{trzon}_{data}.txt"
+    return None if nowa == stara else nowa
 
 
 def main() -> int:
@@ -106,7 +126,7 @@ def main() -> int:
     liczby: Counter[str] = Counter()
     REJESTR.parent.mkdir(parents=True, exist_ok=True)
     with REJESTR.open("w", encoding="utf-8") as rejestr:
-        rejestr.write("plik\tco_zrobiono\tznakow_przed\tznakow_po\n")
+        rejestr.write("plik\tco_zrobiono\tznakow_przed\tznakow_po\tnazwa_docelowa\n")
         for plik, wady in sorted(zadania.items()):
             sciezka = BIBLIOTEKA / plik
             if not sciezka.is_file():
@@ -130,9 +150,21 @@ def main() -> int:
                 liczby[f"pominiety-{'+'.join(sorted(wady))}"] += 1
                 continue
             liczby[co] += 1
-            rejestr.write(f"{plik}\t{co}\t{len(tekst)}\t{len(nowy)}\n")
+            cel = sciezka
+            if co == "eureka-na-uklad-biblioteki":
+                nowa = nazwa_interpretacji(nowy, sciezka.name)
+                if nowa:
+                    kandydat = sciezka.with_name(nowa)
+                    if kandydat.exists():
+                        liczby["nazwa-zajeta"] += 1
+                    else:
+                        cel = kandydat
+                        liczby["przemianowany"] += 1
+            rejestr.write(f"{plik}\t{co}\t{len(tekst)}\t{len(nowy)}\t{cel.name}\n")
             if arg.wykonaj:
-                sciezka.write_text(nowy, encoding="utf-8")
+                cel.write_text(nowy, encoding="utf-8")
+                if cel != sciezka:
+                    sciezka.unlink()
 
     print("na sucho" if not arg.wykonaj else "wykonane")
     for klucz in sorted(liczby):
