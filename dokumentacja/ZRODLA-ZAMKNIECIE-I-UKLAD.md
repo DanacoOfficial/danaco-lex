@@ -6,9 +6,19 @@
 > były zdjęciem katalogu z dnia pobrania. Spis braków stoi na trwałe
 > w `zrodla_biblioteka/README.md`.
 
-Stan na 21.09.2026. Liczby pochodzą z pomiaru `kontrola/zamkniecie_zrodel.py`
-(pełna tabela: `dokumentacja/ZAMKNIECIE-ZRODEL.md`) — nie są przepisane z pamięci ani
-z wcześniejszych opracowań.
+Stan na 21.09.2026 wieczorem. Liczby pochodzą z pomiarów: `kontrola/drzewo_zrodel.py`
+(co leży w bibliotece), `kontrola/kontrola_skladu.py` (czy trzyma regułę),
+`kontrola/pliki_orzeczen.py` (zgodność z bazą), `kontrola/akty_bez_oznaczen.py`
+(oznaczenia jednostek) i `kontrola/straznik_zrodel.py` (czy coś leży poza biblioteką).
+Pomiar kompletności wobec wykazów wydawców (`kontrola/zamkniecie_zrodel.py`) jest od
+21.09 niewykonalny — wykazy skasowano; liczby braków niżej pochodzą z ostatniego pomiaru
+przed ich skasowaniem.
+
+**Biblioteka domknięta co do postaci**: 5 453 940 plików `.txt`, 130,8 GB, siedem gałęzi,
+ani jednego pliku innego niż `.txt`. Paczki starej bazy (29 GB) zdjęte po przepisaniu
+każdego rekordu na plik. Strażnik źródeł: poza biblioteką nie ma w projekcie materiału
+źródłowego prawa. Wady zmierzone plików, które są (oznaczenia jednostek, rozjazd organu,
+treści krótsze niż 200 znaków): `zrodla_biblioteka/README.md`, rozdział „Wady zmierzone".
 
 ---
 
@@ -101,10 +111,11 @@ wydawcy nie mają (dwa serwery były nieosiągalne 19.09).
 Horyzont kompletności (co miało wejść, wedle źródeł i dat granicznych z 15.09) to
 2 871 304 pozycje; w bazie stoi 2 870 812 — brakuje **492**. Poza tym w bazie jest
 **1 900 orzeczeń głównych bez treści** i 17 761 spraw seryjnych, które noszą treść
-orzeczenia głównego, bo własnej nie ma ani w bazie, ani w kanałach. W paczkach
-kanałowych siedzi jeszcze ok. 20 tys. rekordów orzeczeń, którym nie odpowiada nic
-w składzie (korpus starej bazy 8,5 tys., standardyprawa 7,8 tys., Portal MS ok. 2 tys.)
-— do rozstrzygnięcia, czy to nowe orzeczenia, czy powtórzenia pod inną sygnaturą.
+orzeczenia głównego, bo własnej nie ma ani w bazie, ani w kanałach. Rekordy paczek rozstrzygnięto
+21.09.2026 biegami 126, 130 i 131: 2,79 mln rekordów biblioteka już miała pod tą samą
+sygnaturą, 175 392 rozpoznano po odcisku treści, 40 091 weszło jako nowe pliki orzeczeń,
+a 112 308 — jako pliki bez sygnatury (treść pełna, sygnatury nie zapisał nikt).
+Same paczki (29 GB) zdjęto; w bibliotece stoją wyłącznie pliki `.txt`.
 
 ### Czego nie da się dziś sprawdzić
 
@@ -115,10 +126,11 @@ w składzie (korpus starej bazy 8,5 tys., standardyprawa 7,8 tys., Portal MS ok.
 
 ---
 
-## 3. Dlaczego część materiału leży „poza bazą"
+## 3. Czym był materiał „poza bazą" i co się z nim stało
 
-Nazwa `poza-baza` nie znaczy „poza bazą danych" w sensie utraty. Znaczy: **materiał,
-który nie jest dokumentem źródłowym**. Są to trzy rzeczy:
+**Tego katalogu już nie ma** (zdjęty 21.09.2026, po tym jak każdy jego dokument miał
+swój plik w bibliotece). Nazwa `poza-baza` nie znaczyła „poza bazą danych" w sensie
+utraty. Znaczyła: **materiał, który nie jest dokumentem źródłowym**. Były to trzy rzeczy:
 
 1. **Wyciąg ze starej bazy** (`wyciag/`) — treść rozebrana z migawki `lex.db` z VPS-a
    na pliki JSONL. To surowiec, z którego zbudowano dzisiejsze pliki `.txt`. 43 864 pliki.
@@ -153,79 +165,48 @@ z rozdziału 2: mazowieckie i dzienniki resortowe.
 
 ## 4. Gdzie dziś czego szukać
 
-Dopóki układ się nie zmieni, obowiązuje to:
-
 | Czego szukasz | Gdzie leży |
 |---|---|
-| akty prawne — wszystkie publikatory | `zrodla_biblioteka/akty/<publikator>/<rok>/` |
-| orzeczenia | `zrodla_biblioteka/orzeczenia/<instancja>/<rok>/` — plus 21 gałęzi kanałowych obok |
-| interpretacje podatkowe | `zrodla_biblioteka/interpretacje-podatkowe/<rok>/` |
-| komentarze, linie, wzory | `zrodla_biblioteka/komentarze/`, `zrodla_biblioteka/linie-orzecznicze/`, `zrodla_biblioteka/wzory-pism/` |
-| tezy i piśmiennictwo | `zrodla_biblioteka/pismiennictwo/` — gałąź spoza ustalonego układu |
-| wykazy wydawców (czym sprawdzać kompletność) | `poza-baza/kanaly/akty-prawne/` (zdjęte 21.09.2026) |
-| pliki odłożone przed naprawą | `zrodla_biblioteka/kwarantanna/<data>-<naprawa>/` |
-| surowiec starej bazy i paczki pobrań | `zrodla_biblioteka/poza-baza/` i `poza-baza/` (zdjęte 21.09.2026) |
+| akty prawne — wszystkie publikatory | `zrodla_biblioteka/akty/<publikator>/<rok>/`, katalogi pełnymi nazwami |
+| orzeczenia | `zrodla_biblioteka/orzeczenia/<instancja>/<rok>/`, dwanaście instancji i nic obok |
+| interpretacje i pisma organów podatkowych | `zrodla_biblioteka/interpretacje-podatkowe/<rok>/` |
+| komentarze, linie orzecznicze, wzory pism | `zrodla_biblioteka/komentarze/`, `linie-orzecznicze/`, `wzory-pism/` |
+| tezy, autotezy, piśmiennictwo otwarte, biuletyny SN | `zrodla_biblioteka/pismiennictwo/` |
+| zasady biblioteki, spis braków, spis wad zmierzonych | `zrodla_biblioteka/README.md` |
+| co i ile w bibliotece leży | `dokumentacja/DRZEWO-BIBLIOTEKI.md` (przelicza `kontrola/drzewo_zrodel.py`) |
+| wyniki biegów, wykazy plik po pliku, metryki | poza projektem — ścieżkę podaje `baza/miejsca.py` |
 | baza danych | `bazy-danych/postgresql-18` (PostgreSQL), `bazy-danych/qdrant` (wektory) |
-| kopie | `bazy-danych/kopie` (pełna kopia bazy 18.09, 46 GB), `bazy-danych/wal-archiwum` (19 GB); migawek Qdranta nie ma — skasowane 21.09.2026 jako sprzed przebudowy |
-| kod | `baza/` (budowa), `kontrola/` (pomiary), `uslugi/` i `most/` (silnik i API), `produkcja/` |
+| kopie | `bazy-danych/kopie` (pełna kopia bazy 18.09, 46 GB), `bazy-danych/wal-archiwum` (19 GB); migawek Qdranta nie ma |
+| kod | `baza/` (budowa), `kontrola/` (pomiary), `uslugi/` i `most/` (silnik i API), `produkcja/` (utrzymanie) |
 
-### Co jest nie na swoim miejscu
-
-1. **40 482 dokumenty `.txt` leżą w `poza-baza/kanaly` (zdjęte 21.09.2026)** — dokumenty mają być
-   wyłącznie w `zrodla_biblioteka/`.
-2. **`zrodla_biblioteka/orzeczenia/` ma 21 gałęzi kanałowych** (ok. 59 tys. plików) obok 13 gałęzi
-   instancji, a w środku 933 pliki `.jsonl`/`.zst`, czyli wykazy w składzie.
-3. **`zrodla_biblioteka/pismiennictwo/`** (62 978 plików) nie jest gałęzią ustalonego układu.
-4. **`zrodla_biblioteka/poza-baza/`** (89 559 plików) to nie źródła, a stoi w katalogu źródeł.
-5. **`ewidencja/` waży 16 GB**, w tym 1,45 GB na trzy kopie tego samego wykazu
-   (`PRZENIESIENIA-kanaly.tsv.przed-111`, `.przed-112`, `.przed-112-2`).
-6. **100 plików kodu wskazuje gałęzie źródeł, których nie ma** (`zrodla_biblioteka/wyciag`,
-   `zrodla_biblioteka/akty-prawne`, `zrodla_biblioteka/orzecznictwo`, `zrodla_biblioteka/teksty`, `zrodla_biblioteka/tezy`,
-   `zrodla_biblioteka/przepisy`). Dlatego pętla wczytywania prawa miejscowego umiera na
-   `zrodla_biblioteka/teksty/DzUrzWoj`.
-7. **`SamorzadZaw/`** nie ma poziomu rocznika, choć układ go przewiduje.
+Czego **nie ma** i nie szukaj: katalogu z wykazami (`ewidencja`), kwarantanny,
+materiału odniesienia, paczek pobrań, indeksu przejściowego usługi. Wszystko zdjęte
+21.09.2026; ślad w `CHANGELOG.md` i w historii gita.
 
 ---
 
-## 5. Układ docelowy — wzorem danaco-lex-instytucje
+## 5. Co zostało do zrobienia
 
-Wzór z projektu obok: jedno zadanie na katalog, materiał źródłowy nietykalny, wytwór
-odtwarzalny, produkcja zmieniana wyłącznie przez przedsionek, obok produkcji stoi
-droga odwrotu.
+Źródła są w jednym miejscu i w jednej postaci — to zamyka etap biblioteki. Dalsza
+droga (układ wzorem projektu obok: robocze → źródła → wytwór → przedsionek → produkcja,
+z poprzednim pokoleniem obok jako drogą odwrotu) wymaga trzech rzeczy w tej kolejności:
 
-```
-robocze/  →  zrodla_biblioteka/  →  wytwor/  →  przedsionek/  →  produkcja/biezaca/
- praca      pierwotne    postać       kandydat          to, co odpowiada
- w toku     .txt         bazy         pod testem        na 8713
-                         .json                                │
-                                                              ↓
-                                            produkcja/kopia-bezpieczenstwa/
-                                              ostatni sprawdzony stan
-```
+1. **Baza od nowa z biblioteki.** Warstwa ładowania czytała materiał pośredni, którego
+   nie ma — zdjęta 21.09.2026. Nowa czyta pliki `.txt` i ich metryczki. Kolejność:
+   akty i ich jednostki → orzeczenia → tezy → interpretacje → piśmiennictwo.
+   Instancję orzeczenia rozstrzyga wtedy kod repertorium z sygnatury, nie kolumna
+   `organ` bazy zastanej (patrz „rozjazd organu" w `zrodla_biblioteka/README.md`).
+2. **Warstwa wektorowa krótkimi wektorami** (numer artykułu, nazwa aktu, tytuł
+   znaczeniowy osobno), wedle `dokumentacja/WYSZUKIWANIE-ZALOZENIA-OPERATORA.md`.
+   Wzorem stoi kolekcja `lex_przepisy_trzy` w Qdrancie; kolekcje prób odrzuconych
+   (`lex_przepisy_v2`, `lex_przepisy_rozczl`) są do skasowania po decyzji.
+3. **Przedsionek i bramka.** Baza kandydująca z manifestem, warunek wejścia mierzy
+   `produkcja/bramka/wskaznik_trafien.py` na `produkcja/bramka/zapytania-D.jsonl`.
+   Wejście to przestawienie wskaźnika, nie przepisanie danych.
 
-Dla danaco-lex to znaczy:
-
-| Katalog | Co w nim staje | Skąd się bierze dziś |
-|---|---|---|
-| `kod/` | programy, katalog na zadanie: `skladanie/`, `naprawy/`, `kontrola/`, `silniki/`, `aktualizacja/` | `baza/`, `kontrola/`, `uslugi/`, `most/` |
-| `zrodla_biblioteka/` | **wyłącznie dokumenty `.txt`**, sześć gałęzi wedle ustalenia z 19.09 | `zrodla_biblioteka/` po wyprowadzeniu kanałów, piśmiennictwa i `poza-baza` |
-| `ewidencja/` | wykazy wydawców, metryki, mapy identyfikatorów — **żadnych dokumentów** | `ewidencja/` po wyprowadzeniu 40 482 plików `.txt` |
-| `wytwor/` | postać bazy (`.json`/`.jsonl`), zbudowane indeksy i wektory — w całości odtwarzalne | dzisiejsze schematy `*_budowa`, `uslugi/indeksy` |
-| `przedsionek/` | baza kandydująca z manifestem i werdyktem testu | dziś nie istnieje |
-| `produkcja/biezaca/` | schematy i kolekcje, na których odpowiada usługa | klaster i Qdrant |
-| `produkcja/kopia-bezpieczenstwa/` | ostatni sprawdzony stan z manifestem — droga odwrotu | `bazy-danych/kopie` |
-| `odniesienie/` | surowiec starej bazy i paczki kanałów — materiał, nie źródło | `zrodla_biblioteka/poza-baza`, `poza-baza` (zdjęte 21.09.2026) |
-| `kwarantanna/` | pliki odłożone przy naprawach | `zrodla_biblioteka/kwarantanna` |
-
-Trzy rzeczy do rozstrzygnięcia przed przełożeniem:
-
-1. **Kolejność.** Najpierw domknąć źródła (rozdział 2), potem przekładać katalogi —
-   albo odwrotnie. Przełożenie katalogów wymaga poprawienia 100 plików kodu.
-2. **Kanały orzecznicze.** 59 tys. plików w gałęziach kanałowych `zrodla_biblioteka/orzeczenia/`:
-   sprawdzić każdy wobec składu i albo wciągnąć do gałęzi instancji, albo odłożyć
-   do `odniesienie/`.
-3. **Pobierania.** Mazowieckie (88 269) i interpretacje (71 676) da się zamknąć
-   wyłącznie pobraniem od wydawcy. Pobierania są wstrzymane decyzją z 18.09; wyjątek
-   z 19.09 dopuszcza domykanie braków dzienników wojewódzkich.
+Pobierania pozostają wstrzymane decyzją z 18.09 (wyjątek z 19.09 dopuszcza domykanie
+braków dzienników wojewódzkich). Mazowieckie (88 269), interpretacje 2022–2025 (71 676)
+i tekst ogłoszony dla 6 727 aktów bez oznaczeń jednostek da się zamknąć wyłącznie
+pobraniem od wydawcy.
 
 Danaco Core CRS v1.1.0 / © Danaco Holding Group

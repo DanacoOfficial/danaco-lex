@@ -157,6 +157,20 @@ kontroli rozjazdu indeksu, których używają przebiegi numerujące gałęzie, s
 w `baza/indeksy/rozjazd_indeksu.py` — wcześniej brały je z modułu zdjętej warstwy, więc
 dwa przebiegi numerujące były po cichu zepsute.
 
+**Rozjazd organu zmierzony, nie „naprawiony"** (naprawa 134). Bieg miał przenieść
+orzeczenia do gałęzi instancji, którą nazywa ich metryczka. Próba pokazała, że w 20 960
+przypadkach myli się metryczka, nie katalog: „III Ca 1713/19" — sygnatura Sądu Okręgowego —
+ma w metryczce „Trybunał Konstytucyjny", bo kolumna `organ` bazy zastanej jest tam błędna.
+Przenoszenia zaniechano; rozjazd stoi w wykazie i w opisie biblioteki jako wada do
+rozstrzygnięcia przy budowie bazy od nowa (instancję rozstrzygnie kod repertorium
+z sygnatury). Przeniesiono tylko to, co potwierdza treść: 105 pism Szefa KAS i izb
+administracji skarbowej do interpretacji.
+
+**Opis stanu źródeł przepisany** (`dokumentacja/ZRODLA-ZAMKNIECIE-I-UKLAD.md`): rozdziały
+„gdzie czego szukać" i „układ docelowy" opisywały katalogi, których nie ma, i bałagan,
+którego już nie ma. Teraz mówią, gdzie co leży dzisiaj i co zostało do zrobienia w trzech
+krokach: baza od nowa z biblioteki, krótkie wektory, przedsionek z bramką.
+
 ### Zdjęte wcześniej tego dnia
 
 Zacommitowano zaległości z 18–19.09: zdjęcie toru pełnotekstowego z indeksów, usługi

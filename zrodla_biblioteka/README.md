@@ -118,11 +118,16 @@ Rozdział „Czego w bibliotece nie ma" mówi o pozycjach, których brakuje. Tu 
 | z tego takie, w których podział zapisany jest tylko w drzewie nawigacji strony (`var tree = [ … ]` na końcu pliku) | 3 520 | ta sama kontrola | drzewa **nie kasujemy** — to jedyny ślad numeracji; naprawa 133 zdjęła sam napis przycisku, drzewo zostało |
 | plik aktu z treścią krótszą niż 200 znaków | 14 | `kontrola/kontrola_skladu.py` | wszystkie z dzienników wojewódzkich; u wydawcy nie ma więcej |
 | plik orzeczenia w bibliotece, którego baza nie zna | 11 | `kontrola/pliki_orzeczen.py` | do rozstrzygnięcia przy budowie bazy od nowa |
+| orzeczenie, którego metryczka nazywa inną instancję niż gałąź, w której stoi | 20 960 | `baza/naprawy/134_instancja_wedle_metryczki.py --na-sucho` | **nie przenosimy**: myli się metryczka, nie katalog — kolumna `organ` bazy zastanej jest tam błędna (III Ca 1713/19, sygnatura Sądu Okręgowego, ma w metryczce Trybunał Konstytucyjny). Przy budowie bazy od nowa instancję rozstrzyga kod repertorium z sygnatury |
+| orzeczenie bez rozstrzygniętego szczebla sądu (`sady-powszechne-szczebel-nieustalony`) | 23 730 | `find` po gałęzi | metryczka mówi tylko „Sąd powszechny"; szczebla nie zgadujemy |
 
 Pisma organów podatkowych, które biegi 126 i 131 wstawiły do gałęzi orzeczeń (interpretacje
 indywidualne, wiążące informacje stawkowe i akcyzowe, wyjaśnienia Ministerstwa Finansów),
-przeniesiono 21.09.2026 do `interpretacje-podatkowe/<rok>/` — 297 686 plików (naprawa 132).
-Interpretacja nie jest orzeczeniem sądu i w gałęzi orzeczeń stać nie może.
+przeniesiono 21.09.2026 do `interpretacje-podatkowe/<rok>/` — 297 686 plików (naprawa 132)
+i dalsze 105 pism Szefa KAS oraz izb administracji skarbowej, potwierdzonych treścią
+(naprawa 134). Interpretacja nie jest orzeczeniem sądu i w gałęzi orzeczeń stać nie może.
+98 plików z nazwą organu podatkowego, których treść tego nie potwierdza, zostało w gałęzi
+orzeczeń — nie przenosimy na podstawie samej nazwy.
 
 ## Czego w bibliotece nie ma — stan zamknięcia 21.09.2026
 
