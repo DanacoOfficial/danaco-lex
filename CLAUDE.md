@@ -42,7 +42,9 @@ z poprzednim pokoleniem stojącym obok jako droga odwrotu.
 1. **Buduj obok, nie w miejscu.** W PostgreSQL w schemacie z przyrostkiem `_budowa` (mechanizm
    `DANACO_LEX_SCHEMATY`, sprawdzian: `baza/indeksy/testy/test_podmiana_schematow.py`).
    W Qdrancie w kolekcji z przyrostkiem wersji.
-2. **Sprawdź w przedsionku**, zanim cokolwiek zobaczy produkcja.
+2. **Sprawdź w przedsionku**, zanim cokolwiek zobaczy produkcja. Warunek wejścia mierzy
+   `produkcja/bramka/wskaznik_trafien.py` na zbiorze `produkcja/bramka/zapytania-D.jsonl`
+   (149 zapytań z rozstrzygniętą odpowiedzią) — wskaźnik nowej warstwy nie może być gorszy.
 3. **Wejście to przestawienie wskaźnika, nie przepisanie danych** — przemianowanie schematu
    w PostgreSQL, alias kolekcji w Qdrancie. Operacja ma być atomowa i odwracalna w sekundy.
 4. **Nie kasuj poprzedniego pokolenia** zaraz po podmianie. Dopóki stoi, cofnięcie jest natychmiastowe.
