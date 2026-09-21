@@ -21,7 +21,7 @@ idą poza projekt, a ślad zmian trzyma git i `CHANGELOG.md`.
 | `produkcja/` | utrzymanie produkcji: `silniki/` (obieg aktualizacji), `bramka/` (wskaźnik trafień — warunek wejścia), `jednostki/` (odpisy systemd), `konfiguracja/`, `aktualizacje/` |
 | `uslugi/` | usługa zapytań na :8713 (`zapytania/`) |
 | `most/` | most API nad bazą — ścieżka wkompilowana w jednostki systemd, nie przenosić |
-| `kontrola/` | narzędzia kontrolne: skład, drzewo, zgodność z bazą, rejestr luk, weryfikacja napraw |
+| `kontrola/` | pomiary: umowa biblioteki, skład aktów, drzewo, zgodność z bazą, oznaczenia jednostek, rozjazd organu, strażnik źródeł, rejestr luk |
 | `dokumentacja/` | reguły obowiązujące, projekt docelowy i wiedza o materiale |
 
 ### Co powstaje przy budowie

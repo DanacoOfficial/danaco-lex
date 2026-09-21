@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Kontrola składu tekstowego aktów prawnych.
+"""Kontrola składu tekstowego aktów prawnych — nazwy, układ, konwencja pozycji.
+
+Dotyczy wyłącznie gałęzi `akty`. Umowy wspólnej dla całej biblioteki (metryczka,
+znacznik treści, brak dowiązań, próg długości) pilnuje `kontrola/umowa_biblioteki.py`.
 
 Sprawdza reguły, na których stoi repozytorium: jeden akt w jednym wydaniu to
 jeden plik w jednym miejscu, nazwany oznaczeniem publikacyjnym wydawcy, bez
