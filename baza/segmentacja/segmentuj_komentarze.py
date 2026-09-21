@@ -18,7 +18,12 @@ import time
 import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from segmentuj_przepisy import GORNE, ZN_GORNE, kanon, rozstrzygnij_splaszczenie  # noqa: E402
+from segmentuj_przepisy import (
+    GORNE,
+    ZN_GORNE,
+    kanon,
+    rozstrzygnij_splaszczenie,
+)
 
 PROJEKT = "/danaco/projekty/danaco-lex"
 NAZWISKO = r"[A-ZŁŚŻŹĆŃÓĘĄ][\w\-']+"
@@ -38,7 +43,7 @@ RE_PAR = re.compile(
 RE_TYTUL_NAWIAS = re.compile(r"^(\[[^\]]{1,200}\]|\((?:uchylon|utracił|skreślon|pominięt)[^)]*\))\s*(.*)$")
 RE_TEZA = re.compile(r"^\s*(\d{1,3})\.\s+\S")
 SMIECI = [
-    re.compile(r"kopii jest DANACO HOLDING", re.I),
+    re.compile(r"kopii jest DANACO HOLDING", re.IGNORECASE),
     re.compile(r"^\s*\d{1,4}\s*$"),
     re.compile(r"^\s*\f\s*$"),
 ]
@@ -71,7 +76,7 @@ def metadane(plik, tekst):
                 opf = next((n for n in z.namelist() if n.endswith(".opf")), None)
                 if opf:
                     x = z.read(opf).decode("utf-8", "replace")
-                    g = lambda t: re.search(rf"<dc:{t}[^>]*>([^<]*)<", x)  # noqa: E731
+                    g = lambda t: re.search(rf"<dc:{t}[^>]*>([^<]*)<", x)
                     if g("title"): m["publikacja"] = g("title").group(1).strip()
                     if g("creator"):
                         m["autor"] = g("creator").group(1).strip()
@@ -84,9 +89,9 @@ def metadane(plik, tekst):
         try:
             info = subprocess.run(["pdfinfo", plik], capture_output=True, text=True).stdout
             for k, pole in (("Title", "publikacja"), ("Author", "autor")):
-                mm = re.search(rf"^{k}:\s*(.+)$", info, re.M)
+                mm = re.search(rf"^{k}:\s*(.+)$", info, re.MULTILINE)
                 if mm: m[pole] = mm.group(1).strip()
-            mm = re.search(r"^CreationDate:\s*.*?(\d{4})", info, re.M)
+            mm = re.search(r"^CreationDate:\s*.*?(\d{4})", info, re.MULTILINE)
             if mm: m["rok_wydania"] = mm.group(1)
         except Exception:
             pass
@@ -112,7 +117,7 @@ def metadane(plik, tekst):
 
 def rozpoznaj_kodeks(tekst):
     probka = tekst[:20000]
-    wyniki = [(len(re.findall(wz, probka, re.I)), kod) for kod, wz in KODEKSY_AUTO]
+    wyniki = [(len(re.findall(wz, probka, re.IGNORECASE)), kod) for kod, wz in KODEKSY_AUTO]
     wyniki.sort(reverse=True)
     return wyniki[0][1] if wyniki and wyniki[0][0] > 0 else "NIEROZPOZNANY"
 

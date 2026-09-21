@@ -8,11 +8,10 @@ i to, że żaden plik nie kasuje danych.
 import re
 from pathlib import Path
 
-import pytest
-
 import buduj_indeksy
 import danacolex_nr
 import polaczenie as pol
+import pytest
 
 INDEKSY = Path(__file__).resolve().parents[1]
 PLIKI_SQL = sorted(INDEKSY.glob("*.sql"))

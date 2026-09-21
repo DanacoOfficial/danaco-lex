@@ -348,7 +348,7 @@ class Slowniki:
 
     @classmethod
     def z_bazy(cls, dsn: str = DSN, z_tytulami: bool = True,
-               slownik: Path = SLOWNIK_JAWNY) -> "Slowniki":
+               slownik: Path = SLOWNIK_JAWNY) -> Slowniki:
         import psycopg
 
         with psycopg.connect(dsn) as con:
@@ -367,7 +367,7 @@ class Slowniki:
         return cls(akty, jednostki, ozn, W.wczytaj_oznaczenia(), wczytaj_slownik_jawny(slownik),
                    z_tytulami=z_tytulami)
 
-    def bez_tytulow(self) -> "Slowniki":
+    def bez_tytulow(self) -> Slowniki:
         """Ta sama pamięć, ale bez warstwy `tytuly` — do pomiaru „przed słownikami”."""
         kopia = object.__new__(Slowniki)
         kopia.__dict__.update(self.__dict__)
@@ -421,18 +421,18 @@ class Slowniki:
 
 GORNE = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
 RE_USTAWA_ZMIENIAJACA = re.compile(r"\bo\s+zmianie\s+(?:ustaw|niekt|rozporz|dekret|kodeks)"
-                                   r"|\bzmieniaj[ąa]c\w*\s+ustaw", re.I)
+                                   r"|\bzmieniaj[ąa]c\w*\s+ustaw", re.IGNORECASE)
 RE_EU = re.compile(r"\b(UE|WE|EWG|Unii|Parlamentu Europejskiego|dyrektyw|Konwencji|Traktatu|TFUE"
-                   r"|EKPC|EKPCz|Karty Praw|Paktu)\b|\bRady\s*\(", re.I)
+                   r"|EKPC|EKPCz|Karty Praw|Paktu)\b|\bRady\s*\(", re.IGNORECASE)
 RE_GOLY = re.compile(r"^(ustawy|ustawa|rozporządzenia|rozporządzenie|dekretu|kodeksu|uchwały|u\.?)"
-                     r"\s*[.,;]?\s*$", re.I)
+                     r"\s*[.,;]?\s*$", re.IGNORECASE)
 RE_ADR_STARY = re.compile(r"Dz\.?\s*U\.?\s*(?:z\s*)?(\d{4})\s*r?\.?\s*(?:Nr|nr)\s*(\d+)\s*,?\s*poz\.?\s*(\d+)")
 RE_ADR_NOWY = re.compile(r"(Dz\.?\s*U\.?|M\.?\s*P\.?)\s*(?:z\s*)?(\d{4})\s*r?\.?\s*,?\s*poz\.?\s*(\d+)")
 _MIESIAC = r"[a-ząćęłńóśżź]{4,12}"
 RE_DATA_LUZNA = re.compile(
     r"\s*z\s+(?:dnia\s+|dn\.?\s*)?(?:\d{1,2}\s+" + _MIESIAC + r"\s+\d{4}|\d{1,2}\.\s?\d{1,2}\.\s?(?:\d{4}|\d{2}))"
-    r"\s*(?:roku\b|r\.|r\b)?\s*", re.I)
-RE_ROK_GOLY = re.compile(r"\s*\bz\s+(\d{4})\s*(?:roku\b|r\.|r\b)\.?\s*", re.I)
+    r"\s*(?:roku\b|r\.|r\b)?\s*", re.IGNORECASE)
+RE_ROK_GOLY = re.compile(r"\s*\bz\s+(\d{4})\s*(?:roku\b|r\.|r\b)\.?\s*", re.IGNORECASE)
 RE_ROK_AKTU = re.compile(
     r"(?:\b(?:ustaw\w*|rozporządz\w*|dekret\w*|kodeks\w*|konstytucj\w*|prawo|prawa|ordynacj\w*"
     r"|kart[ay]|k\.\s?[a-z]\.?(?:\s?[a-z]\.?){0,2}|d\.\s?k\.?\s?(?:p\.?\s?)?k\.?|u\.\s?[a-z]\.?(?:\s?[a-z]\.?){1,4}"
@@ -440,15 +440,15 @@ RE_ROK_AKTU = re.compile(
     r"(?:\s+(?!w\b|z\b|brzmieni|po\b|przed\b|sprzed\b|od\b|do\b|zmian|noweliz)[a-ząćęłńóśźż]+){0,3})"
     r"\s*[-–—]?\s*z\s+(?:dnia\s+|dn\.?\s*)?"
     r"(?:\d{1,2}\s+" + _MIESIAC + r"\s+(\d{4})|\d{1,2}\.\s?\d{1,2}\.\s?(\d{4}|\d{2})(?!\d)|(\d{4})\s*(?:roku\b|r\.|r\b))",
-    re.I)
-RE_DZU_W_TEKSCIE = re.compile(r"\(?\s*(?:t\.?\s?j\.?\s*:?\s*)?(?:Dz\.?\s*U\.?|M\.?\s*P\.)[^)]*\)?", re.I)
+    re.IGNORECASE)
+RE_DZU_W_TEKSCIE = re.compile(r"\(?\s*(?:t\.?\s?j\.?\s*:?\s*)?(?:Dz\.?\s*U\.?|M\.?\s*P\.)[^)]*\)?", re.IGNORECASE)
 RE_LACZNIK_KONIEC = re.compile(r"(?:\s*(?:[\[\]]|,|;|\bw\s+zw\.?\s*(?:z)?|\bw\s+związku\s+z|\bw\s+zb\.?\s*(?:z)?"
-                               r"|\bw\s+zbiegu\s+z|\boraz|\bi|\blub|\ba\s+także|\bw|\bi\s+inne))+\s*$", re.I)
+                               r"|\bw\s+zbiegu\s+z|\boraz|\bi|\blub|\ba\s+także|\bw|\bi\s+inne))+\s*$", re.IGNORECASE)
 RE_WYLICZENIE = re.compile(
     r"^\s*(?:(?:i|oraz|lub|,|-|–)\s*)?(?:\d+[a-z]?(?:\^\d+)?(?:\s?[-–]\s?\d+[a-z]?)?(?=[\s,;]|$)|[a-z](?=\s))\s*"
-    r"(?:(?:§+\s*\d+[a-z]?|ust\.?\s*\d+[a-z]?|pkt\.?\s*\d+[a-z]?|lit\.?\s*[a-z]+|zd\.?\s*\d+)\s*)*", re.I)
+    r"(?:(?:§+\s*\d+[a-z]?|ust\.?\s*\d+[a-z]?|pkt\.?\s*\d+[a-z]?|lit\.?\s*[a-z]+|zd\.?\s*\d+)\s*)*", re.IGNORECASE)
 RE_WYLICZENIE_CZESCI = re.compile(
-    r"^\s*(?:(i|oraz|lub|,|-|–)\s*)?(?:(\d+[a-z]?(?:\^\d+)?)((?:\s?[-–]\s?\d+[a-z]?)?)|([a-z]))\s*(.*)$", re.I | re.S)
+    r"^\s*(?:(i|oraz|lub|,|-|–)\s*)?(?:(\d+[a-z]?(?:\^\d+)?)((?:\s?[-–]\s?\d+[a-z]?)?)|([a-z]))\s*(.*)$", re.IGNORECASE | re.DOTALL)
 RE_GORNY_SPACJA = re.compile(r"^\s*(\d{1,2})\s+(?=§|ust|pkt|k\.|kc\b|kpc\b|kk\b|kpk\b|kp\b|KC\b|KPC\b|KK\b"
                              r"|KPK\b|KP\b|ksh\b|KSH\b)")
 RE_OGON_JEDNOSTKI = W.RE_OGON_JEDNOSTKI
@@ -458,18 +458,18 @@ RE_PODZIAL = re.compile(r"(?=\b[Aa]rt(?:ykuł|ykul|\.|\s+\d|\d))")
 _SKROT_KODEKSU = r"(?:k\.\s?[a-zA-Z]|kc\b|kk\b|kp[a-z]{0,2}\b|ksh\b|kro\b|krio\b|kw\b|kks\b)"
 RE_CZLON_BEZ_ART = re.compile(
     r"^\d+[a-z]?(?:\^\d+|\(\d+\)|\[\d+\]|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?\s*(?:§|par|ust|pkt|k\.|kc|kk|kp|ksh|k\.s\.h|kro|krio|kw|kks)",
-    re.I)
+    re.IGNORECASE)
 RE_NOWY_CZLON = re.compile(
     r"(?<=[A-Za-ząćęłńóśźżĄĆĘŁŃÓŚŹŻ.]{2})\s*(?:,|;|\bi\b|\boraz\b|\blub\b|\bw\s+zw\.?\s*z\.?|\bw\s+związku\s+z)\s*"
     r"(?=\d+[a-z]?(?:\^\d+|\(\d+\)|\[\d+\]|[⁰¹²³⁴⁵⁶⁷⁸⁹]+|\s\d{1,2}(?=\s*§))?\s*(?:(?:§+|par\.?|ust\.?|pkt\.?)\s*\d+[a-z]?\s*"
-    r"(?:(?:i|,)\s*\d+[a-z]?\s*)*)*" + _SKROT_KODEKSU + ")", re.I)
-RE_SKLEJENIE = re.compile(r"(?<=\d)(?=(?:par\.|par\b|§|ust\.|ust\b|pkt\b|pkt\.|" + _SKROT_KODEKSU[3:] + ")", re.I)
+    r"(?:(?:i|,)\s*\d+[a-z]?\s*)*)*" + _SKROT_KODEKSU + ")", re.IGNORECASE)
+RE_SKLEJENIE = re.compile(r"(?<=\d)(?=(?:par\.|par\b|§|ust\.|ust\b|pkt\b|pkt\.|" + _SKROT_KODEKSU[3:] + ")", re.IGNORECASE)
 # Nawias kwadratowy bywa i kwalifikatorem („[uchylony]”), i oznaczeniem aktu („art. 386 § 1
 # [kpc]”), więc zdejmujemy tylko znane kwalifikatory — nigdy dowolną treść nawiasu.
 RE_KWALIFIKATOR = re.compile(
     r"\s*(?:\[\s*(?:uchylon\w*|w\s+dawnym\s+brzmieniu|dawne\w*|w\s+brzmieniu[^\]]*|nieobowiązując\w*"
     r"|obecnie[^\]]*|przed\s+nowelizacj\w*|sic!?)\s*\]"
-    r"|\b(?:a\s+contrario|per\s+analogiam|i\s+in\.?|i\s+nast\.?|w\s+dawnym\s+brzmieniu)(?=[\s,;.)]|$))", re.I)
+    r"|\b(?:a\s+contrario|per\s+analogiam|i\s+in\.?|i\s+nast\.?|w\s+dawnym\s+brzmieniu)(?=[\s,;.)]|$))", re.IGNORECASE)
 
 
 def odmiana(t: str) -> str:
@@ -602,8 +602,8 @@ def _normalizuj(tekst: str) -> str:
     t = re.sub(r"(\d)\[(\d{1,3})\]", r"\1^\2", t)             # 778[1] → 778^1
     t = re.sub(r"(\^\d+)\^", r"\1 ", t)                       # 417^1^§2 → 417^1 §2
     t = re.sub(r"\^\s*§", " §", t)
-    t = re.sub(r"\bart\s*[.,]\s*(?=\d)", "art. ", t, flags=re.I)   # art . 299, art,898
-    t = re.sub(r"\bparagraf\w*\s*(?=\d)", "§ ", t, flags=re.I)
+    t = re.sub(r"\bart\s*[.,]\s*(?=\d)", "art. ", t, flags=re.IGNORECASE)   # art . 299, art,898
+    t = re.sub(r"\bparagraf\w*\s*(?=\d)", "§ ", t, flags=re.IGNORECASE)
     t = RE_SKLEJENIE.sub(" ", t)                              # 386§1k.p.c. → 386 §1 k.p.c.
     t = re.sub(r"\bpar\.?\s*(\d)", r"§ \1", t)
     t = RE_KWALIFIKATOR.sub(" ", t)
@@ -674,7 +674,7 @@ def _rozbierz(tekst: str) -> _Rozbior | None:
     # Litera numeru oddzielona spacją („art. 224 b k.k.”), ale NIE skrót aktu historycznego:
     # w „art. 4 d.kpk” / „art. 128 d.u.s.p.” po literze stoi kropka i dalszy ciąg skrótu,
     # a wzięcie jej za literę numeru dawało zły kodeks (weryfikacja 15.09).
-    lm = re.match(r"^\s+([a-h])(?=\s|$|[,;])", ogon, re.I) if re.fullmatch(r"\d+", glowny.aliasy[0]) else None
+    lm = re.match(r"^\s+([a-h])(?=\s|$|[,;])", ogon, re.IGNORECASE) if re.fullmatch(r"\d+", glowny.aliasy[0]) else None
     if lm:
         # „art. 224 b k.k.” — litera numeru oddzielona spacją, jak sklejone „224b”
         glowny.aliasy = W._aliasy_numeru(glowny.aliasy[0], None, lm.group(1).lower())
@@ -758,7 +758,7 @@ def _rozbierz(tekst: str) -> _Rozbior | None:
 
 
 def _podziel_numer(numer: str) -> tuple[str, str | None, str | None]:
-    m = re.match(r"^(\d+)(?:\^(\d+))?([a-z])?$", numer, re.I)
+    m = re.match(r"^(\d+)(?:\^(\d+))?([a-z])?$", numer, re.IGNORECASE)
     if not m:
         return numer, None, None
     return m.group(1), m.group(2), m.group(3)
@@ -777,7 +777,7 @@ def _postacie_aktu(ogon: str, sklejona: str | None, akt_prawny: str) -> list[tup
         t = re.sub(r"\b(ze?\s+zm\.?|z\s+późn\.?\s*zm\.?)", " ", t)
         t = odmiana(t)
         t2 = re.sub(r"^\s*(ustawy|ustawa|rozporządzenia|rozporządzenie|dekretu|dekret|kodeksu)\b\s*", "",
-                    t, flags=re.I)
+                    t, flags=re.IGNORECASE)
         t2 = re.sub(r"^\s*[-–—]\s*", "", t2).strip(" .,;")
         t3 = RE_ROK_GOLY.sub(" ", t2)              # „kk z 1969 r.” → „kk” (rok sprawdza strażnik)
         for x in (t, t2, t3):

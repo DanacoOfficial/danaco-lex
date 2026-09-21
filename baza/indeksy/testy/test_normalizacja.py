@@ -8,10 +8,9 @@ nie na próbce.
 import json
 from pathlib import Path
 
+import normalizacja as norm
 import pytest
 import tor_doslowny as wzorzec
-
-import normalizacja as norm
 
 PLIK_INDEKSU = (Path(__file__).resolve().parents[3]
                 / "zrodla_biblioteka" / "wyciag" / "wektory" / "indeks-doslowny.json")

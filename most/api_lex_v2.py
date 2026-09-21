@@ -107,7 +107,7 @@ def usluga(sciezka: str, dane: dict | None = None, limit_s: float = 60.0) -> dic
             return json.loads(odp.read().decode("utf-8"))
     except error.HTTPError as blad:
         return {"blad": f"usługa zapytań odrzuciła żądanie (kod {blad.code})"}
-    except Exception as blad:  # noqa: BLE001 — klient nigdy nie rzuca
+    except Exception as blad:
         return {"blad": f"usługa zapytań niedostępna ({type(blad).__name__})"}
 
 
@@ -118,10 +118,10 @@ def numer_norm(surowy: str | None) -> str:
     if not surowy:
         return ""
     s = surowy.strip().translate(_INDEKS_GORNY)
-    s = re.sub(r"^(art\.?|§|par\.?|ust\.?)\s*", "", s, flags=re.I)
+    s = re.sub(r"^(art\.?|§|par\.?|ust\.?)\s*", "", s, flags=re.IGNORECASE)
     s = re.sub(r"\s*§.*$", "", s)                       # '415 § 1' → jednostka główna
     s = s.replace("art-", "")
-    m = re.match(r"^(\d+[a-z]?)[-^](\d+)$", s, flags=re.I)
+    m = re.match(r"^(\d+[a-z]?)[-^](\d+)$", s, flags=re.IGNORECASE)
     if m:
         return f"{m.group(1)}^{m.group(2)}"
     return s.strip().lower()
@@ -178,7 +178,7 @@ def znajdz_akt(nazwa: str) -> dict | None:
      ORDER BY a.w_mocy DESC NULLS LAST, a.rok DESC LIMIT 1""", {"n": n})
     if w:
         return w
-    n2 = re.sub(r"^(ustawa|rozporządzenie)\s+(z dnia\s+[^.]*r\.\s*[-–—]?\s*)?", "", n, flags=re.I).strip(" .-–—")
+    n2 = re.sub(r"^(ustawa|rozporządzenie)\s+(z dnia\s+[^.]*r\.\s*[-–—]?\s*)?", "", n, flags=re.IGNORECASE).strip(" .-–—")
     w = jeden(SQL_AKT + """
      WHERE lower(a.tytul) LIKE '%%' || lower(%(n)s) || '%%'
      ORDER BY a.w_mocy DESC NULLS LAST, length(a.tytul), a.rok DESC LIMIT 1""", {"n": n2 or n})
@@ -740,7 +740,7 @@ def trasa_zdrowie() -> dict:
     ok_pg = False
     try:
         ok_pg = jeden("SELECT 1 AS jeden")["jeden"] == 1
-    except Exception:  # noqa: BLE001
+    except Exception:
         pass
     u = usluga("/stan", limit_s=5)
     return {"ok": ok_pg, "postgresql": ok_pg, "usluga_zapytan": "blad" not in u, "wersja_kontraktu": WERSJA_KONTRAKTU}
@@ -756,7 +756,7 @@ TRASY_POST = {"/szukaj": trasa_szukaj, "/szukaj_pakiet": trasa_szukaj_pakiet, "/
 class Uchwyt(BaseHTTPRequestHandler):
     server_version = "DanacoLexApi/2.0"
 
-    def log_message(self, format, *args):  # noqa: A002
+    def log_message(self, format, *args):
         sys.stdout.write("%s %s\n" % (self.address_string(), format % args)); sys.stdout.flush()
 
     def _odp(self, kod: int, dane) -> None:
@@ -771,7 +771,7 @@ class Uchwyt(BaseHTTPRequestHandler):
         podany = self.headers.get("X-Danaco-Lex-Token") or self.headers.get("X-Danaco-Klucz") or ""
         return any(hmac.compare_digest(podany, t) for t in TOKENY)
 
-    def do_GET(self) -> None:  # noqa: N802
+    def do_GET(self) -> None:
         sciezka = self.path.split("?", 1)[0]
         if sciezka == "/zdrowie":
             return self._odp(200, trasa_zdrowie())
@@ -783,7 +783,7 @@ class Uchwyt(BaseHTTPRequestHandler):
             return self._odp(200, {"trasy": sorted(TRASY_POST), "wersja_kontraktu": WERSJA_KONTRAKTU})
         return self._odp(404, {"blad": "nieznana trasa"})
 
-    def do_POST(self) -> None:  # noqa: N802
+    def do_POST(self) -> None:
         sciezka = self.path.split("?", 1)[0]
         if not self._uwierzytelniony():
             return self._odp(401, {"blad": "brak albo błędny token"})
@@ -803,7 +803,7 @@ class Uchwyt(BaseHTTPRequestHandler):
             return self._odp(400, {"blad": str(blad)})
         except json.JSONDecodeError:
             return self._odp(400, {"blad": "niepoprawny JSON"})
-        except Exception as blad:  # noqa: BLE001
+        except Exception as blad:
             sys.stdout.write(f"BLAD {sciezka}: {type(blad).__name__}: {blad}\n"); sys.stdout.flush()
             return self._odp(500, {"blad": f"błąd wewnętrzny ({type(blad).__name__})"})
 

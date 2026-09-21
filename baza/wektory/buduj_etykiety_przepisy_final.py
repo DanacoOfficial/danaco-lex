@@ -70,14 +70,14 @@ SYGNALY: list[tuple[str, re.Pattern]] = [
     # nowelizacja: odwołanie do aktu zmienianego/uchylanego tą ustawą — fraza
     # legislacyjna występująca wyłącznie w przepisach przejściowych/końcowych.
     ("nowelizacja-akt-zmieniany",
-     re.compile(r"\bustaw\w*\s+(?:zmienian\w+|uchylan\w+)\s+w\s+art\.", re.I)),
+     re.compile(r"\bustaw\w*\s+(?:zmienian\w+|uchylan\w+)\s+w\s+art\.", re.IGNORECASE)),
     ("nowelizacja-zmieniany-uchylany",
-     re.compile(r"\b(?:zmienian\w+|uchylan\w+)\s+w\s+art\.\s*\d", re.I)),
+     re.compile(r"\b(?:zmienian\w+|uchylan\w+)\s+w\s+art\.\s*\d", re.IGNORECASE)),
     # nowelizacja: otwarcie „W ustawie/rozporządzeniu … z dnia …"
     ("nowelizacja-otwarcie",
      re.compile(r"^\s*(?:„?\s*)?(?:art\.|§)?\s*\S{0,6}?\s*"
                 r"W\s+(?:ustaw\w+|rozporządzeni\w+|dekreci\w+|kodeksie|ustaw\b)"
-                r"[^.]{0,80}?\bz\s+dnia\b", re.I)),
+                r"[^.]{0,80}?\bz\s+dnia\b", re.IGNORECASE)),
     # nowelizacja: operacja redakcyjna na tekście innego aktu
     ("nowelizacja-operacja",
      re.compile(r"\b(?:wprowadza\s+się\s+(?:następując\w+\s+)?zmian"
@@ -85,31 +85,31 @@ SYGNALY: list[tuple[str, re.Pattern]] = [
                 r"|skreśla\s+się"
                 r"|dodaje\s+się\s+(?:art|§|ust|pkt|po\b|wyraz|zdani|liter)"
                 r"|zastępuje\s+się\s+wyraz"
-                r"|użyt\w+\s+w\s+[^.]{0,60}?\s+wyraz)", re.I)),
+                r"|użyt\w+\s+w\s+[^.]{0,60}?\s+wyraz)", re.IGNORECASE)),
     # wejście w życie / vacatio legis (operatywne, nie sam dopełniacz „wejścia")
     ("wejscie-w-zycie",
-     re.compile(r"\bwchodz(?:i|ą)\s+w\s+życie\b", re.I)),
+     re.compile(r"\bwchodz(?:i|ą)\s+w\s+życie\b", re.IGNORECASE)),
     # utrata mocy
     ("traci-moc",
-     re.compile(r"\btrac(?:i|ą)\s+moc\b", re.I)),
+     re.compile(r"\btrac(?:i|ą)\s+moc\b", re.IGNORECASE)),
     ("uchyla-sie-otwarcie",
-     re.compile(r"^\s*(?:art\.|§)\s*\S+[.\)]?\s*Uchyla\s+się\b", re.I)),
+     re.compile(r"^\s*(?:art\.|§)\s*\S+[.\)]?\s*Uchyla\s+się\b", re.IGNORECASE)),
     # przejściowe: zachowanie / pozostanie w mocy
     ("zachowuje-moc",
-     re.compile(r"\b(?:zachowuj\w+\s+moc|pozostaj\w+\s+w\s+mocy)\b", re.I)),
+     re.compile(r"\b(?:zachowuj\w+\s+moc|pozostaj\w+\s+w\s+mocy)\b", re.IGNORECASE)),
     # przejściowe: przepisy dotychczasowe
     ("przepisy-dotychczasowe",
      re.compile(r"\b(?:przepis\w+\s+dotychczasow\w+|dotychczasow\w+\s+przepis\w+)\b",
-                re.I)),
+                re.IGNORECASE)),
     # dostosowujące
     ("dostosowanie",
      re.compile(r"\b(?:podlegaj\w+\s+dostosowaniu|zostan\w+\s+dostosowan\w+"
                 r"|dnia\s+dostosowania|dostosowani\w+\s+do\s+"
-                r"(?:przepisów|tej\s+ustaw\w+|niniejsz\w+))\b", re.I)),
+                r"(?:przepisów|tej\s+ustaw\w+|niniejsz\w+))\b", re.IGNORECASE)),
     # przejściowe: sprawy/postępowania wszczęte przed zmianą
     ("sprawy-wszczete",
      re.compile(r"\b(?:wszczęt\w+\s+i\s+niezakończon\w+"
-                r"|(?:sprawy|postępowani\w+)\s+wszczęt\w+)\b", re.I)),
+                r"|(?:sprawy|postępowani\w+)\s+wszczęt\w+)\b", re.IGNORECASE)),
 ]
 
 
@@ -134,10 +134,10 @@ RXFORMULA = re.compile(
     r"Postanowienie|Konwencja|Umowa|Protokół|Traktat|Układ|Porozumienie|"
     r"Komunikat|Oświadczenie|Rezolucja|Decyzja|Statut|Ogłoszenie)"
     r"(?:\s+[^,]{0,90}?)?\s+z\s+dnia\s+\d{1,2}\s+\w+\s+\d{4}\s*r\.\s*[-–—]?\s*",
-    re.I)
+    re.IGNORECASE)
 RXORGAN = re.compile(
     r"^(?:Rozporządzenie|Zarządzenie|Obwieszczenie|Postanowienie|Uchwała|"
-    r"Komunikat)\s+(.{0,80}?)\s+z\s+dnia\b", re.I)
+    r"Komunikat)\s+(.{0,80}?)\s+z\s+dnia\b", re.IGNORECASE)
 
 
 def fraza_zasadnicza(tytul: str, typ: str) -> str:

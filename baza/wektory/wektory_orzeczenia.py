@@ -40,7 +40,9 @@ import numpy as np
 
 KORZEN = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from etykiety_rozczlonkowane import utnij  # skracanie na granicy słowa (wzór rozczłonkowania)
+from etykiety_rozczlonkowane import (
+    utnij,  # skracanie na granicy słowa (wzór rozczłonkowania)
+)
 
 MODEL = "/danaco/programy/modele/embedder"
 QDRANT = "http://127.0.0.1:6333"

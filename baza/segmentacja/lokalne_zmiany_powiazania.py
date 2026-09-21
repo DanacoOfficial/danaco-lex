@@ -51,7 +51,7 @@ R_CEL = re.compile(
     r"[Uu]chwa[łl](?:e|y|ą|a)\s*(?:[Nn][rn]\.?)\s*(?P<numer>[0-9IVXLCM]+(?:[/.-][0-9IVXLCM]+)*)"
     r"(?P<srodek>.{0,120}?)"
     r"z\s+dnia\s+(?P<dzien>\d{1,2})\s+(?P<miesiac>[a-ząćęłńóśźż]+)\s+(?P<rok>\d{4})",
-    re.S)
+    re.DOTALL)
 
 # Wykaz kandydatów liczy się raz, do tabeli, a nie przy każdym biegu od nowa:
 # złączenie 1,6 mln aktów z ich tekstami i wyrażenie regularne po przedmiocie

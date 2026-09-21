@@ -62,17 +62,17 @@ RE_UNIT = re.compile(r'<div class="(unit unit_(\w+)[^"]*)"([^>]*)>')
 # z pelna trescia noty), ktory po oczyszczeniu znacznikow sklejal sie z numerem
 # w "1 1) W brzmieniu ustalonym przez art. 52...".
 RE_DATA_ID = re.compile(r'data-id="(\w+)_([^"]+)"')
-RE_GLOSS = re.compile(r'<a class="gloss-link.*?</a>', re.S | re.I)
+RE_GLOSS = re.compile(r'<a class="gloss-link.*?</a>', re.DOTALL | re.IGNORECASE)
 RE_TAG = re.compile(r"<[^>]+>")
 RE_LITERY = re.compile(r"[A-Za-zĄąĆćĘꣳŃńÓóŚśŻżŹź]")
 GORNE = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
 
 RE_NUMER = {
-    "art": re.compile(r"^\s*Art\.\s*(\d{1,4}[a-z]?(?:\d{1,3})?)\s*\.?", re.I),
+    "art": re.compile(r"^\s*Art\.\s*(\d{1,4}[a-z]?(?:\d{1,3})?)\s*\.?", re.IGNORECASE),
     "par": re.compile(r"^\s*§\s*(\d{1,4}[a-z]?(?:\d{1,3})?)\s*\.?"),
     "ust": re.compile(r"^\s*(\d{1,4}[a-z]?)\s*\."),
     "pkt": re.compile(r"^\s*(\d{1,4}[a-z]?)\s*\)"),
-    "lit": re.compile(r"^\s*([a-z]{1,2})\s*\)", re.I),
+    "lit": re.compile(r"^\s*([a-z]{1,2})\s*\)", re.IGNORECASE),
 }
 
 
@@ -117,8 +117,8 @@ def czytaj_bloki(surowy: str) -> list[dict]:
             if not t2["cytat"] and t2["ranga"] <= t["ranga"]:
                 koniec = t2["przed"]
                 break
-        naglowek = re.search(r"<h3[^>]*>(.*?)</h3>", wlasny_html, re.S | re.I)
-        wn = re.search(r'<div class="unit-inner"[^>]*>(.*)$', wlasny_html, re.S)
+        naglowek = re.search(r"<h3[^>]*>(.*?)</h3>", wlasny_html, re.DOTALL | re.IGNORECASE)
+        wn = re.search(r'<div class="unit-inner"[^>]*>(.*)$', wlasny_html, re.DOTALL)
         bloki.append({
             "rodzaj": t["rodzaj"], "ranga": t["ranga"], "numer_id": t["numer_id"],
             "oznaczenie_surowe": czysty(naglowek.group(1)) if naglowek else "",

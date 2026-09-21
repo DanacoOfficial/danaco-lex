@@ -25,8 +25,8 @@ SKROTY = {
     "ksh": "KSH", "kw": "KW", "kpa": "KPA", "kkw": "KKW", "kks": "KKS", "kpw": "KPW",
     "op": "OP", "usp": "USP", "prbank": "PrBank", "prbud": "PrBud",
 }
-RX_ZAP = re.compile(r"^\s*(?:art\.?|§)\s*([\w.]+?)\s*(?:§\s*(\w+))?\s+([\w.]+)\s*$", re.I)
-RX_NUM = re.compile(r"(?:art\.?|§)\s*([0-9]+[a-z]*(?:\s*[¹²³⁴⁵⁶⁷⁸⁹]|\^\d+|_\d+)?)", re.I)
+RX_ZAP = re.compile(r"^\s*(?:art\.?|§)\s*([\w.]+?)\s*(?:§\s*(\w+))?\s+([\w.]+)\s*$", re.IGNORECASE)
+RX_NUM = re.compile(r"(?:art\.?|§)\s*([0-9]+[a-z]*(?:\s*[¹²³⁴⁵⁶⁷⁸⁹]|\^\d+|_\d+)?)", re.IGNORECASE)
 
 
 def norm_numer(s: str) -> str:

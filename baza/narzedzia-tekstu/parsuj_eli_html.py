@@ -17,11 +17,9 @@ artykulem, a paragrafy sa jego jednostkami podrzednymi. Stary parser rozbijal
 je na osobne pozycje i to zawyzalo liczbe jednostek.
 """
 import html as _html
-import json
 import os
 import re
 import sys
-from xml.etree import ElementTree
 
 POZIOMY = {
     "part": ("czesc", 1), "book": ("ksiega", 2), "titl": ("tytul", 3),
@@ -32,7 +30,7 @@ POZIOMY = {
 RE_KLASA = re.compile(r"unit_(\w+)")
 RE_TAG = re.compile(r"<[^>]+>")
 RE_OZNACZENIE = re.compile(
-    r"^\s*(Art\.\s*\d+[a-z]*(?:\s*[¹²³⁴⁵⁶⁷⁸⁹]+)?|§\s*\d+[a-z]*|\d+[a-z]*\)|[a-z]\))", re.I)
+    r"^\s*(Art\.\s*\d+[a-z]*(?:\s*[¹²³⁴⁵⁶⁷⁸⁹]+)?|§\s*\d+[a-z]*|\d+[a-z]*\)|[a-z]\))", re.IGNORECASE)
 
 
 def czysty(fragment):
@@ -57,7 +55,7 @@ def parsuj(sciezka):
         nazwa, poziom = POZIOMY.get(rodzaj, (rodzaj, 99))
         koniec = surowy.find('<div class="unit unit_', m.end())
         blok = surowy[m.end():koniec if koniec > 0 else len(surowy)]
-        wnetrze = re.search(r'<div class="unit-inner"[^>]*>(.*?)$', blok, re.S)
+        wnetrze = re.search(r'<div class="unit-inner"[^>]*>(.*?)$', blok, re.DOTALL)
         tresc = czysty(wnetrze.group(1)) if wnetrze else czysty(blok)
         ozn = None
         mo = RE_OZNACZENIE.match(tresc)

@@ -48,12 +48,12 @@ KORZEN = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KORZEN))
 sys.path.insert(0, str(KORZEN / "kontrola"))
 
-import psycopg  # noqa: E402
+import psycopg
+import wskaznik_trafien as wt
 
-import wskaznik_trafien as wt  # noqa: E402
-from uslugi import wspolne  # noqa: E402
-from uslugi.zapytania import rozbior as rz  # noqa: E402
-from uslugi.zapytania import tory  # noqa: E402
+from uslugi import wspolne
+from uslugi.zapytania import rozbior as rz
+from uslugi.zapytania import tory
 
 KAT = KORZEN / "kontrola" / "wskaznik"
 

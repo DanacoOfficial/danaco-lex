@@ -25,8 +25,19 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, unquote, urlparse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from api_lex_v2 import (SQL_AKT, SQL_ORZ, etykieta_nr, jeden, nazwa_aktu, numer_norm,  # noqa: E402
-                        publikator, pytaj, sygnatura_norm, tezy_orzeczenia, tresc_orzeczenia, usluga)
+from api_lex_v2 import (
+    SQL_AKT,
+    SQL_ORZ,
+    etykieta_nr,
+    jeden,
+    numer_norm,
+    publikator,
+    pytaj,
+    sygnatura_norm,
+    tezy_orzeczenia,
+    tresc_orzeczenia,
+    usluga,
+)
 
 ADRES = os.environ.get("LEX_REPO_ADRES", "127.0.0.1")
 PORT = int(os.environ.get("LEX_REPO_PORT", "8015"))
@@ -422,7 +433,7 @@ TRASY = [
 class Uchwyt(BaseHTTPRequestHandler):
     server_version = "danaco-lex-repo/2.0"
 
-    def log_message(self, fmt, *args):  # noqa: A002
+    def log_message(self, fmt, *args):
         sys.stdout.write("%s %s\n" % (self.address_string(), fmt % args)); sys.stdout.flush()
 
     def _odpowiedz(self, status, dane):
@@ -434,7 +445,7 @@ class Uchwyt(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(tresc)
 
-    def do_GET(self):  # noqa: N802
+    def do_GET(self):
         u = urlparse(self.path)
         if u.path != "/stan" and not hmac.compare_digest(self.headers.get("X-Lex-Sekret", ""), SEKRET):
             return self._odpowiedz(403, {"ok": False, "kod": "brak_uprawnienia"})
@@ -446,7 +457,7 @@ class Uchwyt(BaseHTTPRequestHandler):
                     return self._odpowiedz(200, op(m, p))
                 except Blad as b:
                     return self._odpowiedz(b.kod, {"ok": False, "kod": b.powod})
-                except Exception as blad:  # noqa: BLE001
+                except Exception as blad:
                     sys.stdout.write(f"BLAD {u.path}: {type(blad).__name__}: {blad}\n"); sys.stdout.flush()
                     return self._odpowiedz(500, {"ok": False, "kod": "blad_wewnetrzny"})
         return self._odpowiedz(404, {"ok": False, "kod": "nieznana_sciezka"})

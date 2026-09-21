@@ -24,7 +24,6 @@ import argparse
 import json
 import os
 import re
-import sys
 import time
 import unicodedata
 from pathlib import Path
@@ -244,9 +243,9 @@ class Zanurzacz:
         opcje.inter_op_num_threads = 1
         self.sesja = ort.InferenceSession(f"{MODEL}/onnx/model.onnx", opcje,
                                           providers=["CPUExecutionProvider"])
-        self.cache: dict[str, "np.ndarray"] = {}
+        self.cache: dict[str, np.ndarray] = {}
 
-    def licz(self, teksty: list[str]) -> "np.ndarray":
+    def licz(self, teksty: list[str]) -> np.ndarray:
         np = self.np
         brakujace = [t for t in dict.fromkeys(teksty) if t not in self.cache]
         for poczatek in range(0, len(brakujace), WSAD):

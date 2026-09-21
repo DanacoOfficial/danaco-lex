@@ -24,7 +24,7 @@ from pathlib import Path
 import psycopg
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import rozjazd_indeksu as wsp                                       # noqa: E402
+import rozjazd_indeksu as wsp
 
 SCHEMAT = "dzienniki_resortowe_budowa"
 PARTIA = 500

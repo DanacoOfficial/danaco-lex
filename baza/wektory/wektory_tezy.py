@@ -162,6 +162,7 @@ ORDER BY at.nr
 
 def polacz():
     import os
+
     import psycopg
     from psycopg.rows import dict_row
     return psycopg.connect(os.environ["LEX_DSN"], row_factory=dict_row)
@@ -273,7 +274,7 @@ def zaloz_wektor_tezy(con) -> None:
                 cur.execute(DDL_WEKTOR_TEZY)
             con.commit()
             break
-        except Exception as e:  # noqa: BLE001 — ponawiamy tylko zamek, resztę podnosimy
+        except Exception as e:
             con.rollback()
             if "lock" not in str(e).lower() or proba == 5:
                 raise

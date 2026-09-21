@@ -118,6 +118,7 @@ def migawka_przed() -> None:
 
 TORY = KORZEN / "uslugi" / "zapytania" / "tory.py"
 import re as _re
+
 RX_KOLEKCJA = _re.compile(r'kolekcja:\s*str\s*=\s*"([^"]+)"')
 
 

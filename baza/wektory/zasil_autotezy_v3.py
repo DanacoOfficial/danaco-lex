@@ -21,7 +21,7 @@ import requests
 TU = Path(__file__).resolve().parent
 sys.path.insert(0, str(TU))
 
-from zasil_qdrant import QDRANT, zasil  # noqa: E402
+from zasil_qdrant import QDRANT, zasil
 
 KOLEKCJA = "lex_tezy_v3"
 W = TU.parents[1] / "zrodla_biblioteka" / "wyciag" / "wektory"

@@ -1,9 +1,8 @@
 """Podmiana nazw schematów na czas budowy (plan 4.1: przyrostek `_budowa`)."""
 import importlib
 
-import pytest
-
 import polaczenie as pol
+import pytest
 
 
 @pytest.fixture

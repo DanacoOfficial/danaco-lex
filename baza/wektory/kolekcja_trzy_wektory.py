@@ -23,7 +23,7 @@ import requests
 from transformers import AutoTokenizer
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from etykiety_rozczlonkowane import utnij  # noqa: E402
+from etykiety_rozczlonkowane import utnij
 
 W = Path(__file__).resolve().parents[1] / "zrodla_biblioteka" / "wyciag" / "wektory"
 MODEL = "/danaco/programy/modele/embedder"

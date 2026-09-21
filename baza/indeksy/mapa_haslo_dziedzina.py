@@ -183,7 +183,7 @@ def norma(tekst: str) -> str:
 
 
 @functools.lru_cache(maxsize=4096)
-def _wzorzec(w: str) -> "re.Pattern[str]":
+def _wzorzec(w: str) -> re.Pattern[str]:
     # Wzorzec od POCZATKU wyrazu, nie gdziekolwiek w srodku. Bez tego `rodo`
     # lapie „naRODOwe" i „ochrona sRODOwiska" (11 976 aktow poszlo do ochrony
     # danych osobowych), a `sad` lapie „zaSADy". Rdzen nadal dziala na koncu:

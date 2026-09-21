@@ -14,13 +14,11 @@ po rangach.
 """
 from __future__ import annotations
 
-import os
 import json
-import math
 import re
 import sys
 import threading
-from collections import OrderedDict, defaultdict
+from collections import OrderedDict
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -31,7 +29,6 @@ import requests
 from uslugi import wspolne
 from uslugi.zapytania import rozbior as rz
 from uslugi.zapytania import skroty
-
 
 # Sprawy łączone w jednej sygnaturze: KIO rozdziela je kreską, TSUE spójnikiem
 # „i" (w `sygnatura_norm` „I") albo samą spacją przed kolejnym „C-".

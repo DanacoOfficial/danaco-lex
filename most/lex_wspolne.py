@@ -135,8 +135,8 @@ _RE_AKT = re.compile(
     re.IGNORECASE)
 
 # jednostki redakcyjne aktów (builder): art. wieloliterowe (119zzk OP itd.)
-_RE_ART = re.compile(r"^Art\.\s+(\d+[a-z]{0,8})\.?\s*(\[[^\]]*\])?", re.M)
-_RE_PAR = re.compile(r"^§\s+(\d+[a-z]{0,8})\.\s*(\[[^\]]*\])?", re.M)
+_RE_ART = re.compile(r"^Art\.\s+(\d+[a-z]{0,8})\.?\s*(\[[^\]]*\])?", re.MULTILINE)
+_RE_PAR = re.compile(r"^§\s+(\d+[a-z]{0,8})\.\s*(\[[^\]]*\])?", re.MULTILINE)
 
 
 def normalizuj_skrot(surowy: str) -> str | None:
@@ -553,7 +553,7 @@ def parsuj_nazwe_pliku(nazwa: str) -> dict:
     każde może być None (parser najlepszego wysiłku; treść jest autorytatywna).
     Obsługiwane warianty: tryb hurtowy (rodzaj-sąd-data-sygn-id) oraz tryb
     per-artykuł (akt[-art-N]-rodzaj-sąd-data-sygn-id)."""
-    stem = re.sub(r"\.rtf$", "", nazwa.strip(), flags=re.I)
+    stem = re.sub(r"\.rtf$", "", nazwa.strip(), flags=re.IGNORECASE)
     tokeny = [t for t in stem.split("-") if t != ""]
     wynik = {"lexlege_id": None, "rodzaj": None, "sad": None, "data": None,
              "sygnatura": None, "akt_slug": None, "artykul_numer": None}
@@ -610,8 +610,8 @@ _RE_SYGN_TEKST = re.compile(
     r"Sygn\.?\s*akt[:.]?\s*([^\n]{3,60})", re.IGNORECASE)
 _RE_SYGN_WZOR = re.compile(
     r"\b([IVXLCM]{1,5}\s+[A-ZŁŚŻ][A-Za-ząćęłńóśźż]{0,4}(?:/[A-Za-z]{1,3})?\s+\d{1,6}/\d{2,4})\b")
-_RE_UZASADNIENIE = re.compile(r"^\s*UZASADNIENIE\s*$|^\s*Uzasadnienie\s*[:.]?\s*$", re.M)
-_RE_TEZA_SEKCJA = re.compile(r"^\s*Tezy?\s*[:.]?\s*$", re.M | re.IGNORECASE)
+_RE_UZASADNIENIE = re.compile(r"^\s*UZASADNIENIE\s*$|^\s*Uzasadnienie\s*[:.]?\s*$", re.MULTILINE)
+_RE_TEZA_SEKCJA = re.compile(r"^\s*Tezy?\s*[:.]?\s*$", re.MULTILINE | re.IGNORECASE)
 _MIESIACE = {"stycznia": 1, "lutego": 2, "marca": 3, "kwietnia": 4, "maja": 5,
              "czerwca": 6, "lipca": 7, "sierpnia": 8, "września": 9,
              "wrzesnia": 9, "października": 10, "pazdziernika": 10,

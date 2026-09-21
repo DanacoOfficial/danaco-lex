@@ -32,51 +32,51 @@ GORNE = seg.GORNE
 CUDZ_OTW, CUDZ_ZAM = "„", "”"
 NUMER = r"\d+[a-z]{0,4}(?:[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?"
 CEL = rf"(?:art\.|§)\s*{NUMER}"
-PODCEL = rf"(?:(?:§|ust\.|pkt|lit\.|tiret)\s*[\w⁰-⁹]+\s*)*"
+PODCEL = r"(?:(?:§|ust\.|pkt|lit\.|tiret)\s*[\w⁰-⁹]+\s*)*"
 
-R_ADRES = re.compile(rf"(art\.|§|ust\.|pkt|lit\.)\s*(\d+[a-z]{{0,4}}|[a-z]{{1,3}})(?![\w.])", re.I)
+R_ADRES = re.compile(r"(art\.|§|ust\.|pkt|lit\.)\s*(\d+[a-z]{0,4}|[a-z]{1,3})(?![\w.])", re.IGNORECASE)
 POZIOMY = ["jedn", "ust", "pkt", "lit"]
 RZECZOWNIK = r"(?:wyraz|wyrazy|wyrażenie|zwrot|liczbę|liczba|kwotę|kwota|oznaczenie|skrót|przecinek|" \
              r"wyrazami|wyrazem|wyrażeniem|zwrotem|liczbą|kwotą|oznaczeniem|wyrazie|wyrazach|"\
              r"liczbie|kwocie|oznaczeniu|zwrocie|wyrażeniu)"
 
 R_OTRZYMUJE = re.compile(
-    rf"(?:^|[;:,]\s*|\)\s*)(?:w\s+)?(?P<cel>{CEL})\s+(?P<pod>{PODCEL})otrzymuje\s+brzmienie", re.I)
+    rf"(?:^|[;:,]\s*|\)\s*)(?:w\s+)?(?P<cel>{CEL})\s+(?P<pod>{PODCEL})otrzymuje\s+brzmienie", re.IGNORECASE)
 R_DODAJE_PO = re.compile(
     rf"po\s+(?P<kotwica>{CEL})\s+dodaje\s+się\s+(?P<nowe>{CEL}(?:\s*[-–—]\s*{CEL})?)\s*"
-    rf"(?:.{{0,40}}?)w\s+brzmieniu", re.I)
+    rf"(?:.{{0,40}}?)w\s+brzmieniu", re.IGNORECASE)
 R_DODAJE_KONIEC = re.compile(
-    rf"dodaje\s+się\s+(?P<nowe>{CEL})\s*(?:.{{0,40}}?)w\s+brzmieniu", re.I)
+    rf"dodaje\s+się\s+(?P<nowe>{CEL})\s*(?:.{{0,40}}?)w\s+brzmieniu", re.IGNORECASE)
 R_UCHYLA = re.compile(
-    rf"(?:uchyla\s+się|skreśla\s+się)\s+(?P<cele>{CEL}(?:\s*(?:,|i|oraz|[-–—])\s*(?:{CEL}|{NUMER}))*)", re.I)
+    rf"(?:uchyla\s+się|skreśla\s+się)\s+(?P<cele>{CEL}(?:\s*(?:,|i|oraz|[-–—])\s*(?:{CEL}|{NUMER}))*)", re.IGNORECASE)
 R_UCHYLA_POST = re.compile(
-    rf"(?:^|[;:,]\s*|\)\s*)(?:w\s+)?(?P<cel>{CEL})\s+(?P<pod>{PODCEL})(?:uchyla|skreśla)\s+się", re.I)
+    rf"(?:^|[;:,]\s*|\)\s*)(?:w\s+)?(?P<cel>{CEL})\s+(?P<pod>{PODCEL})(?:uchyla|skreśla)\s+się", re.IGNORECASE)
 R_WYRAZY = re.compile(
     rf"{RZECZOWNIK}\s+{CUDZ_OTW}(?P<stare>[^{CUDZ_ZAM}]{{1,400}}){CUDZ_ZAM}\s+"
-    rf"zastępuje\s+się\s+{RZECZOWNIK}\s+{CUDZ_OTW}(?P<nowe>[^{CUDZ_ZAM}]{{0,400}}){CUDZ_ZAM}", re.I)
+    rf"zastępuje\s+się\s+{RZECZOWNIK}\s+{CUDZ_OTW}(?P<nowe>[^{CUDZ_ZAM}]{{0,400}}){CUDZ_ZAM}", re.IGNORECASE)
 R_WYRAZY_SKRESL = re.compile(
     rf"(?:{RZECZOWNIK}\s+{CUDZ_OTW}(?P<stare1>[^{CUDZ_ZAM}]{{1,400}}){CUDZ_ZAM}\s+skreśla\s+się"
-    rf"|skreśla\s+się\s+{RZECZOWNIK}\s+{CUDZ_OTW}(?P<stare2>[^{CUDZ_ZAM}]{{1,400}}){CUDZ_ZAM})", re.I)
+    rf"|skreśla\s+się\s+{RZECZOWNIK}\s+{CUDZ_OTW}(?P<stare2>[^{CUDZ_ZAM}]{{1,400}}){CUDZ_ZAM})", re.IGNORECASE)
 R_PO_WYRAZACH = re.compile(
     rf"po\s+{RZECZOWNIK}\s+{CUDZ_OTW}(?P<kotwica>[^{CUDZ_ZAM}]{{1,400}}){CUDZ_ZAM}\s+dodaje\s+się\s+"
-    rf"{RZECZOWNIK}\s+{CUDZ_OTW}(?P<dodane>[^{CUDZ_ZAM}]{{1,400}}){CUDZ_ZAM}", re.I)
+    rf"{RZECZOWNIK}\s+{CUDZ_OTW}(?P<dodane>[^{CUDZ_ZAM}]{{1,400}}){CUDZ_ZAM}", re.IGNORECASE)
 R_DODAJE_POD = re.compile(
-    rf"(?:po\s+(?P<kotwica>(?:ust\.|pkt|lit\.|§)\s*[\w⁰-⁹]+)\s+)?dodaje\s+się\s+"
-    rf"(?P<nowe>(?:ust\.|pkt|lit\.|§)\s*[\w⁰-⁹]+)(?:\s*[-–—]\s*[\w⁰-⁹]+)?\s*(?:.{{0,40}}?)w\s+brzmieniu", re.I)
+    r"(?:po\s+(?P<kotwica>(?:ust\.|pkt|lit\.|§)\s*[\w⁰-⁹]+)\s+)?dodaje\s+się\s+"
+    r"(?P<nowe>(?:ust\.|pkt|lit\.|§)\s*[\w⁰-⁹]+)(?:\s*[-–—]\s*[\w⁰-⁹]+)?\s*(?:.{0,40}?)w\s+brzmieniu", re.IGNORECASE)
 R_UCHYLA_POD = re.compile(
-    rf"(?:uchyla|skreśla)\s+się\s+(?P<cele>(?:ust\.|pkt|lit\.|§)\s*[\w⁰-⁹]+"
-    rf"(?:\s*(?:,|i|oraz)\s*[\w⁰-⁹]+)*)", re.I)
-R_ZAKRES_W = re.compile(rf"^\s*w\s+(?P<cel>{CEL})\b", re.I)
+    r"(?:uchyla|skreśla)\s+się\s+(?P<cele>(?:ust\.|pkt|lit\.|§)\s*[\w⁰-⁹]+"
+    r"(?:\s*(?:,|i|oraz)\s*[\w⁰-⁹]+)*)", re.IGNORECASE)
+R_ZAKRES_W = re.compile(rf"^\s*w\s+(?P<cel>{CEL})\b", re.IGNORECASE)
 R_POLECENIE = re.compile(
     r"otrzymuj\w+\s+brzmienie|dodaje\s+się|uchyla\s+się|skreśla\s+się|zastępuje\s+się|"
-    r"nadaje\s+się\s+brzmienie|zmienia\s+się", re.I)
+    r"nadaje\s+się\s+brzmienie|zmienia\s+się", re.IGNORECASE)
 R_NAGL_ZMIENIAJACY = re.compile(
-    r"^\s*(?:Art\.|§)\s*[\w⁰-⁹]+\s*\.?\s*(?:W|w)\s+(?:ustaw|rozporządzeni|dekreci|kodeksi)", re.I)
+    r"^\s*(?:Art\.|§)\s*[\w⁰-⁹]+\s*\.?\s*(?:W|w)\s+(?:ustaw|rozporządzeni|dekreci|kodeksi)", re.IGNORECASE)
 
 
 def normalizuj_cel(s):
     s = s.replace("\xa0", " ").translate(GORNE)
-    m = re.match(rf"\s*(art\.|§)\s*(\d+[a-z]{{0,4}})", s, re.I)
+    m = re.match(r"\s*(art\.|§)\s*(\d+[a-z]{0,4})", s, re.IGNORECASE)
     if not m:
         return None
     typ = "art" if m.group(1).lower().startswith("art") else "par"
@@ -98,7 +98,7 @@ def czytaj_html(sciezka):
 def czytaj_md(sciezka):
     with open(sciezka, encoding="utf-8", errors="replace") as f:
         t = f.read()
-    t = re.sub(r"^---\n.*?\n---\n", "", t, flags=re.S)
+    t = re.sub(r"^---\n.*?\n---\n", "", t, flags=re.DOTALL)
     wiersze = []
     for w in t.split("\n"):
         w = re.sub(r"^\s*>\s?", "", w)
@@ -179,7 +179,7 @@ def wytnij_cytat(tekst, od):
 R_NAGL_AKT = re.compile(
     r"W\s+(?:ustawie|rozporządzeniu|dekrecie|obwieszczeniu|uchwale|zarządzeniu)\b.{0,400}?"
     r"\(\s*Dz\.\s*U\.[^)]{0,400}\)",
-    re.I | re.S)
+    re.IGNORECASE | re.DOTALL)
 R_ROK = re.compile(r"\b(1[89]\d\d|20\d\d)\b")
 PROG_DUZEGO_TEKSTU = 15000
 
@@ -310,7 +310,7 @@ L_PKT = re.compile(r"^\s*(\d{1,3}[a-z]{0,4}(?:[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?)\
 L_LIT = re.compile(r"^\s*([a-z]{1,3})\)(?:\s|$)")
 
 R_CZASOWNIK = re.compile(
-    r"otrzymuj\w+\s+brzmienie|dodaje\s+się|uchyla\s+się|skreśla\s+się|zastępuje\s+się", re.I)
+    r"otrzymuj\w+\s+brzmienie|dodaje\s+się|uchyla\s+się|skreśla\s+się|zastępuje\s+się", re.IGNORECASE)
 
 
 def rozpoznaj(blok, zakres):

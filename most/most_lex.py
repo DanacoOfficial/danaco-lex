@@ -32,10 +32,10 @@ import sys
 from typing import Annotated
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from pydantic import Field             # noqa: E402
-from fastmcp import FastMCP            # noqa: E402
-from klient_lex_api import KlientLexApi  # noqa: E402
-from lex_wspolne import TYP_NA_SEKCJE, typ_zakresu  # noqa: E402
+from fastmcp import FastMCP
+from klient_lex_api import KlientLexApi
+from lex_wspolne import TYP_NA_SEKCJE, typ_zakresu
+from pydantic import Field
 
 HOST = os.environ.get("MOST_HOST", "127.0.0.1")
 PORT = int(os.environ.get("MOST_PORT", "8012"))

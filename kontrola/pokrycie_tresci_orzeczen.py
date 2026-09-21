@@ -44,9 +44,9 @@ DSN = (
 # żeby rozstrzygnąć rząd wielkości zaległości.
 PROBA_PLIKOW = 8
 
-RX_SYGN_PLIK = re.compile(r"^Sygnatura:\s*(.+)$", re.M)
-RX_DATA_PLIK = re.compile(r"^Data:\s*(\d{4}-\d{2}-\d{2})", re.M)
-RX_TRESC_PLIK = re.compile(r"\nTRESC\n-+\n", re.S)
+RX_SYGN_PLIK = re.compile(r"^Sygnatura:\s*(.+)$", re.MULTILINE)
+RX_DATA_PLIK = re.compile(r"^Data:\s*(\d{4}-\d{2}-\d{2})", re.MULTILINE)
+RX_TRESC_PLIK = re.compile(r"\nTRESC\n-+\n", re.DOTALL)
 RX_ID_PORTAL = re.compile(r"^(\d+)_(.+?)_(\d{4})_[A-Za-z]+_(\d{4}-\d{2}-\d{2})")
 
 

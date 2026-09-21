@@ -28,7 +28,7 @@ import psycopg
 
 KORZEN = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(KORZEN / "baza/segmentacja"))
-import lokalne_jednostki as lj  # noqa: E402
+import lokalne_jednostki as lj
 
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 BIEG = "jednostki-galezi-2026-09-17"

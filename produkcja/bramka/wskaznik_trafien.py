@@ -42,7 +42,7 @@ import psycopg
 KORZEN = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KORZEN))
 
-from uslugi.zapytania.rozbior import klucz_sygnatury  # noqa: E402
+from uslugi.zapytania.rozbior import klucz_sygnatury
 
 _spec_m = importlib.util.spec_from_file_location("miejsca", KORZEN / "baza" / "miejsca.py")
 miejsca = importlib.util.module_from_spec(_spec_m)
@@ -58,9 +58,9 @@ N = {"A1": 300, "A2": 200, "A3": 300, "B": 300, "C": 300}
 POPULARNE = {"KC": "kc", "KPC": "kpc", "KK": "kk", "KPK": "kpk", "KP": "kp",
              "KRO": "kro", "KSH": "ksh", "KW": "kw", "KPA": "kpa", "KKW": "kkw", "KKS": "kks"}
 INDEKS_GORNY = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
-RE_NUMER = re.compile(r"^\s*(?:art\.?|§)\s*([0-9]+[a-z]*[⁰¹²³⁴⁵⁶⁷⁸⁹^0-9]*)", re.I)
+RE_NUMER = re.compile(r"^\s*(?:art\.?|§)\s*([0-9]+[a-z]*[⁰¹²³⁴⁵⁶⁷⁸⁹^0-9]*)", re.IGNORECASE)
 NIE_DO_ZAPYTAN = re.compile(r"przejściow|dostosowując|końcow|wejści\w* w życie|uchyleni|"
-                            r"zmian\w* w przepisach|upoważnieni|delegacj", re.I)
+                            r"zmian\w* w przepisach|upoważnieni|delegacj", re.IGNORECASE)
 
 
 def norm_numer(numer: str | None) -> str | None:

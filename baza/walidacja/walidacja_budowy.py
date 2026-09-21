@@ -212,7 +212,7 @@ class Baza:
                 cur.execute(f"SET statement_timeout = '{stmt_s}s'")
                 cur.execute("SET idle_in_transaction_session_timeout = '30s'")
                 cur.execute("SET application_name = 'walidacja_budowy'")
-        except Exception as blad:  # noqa: BLE001 — walidator ma przeżyć każdą awarię
+        except Exception as blad:
             self.blad_polaczenia = f"{type(blad).__name__}: {blad}".strip()
 
     @property
@@ -240,12 +240,12 @@ class Baza:
                 if stmt_s is not None:
                     cur.execute(f"SET statement_timeout = '{self.stmt_s}s'")
             return wiersze, None
-        except Exception as blad:  # noqa: BLE001
+        except Exception as blad:
             nazwa = type(blad).__name__
             tresc = str(blad).strip().splitlines()[0] if str(blad).strip() else ""
             try:
                 self.pol.rollback()
-            except Exception:  # noqa: BLE001
+            except Exception:
                 pass
             return None, f"{nazwa}: {tresc}"[:200]
 
@@ -257,7 +257,7 @@ class Baza:
             with self.pol.cursor() as cur:
                 cur.execute(sql, params)
             return None
-        except Exception as blad:  # noqa: BLE001
+        except Exception as blad:
             return f"{type(blad).__name__}: {blad}".strip()[:200]
 
     def tabela_jest(self, schemat: str, tabela: str) -> bool:
@@ -269,7 +269,7 @@ class Baza:
         if self.pol is not None:
             try:
                 self.pol.close()
-            except Exception:  # noqa: BLE001
+            except Exception:
                 pass
 
 
@@ -607,7 +607,7 @@ def sprawdz_mape(baza: Baza, raport: Raport, limit_s: int) -> dict:
                         kopia.write(kawalek)
             cur.execute("CREATE INDEX ON pg_temp.mapa_id (danaco_id)")
             cur.execute("ANALYZE pg_temp.mapa_id")
-    except Exception as blad:  # noqa: BLE001
+    except Exception as blad:
         raport.dopisz("B", "mapa `id` → `danaco_id` pokrywa wykaz orzeczeń",
                       0, "—", W_TOKU, f"{type(blad).__name__}: {blad}"[:180])
         return wynik
@@ -1080,7 +1080,7 @@ def wczytaj_json(sciezka: Path):
     try:
         with sciezka.open(encoding="utf-8") as plik:
             return json.load(plik)
-    except Exception:  # noqa: BLE001
+    except Exception:
         return None
 
 
@@ -1167,7 +1167,7 @@ def zapisz_md(raport: Raport, wynik: dict) -> None:
     linie.append("| **Producent** | Danaco Holding Group Sp. z o.o. |")
     linie.append(f"| **Status** | {wynik['status_slownie']} |")
     linie.append(f"| **Data** | {teraz:%Y-%m-%d %H:%M} |")
-    linie.append(f"| **Wytworzył** | `baza/walidacja/walidacja_budowy.py` |")
+    linie.append("| **Wytworzył** | `baza/walidacja/walidacja_budowy.py` |")
     linie.append("")
     linie.append("> **Ładowanie bazy trwa równolegle.** Kontrola, której nie dało się "
                  "zmierzyć (brak tablicy, zamek, przekroczony czas), ma werdykt "

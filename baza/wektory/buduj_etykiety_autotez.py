@@ -30,8 +30,13 @@ import psycopg
 TU = Path(__file__).resolve().parent
 sys.path.insert(0, str(TU))
 
-from buduj_etykiety_tez_v3 import (  # noqa: E402
-    DSN, LIMIT_ZNAKOW, MIN_ZNAKOW, W, skroc, zapis_normy,
+from buduj_etykiety_tez_v3 import (
+    DSN,
+    LIMIT_ZNAKOW,
+    MIN_ZNAKOW,
+    W,
+    skroc,
+    zapis_normy,
 )
 
 WYJSCIE = W / "etykiety-autotezy3-v2.jsonl"

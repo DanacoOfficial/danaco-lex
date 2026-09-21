@@ -17,14 +17,13 @@ Kod wyjścia 0 = przeszedł, 1 = nie-przeszedł.
 from __future__ import annotations
 
 import json
-import os
 import re
 import sys
 from pathlib import Path
 from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import wektory_jednostki_pokrycie as M  # noqa: E402
+import wektory_jednostki_pokrycie as M
 
 PROBA = Path(M.SCRATCH_DOMYSLNY)
 ETYKIETY = PROBA / "etykiety-proba.jsonl"
