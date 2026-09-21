@@ -51,7 +51,9 @@ Zasady, których pilnuje `kontrola/kontrola_skladu.py`:
    treści do `.txt` materiał pobrania schodzi poza projekt. W bibliotece od 21.09.2026
    nie ma ani jednego pliku innego niż `.txt` (`kontrola/umowa_biblioteki.py`).
 3. **Nazwa pliku to oznaczenie publikacyjne nadane przez wydawcę.** Nigdy nasze
-   oznaczenie, bez przyrostków, bez nazwy Danaco i bez zer wiodących:
+   oznaczenie, bez naszych przyrostków i bez zer wiodących (wyjątek: przy zbiegu nazw
+   wchodzi odcisk treści, a gdy odcisk złożyłby się z samych cyfr — ze znacznikiem
+   `odc-`, żeby nie udawał numeru DanacoLex):
    `DzU_1997_553.txt`, `DzUrzWoj-zachodniopomorskie_2025_1853.txt`,
    `DzUrzUE_2016_32016R0679.txt`.
 4. **Metryka oznacza konkretne wydanie.** Pod daną metryką leży dokładnie to
