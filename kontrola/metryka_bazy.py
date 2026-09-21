@@ -19,6 +19,14 @@ miejsca = importlib.util.module_from_spec(_spec_m)
 _spec_m.loader.exec_module(miejsca)
 ROBOCZE = miejsca.ROBOCZE
 SKLAD = KORZEN / "zrodla_biblioteka" / "akty"
+_spec_n = importlib.util.spec_from_file_location("nazwy", KORZEN / "baza" / "nazwy_galezi.py")
+nazwy = importlib.util.module_from_spec(_spec_n)
+_spec_n.loader.exec_module(nazwy)
+
+
+def katalog_galezi(skrot: str) -> Path:
+    """Katalog publikatora w bibliotece; nosi pełną nazwę, nie skrót (od 21.09.2026)."""
+    return SKLAD / nazwy.katalog(skrot)
 WYNIK = ROBOCZE / "METRYKA-BAZY.md"
 
 WOJ = {
@@ -138,7 +146,7 @@ def main() -> int:
     w_bazie = {r[0]: int(r[1]) for r in pyt(
         "select wojewodztwo, count(*) from prawo_miejscowe_budowa.akt_miejscowy group by 1")}
     for kat, nazwa in sorted(WOJ.items(), key=lambda x: x[1]):
-        d = SKLAD / "DzUrzWoj" / kat
+        d = katalog_galezi("DzUrzWoj") / kat
         plikow = sum(1 for _ in d.rglob("*.txt")) if d.is_dir() else 0
         b = w_bazie.get(nazwa, w_bazie.get(kat, 0))
         L.append(f"| {nazwa} | {b:,} | {plikow:,} |".replace(",", " "))
@@ -152,7 +160,7 @@ def main() -> int:
         ("Dzienniki urzędowe ministrów", "DzUrzMin"),
         ("Dzienniki urzędowe urzędów centralnych", "DzUrzCentr"),
     ]:
-        d = SKLAD / pod
+        d = katalog_galezi(pod)
         n = sum(1 for _ in d.rglob("*.txt")) if d.is_dir() else 0
         L.append(f"| {etykieta} (`{pod}/`) | {n:,} |".replace(",", " "))
     L.append("")
@@ -229,7 +237,7 @@ def main() -> int:
                           ("Monitor Polski", "MP"), ("Dziennik Urzędowy UE", "DzUrzUE"),
                           ("Dzienniki ministrów", "DzUrzMin"), ("Urzędy centralne", "DzUrzCentr"),
                           ("Samorządy zawodowe", "SamorzadZaw")]:
-        d = SKLAD / pod
+        d = katalog_galezi(pod)
         n = sum(1 for _ in d.rglob("*.txt")) if d.is_dir() else 0
         L.append(f"- **{etykieta}** (`{pod}/`): {n:,} plików".replace(",", " "))
     wszystkie = sum(1 for _ in SKLAD.rglob("*.txt"))
