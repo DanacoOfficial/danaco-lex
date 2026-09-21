@@ -132,8 +132,8 @@ prawa — idą do katalogu biegów, nie do biblioteki. Wyniki biegów, metryki i
 `polaczenie.py` też leżą poza projektem. Zdjęty plik orzeczenia schodzi do
 `zdjete/<data>-<powód>` w katalogu biegów, nie do kwarantanny w bibliotece.
 
-**Kontrole zamykające**: skład aktów 2 035 863 plików, 14 naruszeń (treść krótsza niż
-200 znaków, wszystkie z dzienników wojewódzkich, u wydawcy nie ma więcej);
+**Kontrole zamykające**: skład aktów 2 035 863 plików — po dołożeniu metryczek
+(naprawa 135) kontrola przechodzi **czysto**, wcześniej 14 naruszeń progu długości;
 orzeczenia wobec bazy — 2 529 894 zgodne, 11 plików baza nie zna;
 drzewo biblioteki przeliczone (`dokumentacja/DRZEWO-BIBLIOTEKI.md`).
 
