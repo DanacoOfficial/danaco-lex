@@ -129,7 +129,6 @@ def przetworz(zadanie: tuple[str, str]) -> tuple[Counter, list[str]]:
             cel = katalog / nazwa
             if _WYKONAJ:
                 katalog.mkdir(parents=True, exist_ok=True)
-                cel = n126.wolna_sciezka(katalog, nazwa)
                 cel.write_text("\n".join(czesci), encoding="utf-8")
             liczby["teza-bez-orzeczenia"] += 1
             wiersze.append(f"{galaz}\t{sciezka}\t\t{data}\t{cel}")
@@ -138,6 +137,10 @@ def przetworz(zadanie: tuple[str, str]) -> tuple[Counter, list[str]]:
             trzon = re.sub(r"[^0-9A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż_.-]", "",
                            re.sub(r"[\s/]+", "_", syg.strip()))
             nazwa = f"{trzon}_{data}.txt"
+            if (katalog / nazwa).exists():
+                # Ta sama sygnatura i data przy innej treści: odcisk w nazwie zamiast
+                # kolejnego numeru, bo licznik przy setkach rekordów się wyczerpuje.
+                nazwa = f"{trzon}_{data}_{odcisk}.txt"
             liczby["dopisany"] += 1
         else:
             nazwa = f"bez-sygnatury_{data or 'bez-daty'}_{odcisk}.txt"
@@ -151,7 +154,9 @@ def przetworz(zadanie: tuple[str, str]) -> tuple[Counter, list[str]]:
         cel = katalog / nazwa
         if _WYKONAJ:
             katalog.mkdir(parents=True, exist_ok=True)
-            cel = n126.wolna_sciezka(katalog, nazwa)
+            cel = katalog / nazwa
+            if cel.exists():
+                cel = katalog / f"{nazwa[:-4]}-{odcisk}.txt"
             cel.write_text("\n".join(czesci), encoding="utf-8")
         wiersze.append(f"{galaz}\t{sciezka}\t{syg}\t{data}\t{cel}")
     return liczby, wiersze
