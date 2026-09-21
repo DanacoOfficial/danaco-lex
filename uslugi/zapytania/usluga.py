@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Usługa zapytań Danaco LEX — dziewięć punktów z rozdz. 13.3.
+"""⛔ USŁUGA PRACUJE NA NIEPEŁNEJ BAZIE — DO PRZEBUDOWY PO DOMKNIĘCIU BAZY.
+
+Wektory pokrywają 5 % przepisów i 0 % orzecznictwa; indeksy GIN skasowane
+18.09.2026. Wyniki nie są miarodajne. Szczegóły i plan: UWAGA-NIEPELNA-BAZA.md
+w tym katalogu. Nie rozbudowywać, nie odtwarzać indeksów pełnotekstowych.
+
+Usługa zapytań Danaco LEX — dziewięć punktów z rozdz. 13.3.
 
 **Usługa nie ma interfejsu dla człowieka.** Odbiorcą jest agent: wejście i wyjście
 to JSON, nie ma stron, formularzy ani stylów. Nasłuch wyłącznie na 127.0.0.1.
@@ -55,7 +61,6 @@ class Silnik:
 
     def __init__(self) -> None:
         self.doslowny = tory.TorDoslowny()
-        self.pelnotekstowy = tory.TorPelnotekstowy()
         self.wektorowy = tory.TorWektorowy()
         self.sklad = zlozenie.Sklad()
 
@@ -76,7 +81,6 @@ class Silnik:
                 flush=True)),
             ("indeks dosłowny", lambda: self.doslowny.szukaj(
                 rz.rozbierz("art. 1 kc"), 1)),
-            ("indeks pełnotekstowy", lambda: self.pelnotekstowy.szukaj("rozgrzewka", 1)),
             ("model zanurzeń", lambda: self.wektorowy.szukaj("rozgrzewka",
                                                              "lex_przepisy", 1)),
             ("indeks składu", lambda: self.sklad.jednostka(
@@ -309,8 +313,11 @@ class Silnik:
             # dokument** — numer, nazwa aktu, tytul znaczeniowy — tak samo jak
             # przepisy. Pelny tekst zostaje wylacznie jako doscisniecie
             # wewnatrz zbioru juz zawezonego kategoria i filtrami.
+            # Od 18.09.2026 zostaje sam tor wektorowy — pełnotekstowy zdjęto
+            # (powód i liczby: `uslugi/zapytania/tory.py`, nota „tor pełnotekstowy
+            # — zdjęty"). Układ równoległy zostaje, bo wróci do niego tor krótkich
+            # wektorów po przebudowie.
             zadania = {
-                "pełnotekstowy": lambda: self.pelnotekstowy.szukaj(tekst, limit * 2),
                 "wektorowy": lambda: self.wektorowy.szukaj(tekst, kolekcja, limit * 2),
             }
             with futures.ThreadPoolExecutor(max_workers=len(zadania)) as pula:
@@ -346,7 +353,6 @@ class Silnik:
             "rozbior": r.jako_json(),
             "tor": "dosłowny" if czolo else "+".join(listy) or "brak",
             "pominieto": pominieto,
-            "pelnia_toru_pelnotekstowego": self.pelnotekstowy.pelnia,
             "zrodlo_danych": wspolne.tryb(),
             "limit": limit,
             "wynikow": len(wyniki),
@@ -470,7 +476,6 @@ class Silnik:
         wynik["qdrant"] = self._stan_qdrant()
         wynik["tory"] = {
             "dosłowny": "gotowy" if self.doslowny.gotowy else "brak indeksu",
-            "pełnotekstowy": self.pelnotekstowy.pelnia,
             "wektorowy": "gotowy" if self.wektorowy.gotowy else "Qdrant nie odpowiada",
         }
         wynik["postgresql"] = {

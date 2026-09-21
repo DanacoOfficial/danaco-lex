@@ -25,8 +25,7 @@ def test_pliki_sa():
     nazwy = {p.name for p in PLIKI_SQL}
     assert {"00-funkcje.sql", "10-numer-kolumny.sql", "10-numer-nadanie.sql",
             "10-numer-domkniecie.sql", "10-sprawdzenie.sql", "11-btree.sql",
-            "11-pelnotekstowe.sql", "11-gin.sql", "11-trigram.sql",
-            "11-tor-doslowny.sql", "11-sprawdzenie.sql"} <= nazwy
+            "11-sprawdzenie.sql"} <= nazwy
 
 
 @pytest.mark.parametrize("sciezka", PLIKI_SQL, ids=lambda p: p.name)
@@ -127,7 +126,7 @@ def test_sieroty_obejmuja_wszystkie_rodzaje():
 
 
 def test_indeksy_zakladane_sa_odporne_na_powtorzenie():
-    for nazwa in ("11-btree.sql", "11-gin.sql", "11-trigram.sql"):
+    for nazwa in ("11-btree.sql",):
         for linia in (INDEKSY / nazwa).read_text(encoding="utf-8").splitlines():
             if linia.strip().upper().startswith("CREATE") and "INDEX" in linia.upper():
                 assert "IF NOT EXISTS" in linia.upper(), f"{nazwa}: {linia.strip()}"
@@ -138,52 +137,20 @@ def test_wykaz_obecnosci_pokrywa_zakladane_indeksy():
     inaczej sprawdzenie etapu przepuści brak."""
     obecnosc = pol.bloki(INDEKSY / "11-sprawdzenie.sql")["obecnosc"]
     zakladane = set()
-    for nazwa in ("11-btree.sql", "11-gin.sql", "11-trigram.sql"):
+    for nazwa in ("11-btree.sql",):
         zakladane |= set(re.findall(r"CREATE (?:UNIQUE )?INDEX IF NOT EXISTS\s+(\w+)",
                                     (INDEKSY / nazwa).read_text(encoding="utf-8")))
     brakujace = [i for i in zakladane if f".{i}'" not in obecnosc]
     assert not brakujace, f"indeksy poza wykazem sprawdzenia: {sorted(brakujace)}"
 
 
-def test_gin_dla_kazdego_celu_pelnotekstowego():
-    """Każdy cel pełnotekstowy ma GIN — nad kolumną `tsv` albo nad wyrażeniem.
-
-    Sprawdzian pisany był pod jeden kształt (`USING gin (tsv)`), a plan rozdz. 11
-    świadomie odszedł od kolumny `tsv` wszędzie poza brzmieniami: kolumna
-    GENERATED STORED przepisuje tabelę pod wyłącznym zamkiem, co na orzeczeniach
-    (45,3 mld znaków) zamknęłoby usługę na godziny. Liczy się więc obecność GIN-u
-    dla celu, nie jego postać — powód stoi w nagłówku `11-gin.sql`.
-    """
-    gin = re.sub(r"\s+", " ", (INDEKSY / "11-gin.sql").read_text(encoding="utf-8"))
-    kolumny = re.sub(r"\s+", " ", (INDEKSY / "11-gin-kolumny.sql").read_text(encoding="utf-8"))
-    for cel in buduj_indeksy.CELE_TSV:
-        nad_kolumna = f"ON {cel.pelna} USING gin (tsv)" in gin + kolumny
-        nad_wyrazeniem = f"ON {cel.pelna} USING gin (to_tsvector(" in gin
-        assert nad_kolumna or nad_wyrazeniem, f"brak GIN dla {cel.pelna}"
-
-
 def test_kolejnosc_krokow_rozdzialu_11():
-    """Plan 11: najpierw btree, potem GIN; wyzwalacz po wypełnieniu, nie przed."""
+    """Po zdjęciu toru pełnotekstowego (18.09.2026) zostają trzy kroki: funkcje,
+    btree, ANALYZE — i ANALYZE musi być ostatni, bo planista ma zobaczyć gotowe
+    indeksy, a nie stan sprzed ich założenia."""
     kroki = list(buduj_indeksy.KROKI)
-    assert kroki.index("btree") < kroki.index("gin")
-    assert kroki.index("kolumny") < kroki.index("wypelnienie") < kroki.index("wyzwalacze")
-    assert kroki.index("wyzwalacze") < kroki.index("gin")
-    assert kroki.index("gin") < kroki.index("analiza")
-
-
-def test_orzeczenia_dziela_sie_na_szesnascie_zakresow():
-    """Projekt architektury 5.3: pierwsze wypełnienie szesnastoma połączeniami."""
-    cel = next(c for c in buduj_indeksy.CELE_TSV if c.pelna == "orzecznictwo.orzeczenie")
-    assert cel.zakresow == 16
-    assert cel.klucz == "nr"
-
-
-def test_tor_doslowny_ma_funkcje_i_wykaz():
-    bloki = pol.bloki(INDEKSY / "11-tor-doslowny.sql")
-    assert {"funkcja", "wykaz-kluczy", "wzorce"} <= set(bloki)
-    assert "wspolne.numer_doslowny" in bloki["funkcja"], \
-        "tor dosłowny w bazie nie używa tej samej normalizacji numeru"
-    assert "wspolne.numer_doslowny" in bloki["wykaz-kluczy"]
+    assert kroki.index("funkcje") < kroki.index("btree") < kroki.index("analiza")
+    assert "gin" not in kroki and "trigram" not in kroki and "tor-doslowny" not in kroki
 
 
 def test_indeks_funkcyjny_stoi_na_tej_samej_normalizacji():

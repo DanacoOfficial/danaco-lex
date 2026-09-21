@@ -32,13 +32,6 @@ SELECT o.nr, o.sygnatura, o.data_orzeczenia
  ORDER BY o.data_orzeczenia DESC
  LIMIT 50;
 
--- @blok: plan-pelnotekstowe
-EXPLAIN (ANALYZE, BUFFERS)
-SELECT nr, sygnatura
-  FROM orzecznictwo.orzeczenie
- WHERE tsv @@ plainto_tsquery('polski', 'odpowiedzialność za zwierzęta')
- LIMIT 50;
-
 -- @blok: plan-stan-tezy
 EXPLAIN (ANALYZE, BUFFERS)
 SELECT nr, sygnatura, data_orzeczenia

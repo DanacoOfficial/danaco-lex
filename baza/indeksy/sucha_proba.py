@@ -141,8 +141,6 @@ def main() -> int:
         krok("rozdz. 11 — budowa indeksów", [sys.executable, "buduj_indeksy.py", "--buduj"])
         krok("normalizacja numeru: Python wobec bazy",
              [sys.executable, "sprawdz_zgodnosc_normalizacji.py"])
-        krok("tor dosłowny: plik wobec bazy", [sys.executable, "porownaj_tor_doslowny.py"],
-             musi_zdac=False)
         pol.pisz("SUCHA PRÓBA PRZESZŁA")
     finally:
         if a.zostaw:

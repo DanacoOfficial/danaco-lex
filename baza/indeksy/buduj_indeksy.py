@@ -47,6 +47,9 @@ class CelTsv:
         return f"{self.tabela}_tsv_odswiez"
 
 
+# Tabele treści. Do 18.09.2026 stały pod nimi kolumny `tsv`, wyzwalacze i indeksy
+# GIN toru pełnotekstowego — tor zdjęto decyzją Operatora, a ten wykaz służy dziś
+# wyłącznie sprawdzeniu schematu i ANALYZE.
 CELE_TSV: tuple[CelTsv, ...] = (
     # 45,3 mld znaków — jedyny cel, który naprawdę potrzebuje szesnastu zakresów.
     CelTsv("orzecznictwo", "orzeczenie", ("tresc",), "nr", 16),
@@ -132,91 +135,6 @@ def krok_btree(metryka: dict) -> None:
     metryka["btree"] = "ok"
 
 
-def krok_kolumny_tsv(metryka: dict) -> None:
-    pol.pisz("kolumny `tsv` (zwykłe, bez przepisania tabeli)")
-    for cel in CELE_TSV:
-        pol.wykonaj(f"ALTER TABLE {cel.pelna} ADD COLUMN IF NOT EXISTS tsv tsvector;")
-    pol.plik(INDEKSY / "11-pelnotekstowe.sql")
-    metryka["kolumny_tsv"] = [c.pelna for c in CELE_TSV]
-
-
-def zakresy(cel: CelTsv) -> list[tuple[int, int]]:
-    """Rozłączne zakresy klucza o zbliżonej liczbie wierszy."""
-    if cel.zakresow <= 1:
-        granice = pol.wiersze(f"SELECT min({cel.klucz}) AS od, max({cel.klucz}) AS do "
-                              f"FROM {cel.pelna};")[0]
-        if granice["od"] in (None, ""):
-            return []
-        return [(int(granice["od"]), int(granice["do"]))]
-
-    wiersze = pol.wiersze(
-        f"SELECT min({cel.klucz}) AS od, max({cel.klucz}) AS do FROM ("
-        f"  SELECT {cel.klucz}, ntile({cel.zakresow}) OVER (ORDER BY {cel.klucz}) AS kubelek"
-        f"    FROM {cel.pelna}) s GROUP BY kubelek ORDER BY kubelek;", timeout=3600)
-    return [(int(w["od"]), int(w["do"])) for w in wiersze if w["od"] not in (None, "")]
-
-
-def krok_wypelnienie(metryka: dict) -> None:
-    wypelnione: dict[str, int] = {}
-    for cel in CELE_TSV:
-        brakuje = pol.liczba(f"SELECT count(*) FROM {cel.pelna} WHERE tsv IS NULL;")
-        if brakuje == 0:
-            pol.pisz(f"{cel.pelna}: tsv już wypełnione, pomijam")
-            wypelnione[cel.pelna] = 0
-            continue
-        czesci = zakresy(cel)
-        pol.pisz(f"{cel.pelna}: {brakuje} wierszy bez tsv, {len(czesci)} zakresów "
-                 f"po {cel.klucz}")
-        zrodlo = ", ".join(cel.kolumny)
-        zadania = [
-            (f"{cel.tabela} {od}-{do}",
-             ("SET work_mem = '256MB';\n"
-              f"UPDATE {cel.pelna} SET tsv = to_tsvector('polski', concat_ws(' ', {zrodlo}))"
-              f" WHERE {cel.klucz} >= {od} AND {cel.klucz} <= {do} AND tsv IS NULL;"))
-            for od, do in czesci]
-        pol.rownolegle(zadania, watkow=min(len(zadania), cel.zakresow), timeout=86400)
-
-        zostalo = pol.liczba(f"SELECT count(*) FROM {cel.pelna} WHERE tsv IS NULL;")
-        if zostalo:
-            raise SystemExit(f"{cel.pelna}: po wypełnieniu wciąż {zostalo} wierszy bez tsv")
-        wypelnione[cel.pelna] = brakuje
-        pol.pisz(f"{cel.pelna}: wypełnione {brakuje}")
-    metryka["wypelnione_tsv"] = wypelnione
-
-
-def krok_wyzwalacze(metryka: dict) -> None:
-    """Dopiero po wypełnieniu — inaczej każdy wiersz liczyłby tsvector dwa razy."""
-    pol.pisz("wyzwalacze utrzymujące `tsv`")
-    for cel in CELE_TSV:
-        argumenty = ", ".join(f"'{k}'" for k in cel.kolumny)
-        pol.wykonaj(
-            f"DROP TRIGGER IF EXISTS {cel.wyzwalacz} ON {cel.pelna};\n"
-            f"CREATE TRIGGER {cel.wyzwalacz} BEFORE INSERT OR UPDATE ON {cel.pelna}\n"
-            f"  FOR EACH ROW EXECUTE FUNCTION wspolne.tsv_odswiez({argumenty});")
-    metryka["wyzwalacze"] = [c.wyzwalacz for c in CELE_TSV]
-
-
-def krok_gin(metryka: dict) -> None:
-    pol.pisz("GIN nad `tsv` — najdłuższy krok etapu")
-    pol.plik(INDEKSY / "11-gin.sql", timeout=86400)
-    metryka["gin"] = "ok"
-
-
-def krok_trigram(metryka: dict) -> None:
-    pol.pisz("trigramy — tytuł aktu, nazwa sądu, sygnatura")
-    pol.plik(INDEKSY / "11-trigram.sql", timeout=86400)
-    metryka["trigram"] = "ok"
-
-
-def krok_tor_doslowny(metryka: dict) -> None:
-    pol.pisz("tor dosłowny — funkcja wspolne.przepis_doslownie")
-    pol.wykonaj(pol.bloki(INDEKSY / "11-tor-doslowny.sql")["funkcja"])
-    wzorce = pol.wiersze(pol.bloki(INDEKSY / "11-tor-doslowny.sql")["wzorce"])
-    for w in wzorce:
-        pol.pisz(f"  {w['zapytanie']:16s} → {w['trafien']} trafień")
-    metryka["wzorce_adresowane"] = {w["zapytanie"]: int(w["trafien"]) for w in wzorce}
-
-
 def krok_analiza(metryka: dict) -> None:
     pol.pisz("ANALYZE — bez tego planista nie sięgnie po nowe indeksy")
     for cel in CELE_TSV:
@@ -229,12 +147,6 @@ def krok_analiza(metryka: dict) -> None:
 KROKI = {
     "funkcje": lambda m: krok_funkcje(),
     "btree": krok_btree,
-    "kolumny": krok_kolumny_tsv,
-    "wypelnienie": krok_wypelnienie,
-    "wyzwalacze": krok_wyzwalacze,
-    "gin": krok_gin,
-    "trigram": krok_trigram,
-    "tor-doslowny": krok_tor_doslowny,
     "analiza": krok_analiza,
 }
 
@@ -250,7 +162,6 @@ WZORCE = (
     ("plan-sygnatura", "sygnatura III CZP 34/20", 5.0),
     ("plan-przepis-glowny", "komplet orzecznictwa do art. 415 k.c.", 50.0),
     ("plan-stan-tezy", "liść repozytorium wg stanu tezy", 50.0),
-    ("plan-pelnotekstowe", "„odpowiedzialność za zwierzęta”", 200.0),
 )
 
 

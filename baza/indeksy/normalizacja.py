@@ -13,7 +13,7 @@ Wzorcem jest `baza/segmentacja/tor_doslowny.py`:
 Tutaj jest ta sama reguła w Pythonie, a w `00-funkcje.sql` jej odpowiednik jako
 funkcja `wspolne.numer_doslowny` (IMMUTABLE, więc nadaje się na indeks funkcyjny).
 Zgodność obu postaci sprawdza `testy/test_normalizacja.py` (Python) oraz
-`porownaj_tor_doslowny.py` (Python wobec bazy).
+`sprawdz_zgodnosc_normalizacji.py` (Python wobec bazy).
 """
 from __future__ import annotations
 

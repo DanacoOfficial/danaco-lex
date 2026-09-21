@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""API LEX v2 — zgodne z kontraktem api_lex.py, nad nową bazą PostgreSQL `lex`.
+"""⛔ USŁUGA PRACUJE NA NIEPEŁNEJ BAZIE — DO PRZEBUDOWY PO DOMKNIĘCIU BAZY.
+
+Wektory pokrywają 5 % przepisów i 0 % orzecznictwa; indeksy GIN skasowane
+18.09.2026. Wyniki nie są miarodajne. Szczegóły i plan: UWAGA-NIEPELNA-BAZA.md
+w tym katalogu. Nie rozbudowywać, nie odtwarzać indeksów pełnotekstowych.
+API LEX v2 — zgodne z kontraktem api_lex.py, nad nową bazą PostgreSQL `lex`.
 
 Zastępuje usługę danaco-lex-api (lex.db, 10.66.0.2:8761) tym samym zestawem tras
 i tym samym kształtem odpowiedzi, żeby klienci nie wymagali zmian:
