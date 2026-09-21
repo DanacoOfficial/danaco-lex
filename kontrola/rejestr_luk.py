@@ -227,7 +227,7 @@ POZYCJE = [
         "tresc-orzeczen",
         KRYTYCZNA,
         "Orzeczenia bez treści, które mają sygnaturę i datę — dopasowalne do plików "
-        "źródłowych (pomiar: kontrola/pokrycie_tresci_orzeczen.py)",
+        "źródłowych — treść bierze się z plików biblioteki, bo paczki zdjęto)",
         """select count(*) from orzecznictwo.orzeczenie
            where coalesce(znakow_tresci, 0) = 0
              and sygnatura_norm is not null and data_orzeczenia is not null""",
