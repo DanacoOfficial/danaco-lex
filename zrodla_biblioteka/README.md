@@ -110,9 +110,11 @@ nie weźmie go za pełne orzeczenie.
 
 ## Pliki bez sygnatury
 
-Korpus starej bazy niesie orzeczenia, którym nikt nie zapisał sygnatury. Ich treść jest
-pełna, więc stoją w swojej instancji i roczniku pod nazwą `bez-sygnatury_<data>_<odcisk>.txt`
-— odcisk to osiem znaków skrótu treści, żeby nazwa była jednoznaczna. Krótkie tezy
+Korpus starej bazy niesie dokumenty, którym nikt nie zapisał sygnatury. Ich treść jest
+pełna, więc stoją w swojej gałęzi i roczniku pod nazwą `bez-sygnatury_<data>_<odcisk>.txt`
+— odcisk to osiem znaków skrótu treści, żeby nazwa była jednoznaczna. Po rozdzieleniu
+21.09.2026 jest ich 111 865 w `interpretacje-podatkowe/` (pisma organów skarbowych,
+rozpoznane po treści) i 710 w `orzeczenia/`. Krótkie tezy
 redakcyjne bez sygnatury i bez uzasadnienia nie są orzeczeniem i leżą osobno,
 w `pismiennictwo/tezy-bez-orzeczenia/<rok>/`.
 
