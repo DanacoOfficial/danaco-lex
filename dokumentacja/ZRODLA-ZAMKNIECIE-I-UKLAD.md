@@ -14,7 +14,7 @@ Pomiar kompletności wobec wykazów wydawców (`kontrola/zamkniecie_zrodel.py`) 
 21.09 niewykonalny — wykazy skasowano; liczby braków niżej pochodzą z ostatniego pomiaru
 przed ich skasowaniem.
 
-**Biblioteka domknięta co do postaci**: 5 453 938 plików `.txt`, 130,8 GB, siedem gałęzi,
+**Biblioteka domknięta co do postaci**: 5 453 127 plików `.txt`, 130,8 GB, siedem gałęzi,
 ani jednego pliku innego niż `.txt`. Paczki starej bazy (29 GB) zdjęte po przepisaniu
 każdego rekordu na plik. Strażnik źródeł: poza biblioteką nie ma w projekcie materiału
 źródłowego prawa. Wady zmierzone plików, które są (oznaczenia jednostek, rozjazd organu,

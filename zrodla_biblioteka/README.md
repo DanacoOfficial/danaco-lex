@@ -11,13 +11,13 @@ Stan na 21.09.2026 (`kontrola/drzewo_zrodel.py`):
 | Gałąź | Plików `.txt` |
 |---|---:|
 | `akty` | 2 035 863 |
-| `orzeczenia` | 2 874 814 |
-| `interpretacje-podatkowe` | 488 273 |
+| `orzeczenia` | 2 874 191 |
+| `interpretacje-podatkowe` | 488 268 |
 | `pismiennictwo` | 45 729 |
 | `komentarze` | 8 049 |
 | `linie-orzecznicze` | 1 115 |
 | `wzory-pism` | 95 |
-| **razem** | **5 453 938** |
+| **razem** | **5 453 127** |
 
 ## Zasady
 
@@ -151,10 +151,11 @@ dociągnięty po ostatnim wczytaniu — wejdzie przy budowie bazy od nowa.
 Rozdział „Czego w bibliotece nie ma" mówi o pozycjach, których brakuje. Tu stoją wady
 **plików, które są** — zmierzone, nie oszacowane, każda z poleceniem, które ją przelicza.
 
-Umowa z rozdziału „Zasady" jest sprawdzona plik po pliku: na 5 453 938 plików trzyma ją
+Umowa z rozdziału „Zasady" jest sprawdzona plik po pliku: na 5 453 127 plików trzyma ją
 **każdy poza jednym** (`kontrola/umowa_biblioteki.py`, 21.09.2026 w nocy). Tym jednym jest
 zrzut autotezy o długości 199 bajtów — o jeden bajt krótszy od progu, z pełną treścią tezy.
-Dwa pliki zerowej długości w `pismiennictwo/tezy/tezy-urzedowe` zdjęto.
+Dwa pliki zerowej długości w `pismiennictwo/tezy/tezy-urzedowe` zdjęto, a 811 kopii
+stojących pod nazwą z licznikiem — po sprawdzeniu, że są kopią co do bajtu (naprawy 138, 139).
 
 | Wada | Ile | Czym zmierzone | Co z tym |
 |---|---:|---|---|
@@ -166,7 +167,6 @@ Dwa pliki zerowej długości w `pismiennictwo/tezy/tezy-urzedowe` zdjęto.
 | orzeczenie bez rozstrzygniętego szczebla sądu (`sady-powszechne-szczebel-nieustalony`) | 23 730 | `find` po gałęzi | metryczka mówi tylko „Sąd powszechny"; szczebla nie zgadujemy |
 | akt, w którym treść pliku różni się od treści w bazie | 31 886 z 164 423 | `kontrola/rozjazd_sklad_baza.py` | **co do jednego** te same pliki, z których naprawa 133 zdjęła napis „Pokaż całość" — zbiory pokrywają się bez reszty. Poza nimi 132 535 aktów zgadza się bajt w bajt, jeden różni się tylko białymi znakami. Biblioteka jest źródłem, baza idzie do zbudowania od nowa |
 | interpretacja, której `Sygnatura:` jest sygnaturą sądu administracyjnego (III SA/Gl 994/18) | 2 140 | `kontrola/umowa_biblioteki.py` (nazwa poza wzorem) + odczyt metryczki | treść to interpretacja (sprawdzone), więc plik stoi w swojej gałęzi; sygnaturę pomyliła baza zastana — sądowej sprawy o tę interpretację. Prawdziwej sygnatury nie da się odtworzyć z materiału, który mamy |
-| plik orzeczenia albo interpretacji o nazwie poza wzorem gałęzi | 2 306 w interpretacjach | `kontrola/umowa_biblioteki.py` | w większości przyrostek `-2` po zbiegu nazw z dawnych biegów oraz nazwy „bez-sygnatury_bez-daty_…"; pozycja jest jedna, nazwa niecanoniczna |
 | wiersz bazy z wadliwym adresem ELI (`MP/2000/0220469` — siedem cyfr pozycji z zerami wiodącymi) | 1 | `kontrola/rozjazd_sklad_baza.py` | pliku nie ma i mieć nie może; wiersz do rozstrzygnięcia przy budowie bazy od nowa |
 | akt, który jest w bibliotece, a którego baza nie zna | 1 079 | `kontrola/zgodnosc_galezi.py` | 4 w Dz.U./M.P., 1 069 w prawie miejscowym, 6 w resortowych; to pozycje dociągnięte po ostatnim wczytaniu — wejdą przy budowie bazy od nowa |
 

@@ -99,7 +99,7 @@ idą do `pismiennictwo/tezy-bez-orzeczenia/<rok>/`, orzeczenia do swoich instanc
 Portal MS treść i braki, SN, uzupełnienia SN — 806 plików, 29 GB) zdjęte z gałęzi
 orzeczeń: bieg 131 domknął przepisywanie (5 739 orzeczeń z sygnaturą, 112 308 bez
 sygnatury, 2,79 mln rekordów biblioteka już miała, 175 392 rozpoznane po treści).
-Biblioteka: 5 453 938 plików, 130,8 GB, zero plików spoza `.txt`.
+Biblioteka: 5 453 127 plików, 130,8 GB, zero plików spoza `.txt`.
 
 **Interpretacje wyszły z gałęzi orzeczeń** (naprawa 132). Paczka korpusu niesie obok
 wyroków interpretacje indywidualne, wiążące informacje stawkowe i akcyzowe oraz
@@ -212,9 +212,10 @@ nazywa się teraz `Organ:`, nie `Sąd:` — interpretację wydaje organ administ
 treści zdanie „źródłem tej pozycji jest teza" było nieprawdą, bo tezy tam nie ma —
 stoi w nich „baza zna tę pozycję wyłącznie z metryczki".
 
-**Umowa biblioteki sprawdzona plik po pliku i trzymana**: na 5 453 938 plików wszystkie
+**Umowa biblioteki sprawdzona plik po pliku i trzymana**: na 5 453 127 plików wszystkie
 poza jednym (zrzut autotezy 199 B, o bajt pod progiem) mają metryczkę, znacznik treści,
-jeden dokument na plik i żadnych dowiązań. Dwa pliki zerowej długości zdjęte.
+nazwę wedle wzoru gałęzi, jeden dokument na plik i żadnych dowiązań. Zdjęto dwa pliki
+zerowej długości i 811 kopii spod nazw z licznikiem.
 
 **Nazwy wróciły do wzoru** (naprawy 138 i 139). Dawne biegi przy zajętej nazwie dokładały
 licznik (`…_2020-03-10-2.txt`); umowa mówi: rozstrzyga odcisk treści. Przemianowano
