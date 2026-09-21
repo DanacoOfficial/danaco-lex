@@ -8,9 +8,11 @@ odcisk bywa złożony wyłącznie z cyfr (`…_2013-02-01_90267158.txt`) i wtedy
 i 139 takich nazw zrobiło się 778.
 
 Ten bieg poprzedza taki odcisk znacznikiem `odc-`, więc nazwa znów mówi prawdę:
-`…_2013-02-01_odc-90267158.txt`. Rusza wyłącznie pliki, których metryczka **nie ma**
-numeru DanacoLex albo ma inny niż liczba w nazwie — pliku, który baza zna pod nazwą,
-nie tyka.
+`…_2013-02-01_odc-90267158.txt`. Rusza **wyłącznie** pliki, w których liczba z nazwy
+**jest** odciskiem treści — sprawdzonym, nie domyślonym: osiem znaków i zgodność z
+`blake2b` pierwszych dwóch tysięcy znaków. Numer DanacoLex w nazwie zostaje nietknięty,
+nawet gdy metryczka nazywa go inaczej (`Identyfikator Danaco`, `Danaco ID`) albo nie ma
+go wcale — próba z 21.09.2026 pokazała, że 297 z 300 takich liczb to numery, nie odciski.
 
     python-lex baza/naprawy/140_odcisk_nie_udaje_numeru.py --na-sucho
     python-lex baza/naprawy/140_odcisk_nie_udaje_numeru.py --wykonaj
@@ -18,6 +20,7 @@ nie tyka.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import importlib.util
 import os
 import re
@@ -33,9 +36,9 @@ BIBLIOTEKA = KORZEN / "zrodla_biblioteka"
 GALEZIE = ("orzeczenia", "interpretacje-podatkowe")
 REJESTR = miejsca.roboczy("biblioteka") / "ODCISK-NIE-UDAJE-NUMERU-20260921.tsv"
 # `<cokolwiek>_<data>_<same cyfry>.txt` — liczba na końcu nazwy.
+# Odcisk to dokładnie osiem znaków szesnastkowych; liczba dłuższa nigdy nie jest odciskiem.
 W_LICZBA = re.compile(
-    r"^(?P<trzon>.+_(?:\d{4}-\d{2}-\d{2}|bez-daty))_(?P<liczba>\d{6,20})\.txt$")
-W_NUMER = re.compile(r"^DanacoLex:\s*(\d*)\s*$", re.MULTILINE)
+    r"^(?P<trzon>.+_(?:\d{4}-\d{2}-\d{2}|bez-daty))_(?P<liczba>\d{8})\.txt$")
 
 
 def main() -> int:
@@ -54,14 +57,16 @@ def main() -> int:
                     if not m:
                         continue
                     sciezka = Path(korzen) / nazwa
-                    with sciezka.open(encoding="utf-8", errors="replace") as plik:
-                        naglowek = plik.read(2000)
-                    numer = W_NUMER.search(naglowek)
-                    if numer and numer.group(1) == m.group("liczba"):
-                        liczby["numer-zgodny-z-metryczka"] += 1
-                        continue
-                    if numer and numer.group(1):
-                        liczby["numer-inny-niz-w-nazwie"] += 1
+                    bajty = sciezka.read_bytes()
+                    odciski = {
+                        hashlib.blake2b(bajty[:2000], digest_size=4).hexdigest(),
+                        hashlib.blake2b(
+                            bajty.decode("utf-8", "replace")[:2000].encode("utf-8"),
+                            digest_size=4).hexdigest(),
+                    }
+                    if m.group("liczba") not in odciski:
+                        # Liczba nie jest odciskiem — to numer DanacoLex. Zostaje.
+                        liczby["numer-nie-odcisk"] += 1
                         continue
                     cel = sciezka.with_name(f"{m.group('trzon')}_odc-{m.group('liczba')}.txt")
                     if cel.exists():
