@@ -18,7 +18,7 @@
 -- DELETE ... WHERE bieg = '…' na tabelach tego schematu. Kopii bazy nie ma.
 --
 -- Klucz aktu to trójka województwo-rok-pozycja, nie nazwa pliku.
--- Indeksy wyszukiwania (GIN, pełny tekst) zakłada osobny plik etapu 6,
+-- Indeksy wyszukiwania zakłada osobny plik etapu 6 (tor pełnotekstowy zdjęty 18.09.2026),
 -- z CONCURRENTLY. Tu stoją tylko klucze i indeksy wiążące.
 -- ---------------------------------------------------------------------------
 
