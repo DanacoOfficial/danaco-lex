@@ -86,6 +86,7 @@ Instancje w `orzeczenia/`: `sad-najwyzszy`, `naczelny-sad-administracyjny`,
 | czy nazwy i układ aktów trzymają regułę | `python-lex kontrola/kontrola_skladu.py` |
 | czy każdy plik ma metryczkę i znacznik treści | `python-lex kontrola/umowa_biblioteki.py` |
 | czy orzeczenia zgadzają się z bazą | `python-lex kontrola/pliki_orzeczen.py` |
+| czy treść aktu w pliku zgadza się z treścią w bazie | `python-lex kontrola/rozjazd_sklad_baza.py` (drugi argument — próba) |
 | czy akty oznaczają jednostki w treści | `python-lex kontrola/akty_bez_oznaczen.py` |
 | czy poza biblioteką nie leży materiał źródłowy | `python-lex kontrola/straznik_zrodel.py` |
 | czy orzeczenie stoi w gałęzi swojej instancji | `python-lex kontrola/rozjazd_organu.py` |
@@ -151,6 +152,8 @@ Dwa pliki zerowej długości w `pismiennictwo/tezy/tezy-urzedowe` zdjęto.
 | orzeczenie, którego metryczka nazywa inną instancję niż gałąź, w której stoi | 20 960 | `kontrola/rozjazd_organu.py` | **nie przenosimy**: myli się metryczka, nie katalog — kolumna `organ` bazy zastanej jest tam błędna (III Ca 1713/19, sygnatura Sądu Okręgowego, ma w metryczce Trybunał Konstytucyjny). Przy budowie bazy od nowa instancję rozstrzyga kod repertorium z sygnatury |
 | orzeczenie bez rozstrzygniętego szczebla sądu (`sady-powszechne-szczebel-nieustalony`) | 23 730 | `find` po gałęzi | metryczka mówi tylko „Sąd powszechny"; szczebla nie zgadujemy |
 | akt, w którym treść pliku różni się od treści w bazie | 31 886 z 164 423 | `kontrola/rozjazd_sklad_baza.py` | **co do jednego** te same pliki, z których naprawa 133 zdjęła napis „Pokaż całość" — zbiory pokrywają się bez reszty. Poza nimi 132 535 aktów zgadza się bajt w bajt, jeden różni się tylko białymi znakami. Biblioteka jest źródłem, baza idzie do zbudowania od nowa |
+| interpretacja, której `Sygnatura:` jest sygnaturą sądu administracyjnego (III SA/Gl 994/18) | 2 140 | `kontrola/umowa_biblioteki.py` (nazwa poza wzorem) + odczyt metryczki | treść to interpretacja (sprawdzone), więc plik stoi w swojej gałęzi; sygnaturę pomyliła baza zastana — sądowej sprawy o tę interpretację. Prawdziwej sygnatury nie da się odtworzyć z materiału, który mamy |
+| plik orzeczenia albo interpretacji o nazwie poza wzorem gałęzi | 2 306 w interpretacjach | `kontrola/umowa_biblioteki.py` | w większości przyrostek `-2` po zbiegu nazw z dawnych biegów oraz nazwy „bez-sygnatury_bez-daty_…"; pozycja jest jedna, nazwa niecanoniczna |
 | wiersz bazy z wadliwym adresem ELI (`MP/2000/0220469` — siedem cyfr pozycji z zerami wiodącymi) | 1 | `kontrola/rozjazd_sklad_baza.py` | pliku nie ma i mieć nie może; wiersz do rozstrzygnięcia przy budowie bazy od nowa |
 | akt, który jest w bibliotece, a którego baza nie zna | 1 079 | `kontrola/zgodnosc_galezi.py` | 4 w Dz.U./M.P., 1 069 w prawie miejscowym, 6 w resortowych; to pozycje dociągnięte po ostatnim wczytaniu — wejdą przy budowie bazy od nowa |
 

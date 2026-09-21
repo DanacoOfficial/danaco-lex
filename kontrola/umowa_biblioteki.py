@@ -12,7 +12,10 @@ to, co dotyczy **każdego** pliku biblioteki, w siedmiu gałęziach:
     a gałąź `pismiennictwo` jest z tego wymogu wyjęta: niesie zbiory o własnej postaci
     (teksty otwarte wyjęte z PDF-ów, zrzuty autotez, biuletyny) i umowa mówi o niej
     „wedle zbioru", nie „wedle metryczki",
-  * plik nie jest pusty (próg 200 B).
+  * plik nie jest pusty (próg 200 B),
+  * nazwa pliku trzyma wzór gałęzi: dla orzeczeń i interpretacji
+    `<sygnatura>_<data>[_<DanacoLex>].txt` albo `bez-sygnatury_<data>_<odcisk>.txt`
+    (nazwy aktów sprawdza `kontrola/kontrola_skladu.py`, co do publikatora).
 
 Pomiar, nie naprawa: wypisuje liczby i wykaz do katalogu biegów (`baza/miejsca.py`).
 Kod wyjścia 1, gdy którakolwiek wada jest niezerowa.
@@ -44,6 +47,12 @@ WYKAZ = miejsca.roboczy("biblioteka") / "UMOWA-BIBLIOTEKI.tsv"
 PROG_ZNAKOW = 200
 
 W_METRYCZKA = re.compile(r"^[A-ZĄĆĘŁŃÓŚŹŻ][^:\n]{1,40}:")
+# Nazwa pliku orzeczenia i interpretacji: sygnatura (ukośniki jako podkreślenia),
+# data i — gdy baza zna pozycję — numer DanacoLex. Pozycja bez sygnatury ma odcisk treści.
+W_NAZWA_SYGNATURY = re.compile(
+    r"^(?:[0-9A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż_.()-]+_\d{4}-\d{2}-\d{2}(?:_[0-9a-f]{8}|_\d+)?"
+    r"|bez-sygnatury_(?:\d{4}-\d{2}-\d{2}|bez-daty)_[0-9a-f]{8})\.txt$")
+GALEZIE_Z_SYGNATURA = ("orzeczenia", "interpretacje-podatkowe")
 W_TRESC = re.compile(r"^(Treść|Teza|Autoteza):", re.MULTILINE)
 
 
@@ -81,6 +90,9 @@ def zbadaj(katalog: str) -> tuple[Counter, list[str]]:
         if not W_TRESC.search(poczatek):
             liczby["bez-znacznika-tresci"] += 1
             wiersze.append(f"{wzgledna}\tbez-znacznika-tresci")
+        if wzgledna.parts[0] in GALEZIE_Z_SYGNATURA and not W_NAZWA_SYGNATURY.match(nazwa):
+            liczby["nazwa-poza-wzorem"] += 1
+            wiersze.append(f"{wzgledna}\tnazwa-poza-wzorem")
     return liczby, wiersze
 
 

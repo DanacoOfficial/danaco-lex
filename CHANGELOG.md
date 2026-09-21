@@ -132,6 +132,13 @@ prawa — idą do katalogu biegów, nie do biblioteki. Wyniki biegów, metryki i
 `polaczenie.py` też leżą poza projektem. Zdjęty plik orzeczenia schodzi do
 `zdjete/<data>-<powód>` w katalogu biegów, nie do kwarantanny w bibliotece.
 
+**Kontrola umowy sprawdza też nazwy** orzeczeń i interpretacji (wzór
+`<sygnatura>_<data>[_<DanacoLex>].txt` albo `bez-sygnatury_<data>_<odcisk>.txt`).
+W interpretacjach 2 306 nazw stoi poza wzorem — przyrostki `-2` po zbiegu nazw i nazwy
+bez daty. Osobno wyszło, że 2 140 interpretacji nosi w metryczce **sygnaturę sądu
+administracyjnego** zamiast własnej: treść jest interpretacją (sprawdzone), sygnaturę
+pomyliła baza zastana — wpisała numer sprawy sądowej o tę interpretację.
+
 **Ile pozycji baza już zna**: numer DanacoLex w nazwie pliku ma 2 529 904 orzeczeń
 i 193 024 interpretacji; bez numeru stoi 344 910 orzeczeń i 295 249 interpretacji —
 to materiał dociągnięty po ostatnim wczytaniu, do wprowadzenia przy budowie bazy od nowa.
