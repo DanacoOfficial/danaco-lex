@@ -11,14 +11,23 @@ zakładaj katalogów tego projektu — Operator kasuje to, co nie stoi u swojego
 | Ślad zmian | git i `CHANGELOG.md` — katalogu z rejestrami nie ma (21.09.2026) |
 | Klaster PostgreSQL (baza `lex`) | `bazy-danych/postgresql-18` |
 | Skład wektorowy Qdranta | `bazy-danych/qdrant/storage` |
-| Migawki Qdranta | `bazy-danych/qdrant-migawki` |
 | Archiwum WAL | `bazy-danych/wal-archiwum` |
 | Kopie zapasowe (cel skryptu) | `bazy-danych/kopie` |
 | Hasła i tokeny | `bazy-danych/sekrety` |
 | Obieg aktualizacji | `produkcja/aktualizacje` |
 | Odpisy jednostek systemd | `produkcja/jednostki` |
 
-Układ `zrodla/` (ustalony z Operatorem 19.09.2026): `akty/<publikator>/<rok>/<publikator>_<rok>_<pozycja>.txt` (jak repozytorium wydawcy, bez zer wiodących), `orzeczenia/<instancja>/<rok>/<sygnatura>_<data>_<DanacoLex>.txt` (w pliku metryczka, `Teza:`, `Autoteza:`, `Przepis:`, `Treść:`), `komentarze/<akt>/`, `linie-orzecznicze/<dziedzina>/`, `interpretacje-podatkowe/<rok>/`, `wzory-pism/<zbiór>/`. Podział wedle dziedzin prawa niesie baza na usłudze, nie katalog. Pliku w `zrodla/` nie nadpisuje się — wadliwy idzie do `zrodla/kwarantanna/`.
+Układ biblioteki (ustalony 19.09.2026, katalogi publikatorów pełnymi nazwami od 21.09):
+`akty/<publikator>/<rok>/<publikator>_<rok>_<pozycja>.txt` jak repozytorium wydawcy, bez zer
+wiodących; `orzeczenia/<instancja>/<rok>/<sygnatura>_<data>_<DanacoLex>.txt` z metryczką,
+`Teza:`, `Autoteza:`, `Treść:`; dalej `interpretacje-podatkowe/<rok>/`, `komentarze/<akt>/`,
+`linie-orzecznicze/<dziedzina>/`, `wzory-pism/<zbiór>/`, `pismiennictwo/`. Podział wedle
+dziedzin prawa niesie baza na usłudze, nie katalog. Pliku nie nadpisuje się w miejscu.
+Przełożenie skrótu publikatora na nazwę katalogu: `baza/nazwy_galezi.py`. Zasady i spis
+braków: `zrodla_biblioteka/README.md`.
+
+Wyniki biegów (wykazy plik po pliku) nie leżą w projekcie — ścieżkę podaje `baza/miejsca.py`.
+Kwarantanny ani katalogu z rejestrami nie ma: ślad zmian trzyma git i `CHANGELOG.md`.
 
 Poza projektem zostają tylko rzeczy, których przenieść się nie da: prawdziwe jednostki systemd
 w `/etc/systemd/system` (w projekcie są ich odpisy) oraz obraz Qdranta w składzie dockera.
