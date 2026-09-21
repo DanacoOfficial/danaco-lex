@@ -103,12 +103,10 @@ zdaniem prawdziwym co do tego, co jednak wiadomo:
 | „Treści nie ma u źródła — źródłem tej pozycji jest teza." | plik niesie tezę, pełnego tekstu nikt nie pobrał | 452 689 |
 | „Treści nie ma u źródła — baza zna tę pozycję wyłącznie z metryczki." | nie ma ani treści, ani tezy: znana jest sygnatura, sąd i data | 1 137 |
 
-Część plików w `orzeczenia/` niesie metryczkę i tezę, a w sekcji `Treść:` stoi zdanie
-„Treści nie ma u źródła — źródłem tej pozycji jest teza." Takich plików jest 452 689
-i powstały 21.09.2026 z materiału tezowego: redakcja opisała tezą orzeczenie, którego
-pełnego tekstu nikt nie pobrał. Plik jest w bibliotece, bo teza jest źródłem i ma prawo
-stać pod swoją sygnaturą; brak treści jest w nim powiedziany wprost, więc nikt nie weźmie
-go za pełne orzeczenie.
+Pliki tezowe powstały 21.09.2026 z materiału tezowego: redakcja opisała tezą orzeczenie,
+którego pełnego tekstu nikt nie pobrał. Plik jest w bibliotece, bo **teza jest źródłem**
+i ma prawo stać pod swoją sygnaturą; brak treści jest w nim powiedziany wprost, więc nikt
+nie weźmie go za pełne orzeczenie.
 
 ## Pliki bez sygnatury
 
