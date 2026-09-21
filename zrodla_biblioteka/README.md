@@ -120,8 +120,10 @@ rozpoznane po treści) i 710 w `orzeczenia/`. Krótkie tezy
 redakcyjne bez sygnatury i bez uzasadnienia nie są orzeczeniem i leżą osobno,
 w `pismiennictwo/tezy-bez-orzeczenia/<rok>/`.
 
-Gdy ta sama sygnatura i data mają w źródłach dwie różne treści, druga dostaje odcisk
-w nazwie (`<sygnatura>_<data>_<odcisk>.txt`). Nic się nie nadpisuje.
+Gdy ta sama sygnatura i data mają w źródłach dwie różne treści, druga dostaje **odcisk
+treści** w nazwie (`<sygnatura>_<data>_<odcisk>.txt`). Nic się nie nadpisuje. Licznika
+(`…-2.txt`) nie używamy: nie mówi nic o dokumencie i wyczerpuje się przy setkach pozycji —
+dawne nazwy z licznikiem przemianowała naprawa 138.
 
 ## Ile pozycji baza już zna
 
