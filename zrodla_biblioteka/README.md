@@ -57,6 +57,17 @@ Stan na 21.09.2026 (`kontrola/drzewo_zrodel.py`):
 | `wzory-pism/<zbiór>/` | wzory pism procesowych | `<nr>_<tytuł>.txt` |
 | `pismiennictwo/` | tezy, autotezy, piśmiennictwo otwarte, biuletyny SN, źródłowe wydania komentarzy | wedle zbioru |
 
+Zbiory w `pismiennictwo/` (każdy ma własną postać, bo taki przyszedł od źródła):
+
+| Zbiór | Plików | Co to jest |
+|---|---:|---|
+| `otwarte/` | 32 405 | pełne teksty z repozytoriów otwartych (bibliotekanauki, DOAJ, OAI), wyjęte z PDF-ów |
+| `tezy/autotezy-gpu/`, `tezy/autotezy/` | 10 908 | zrzuty autotez policzonych na GPU i sprawdzonych ręcznie, po orzeczeniu |
+| `komentarze-zrodlowe/` | 2 397 | źródłowe wydania komentarzy przed rozbiorem na artykuły |
+| `biuletyny-sn/` | 17 | biuletyny Izb Sądu Najwyższego |
+| `tezy-bez-orzeczenia/` | 1 | krótka teza redakcyjna bez sygnatury i bez uzasadnienia |
+| `tezy/tezy-urzedowe/` | 1 | pismo urzędowe („pigułka wiedzy") bez sygnatury |
+
 Katalogi publikatorów w `akty/` noszą pełne nazwy; skrót publikatora zostaje w nazwie
 pliku, bo tam jest oznaczeniem wydawcy:
 
