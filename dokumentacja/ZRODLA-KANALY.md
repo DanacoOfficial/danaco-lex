@@ -27,7 +27,7 @@ stoi w `ZRODLA-POBIERANIE-PRAKTYKA.md`.
 1. **`robots.txt` i regulaminów nie obchodzimy.** Ani podszyciem pod przeglądarkę,
    ani rozwiązywaniem wyzwania JavaScript. Kanał, który nie wydaje treści automatowi
    przedstawiającemu się uczciwie, jest **kanałem zamkniętym** — nie trudnym.
-   (Zasada Z22 z `PLAN-DOMKNIECIA-LEX-v3.md`.)
+   (Zasada z rejestru rozstrzygnięć: `DECYZJE-OPERATORA.md`.)
 2. **`User-Agent` sprawdzamy na równi z `robots.txt`.** Przy dopisywaniu nowego
    źródła pytanie „czy nasz klient mówi prawdę o tym, kim jest" jest częścią oceny
    legalności, nie szczegółem technicznym.
