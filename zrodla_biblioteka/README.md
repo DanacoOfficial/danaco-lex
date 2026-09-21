@@ -50,7 +50,7 @@ Stan na 21.09.2026 (`kontrola/drzewo_zrodel.py`):
 | Katalog | Co w nim leży | Nazwa pliku |
 |---|---|---|
 | `akty/<publikator>/<rok>/` | akty prawne wszystkich publikatorów | `<publikator>_<rok>_<pozycja>.txt` |
-| `orzeczenia/<instancja>/<rok>/` | orzeczenia z uzasadnieniem, tezą i autotezą | `<sygnatura>_<data>_<DanacoLex>.txt` |
+| `orzeczenia/<instancja>/<rok>/` | orzeczenia z uzasadnieniem, tezą i autotezą (sekcje `Teza:`, `Autoteza:`, `Treść:`) | `<sygnatura>_<data>_<DanacoLex>.txt` |
 | `interpretacje-podatkowe/<rok>/` | interpretacje i pisma organów podatkowych | `<sygnatura>_<data>_<DanacoLex>.txt` |
 | `komentarze/<akt>/` | komentarze rozebrane na artykuły | `art-<nr>_<autor>_<DanacoLex>.txt` |
 | `linie-orzecznicze/<dziedzina>/` | linie orzecznicze redakcji | `<tytuł>_<DanacoLex>.txt` |
