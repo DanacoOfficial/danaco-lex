@@ -22,9 +22,9 @@ Rejestr: `ewidencja/orzeczenia/PACZKI-WYKONANIE-20260921.tsv`.
 from __future__ import annotations
 
 import argparse
-import importlib.util
 import hashlib
 import html
+import importlib.util
 import io
 import json
 import os
@@ -46,7 +46,7 @@ ROBOCZE = miejsca.ROBOCZE
 WYKAZ_BAZY = Path(os.environ.get("DANACO_LEX_WYKAZ_BAZY", "")) if os.environ.get(
     "DANACO_LEX_WYKAZ_BAZY") else None
 BIBLIOTEKA = KORZEN / "zrodla_biblioteka" / "orzeczenia"
-KWARANTANNA = KORZEN / "kwarantanna" / "2026-09-21-paczki"
+KWARANTANNA = miejsca.ROBOCZE / "kopie-przed-zmiana" / "2026-09-21-paczki"
 REJESTR = ROBOCZE / "orzeczenia" / "PACZKI-WYKONANIE-20260921.tsv"
 PROG_KARTY = 2500          # plik biblioteki krótszy niż to i ze znamieniem karty = sama metryka
 GONT = 8

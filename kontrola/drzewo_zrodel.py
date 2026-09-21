@@ -18,15 +18,13 @@ ZRODLA = KORZEN / "zrodla_biblioteka"
 WYNIK = KORZEN / "dokumentacja" / "DRZEWO-BIBLIOTEKI.md"
 OPISY = {
     "akty": "akty prawne wedle publikatora i roku: `<publikator>_<rok>_<pozycja>.txt`",
-    "orzeczenia": "orzeczenia wedle instancji i roku: `<sygnatura>_<data>_<DanacoLex>.txt` z tezami i autotezami; obok resztki kanałów (paczki z rekordami spoza bazy)",
+    "orzeczenia": "orzeczenia wedle instancji i roku: `<sygnatura>_<data>_<DanacoLex>.txt` z tezami i autotezami; pliki bez numeru to pozycje, których baza jeszcze nie zna",
     "komentarze": "komentarze do przepisów wedle aktu: `art-<nr>_<autor>_<DanacoLex>.txt`",
     "linie-orzecznicze": "linie orzecznicze redakcji wedle dziedziny",
     "interpretacje-podatkowe": "interpretacje podatkowe wedle roku: `<sygnatura>_<data>_<DanacoLex>.txt` (eureka 1982–2016 bez numeru)",
     "wzory-pism": "wzory pism wedle zbioru: `<nr>_<tytuł>.txt`",
-    "pismiennictwo": "pozostałe piśmiennictwo: zbiory otwarte, Legalis, surowiec autotez GPU (poza bazą), tezy urzędowe Portalu MS",
-    "kwarantanna": "pliki odłożone: wadliwe, zastąpione, cudze pod numerem pozycji",
-    "poza-baza": "materiał kanałów pobierania spoza składu: teksty ujednolicone, półprodukty (do decyzji Operatora)",
-}
+    "pismiennictwo": "piśmiennictwo otwarte, źródłowe wydania komentarzy, autotezy i biuletyny Izb SN",
+        }
 
 
 def gb(n: int) -> str:

@@ -39,7 +39,7 @@ _spec_m.loader.exec_module(miejsca)
 ROBOCZE = miejsca.ROBOCZE
 BIBLIOTEKA = KORZEN / "zrodla_biblioteka" / "orzeczenia"
 ODNIESIENIE = KORZEN / "material-odniesienia"
-KWARANTANNA = KORZEN / "kwarantanna" / "2026-09-21-uzupelnienie-tresci"
+KWARANTANNA = miejsca.ROBOCZE / "kopie-przed-zmiana" / "2026-09-21-uzupelnienie-tresci"
 KLASYFIKACJA = ROBOCZE / "orzeczenia" / "KANALY-KLASYFIKACJA.tsv"
 REJESTR = ROBOCZE / "orzeczenia" / "KANALY-WYKONANIE-20260921.tsv"
 PROG_ZAWARCIA = 0.80

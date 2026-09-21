@@ -46,7 +46,7 @@ ORZECZENIA = BIBLIOTEKA / "orzeczenia"
 INTERPRETACJE = BIBLIOTEKA / "interpretacje-podatkowe"
 TEZY_URZEDOWE = BIBLIOTEKA / "pismiennictwo" / "tezy" / "tezy-urzedowe"
 TEZY_ZEBRANE = BIBLIOTEKA / "pismiennictwo" / "tezy" / "tezy-zebrane.jsonl"
-KWARANTANNA = KORZEN / "kwarantanna" / "2026-09-21-tezy"
+KWARANTANNA = miejsca.ROBOCZE / "kopie-przed-zmiana" / "2026-09-21-tezy"
 REJESTR = ROBOCZE / "orzeczenia" / "TEZY-WYKONANIE-20260921.tsv"
 
 INSTANCJE = (
