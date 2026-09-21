@@ -94,7 +94,7 @@ def main() -> int:
         "problemy": problemy,
         "liczby": biezace,
         "prog_spadku_wskaznika": PROG_SPADKU,
-        "uwaga": "kontrola wskaźnika trafień: kontrola/wskaznik_trafien.py; "
+        "uwaga": "kontrola wskaźnika trafień: produkcja/bramka/wskaznik_trafien.py; "
                  "rejestr luk: kontrola/rejestr_luk.py — spinane przez obieg",
     }
     print(json.dumps(wynik, ensure_ascii=False))

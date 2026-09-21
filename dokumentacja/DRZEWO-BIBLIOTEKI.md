@@ -1,6 +1,6 @@
 # Drzewo składu źródeł — Danaco LEX
 
-Stan na 2026-09-21 19:55 UTC, policzony z dysku (`kontrola/drzewo_zrodel.py`). Zasada: w `zrodla_biblioteka/` wyłącznie dokumenty `.txt`; wykazy w `ewidencja/`.
+Stan na 2026-09-21 21:07 UTC, policzony z dysku (`kontrola/drzewo_zrodel.py`). Zasada: w `zrodla/` wyłącznie dokumenty `.txt`; wykazy w `ewidencja/`.
 
 | Kategoria | Plików | Objętość | Zawartość |
 |---|---:|---:|---|
@@ -8,8 +8,8 @@ Stan na 2026-09-21 19:55 UTC, policzony z dysku (`kontrola/drzewo_zrodel.py`). Z
 | `interpretacje-podatkowe/` | 190 482 | 4,5 GB | interpretacje podatkowe wedle roku: `<sygnatura>_<data>_<DanacoLex>.txt` (eureka 1982–2016 bez numeru) |
 | `komentarze/` | 8 049 | 0,1 GB | komentarze do przepisów wedle aktu: `art-<nr>_<autor>_<DanacoLex>.txt` |
 | `linie-orzecznicze/` | 1 115 | 0,0 GB | linie orzecznicze redakcji wedle dziedziny |
-| `orzeczenia/` | 2 600 157 | 72,7 GB | orzeczenia wedle instancji i roku: `<sygnatura>_<data>_<DanacoLex>.txt` z tezami i autotezami; obok resztki kanałów (paczki z rekordami spoza bazy) |
-| `pismiennictwo/` | 45 732 | 3,5 GB | pozostałe piśmiennictwo: zbiory otwarte, Legalis, surowiec autotez GPU (poza bazą), tezy urzędowe Portalu MS |
+| `orzeczenia/` | 3 052 846 | 73,0 GB | orzeczenia wedle instancji i roku: `<sygnatura>_<data>_<DanacoLex>.txt` z tezami i autotezami; pliki bez numeru to pozycje, których baza jeszcze nie zna |
+| `pismiennictwo/` | 45 730 | 2,3 GB | piśmiennictwo otwarte, źródłowe wydania komentarzy, autotezy i biuletyny Izb SN |
 | `wzory-pism/` | 95 | 0,0 GB | wzory pism wedle zbioru: `<nr>_<tytuł>.txt` |
 
 ## `akty/`
@@ -94,16 +94,16 @@ Rozszerzenia: .txt 1 115
 
 ## `orzeczenia/`
 
-Rozszerzenia: .txt 2 599 354, .jsonl 658, .zst 145
+Rozszerzenia: .txt 3 052 043, .jsonl 658, .zst 145
 
-- `wojewodzkie-sady-administracyjne/` — 1 453 693
-- `naczelny-sad-administracyjny/` — 307 111
-- `sady-okregowe/` — 262 297
-- `sad-najwyzszy/` — 236 767
-- `sady-rejonowe/` — 135 187
-- `sady-apelacyjne/` — 94 807
+- `wojewodzkie-sady-administracyjne/` — 1 610 945
+- `naczelny-sad-administracyjny/` — 387 161
+- `sady-okregowe/` — 277 949
+- `sad-najwyzszy/` — 236 877
+- `sady-powszechne-szczebel-nieustalony/` — 205 677
+- `sady-rejonowe/` — 135 501
+- `sady-apelacyjne/` — 110 259
 - `krajowa-izba-odwolawcza/` — 48 018
-- `sady-powszechne-szczebel-nieustalony/` — 21 818
 - `trybunal-sprawiedliwosci-ue/` — 17 772
 - `trybunal-konstytucyjny/` — 12 000
 - `europejski-trybunal-praw-czlowieka/` — 6 259
@@ -117,10 +117,10 @@ Rozszerzenia: .txt 2 599 354, .jsonl 658, .zst 145
 
 ## `pismiennictwo/`
 
-Rozszerzenia: .txt 45 730, .zst 1, .jsonl 1
+Rozszerzenia: .txt 45 730
 
 - `otwarte/` — 32 405
-- `tezy/` — 10 913
+- `tezy/` — 10 911
 - `komentarze-zrodlowe/` — 2 397
 - `biuletyny-sn/` — 17
 
@@ -132,7 +132,7 @@ Rozszerzenia: .txt 95
 
 ## Kontrola zasady składu
 
-Plików innych niż `.txt` poza kwarantanną: **805**.
+Plików innych niż `.txt` poza kwarantanną: **803**.
 - `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/nowe/SR/2021.jsonl`
 - `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/nowe/SR/2017.jsonl`
 - `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/nowe/SR/2018.jsonl`

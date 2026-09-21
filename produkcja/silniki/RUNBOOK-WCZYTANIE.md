@@ -17,7 +17,7 @@ Dla każdego silnika domknięcia (G1–G7) zatwierdzonego przez orkiestrację
 5. **Wczytanie partiami** komendą z werdyktu. Zmiany schematu tylko
    `CREATE INDEX CONCURRENTLY`; nigdy `ALTER … GENERATED` na tabeli w użyciu.
 6. **Rejestr luk**: `kontrola/rejestr_luk.py` — pozycja domykana ma zejść do granicy.
-7. **Wskaźnik trafień**: `kontrola/wskaznik_trafien.py pomiar` — spadek > 1 pp
+7. **Wskaźnik trafień**: `produkcja/bramka/wskaznik_trafien.py pomiar` — spadek > 1 pp
    w którymkolwiek zestawie A1/A2/A3/C = pogorszenie.
 8. **Decyzja**:
    - poprawa lub bez zmian wskaźnika → zostaw, dopisz krok, commit narzędzia;

@@ -18,7 +18,7 @@ Trzy części, wszystkie bez usługi (moduły ładowane wprost z drzewa roboczeg
   regresje   zapytania opisowe z zestawu D (`bliskie`, `opisowe`) i tytuły
              jednostek z zestawu C mają nie zmienić rodzaju, adresy przepisów
              z A1 i A2 — zostać „przepis". Próbki odtwarzane z
-             `kontrola/wskaznik_trafien.py` (to samo ziarno). Porównanie z rozbiorem
+             `produkcja/bramka/wskaznik_trafien.py` (to samo ziarno). Porównanie z rozbiorem
              z HEAD: każda zmiana rodzaju jest wypisana.
 
   nie-sygnatury  zapisy podobne do sygnatury, które sygnaturą nie są (numery aktów

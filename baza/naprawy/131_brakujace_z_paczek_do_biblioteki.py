@@ -52,6 +52,9 @@ BIBLIOTEKA = KORZEN / "zrodla_biblioteka" / "orzeczenia"
 REJESTR = ROBOCZE / "orzeczenia" / "PACZKI-DOPISANE-20260921.tsv"
 PACZKI = n126.PACZKI
 INSTANCJE = n126.INSTANCJE
+# Rekord, którego treść zaczyna się od „Tezy" albo „Teza", jest tezą starej bazy,
+# nie orzeczeniem — nie ma sygnatury, bo jej nigdy nie miał.
+W_TEZA = re.compile(r"\s*Tez[ay]\b")
 
 _NAZWY: set[str] = set()
 _ODCISKI: set[int] = set()
@@ -117,6 +120,20 @@ def przetworz(zadanie: tuple[str, str]) -> tuple[Counter, list[str]]:
         instancja = n126.instancja_z_sadu(sad, d.get("sad_typ") or "", galaz)
         rok = (data or "")[:4] if re.fullmatch(r"\d{4}-\d{2}-\d{2}", data or "") else "rok-nieustalony"
         katalog = BIBLIOTEKA / instancja / rok
+        if not ma_metryke and W_TEZA.match(tekst):
+            # Rekord tezowy bez sygnatury: to teza, nie orzeczenie, więc nie staje
+            # w gałęzi orzeczeń. Idzie do piśmiennictwa, wedle roku.
+            katalog = KORZEN / "zrodla_biblioteka" / "pismiennictwo" / "tezy-bez-orzeczenia" / rok
+            nazwa = f"teza_{data or 'bez-daty'}_{odcisk}.txt"
+            czesci = ["Rodzaj: teza", f"Data: {data}", f"Źródło: {galaz}", "", "Teza:", tekst, ""]
+            cel = katalog / nazwa
+            if _WYKONAJ:
+                katalog.mkdir(parents=True, exist_ok=True)
+                cel = n126.wolna_sciezka(katalog, nazwa)
+                cel.write_text("\n".join(czesci), encoding="utf-8")
+            liczby["teza-bez-orzeczenia"] += 1
+            wiersze.append(f"{galaz}\t{sciezka}\t\t{data}\t{cel}")
+            continue
         if ma_metryke:
             trzon = re.sub(r"[^0-9A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż_.-]", "",
                            re.sub(r"[\s/]+", "_", syg.strip()))

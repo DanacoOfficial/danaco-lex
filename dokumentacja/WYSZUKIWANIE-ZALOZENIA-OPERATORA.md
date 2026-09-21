@@ -87,8 +87,8 @@ w `baza/naprawy/61_ciezka_kolumna_bez_blokady.py` jako wzorzec postępowania.
 
 ### Dlaczego — pomiar, nie przekonanie
 
-Zbiór odniesienia `kontrola/wskaznik/zapytania-D.jsonl`, pomiar
-`kontrola/wskaznik/ABLACJA-TOROW-20260915.json`. Każdy tor zdjęto po kolei
+Zbiór odniesienia `produkcja/bramka/zapytania-D.jsonl`, pomiar
+pomiar ablacji torów z 15.09.2026 (zrzut zdjęty 21.09, wynik opisany niżej). Każdy tor zdjęto po kolei
 i zmierzono, co zostaje.
 
 **Pytania opisowe** — tak pyta prawnik, gdy zna sprawę, a nie zna przepisu
