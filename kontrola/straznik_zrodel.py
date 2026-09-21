@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Strażnik źródeł — wykrywa materiał źródłowy prawa leżący poza katalogiem zrodla/.
+"""Strażnik źródeł — wykrywa materiał źródłowy prawa leżący poza biblioteką.
 
 Powstał, bo pliki nie są na bieżąco przenoszone do katalogu źródeł: materiał źródłowy zostaje
 w katalogach roboczych i w wynikach pracy agentów, a potem ktoś kasuje „katalog roboczy, który
@@ -8,14 +8,14 @@ budowana wielokrotnie i za każdym razem zostawało z niej mniej — dowodem jes
 prawa miejscowego województwa zachodniopomorskiego, dla których nie ma już żadnego PDF-a:
 przepadło źródło, został wytwór. Strażnik ma tę drogę zamknąć: uruchamiany przed kasowaniem
 czegokolwiek i w biegu kontrolnym, wypisuje każdy plik wyglądający na materiał źródłowy prawa,
-a leżący poza zrodla/, i kończy się kodem różnym od zera, gdy coś takiego znajdzie.
+a leżący poza `zrodla_biblioteka/`, i kończy się kodem różnym od zera, gdy coś takiego znajdzie.
 
 Użycie:
     python3 kontrola/straznik_zrodel.py                 # katalogi robocze projektu
     python3 kontrola/straznik_zrodel.py <katalog> ...   # wskazane katalogi (np. przed rm -rf)
     python3 kontrola/straznik_zrodel.py --tsv           # wykaz w TSV, do dalszej obróbki
 
-Kody wyjścia: 0 — czysto; 1 — znaleziono materiał źródłowy poza zrodla/; 2 — błąd wywołania.
+Kody wyjścia: 0 — czysto; 1 — materiał źródłowy poza biblioteką; 2 — błąd wywołania.
 """
 
 import os
@@ -88,7 +88,7 @@ def oznaczenie_aktu(sciezka, nazwa):
 
 
 def oznaczenia_w_zrodlach():
-    """Zbiór oznaczeń aktów, dla których w zrodla/ leży jakikolwiek plik."""
+    """Zbiór oznaczeń aktów, dla których w bibliotece leży jakikolwiek plik."""
     znane = set()
     for katalog, podkatalogi, pliki in os.walk(ZRODLA):
         podkatalogi[:] = [d for d in podkatalogi if d not in POMIJANE]
@@ -151,7 +151,7 @@ def przeszukaj(korzenie, znane):
                     continue
                 ozn = oznaczenie_aktu(sciezka, nazwa)
                 if ozn and ozn in znane:
-                    continue          # ten sam akt leży już w zrodla/ — wytwór, zostaje na miejscu
+                    continue          # ten sam akt leży już w bibliotece — wytwór, zostaje na miejscu
                 wytwor = bool(WYTWOR.search(sciezka))
                 znalezione.append((sciezka, rozmiar, powod, wytwor))
     znalezione.sort(key=lambda w: -w[1])
@@ -181,13 +181,13 @@ def main(argv):
             print(f"{sciezka}\t{rozmiar}\t{powod}\t{'wytwor-roboczy?' if wytwor else 'zrodlo'}")
     else:
         if not znalezione:
-            print("Strażnik źródeł: czysto — poza zrodla/ nie ma materiału źródłowego prawa.")
+            print("Strażnik źródeł: czysto — poza biblioteką nie ma materiału źródłowego prawa.")
         else:
-            print(f"Strażnik źródeł: {len(znalezione)} plików poza zrodla/ wygląda na materiał "
+            print(f"Strażnik źródeł: {len(znalezione)} plików poza biblioteką wygląda na materiał "
                   f"źródłowy prawa ({len(pewne)} do odzyskania, {len(watpliwe)} do rozstrzygnięcia).")
             print()
             if pewne:
-                print("DO ODZYSKANIA — przenieś do zrodla/ przed jakimkolwiek kasowaniem.")
+                print("DO ODZYSKANIA — przenieś do biblioteki przed jakimkolwiek kasowaniem.")
                 print("Wykaz katalogami; pełna lista plików: --tsv")
                 print()
                 grupy = {}

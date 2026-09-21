@@ -28,7 +28,7 @@ w kolumnie `skrot` w ogóle nie nosi.
 
 Źródła, w kolejności pierwszeństwa
 ----------------------------------
-1. `baza/dane-posrednie/skroty-v3/poprawka-skrotow.jsonl` — warstwa poprawki imienników
+1. `baza/segmentacja/skroty/poprawka-skrotow.jsonl` — warstwa poprawki imienników
    z `baza/segmentacja/rozwiazywanie_skrotow_v3.py`. Prostuje skróty przypięte do
    aktu-imiennika ze złego roku: `KKW` do Kodeksu karnego wykonawczego
    z **1969 r.** (uchylonego w 1998 r.) zamiast z 1997 r., `PrTel` i `RegSN`
@@ -74,8 +74,7 @@ from uslugi import wspolne
 # repozytorium. Kopia robocza zostaje jako zapas dla biegów, które ją odtwarzają.
 POPRAWKA_SKROTOW_REPO = (wspolne.KORZEN / "baza" / "segmentacja" / "skroty"
                          / "poprawka-skrotow.jsonl")
-POPRAWKA_SKROTOW_ROBOCZA = (wspolne.KORZEN / "baza" / "dane-posrednie" / "skroty-v3"
-                            / "poprawka-skrotow.jsonl")
+POPRAWKA_SKROTOW_ROBOCZA = wspolne.DZIENNIKI.parent / "skroty" / "poprawka-skrotow.jsonl"
 POPRAWKA_SKROTOW = (POPRAWKA_SKROTOW_REPO if POPRAWKA_SKROTOW_REPO.exists()
                     else POPRAWKA_SKROTOW_ROBOCZA)
 
@@ -414,7 +413,7 @@ class Slownik:
             "rdzeni": len(self._po_rdzeniu),
             "aliasow": len(self._alias_klucza),
             "poprawek_v3": self._poprawionych,
-            # Warstwa poprawki leży w `baza/dane-posrednie/`, poza repozytorium.
+            # Zapasowa kopia warstwy poprawki leży w katalogu biegów, poza repozytorium.
             # Gdy jej nie ma, słownik działa dalej, ale trzy skróty (`KKW`,
             # `PrTel`, `RegSN`) wracają do aktu-imiennika ze złego rocznika —
             # i to musi być widać, a nie tylko domyślać się z liczby poprawek.

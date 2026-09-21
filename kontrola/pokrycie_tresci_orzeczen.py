@@ -161,7 +161,8 @@ def tor_korpus(katalog: Path, klucze, pelny: bool) -> dict:
     """Korpus `korpus/<organ>/<rocznik>.jsonl.zst` — tor, z którego zbudowano wykaz.
 
     To największy tor źródeł (8,5 GB spakowane) i jedyny obejmujący wszystkie organy.
-    Ładowacz `baza/ladowanie/orzeczenia_tresc.py` czyta go po polu `tekst`, więc pomiar
+    Dawny ładowacz treści czytał go po polu `tekst` (zdjęty 21.09.2026 razem z materiałem
+    pośrednim), więc pomiar
     liczy dokładnie to, co wczytanie miałoby do dyspozycji.
     """
     pliki = sorted(katalog.rglob("*.jsonl.zst")) if katalog.exists() else []

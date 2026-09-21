@@ -2,11 +2,11 @@
 """Czy etap źródeł jest zamknięty: skład wobec wykazów wydawców i baza wobec składu.
 
 Jedno pytanie na kategorię: ile pozycji powinniśmy mieć (wykaz wydawcy albo horyzont
-kompletności), ile mamy w składzie `zrodla/`, ile wczytano do bazy. Kategoria bez wykazu
+kompletności), ile mamy w bibliotece, ile wczytano do bazy. Kategoria bez wykazu
 odniesienia jest tak oznaczona — wtedy kompletności nie da się stwierdzić, tylko zgodność
 składu z bazą.
 
-Wynik na wyjściu i w `ewidencja/ZAMKNIECIE-ZRODEL.md`. Kod wyjścia 1, gdy w którejkolwiek
+Wynik na wyjściu i w `dokumentacja/ZAMKNIECIE-ZRODEL.md`. Kod wyjścia 1, gdy w którejkolwiek
 kategorii czegoś brakuje.
 
     python-lex kontrola/zamkniecie_zrodel.py

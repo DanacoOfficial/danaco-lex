@@ -24,7 +24,7 @@ to JSON, nie ma stron, formularzy ani stylów. Nasłuch wyłącznie na 127.0.0.1
 
 Uruchomienie:
     nohup /danaco/programy/srodowiska/wiedza/bin/python -m uslugi.zapytania.usluga \
-        > dzienniki/usluga-zapytan.log 2>&1 &
+        > <katalog biegów>/dzienniki/usluga-zapytan.log 2>&1 &
 """
 from __future__ import annotations
 

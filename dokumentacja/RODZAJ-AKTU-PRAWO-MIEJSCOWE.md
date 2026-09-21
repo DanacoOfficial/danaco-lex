@@ -28,7 +28,7 @@ Rozkład tych aktów po słowie wydawcy:
 ## Skąd się to wzięło
 
 Ładowacz uzupełnia braki nagłówka danymi z wykazu wydawcy
-(`prawo_miejscowe_wczytaj.py`, funkcja `_uzupelnij`). Dla rodzaju aktu robił
+(dawny ładowacz prawa miejscowego, funkcja `_uzupelnij`). Dla rodzaju aktu robił
 jedno: przepisywał `wykaz["type"]` do `typ_surowy`. **Nie normalizował go do
 `typ`.** Gdy rozbiór nagłówka nie rozpoznał rodzaju z treści — a tak jest zawsze,
 gdy plik zaczyna się od skanu, tabeli albo urwanej pierwszej strony — akt

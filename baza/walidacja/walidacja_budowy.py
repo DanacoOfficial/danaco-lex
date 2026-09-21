@@ -7,7 +7,7 @@ Cztery grupy kontroli:
      kanonicznych plików; te same liczby sprawdzane w tablicach bazy.
   B. **Integralność** — zero niezwalidowanych więzów obcych, zero osieroconych
      tez, powołań, cytowań, komentarzy i linii; odwzorowanie stare `id` →
-     `danaco_id` z `zrodla/orzecznictwo/mapa-id-danaco.tsv`.
+     `danaco_id` z mapy identyfikatorów starej bazy (materiał zdjęty 21.09.2026).
   C. **Reguły wiążące** z `dokumentacja/STAN-BUDOWY.md` — tezy wczytane raz,
      autotezy wstrzymane poza publikacją, `klauzula_orzeczenia` v1 nieużyta,
      fragment uzasadnienia nie jest tezą (decyzja 43), graf cytowań.
@@ -42,6 +42,7 @@ Uruchomienie:
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import os
 import re
@@ -54,7 +55,12 @@ from pathlib import Path
 KORZEN = Path(__file__).resolve().parents[1]
 MANIFEST = KORZEN / "zrodla_biblioteka" / "wyciag" / "MANIFEST-BAZY.json"
 MAPA_ID = KORZEN / "zrodla_biblioteka" / "orzecznictwo" / "mapa-id-danaco.tsv"
-METRYKA_GRAF = KORZEN / "baza" / "dane-posrednie" / "METRYKA-graf.json"
+_spec_m = importlib.util.spec_from_file_location("miejsca", KORZEN.parent / "baza" / "miejsca.py")
+_miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(_miejsca)
+# Metryki biegów leżą poza repozytorium (baza/miejsca.py); gdy metryki nie ma,
+# pozycja walidacji mówi o tym wprost, zamiast udawać pomiar.
+METRYKA_GRAF = _miejsca.ROBOCZE / "METRYKA-graf.json"
 METRYKA_POWIAZANIA = KORZEN / "dzienniki" / "rozdz8-powiazania.json"
 METRYKA_KLAUZUL = KORZEN / "zrodla_biblioteka" / "poza-baza" / "klauzule" / "METRYKA-klauzula_orzeczenia-v2.json"
 WYNIK_JSON = KORZEN / "baza" / "walidacja" / "wynik.json"
@@ -104,7 +110,8 @@ OCZEKIWANE = {
 # `baza/naprawy/03_tezy_portal_odzysk.py` (`dzienniki/METRYKA-tezy-odzysk.json`).
 #
 # 908 464 nie jest „oczekiwaniem podkręconym pod pomiar" — wychodzi **ze
-# źródła** `zrodla/tezy/tezy-zebrane.jsonl` (1 107 478 rekordów; skan
+# źródła** zbiór tez `tezy-zebrane.jsonl` (1 107 478 rekordów, przepisany do biblioteki
+# naprawą 127 i zdjęty; skan
 # `dzienniki/tezy-skan-zrodla.log`) i rozlicza się co do sztuki:
 #
 #   baza zastana   950 369 = 752 129 wczytanych + 198 240 odkładu (Eureka)
@@ -116,7 +123,7 @@ OCZEKIWANE = {
 # Portal ma 43 887 = 23 102 (po `portal_id` wykazu v4) + 20 785 (po
 # jednoznacznej parze sygnatura + data); 774 nierozstrzygniętych to 593 pary
 # wieloznaczne i 181 bez dopasowania. Od 15.09 **obie drogi są w ładowaczu**
-# (`baza/ladowanie/tezy_wczytanie.py`), więc powtórzony bieg etapu 7 daje
+# (dawny ładowacz tez, zdjęty 21.09.2026), więc powtórzony bieg etapu 7 daje
 # 908 464, a nie 887 679 — liczba nie jest już związana z jednorazową naprawą.
 TEZY_WCZYTANE = 908_464
 # Odkład z dziennika **pierwszego** biegu etapu 7. Dziś w kolejce stoi 199 014
@@ -747,7 +754,7 @@ def reguly_wiazace(baza: Baza, raport: Raport, limit_s: int) -> dict:
         raport.zero("C", "`klauzula_orzeczenia` v1 nieużyta w budowie — tablice w bazie",
                     len(nazwy),
                     "; ".join(nazwy) if nazwy else
-                    "błędna w 100 % (kontrola S5); materiał leży w `zrodla/poza-baza/klauzule`")
+                    "błędna w 100 % (kontrola S5); materiał wykazów wydawcy zdjęty 21.09.2026")
 
     biegi_klauzul, blad = licz(
         baza, "wspolne.dziennik_biegow",
@@ -912,7 +919,7 @@ def sprawdz_graf(baza: Baza, raport: Raport, limit_s: int) -> dict:
             "kolumna `przeslanka` w `orzecznictwo.cytowanie`", "brak kolumny", CZERWONY,
             "reguły „do miar wpływu tylko 80 640 krawędzi\" nie da się sprawdzić ani "
             "wymusić na bazie: tablica niesie `zrodlo` i `pewnosc`, nie przesłankę. "
-            "Miara wpływu z `baza/dane-posrednie/graf-wplyw.tsv` policzona na pełnym grafie "
+            "Miara wpływu z `graf-wplyw.tsv` w katalogu biegów, policzona na pełnym grafie "
             f"({wynik.get('metryka_orzeczen_cytowanych')} orzeczeń cytowanych)")
     elif blad_k is not None:
         raport.dopisz("C", "graf — przesłanka krawędzi zapisana w bazie",
@@ -1098,7 +1105,7 @@ def formatuj(wartosc) -> str:
 # Kto domyka daną czerwoną kontrolę — dopisywane do sekcji „Co blokuje publikację".
 KTO_DOMYKA = [
     ("kolejka ręczna = 1 107 478",
-     "rozdz. 7 — `baza/ladowanie/tezy_wczytanie.py` ma zapisywać odkład do "
+     "rozdz. 7 — ładowacz tez ma zapisywać odkład do "
      "`wspolne.kolejka_reczna`, a nie tylko do metryki pliku"),
     ("`orzecznictwo.cytowanie` wobec metryki",
      "rozdz. 9.1 — agent grafu: policzyć, ile krawędzi odpadło na więzie obcym "

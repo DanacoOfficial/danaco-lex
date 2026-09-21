@@ -53,7 +53,7 @@ COMMENT ON COLUMN orzecznictwo.orzeczenie.wady IS
 
 -- Klucz naturalny rozdz. 6.1: (sygnatura_norm, data_orzeczenia, sad_id)
 -- z wyłączeniem wierszy oznaczonych duplikatem. Zakładany osobno, po
--- wczytaniu — patrz `baza/ladowanie/orzeczenia_wykaz.py --klucz-naturalny`.
+-- wczytaniu: klucz naturalny orzeczenia to (sygnatura_norm, data_orzeczenia, organ).
 
 CREATE INDEX IF NOT EXISTS orzeczenie_sygnatura_norm_idx
   ON orzecznictwo.orzeczenie (sygnatura_norm);

@@ -7,7 +7,8 @@ składów i muszą działać niezależnie od tego, który już stoi:
   postgresql  — skład docelowy planu (`wspolne.indeks`, `akty`, `orzecznictwo`,
                 `pismiennictwo`, `repozytorium`); stawia go osobne zlecenie
   pliki       — kanoniczne pliki biblioteki wraz z indeksami usługi z
-                `uslugi/indeksy/`; tryb przejściowy, dopóki PostgreSQL nie stanie
+                katalogu biegów; tryb przejściowy — indeksy zdjęto 21.09.2026,
+                więc do odtworzenia razem z nową warstwą wektorową
 
 Tryb rozpoznaje `tryb()`: gdy PostgreSQL odpowiada, idzie do PostgreSQL, w innym
 razie do plików. Kod wyżej nigdy nie zgaduje — pyta `tryb()` i zapisuje wynik
@@ -18,6 +19,7 @@ pochodzi wyłącznie ze składu, nic nie jest generowane ani streszczane.
 """
 from __future__ import annotations
 
+import importlib.util
 import io
 import json
 import os
@@ -30,10 +32,19 @@ from pathlib import Path
 from typing import Any
 
 KORZEN = Path(__file__).resolve().parents[1]
+_spec_m = importlib.util.spec_from_file_location("miejsca", KORZEN / "baza" / "miejsca.py")
+_miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(_miejsca)
+
 ZRODLA = KORZEN / "zrodla_biblioteka"
-WEKTORY = ZRODLA / "wyciag" / "wektory"
-INDEKSY = KORZEN / "uslugi" / "indeksy"
-DZIENNIKI = KORZEN / "dzienniki"
+# Etykiety wektorów i indeksy przejściowe usługi nie są źródłem prawa — w bibliotece
+# nie stoją. Poprzedni skład (`wyciag/wektory`, `uslugi/indeksy`) zdjęto 21.09.2026
+# razem z materiałem pośrednim; nowa warstwa wektorowa policzy je w katalogu biegów.
+# Każdy odczyt jest osłonięty `.exists()`, więc usługa działa bez nich — odpowiada
+# wtedy z PostgreSQL-a i Qdranta.
+WEKTORY = _miejsca.roboczy("wektory")
+INDEKSY = _miejsca.roboczy("indeksy-uslugi")
+DZIENNIKI = _miejsca.roboczy("dzienniki")
 
 QDRANT = os.environ.get("LEX_QDRANT", "http://127.0.0.1:6333")
 MODEL_ZANURZEN = os.environ.get("LEX_MODEL", "/danaco/programy/modele/embedder")
@@ -52,7 +63,7 @@ PG_PRZYROSTEK = os.environ.get("LEX_PG_PRZYROSTEK", "")
 # a usługa nie może w tym czasie zwracać pustych odpowiedzi „z bazy".
 TABELE_TRESCI = ("akty.jednostka", "orzecznictwo.orzeczenie")
 
-# Kanoniczne pliki źródeł (zrodla/DRZEWO.md, stan 15.09.2026).
+# Kanoniczne pliki biblioteki (dokumentacja/DRZEWO-BIBLIOTEKI.md).
 P_AKTY_WYKAZ = ZRODLA / "akty-prawne" / "wykaz" / "akty-wykaz.jsonl"
 P_AKTY = ZRODLA / "akty-prawne" / "wykaz" / "akty" / "akty.0001.jsonl.zst"
 P_ARTYKULY = sorted((ZRODLA / "przepisy" / "artykuly").glob("artykuly.*.jsonl.zst"))

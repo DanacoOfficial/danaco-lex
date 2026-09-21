@@ -175,7 +175,7 @@ to deklaracja polskiego wydawcy, że akt wdraża daną dyrektywę.
 | `pozyskiwanie/eurlex/pobierz_akty_ue.py` | treść; wznawialny, dzielony na maszyny |
 | `pozyskiwanie/eurlex/dociag_ue.py` | dociąg: odpowiedzi 300 i akty tylko w PDF |
 | `baza/schematy/41_prawo_ue.sql` | schemat `prawo_ue_budowa` |
-| `baza/ladowanie/prawo_ue_wczytaj.py` | wczytanie partiami z commitem |
+| ładowacz prawa UE (zdjęty 21.09.2026, do napisania pod pliki biblioteki) | wczytanie partiami z commitem |
 | `baza/ladowanie/prawo_ue_eurovoc_z_podstawy.py` | EuroVoc dla wersji skonsolidowanych |
 
 Wszystkie są wznawialne i pomijają to, co już leży — bieg da się przerwać
@@ -206,4 +206,4 @@ i podjąć bez strat.
 5. **Odświeżanie.** Dziennik Urzędowy UE wychodzi codziennie. Bieg przyrostowy
    nie jest jeszcze wpięty w obieg aktualizacji — `wykaz_celex_ue.py` trzeba
    puścić na bieżącym roczniku (plik rocznika usunąć, żeby przeliczył), potem
-   `pobierz_akty_ue.py` i `prawo_ue_wczytaj.py`, które biorą wyłącznie nowe.
+   pobieranie i ładowanie prawa UE, które biorą wyłącznie nowe pozycje.

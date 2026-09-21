@@ -4,7 +4,7 @@
 Uruchamiać interpreterem wiedza (psycopg + onnxruntime + numpy):
   LEX_DSN="host=127.0.0.1 dbname=lex user=lex_budowa" \
   /danaco/programy/srodowiska/wiedza/bin/python3 \
-  baza/wektory/wektory_jednostki_pokrycie_test.py
+  baza/wektory/sprawdzian_wektory_jednostek.py
 
 Weryfikuje bramkę domknięcia:
   (1) reguła frazy zasadniczej sprawdzona na 300 jednostkach (złoty standard),

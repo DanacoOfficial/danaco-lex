@@ -13,7 +13,7 @@ Precyzja przypięcia = punktów poprawnych / punktów weryfikowalnych. Kontrole 
 
 Uruchomienie (interpreter lex — psycopg; etap wektor woła się osobno interpreterem wiedza):
   LEX_DSN="host=127.0.0.1 dbname=lex user=lex_budowa" \\
-  /danaco/programy/srodowiska/lex/bin/python3 baza/wektory/wektory_tezy_test.py \\
+  /danaco/programy/srodowiska/lex/bin/python3 baza/wektory/sprawdzian_wektory_tezy.py \\
       --etykiety <plik.jsonl> --wektory <plik.f32>
 """
 from __future__ import annotations
@@ -31,7 +31,7 @@ from pathlib import Path
 
 import wektory_tezy as wt  # skrypt naprawy w tym samym katalogu
 
-KORZEN = Path(__file__).resolve().parents[1]
+KORZEN = Path(__file__).resolve().parents[2]
 PY_LEX = "/danaco/programy/srodowiska/lex/bin/python3"
 PY_WIEDZA = "/danaco/programy/srodowiska/wiedza/bin/python3"
 SKRYPT = KORZEN / "baza" / "wektory" / "wektory_tezy.py"

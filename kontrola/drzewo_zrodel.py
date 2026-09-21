@@ -2,7 +2,7 @@
 """Opis drzewa biblioteki liczony z dysku — do `dokumentacja/DRZEWO-BIBLIOTEKI.md`.
 
 Dla każdej kategorii najwyższego poziomu: liczba plików, objętość, rozszerzenia i podkatalogi drugiego poziomu.
-Na końcu kontrola zasady składu: pliki inne niż `.txt` w `zrodla/` (poza kwarantanną) są wymienione z nazwy.
+Na końcu kontrola zasady biblioteki: pliki inne niż `.txt` są wymienione z nazwy.
 
     python3 kontrola/drzewo_zrodel.py
 """

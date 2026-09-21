@@ -19,7 +19,7 @@ KORZEN="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PYTON="${LEX_PYTHON:-/danaco/programy/srodowiska/wiedza/bin/python}"
 ADRES="${LEX_ADRES:-127.0.0.1}"
 PORT="${LEX_PORT:-8713}"
-DZIENNIK="${LEX_DZIENNIK:-$KORZEN/dzienniki/usluga-zapytan.log}"
+DZIENNIK="${LEX_DZIENNIK:-${DANACO_LEX_ROBOCZE:-${TMPDIR:-/tmp}}/danaco-lex-biegi/dzienniki/usluga-zapytan.log}"
 PODSTAWA="http://$ADRES:$PORT"
 
 pid_uslugi() { pgrep -f "uslugi\.zapytania\.usluga" || true; }

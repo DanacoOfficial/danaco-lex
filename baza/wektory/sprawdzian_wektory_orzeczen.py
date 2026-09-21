@@ -12,7 +12,7 @@ Weryfikuje GRANICĘ zadania i precyzję rozbioru na losowej próbie RDZENIA:
 
 Uruchomienie (interpreter wiedza, DSN z LEX_DSN, suchy bieg — 0 zapisu do bazy/Qdrant):
   LEX_DSN="host=127.0.0.1 dbname=lex user=lex_budowa" \\
-  /danaco/programy/srodowiska/wiedza/bin/python3 wektory_orzeczenia_test.py
+  /danaco/programy/srodowiska/wiedza/bin/python3 sprawdzian_wektory_orzeczen.py
 """
 from __future__ import annotations
 
@@ -24,7 +24,11 @@ import sys
 import tempfile
 from pathlib import Path
 
-import psycopg
+import pytest
+
+# Sterownik PostgreSQL-a stoi tylko w środowisku `lex`; w biegu kontrolnym testy
+# dotykające bazy się pomijają, zamiast wywalać zbieranie testów.
+psycopg = pytest.importorskip("psycopg")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import wektory_orzeczenia as wo

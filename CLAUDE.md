@@ -54,9 +54,14 @@ kilkadziesiąt minut), `DROP`/`TRUNCATE` bez kopii, indeksy bez `CONCURRENTLY`.
 
 ## Stan zabezpieczeń
 
-Sprawdź, zanim ruszysz cokolwiek dużego: czy w `bazy-danych/kopie` jest pełna kopia i czy
-`bazy-danych/qdrant-migawki` ma świeże migawki. Jeżeli nie — najpierw kopia, potem robota.
-Kopię robi `baza/kopia/kopia_zapasowa.sh`, migawkę Qdranta `POST /collections/<nazwa>/snapshots`.
+Sprawdź, zanim ruszysz cokolwiek dużego: czy w `bazy-danych/kopie` jest pełna kopia bazy.
+Stan na 21.09.2026 — jedna, fizyczna, z 18.09 (`20260918T190140Z`, 46 GB). Kopię robi
+`baza/kopia/kopia_zapasowa.sh`.
+
+**Migawek Qdranta nie ma.** Skasowano je 21.09.2026: obejmowały dwie kolekcje z siedmiu
+i były sprzed przebudowy. Warstwa wektorowa idzie do policzenia od nowa (krótkie wektory),
+więc migawka starej postaci niczego nie ratuje. Nową robi się przez
+`POST /collections/<nazwa>/snapshots`, gdy kolekcja jest już warta zachowania.
 
 ## Praca równoległa
 
@@ -78,5 +83,5 @@ skrypty toru, klasę `TorPelnotekstowy`, kolumnę `akty.brzmienie.tsv` i wyzwala
 `brzmienie_tsv_odswiez`. Usługi odpowiadają torem wektorowym i dosłownym — zwracają
 mniej niż przed zmianą i **tak ma być**. Zgłoszenie „czegoś brakuje, usługa działa
 gorzej" nie jest podstawą do przywracania; podstawą byłby wyłącznie nowy pomiar na
-`kontrola/wskaznik/zapytania-D.jsonl`. Liczby i pełne uzasadnienie:
+`produkcja/bramka/zapytania-D.jsonl`. Liczby i pełne uzasadnienie:
 `dokumentacja/WYSZUKIWANIE-ZALOZENIA-OPERATORA.md`, rozdział „Tor pełnotekstowy zdjęty".

@@ -166,7 +166,7 @@ Dopóki układ się nie zmieni, obowiązuje to:
 | pliki odłożone przed naprawą | `zrodla_biblioteka/kwarantanna/<data>-<naprawa>/` |
 | surowiec starej bazy i paczki pobrań | `zrodla_biblioteka/poza-baza/` i `poza-baza/` (zdjęte 21.09.2026) |
 | baza danych | `bazy-danych/postgresql-18` (PostgreSQL), `bazy-danych/qdrant` (wektory) |
-| kopie | `bazy-danych/kopie` (pełna kopia bazy 18.09, 46 GB), `bazy-danych/qdrant-migawki` (15.09, dwie kolekcje z sześciu), `bazy-danych/wal-archiwum` (19 GB) |
+| kopie | `bazy-danych/kopie` (pełna kopia bazy 18.09, 46 GB), `bazy-danych/wal-archiwum` (19 GB); migawek Qdranta nie ma — skasowane 21.09.2026 jako sprzed przebudowy |
 | kod | `baza/` (budowa), `kontrola/` (pomiary), `uslugi/` i `most/` (silnik i API), `produkcja/` |
 
 ### Co jest nie na swoim miejscu

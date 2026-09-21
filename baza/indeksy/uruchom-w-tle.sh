@@ -7,12 +7,11 @@
 #   ./uruchom-w-tle.sh wszystko   — 10, potem 11 (11 rusza tylko, gdy 10 się udało)
 #   ./uruchom-w-tle.sh gotowosc   — sprawdzenie na pierwszym planie, nic nie zmienia
 #
-# Dziennik trafia do dzienniki/<etap>-RRRRMMDD-GGMM.log, numer procesu na ekran.
+# Dziennik trafia do katalogu biegów (baza/miejsca.py): <etap>-RRRRMMDD-GGMM.log.
 set -euo pipefail
 
 INDEKSY="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-KORZEN="$(cd "$INDEKSY/../.." && pwd)"
-DZIENNIKI="$KORZEN/dzienniki"
+DZIENNIKI="${DANACO_LEX_ROBOCZE:-${TMPDIR:-/tmp}}/danaco-lex-biegi/dzienniki"
 ZNACZNIK="$(date +%Y%m%d-%H%M)"
 
 mkdir -p "$DZIENNIKI"

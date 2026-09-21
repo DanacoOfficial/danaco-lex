@@ -23,7 +23,13 @@ import terytorium_strony_aktu as tsa
 
 @pytest.fixture(scope="module")
 def rejestr():
-    drzewo = lt.DrzewoTerytorialne(lt.domyslny_terc())
+    # Rejestr TERC (GUS) leży w katalogu biegów, nie w repozytorium — gdy go tam nie ma,
+    # test się pomija, a nie wywala zbierania.
+    try:
+        terc = lt.domyslny_terc()
+    except FileNotFoundError as brak:
+        pytest.skip(str(brak))
+    drzewo = lt.DrzewoTerytorialne(terc)
     return tsa.Rejestr(drzewo, tno.Odmiana(drzewo)), drzewo
 
 
