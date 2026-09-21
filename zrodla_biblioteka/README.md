@@ -140,6 +140,7 @@ Dwa pliki zerowej długości w `pismiennictwo/tezy/tezy-urzedowe` zdjęto.
 | plik orzeczenia w bibliotece, którego baza nie zna | 10 | `kontrola/pliki_orzeczen.py` | do rozstrzygnięcia przy budowie bazy od nowa |
 | orzeczenie, którego metryczka nazywa inną instancję niż gałąź, w której stoi | 20 960 | `kontrola/rozjazd_organu.py` | **nie przenosimy**: myli się metryczka, nie katalog — kolumna `organ` bazy zastanej jest tam błędna (III Ca 1713/19, sygnatura Sądu Okręgowego, ma w metryczce Trybunał Konstytucyjny). Przy budowie bazy od nowa instancję rozstrzyga kod repertorium z sygnatury |
 | orzeczenie bez rozstrzygniętego szczebla sądu (`sady-powszechne-szczebel-nieustalony`) | 23 730 | `find` po gałęzi | metryczka mówi tylko „Sąd powszechny"; szczebla nie zgadujemy |
+| akt, w którym treść pliku różni się od treści w bazie | 17 % próby 4 000 | `kontrola/rozjazd_sklad_baza.py - 4000` | w każdym przypadku **plik jest dłuższy** (baza niesie starsze, krótsze brzmienie, np. bez nagłówka wydania); biblioteka jest źródłem, baza idzie do zbudowania od nowa |
 | akt, który jest w bibliotece, a którego baza nie zna | 1 079 | `kontrola/zgodnosc_galezi.py` | 4 w Dz.U./M.P., 1 069 w prawie miejscowym, 6 w resortowych; to pozycje dociągnięte po ostatnim wczytaniu — wejdą przy budowie bazy od nowa |
 
 Pisma organów podatkowych, które biegi 126 i 131 wstawiły do gałęzi orzeczeń (interpretacje

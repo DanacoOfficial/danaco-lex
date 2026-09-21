@@ -64,12 +64,16 @@ def odciski(tekst: str) -> tuple[str, str]:
 
 
 def main() -> None:
-    wynik = sys.argv[1] if len(sys.argv) > 1 else None
+    # Pierwszy argument: plik wyniku. Drugi: ile aktów sprawdzić (próba zamiast całości —
+    # pełny bieg czyta 164 tys. plików i trwa kilkanaście minut).
+    wynik = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] != "-" else None
+    ile = int(sys.argv[2]) if len(sys.argv) > 2 else 0
     con = psycopg.connect(os.environ.get("DANACO_LEX_DSN",
                                         "host=127.0.0.1 dbname=lex user=lex_budowa"))
     licznik = {"zgodny": 0, "biale": 0, "rozjazd": 0, "brak-pliku": 0}
     wiersze = []
-    for eli, md5_baza, md5_baza_zwarty, dl_baza in con.execute(ZAPYTANIE):
+    zapytanie = ZAPYTANIE + (f" LIMIT {ile}" if ile else "")
+    for eli, md5_baza, md5_baza_zwarty, dl_baza in con.execute(zapytanie):
         plik = sciezka_skladu(eli)
         if not os.path.exists(plik):
             licznik["brak-pliku"] += 1
