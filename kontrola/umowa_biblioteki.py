@@ -49,9 +49,14 @@ PROG_ZNAKOW = 200
 W_METRYCZKA = re.compile(r"^[A-ZĄĆĘŁŃÓŚŹŻ][^:\n]{1,40}:")
 # Nazwa pliku orzeczenia i interpretacji: sygnatura (ukośniki jako podkreślenia),
 # data i — gdy baza zna pozycję — numer DanacoLex. Pozycja bez sygnatury ma odcisk treści.
+# Data bywa nieznana — wtedy w jej miejscu stoi „bez-daty"; to postać dopuszczona,
+# bo mówi prawdę zamiast zmyślać dzień.
 W_NAZWA_SYGNATURY = re.compile(
-    r"^(?:[0-9A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż_.()-]+_\d{4}-\d{2}-\d{2}(?:_[0-9a-f]{8}|_\d+)?"
-    r"|bez-sygnatury_(?:\d{4}-\d{2}-\d{2}|bez-daty)_[0-9a-f]{8})\.txt$")
+    r"^(?:[0-9A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż_.()-]+_(?:\d{4}-\d{2}-\d{2}|bez-daty)"
+    r"(?:_[0-9a-f]{8}|_\d+)?"
+    # Pozycja bez sygnatury: odcisk treści albo identyfikator zbioru źródłowego
+    # (`eureka-<id>`), gdy tylko po nim można ją odnaleźć u wydawcy.
+    r"|bez-sygnatury_(?:\d{4}-\d{2}-\d{2}|bez-daty)_(?:[0-9a-f]{8}|eureka-\d+)(?:_\d+)?)\.txt$")
 GALEZIE_Z_SYGNATURA = ("orzeczenia", "interpretacje-podatkowe")
 W_TRESC = re.compile(r"^(Treść|Teza|Autoteza):", re.MULTILINE)
 

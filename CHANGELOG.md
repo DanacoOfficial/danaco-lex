@@ -216,6 +216,17 @@ stoi w nich „baza zna tę pozycję wyłącznie z metryczki".
 poza jednym (zrzut autotezy 199 B, o bajt pod progiem) mają metryczkę, znacznik treści,
 jeden dokument na plik i żadnych dowiązań. Dwa pliki zerowej długości zdjęte.
 
+**Nazwy wróciły do wzoru** (naprawy 138 i 139). Dawne biegi przy zajętej nazwie dokładały
+licznik (`…_2020-03-10-2.txt`); umowa mówi: rozstrzyga odcisk treści. Przemianowano
+34 470 plików, a z 652, dla których nazwa z odciskiem była już zajęta, **628 okazało się
+kopią co do bajtu** pliku stojącego obok — kopie zdjęte, bo biblioteka trzyma jeden
+dokument w jednym pliku; 24 osobne dokumenty dostały odcisk liczony z całej treści.
+Plików z licznikiem w nazwie nie ma już ani jednego.
+
+Kontrola umowy sprawdza też nazwy i przyjmuje dwie postacie, które mówią prawdę zamiast
+zmyślać: `bez-daty` w miejscu nieznanej daty i `eureka-<id>` jako odcisk pozycji, której
+u wydawcy szuka się tylko po jego identyfikatorze.
+
 ### Zdjęte wcześniej tego dnia
 
 Zacommitowano zaległości z 18–19.09: zdjęcie toru pełnotekstowego z indeksów, usługi
