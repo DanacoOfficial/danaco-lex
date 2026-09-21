@@ -72,9 +72,9 @@ def policz_pliki(katalog: pathlib.Path, wzor: str = "*") -> int:
 
 
 def main() -> int:
-    dsn = os.environ.get("DANACO_LEX_DSN")
-    if not dsn:
-        sys.exit("brak DANACO_LEX_DSN")
+    # Domyślne połączenie jak w pozostałych kontrolach — zmienna środowiska tylko
+    # nadpisuje, nie jest warunkiem uruchomienia.
+    dsn = os.environ.get("DANACO_LEX_DSN", "host=127.0.0.1 dbname=lex user=lex_budowa")
     with psycopg.connect(dsn) as pol, pol.cursor() as k:
         k.execute(f"SELECT samorzad, count(*) FROM {SCHEMAT}.akt GROUP BY 1")
         w_bazie = dict(k.fetchall())
