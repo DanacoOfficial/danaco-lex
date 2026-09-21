@@ -69,7 +69,7 @@ SILNIKI = KORZEN / "produkcja" / "silniki"
 PY_LEX = "/danaco/programy/srodowiska/lex/bin/python3"
 QDRANT = os.environ.get("QDRANT_URL", "http://127.0.0.1:6333")
 SRODOWISKO = "/danaco/programy/postgresql-18/srodowisko.sh"
-MIGAWKA = Path(os.environ.get("LEX_MIGAWKA", str(KORZEN / "bazy-danych" / "lex-migawka")))
+MIGAWKA = Path(os.environ.get("LEX_MIGAWKA", str(KORZEN / "bazy-danych" / "kopie" / "migawka-biezaca")))
 HOST, PORT, USER, BAZA = "127.0.0.1", "5432", "lex_budowa", "lex"
 # Klucz blokady doradczej dla całej operacji zamiany — jeden bieg naraz na całą bazę.
 KLUCZ_ZAMIANY = int(hashlib.sha1(b"lex-synchronizacja").hexdigest()[:15], 16)
