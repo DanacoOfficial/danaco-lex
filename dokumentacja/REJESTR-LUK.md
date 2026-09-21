@@ -1,6 +1,6 @@
 # Rejestr luk bazy `lex`
 
-Pomiar: **2026-09-21T22:24:35+00:00** · pozycji: **28** · otwartych: **12**
+Pomiar: **2026-09-21T23:35:48+00:00** · pozycji: **28** · otwartych: **12**
 
 Rejestr powstaje z `kontrola/rejestr_luk.py`. Każda pozycja ma zapytanie
 mierzące, wartość graniczną i wagę. Pozycje bez granicy są mierzone
