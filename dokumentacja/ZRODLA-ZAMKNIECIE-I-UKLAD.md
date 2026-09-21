@@ -2,7 +2,7 @@
 
 > **21.09.2026 — rozstrzygnięcie Operatora.** Biblioteka zostaje zamknięta z brakami:
 > mazowieckiego (88 269) i interpretacji 2022–2025 (71 676) nie dociągamy, bo w godzinę
-> tego nie da się pobrać. Wykazy wydawców (`poza-baza` (katalog ewidencji zdjęty 21.09.2026 — wykazy biegów poza projektem), 7,7 GB) skasowane —
+> tego nie da się pobrać. Wykazy wydawców (`poza-baza`, 7,7 GB) skasowane —
 > były zdjęciem katalogu z dnia pobrania. Spis braków stoi na trwałe
 > w `zrodla_biblioteka/README.md`.
 
@@ -130,10 +130,10 @@ który nie jest dokumentem źródłowym**. Są to trzy rzeczy:
 Strumień sprawdzający przeszedł **1 725 004 pliki kanałów** i dla każdego rozstrzygnął,
 co z nim zrobić: 1 297 312 do kosza (treść jest już w składzie, pokrycie 1.000),
 177 724 zostaje, 125 875 do naprawy, 123 760 to wykazy (poszły do `ewidencja/`),
-333 do kwarantanny. Wykaz tych decyzji: `PRZENIESIENIA-kanaly.tsv` (katalog ewidencji zdjęty 21.09.2026 — wykazy biegów poza projektem).
+333 do kwarantanny. Wykaz tych decyzji: `PRZENIESIENIA-kanaly.tsv` (zdjęte 21.09.2026).
 
 Osobno stoi wykaz rekordów, którym nie odpowiada nic w składzie —
-`BEZ-PIERWOWZORU-kanaly.tsv` (katalog ewidencji zdjęty 21.09.2026 — wykazy biegów poza projektem), 574 731 wierszy. Rozkład powodów:
+`BEZ-PIERWOWZORU-kanaly.tsv` (zdjęte 21.09.2026), 574 731 wierszy. Rozkład powodów:
 
 | Powód | Rekordów | Co to znaczy |
 |---|---:|---|
@@ -162,16 +162,16 @@ Dopóki układ się nie zmieni, obowiązuje to:
 | interpretacje podatkowe | `zrodla_biblioteka/interpretacje-podatkowe/<rok>/` |
 | komentarze, linie, wzory | `zrodla_biblioteka/komentarze/`, `zrodla_biblioteka/linie-orzecznicze/`, `zrodla_biblioteka/wzory-pism/` |
 | tezy i piśmiennictwo | `zrodla_biblioteka/pismiennictwo/` — gałąź spoza ustalonego układu |
-| wykazy wydawców (czym sprawdzać kompletność) | `poza-baza/kanaly/akty-prawne/` (katalog ewidencji zdjęty 21.09.2026 — wykazy biegów poza projektem) |
+| wykazy wydawców (czym sprawdzać kompletność) | `poza-baza/kanaly/akty-prawne/` (zdjęte 21.09.2026) |
 | pliki odłożone przed naprawą | `zrodla_biblioteka/kwarantanna/<data>-<naprawa>/` |
-| surowiec starej bazy i paczki pobrań | `zrodla_biblioteka/poza-baza/` i `poza-baza/` (katalog ewidencji zdjęty 21.09.2026 — wykazy biegów poza projektem) |
+| surowiec starej bazy i paczki pobrań | `zrodla_biblioteka/poza-baza/` i `poza-baza/` (zdjęte 21.09.2026) |
 | baza danych | `bazy-danych/postgresql-18` (PostgreSQL), `bazy-danych/qdrant` (wektory) |
 | kopie | `bazy-danych/kopie` (pełna kopia bazy 18.09, 46 GB), `bazy-danych/qdrant-migawki` (15.09, dwie kolekcje z sześciu), `bazy-danych/wal-archiwum` (19 GB) |
 | kod | `baza/` (budowa), `kontrola/` (pomiary), `uslugi/` i `most/` (silnik i API), `produkcja/` |
 
 ### Co jest nie na swoim miejscu
 
-1. **40 482 dokumenty `.txt` leżą w `poza-baza/kanaly` (katalog ewidencji zdjęty 21.09.2026 — wykazy biegów poza projektem)** — dokumenty mają być
+1. **40 482 dokumenty `.txt` leżą w `poza-baza/kanaly` (zdjęte 21.09.2026)** — dokumenty mają być
    wyłącznie w `zrodla_biblioteka/`.
 2. **`zrodla_biblioteka/orzeczenia/` ma 21 gałęzi kanałowych** (ok. 59 tys. plików) obok 13 gałęzi
    instancji, a w środku 933 pliki `.jsonl`/`.zst`, czyli wykazy w składzie.
@@ -214,7 +214,7 @@ Dla danaco-lex to znaczy:
 | `przedsionek/` | baza kandydująca z manifestem i werdyktem testu | dziś nie istnieje |
 | `produkcja/biezaca/` | schematy i kolekcje, na których odpowiada usługa | klaster i Qdrant |
 | `produkcja/kopia-bezpieczenstwa/` | ostatni sprawdzony stan z manifestem — droga odwrotu | `bazy-danych/kopie` |
-| `odniesienie/` | surowiec starej bazy i paczki kanałów — materiał, nie źródło | `zrodla_biblioteka/poza-baza`, `poza-baza` (katalog ewidencji zdjęty 21.09.2026 — wykazy biegów poza projektem) |
+| `odniesienie/` | surowiec starej bazy i paczki kanałów — materiał, nie źródło | `zrodla_biblioteka/poza-baza`, `poza-baza` (zdjęte 21.09.2026) |
 | `kwarantanna/` | pliki odłożone przy naprawach | `zrodla_biblioteka/kwarantanna` |
 
 Trzy rzeczy do rozstrzygnięcia przed przełożeniem:

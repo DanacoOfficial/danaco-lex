@@ -6,7 +6,7 @@ składów i muszą działać niezależnie od tego, który już stoi:
 
   postgresql  — skład docelowy planu (`wspolne.indeks`, `akty`, `orzecznictwo`,
                 `pismiennictwo`, `repozytorium`); stawia go osobne zlecenie
-  pliki       — kanoniczne pliki `zrodla/` wraz z indeksami usługi z
+  pliki       — kanoniczne pliki biblioteki wraz z indeksami usługi z
                 `uslugi/indeksy/`; tryb przejściowy, dopóki PostgreSQL nie stanie
 
 Tryb rozpoznaje `tryb()`: gdy PostgreSQL odpowiada, idzie do PostgreSQL, w innym

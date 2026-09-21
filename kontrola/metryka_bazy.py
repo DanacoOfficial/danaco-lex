@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Metryka bazy Danaco LEX — bieżący stan składu plikowego i bazy danych.
 
-Wynik: ewidencja/METRYKA-BAZY.md (wykazy i metryki nie leżą w zrodla/, gdzie są wyłącznie dokumenty .txt).
+Wynik: METRYKA-BAZY.md w katalogu biegów (baza/miejsca.py) — wykazy i metryki nie leżą w bibliotece.
 Uruchamiaj po każdym większym biegu; dokument nadpisuje się w całości.
 """
 from __future__ import annotations
 
+import importlib.util
 import os
 import subprocess
 from datetime import datetime

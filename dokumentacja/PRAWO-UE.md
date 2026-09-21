@@ -21,7 +21,7 @@ przystąpienia — najstarsza pozycja pochodzi z 1951 r.
 
 Różnica — 7 300 sygnatur — to akty, dla których CELLAR ma po polsku wyłącznie
 zawiadomienie metadanych, bez żadnej postaci treści. Wykazy stoją w
-`poza-baza/kanaly/akty-prawne/eurlex-wykazy/` (katalog ewidencji zdjęty 21.09.2026 — wykazy biegów poza projektem): `_bez-tresci-po-polsku.tsv` (7 296
+`poza-baza/kanaly/akty-prawne/eurlex-wykazy/` (zdjęte 21.09.2026): `_bez-tresci-po-polsku.tsv` (7 296
 sygnatur sektorów 0–3) i `_bez-tresci-sektory-4E.tsv` (4 sygnatury sektora 4).
 
 ## Sektory 4 i E — dociągnięte 16 września 2026
@@ -83,7 +83,7 @@ Wersja skonsolidowana ma własny CELEX z datą, na którą tekst jest ujednolico
 (`02016R0679-20160504`), więc jest **osobnym plikiem i osobnym aktem** — tak jak
 tekst jednolity Dziennika Ustaw jest osobną pozycją dziennika.
 
-Wykazy sygnatur i metadane leżą **poza składem**, w `poza-baza/kanaly/akty-prawne/` (katalog ewidencji zdjęty 21.09.2026 — wykazy biegów poza projektem)
+Wykazy sygnatur i metadane leżą **poza składem**, w `poza-baza/kanaly/akty-prawne/` (zdjęte 21.09.2026)
 (`eurlex-wykazy/`, `eurlex-metadane/`). Skład trzyma wyłącznie treść.
 
 ## Punkty dostępowe
@@ -163,7 +163,7 @@ Każdy akt ma numer DanacoLex i wpis w `wspolne.indeks` pod rodzajem `akt_ue`,
 z adresem trwałym `/prawo-ue/<CELEX>`.
 
 Odesłania polskich aktów do dyrektyw pochodzą z pola `directives` rejestru ELI
-Sejmu (`poza-baza/kanaly/akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json` (katalog ewidencji zdjęty 21.09.2026 — wykazy biegów poza projektem)) —
+Sejmu (`poza-baza/kanaly/akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json` (zdjęte 21.09.2026)) —
 to deklaracja polskiego wydawcy, że akt wdraża daną dyrektywę.
 
 ## Narzędzia
@@ -187,7 +187,7 @@ i podjąć bez strat.
    na każdym z trzech formatów odpowiada 404, zostaje samo zawiadomienie
    metadanych. W większości decyzje w sprawach koncentracji (`…M…`), których
    Urząd Publikacji po polsku nie ogłosił. Wykaz:
-   `poza-baza/kanaly/akty-prawne/eurlex-wykazy/_bez-tresci-po-polsku.tsv` (katalog ewidencji zdjęty 21.09.2026 — wykazy biegów poza projektem).
+   `poza-baza/kanaly/akty-prawne/eurlex-wykazy/_bez-tresci-po-polsku.tsv` (zdjęte 21.09.2026).
    **Nie szukać tego drugi raz w CELLAR** — jeżeli kiedyś, to w EUR-Lex WWW
    albo w wersji angielskiej z tłumaczeniem, co jest osobną decyzją.
 

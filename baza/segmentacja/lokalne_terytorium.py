@@ -1,6 +1,6 @@
 """Przypięcie aktu prawa miejscowego do jednostki podziału terytorialnego.
 
-Źródłem drzewa jest rejestr TERC z GUS (`zrodla/poza-baza/teryt/TERC_Urzedowy_*.csv`).
+Źródłem drzewa jest rejestr TERC z GUS (`TERC_Urzedowy_*.csv` w katalogu biegów).
 Z nazwy organu wydającego wyprowadzana jest jednostka samorządu: gmina, powiat albo
 województwo. Nazwy odmienione dopasowywane są porównaniem przedrostków wyraz po wyrazie.
 
@@ -16,15 +16,24 @@ import contextlib
 import csv
 import dataclasses
 import glob
+import importlib.util
 import json
 import os
 import re
 import sys
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lokalne_naglowek import bez_znakow
 
-KATALOG_TERYT = "/danaco/projekty/danaco-lex/zrodla/poza-baza/teryt"
+KORZEN_PROJEKTU = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location(
+    "miejsca", KORZEN_PROJEKTU / "baza" / "miejsca.py")
+_miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(_miejsca)
+# Rejestry GUS to dane odniesienia, nie dokumenty prawa — w bibliotece nie stoją.
+# Leżą w katalogu biegów; gdy ich nie ma, pobiera się je od nowa z GUS.
+KATALOG_TERYT = str(_miejsca.roboczy("teryt"))
 
 RODZAJE_GMIN = {"1": "gmina miejska", "2": "gmina wiejska", "3": "gmina miejsko-wiejska"}
 

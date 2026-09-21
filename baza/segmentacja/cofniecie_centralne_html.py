@@ -6,7 +6,8 @@ kazda wstawiona jednostke, z `id` (klucz `akty.jednostka`) i `nr` (klucz
 `wspolne.indeks`). Kasujemy wylacznie te wiersze, po tych kluczach — nigdy po
 zakresie czasu ani po akcie.
 
-Rozni sie od `baza/naprawy/16_cofniecie_segmentacji.py` dwoma rzeczami:
+Rozni sie od cofniecia ciecia aktu (naprawa 16, zdjeta razem z wykonanymi naprawami)
+dwoma rzeczami:
   * pewnosc brzmien tego biegu to 'eli-html', nie 'ciecie-aktu';
   * ten bieg wstawia cala hierarchie naraz, wiec rodzic MA dzieci — ale wlasne,
     z tego samego biegu. Wstrzymuje dopiero dziecko SPOZA rejestru biegu: to

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Opis drzewa składu `zrodla/` liczony z dysku — do `ewidencja/DRZEWO.md`.
+"""Opis drzewa biblioteki liczony z dysku — do `dokumentacja/DRZEWO-BIBLIOTEKI.md`.
 
 Dla każdej kategorii najwyższego poziomu: liczba plików, objętość, rozszerzenia i podkatalogi drugiego poziomu.
 Na końcu kontrola zasady składu: pliki inne niż `.txt` w `zrodla/` (poza kwarantanną) są wymienione z nazwy.
@@ -38,7 +38,8 @@ def liczba(n: int) -> str:
 def main() -> int:
     wiersze = ["# Drzewo składu źródeł — Danaco LEX\n",
                (f"Stan na {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M')} UTC, policzony z dysku "
-                "(`kontrola/drzewo_zrodel.py`). Zasada: w `zrodla/` wyłącznie dokumenty `.txt`; wykazy w `ewidencja/`.\n"),
+                "(`kontrola/drzewo_zrodel.py`). Zasada: w bibliotece wyłącznie dokumenty `.txt`; "
+                "wykazy i metryki biegów leżą poza projektem.\n"),
                "| Kategoria | Plików | Objętość | Zawartość |", "|---|---:|---:|---|"]
     obce = []
     szczegoly = {}

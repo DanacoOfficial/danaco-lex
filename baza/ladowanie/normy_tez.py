@@ -89,19 +89,16 @@ import os
 import re
 import sys
 import unicodedata
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import wspolne_89 as W  # noqa: E402
+import normy_tez_pomoce as W
 
 KORZEN = W.KORZEN
 SLOWNIK_JAWNY = Path(__file__).with_name("normy_tez_slownik.tsv")
-PORTAL_TRESC = KORZEN / "zrodla_biblioteka" / "orzecznictwo" / "portal-ms-tresc"
-POWIAZANIA = KORZEN / "zrodla_biblioteka" / "orzecznictwo" / "powiazania"
-MAPA_ID = KORZEN / "zrodla_biblioteka" / "orzecznictwo" / "mapa-id-danaco.tsv"
 DSN = os.environ.get("LEX_DSN", "host=127.0.0.1 dbname=lex user=lex_budowa")
 
 # --------------------------------------------------------------------------------------
@@ -970,61 +967,6 @@ def rozwiaz_normy_portalu(s: Slowniki, legal_bases: list[str]) -> WynikNormy:
         w = rozwiaz_norme(s, lb, od_czlonu=len(razem.czlony))
         razem.czlony.extend(w.czlony)
     return razem
-
-
-# ------------------------------------------------------------------ źródła norm
-
-
-RE_LEGAL_BASIS = re.compile(r"<legalBasis>(.*?)</legalBasis>", re.S)
-
-
-def _legal_basis_pliku(argumenty: tuple[str, frozenset[str] | None]) -> list[dict]:
-    sciezka, ids = argumenty
-    wynik: list[dict] = []
-    with open(sciezka, encoding="utf-8") as plik:
-        for wiersz in plik:
-            m = re.match(r'\{"id": "([^"]+)"', wiersz)
-            if not m or (ids is not None and m.group(1) not in ids):
-                continue
-            if ids is None and "<thesis>" not in wiersz:
-                continue
-            r = json.loads(wiersz)
-            s = r.get("szczegoly") or ""
-            wynik.append({"id": m.group(1),
-                          "legalBases": [html.unescape(x.strip()) for x in RE_LEGAL_BASIS.findall(s)
-                                         if x.strip()]})
-    return wynik
-
-
-def legal_basis_portalu(identyfikatory: Iterable[str] | None = None, procesy: int = 4,
-                        katalog: Path = PORTAL_TRESC) -> Iterator[dict]:
-    """Podstawa prawna tez Portalu z XML pola `szczegoly` (portal-ms-tresc).
-
-    Przeniesione z `kontrola/orzeczenia-po-normie/normy/portal_ref.py`. Zwraca tylko
-    `<legalBasis>` — `<references>` to przepisy całego orzeczenia i normą tezy nie są.
-    Pliki idą w porządku nazw, więc przy powtórzonym id wygrywa wcześniejszy plik.
-    """
-    from multiprocessing import Pool
-
-    ids = frozenset(identyfikatory) if identyfikatory is not None else None
-    pliki = sorted(str(p) for p in katalog.glob("*.jsonl"))
-    widziane: set[str] = set()
-    with Pool(procesy) as pula:
-        for lista in pula.imap(_legal_basis_pliku, [(p, ids) for p in pliki]):
-            for r in lista:
-                if r["id"] not in widziane:
-                    widziane.add(r["id"])
-                    yield r
-
-
-def normy_teza_yaml(katalog: Path = POWIAZANIA) -> Iterator[dict]:
-    """Wiersze `zrodlo=teza-yaml` z orzeczenie_przepisy.*.jsonl.zst (stare id orzeczenia)."""
-    for sciezka in sorted(katalog.glob("orzeczenie_przepisy.*.jsonl.zst")):
-        for wiersz in W.czytaj_zst(sciezka):
-            if '"teza-yaml"' in wiersz:
-                r = json.loads(wiersz)
-                if r.get("zrodlo") == "teza-yaml":
-                    yield r
 
 
 # ------------------------------------------------------------------ wiersz poleceń

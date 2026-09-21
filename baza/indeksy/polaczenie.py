@@ -11,11 +11,12 @@ Zmienne środowiska:
   DANACO_PG_BIN         — katalog binariów PostgreSQL
   DANACO_LEX_SCHEMATY   — podmiana nazw schematów na czas budowy,
                           np. "akty=akty_budowa,wspolne=wspolne_budowa"
-  DANACO_LEX_DZIENNIKI  — katalog na metryki i zrzuty (domyślnie dzienniki/ projektu)
+  DANACO_LEX_DZIENNIKI  — katalog na metryki i zrzuty (domyślnie katalog biegów, baza/miejsca.py)
 """
 from __future__ import annotations
 
 import csv
+import importlib.util
 import io
 import json
 import os
@@ -29,7 +30,11 @@ from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[2]
 INDEKSY = Path(__file__).resolve().parent
-DZIENNIKI = Path(os.environ.get("DANACO_LEX_DZIENNIKI", KORZEN / "dzienniki"))
+_spec_m = importlib.util.spec_from_file_location("miejsca", KORZEN / "baza" / "miejsca.py")
+_miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(_miejsca)
+# Metryki i zrzuty biegów nie leżą w repozytorium (decyzja z 21.09.2026).
+DZIENNIKI = Path(os.environ.get("DANACO_LEX_DZIENNIKI", _miejsca.roboczy("dzienniki")))
 
 PG_BIN = Path(os.environ.get("DANACO_PG_BIN", "/danaco/programy/postgresql-18/bin"))
 DSN = os.environ.get("DANACO_LEX_DSN", "postgresql://lex_budowa@127.0.0.1:5432/lex")

@@ -5,7 +5,7 @@ Adresowane: „art. 415 kc" ma zwrócić art. 415 Kodeksu cywilnego na pozycji 1
 Opisowe: parafraza tytułu artykułu — tak, jak pyta prawnik (decyzja Operatora 37).
 Wynik do katalogu roboczego (baza/miejsca.py)/KONTROLA.md; progu nie deklarujemy, zapisujemy pomiar.
 """
-import json
+import importlib.util
 import sys
 from pathlib import Path
 
@@ -13,7 +13,11 @@ import requests
 
 Q = "http://127.0.0.1:6333"
 MODEL = "/danaco/programy/modele/embedder"
-WYNIK = Path("zrodla_biblioteka/wyciag/wektory/KONTROLA.md")
+KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location("miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+WYNIK = miejsca.roboczy("wektory") / "KONTROLA.md"
 
 ADRESOWANE = [
     ("art. 415 kc", "art. 415", "Kodeks cywilny"),

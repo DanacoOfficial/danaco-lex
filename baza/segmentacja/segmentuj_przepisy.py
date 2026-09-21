@@ -2,25 +2,24 @@
 
 Obsługuje indeksy górne zapisane znakami ⁰-⁹, znacznikami `^n`, `_n`, `[n]` oraz spłaszczone
 w warstwie tekstowej PDF (`Art. 3989.` po `Art. 398⁸.`), rozstrzygane ciągłością numeracji.
-Tryb `pilotaz` porównuje wynik z obecną tabelą `artykuly` z wyciągu. Zapis wyłącznie do
-zrodla/wyciag/naprawa/przepisy-v2/.
+Wejście: plik biblioteki (`zrodla_biblioteka/akty/<publikator>/<rok>/`). Wynik idzie na
+wyjście standardowe albo do katalogu biegów (`baza/miejsca.py`) — nigdy do biblioteki.
 """
 import argparse
 import collections
-import difflib
-import glob
+import importlib.util
 import json
-import os
-import random
 import re
-import subprocess
-import sys
-import time
+from pathlib import Path
 
-KORZEN = "/danaco/projekty/danaco-lex/zrodla"
-ARTYKULY = f"{KORZEN}/wyciag/artykuly/artykuly.0*.jsonl.zst"
-TEKSTY = [f"{KORZEN}/akty-prawne/eli-O-tekst", f"{KORZEN}/akty-prawne/eli-O-ocr"]
-WYJSCIE = f"{KORZEN}/wyciag/naprawa/przepisy-v2"
+KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location("miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+
+# Tekst ogłoszony aktu bierze się z biblioteki: akty/dziennik-ustaw/<rok>/DzU_<rok>_<poz>.txt.
+BIBLIOTEKA_AKTY = KORZEN / "zrodla_biblioteka" / "akty"
+WYJSCIE = str(miejsca.roboczy("przepisy"))
 
 GORNE = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
 ZN_GORNE = "⁰¹²³⁴⁵⁶⁷⁸⁹"
@@ -43,14 +42,18 @@ SMIECI = [
 ]
 
 
+KATALOG_PUBLIKATORA = {"DU": ("dziennik-ustaw", "DzU"), "MP": ("monitor-polski", "MP")}
+
+
 def plik_tekstu(eli):
+    """Adres ELI (`DU/1964/93`) → plik biblioteki. Nazwa pliku bez zer wiodących."""
     pub, rok, poz = eli.split("/")
-    if pub != "DU":
+    if pub not in KATALOG_PUBLIKATORA:
         return None
-    for baza in TEKSTY:
-        sciezka = f"{baza}/DU/{rok}/D{rok}{int(poz):04d}.txt"
-        if os.path.exists(sciezka) and os.path.getsize(sciezka) > 200:
-            return sciezka
+    katalog, skrot = KATALOG_PUBLIKATORA[pub]
+    sciezka = BIBLIOTEKA_AKTY / katalog / rok / f"{skrot}_{rok}_{int(poz)}.txt"
+    if sciezka.exists() and sciezka.stat().st_size > 200:
+        return str(sciezka)
     return None
 
 
@@ -153,7 +156,7 @@ def segmentuj(tekst):
         tekst_j = sklej(j.pop("wiersze"))
         j["tekst"] = tekst_j
         j["podjednostki"] = podziel(tekst_j, j["typ"])
-        if re.match(r"^\(?(uchylony|pominięty)\)?\.?$", tekst_j.strip(), re.I):
+        if re.match(r"^\(?(uchylony|pominięty)\)?\.?$", tekst_j.strip(), re.IGNORECASE):
             j["uchylony"] = True
         wynik.append(j)
     return wynik
@@ -205,50 +208,6 @@ def normalizuj_stary(numer):
     return n
 
 
-def wczytaj_obecne(eli_zbior):
-    obecne = collections.defaultdict(list)
-    for f in sorted(glob.glob(ARTYKULY)):
-        p = subprocess.Popen(["zstdcat", f], stdout=subprocess.PIPE, text=True)
-        for l in p.stdout:
-            d = json.loads(l)
-            if d["akt_skrot"] in eli_zbior:
-                obecne[d["akt_skrot"]].append(d)
-    return obecne
-
-
-def prosty(t):
-    return re.sub(r"\s+", " ", re.sub(r"\[[^\]]{0,300}\]", "", t or "")).strip()
-
-
-def porownaj(eli, nowe, stare):
-    nowe_m = {j["numer"]: j for j in nowe}
-    stare_m = {}
-    for d in stare:
-        n = normalizuj_stary(d["numer"])
-        stare_m.setdefault(n, d)
-    wspolne = set(nowe_m) & set(stare_m)
-    podob = []
-    for n in wspolne:
-        a = prosty(nowe_m[n]["tekst"])[:1500]
-        b = prosty(re.sub(r"^\s*(Art\.|§|art\.)\s*\S+\s*", "", stare_m[n]["tekst"] or ""))[:1500]
-        podob.append(difflib.SequenceMatcher(None, a, b, autojunk=False).quick_ratio())
-    return {
-        "eli": eli, "nowych": len(nowe_m), "obecnych": len(stare_m), "wspolnych": len(wspolne),
-        "tylko_nowe": sorted(set(nowe_m) - set(stare_m))[:30],
-        "tylko_obecne": sorted(set(stare_m) - set(nowe_m))[:30],
-        "podobienstwo_srednie": round(sum(podob) / len(podob), 4) if podob else None,
-        "podobnych_ponad_09": sum(1 for x in podob if x >= 0.9),
-        "splaszczen": sum(1 for j in nowe if "indeks-gorny-splaszczony" in j["wady"]),
-    }
-
-
-def czytaj_artykuly():
-    for f in sorted(glob.glob(ARTYKULY)):
-        p = subprocess.Popen(["zstdcat", f], stdout=subprocess.PIPE, text=True)
-        for l in p.stdout:
-            yield json.loads(l)
-
-
 def statystyka_o(jednostki):
     c = collections.Counter()
     c["jednostek"] = len(jednostki)
@@ -259,69 +218,15 @@ def statystyka_o(jednostki):
     return c
 
 
-def pilotaz(liczba, ziarno):
-    """Część A: tekst O (akty bez jednostek w bazie) - kontrola wewnętrzna.
-    Część B: tekst H złożony z obecnych jednostek aktu - zgodność z obecnym podziałem."""
-    katalog = f"{WYJSCIE}/pilotaz-{liczba}"
-    os.makedirs(katalog, exist_ok=True)
-    rnd = random.Random(ziarno)
-    pliki = sorted(glob.glob(f"{TEKSTY[0]}/DU/*/*.txt") + glob.glob(f"{TEKSTY[1]}/DU/*/*.txt"))
-    wybrane_o = rnd.sample(pliki, liczba)
-    suma_o = collections.Counter()
-    with open(f"{katalog}/jednostki-O.jsonl", "w") as fj, open(f"{katalog}/akty-O.jsonl", "w") as fa:
-        for sciezka in wybrane_o:
-            nazwa = os.path.basename(sciezka)
-            eli = f"DU/{nazwa[1:5]}/{int(nazwa[5:9])}"
-            nowe = segmentuj(open(sciezka, encoding="utf-8", errors="replace").read())
-            st = statystyka_o(nowe)
-            suma_o.update(st)
-            suma_o["aktow_bez_jednostek"] += not nowe
-            fa.write(json.dumps({"eli": eli, "zrodlo": sciezka, **st}, ensure_ascii=False) + "\n")
-            for j in nowe:
-                fj.write(json.dumps({"eli": eli, "zrodlo": sciezka, **j}, ensure_ascii=False) + "\n")
-    akty = collections.defaultdict(list)
-    for d in czytaj_artykuly():
-        akty[d["akt_skrot"]].append(d)
-    wybrane_h = rnd.sample(sorted(akty), liczba)
-    suma = collections.Counter()
-    with open(f"{katalog}/porownanie-H.jsonl", "w") as fp, open(f"{katalog}/jednostki-H.jsonl", "w") as fj:
-        for skrot in wybrane_h:
-            stare = sorted(akty[skrot], key=lambda d: (d["pozycja"] or 0, d["id"]))
-            tekst = "\n".join((d["tekst"] or "") for d in stare)
-            tekst = re.sub(r"^(\s*)art\.", r"\1Art.", tekst, flags=re.M)
-            nowe = segmentuj(tekst)
-            for j in nowe:
-                fj.write(json.dumps({"akt_skrot": skrot, **j}, ensure_ascii=False) + "\n")
-            por = porownaj(skrot, nowe, stare)
-            fp.write(json.dumps(por, ensure_ascii=False) + "\n")
-            for k in ("nowych", "obecnych", "wspolnych", "podobnych_ponad_09", "splaszczen"):
-                suma[k] += por[k]
-            suma["aktow_zgodnych_numeracja"] += por["nowych"] == por["obecnych"] == por["wspolnych"]
-            suma["obecnych_scalonych"] += sum(
-                1 for d in stare if re.search(r"\n\s*(Art\.|§)\s*\d+[a-z]*\.\s", d["tekst"] or ""))
-    metryka = {
-        "wykonano": time.strftime("%Y-%m-%dT%H:%M:%S"), "ziarno": ziarno,
-        "czesc_A_tekst_O": {"aktow": liczba, **suma_o},
-        "czesc_B_tekst_H_z_obecnych_jednostek": {
-            "aktow": liczba, **suma,
-            "precyzja_numerow": round(suma["wspolnych"] / max(1, suma["nowych"]), 4),
-            "pokrycie_numerow": round(suma["wspolnych"] / max(1, suma["obecnych"]), 4),
-            "udzial_tekstow_zgodnych_09": round(suma["podobnych_ponad_09"] / max(1, suma["wspolnych"]), 4),
-        },
-        "uwaga": "zbiory O i obecnych jednostek są rozłączne (0 wspólnych ELI), stąd dwie części",
-    }
-    json.dump(metryka, open(f"{katalog}/METRYKA-pilotaz.json", "w"), ensure_ascii=False, indent=2)
-    print(json.dumps(metryka, ensure_ascii=False, indent=2))
-
-
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--pilotaz", type=int, default=200)
-    ap.add_argument("--ziarno", type=int, default=20260914)
-    ap.add_argument("--plik", help="segmentuj jeden plik i wypisz wynik")
+    ap.add_argument("--plik", help="segmentuj jeden plik biblioteki i wypisz jednostki")
+    ap.add_argument("--eli", help="adres ELI aktu; plik znajdzie się w bibliotece")
     a = ap.parse_args()
-    if a.plik:
-        for j in segmentuj(open(a.plik, encoding="utf-8").read()):
+    sciezka = a.plik or (plik_tekstu(a.eli) if a.eli else None)
+    if not sciezka:
+        ap.error("podaj --plik albo --eli aktu, który leży w bibliotece")
+    with open(sciezka, encoding="utf-8") as plik:
+        for j in segmentuj(plik.read()):
             print(json.dumps(j, ensure_ascii=False))
-        sys.exit(0)
-    pilotaz(a.pilotaz, a.ziarno)
+

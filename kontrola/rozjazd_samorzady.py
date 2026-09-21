@@ -4,7 +4,7 @@
 Trzy liczby muszą się zgadzać albo różnica musi mieć zapisany powód:
 
     wydawca   ile pozycji wystawia wydawca (zmierzone biegiem `--spis`)
-    skład     ile plików tekstowych leży w zrodla_biblioteka/akty/SamorzadZaw
+    skład     ile plików tekstowych leży w zrodla_biblioteka/akty/samorzady-zawodowe
     baza      ile wierszy stoi w samorzady_budowa.akt
 
 Cisza nie jest dowodem powodzenia: bieg, który zamelduje sukces i zostawi
@@ -30,8 +30,7 @@ import sys
 import psycopg
 
 KORZEN = pathlib.Path(__file__).resolve().parents[1]
-SKLAD = KORZEN / "zrodla_biblioteka" / "teksty" / "SamorzadZaw"
-POZA = KORZEN / "zrodla_biblioteka" / "poza-baza" / "samorzady"
+SKLAD = KORZEN / "zrodla_biblioteka" / "akty" / "samorzady-zawodowe"
 SCHEMAT = "samorzady_budowa"
 
 # Wszystkie szesnaście samorządów zawodów zaufania publicznego.
@@ -87,19 +86,16 @@ def main() -> int:
         w_indeksie = dict(k.fetchall())
 
     naglowek = (f"{'kod':7}{'zawód':27}{'wydawca':>8}{'skład':>8}{'baza':>7}"
-                f"{'treść':>7}{'indeks':>7}{'skany':>7}{'odrzuty':>8}")
+                f"{'treść':>7}{'indeks':>7}")
     print(naglowek)
     print("-" * len(naglowek))
     rozjazdy = []
     sumy = dict.fromkeys(("wydawca", "sklad", "baza"), 0)
     for kod, opis in SAMORZADY.items():
         sklad = policz_pliki(SKLAD / kod, "*.txt")
-        skany = policz_pliki(POZA / kod / "skany")
-        odrzucone = POZA / kod / "do-przegladu.tsv"
-        odrzuty = sum(1 for _ in odrzucone.open(encoding="utf-8")) if odrzucone.exists() else 0
         baza = w_bazie.get(kod, 0)
         print(f"{kod:7}{opis['zawod']:27}{opis['wydawca']:>8}{sklad:>8}{baza:>7}"
-              f"{z_trescia.get(kod, 0):>7}{w_indeksie.get(kod, 0):>7}{skany:>7}{odrzuty:>8}")
+              f"{z_trescia.get(kod, 0):>7}{w_indeksie.get(kod, 0):>7}")
         sumy["wydawca"] += opis["wydawca"]
         sumy["sklad"] += sklad
         sumy["baza"] += baza

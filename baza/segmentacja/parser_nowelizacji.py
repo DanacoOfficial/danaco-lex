@@ -9,17 +9,24 @@ zrodla/wyciag/naprawa/akty-ujednolicone-v1/.
 import argparse
 import collections
 import html as modul_html
+import importlib.util
 import json
 import os
 import re
 import sys
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import segmentuj_przepisy as seg
 
-KORZEN = "/danaco/projekty/danaco-lex/zrodla"
-LISTA = f"{KORZEN}/wyciag/naprawa/akty-tekst-v2/n8-lista-do-parsera-nowelizacji.jsonl"
-WYJSCIE = f"{KORZEN}/wyciag/naprawa/akty-ujednolicone-v1"
+KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location("miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
+
+# Lista aktów do naniesienia zmian i wynik biegu leżą poza projektem (baza/miejsca.py).
+LISTA = str(miejsca.roboczy("nowelizacje") / "lista-do-parsera.jsonl")
+WYJSCIE = str(miejsca.roboczy("nowelizacje") / "akty-ujednolicone")
 
 GORNE = seg.GORNE
 CUDZ_OTW, CUDZ_ZAM = "„", "”"

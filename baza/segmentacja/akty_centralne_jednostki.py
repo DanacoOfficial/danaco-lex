@@ -300,7 +300,9 @@ def kandydaci(pol, probka: int = 0, reszta: int | None = None, modul: int = 1):
 
 
 def zbadaj(row: dict) -> tuple[list[dict] | None, str | None]:
-    plik = KORZEN / "zrodla_biblioteka/akty-prawne" / row["sciezka"]
+    # Kolumna `sciezka` niesie adres z czasu, gdy materiał leżał w katalogach
+    # roboczych. Materiału tego nie ma; plik bierze się z biblioteki.
+    plik = KORZEN / "zrodla_biblioteka" / "akty" / row["sciezka"]
     if not plik.exists():
         return None, "brak-pliku-html"
     try:

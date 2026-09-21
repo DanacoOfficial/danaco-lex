@@ -93,6 +93,50 @@ idą do `pismiennictwo/tezy-bez-orzeczenia/<rok>/`, orzeczenia do swoich instanc
 **Stan**: kod, opisy i warstwa produkcyjna to 4,9 MB w projekcie; biblioteka 160 GB,
 4,88 mln plików `.txt`; baza i jej kopia 177 GB.
 
+### 21.09.2026, nocą — domknięcie źródeł i warstwy kodu
+
+**Biblioteka niesie wyłącznie `.txt`.** Paczki starej bazy (korpus, standardyprawa,
+Portal MS treść i braki, SN, uzupełnienia SN — 806 plików, 29 GB) zdjęte z gałęzi
+orzeczeń: bieg 131 domknął przepisywanie (5 739 orzeczeń z sygnaturą, 112 308 bez
+sygnatury, 2,79 mln rekordów biblioteka już miała, 175 392 rozpoznane po treści).
+Biblioteka: 5 453 940 plików, 130,8 GB, zero plików spoza `.txt`.
+
+**Interpretacje wyszły z gałęzi orzeczeń** (naprawa 132). Paczka korpusu niesie obok
+wyroków interpretacje indywidualne, wiążące informacje stawkowe i akcyzowe oraz
+wyjaśnienia Ministerstwa Finansów; organu nie ma w wykazie sądów, więc wpadały do
+`orzeczenia/sady-powszechne-szczebel-nieustalony/`. Przeniesiono 297 686 plików do
+`interpretacje-podatkowe/<rok>/`; w gałęzi zostało 23 835 pozycji sądowych.
+
+**Ogon zrzutu strony wydawcy zdjęty z aktów** (naprawa 133): napis przycisku
+„Pokaż całość" usunięty z 31 886 plików. Drzewa nawigacji (`var tree = [ … ]`,
+3 794 pliki) **zostawiono świadomie** — w plikach bez oznaczeń jednostek w treści
+jest ono jedynym zapisem podziału na artykuły.
+
+**Zmierzona wada oznaczeń jednostek** (nowa kontrola `kontrola/akty_bez_oznaczen.py`):
+z 90 746 aktów, które muszą mieć jednostki (ustawa, rozporządzenie, dekret, kodeks),
+6 727 nie oznacza ich w treści — plik powstał ze zrzutu strony wydawcy, który numerów
+nie oddał. W 3 520 z nich podział wynika jeszcze z drzewa nawigacji. Naprawa to
+pobranie tekstu ogłoszonego z ISAP; zapisane w `zrodla_biblioteka/README.md`.
+
+**Martwa warstwa ładowania zdjęta.** 48 ładowaczy i biegów segmentacji czytało materiał
+pośredni (`wyciag`, wykazy wydawców, `orzecznictwo/pomocnicze`, paczki `artykuly`,
+`eli-O-tekst`, rejestry ELI), którego po sprzątaniu nie ma — uruchomić się nie dały.
+Baza buduje się od nowa z biblioteki, więc warstwa ładowania będzie pisana pod pliki
+`.txt`; poprzednia stoi w historii gita. Zostało to, co czyta bibliotekę albo bazę:
+silnik segmentacji przepisów (przepięty na `akty/<publikator>/<rok>/`), rozbiór prawa
+miejscowego, rozbiór normy tezy (`normy_tez.py` z wydzielonym `normy_tez_pomoce.py`
+w miejsce zdjętego `wspolne_89.py`), pisarz plików orzeczeń, wektory, indeksy i schematy.
+
+**Ścieżki mówią prawdę.** Rejestry GUS (TERC, SIMC) to dane odniesienia, nie dokumenty
+prawa — idą do katalogu biegów, nie do biblioteki. Wyniki biegów, metryki i dzienniki
+`polaczenie.py` też leżą poza projektem. Zdjęty plik orzeczenia schodzi do
+`zdjete/<data>-<powód>` w katalogu biegów, nie do kwarantanny w bibliotece.
+
+**Kontrole zamykające**: skład aktów 2 035 863 plików, 14 naruszeń (treść krótsza niż
+200 znaków, wszystkie z dzienników wojewódzkich, u wydawcy nie ma więcej);
+orzeczenia wobec bazy — 2 529 894 zgodne, 11 plików baza nie zna;
+drzewo biblioteki przeliczone (`dokumentacja/DRZEWO-BIBLIOTEKI.md`).
+
 ### Zdjęte wcześniej tego dnia
 
 Zacommitowano zaległości z 18–19.09: zdjęcie toru pełnotekstowego z indeksów, usługi

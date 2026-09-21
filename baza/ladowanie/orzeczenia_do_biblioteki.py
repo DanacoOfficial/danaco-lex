@@ -13,14 +13,15 @@ Plik już istniejący nie jest nadpisywany, więc bieg jest wznawialny.
 
     python-lex baza/naprawy/68_orzeczenia_do_skladu.py --probka 5 --cel /tmp/probka
     python-lex baza/naprawy/68_orzeczenia_do_skladu.py --wykonaj --procesy 8 [--czesc 1/4]
-    python-lex baza/naprawy/68_orzeczenia_do_skladu.py --nr 2872630   # po przeniesieniu pliku do kwarantanny
-    python-lex baza/naprawy/68_orzeczenia_do_skladu.py --przebuduj LISTA --kwarantanna 2026-09-19-powod
+    python-lex baza/ladowanie/orzeczenia_do_biblioteki.py --nr 2872630   # po zdjęciu wadliwego pliku
+    python-lex baza/ladowanie/orzeczenia_do_biblioteki.py --przebuduj LISTA --zdjete 2026-09-21-powod
       # LISTA: numery orzeczeń (także dubletów — liczy się orzeczenie główne); stary plik do
-      # zrodla/kwarantanna/<nazwa>/<instancja>/<rok>/, nowy z bazy
+      # <katalog biegów>/zdjete/<nazwa>/<instancja>/<rok>/, nowy z bazy
 """
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import multiprocessing as mp
 import os
 import random
@@ -32,6 +33,9 @@ import psycopg
 
 DSN = os.environ.get("DANACO_LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
 KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location("miejsca", KORZEN / "baza" / "miejsca.py")
+_miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(_miejsca)
 SKLAD = KORZEN / "zrodla_biblioteka" / "orzeczenia"
 PARTIA = 2000
 INSTANCJE = {
@@ -151,9 +155,9 @@ def main() -> int:
     g = a.add_mutually_exclusive_group(required=True)
     g.add_argument("--probka", type=int)
     g.add_argument("--wykonaj", action="store_true")
-    g.add_argument("--nr", type=int, nargs="+", help="tylko wskazane orzeczenia (np. po przeniesieniu pliku do kwarantanny)")
+    g.add_argument("--nr", type=int, nargs="+", help="tylko wskazane orzeczenia (np. po zdjęciu wadliwego pliku)")
     g.add_argument("--przebuduj", type=Path, help="plik z numerami orzeczeń, których pliki trzeba zbudować od nowa")
-    a.add_argument("--kwarantanna", help="nazwa katalogu w zrodla/kwarantanna na stare pliki (z --przebuduj)")
+    a.add_argument("--zdjete", help="nazwa katalogu na poprzednią postać plików, w katalogu biegów (z --przebuduj)")
     a.add_argument("--cel", type=Path, help="katalog próbki (poza składem)")
     a.add_argument("--procesy", type=int, default=8)
     a.add_argument("--wykaz", type=Path, help="TSV nr → plik, dopisywany w trakcie biegu")
@@ -168,14 +172,16 @@ def main() -> int:
             print(nr, plik, znakow)
         return 0
     if w.przebuduj:
-        if not w.kwarantanna:
-            raise SystemExit("--przebuduj wymaga --kwarantanna")
+        if not w.zdjete:
+            raise SystemExit("--przebuduj wymaga --zdjete")
         glowny = {d: g for g, ds in DUBLETY.items() for d in ds}
         wejscie = {int(x) for x in w.przebuduj.read_text(encoding="utf-8").split()}
         zadane = {glowny.get(n, n) for n in wejscie}
-        cel_kw = KORZEN / "zrodla_biblioteka" / "kwarantanna" / w.kwarantanna
+        # Zdjęty plik nie zostaje w bibliotece — biblioteka ma siedem gałęzi i nic poza
+        # nimi. Poprzednia postać pliku idzie do katalogu biegów (baza/miejsca.py).
+        cel_kw = _miejsca.roboczy("zdjete") / w.zdjete
         with psycopg.connect(DSN) as c:
-            # Pliki schodzą do kwarantanny i dla orzeczeń głównych (plik powstaje od nowa), i dla tych z wejścia,
+            # Pliki schodzą do katalogu zdjętych i dla orzeczeń głównych (plik powstaje od nowa), i dla tych z wejścia,
             # które są teraz dubletami (dublet nie ma pliku — jego tezy idą do pliku głównego).
             wszystkie = c.execute("SELECT nr, sygnatura, data_orzeczenia, organ, duplikat_do FROM orzecznictwo.orzeczenie"
                                   " WHERE nr = ANY(%s)", (sorted(zadane | wejscie),)).fetchall()
@@ -213,7 +219,7 @@ def main() -> int:
             if not stary.exists():
                 os.rename(plik, stary)
                 przeniesione += 1
-        print(f"orzeczeń głównych: {len(wiersze)} z {len(zadane)} zadanych; starych plików do kwarantanny: {przeniesione}",
+        print(f"orzeczeń głównych: {len(wiersze)} z {len(zadane)} zadanych; starych plików zdjętych: {przeniesione}",
               flush=True)
         nowe = [r[0] for r in wiersze]
         partie = [nowe[i:i + PARTIA] for i in range(0, len(nowe), PARTIA)]

@@ -1,9 +1,23 @@
 # Biblioteka źródeł Danaco LEX
 
 Tu leży **majątek źródłowy projektu**: treść dokumentów prawnych w plikach `.txt`.
-Z tego katalogu da się zbudować bazę od zera. Nic innego tu nie stoi — wykazy są
-w `ewidencja/`, pliki odłożone w `kwarantanna/`, surowiec i paczki pobrań
-w `material-odniesienia/`.
+Z tego katalogu da się zbudować bazę od zera. **Nic poza dokumentami `.txt` i tym opisem
+tu nie stoi** — wykazy, metryki i wyniki biegów leżą poza projektem (`baza/miejsca.py`),
+a surowiec starej bazy i paczki pobrań zdjęto 21.09.2026, gdy każdy ich dokument miał
+już swój plik.
+
+Stan na 21.09.2026 (`kontrola/drzewo_zrodel.py`):
+
+| Gałąź | Plików `.txt` |
+|---|---:|
+| `akty` | 2 035 863 |
+| `orzeczenia` | 2 874 919 |
+| `interpretacje-podatkowe` | 488 168 |
+| `pismiennictwo` | 45 731 |
+| `komentarze` | 8 049 |
+| `linie-orzecznicze` | 1 115 |
+| `wzory-pism` | 95 |
+| **razem** | **5 453 940** |
 
 ## Zasady
 
@@ -22,10 +36,10 @@ w `material-odniesienia/`.
 5. **Nowelizacja to osobny plik**, bo jest osobną pozycją publikacyjną. Który akt zmienia
    i kiedy — stoi w metryczce aktu zmienianego (`Nowelizacje`, `Zmieniany przez`,
    `Tekst jednolity`) i zmieniającego.
-6. **Tekst ujednolicony nie jest wydaniem.** Opracowania (np. teksty Kancelarii Sejmu)
-   leżą poza biblioteką, w `material-odniesienia/`.
-7. **Pliku się nie nadpisuje.** Wadliwy idzie do `kwarantanna/<data>-<naprawa>/`, a na
-   jego miejsce wchodzi nowy.
+6. **Tekst ujednolicony nie jest wydaniem.** Opracowania (np. teksty ujednolicone
+   Kancelarii Sejmu) do biblioteki nie wchodzą — biblioteka niesie wydania publikatora.
+7. **Pliku się nie nadpisuje.** Wadliwy schodzi do katalogu biegów poza projektem
+   (`baza/miejsca.py`, podkatalog `zdjete/<data>-<powód>`), a na jego miejsce wchodzi nowy.
 
 ## Gałęzie
 
@@ -64,10 +78,11 @@ Instancje w `orzeczenia/`: `sad-najwyzszy`, `naczelny-sad-administracyjny`,
 
 | Pytanie | Polecenie |
 |---|---|
-| co i ile tu leży | `python-lex kontrola/drzewo_zrodel.py` → `ewidencja/DRZEWO.md` |
+| co i ile tu leży | `python-lex kontrola/drzewo_zrodel.py` → `dokumentacja/DRZEWO-BIBLIOTEKI.md` |
 | czy nazwy i układ trzymają regułę | `python-lex kontrola/kontrola_skladu.py` |
 | czy orzeczenia zgadzają się z bazą | `python-lex kontrola/pliki_orzeczen.py` |
-| czy źródła są domknięte wobec wykazów wydawców | `python-lex kontrola/zamkniecie_zrodel.py` |
+| czy akty oznaczają jednostki w treści | `python-lex kontrola/akty_bez_oznaczen.py` |
+| czy źródła są domknięte wobec wykazów wydawców | `python-lex kontrola/zamkniecie_zrodel.py` (wykazy skasowane — kończy się kodem 2) |
 
 Opis stanu i tego, czego brakuje: `dokumentacja/ZRODLA-ZAMKNIECIE-I-UKLAD.md`.
 
@@ -90,6 +105,23 @@ w `pismiennictwo/tezy-bez-orzeczenia/<rok>/`.
 
 Gdy ta sama sygnatura i data mają w źródłach dwie różne treści, druga dostaje odcisk
 w nazwie (`<sygnatura>_<data>_<odcisk>.txt`). Nic się nie nadpisuje.
+
+## Wady zmierzone 21.09.2026
+
+Rozdział „Czego w bibliotece nie ma" mówi o pozycjach, których brakuje. Tu stoją wady
+**plików, które są** — zmierzone, nie oszacowane, każda z poleceniem, które ją przelicza.
+
+| Wada | Ile | Czym zmierzone | Co z tym |
+|---|---:|---|---|
+| akt, który musi mieć jednostki (ustawa, rozporządzenie, dekret), a w treści ich nie oznacza | 6 727 z 90 746 | `kontrola/akty_bez_oznaczen.py` | treść jest pełna, numerów artykułów nie ma — plik powstał ze zrzutu strony wydawcy; do naprawy pobraniem tekstu ogłoszonego z ISAP |
+| z tego takie, w których podział zapisany jest tylko w drzewie nawigacji strony (`var tree = [ … ]` na końcu pliku) | 3 520 | ta sama kontrola | drzewa **nie kasujemy** — to jedyny ślad numeracji; naprawa 133 zdjęła sam napis przycisku, drzewo zostało |
+| plik aktu z treścią krótszą niż 200 znaków | 14 | `kontrola/kontrola_skladu.py` | wszystkie z dzienników wojewódzkich; u wydawcy nie ma więcej |
+| plik orzeczenia w bibliotece, którego baza nie zna | 11 | `kontrola/pliki_orzeczen.py` | do rozstrzygnięcia przy budowie bazy od nowa |
+
+Pisma organów podatkowych, które biegi 126 i 131 wstawiły do gałęzi orzeczeń (interpretacje
+indywidualne, wiążące informacje stawkowe i akcyzowe, wyjaśnienia Ministerstwa Finansów),
+przeniesiono 21.09.2026 do `interpretacje-podatkowe/<rok>/` — 297 686 plików (naprawa 132).
+Interpretacja nie jest orzeczeniem sądu i w gałęzi orzeczeń stać nie może.
 
 ## Czego w bibliotece nie ma — stan zamknięcia 21.09.2026
 

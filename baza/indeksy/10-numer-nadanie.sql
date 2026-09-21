@@ -30,7 +30,7 @@ SELECT o.nr, 'orzeczenie', 'orzecznictwo', 'orzeczenie', o.nr, '/orzeczenia/' ||
 -- brzmieniach daje ten sam adres — na pełnych danych 33 867 adresów powtórzyło się
 -- (jeden 99 razy), co odrzuciło 40 166 wierszy rejestru. Blok liczy takie przypadki
 -- PRZED nadaniem; rozstrzyga je blok `jednostka` przyrostkiem `/j-<id>`, tą samą
--- konwencją, co `katalogowanie/rejestr_danacolex.py`.
+-- konwencją, co nadanie numeru w tym pliku.
 SELECT n.adres, count(*) AS ile,
        string_agg(n.id::text, ', ' ORDER BY n.id) AS jednostki
   FROM (SELECT j.id,
@@ -63,7 +63,7 @@ UPDATE akty.akt a SET nr = w.nr FROM wstawione w WHERE a.id = w.klucz;
 -- @blok: jednostka
 -- Kolejność: według (`eli`, pozycja w akcie); ścieżka domyka jednoznaczność.
 -- Adres: pierwsze wystąpienie zachowuje postać czystą, kolejne dostają `/j-<id>` —
--- ta sama konwencja, co w `katalogowanie/rejestr_danacolex.py`, żeby w jednej bazie
+-- ta sama konwencja w całej bazie, żeby w jednej bazie
 -- nie było dwóch sposobów zapisu adresu. Adres zajęty już w rejestrze też ustępuje.
 WITH kandydaci AS (
   SELECT j.id, a.eli, j.pozycja, j.sciezka,

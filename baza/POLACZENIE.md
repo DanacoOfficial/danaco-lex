@@ -114,7 +114,8 @@ sudo systemctl reload danaco-postgresql-18.service
 ```bash
 ./baza/zaloz_baze.sh              # role, rozszerzenia, schematy, tabele, sprawdzenia
 ./baza/zaloz_baze.sh --sprawdz    # same sprawdzenia
-python-lex katalogowanie/ladowanie/wspolne.py   # słowniki wspólne (rozdz. 4.3)
+# Warstwa ładowania jest do napisania od nowa: dawni ładowacze czytali materiał
+# pośredni, którego nie ma. Baza buduje się z biblioteki (zrodla_biblioteka/).
 ```
 
 Wszystkie kroki są powtarzalne. Ładowacz słowników robi `TRUNCATE` i wczytuje
