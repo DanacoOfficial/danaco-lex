@@ -135,9 +135,11 @@ prawa — idą do katalogu biegów, nie do biblioteki. Wyniki biegów, metryki i
 **Kontrole zamykające**: skład aktów 2 035 863 plików — po dołożeniu metryczek
 (naprawa 135) kontrola przechodzi **czysto**, wcześniej 14 naruszeń progu długości;
 treść aktów wobec bazy (`kontrola/rozjazd_sklad_baza.py`, przepięty: odcina metryczkę
-przed odciskiem, dostał tryb próby i domyślny DSN) — na próbie 4 000 aktów 82,9 %
-zgodnych bajtowo, 17,1 % różnych, i w **każdym** takim przypadku plik biblioteki jest
-dłuższy od tekstu w bazie; orzeczenia wobec bazy — 2 529 894 zgodne, 10 plików baza nie zna; gałęzie aktów
+przed odciskiem, dostał tryb próby i domyślny DSN) — 132 535 aktów zgadza się bajt
+w bajt, jeden różni się białymi znakami, a 31 886 różniących się to **co do jednego**
+te same pliki, z których naprawa 133 zdjęła napis „Pokaż całość" (zbiory pokrywają się
+bez reszty, sprawdzone `comm`); jeden wiersz bazy ma wadliwy adres ELI i pliku mieć
+nie może; orzeczenia wobec bazy — 2 529 894 zgodne, 10 plików baza nie zna; gałęzie aktów
 (`kontrola/zgodnosc_galezi.py`, przepięta na pełne nazwy katalogów — liczyła zera):
 prawo UE i samorządy zawodowe zgodne co do sztuki, Dz.U. i M.P. mają w bibliotece
 4 pozycje ponad bazę, prawo miejscowe 1 069, resortowe 6 — wszystkie dociągnięte
