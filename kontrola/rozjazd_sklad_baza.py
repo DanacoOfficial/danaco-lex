@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """Pomiar rozjazdu skład ↔ baza dla aktów centralnych.
 
 Sprawdzianem biegu naprawczego jest zestawienie liczb, nie brak komunikatu
@@ -31,10 +30,14 @@ SELECT a.eli,
 """
 
 
+KATALOG_PUBLIKATORA = {"DU": ("dziennik-ustaw", "DzU"), "MP": ("monitor-polski", "MP")}
+
+
 def sciezka_skladu(eli: str) -> str:
+    """Adres ELI → plik biblioteki: katalog pełną nazwą, w nazwie pliku skrót wydawcy."""
     pub, rok, poz = eli.split("/")
-    kat = "DzU" if pub == "DU" else pub
-    return f"{SKLAD}/{kat}/{rok}/{kat}_{rok}_{poz}.txt"
+    katalog, skrot = KATALOG_PUBLIKATORA.get(pub, (pub, pub))
+    return f"{SKLAD}/{katalog}/{rok}/{skrot}_{rok}_{poz}.txt"
 
 
 def odciski(tekst: str) -> tuple[str, str]:
@@ -45,7 +48,8 @@ def odciski(tekst: str) -> tuple[str, str]:
 
 def main() -> None:
     wynik = sys.argv[1] if len(sys.argv) > 1 else None
-    con = psycopg.connect(os.environ["DANACO_LEX_DSN"])
+    con = psycopg.connect(os.environ.get("DANACO_LEX_DSN",
+                                        "host=127.0.0.1 dbname=lex user=lex_budowa"))
     licznik = {"zgodny": 0, "biale": 0, "rozjazd": 0, "brak-pliku": 0}
     wiersze = []
     for eli, md5_baza, md5_baza_zwarty, dl_baza in con.execute(ZAPYTANIE):
@@ -72,8 +76,7 @@ def main() -> None:
     if wynik:
         with open(wynik, "w", encoding="utf-8") as f:
             f.write("eli\tklasa\tznakow_baza\tznakow_sklad\n")
-            for w in wiersze:
-                f.write("\t".join(str(x) for x in w) + "\n")
+            f.writelines("\t".join(str(x) for x in w) + "\n" for w in wiersze)
         print(f"wykaz niezgodnych: {wynik} ({len(wiersze)} wierszy)")
 
 

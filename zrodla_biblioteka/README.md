@@ -89,6 +89,7 @@ Instancje w `orzeczenia/`: `sad-najwyzszy`, `naczelny-sad-administracyjny`,
 | czy akty oznaczają jednostki w treści | `python-lex kontrola/akty_bez_oznaczen.py` |
 | czy poza biblioteką nie leży materiał źródłowy | `python-lex kontrola/straznik_zrodel.py` |
 | czy orzeczenie stoi w gałęzi swojej instancji | `python-lex kontrola/rozjazd_organu.py` |
+| czy liczby plików, wierszy bazy i rejestru zgadzają się co do gałęzi | `python-lex kontrola/zgodnosc_galezi.py` |
 | czy źródła są domknięte wobec wykazów wydawców | `python-lex kontrola/zamkniecie_zrodel.py` (wykazy skasowane — kończy się kodem 2) |
 
 Opis stanu i tego, czego brakuje: `dokumentacja/ZRODLA-ZAMKNIECIE-I-UKLAD.md`.
@@ -139,6 +140,7 @@ Dwa pliki zerowej długości w `pismiennictwo/tezy/tezy-urzedowe` zdjęto.
 | plik orzeczenia w bibliotece, którego baza nie zna | 10 | `kontrola/pliki_orzeczen.py` | do rozstrzygnięcia przy budowie bazy od nowa |
 | orzeczenie, którego metryczka nazywa inną instancję niż gałąź, w której stoi | 20 960 | `kontrola/rozjazd_organu.py` | **nie przenosimy**: myli się metryczka, nie katalog — kolumna `organ` bazy zastanej jest tam błędna (III Ca 1713/19, sygnatura Sądu Okręgowego, ma w metryczce Trybunał Konstytucyjny). Przy budowie bazy od nowa instancję rozstrzyga kod repertorium z sygnatury |
 | orzeczenie bez rozstrzygniętego szczebla sądu (`sady-powszechne-szczebel-nieustalony`) | 23 730 | `find` po gałęzi | metryczka mówi tylko „Sąd powszechny"; szczebla nie zgadujemy |
+| akt, który jest w bibliotece, a którego baza nie zna | 1 079 | `kontrola/zgodnosc_galezi.py` | 4 w Dz.U./M.P., 1 069 w prawie miejscowym, 6 w resortowych; to pozycje dociągnięte po ostatnim wczytaniu — wejdą przy budowie bazy od nowa |
 
 Pisma organów podatkowych, które biegi 126 i 131 wstawiły do gałęzi orzeczeń (interpretacje
 indywidualne, wiążące informacje stawkowe i akcyzowe, wyjaśnienia Ministerstwa Finansów),

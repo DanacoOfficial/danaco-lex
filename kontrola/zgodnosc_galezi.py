@@ -13,6 +13,7 @@ dziennika, wiec para jest niejednoznaczna. Opisane w ADRES-POZYCJI-PRZED-1950.md
 """
 from __future__ import annotations
 
+import importlib.util
 import os
 import sys
 from pathlib import Path
@@ -20,7 +21,10 @@ from pathlib import Path
 import psycopg
 
 KORZEN = Path("/danaco/projekty/danaco-lex")
-SKLAD = KORZEN / "zrodla_biblioteka" / "teksty"
+SKLAD = KORZEN / "zrodla_biblioteka" / "akty"
+_spec_n = importlib.util.spec_from_file_location("nazwy", KORZEN / "baza" / "nazwy_galezi.py")
+nazwy = importlib.util.module_from_spec(_spec_n)
+_spec_n.loader.exec_module(nazwy)
 DSN = os.environ.get("DANACO_LEX_DSN", "postgresql://lex_budowa@127.0.0.1:5432/lex")
 
 GALEZIE = [
@@ -47,8 +51,9 @@ def main() -> int:
         print(f"{'gałąź':<22}{'pliki':>12}{'baza':>12}{'rejestr':>12}   stan")
         print("-" * 72)
         for nazwa, katalogi, sql_baza, sql_rejestr in GALEZIE:
-            pliki = sum(sum(1 for _ in (SKLAD / k).rglob("*.txt")) for k in katalogi
-                        if (SKLAD / k).is_dir())
+            # Skrót publikatora zostaje w nazwie pliku; katalog nosi pełną nazwę.
+            sciezki = [SKLAD / nazwy.katalog(k) for k in katalogi]
+            pliki = sum(sum(1 for _ in s.rglob("*.txt")) for s in sciezki if s.is_dir())
             with pol.cursor() as kur:
                 kur.execute(sql_baza)
                 baza = kur.fetchone()[0]

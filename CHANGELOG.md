@@ -134,7 +134,11 @@ prawa — idą do katalogu biegów, nie do biblioteki. Wyniki biegów, metryki i
 
 **Kontrole zamykające**: skład aktów 2 035 863 plików — po dołożeniu metryczek
 (naprawa 135) kontrola przechodzi **czysto**, wcześniej 14 naruszeń progu długości;
-orzeczenia wobec bazy — 2 529 894 zgodne, 11 plików baza nie zna;
+orzeczenia wobec bazy — 2 529 894 zgodne, 10 plików baza nie zna; gałęzie aktów
+(`kontrola/zgodnosc_galezi.py`, przepięta na pełne nazwy katalogów — liczyła zera):
+prawo UE i samorządy zawodowe zgodne co do sztuki, Dz.U. i M.P. mają w bibliotece
+4 pozycje ponad bazę, prawo miejscowe 1 069, resortowe 6 — wszystkie dociągnięte
+po ostatnim wczytaniu;
 drzewo biblioteki przeliczone (`dokumentacja/DRZEWO-BIBLIOTEKI.md`).
 
 **Dowód, że źródła są w jednym miejscu**: `kontrola/straznik_zrodel.py` przeszedł
