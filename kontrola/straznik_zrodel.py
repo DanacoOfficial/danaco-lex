@@ -44,7 +44,9 @@ POMIJANE = {
 # Formaty, w których materiał źródłowy prawa przychodzi z zewnątrz.
 DOKUMENTY = {".pdf", ".rtf", ".doc", ".docx", ".odt", ".epub", ".parquet",
              ".zip", ".7z", ".rar", ".tar.gz", ".tgz"}
-TEKSTOWE = {".txt", ".html", ".htm", ".xml", ".json", ".jsonl", ".ndjson", ".tsv", ".csv", ".md"}
+TEKSTOWE = {".txt", ".html", ".htm", ".xml", ".json", ".jsonl", ".ndjson", ".tsv", ".csv"}
+# Opis (`.md`) nie jest materiałem źródłowym, choćby cytował przepisy — dokumentacja
+# repozytorium zawsze je cytuje. Strażnik pilnuje dokumentów, nie opisów.
 
 # Ślady treści prawa: publikator, jednostka redakcyjna, organ orzekający.
 TRESC_PRAWA = re.compile(

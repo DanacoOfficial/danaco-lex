@@ -137,6 +137,19 @@ prawa — idą do katalogu biegów, nie do biblioteki. Wyniki biegów, metryki i
 orzeczenia wobec bazy — 2 529 894 zgodne, 11 plików baza nie zna;
 drzewo biblioteki przeliczone (`dokumentacja/DRZEWO-BIBLIOTEKI.md`).
 
+**Dowód, że źródła są w jednym miejscu**: `kontrola/straznik_zrodel.py` przeszedł
+czysto — poza biblioteką nie ma w projekcie materiału źródłowego prawa (strażnik
+przestał brać opisy `.md` za materiał; dokumentacja repozytorium zawsze cytuje przepisy).
+`kontrola/zamkniecie_zrodel.py` kończy się kodem 2 i mówi wprost, czego brakuje do
+pomiaru kompletności: wykazów wydawców, skasowanych 21.09. Rejestr luk przeliczony
+(`dokumentacja/REJESTR-LUK.md`): 28 pozycji, 12 otwartych — największe to warstwa
+wektorowa (2 529 894 orzeczenia i 894 268 tez bez wektora) i 10 977 aktów z jednostkami
+bez rozbioru; wszystkie czekają na budowę bazy od nowa.
+
+**Zestaw testów**: 153 przeszły, 75 pominiętych (baza, model, rejestr TERC), zero błędów.
+Trzy biegi pomiarowe wektorów przemianowane na `sprawdzian_*.py` — pytest brał je za
+testy i wywracał się na oprawach, których nie mają.
+
 ### Zdjęte wcześniej tego dnia
 
 Zacommitowano zaległości z 18–19.09: zdjęcie toru pełnotekstowego z indeksów, usługi
