@@ -1,6 +1,6 @@
 # Drzewo składu źródeł — Danaco LEX
 
-Stan na 2026-09-21 22:19 UTC, policzony z dysku (`kontrola/drzewo_zrodel.py`). Zasada: w bibliotece wyłącznie dokumenty `.txt`; wykazy i metryki biegów leżą poza projektem.
+Stan na 2026-09-21 22:38 UTC, policzony z dysku (`kontrola/drzewo_zrodel.py`). Zasada: w bibliotece wyłącznie dokumenty `.txt`; wykazy i metryki biegów leżą poza projektem.
 
 | Kategoria | Plików | Objętość | Zawartość |
 |---|---:|---:|---|
@@ -9,7 +9,7 @@ Stan na 2026-09-21 22:19 UTC, policzony z dysku (`kontrola/drzewo_zrodel.py`). Z
 | `komentarze/` | 8 049 | 0,1 GB | komentarze do przepisów wedle aktu: `art-<nr>_<autor>_<DanacoLex>.txt` |
 | `linie-orzecznicze/` | 1 115 | 0,0 GB | linie orzecznicze redakcji wedle dziedziny |
 | `orzeczenia/` | 2 874 814 | 42,3 GB | orzeczenia wedle instancji i roku: `<sygnatura>_<data>_<DanacoLex>.txt` z tezami i autotezami; pliki bez numeru to pozycje, których baza jeszcze nie zna |
-| `pismiennictwo/` | 45 731 | 2,3 GB | piśmiennictwo otwarte, źródłowe wydania komentarzy, autotezy i biuletyny Izb SN |
+| `pismiennictwo/` | 45 729 | 2,3 GB | piśmiennictwo otwarte, źródłowe wydania komentarzy, autotezy i biuletyny Izb SN |
 | `wzory-pism/` | 95 | 0,0 GB | wzory pism wedle zbioru: `<nr>_<tytuł>.txt` |
 
 ## `akty/`
@@ -116,10 +116,10 @@ Rozszerzenia: .txt 2 874 814
 
 ## `pismiennictwo/`
 
-Rozszerzenia: .txt 45 731
+Rozszerzenia: .txt 45 729
 
 - `otwarte/` — 32 405
-- `tezy/` — 10 911
+- `tezy/` — 10 909
 - `komentarze-zrodlowe/` — 2 397
 - `biuletyny-sn/` — 17
 - `tezy-bez-orzeczenia/` — 1

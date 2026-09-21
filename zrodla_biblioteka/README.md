@@ -13,11 +13,11 @@ Stan na 21.09.2026 (`kontrola/drzewo_zrodel.py`):
 | `akty` | 2 035 863 |
 | `orzeczenia` | 2 874 814 |
 | `interpretacje-podatkowe` | 488 273 |
-| `pismiennictwo` | 45 731 |
+| `pismiennictwo` | 45 729 |
 | `komentarze` | 8 049 |
 | `linie-orzecznicze` | 1 115 |
 | `wzory-pism` | 95 |
-| **razem** | **5 453 940** |
+| **razem** | **5 453 938** |
 
 ## Zasady
 
