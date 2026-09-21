@@ -5,16 +5,16 @@ człowieka i agenta.
 
 ## Reguła
 
-1. **Materiał źródłowy prawa mieszka wyłącznie w `zrodla/`.** Treść aktu, orzeczenia, tezy,
+1. **Materiał źródłowy prawa mieszka wyłącznie w `zrodla_biblioteka/`.** Treść aktu, orzeczenia, tezy,
    komentarza, interpretacji — bez względu na format (PDF, HTML, RTF, DOC, TXT, XML, JSON,
-   JSONL, parquet, archiwum) — ma jedno miejsce: właściwy katalog pod `zrodla/`
+   JSONL, parquet, archiwum) — ma jedno miejsce: właściwy katalog pod `zrodla_biblioteka/`
    (`akty-prawne`, `przepisy`, `orzecznictwo`, `tezy`, `linie-orzecznicze`,
    `komentarze`, `poza-baza`; teksty jednolite aktów: `teksty`).
 
 2. **Katalog roboczy nigdy nie jest miejscem przechowania.** `katalogowanie/`, `weryfikacja/`,
    `kontrola/`, `baza/dane-posrednie/`, `dzienniki/`, katalog podręczny agenta — służą do
    przetworzenia pliku, nie do jego trzymania. Plik źródłowy, który tam wpadł, przenosi się do
-   `zrodla/` **od razu po pobraniu**, a nie „przy okazji sprzątania". Jeżeli proces potrzebuje go
+   `zrodla_biblioteka/` **od razu po pobraniu**, a nie „przy okazji sprzątania". Jeżeli proces potrzebuje go
    w miejscu, w którym leżał — po przeniesieniu zostawia się tam dowiązanie.
 
 3. **Przed usunięciem jakiegokolwiek katalogu obowiązkowo puszcza się strażnika.**
@@ -22,7 +22,7 @@ człowieka i agenta.
        python3 kontrola/straznik_zrodel.py <katalog do usunięcia>
 
    Kod wyjścia 0 — wolno kasować. Kod wyjścia 1 — w katalogu jest materiał źródłowy; najpierw
-   przenieś go do `zrodla/`, dopiero potem kasuj. Bez tego sprawdzenia nie kasuje się nic.
+   przenieś go do `zrodla_biblioteka/`, dopiero potem kasuj. Bez tego sprawdzenia nie kasuje się nic.
 
 4. **Wytwór roboczy wolno skasować, źródła nigdy.** Wytwór to dziennik biegu, raport, metryka,
    plik postępu, TSV z wynikami kontroli, kod, wyciąg z bazy — wszystko, co da się odtworzyć
@@ -38,7 +38,7 @@ budowana wielokrotnie i za każdym razem zostawało z niej mniej.
 
 Dowód, że mechanizm działał do ostatniej chwili: w składzie tekstów jednolitych leży 10 812
 plików tekstowych Dziennika Urzędowego Województwa Zachodniopomorskiego, a odpowiadających im
-PDF-ów nie ma nigdzie na dysku — ani w `zrodla/akty-prawne/lokalne/zachodniopomorskie`
+PDF-ów nie ma nigdzie na dysku — ani w `zrodla_biblioteka/akty-prawne/lokalne/zachodniopomorskie`
 (są tam wyłącznie wykazy JSON), ani w koszu. Źródło przepadło, został wytwór. Odtworzenie
 wymaga ponownego pobrania z `e-dziennik.szczecin.uw.gov.pl`.
 
@@ -49,13 +49,13 @@ Strażnik kończy się kodem różnym od zera, gdy cokolwiek znajdzie, więc nad
     python3 kontrola/straznik_zrodel.py          # katalogi robocze projektu
     python3 kontrola/straznik_zrodel.py --tsv    # pełny wykaz do dalszej obróbki
 
-Pliki, dla których ten sam akt leży już w `zrodla/`, strażnik pomija — zgłasza tylko to,
+Pliki, dla których ten sam akt leży już w `zrodla_biblioteka/`, strażnik pomija — zgłasza tylko to,
 czego w źródłach nie ma.
 
 ## Ślad odzyskiwania
 
-Każde przeniesienie materiału źródłowego do `zrodla/` odnotowuje się w pliku
-`zrodla/ODZYSK-<data>.tsv`: skąd, dokąd, rozmiar, suma SHA-256, sposób (przeniesienie,
+Każde przeniesienie materiału źródłowego do `zrodla_biblioteka/` odnotowuje się w pliku
+`zrodla_biblioteka/ODZYSK-<data>.tsv`: skąd, dokąd, rozmiar, suma SHA-256, sposób (przeniesienie,
 dowiązanie, kopia), powód.
 
 ## Skład jest dopisywalny, nie przepisywalny
@@ -74,13 +74,13 @@ albo `shutil.rmtree`, przepadłyby tak jak PDF-y zachodniopomorskiego.
 Stąd reguła, obowiązująca każdy bieg i każdego agenta:
 
 0. **Kasuje się wyłącznie przez `/danaco/programy/bin/rm`.** Nigdy przez `/bin/rm`,
-   `shutil.rmtree`, `os.unlink` ani `Path.unlink` na czymkolwiek pod `zrodla/`.
+   `shutil.rmtree`, `os.unlink` ani `Path.unlink` na czymkolwiek pod `zrodla_biblioteka/`.
    Tylko ta nakładka przenosi pliki do `/danaco/kosz`, a więc tylko ona daje drogę
    odwrotu. Kasowanie z jej pominięciem jest nieodwracalne i tak właśnie przepadły
    PDF-y zachodniopomorskiego — 16 724 pliki, bezpowrotnie. Skrypty, które muszą
-   usunąć plik roboczy, robią to poza `zrodla/`, po pełnej ścieżce.
+   usunąć plik roboczy, robią to poza `zrodla_biblioteka/`, po pełnej ścieżce.
 1. **Do składu wyłącznie się dopisuje.** Żadnego `rm`, `rmtree`, `shutil.move` ani
-   „sprzątania katalogu" na ścieżkach pod `zrodla/` — także wtedy,
+   „sprzątania katalogu" na ścieżkach pod `zrodla_biblioteka/` — także wtedy,
    gdy celem jest poprawienie własnej wcześniejszej nazwy pliku albo katalogu.
    Zła nazwa jest wadą do naprawienia przemianowaniem pod nadzorem, nie powodem
    do skasowania katalogu i pobrania go od nowa.

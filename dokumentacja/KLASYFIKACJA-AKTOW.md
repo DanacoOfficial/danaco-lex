@@ -32,7 +32,7 @@ Z tej zasady wynikają trzy zakazy:
 | Przypisanie hasła do aktu (wiele-do-wielu) | `akty.akt_haslo` |
 | Ładowarka | `baza/ladowanie/hasla_wydawcy.py` |
 | Źródło słownika | `https://api.sejm.gov.pl/eli/keywords` |
-| Źródło haseł aktu | pole `keywords` metryki `https://api.sejm.gov.pl/eli/acts/<publikator>/<rok>/<pozycja>`, hurtem z `zrodla/akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json` |
+| Źródło haseł aktu | pole `keywords` metryki `https://api.sejm.gov.pl/eli/acts/<publikator>/<rok>/<pozycja>`, hurtem z `zrodla_biblioteka/akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json` |
 | Akty bez klasyfikacji wydawcy | `wspolne.kolejka_dziedzin` |
 
 Nazwa hasła zapisywana jest **dokładnie tak, jak podaje wydawca** — bez poprawiania

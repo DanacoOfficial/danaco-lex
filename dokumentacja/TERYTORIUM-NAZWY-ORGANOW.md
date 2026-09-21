@@ -110,7 +110,7 @@ i jest gorsze niż żadne. Powód takiej pozycji mówi wprost, ile stron przypi�
 
 # Rejestr SIMC — gmina niejednoznaczna rozstrzygnięta treścią aktu
 
-Rejestr SIMC leżał już w `zrodla/poza-baza/teryt` razem z TERC-em; pobierać nie było
+Rejestr SIMC leżał już w `zrodla_biblioteka/poza-baza/teryt` razem z TERC-em; pobierać nie było
 czego. Tabela `prawo_miejscowe_budowa.miejscowosc` była pusta — teraz ma **101 242**
 miejscowości. Rejestr rozróżnia w gminie miejsko-wiejskiej część miejską (4) i wiejską (5),
 a tabela jednostek zna samą gminę (3); miejscowość idzie wtedy do gminy.
@@ -408,7 +408,7 @@ i w `wspolne.dziennik_biegow` (wpis 381).
 
 ## Rejestr TERC z historią — po co i na ile
 
-`zrodla/poza-baza/teryt` zawiera **wyłącznie stan bieżący** (`TERC_Urzedowy_2026-09-16`).
+`zrodla_biblioteka/poza-baza/teryt` zawiera **wyłącznie stan bieżący** (`TERC_Urzedowy_2026-09-16`).
 Historii z GUS nie dociągnięto, bo pomiar wskazał na nią **5 107 pozycji**, czyli
 2,3 % kolejki, z której bieg wyszedł. Przykłady w tej grupie są prawdziwe —
 `Stargard Szczeciński` przemianowany na `Stargard` w 2016 r., `Sitkówka-Nowiny`

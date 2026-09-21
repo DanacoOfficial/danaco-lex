@@ -1,6 +1,6 @@
 # Drzewo składu źródeł — Danaco LEX
 
-Stan na 2026-09-21 19:55 UTC, policzony z dysku (`kontrola/drzewo_zrodel.py`). Zasada: w `zrodla/` wyłącznie dokumenty `.txt`; wykazy w `ewidencja/`.
+Stan na 2026-09-21 19:55 UTC, policzony z dysku (`kontrola/drzewo_zrodel.py`). Zasada: w `zrodla_biblioteka/` wyłącznie dokumenty `.txt`; wykazy w `ewidencja/`.
 
 | Kategoria | Plików | Objętość | Zawartość |
 |---|---:|---:|---|
@@ -133,53 +133,53 @@ Rozszerzenia: .txt 95
 ## Kontrola zasady składu
 
 Plików innych niż `.txt` poza kwarantanną: **805**.
-- `zrodla/orzeczenia/portal-ms-brakujace/nowe/SR/2021.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/nowe/SR/2017.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/nowe/SR/2018.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/nowe/SR/2020.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/nowe/SR/2022.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/nowe/SR/2023.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/nowe/SR/2016.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/nowe/SR/2019.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/nowe/SR/2025.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/nowe/SO/2024.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/nowe/SO/2021.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/nowe/SO/2018.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/nowe/SO/2020.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/nowe/SO/2026.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/nowe/SO/2022.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/nowe/SO/2023.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/nowe/SO/2016.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/nowe/SO/2019.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/nowe/SO/2025.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/nowe/SA/2024.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/nowe/SA/2021.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/nowe/SA/2017.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/nowe/SA/2020.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/nowe/SA/2022.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/nowe/SA/2014.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/nowe/SA/2023.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/do-podniesienia/SR/2024.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/do-podniesienia/SR/2021.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/do-podniesienia/SR/2017.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/do-podniesienia/SR/2018.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/do-podniesienia/SR/2020.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/do-podniesienia/SR/2026.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/do-podniesienia/SR/2022.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/do-podniesienia/SR/2023.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/do-podniesienia/SR/2016.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/do-podniesienia/SR/2019.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/do-podniesienia/SR/2025.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/do-podniesienia/SO/2024.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/do-podniesienia/SO/2021.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/do-podniesienia/SO/2017.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/do-podniesienia/SO/2018.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/do-podniesienia/SO/2020.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/do-podniesienia/SO/2026.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/do-podniesienia/SO/2022.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/do-podniesienia/SO/2023.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/do-podniesienia/SO/2016.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/do-podniesienia/SO/2019.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/do-podniesienia/SO/2025.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/do-podniesienia/SA/2024.jsonl`
-- `zrodla/orzeczenia/portal-ms-brakujace/do-podniesienia/SA/2021.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/nowe/SR/2021.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/nowe/SR/2017.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/nowe/SR/2018.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/nowe/SR/2020.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/nowe/SR/2022.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/nowe/SR/2023.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/nowe/SR/2016.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/nowe/SR/2019.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/nowe/SR/2025.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/nowe/SO/2024.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/nowe/SO/2021.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/nowe/SO/2018.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/nowe/SO/2020.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/nowe/SO/2026.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/nowe/SO/2022.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/nowe/SO/2023.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/nowe/SO/2016.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/nowe/SO/2019.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/nowe/SO/2025.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/nowe/SA/2024.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/nowe/SA/2021.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/nowe/SA/2017.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/nowe/SA/2020.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/nowe/SA/2022.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/nowe/SA/2014.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/nowe/SA/2023.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/do-podniesienia/SR/2024.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/do-podniesienia/SR/2021.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/do-podniesienia/SR/2017.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/do-podniesienia/SR/2018.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/do-podniesienia/SR/2020.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/do-podniesienia/SR/2026.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/do-podniesienia/SR/2022.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/do-podniesienia/SR/2023.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/do-podniesienia/SR/2016.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/do-podniesienia/SR/2019.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/do-podniesienia/SR/2025.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/do-podniesienia/SO/2024.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/do-podniesienia/SO/2021.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/do-podniesienia/SO/2017.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/do-podniesienia/SO/2018.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/do-podniesienia/SO/2020.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/do-podniesienia/SO/2026.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/do-podniesienia/SO/2022.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/do-podniesienia/SO/2023.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/do-podniesienia/SO/2016.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/do-podniesienia/SO/2019.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/do-podniesienia/SO/2025.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/do-podniesienia/SA/2024.jsonl`
+- `zrodla_biblioteka/orzeczenia/portal-ms-brakujace/do-podniesienia/SA/2021.jsonl`

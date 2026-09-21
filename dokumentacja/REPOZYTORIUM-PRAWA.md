@@ -1,8 +1,8 @@
 # Repozytorium prawa Danaco LEX
 
 Dokument opisuje, co repozytorium zawiera, jak jest zbudowane i jakimi regułami
-się rządzi. Stan liczbowy: `ewidencja/METRYKA-BAZY.md` (odświeżany poleceniem
-`python3 kontrola/metryka_bazy.py`), drzewo składu: `ewidencja/DRZEWO.md`
+się rządzi. Stan liczbowy: `dokumentacja/METRYKA-BAZY.md` (odświeżany poleceniem
+`python3 kontrola/metryka_bazy.py`), drzewo składu: `dokumentacja/DRZEWO-BIBLIOTEKI.md`
 (`python3 kontrola/drzewo_zrodel.py`).
 
 ## Zakres: prawo obowiązujące w Rzeczypospolitej Polskiej
@@ -26,19 +26,19 @@ prawnicze: tezy, autotezy, linie orzecznicze i komentarze (`pismiennictwo`).
 
 ## Skład tekstowy
 
-Majątkiem źródłowym projektu jest `zrodla/` — wyłącznie pliki `.txt`, z których
+Majątkiem źródłowym projektu jest `zrodla_biblioteka/` — wyłącznie pliki `.txt`, z których
 da się odtworzyć bazę od zera (ustalenia Operatora z 19.09.2026):
 
 | Katalog | Zawartość | Nazwa pliku |
 |---|---|---|
-| `zrodla/akty/<publikator>/<rok>/` | akty prawne, układ jak w repozytorium wydawcy | `<publikator>_<rok>_<pozycja>.txt`, bez zer wiodących; prawo UE z CELEX w miejscu pozycji |
-| `zrodla/orzeczenia/<instancja>/<rok>/` | orzeczenia z uzasadnieniem, tezami i autotezami | `<sygnatura>_<data>_<DanacoLex>.txt` |
-| `zrodla/komentarze/<akt>/` | komentarze do przepisów | `art-<nr>_<autor>_<DanacoLex>.txt` |
-| `zrodla/linie-orzecznicze/<dziedzina>/` | linie orzecznicze redakcji | `<tytuł>_<DanacoLex>.txt` |
-| `zrodla/interpretacje-podatkowe/<rok>/` | interpretacje podatkowe i pisma MF (1982–2016 z eureki, 2022–2026 z KIS) | `<sygnatura>_<data>_<DanacoLex>.txt`; eureka bez numeru DanacoLex — nadaje go wczytanie |
-| `zrodla/wzory-pism/` | wzory pism | `<nr>_<tytuł>.txt` |
-| `zrodla/pismiennictwo/` | pozostałe piśmiennictwo | — |
-| `zrodla/kwarantanna/` | pliki odłożone: wadliwe, zastąpione, cudze | — |
+| `zrodla_biblioteka/akty/<publikator>/<rok>/` | akty prawne, układ jak w repozytorium wydawcy | `<publikator>_<rok>_<pozycja>.txt`, bez zer wiodących; prawo UE z CELEX w miejscu pozycji |
+| `zrodla_biblioteka/orzeczenia/<instancja>/<rok>/` | orzeczenia z uzasadnieniem, tezami i autotezami | `<sygnatura>_<data>_<DanacoLex>.txt` |
+| `zrodla_biblioteka/komentarze/<akt>/` | komentarze do przepisów | `art-<nr>_<autor>_<DanacoLex>.txt` |
+| `zrodla_biblioteka/linie-orzecznicze/<dziedzina>/` | linie orzecznicze redakcji | `<tytuł>_<DanacoLex>.txt` |
+| `zrodla_biblioteka/interpretacje-podatkowe/<rok>/` | interpretacje podatkowe i pisma MF (1982–2016 z eureki, 2022–2026 z KIS) | `<sygnatura>_<data>_<DanacoLex>.txt`; eureka bez numeru DanacoLex — nadaje go wczytanie |
+| `zrodla_biblioteka/wzory-pism/` | wzory pism | `<nr>_<tytuł>.txt` |
+| `zrodla_biblioteka/pismiennictwo/` | pozostałe piśmiennictwo | — |
+| `zrodla_biblioteka/kwarantanna/` | pliki odłożone: wadliwe, zastąpione, cudze | — |
 
 Wykazy, metryki i dzienniki pochodzenia (`.tsv`, `.jsonl`, `.md`) leżą poza składem,
 w `ewidencja/`. Układ składu odwzorowuje wydawcę; układ wedle dziedzin daje usługa.
@@ -98,7 +98,7 @@ wydawców.
 
 ## Reguły pracy
 
-- **Źródła prawa mieszkają wyłącznie w `zrodla/`** — katalog roboczy nigdy nie
+- **Źródła prawa mieszkają wyłącznie w `zrodla_biblioteka/`** — katalog roboczy nigdy nie
   jest miejscem przechowania. Przed usunięciem czegokolwiek uruchamia się
   `kontrola/straznik_zrodel.py` (`dokumentacja/ZASADA-ZRODEL.md`).
 - **Zapisy do bazy są addytywne** — uzupełnia się puste kolumny i dokłada wiersze;

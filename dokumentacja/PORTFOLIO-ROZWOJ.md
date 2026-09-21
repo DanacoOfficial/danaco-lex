@@ -68,8 +68,8 @@ Wedle rodzaju: 21 445 tekstów skonsolidowanych, 21 149 rozporządzeń, 20 556 d
 12 651 rozporządzeń wykonawczych, 3 465 dyrektyw, 3 406 traktatów.
 
 Czego brakuje: reszty. W źródłach na dysku leży wykaz **421 255 pozycji CELEX**
-(`zrodla/akty-prawne/eurlex-wykazy`, 88 plików TSV od rocznika 1951) i **389 647 rekordów
-metadanych** (`eurlex-metadane`, 181 MB JSONL). Katalog `zrodla/prawo-ue-cellar`,
+(`zrodla_biblioteka/akty-prawne/eurlex-wykazy`, 88 plików TSV od rocznika 1951) i **389 647 rekordów
+metadanych** (`eurlex-metadane`, 181 MB JSONL). Katalog `zrodla_biblioteka/prawo-ue-cellar`,
 do którego ma spłynąć reszta treści z repozytorium CELLAR, jest **pusty** — pobieranie
 nie ruszyło. Czyli: skatalogowane mamy wszystko, z tekstem jedną czwartą.
 
@@ -82,7 +82,7 @@ a obok nich **6 534 oświadczenia rządowe** o ratyfikacji i wejściu w życie. 
 
 Orzecznictwo europejskie: **18 019 wyroków TSUE, wszystkie z treścią**, oraz **9 576
 orzeczeń ETPCz, z czego 8 679 z treścią**. Dociąg TSUE do około 102 tysięcy jest w toku,
-a w `zrodla/orzecznictwo/tsue-cellar` leży już 19 591 plików o łącznej objętości 1,9 GB.
+a w `zrodla_biblioteka/orzecznictwo/tsue-cellar` leży już 19 591 plików o łącznej objętości 1,9 GB.
 
 Jedna rzecz sprawdziła się gorzej, niż zakładało zlecenie, i muszę to powiedzieć od razu,
 bo na tym stoi połowa moich propozycji. Powołań orzeczenie→przepis jest faktycznie
@@ -741,9 +741,9 @@ i 9 576 orzeczeń ETPCz w tabeli orzeczeń.
 **Czego brakuje.** Trzech czwartych korpusu. W wykazach na dysku jest 421 255 pozycji CELEX,
 w bazie 108 209. Brakuje w szczególności sektora 6 (orzecznictwo, 102 803 pozycje w wykazie
 wobec 18 019 wyroków w bazie) oraz uzupełnienia sektora 3 (101 214 w wykazie wobec 69 882
-w bazie). Katalog `zrodla/prawo-ue-cellar` jest pusty — pobieranie treści aktów
+w bazie). Katalog `zrodla_biblioteka/prawo-ue-cellar` jest pusty — pobieranie treści aktów
 z repozytorium CELLAR nie ruszyło. Dla orzecznictwa TSUE jest lepiej: w
-`zrodla/orzecznictwo/tsue-cellar` leży 19 591 plików, 1,9 GB, więc dociąg jest w toku.
+`zrodla_biblioteka/orzecznictwo/tsue-cellar` leży 19 591 plików, 1,9 GB, więc dociąg jest w toku.
 Brakuje też wektorów — prawo unijne nie ma kolekcji w Qdrancie.
 
 Skąd to wziąć: z repozytorium CELLAR Urzędu Publikacji Unii Europejskiej, przez punkt
@@ -1089,7 +1089,7 @@ w żadnym systemie na polskim rynku.
 
 **Z czego.** `prawo_ue_budowa.odeslanie_polskie` (42 936 wierszy wiążących identyfikator ELI
 polskiego aktu z numerem CELEX dyrektywy, wraz z jej datą i tytułem — to jest rdzeń produktu
-i on już jest wczytany), wykaz sektora 7 w źródłach (`zrodla/akty-prawne/eurlex-wykazy`,
+i on już jest wczytany), wykaz sektora 7 w źródłach (`zrodla_biblioteka/akty-prawne/eurlex-wykazy`,
 **16 966 pozycji** krajowych środków wykonawczych), `prawo_ue_budowa.akt_ue` (3 465 dyrektyw),
 `akty.akt` (80 031 aktów w mocy z identyfikatorem ELI), `akty.jednostka` (1 966 570),
 18 019 wyroków TSUE z treścią, `orzecznictwo.powolanie` (12 661 002) do wyprowadzenia
@@ -1361,7 +1361,7 @@ Każde pytanie ma odpowiedź „tak" albo „nie".
 
 **O warstwie unijnej i międzynarodowej.**
 18. Czy uruchamiamy dociąg treści aktów unijnych z repozytorium CELLAR do katalogu
-    `zrodla/prawo-ue-cellar`, który dziś jest pusty, wedle wykazu 421 255 pozycji CELEX?
+    `zrodla_biblioteka/prawo-ue-cellar`, który dziś jest pusty, wedle wykazu 421 255 pozycji CELEX?
 19. Czy dociąg prowadzimy najpierw dla sektorów użytkowych (3, 0, 2, 1), a prace
     przygotowawcze i pytania parlamentarne (sektory 5 i 9, razem 125 487 pozycji)
     odkładamy na później?

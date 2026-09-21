@@ -24,7 +24,7 @@ informacyjnie — ich domknięcie wymaga decyzji o zakresie, nie samej naprawy.
 | wysoka | tresc-aktow | Akty obowiązujące i nienowelizowane, przy których rejestr ELI ma postać tekstową, a tekstu nie wczytano — zaległość, nie granica źródła | 0 | 0 | domkniete |
 | wysoka | tresc-aktow | Poziom ustępu nieobecny w hierarchii jednostek | 577555 | — | w-toku |
 | wysoka | tresc-aktow | Jednostki bez ani jednego brzmienia | 73 | 0 | otwarte |
-| wysoka | tresc-orzeczen | Orzeczenia oznaczone jako `tresc-jeszcze-niepobrana` — w większości zaległość wczytania, nie pobrania (pliki: TSUE 14 094/14 094, ETPCz 6 217/9 576; razem 20 311 z 23 670 leży w `zrodla/`) | 1061 | 0 | otwarte |
+| wysoka | tresc-orzeczen | Orzeczenia oznaczone jako `tresc-jeszcze-niepobrana` — w większości zaległość wczytania, nie pobrania (pliki: TSUE 14 094/14 094, ETPCz 6 217/9 576; razem 20 311 z 23 670 leży w `zrodla_biblioteka/`) | 1061 | 0 | otwarte |
 | wysoka | wektory | Jednostki w mocy i nieuchylone bez wektora — różnica wobec liczby punktów w kolekcji pod aliasem `przepisy` | 556653 | 0 | otwarte |
 | srednia | metadane-orzeczen | Orzeczenia bez daty orzeczenia | 2141 | — | w-toku |
 | srednia | metadane-orzeczen | Orzeczenia bez sądu dopasowanego do rejestru | 176044 | — | w-toku |

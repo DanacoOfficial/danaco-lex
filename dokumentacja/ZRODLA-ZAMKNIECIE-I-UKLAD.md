@@ -2,12 +2,12 @@
 
 > **21.09.2026 — rozstrzygnięcie Operatora.** Biblioteka zostaje zamknięta z brakami:
 > mazowieckiego (88 269) i interpretacji 2022–2025 (71 676) nie dociągamy, bo w godzinę
-> tego nie da się pobrać. Wykazy wydawców (`ewidencja/poza-baza`, 7,7 GB) skasowane —
+> tego nie da się pobrać. Wykazy wydawców (`poza-baza` (katalog ewidencji zdjęty 21.09.2026 — wykazy biegów poza projektem), 7,7 GB) skasowane —
 > były zdjęciem katalogu z dnia pobrania. Spis braków stoi na trwałe
 > w `zrodla_biblioteka/README.md`.
 
 Stan na 21.09.2026. Liczby pochodzą z pomiaru `kontrola/zamkniecie_zrodel.py`
-(pełna tabela: `ewidencja/ZAMKNIECIE-ZRODEL.md`) — nie są przepisane z pamięci ani
+(pełna tabela: `dokumentacja/ZAMKNIECIE-ZRODEL.md`) — nie są przepisane z pamięci ani
 z wcześniejszych opracowań.
 
 ---
@@ -130,10 +130,10 @@ który nie jest dokumentem źródłowym**. Są to trzy rzeczy:
 Strumień sprawdzający przeszedł **1 725 004 pliki kanałów** i dla każdego rozstrzygnął,
 co z nim zrobić: 1 297 312 do kosza (treść jest już w składzie, pokrycie 1.000),
 177 724 zostaje, 125 875 do naprawy, 123 760 to wykazy (poszły do `ewidencja/`),
-333 do kwarantanny. Wykaz tych decyzji: `ewidencja/PRZENIESIENIA-kanaly.tsv`.
+333 do kwarantanny. Wykaz tych decyzji: `PRZENIESIENIA-kanaly.tsv` (katalog ewidencji zdjęty 21.09.2026 — wykazy biegów poza projektem).
 
 Osobno stoi wykaz rekordów, którym nie odpowiada nic w składzie —
-`ewidencja/BEZ-PIERWOWZORU-kanaly.tsv`, 574 731 wierszy. Rozkład powodów:
+`BEZ-PIERWOWZORU-kanaly.tsv` (katalog ewidencji zdjęty 21.09.2026 — wykazy biegów poza projektem), 574 731 wierszy. Rozkład powodów:
 
 | Powód | Rekordów | Co to znaczy |
 |---|---:|---|
@@ -157,32 +157,32 @@ Dopóki układ się nie zmieni, obowiązuje to:
 
 | Czego szukasz | Gdzie leży |
 |---|---|
-| akty prawne — wszystkie publikatory | `zrodla/akty/<publikator>/<rok>/` |
-| orzeczenia | `zrodla/orzeczenia/<instancja>/<rok>/` — plus 21 gałęzi kanałowych obok |
-| interpretacje podatkowe | `zrodla/interpretacje-podatkowe/<rok>/` |
-| komentarze, linie, wzory | `zrodla/komentarze/`, `zrodla/linie-orzecznicze/`, `zrodla/wzory-pism/` |
-| tezy i piśmiennictwo | `zrodla/pismiennictwo/` — gałąź spoza ustalonego układu |
-| wykazy wydawców (czym sprawdzać kompletność) | `ewidencja/poza-baza/kanaly/akty-prawne/` |
-| pliki odłożone przed naprawą | `zrodla/kwarantanna/<data>-<naprawa>/` |
-| surowiec starej bazy i paczki pobrań | `zrodla/poza-baza/` i `ewidencja/poza-baza/` |
+| akty prawne — wszystkie publikatory | `zrodla_biblioteka/akty/<publikator>/<rok>/` |
+| orzeczenia | `zrodla_biblioteka/orzeczenia/<instancja>/<rok>/` — plus 21 gałęzi kanałowych obok |
+| interpretacje podatkowe | `zrodla_biblioteka/interpretacje-podatkowe/<rok>/` |
+| komentarze, linie, wzory | `zrodla_biblioteka/komentarze/`, `zrodla_biblioteka/linie-orzecznicze/`, `zrodla_biblioteka/wzory-pism/` |
+| tezy i piśmiennictwo | `zrodla_biblioteka/pismiennictwo/` — gałąź spoza ustalonego układu |
+| wykazy wydawców (czym sprawdzać kompletność) | `poza-baza/kanaly/akty-prawne/` (katalog ewidencji zdjęty 21.09.2026 — wykazy biegów poza projektem) |
+| pliki odłożone przed naprawą | `zrodla_biblioteka/kwarantanna/<data>-<naprawa>/` |
+| surowiec starej bazy i paczki pobrań | `zrodla_biblioteka/poza-baza/` i `poza-baza/` (katalog ewidencji zdjęty 21.09.2026 — wykazy biegów poza projektem) |
 | baza danych | `bazy-danych/postgresql-18` (PostgreSQL), `bazy-danych/qdrant` (wektory) |
 | kopie | `bazy-danych/kopie` (pełna kopia bazy 18.09, 46 GB), `bazy-danych/qdrant-migawki` (15.09, dwie kolekcje z sześciu), `bazy-danych/wal-archiwum` (19 GB) |
 | kod | `baza/` (budowa), `kontrola/` (pomiary), `uslugi/` i `most/` (silnik i API), `produkcja/` |
 
 ### Co jest nie na swoim miejscu
 
-1. **40 482 dokumenty `.txt` leżą w `ewidencja/poza-baza/kanaly`** — dokumenty mają być
-   wyłącznie w `zrodla/`.
-2. **`zrodla/orzeczenia/` ma 21 gałęzi kanałowych** (ok. 59 tys. plików) obok 13 gałęzi
+1. **40 482 dokumenty `.txt` leżą w `poza-baza/kanaly` (katalog ewidencji zdjęty 21.09.2026 — wykazy biegów poza projektem)** — dokumenty mają być
+   wyłącznie w `zrodla_biblioteka/`.
+2. **`zrodla_biblioteka/orzeczenia/` ma 21 gałęzi kanałowych** (ok. 59 tys. plików) obok 13 gałęzi
    instancji, a w środku 933 pliki `.jsonl`/`.zst`, czyli wykazy w składzie.
-3. **`zrodla/pismiennictwo/`** (62 978 plików) nie jest gałęzią ustalonego układu.
-4. **`zrodla/poza-baza/`** (89 559 plików) to nie źródła, a stoi w katalogu źródeł.
+3. **`zrodla_biblioteka/pismiennictwo/`** (62 978 plików) nie jest gałęzią ustalonego układu.
+4. **`zrodla_biblioteka/poza-baza/`** (89 559 plików) to nie źródła, a stoi w katalogu źródeł.
 5. **`ewidencja/` waży 16 GB**, w tym 1,45 GB na trzy kopie tego samego wykazu
    (`PRZENIESIENIA-kanaly.tsv.przed-111`, `.przed-112`, `.przed-112-2`).
-6. **100 plików kodu wskazuje gałęzie źródeł, których nie ma** (`zrodla/wyciag`,
-   `zrodla/akty-prawne`, `zrodla/orzecznictwo`, `zrodla/teksty`, `zrodla/tezy`,
-   `zrodla/przepisy`). Dlatego pętla wczytywania prawa miejscowego umiera na
-   `zrodla/teksty/DzUrzWoj`.
+6. **100 plików kodu wskazuje gałęzie źródeł, których nie ma** (`zrodla_biblioteka/wyciag`,
+   `zrodla_biblioteka/akty-prawne`, `zrodla_biblioteka/orzecznictwo`, `zrodla_biblioteka/teksty`, `zrodla_biblioteka/tezy`,
+   `zrodla_biblioteka/przepisy`). Dlatego pętla wczytywania prawa miejscowego umiera na
+   `zrodla_biblioteka/teksty/DzUrzWoj`.
 7. **`SamorzadZaw/`** nie ma poziomu rocznika, choć układ go przewiduje.
 
 ---
@@ -194,7 +194,7 @@ odtwarzalny, produkcja zmieniana wyłącznie przez przedsionek, obok produkcji s
 droga odwrotu.
 
 ```
-robocze/  →  zrodla/  →  wytwor/  →  przedsionek/  →  produkcja/biezaca/
+robocze/  →  zrodla_biblioteka/  →  wytwor/  →  przedsionek/  →  produkcja/biezaca/
  praca      pierwotne    postać       kandydat          to, co odpowiada
  w toku     .txt         bazy         pod testem        na 8713
                          .json                                │
@@ -208,20 +208,20 @@ Dla danaco-lex to znaczy:
 | Katalog | Co w nim staje | Skąd się bierze dziś |
 |---|---|---|
 | `kod/` | programy, katalog na zadanie: `skladanie/`, `naprawy/`, `kontrola/`, `silniki/`, `aktualizacja/` | `baza/`, `kontrola/`, `uslugi/`, `most/` |
-| `zrodla/` | **wyłącznie dokumenty `.txt`**, sześć gałęzi wedle ustalenia z 19.09 | `zrodla/` po wyprowadzeniu kanałów, piśmiennictwa i `poza-baza` |
+| `zrodla_biblioteka/` | **wyłącznie dokumenty `.txt`**, sześć gałęzi wedle ustalenia z 19.09 | `zrodla_biblioteka/` po wyprowadzeniu kanałów, piśmiennictwa i `poza-baza` |
 | `ewidencja/` | wykazy wydawców, metryki, mapy identyfikatorów — **żadnych dokumentów** | `ewidencja/` po wyprowadzeniu 40 482 plików `.txt` |
 | `wytwor/` | postać bazy (`.json`/`.jsonl`), zbudowane indeksy i wektory — w całości odtwarzalne | dzisiejsze schematy `*_budowa`, `uslugi/indeksy` |
 | `przedsionek/` | baza kandydująca z manifestem i werdyktem testu | dziś nie istnieje |
 | `produkcja/biezaca/` | schematy i kolekcje, na których odpowiada usługa | klaster i Qdrant |
 | `produkcja/kopia-bezpieczenstwa/` | ostatni sprawdzony stan z manifestem — droga odwrotu | `bazy-danych/kopie` |
-| `odniesienie/` | surowiec starej bazy i paczki kanałów — materiał, nie źródło | `zrodla/poza-baza`, `ewidencja/poza-baza` |
-| `kwarantanna/` | pliki odłożone przy naprawach | `zrodla/kwarantanna` |
+| `odniesienie/` | surowiec starej bazy i paczki kanałów — materiał, nie źródło | `zrodla_biblioteka/poza-baza`, `poza-baza` (katalog ewidencji zdjęty 21.09.2026 — wykazy biegów poza projektem) |
+| `kwarantanna/` | pliki odłożone przy naprawach | `zrodla_biblioteka/kwarantanna` |
 
 Trzy rzeczy do rozstrzygnięcia przed przełożeniem:
 
 1. **Kolejność.** Najpierw domknąć źródła (rozdział 2), potem przekładać katalogi —
    albo odwrotnie. Przełożenie katalogów wymaga poprawienia 100 plików kodu.
-2. **Kanały orzecznicze.** 59 tys. plików w gałęziach kanałowych `zrodla/orzeczenia/`:
+2. **Kanały orzecznicze.** 59 tys. plików w gałęziach kanałowych `zrodla_biblioteka/orzeczenia/`:
    sprawdzić każdy wobec składu i albo wciągnąć do gałęzi instancji, albo odłożyć
    do `odniesienie/`.
 3. **Pobierania.** Mazowieckie (88 269) i interpretacje (71 676) da się zamknąć

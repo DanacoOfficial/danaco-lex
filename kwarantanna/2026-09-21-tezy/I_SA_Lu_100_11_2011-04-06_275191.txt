@@ -1,0 +1,39 @@
+Sygnatura: I SA/Lu 100/11
+Sąd: Wojewódzki Sąd Administracyjny w Lublinie
+Rodzaj: wyrok
+Data: 2011-04-06
+Gałąź: administracyjne
+DanacoLex: 275191
+
+Teza:
+Zaskarżoną decyzją z dnia [...] , nr [...] , Dyrektor Izby Skarbowej utrzymał w mocy decyzję Naczelnika Pierwszego Urzędu Skarbowego z [...], nr [...], w przedmiocie podatku od towarów i usług A. Ł. za czerwiec 2005r. Jak wynika z uzasadnienia powyższej decyzji, powołaną wyżej decyzją z dnia [...] organ I instancji, na podstawie art.99 ust.12 ustawy z dnia 11 marca 2004r. o podatku od towarów i usług (Dz.U. Nr 54, poz.535 ze zm.), w brzmieniu obowiązującym w czerwcu 2005r. zwanej dalej "ustawą o VAT", zmienił rozliczenie w podatku od towarów i usług A. Ł. za czerwiec 2005r.
+
+Treść:
+Wyrok Wojewódzki Sąd Administracyjny w Lublinie 2011-04-06 I SA/Lu 100/11
+Stan prawny aktualny na: 2026-07-06
+I SA/Lu 100/11 - Wyrok WSA w Lublinie
+Nietezowane
+Artykuły przypisane do orzeczenia
+Ordynacja podatkowa : Art. 123, Art. 136, Art. 137
+Ustawa o podatku dochodowym od osób fizycznych: Art. 13
+Ustawa o podatku od towarów i usług: Art. 5, Art. 8, Art. 15
+
+Skład sądu
+Anna Kwiatek /przewodniczący/
+Irena Szarewicz-Iwaniuk /sprawozdawca/
+Wiesława Achrymowicz
+Sentencja
+Wojewódzki Sąd Administracyjny w Lublinie w składzie następującym: Przewodniczący Sędzia NSA Anna Kwiatek, Sędziowie NSA Irena Szarewicz-Iwaniuk (sprawozdawca),, WSA Wiesława Achrymowicz, Protokolant Stażysta Paulina Zając, po rozpoznaniu w Wydziale I na rozprawie w dniu 6 kwietnia 2011 r. sprawy ze skargi A. Ł. na decyzję Dyrektora Izby Skarbowej z dnia [...] r. nr [...] w przedmiocie podatku od towarów i usług za czerwiec 2005 r. oddala skargę.
+
+Uzasadnienie
+Zaskarżoną decyzją z dnia [...] , nr [...] , Dyrektor Izby Skarbowej utrzymał w mocy decyzję Naczelnika Pierwszego Urzędu Skarbowego z [...], nr [...], w przedmiocie podatku od towarów i usług A. Ł. za czerwiec 2005r.
+
+Jak wynika z uzasadnienia powyższej decyzji, powołaną wyżej decyzją z dnia [...] organ I instancji, na podstawie art.99 ust.12 ustawy z dnia 11 marca 2004r. o podatku od towarów i usług (Dz.U. Nr 54, poz.535 ze zm.), w brzmieniu obowiązującym w czerwcu 2005r. zwanej dalej "ustawą o VAT", zmienił rozliczenie w podatku od towarów i usług A. Ł. za czerwiec 2005r. w związku z ustaleniami poczynionymi w toku kontroli podatkowej w zakresie rozliczeń z budżetem państwa z tytułu tego podatku za okres od 1.12.2004r. do 31.12.2005r.
+
+W odwołaniu od decyzji organu I instancji podatnik zarzucił jej wydanie z naruszeniem przepisów prawa materialnego przez niewłaściwe zastosowanie art.2 VI Dyrektywy Rady (77/388/EWG) z dnia 17 maja 1977r. w sprawie harmonizacji przepisów państw członkowskich dotyczących podatków obrotowych – wspólny system podatku od wartości dodanej: ujednolicona podstawa wymiaru podatku (Dz.U. UE L z 1977r. nr 145, str.1; Dz.U. UE-sp. 09 tom 1, str.23 - ze zm.) i naruszenie zasady neutralności podatku od wartości dodanej oraz naruszenie art.123 § 1 ustawy z dnia 29 sierpnia 1997r. Ordynacja podatkowa (Dz.U. Nr 8 z 2005r., poz.60 ze zm.), zwanej dalej "O.p.", przez niezapewnienie stronie czynnego udziału w postępowaniu z uwagi na pominięcie pełnomocnika.
+
+Rozpatrując sprawę Dyrektor Izby Skarbowej wskazał na wstępie, że z dokumentów zgromadzonych w aktach sprawy wynika, iż w dniu 23.01.2009r. podatnik złożył zgłoszenie rejestracyjne VAT-R wskazując, iż w dniu 7.10.2004r. utracił zwolnienie w podatku VAT, zaś w dniu 23.03.2009r. złożył zaległe deklaracje VAT-7 za miesiące od października 2004r. do grudnia 2008r., opodatkowując świadczone przez siebie usługi stawką podatku w wysokości 22 %. W deklaracji VAT-7 za czerwiec 2005 r. deklarował podatek należny w wysokości 150,00 zł. Następnie, w dniu 22.02.2010r., do organu podatkowego wpłynęła korekta deklaracji VAT-7 za czerwiec 2005r., w której zadeklarowano podatek należny w wysokości 0,00 zł. Wyjaśniono, że przyczyną korekty jest fakt, iż czynności biegłego sądowego na zlecenie sądowych organów procesowych nie podlegały opodatkowaniu podatkiem od towarów i usług.
+
+Następnie organ podniósł, że z akt sprawy wynika, iż w okresie objętym kontrolą podatnik świadczył wyłącznie usługi polegające na wykonywaniu czynności biegłego sądowego w zakresie badań pismoznawczych na rzecz sądów, prokuratury, policji oraz innych organów.
+
+W wyniku kontroli podatkowej ustalono, iż w rejestrze sprzedaży VAT za czerwiec 2005 r. podatnik ujął jedną transakcję potwierdzona rachunkiem o wartości netto 683,61 zł (podatek VAT 150,39), wobec czego organ wystąpił do kontrahentów podatnika o przekazanie informacji na temat wszystkich transakcji przeprowadzonych z A. Ł. i udokumentowanych rachunkami, w konsekwencji czego ustalono,

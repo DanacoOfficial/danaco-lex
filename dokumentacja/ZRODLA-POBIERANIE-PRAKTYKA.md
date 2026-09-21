@@ -21,7 +21,7 @@ Dokument towarzyszący `ZRODLA-KANALY.md`. Tamten mówi **skąd i czy wolno**, t
 Powtórzenie biegu **nie wymaga czyszczenia katalogu** — każdy pobieracz pomija pliki
 już zapisane. Plik wadliwy odkłada się do kwarantanny poza składem, **nie kasuje**.
 
-**Żadnego `rm`, `rmtree` ani `shutil.move` na ścieżkach pod `zrodla/`** — ani
+**Żadnego `rm`, `rmtree` ani `shutil.move` na ścieżkach pod `zrodla_biblioteka/`** — ani
 w kodzie, ani z ręki. Pliki robocze (PDF-y, bufory) trzymaj w `tempfile` poza składem.
 
 **Skąd ta zasada — wypadek z 16.09.2026.** Tego dnia z gałęzi `DzUrzCentr` zniknęły
@@ -34,7 +34,7 @@ sam pobieracz niczego nie kasuje.
 **Odzysk z kosza zostawia ślad w nazwie** (`2026-09-16T16-07-41-…_DzUrzCentr-abw_2019_00025.txt`),
 a taka nazwa nie jest adresem publikacyjnym, więc do składu nie należy. Po tamtym odzysku
 w ABW i GUM stało po dwa egzemplarze każdego aktu — identyczne co do bajtu (SHA-256,
-508 par); egzemplarze z przedrostkiem odłożono do `zrodla/kwarantanna/`.
+508 par); egzemplarze z przedrostkiem odłożono do `zrodla_biblioteka/kwarantanna/`.
 
 ## 2. Droga tekstowa — nie trzymamy PDF-ów
 
@@ -47,7 +47,7 @@ Pozycja bez warstwy tekstowej **nie zostawia pustego pliku** — pusty plik udaw
 pokrycie. Idzie do `_puste.txt` i jest pomijana przy wznowieniu.
 
 Tekst trafia **wprost do składu**, bez katalogu pośredniego:
-`zrodla/akty/DzUrzWoj/<województwo>/<rok>/DzUrzWoj-<województwo>_<rok>_<pozycja>.txt` (pozycja bez zer wiodących);
+`zrodla_biblioteka/akty/DzUrzWoj/<województwo>/<rok>/DzUrzWoj-<województwo>_<rok>_<pozycja>.txt` (pozycja bez zer wiodących);
 pozycja z numerem zeszytu zapisuje się jako `<zeszyt>-<pozycja>`. Wykazy roczników
 i spisy pozycji bez warstwy tekstowej idą osobno, do `ewidencja/` — **to nie jest treść aktu**.
 
@@ -222,7 +222,7 @@ Po dołożeniu trzech reguł: skład 710 → **851**, nierozpoznanych nagłówk�
 **Jest dopuszczalna wtedy i tylko wtedy, gdy ma zapisany powód.** Powody są trzy i każdy
 ma swoje miejsce na dysku:
 
-1. **skan bez warstwy tekstowej** → `zrodla/poza-baza/<gałąź>/<wydawca>/skany/`, czeka na OCR;
+1. **skan bez warstwy tekstowej** → `zrodla_biblioteka/poza-baza/<gałąź>/<wydawca>/skany/`, czeka na OCR;
 2. **martwy odnośnik u wydawcy** → 404 zapisany w `do-przegladu.tsv`;
 3. **nagłówek, z którego nie da się odczytać oznaczenia** → też `do-przegladu.tsv`.
 

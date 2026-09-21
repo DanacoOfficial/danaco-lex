@@ -313,7 +313,7 @@ KIDP (dział prawa korporacyjnego — **sześć plików i tyle**, to cały zbió
 wystarczył wszędzie. Jedyne 403 dawało NIPiP odrzucające nagłówek własny — to filtr na
 nieznanego klienta, nie ochrona botowa.
 
-**Skany PDF wydawców zostają na dysku, poza składem** (`zrodla/poza-baza/`) — są jedynym
+**Skany PDF wydawców zostają na dysku, poza składem** (`zrodla_biblioteka/poza-baza/`) — są jedynym
 egzemplarzem obrazu, a lepszy model OCR da kiedyś lepszy wynik tylko wtedy, gdy obraz
 przetrwa. Do składu wchodzi wyłącznie tekst, który przeszedł próg jakości.
 **Lepiej zostawić akt bez tekstu niż wpisać bełkot.**
@@ -476,9 +476,9 @@ z OSNC, OSNKW ani z komercyjnych systemów informacji prawnej.
 
 ## 8. Interpretacje podatkowe — dlaczego zostają jako `.json.gz`
 
-Zasada „w repozytorium wyłącznie pliki tekstowe" dotyczy **składu** `zrodla/`,
+Zasada „w repozytorium wyłącznie pliki tekstowe" dotyczy **składu** `zrodla_biblioteka/`,
 nie katalogu źródeł surowych. Interpretacje z Eureki leżą w
-`zrodla/poza-baza/interpretacje` jako nietknięty ładunek wydawcy wraz z metadanymi
+`zrodla_biblioteka/poza-baza/interpretacje` jako nietknięty ładunek wydawcy wraz z metadanymi
 i **tak zostają** — rozbicie ich na pliki tekstowe zdublowałoby bazę i zgubiło metadane.
 Treść jest już w schemacie `interpretacje_budowa`. **Kolejny bieg niech nie uznaje tego
 za naruszenie.**
