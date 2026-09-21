@@ -52,9 +52,13 @@ BIBLIOTEKA = KORZEN / "zrodla_biblioteka" / "orzeczenia"
 REJESTR = ROBOCZE / "orzeczenia" / "PACZKI-DOPISANE-20260921.tsv"
 PACZKI = n126.PACZKI
 INSTANCJE = n126.INSTANCJE
-# Rekord, którego treść zaczyna się od „Tezy" albo „Teza", jest tezą starej bazy,
-# nie orzeczeniem — nie ma sygnatury, bo jej nigdy nie miał.
+# Rekord bez sygnatury bywa dwojaki. Sama teza redakcyjna (krótka, bez sentencji
+# i uzasadnienia) należy do piśmiennictwa. Zapis „Tezy … Sentencja … Uzasadnienie"
+# to pełne orzeczenie starej bazy podane w postaci tezowej — ono idzie do orzeczeń,
+# bo treść ma, brakuje mu tylko sygnatury.
 W_TEZA = re.compile(r"\s*Tez[ay]\b")
+W_ORZECZENIE = re.compile(r"\b(Sentencja|Uzasadnienie|U Z A S A D N I E N I E)\b")
+PROG_TEZY = 2000
 
 _NAZWY: set[str] = set()
 _ODCISKI: set[int] = set()
@@ -120,7 +124,8 @@ def przetworz(zadanie: tuple[str, str]) -> tuple[Counter, list[str]]:
         instancja = n126.instancja_z_sadu(sad, d.get("sad_typ") or "", galaz)
         rok = (data or "")[:4] if re.fullmatch(r"\d{4}-\d{2}-\d{2}", data or "") else "rok-nieustalony"
         katalog = BIBLIOTEKA / instancja / rok
-        if not ma_metryke and W_TEZA.match(tekst):
+        if (not ma_metryke and W_TEZA.match(tekst) and len(tekst) < PROG_TEZY
+                and not W_ORZECZENIE.search(tekst)):
             # Rekord tezowy bez sygnatury: to teza, nie orzeczenie, więc nie staje
             # w gałęzi orzeczeń. Idzie do piśmiennictwa, wedle roku.
             katalog = KORZEN / "zrodla_biblioteka" / "pismiennictwo" / "tezy-bez-orzeczenia" / rok
