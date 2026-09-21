@@ -122,6 +122,16 @@ w `pismiennictwo/tezy-bez-orzeczenia/<rok>/`.
 Gdy ta sama sygnatura i data mają w źródłach dwie różne treści, druga dostaje odcisk
 w nazwie (`<sygnatura>_<data>_<odcisk>.txt`). Nic się nie nadpisuje.
 
+## Ile pozycji baza już zna
+
+Numer DanacoLex w nazwie pliku znaczy, że pozycja stoi w bazie. Reszta to materiał
+dociągnięty po ostatnim wczytaniu — wejdzie przy budowie bazy od nowa.
+
+| Gałąź | Z numerem DanacoLex | Bez numeru |
+|---|---:|---:|
+| `orzeczenia` | 2 529 904 | 344 910 |
+| `interpretacje-podatkowe` | 193 024 | 295 249 |
+
 ## Wady zmierzone 21.09.2026
 
 Rozdział „Czego w bibliotece nie ma" mówi o pozycjach, których brakuje. Tu stoją wady

@@ -132,6 +132,10 @@ prawa — idą do katalogu biegów, nie do biblioteki. Wyniki biegów, metryki i
 `polaczenie.py` też leżą poza projektem. Zdjęty plik orzeczenia schodzi do
 `zdjete/<data>-<powód>` w katalogu biegów, nie do kwarantanny w bibliotece.
 
+**Ile pozycji baza już zna**: numer DanacoLex w nazwie pliku ma 2 529 904 orzeczeń
+i 193 024 interpretacji; bez numeru stoi 344 910 orzeczeń i 295 249 interpretacji —
+to materiał dociągnięty po ostatnim wczytaniu, do wprowadzenia przy budowie bazy od nowa.
+
 **Kontrole zamykające**: skład aktów 2 035 863 plików — po dołożeniu metryczek
 (naprawa 135) kontrola przechodzi **czysto**, wcześniej 14 naruszeń progu długości;
 treść aktów wobec bazy (`kontrola/rozjazd_sklad_baza.py`, przepięty: odcina metryczkę
