@@ -200,7 +200,8 @@ class TorDoslowny:
     """Zapytania adresowane. Pomiar z `zrodla/wyciag/wektory/KONTROLA.md`: 4/4.
 
     Indeks dosłowny buduje `uslugi/zapytania/tory.py --buduj` (55 164 klucze).
-    Indeksy sygnatur i numerów DanacoLex buduje `uslugi/zapytania/buduj_indeksy.py`.
+    Indeksy sygnatur i numerów DanacoLex wracają z nowym silnikiem — budowanie
+    indeksu przejściowego zdjęto 21.09.2026 (dane z PostgreSQL).
     """
 
     def __init__(self) -> None:

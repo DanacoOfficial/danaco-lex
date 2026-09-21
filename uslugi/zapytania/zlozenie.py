@@ -112,8 +112,9 @@ class Sklad:
         if self._sqlite is None:
             if not BAZA_INDEKSU.exists():
                 raise RuntimeError(
-                    f"Brak indeksu usługi ({BAZA_INDEKSU}). Zbuduj go: "
-                    "python -m uslugi.zapytania.buduj_indeksy"
+                    f"Brak indeksu przejściowego ({BAZA_INDEKSU}). Zdjęty 21.09.2026 "
+                    "razem z jego budowaniem — gałąź plikowa nie działa, dane idą "
+                    "z PostgreSQL."
                 )
             self._sqlite = sqlite3.connect(f"file:{BAZA_INDEKSU}?mode=ro", uri=True,
                                            check_same_thread=False)
