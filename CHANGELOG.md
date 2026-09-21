@@ -186,6 +186,12 @@ Gałąź `pismiennictwo` jest z wymogu metryczki wyjęta — niesie zbiory o wł
 „wedle zbioru". Kontrola to teraz uwzględnia, więc jej liczby mierzą wady, nie różnicę
 konwencji.
 
+**Zdanie o braku treści mówi prawdę** (naprawy 136 i 137). W interpretacjach wystawca
+nazywa się teraz `Organ:`, nie `Sąd:` — interpretację wydaje organ administracji skarbowej
+(314 670 plików; 173 603 miały `Organ:` od początku). A w 1 137 plikach z pustą sekcją
+treści zdanie „źródłem tej pozycji jest teza" było nieprawdą, bo tezy tam nie ma —
+stoi w nich „baza zna tę pozycję wyłącznie z metryczki".
+
 ### Zdjęte wcześniej tego dnia
 
 Zacommitowano zaległości z 18–19.09: zdjęcie toru pełnotekstowego z indeksów, usługi
