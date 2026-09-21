@@ -56,7 +56,9 @@ W_NAZWA_SYGNATURY = re.compile(
     r"(?:_[0-9a-f]{8}|_\d+)?"
     # Pozycja bez sygnatury: odcisk treści albo identyfikator zbioru źródłowego
     # (`eureka-<id>`), gdy tylko po nim można ją odnaleźć u wydawcy.
-    r"|bez-sygnatury_(?:\d{4}-\d{2}-\d{2}|bez-daty)_(?:[0-9a-f]{8}|eureka-\d+)(?:_\d+)?)\.txt$")
+    # Dwa odciski po dywizie znaczą, że zbieg nazw rozstrzygnięto dwa razy.
+    r"|bez-sygnatury_(?:\d{4}-\d{2}-\d{2}|bez-daty)"
+    r"_(?:[0-9a-f]{8}(?:-[0-9a-f]{8})?|eureka-\d+)(?:_\d+)?)\.txt$")
 GALEZIE_Z_SYGNATURA = ("orzeczenia", "interpretacje-podatkowe")
 W_TRESC = re.compile(r"^(Treść|Teza|Autoteza):", re.MULTILINE)
 

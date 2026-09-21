@@ -41,7 +41,10 @@ def main() -> int:
     with REJESTR.open("w", encoding="utf-8") as rej:
         rej.write("plik\tco_zrobiono\tplik_odniesienia\n")
         for galaz in GALEZIE:
-            for sciezka in sorted((BIBLIOTEKA / galaz).rglob("*-[0-9].txt")):
+            # Licznik bywa dwucyfrowy (`-10`, `-42`) — dwa wzorce, nie jeden.
+            pliki = sorted(set((BIBLIOTEKA / galaz).rglob("*-[0-9].txt"))
+                           | set((BIBLIOTEKA / galaz).rglob("*-[0-9][0-9].txt")))
+            for sciezka in pliki:
                 m = W_LICZNIK.match(sciezka.name)
                 if not m:
                     liczby["nie-licznik"] += 1

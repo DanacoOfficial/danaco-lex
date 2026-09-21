@@ -1,14 +1,14 @@
 # Drzewo składu źródeł — Danaco LEX
 
-Stan na 2026-09-21 22:38 UTC, policzony z dysku (`kontrola/drzewo_zrodel.py`). Zasada: w bibliotece wyłącznie dokumenty `.txt`; wykazy i metryki biegów leżą poza projektem.
+Stan na 2026-09-21 22:58 UTC, policzony z dysku (`kontrola/drzewo_zrodel.py`). Zasada: w bibliotece wyłącznie dokumenty `.txt`; wykazy i metryki biegów leżą poza projektem.
 
 | Kategoria | Plików | Objętość | Zawartość |
 |---|---:|---:|---|
 | `akty/` | 2 035 863 | 78,7 GB | akty prawne wedle publikatora i roku: `<publikator>_<rok>_<pozycja>.txt` |
-| `interpretacje-podatkowe/` | 488 273 | 7,4 GB | interpretacje podatkowe wedle roku: `<sygnatura>_<data>_<DanacoLex>.txt` (eureka 1982–2016 bez numeru) |
+| `interpretacje-podatkowe/` | 488 268 | 7,4 GB | interpretacje podatkowe wedle roku: `<sygnatura>_<data>_<DanacoLex>.txt` (eureka 1982–2016 bez numeru) |
 | `komentarze/` | 8 049 | 0,1 GB | komentarze do przepisów wedle aktu: `art-<nr>_<autor>_<DanacoLex>.txt` |
 | `linie-orzecznicze/` | 1 115 | 0,0 GB | linie orzecznicze redakcji wedle dziedziny |
-| `orzeczenia/` | 2 874 814 | 42,3 GB | orzeczenia wedle instancji i roku: `<sygnatura>_<data>_<DanacoLex>.txt` z tezami i autotezami; pliki bez numeru to pozycje, których baza jeszcze nie zna |
+| `orzeczenia/` | 2 874 191 | 42,3 GB | orzeczenia wedle instancji i roku: `<sygnatura>_<data>_<DanacoLex>.txt` z tezami i autotezami; pliki bez numeru to pozycje, których baza jeszcze nie zna |
 | `pismiennictwo/` | 45 729 | 2,3 GB | piśmiennictwo otwarte, źródłowe wydania komentarzy, autotezy i biuletyny Izb SN |
 | `wzory-pism/` | 95 | 0,0 GB | wzory pism wedle zbioru: `<nr>_<tytuł>.txt` |
 
@@ -26,12 +26,12 @@ Rozszerzenia: .txt 2 035 863
 
 ## `interpretacje-podatkowe/`
 
-Rozszerzenia: .txt 488 273
+Rozszerzenia: .txt 488 268
 
-- `2012/` — 75 772
+- `2012/` — 75 771
 - `2011/` — 65 145
-- `2010/` — 60 293
-- `2009/` — 59 031
+- `2010/` — 60 291
+- `2009/` — 59 029
 - `2008/` — 57 066
 - `2020/` — 42 670
 - `2021/` — 28 686
@@ -99,16 +99,16 @@ Rozszerzenia: .txt 1 115
 
 ## `orzeczenia/`
 
-Rozszerzenia: .txt 2 874 814
+Rozszerzenia: .txt 2 874 191
 
-- `wojewodzkie-sady-administracyjne/` — 1 611 526
-- `naczelny-sad-administracyjny/` — 388 247
-- `sady-okregowe/` — 279 425
-- `sad-najwyzszy/` — 238 036
-- `sady-rejonowe/` — 135 642
-- `sady-apelacyjne/` — 110 534
+- `wojewodzkie-sady-administracyjne/` — 1 611 081
+- `naczelny-sad-administracyjny/` — 388 246
+- `sady-okregowe/` — 279 336
+- `sad-najwyzszy/` — 237 980
+- `sady-rejonowe/` — 135 639
+- `sady-apelacyjne/` — 110 520
 - `krajowa-izba-odwolawcza/` — 48 018
-- `sady-powszechne-szczebel-nieustalony/` — 23 730
+- `sady-powszechne-szczebel-nieustalony/` — 23 715
 - `trybunal-sprawiedliwosci-ue/` — 17 772
 - `trybunal-konstytucyjny/` — 12 000
 - `europejski-trybunal-praw-czlowieka/` — 6 259
