@@ -64,6 +64,35 @@ nie da się pobrać.
 samą tezą — plik zdjęty. Kierunek powiązań w `akty.powiazanie_aktu` odczytany najpierw
 odwrotnie, przez co wiersz „Zmieniany przez” był pusty — metryczki nałożone od nowa.
 
+### 21.09.2026, wieczór — pełna weryfikacja projektu
+
+**Zdjęte z projektu** (wszystko do kosza serwera, odwracalne): katalog z rejestrami
+`ewidencja` (7,7 GB), kwarantanna (14 GB, 376 174 pliki) — po weryfikacji napraw,
+`material-odniesienia` (4,4 GB), wykazy wydawców (7,7 GB), migawka bazy zastanej
+z 15.09 (2,9 GB) i migawki Qdranta obejmujące dwie kolekcje z sześciu (1,2 GB),
+indeks przejściowy `uslugi/indeksy/lex.sqlite` (3,8 GB), wykazy OCR (25 MB),
+dzienniki obcej sesji, bufory `__pycache__`, `.ruff_cache`, `.pytest_cache`.
+
+**Kod**: 138 wykonanych napraw 01–123 (zostają w historii gita), 15 opisów
+zakończonych biegów i nieaktualnych planów, `kontrola/orzeczenia-po-normie`,
+osiem jednorazowych sprawdzianów w kontroli, `uslugi/repozytorium` (stało na zdjętym
+indeksie), `rrf.py` i `pomiar.py` po odrzuconym układzie trzech torów, próby wektorowe
+v2 i rozczłonkowane, sześć zdezaktualizowanych ładowaczy, pięć skryptów czyszczenia.
+
+**Przeniesione tam, gdzie należą**: bramka wejścia na produkcję do `produkcja/bramka/`
+(wskaźnik trafień i zbiór 149 zapytań), przybory kodu z napraw do `baza/ladowanie/`
+i `baza/segmentacja/`, kopie sprzed zmiany i wszystkie wykazy biegów poza projekt
+(`baza/miejsca.py`).
+
+**Biblioteka**: tezy zbioru rozłożone na pliki — 518 518 tez już stało w plikach
+orzeczeń, 57 012 dopisano, 452 689 dotyczyło orzeczeń, których biblioteka nie ma
+(powstały pliki z tezą i jawnym „Treści nie ma u źródła"). Źródła tezowe w JSONL
+zdjęte po przepisaniu. Rekordy paczek starej bazy bez sygnatury rozdzielone: tezy
+idą do `pismiennictwo/tezy-bez-orzeczenia/<rok>/`, orzeczenia do swoich instancji.
+
+**Stan**: kod, opisy i warstwa produkcyjna to 4,9 MB w projekcie; biblioteka 160 GB,
+4,88 mln plików `.txt`; baza i jej kopia 177 GB.
+
 ### Zdjęte wcześniej tego dnia
 
 Zacommitowano zaległości z 18–19.09: zdjęcie toru pełnotekstowego z indeksów, usługi
