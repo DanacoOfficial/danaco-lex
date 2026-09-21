@@ -3,6 +3,22 @@
 Ślad zmian trzyma git i ten plik. Katalogu z rejestrami w projekcie nie ma
 (decyzja Operatora z 21.09.2026).
 
+## Stan na koniec 21.09.2026
+
+**Źródła: zamknięte co do postaci, otwarte co do braków.** Biblioteka niesie 5 453 127
+plików `.txt` w siedmiu gałęziach i nic poza nimi; każdy plik poza jednym trzyma umowę
+(metryczka, znacznik treści, nazwa wedle wzoru, brak dowiązań i kopii). Poza biblioteką
+nie ma w projekcie materiału źródłowego prawa. Czego brakuje i jakie wady mają pliki,
+które są — stoi w `zrodla_biblioteka/README.md`, z poleceniem do przeliczenia każdej liczby.
+
+**Kod: 5,2 MB, zero martwych ścieżek.** Warstwa ładowania czytająca zdjęty materiał
+pośredni zniknęła; zostało to, co czyta bibliotekę albo bazę. Katalogi nazywają się tym,
+czym są. Wyniki biegów, dzienniki i rejestry GUS leżą poza projektem. Zestaw testów:
+153 przeszły, 75 pominiętych (baza, model, rejestr TERC), zero błędów.
+
+**Następny krok to budowa bazy od nowa z biblioteki** — kolejność i warunki
+w `dokumentacja/ZRODLA-ZAMKNIECIE-I-UKLAD.md`, rozdział 5.
+
 ## 21.09.2026 — biblioteka źródeł
 
 **Katalog źródeł przemianowany na `zrodla_biblioteka/`** (`zrodla` zostaje jako dowiązanie
