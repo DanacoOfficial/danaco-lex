@@ -23,8 +23,8 @@ from pathlib import Path
 
 import psycopg
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ladowanie"))
-import wspolne as wsp                                               # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import rozjazd_indeksu as wsp                                       # noqa: E402
 
 SCHEMAT = "dzienniki_resortowe_budowa"
 PARTIA = 500

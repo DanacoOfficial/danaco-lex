@@ -10,5 +10,5 @@ i `RegSN` po cichu wracają do aktu-imiennika — `KKW` do kodeksu z 1969 r., uc
 Taka usterka nie daje po sobie znać w wynikach, dlatego warstwa musi być wersjonowana.
 
 Kontrola: `/stan` usługi pokazuje `poprawka_dostepna`. Czytają ją: `uslugi/zapytania/skroty.py`,
-`baza/ladowanie/akty_wspolne.py`, `katalogowanie/buduj_etykiety_v2.py`,
+dawne `akty_wspolne.py` i `buduj_etykiety_v2.py` (zdjęte),
 `katalogowanie/napraw_imienniki_skrotow.py`.

@@ -16,7 +16,7 @@ idą poza projekt, a ślad zmian trzyma git i `CHANGELOG.md`.
 | Katalog | Zawartość |
 |---|---|
 | `zrodla_biblioteka/` | **jedyne miejsce materiału źródłowego**, wyłącznie `.txt`, jeden dokument = jeden plik: `akty`, `orzeczenia`, `interpretacje-podatkowe`, `komentarze`, `linie-orzecznicze`, `wzory-pism`, `pismiennictwo`. Zasady, układ i spis braków: `zrodla_biblioteka/README.md` |
-| `baza/` | **budowa bazy**: `schematy/`, `ladowanie/`, `segmentacja/`, `wektory/`, `indeksy/`, `czyszczenie/`, `walidacja/`, `kopia/`, `konfiguracja/`, `narzedzia-tekstu/` |
+| `baza/` | **budowa bazy**: `schematy/`, `segmentacja/`, `normy/`, `biblioteka/`, `wektory/`, `indeksy/`, `czyszczenie/`, `walidacja/`, `kopia/`, `konfiguracja/`, `narzedzia-tekstu/`, `naprawy/` |
 | `bazy-danych/` | **dane produkcyjne**: klaster PostgreSQL, skład Qdranta, archiwum WAL, kopia bazy, sekrety |
 | `produkcja/` | utrzymanie produkcji: `silniki/` (obieg aktualizacji), `bramka/` (wskaźnik trafień — warunek wejścia), `jednostki/` (odpisy systemd), `konfiguracja/`, `aktualizacje/` |
 | `uslugi/` | usługa zapytań na :8713 (`zapytania/`) |

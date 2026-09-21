@@ -40,7 +40,7 @@ dla obrońców i pełnomocników z objaśnieniami") i nic z niego nie wchodziło
 bazy — kategoria była pusta, choć materiał był.
 
 Granicy wzoru nie zgadujemy: bierzemy ją **ze spisu treści wydawcy**, tak samo
-jak granicę pozycji dziennika bierzemy z paginy. `baza/ladowanie/wzory_pism_wczytaj.py`
+jak granicę pozycji dziennika bierzemy z paginy. dawny ładowacz wzorów pism (zdjęty 21.09.2026)
 czyta kotwice spisu i tnie treść od kotwicy wzoru do kotwicy następnego.
 
 | | |

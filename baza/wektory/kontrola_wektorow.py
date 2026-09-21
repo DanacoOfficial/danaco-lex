@@ -4,6 +4,9 @@
 Adresowane: „art. 415 kc" ma zwrócić art. 415 Kodeksu cywilnego na pozycji 1.
 Opisowe: parafraza tytułu artykułu — tak, jak pyta prawnik (decyzja Operatora 37).
 Wynik do katalogu roboczego (baza/miejsca.py)/KONTROLA.md; progu nie deklarujemy, zapisujemy pomiar.
+
+Uruchamiać interpreterem `wiedza` — tam stoi `requests` i model zanurzeń:
+  /danaco/programy/srodowiska/wiedza/bin/python baza/wektory/kontrola_wektorow.py
 """
 import importlib.util
 import sys

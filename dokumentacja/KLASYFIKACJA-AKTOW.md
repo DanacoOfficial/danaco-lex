@@ -30,7 +30,7 @@ Z tej zasady wynikają trzy zakazy:
 |---|---|
 | Słownik haseł wydawcy | `wspolne.haslo_przedmiotowe` |
 | Przypisanie hasła do aktu (wiele-do-wielu) | `akty.akt_haslo` |
-| Ładowarka | `baza/ladowanie/hasla_wydawcy.py` |
+| Ładowarka | dawna `hasla_wydawcy.py` (zdjęta 21.09.2026 razem z warstwą ładowania) |
 | Źródło słownika | `https://api.sejm.gov.pl/eli/keywords` |
 | Źródło haseł aktu | pole `keywords` metryki `https://api.sejm.gov.pl/eli/acts/<publikator>/<rok>/<pozycja>`, hurtem z `zrodla_biblioteka/akty-prawne/eli-rejestr-2026/rejestr-164434-aktow.json` |
 | Akty bez klasyfikacji wydawcy | `wspolne.kolejka_dziedzin` |
@@ -49,8 +49,8 @@ ustawę o VAT i ustawę o akcyzie dostaje oba hasła, a nie jedno „wiodące".
 | `wspolne.dziedzina` (73 wpisy) | wycofana jako podstawa podziału aktów; tabela zostaje, bo odwołują się do niej byty orzecznictwa |
 | `wspolne.galaz` (10 wpisów) | wycofana jako podstawa podziału **aktów**; nadal obowiązuje dla orzecznictwa (`orzecznictwo.orzeczenie.galaz`, `wspolne.wlasciwosc_rzeczowa`) |
 | `akty.akt.drzewo_dziedzina_kod` | wyzerowana, nie wypełniać |
-| `baza/ladowanie/klasyfikacja_dziedzin.py` | porzucony, odmawia uruchomienia; zostaje jako ślad po biegach 64 i v2 |
-| krok dziedziczenia dziedziny w `baza/ladowanie/drzewo_aktow.py` | wyłączony |
+| `klasyfikacja_dziedzin.py` | porzucony 16.09.2026, zdjęty 21.09.2026 — klasyfikacja idzie wyłącznie od wydawcy |
+| krok dziedziczenia dziedziny w dawnym `drzewo_aktow.py` | wyłączony, plik zdjęty 21.09.2026 |
 
 Rejestry cofnięcia, pozwalające odwrócić każdą z tych operacji:
 `naprawy.przypiecie_dziedzina_20260916`, `naprawy.przypiecie_dziedzina_v2_20260916`,

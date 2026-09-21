@@ -176,7 +176,7 @@ to deklaracja polskiego wydawcy, że akt wdraża daną dyrektywę.
 | `pozyskiwanie/eurlex/dociag_ue.py` | dociąg: odpowiedzi 300 i akty tylko w PDF |
 | `baza/schematy/41_prawo_ue.sql` | schemat `prawo_ue_budowa` |
 | ładowacz prawa UE (zdjęty 21.09.2026, do napisania pod pliki biblioteki) | wczytanie partiami z commitem |
-| `baza/ladowanie/prawo_ue_eurovoc_z_podstawy.py` | EuroVoc dla wersji skonsolidowanych |
+| przeniesienie EuroVoc z aktu podstawowego (skrypt zdjęty 21.09.2026) | EuroVoc dla wersji skonsolidowanych |
 
 Wszystkie są wznawialne i pomijają to, co już leży — bieg da się przerwać
 i podjąć bez strat.

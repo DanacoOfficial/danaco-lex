@@ -4,7 +4,7 @@
 Słowniki wczytują się raz na bieg, wprost z produkcyjnej bazy (tylko SELECT):
 
     PYTHONPATH=/danaco/programy/srodowiska/lex/lib/python3.13/site-packages \\
-      /danaco/programy/srodowiska/narzedzia/bin/python -m pytest baza/ladowanie/test_normy_tez.py
+      /danaco/programy/srodowiska/narzedzia/bin/python -m pytest baza/normy/test_normy_tez.py
 
 Gdy bazy nie ma, testy rozbioru są pomijane (`skip`), a kontrola samego pliku słownika
 (kolumny, brak powtórzeń) biegnie dalej.

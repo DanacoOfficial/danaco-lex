@@ -184,9 +184,9 @@ cicho() {
 		     where datname='$DSN_BAZA' and pid <> pg_backend_pid()
 		       and state <> 'idle' and usename <> 'lex_odczyt'" 2>/dev/null)
 	[ "${akt:-9}" = "0" ] || return 1
-	# Ładowacze uruchomione, ale chwilowo liczące poza bazą — patrzymy też na procesy.
+	# Biegi budowy uruchomione, ale chwilowo liczące poza bazą — patrzymy też na procesy.
 	if ps -eo comm=,args= |
-		awk '$1 ~ /^python/ && $0 ~ /baza\/ladowanie\// {znaleziono=1} END {exit !znaleziono}'; then
+		awk '$1 ~ /^python/ && $0 ~ /baza\/(naprawy|segmentacja|wektory|biblioteka)\// {znaleziono=1} END {exit !znaleziono}'; then
 		return 1
 	fi
 	return 0

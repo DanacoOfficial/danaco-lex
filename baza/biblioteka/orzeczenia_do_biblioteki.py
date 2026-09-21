@@ -13,8 +13,8 @@ Plik już istniejący nie jest nadpisywany, więc bieg jest wznawialny.
 
     python-lex baza/naprawy/68_orzeczenia_do_skladu.py --probka 5 --cel /tmp/probka
     python-lex baza/naprawy/68_orzeczenia_do_skladu.py --wykonaj --procesy 8 [--czesc 1/4]
-    python-lex baza/ladowanie/orzeczenia_do_biblioteki.py --nr 2872630   # po zdjęciu wadliwego pliku
-    python-lex baza/ladowanie/orzeczenia_do_biblioteki.py --przebuduj LISTA --zdjete 2026-09-21-powod
+    python-lex baza/biblioteka/orzeczenia_do_biblioteki.py --nr 2872630   # po zdjęciu wadliwego pliku
+    python-lex baza/biblioteka/orzeczenia_do_biblioteki.py --przebuduj LISTA --zdjete 2026-09-21-powod
       # LISTA: numery orzeczeń (także dubletów — liczy się orzeczenie główne); stary plik do
       # <katalog biegów>/zdjete/<nazwa>/<instancja>/<rok>/, nowy z bazy
 """

@@ -75,8 +75,8 @@ Użycie
     w = rozwiaz_norme(s, "art. 822 i 361 k.c.")
     [(p.eli, p.numer_kanon, p.metoda) for p in w.przypiecia]
 
-    python3 baza/ladowanie/normy_tez.py "art. 3989 § 1 k.p.c." "415 kc"
-    python3 baza/ladowanie/normy_tez.py --sprawdz-slownik
+    python3 baza/normy/normy_tez.py "art. 3989 § 1 k.p.c." "415 kc"
+    python3 baza/normy/normy_tez.py --sprawdz-slownik
 """
 
 from __future__ import annotations

@@ -29,7 +29,7 @@ miejsca = importlib.util.module_from_spec(_spec_m)
 _spec_m.loader.exec_module(miejsca)
 ROBOCZE = miejsca.ROBOCZE
 _spec = importlib.util.spec_from_file_location(
-    "orzeczenia_do_biblioteki", KORZEN / "baza" / "ladowanie" / "orzeczenia_do_biblioteki.py")
+    "orzeczenia_do_biblioteki", KORZEN / "baza" / "biblioteka" / "orzeczenia_do_biblioteki.py")
 n68 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(n68)
 WYKAZ = ROBOCZE / "orzeczenia" / "PLIKI.tsv"

@@ -150,6 +150,13 @@ bez rozbioru; wszystkie czekają na budowę bazy od nowa.
 Trzy biegi pomiarowe wektorów przemianowane na `sprawdzian_*.py` — pytest brał je za
 testy i wywracał się na oprawach, których nie mają.
 
+**Katalogi nazywają się tym, czym są.** Po zdjęciu warstwy ładowania w `baza/ladowanie/`
+zostały trzy rzeczy, które ładowaniem nie są: pisarz plików biblioteki (`baza/biblioteka/`)
+i rozbiór normy tezy ze słownikiem (`baza/normy/`). Katalog `ladowanie` zniknął. Pomoce
+kontroli rozjazdu indeksu, których używają przebiegi numerujące gałęzie, stoją teraz
+w `baza/indeksy/rozjazd_indeksu.py` — wcześniej brały je z modułu zdjętej warstwy, więc
+dwa przebiegi numerujące były po cichu zepsute.
+
 ### Zdjęte wcześniej tego dnia
 
 Zacommitowano zaległości z 18–19.09: zdjęcie toru pełnotekstowego z indeksów, usługi
