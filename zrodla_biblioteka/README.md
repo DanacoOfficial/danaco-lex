@@ -83,6 +83,7 @@ Instancje w `orzeczenia/`: `sad-najwyzszy`, `naczelny-sad-administracyjny`,
 | czy orzeczenia zgadzają się z bazą | `python-lex kontrola/pliki_orzeczen.py` |
 | czy akty oznaczają jednostki w treści | `python-lex kontrola/akty_bez_oznaczen.py` |
 | czy poza biblioteką nie leży materiał źródłowy | `python-lex kontrola/straznik_zrodel.py` |
+| czy orzeczenie stoi w gałęzi swojej instancji | `python-lex kontrola/rozjazd_organu.py` |
 | czy źródła są domknięte wobec wykazów wydawców | `python-lex kontrola/zamkniecie_zrodel.py` (wykazy skasowane — kończy się kodem 2) |
 
 Opis stanu i tego, czego brakuje: `dokumentacja/ZRODLA-ZAMKNIECIE-I-UKLAD.md`.
@@ -118,7 +119,7 @@ Rozdział „Czego w bibliotece nie ma" mówi o pozycjach, których brakuje. Tu 
 | z tego takie, w których podział zapisany jest tylko w drzewie nawigacji strony (`var tree = [ … ]` na końcu pliku) | 3 520 | ta sama kontrola | drzewa **nie kasujemy** — to jedyny ślad numeracji; naprawa 133 zdjęła sam napis przycisku, drzewo zostało |
 | plik aktu z treścią krótszą niż 200 znaków | 14 | `kontrola/kontrola_skladu.py` | wszystkie z dzienników wojewódzkich; u wydawcy nie ma więcej |
 | plik orzeczenia w bibliotece, którego baza nie zna | 11 | `kontrola/pliki_orzeczen.py` | do rozstrzygnięcia przy budowie bazy od nowa |
-| orzeczenie, którego metryczka nazywa inną instancję niż gałąź, w której stoi | 20 960 | `baza/naprawy/134_instancja_wedle_metryczki.py --na-sucho` | **nie przenosimy**: myli się metryczka, nie katalog — kolumna `organ` bazy zastanej jest tam błędna (III Ca 1713/19, sygnatura Sądu Okręgowego, ma w metryczce Trybunał Konstytucyjny). Przy budowie bazy od nowa instancję rozstrzyga kod repertorium z sygnatury |
+| orzeczenie, którego metryczka nazywa inną instancję niż gałąź, w której stoi | 20 960 | `kontrola/rozjazd_organu.py` | **nie przenosimy**: myli się metryczka, nie katalog — kolumna `organ` bazy zastanej jest tam błędna (III Ca 1713/19, sygnatura Sądu Okręgowego, ma w metryczce Trybunał Konstytucyjny). Przy budowie bazy od nowa instancję rozstrzyga kod repertorium z sygnatury |
 | orzeczenie bez rozstrzygniętego szczebla sądu (`sady-powszechne-szczebel-nieustalony`) | 23 730 | `find` po gałęzi | metryczka mówi tylko „Sąd powszechny"; szczebla nie zgadujemy |
 
 Pisma organów podatkowych, które biegi 126 i 131 wstawiły do gałęzi orzeczeń (interpretacje

@@ -31,6 +31,16 @@ poza projektem — ścieżkę podaje `baza/miejsca.py`. W całości odtwarzają 
 i z bazy. Ręcznie ułożone warstwy poprawek do tego nie należą i leżą w repozytorium
 (`baza/segmentacja/skroty/`).
 
+### Odwołania do napraw w opisach
+
+Opisy w `dokumentacja/` powołują się na biegi naprawcze (`baza/naprawy/<nr>_*.py`).
+Katalogu `baza/naprawy` w projekcie nie ma: naprawa jest jednorazowa — po wykonaniu
+schodzi, a jej kod zostaje w historii gita, razem z opisem w `CHANGELOG.md`. Powołanie
+w opisie znaczy więc „tak to zrobiono", nie „to można uruchomić".
+
+    git log --diff-filter=D --name-only -- 'baza/naprawy/*'   # kiedy i co zdjęto
+    git show <commit>:baza/naprawy/<plik>                     # treść biegu
+
 ## Wejście na produkcję
 
 Układ obowiązujący: robocze → przedsionek → produkcja. Zmiana nigdy nie idzie wprost
