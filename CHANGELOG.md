@@ -23,6 +23,10 @@ które **są** odciskiem, sprawdzonym `blake2b`: pierwsza postać biegu brała z
 liczbę bez potwierdzenia w metryczce i przemianowałaby 117 680 plików, niszcząc numery
 (próba: 297 z 300 takich liczb to numery, bo metryczka nazywa je „Identyfikator Danaco").
 
+Po tej poprawce `kontrola/pliki_orzeczen.py` wraca do czystego wyniku: 2 529 894 orzeczenia
+bazy mają po jednym poprawnie nazwanym pliku, 10 plików baza nie zna — tyle samo, ile przed
+przemianowaniami.
+
 **Punkt odniesienia dla nowych silników zmierzony** (`produkcja/bramka/wskaznik_trafien.py`,
 21.09.2026 w nocy, na dzisiejszej — niepełnej — warstwie wektorowej): zapytania adresowane
 idą torem dosłownym i trafiają prawie zawsze (A1 1,000, A2 0,985, A3 0,977 trafienia@1),
