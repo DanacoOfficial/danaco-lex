@@ -192,6 +192,10 @@ nazywa się teraz `Organ:`, nie `Sąd:` — interpretację wydaje organ administ
 treści zdanie „źródłem tej pozycji jest teza" było nieprawdą, bo tezy tam nie ma —
 stoi w nich „baza zna tę pozycję wyłącznie z metryczki".
 
+**Umowa biblioteki sprawdzona plik po pliku i trzymana**: na 5 453 938 plików wszystkie
+poza jednym (zrzut autotezy 199 B, o bajt pod progiem) mają metryczkę, znacznik treści,
+jeden dokument na plik i żadnych dowiązań. Dwa pliki zerowej długości zdjęte.
+
 ### Zdjęte wcześniej tego dnia
 
 Zacommitowano zaległości z 18–19.09: zdjęcie toru pełnotekstowego z indeksów, usługi

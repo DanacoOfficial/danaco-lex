@@ -124,12 +124,17 @@ w nazwie (`<sygnatura>_<data>_<odcisk>.txt`). Nic się nie nadpisuje.
 Rozdział „Czego w bibliotece nie ma" mówi o pozycjach, których brakuje. Tu stoją wady
 **plików, które są** — zmierzone, nie oszacowane, każda z poleceniem, które ją przelicza.
 
+Umowa z rozdziału „Zasady" jest sprawdzona plik po pliku: na 5 453 938 plików trzyma ją
+**każdy poza jednym** (`kontrola/umowa_biblioteki.py`, 21.09.2026 w nocy). Tym jednym jest
+zrzut autotezy o długości 199 bajtów — o jeden bajt krótszy od progu, z pełną treścią tezy.
+Dwa pliki zerowej długości w `pismiennictwo/tezy/tezy-urzedowe` zdjęto.
+
 | Wada | Ile | Czym zmierzone | Co z tym |
 |---|---:|---|---|
 | akt, który musi mieć jednostki (ustawa, rozporządzenie, dekret), a w treści ich nie oznacza | 6 727 z 90 746 | `kontrola/akty_bez_oznaczen.py` | treść jest pełna, numerów artykułów nie ma — plik powstał ze zrzutu strony wydawcy; do naprawy pobraniem tekstu ogłoszonego z ISAP |
 | z tego takie, w których podział zapisany jest tylko w drzewie nawigacji strony (`var tree = [ … ]` na końcu pliku) | 3 520 | ta sama kontrola | drzewa **nie kasujemy** — to jedyny ślad numeracji; naprawa 133 zdjęła sam napis przycisku, drzewo zostało |
 | plik aktu z treścią krótszą niż 200 znaków | 14 | `kontrola/kontrola_skladu.py` | wszystkie z dzienników wojewódzkich; u wydawcy nie ma więcej |
-| plik orzeczenia w bibliotece, którego baza nie zna | 11 | `kontrola/pliki_orzeczen.py` | do rozstrzygnięcia przy budowie bazy od nowa |
+| plik orzeczenia w bibliotece, którego baza nie zna | 10 | `kontrola/pliki_orzeczen.py` | do rozstrzygnięcia przy budowie bazy od nowa |
 | orzeczenie, którego metryczka nazywa inną instancję niż gałąź, w której stoi | 20 960 | `kontrola/rozjazd_organu.py` | **nie przenosimy**: myli się metryczka, nie katalog — kolumna `organ` bazy zastanej jest tam błędna (III Ca 1713/19, sygnatura Sądu Okręgowego, ma w metryczce Trybunał Konstytucyjny). Przy budowie bazy od nowa instancję rozstrzyga kod repertorium z sygnatury |
 | orzeczenie bez rozstrzygniętego szczebla sądu (`sady-powszechne-szczebel-nieustalony`) | 23 730 | `find` po gałęzi | metryczka mówi tylko „Sąd powszechny"; szczebla nie zgadujemy |
 
