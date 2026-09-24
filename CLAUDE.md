@@ -54,9 +54,13 @@ kilkadziesiąt minut), `DROP`/`TRUNCATE` bez kopii, indeksy bez `CONCURRENTLY`.
 
 ## Stan zabezpieczeń
 
-Sprawdź, zanim ruszysz cokolwiek dużego: czy w `bazy-danych/kopie` jest pełna kopia bazy.
-Stan na 21.09.2026 — jedna, fizyczna, z 18.09 (`20260918T190140Z`, 46 GB). Kopię robi
-`baza/kopia/kopia_zapasowa.sh`.
+**Kopii bazy nie ma** (stan na 24.09.2026). Na polecenie Operatora z 24.09 kopia fizyczna
+z 18.09 i archiwum WAL zeszły do kosza serwera, a archiwizacja WAL jest wyłączona
+(`archive_command = '/bin/true'` w `bazy-danych/postgresql-18/lex/danaco-lex.conf`, przypomnienie
+w komentarzu). Baza powstaje od nowa z biblioteki; archiwizację przywraca się razem z pierwszą
+kopią nowej bazy (`baza/kopia/kopia_zapasowa.sh`). Kopii biblioteki źródeł nie robi się, dopóki
+Operator nie zdecyduje po jej domknięciu. Żywa baza produkcyjna nie ma więc żadnej drogi
+odwrotu — nie ruszaj jej zapisami.
 
 **Migawek Qdranta nie ma.** Skasowano je 21.09.2026: obejmowały dwie kolekcje z siedmiu
 i były sprzed przebudowy. Warstwa wektorowa idzie do policzenia od nowa (krótkie wektory),

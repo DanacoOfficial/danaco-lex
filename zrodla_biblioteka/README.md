@@ -102,7 +102,8 @@ Instancje w `orzeczenia/`: `sad-najwyzszy`, `naczelny-sad-administracyjny`,
 | czy poza biblioteką nie leży materiał źródłowy | `python-lex kontrola/straznik_zrodel.py` |
 | czy orzeczenie stoi w gałęzi swojej instancji | `python-lex kontrola/rozjazd_organu.py` |
 | czy liczby plików, wierszy bazy i rejestru zgadzają się co do gałęzi | `python-lex kontrola/zgodnosc_galezi.py` |
-| czy źródła są domknięte wobec wykazów wydawców | `python-lex kontrola/zamkniecie_zrodel.py` (wykazy skasowane — kończy się kodem 2) |
+| czy pod nazwą stoi ten dokument, czy treść jest czytelna, które pliki powtarzają treść | `python-lex kontrola/tozsamosc_plikow.py` |
+| jaki udział wyrazów w treści to wyrazy słownikowe (tekst z rozpoznania skanu) | `python-lex kontrola/slownikowosc_tresci.py` |
 
 Opis stanu i tego, czego brakuje: `dokumentacja/ZRODLA-ZAMKNIECIE-I-UKLAD.md`.
 
@@ -115,6 +116,7 @@ zdaniem prawdziwym co do tego, co jednak wiadomo:
 |---|---|---:|
 | „Treści nie ma u źródła — źródłem tej pozycji jest teza." | plik niesie tezę, pełnego tekstu nikt nie pobrał | 452 689 |
 | „Treści nie ma u źródła — baza zna tę pozycję wyłącznie z metryczki." | nie ma ani treści, ani tezy: znana jest sygnatura, sąd i data | 1 137 |
+| „Treści nie ma u źródła — źródło podało tę pozycję wyłącznie jako obrazy stron przekładu ukraińskiego, bez tekstu." | orzeczenie ETPCz, które HUDOC dał tylko jako skany przekładu (naprawa 158); obrazy leżą w katalogu zdjętych | 2 |
 
 Pliki tezowe powstały 21.09.2026 z materiału tezowego: redakcja opisała tezą orzeczenie,
 którego pełnego tekstu nikt nie pobrał. Plik jest w bibliotece, bo **teza jest źródłem**
@@ -139,6 +141,37 @@ dawne nazwy z licznikiem przemianowała naprawa 138.
 Odcisk złożony wyłącznie z cyfr dostaje znacznik `odc-`
 (`<sygnatura>_<data>_odc-90267158.txt`), bo bez niego nazwa udawałaby numer DanacoLex —
 a numer w nazwie znaczy „baza zna tę pozycję" i nie wolno go zmyślać (naprawa 140).
+
+## Dokument w języku obcym — przekład maszynowy obok oryginału
+
+Orzeczenie ETPCz albo TSUE bez polskiej wersji, akt UE, którego po polsku nie ogłoszono, umowa
+międzynarodowa ogłoszona w oryginale — niesie przekład na polski. Przekład jest maszynowy
+i nieurzędowy i mówi to metryczka; oryginał zostaje w pliku bez zmian, pod przekładem:
+
+```
+Język oryginału: angielski
+Tłumaczenie: maszynowe, nieurzędowe (speakleash/Bielik-11B-v2.3-Instruct, 24.09.2026)
+
+Treść:
+<przekład>
+
+Treść oryginalna (angielski):
+<oryginał>
+```
+
+- **Wiąże oryginał.** Przekład służy wyszukiwaniu i czytaniu; cytuje się oryginał.
+- **Przekład przeszedł sprawdzian bez udziału modelu** (`baza/tlumaczenie/wstaw_tlumaczenia.py`):
+  długość wobec oryginału, liczby oryginału obecne w przekładzie, brak wtrąceń innych pism
+  i nieprzetłumaczonych akapitów, stałe formuły orzeczeń ETPCz. Dokument, który sprawdzianu nie
+  przeszedł, przekładu nie dostał — leży dalej w oryginale.
+- **Dokument z przekładem urzędowym** (np. Ministerstwa Sprawiedliwości w sekcji
+  `Treść z kanału etpcz-hudoc:`) przekładu maszynowego nie dostaje.
+- Budowa bazy bierze do wyszukiwania część pod `Treść:`, a część pod `Treść oryginalna (…):`
+  trzyma jako tekst źródłowy.
+
+**Piśmiennictwo otwarte po angielsku** (`pismiennictwo/otwarte/`, 9 587 artykułów) przekładu treści
+nie ma — decyzja Operatora z 24.09.2026. Plik zaczyna się od tytułu oryginalnego i jego przekładu
+(`Tytuł:`, `Tytuł po polsku:`), a treść stoi dalej w oryginale.
 
 ## Ile pozycji baza już zna
 

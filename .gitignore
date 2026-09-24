@@ -39,11 +39,6 @@ __pycache__/
 .ruff_cache/
 .mypy_cache/
 
-# Dziennik czasów usługi zapytań: proces stojący na produkcji pisze go tam, gdzie
-# wskazywał kod przed 21.09.2026. Po restarcie usługi pójdzie do katalogu biegów;
-# do tego czasu katalog może się odtwarzać i do repozytorium nie wchodzi.
-/dzienniki/
-
 # Dzienniki i blokady.
 *.log
 *.lock
