@@ -6,8 +6,8 @@ RequiresMountsFor=/danaco/projekty/danaco-lex/bazy-danych
 
 [Service]
 Type=notify
-User=danaco-root
-Group=danaco-root
+User=admin
+Group=admin
 Environment=PGDATA=/danaco/projekty/danaco-lex/bazy-danych/postgresql-18/lex
 Environment=LD_LIBRARY_PATH=/danaco/programy/postgresql-18/usr/lib/x86_64-linux-gnu
 ExecStart=/danaco/programy/postgresql-18/usr/lib/postgresql/18/bin/postgres -D ${PGDATA}

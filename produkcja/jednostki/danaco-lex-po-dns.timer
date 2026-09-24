@@ -1,9 +1,0 @@
-[Unit]
-Description=Co 5 minut: czy DNS danaco-lex.pl wskazuje już danaco-server
-
-[Timer]
-OnBootSec=2min
-OnUnitActiveSec=5min
-
-[Install]
-WantedBy=timers.target

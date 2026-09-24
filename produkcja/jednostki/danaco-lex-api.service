@@ -7,7 +7,7 @@ Wants=danaco-postgresql-18.service
 [Service]
 Type=simple
 User=danaco-serwis
-Group=danaco-user
+Group=danaco-projekty
 WorkingDirectory=/danaco/projekty/danaco-lex/most
 EnvironmentFile=/etc/danaco/api-lex.env
 ExecStart=/danaco/projekty/danaco-core/.venv-most/bin/python /danaco/projekty/danaco-lex/most/api_lex_v2.py
