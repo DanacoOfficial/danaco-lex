@@ -3,6 +3,64 @@
 Ślad zmian trzyma git i ten plik. Katalogu z rejestrami w projekcie nie ma
 (decyzja Operatora z 21.09.2026).
 
+## 24.09.2026
+
+Biblioteka ma teraz 5 185 391 plików; rano miała 5 453 127 (liczone z dysku, stan
+18:00 UTC, `dokumentacja/DRZEWO-BIBLIOTEKI.md`). Wykazy zmian plik po pliku i odpisy
+sprzed zmian leżą w katalogu biegów, w `zdjete/20260924-*/MANIFEST.tsv`.
+
+**Zdjęto powtórzenia, scalono pytanie i odpowiedź interpretacji** (bieg `powtorzenia`).
+Zeszło 118 967 kopii i 128 065 plików bez własnej treści. W 111 732 interpretacjach
+pytanie i odpowiedź stoją teraz w jednym pliku. Interpretacje: z 488 268 do 306 482
+plików. Orzeczenia: z 2 874 008 do 2 813 615. Komentarze: z 8 049 do 6 296.
+
+**Zdjęto teksty skonsolidowane prawa UE**: 21 388 plików. Wydanie aktu podstawowego
+zostaje w bibliotece.
+
+**Inne naprawy** (liczba plików wedle katalogu biegu):
+- `wady-aktow`: 45 773 zmiany, jedna z nich cofnięta; `wady-aktow-2`: 2 562 zmiany, 1 zdjęcie.
+- `znaki-c1-tresc`: 30 326 plików, znaki C1 odczytane jako Windows-1250.
+- `ciecie-dzu-mp`: 21 889 aktów Dz.U. i M.P. przyciętych do własnej pozycji.
+- `danacolex-interpretacje`: 113 177 zmian.
+- `data-rodzaj-orzeczen`: 6 869 przemianowań, 4 559 zmian.
+- `wady-orzeczen`: 5 777 przeniesień, 6 263 zmiany, 458 przemianowań.
+- `komentarze`: 1 302 zdjęte, 36 zmian, 3 dodane.
+- `sygnatura-z-naglowka`: 555 przemianowań, 90 przeniesień, 161 kopii zdjętych, 3 zmiany.
+- `opinie-tsue`: 1 854 opinie rzeczników wydzielone do osobnych plików;
+  `wyroki-w-opiniach-tsue`: 325 wyroków wydzielonych; `tsue-bloki-niepublikowane`: 126 zmian;
+  `opinie-tsue-rodzaj`: 3 zmiany.
+- `etpcz-metryczki`: 43 przemianowania, 7 zmian; `etpcz-obrazy`: 6 zdjętych, 5 zmian;
+  `etpcz-warianty-jezykowe`: 19 przekładów zdjętych.
+- `tytuly-pismiennictwa`: 9 580 plików piśmiennictwa dostało na początku tytuł oryginalny
+  i polski. Wykaz nie ma wpisów cofnięcia.
+
+**Przekłady maszynowe wstawiono i w całości cofnięto.** Przekład dostało 3 960 dokumentów;
+na polecenie Operatora cofnięto wszystkie 3 960. Biblioteka niesie tylko oryginały.
+
+**Na polecenie Operatora cofnięto też dwie naprawy.** Czyszczenie znaczników HTML
+w 1 051 orzeczeniach: przywrócono wszystkie 1 051. Zdjęcie autotez: przywrócono 417
+z 684 plików; 267 plików w `pismiennictwo/tezy/autotezy-gpu` i `autotezy` nadal różni się
+od odpisu sprzed zmiany.
+
+**Przycinanie dzienników wojewódzkich zatrzymano przed pierwszą zmianą.** Był tylko
+przebieg na sucho.
+
+**Zasady Operatora z 24.09:** z biblioteki niczego się nie zdejmuje. Naprawy robi się
+ręcznie, plik po pliku. Hurtowych zmian skryptem się nie robi.
+
+**Archiwizacja WAL jest wyłączona, baza nie ma kopii** (`CLAUDE.md`, „Stan zabezpieczeń").
+
+**Otwarte:**
+- dzienniki wojewódzkie z tekstem sąsiedniej pozycji, około 68 tys. plików;
+- znaczniki HTML w orzeczeniach, jeszcze niepoprawione ręcznie;
+- 34 895 autotez niesprawdzonych;
+- 267 plików autotez nieprzywróconych (wyżej);
+- 9 580 polskich tytułów piśmiennictwa: do rozstrzygnięcia, czy podlegają poleceniu
+  cofnięcia przekładów;
+- sekret mostu e-kancelarii: wymaga polecenia uruchomionego poza sesją agenta,
+  w `/etc/danaco`;
+- książek z komentarzami nie ma na serwerze.
+
 ## Stan na koniec 21.09.2026
 
 **Źródła: zamknięte co do postaci, otwarte co do braków.** Biblioteka niesie 5 453 127
