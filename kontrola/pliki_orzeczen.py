@@ -32,7 +32,7 @@ _spec = importlib.util.spec_from_file_location(
     "orzeczenia_do_biblioteki", KORZEN / "baza" / "biblioteka" / "orzeczenia_do_biblioteki.py")
 n68 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(n68)
-WYKAZ = ROBOCZE / "orzeczenia" / "PLIKI.tsv"
+WYKAZ = miejsca.roboczy("orzeczenia", "PLIKI.tsv")
 
 
 def main() -> int:

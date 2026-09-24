@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import html as _html
+import importlib.util
 import json
 import os
 import random
@@ -38,8 +39,12 @@ from pathlib import Path
 import psycopg
 
 KORZEN = Path(__file__).resolve().parents[2]
+_spec_m = importlib.util.spec_from_file_location("miejsca", KORZEN / "baza" / "miejsca.py")
+miejsca = importlib.util.module_from_spec(_spec_m)
+_spec_m.loader.exec_module(miejsca)
 DSN = os.environ.get("LEX_DSN") or "host=127.0.0.1 dbname=lex user=lex_budowa"
-DZIENNIK = KORZEN / "dzienniki"
+# Metryki biegu idą do katalogu biegów poza projektem, jak wyniki pozostałych biegów.
+DZIENNIK = miejsca.katalog_roboczy("segmentacja")
 PEWNOSC = "eli-html"
 ETAP = "segmentacja-aktow-centralnych-html"
 
