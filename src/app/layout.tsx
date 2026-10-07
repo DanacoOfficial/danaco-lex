@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Plus_Jakarta_Sans, Cormorant_Garamond, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import Naglowek from "@/components/layout/Naglowek";
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="tresc">{children}</main>
         <Stopka />
         <PlywajacyCta />
+        <Script src="/_o.js" strategy="afterInteractive" />
       </body>
     </html>
   );

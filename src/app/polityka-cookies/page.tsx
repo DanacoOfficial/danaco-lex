@@ -54,12 +54,13 @@ export default function Strona() {
         w chwili wyświetlenia.
       </p>
 
-      <h2>Dzienniki serwera</h2>
+      <h2>Dzienniki serwera i pomiar</h2>
       <p>
         Niezależnie od ciasteczek serwer zapisuje standardowe dzienniki żądań, zawierające
-        adres IP i dane techniczne przeglądarki. Służą one bezpieczeństwu i naliczaniu
-        limitów; są usuwane po 30 dniach. Szczegóły w{" "}
-        <Link href="/polityka-prywatnosci">Polityce prywatności</Link>.
+        adres IP i dane techniczne przeglądarki. Służą one bezpieczeństwu, naliczaniu limitów
+        i statystyce odwiedzin; pełny adres IP przechowujemy 90 dni. Krótki skrypt serwisu mierzy
+        też czas widoczności strony i przewinięcie — bez ciasteczek i bez zapisu w przeglądarce.
+        Szczegóły w <Link href="/polityka-prywatnosci#pomiar">Polityce prywatności</Link>.
       </p>
     </Dokument>
   );

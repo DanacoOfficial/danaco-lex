@@ -31,6 +31,7 @@ export default function Strona() {
         { id: "administrator", nazwa: "Administrator" },
         { id: "zakres", nazwa: "Jakie dane są przetwarzane" },
         { id: "cele", nazwa: "Cele i podstawy prawne" },
+        { id: "pomiar", nazwa: "Pomiar korzystania z serwisu" },
         { id: "odbiorcy", nazwa: "Odbiorcy danych" },
         { id: "okres", nazwa: "Okres przechowywania" },
         { id: "prawa", nazwa: "Twoje prawa" },
@@ -94,13 +95,21 @@ export default function Strona() {
               <td>połączenie</td>
               <td>
                 Używany do naliczania limitu zapytań i zapisywany w dzienniku serwera
-                z powodów bezpieczeństwa.
+                z powodów bezpieczeństwa i do statystyki odwiedzin.
               </td>
             </tr>
             <tr>
               <td>Dane techniczne przeglądarki</td>
               <td>połączenie</td>
               <td>Nagłówki żądania w dzienniku serwera.</td>
+            </tr>
+            <tr>
+              <td>Czas na stronie i przewinięcie</td>
+              <td>z Twojego korzystania</td>
+              <td>
+                Czas, przez który strona była widoczna, największe przewinięcie i rozmiar okna;
+                opis w części „Pomiar korzystania z serwisu”.
+              </td>
             </tr>
           </tbody>
         </table>
@@ -123,10 +132,31 @@ export default function Strona() {
           ochronie usługi przed nadużyciem).
         </li>
         <li>
+          <strong>Statystyka odwiedzin i doskonalenie serwisu</strong> — art. 6 ust. 1 lit. f
+          RODO (prawnie uzasadniony interes administratora polegający na ocenie, z jakich stron
+          i jak długo korzystają odwiedzający).
+        </li>
+        <li>
           <strong>Rozpatrzenie zgłoszenia przesłanego mailem</strong> — art. 6 ust. 1 lit. f
           RODO (prowadzenie korespondencji).
         </li>
       </ul>
+
+      <h2 id="pomiar">Pomiar korzystania z serwisu</h2>
+      <p>
+        Oprócz dziennika serwera krótki skrypt serwisu mierzy, jak długo strona była widoczna
+        w oknie przeglądarki i jak głęboko ją przewinięto. Do pomiaru wysyłamy adres podstrony
+        (bez wartości parametrów, poza oznaczeniami kampanii <code>utm_</code>), stronę, z której
+        przechodzisz, czas widoczności, przewinięcie i rozmiar okna. Pomiar nie używa ciasteczek,
+        niczego nie zapisuje w Twojej przeglądarce i nie nadaje identyfikatora łączącego kolejne
+        odsłony lub wizyty. Nie jest wykonywany, jeśli przeglądarka przesyła sygnał Global Privacy
+        Control albo Do Not Track.
+      </p>
+      <p>
+        Masz prawo sprzeciwu wobec tego przetwarzania z przyczyn związanych z Twoją szczególną
+        sytuacją (art. 21 RODO) — napisz na{" "}
+        <a href="mailto:support@danaco-core.pl">support@danaco-core.pl</a>.
+      </p>
 
       <h2 id="odbiorcy">Odbiorcy danych</h2>
       <p>
@@ -147,7 +177,10 @@ export default function Strona() {
         <li>Treść zapytania i wynik — na koncie użytkownika do czasu usunięcia konta; po usunięciu treść jest anonimizowana, a liczniki pozostają bez powiązania z osobą.</li>
         <li>Adres poczty, sesje i zapisane materiały — do usunięcia konta.</li>
         <li>Dokumenty księgowe — przez okres wymagany przepisami (5 lat od końca roku podatkowego).</li>
-        <li>Dzienniki serwera z adresem IP — do 30 dni.</li>
+        <li>
+          Dzienniki serwera i dane z pomiaru korzystania z serwisu — pełny adres IP przez 90 dni;
+          potem z danych o odwiedzinach zostaje wyłącznie przybliżone miasto i kraj, bez adresu IP.
+        </li>
         <li>Korespondencja mailowa — przez czas potrzebny do rozpatrzenia sprawy.</li>
       </ul>
 
