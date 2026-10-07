@@ -1,0 +1,21 @@
+# Poza repozytorium projektu: dane działających usług, pamięci podręczne, sekrety, wydania, zagnieżdżone repozytoria git (mają własną historię).
+environments/*/data/
+environments/*/*/data/
+releases/
+**/.venv*/
+**/node_modules/
+**/__pycache__/
+**/.cache/
+*.env
+.env
+**/.claude*/
+**/data/home/
+environments/*/app/programs/
+*.tar
+*.zip
+*.db
+*.sqlite*
+*.log
+/repozytorium-konta/
+/repozytorium-witryna/budowa/witryna/
+/repozytorium-witryna/
