@@ -16,6 +16,5 @@ environments/*/app/programs/
 *.db
 *.sqlite*
 *.log
-/repozytorium-konta/
-/repozytorium-witryna/budowa/witryna/
-/repozytorium-witryna/
+/repositories/konta/
+/repositories/witryna/
