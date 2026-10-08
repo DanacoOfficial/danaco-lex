@@ -16,9 +16,11 @@ import json
 import hmac
 import os
 import re
+import shutil
 import subprocess
 import threading
 import time
+import types
 import uuid
 import urllib.request
 import urllib.error
@@ -35,8 +37,26 @@ LIMIT_ROWNOLEGLYCH = int(os.environ.get("LEX_SILNIK_ROWNOLEGLE", "4"))
 LIMIT_CZASU_S = int(os.environ.get("LEX_SILNIK_LIMIT_CZASU", "180"))
 MCP_KONFIGURACJA = os.environ.get("LEX_SILNIK_MCP",
                                   os.path.join(KATALOG, "mcp-lex.json"))
-PROMPT = os.environ.get("LEX_SILNIK_PROMPT",
-                        os.path.join(KATALOG, "prompt-wyszukiwarki.md"))
+
+# Zestawy agentów (izolacja agenta C, 08.10.2026): trasa /szukaj obsługuje dwa różne agenty — wyszukiwarkę
+# danaco-lex.pl i rozmowę z bazą e-kancelaria.app. Każdy ma katalog agenci/<nazwa> z własnym promptem
+# systemowym i ustawieniami CLI; bieg ładuje wyłącznie swój zestaw, a piaskownica montuje tylko jego katalog.
+KATALOG_AGENTOW = os.path.realpath(os.environ.get("LEX_SILNIK_AGENCI", os.path.join(KATALOG, "agenci")))
+
+
+def _zestaw(nazwa: str) -> types.SimpleNamespace:
+    katalog = os.path.join(KATALOG_AGENTOW, nazwa)
+    return types.SimpleNamespace(nazwa=nazwa, katalog=katalog,
+                                 prompt=os.path.join(katalog, "prompt-systemowy.md"),
+                                 ustawienia=os.path.join(katalog, "ustawienia.json"))
+
+
+ZESTAWY_AGENTOW = {n: _zestaw(n) for n in ("danaco-lex", "e-kancelaria")}
+# Żądanie /szukaj bez pola `agent` pochodzi od witryny danaco-lex.pl (kontrakt sprzed izolacji).
+AGENT_DOMYSLNY = "danaco-lex"
+
+# Prompt wyszukiwania pętli /rozmowa (wyłącznie danaco-lex.pl) — ten sam plik co zestaw danaco-lex.
+PROMPT = os.environ.get("LEX_SILNIK_PROMPT", ZESTAWY_AGENTOW[AGENT_DOMYSLNY].prompt)
 
 # Model wyszukiwarki: Sonnet 5 (§ 5.1 zlecenia), ta sama wartosc dla obu
 # witryn. Domyslna rowna konfiguracji — utrata pliku srodowiska albo
@@ -436,22 +456,33 @@ def zbuduj_polecenie(dane: dict) -> str:
     return "\n".join(czesci)
 
 
-def uruchom_cli(dane: dict, wymuszony_profil: str = "") -> dict:
-    polecenie = [
-        "claude", "-p", zbuduj_polecenie(dane),
-        "--model", MODEL,
-        "--fallback-model", MODEL_ZAPASOWY,
-        "--system-prompt-file", PROMPT,
-        "--output-format", "json",
-        "--json-schema", json.dumps(SCHEMAT, ensure_ascii=False),
-        "--no-session-persistence",
-        "--mcp-config", MCP_KONFIGURACJA, "--strict-mcp-config",
-        "--allowed-tools", *NARZEDZIA_LEX,
-        "--disallowed-tools", *NARZEDZIA_ZAKAZANE,
-    ]
+def zestaw_agenta(dane: dict):
+    """Zestaw agenta wskazany polem `agent` żądania; brak pola = danaco-lex.pl, nieznana nazwa = None."""
+    return ZESTAWY_AGENTOW.get(str(dane.get("agent") or AGENT_DOMYSLNY))
 
-    profil = wymuszony_profil or nastepny_profil()
-    srodowisko = dict(os.environ)
+
+def argumenty_zestawu(zestaw: types.SimpleNamespace) -> list:
+    """Prompt systemowy i ustawienia agenta; bez ustawień użytkownika, projektu i serwerów MCP spoza polecenia."""
+    return ["--system-prompt-file", zestaw.prompt, "--settings", zestaw.ustawienia,
+            "--setting-sources", "", "--strict-mcp-config"]
+
+
+# Środowisko procesu CLI z białej listy. Reszta środowiska usługi (LEX_SILNIK_SEKRET) nie trafia do modelu.
+ZMIENNE_CLI = ("PATH", "LANG", "LC_ALL", "LC_CTYPE", "TZ", "PYTHONUNBUFFERED")
+# Kontekst fabryczny CLI poza zestawem agenta: CLAUDE.md, pamięć, skille i agenci wbudowani, instrukcje git.
+ZMIENNE_IZOLACJI_CLI = {
+    "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1", "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+    "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1", "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+    "CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS": "1", "CLAUDE_AGENT_SDK_DISABLE_BUILTIN_AGENTS": "1",
+    "DISABLE_AUTOUPDATER": "1",
+}
+
+
+def srodowisko_cli(profil: str) -> dict:
+    """Środowisko procesu CLI z białej listy plus token jednego profilu."""
+    srodowisko = {k: v for k, v in os.environ.items() if k in ZMIENNE_CLI}
+    srodowisko.update(ZMIENNE_IZOLACJI_CLI)
+    srodowisko.setdefault("PATH", "/usr/local/bin:/usr/bin:/bin")
     srodowisko["CLAUDE_CONFIG_DIR"] = profil
     srodowisko["HOME"] = os.path.dirname(profil)
     plik_tokenu = os.path.join(profil, "oauth-token")
@@ -462,6 +493,92 @@ def uruchom_cli(dane: dict, wymuszony_profil: str = "") -> dict:
     # narzucic wylacznie zmienna srodowiskowa procesu (§ 5.3).
     if MAKS_TOKENOW_WYJSCIA:
         srodowisko["CLAUDE_CODE_MAX_OUTPUT_TOKENS"] = MAKS_TOKENOW_WYJSCIA
+    return srodowisko
+
+
+# Piaskownica procesu CLI (wzorzec silnika 8792). System plików tylko do odczytu; zasłonięte: zarządzana
+# konfiguracja Claude Code serwera, katalogi projektów (kod silnika, zestawy innych agentów), profile kont,
+# sekrety i dane usług. Widoczne: CLI, zestaw tego agenta i konfiguracja MCP. Własna przestrzeń PID odcina
+# /proc procesu silnika (LEX_SILNIK_SEKRET w environ).
+PIASKOWNICA = os.environ.get("LEX_SILNIK_PIASKOWNICA", "bwrap")
+BWRAP = os.environ.get("LEX_SILNIK_BWRAP", "/usr/bin/bwrap")
+UKRYTE_W_PIASKOWNICY = (
+    "/var/lib", "/etc/danaco", "/run", "/tmp", "/home", "/root", "/srv", "/mnt", "/opt",
+    "/danaco-projects", "/danaco-services", "/danaco-user", "/danaco-cloud", "/danaco-trash",
+    "/danaco-cache", "/danaco-config", "/danaco-mail", "/danaco-server",
+    "/etc/claude-code",
+)
+# Konfiguracja CLI w biegu: ulotny katalog w /tmp piaskownicy, osobny dla każdego biegu (bez profilu konta).
+KONFIGURACJA_CLI_W_PIASKOWNICY = "/tmp/konfiguracja-cli"
+ODCZYT_W_PIASKOWNICY = ("/danaco-services/claude-code", "/danaco-server/danaco-services/claude-code",
+                        "/run/systemd/resolve")
+
+
+def katalogi_cli(polecenie: str = "claude") -> list:
+    """Katalogi całego łańcucha dowiązań polecenia CLI (/usr/local/bin/claude → …/bin/claude-uslugi → wersje/…)."""
+    sciezka = shutil.which(polecenie, path=os.environ.get("PATH", "/usr/local/bin:/usr/bin:/bin"))
+    katalogi: list = []
+    for _ in range(10):
+        if not sciezka:
+            break
+        katalog = os.path.dirname(os.path.abspath(sciezka))
+        if katalog not in katalogi:
+            katalogi.append(katalog)
+        if not os.path.islink(sciezka):
+            break
+        cel = os.readlink(sciezka)
+        sciezka = cel if os.path.isabs(cel) else os.path.normpath(os.path.join(katalog, cel))
+    return katalogi
+
+
+def polecenie_w_piaskownicy(polecenie: list, zestaw: types.SimpleNamespace) -> list:
+    """Polecenie CLI owinięte w bwrap: jedyny widoczny zestaw to `zestaw`, zapis tylko w ulotnym /tmp."""
+    if PIASKOWNICA != "bwrap":
+        return polecenie
+    if not os.path.isfile(BWRAP):
+        raise RuntimeError("brak_piaskownicy: " + BWRAP)
+    w = [BWRAP, "--die-with-parent", "--unshare-pid", "--unshare-ipc", "--unshare-uts",
+         "--unshare-cgroup-try", "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc"]
+    for sciezka in UKRYTE_W_PIASKOWNICY:
+        # Dowiązanie (np. /danaco-projects -> /danaco-server/...) nie przyjmie tmpfs; jego cel jest ukryty osobno.
+        if os.path.isdir(sciezka) and not os.path.islink(sciezka):
+            w += ["--tmpfs", sciezka]
+    for sciezka in ODCZYT_W_PIASKOWNICY + tuple(katalogi_cli()):
+        w += ["--ro-bind-try", sciezka, sciezka]
+    for sciezka in (zestaw.katalog, MCP_KONFIGURACJA):
+        if sciezka and os.path.exists(sciezka):
+            w += ["--ro-bind", sciezka, sciezka]
+    w += ["--setenv", "CLAUDE_CONFIG_DIR", KONFIGURACJA_CLI_W_PIASKOWNICY, "--setenv", "HOME", "/tmp",
+          "--chdir", "/tmp", "--"]
+    return w + polecenie
+
+
+def uruchom_cli(dane: dict, wymuszony_profil: str = "") -> dict:
+    zestaw = zestaw_agenta(dane)
+    if zestaw is None:
+        return {"ok": False, "kod": "nieznany_agent", "opis": str(dane.get("agent"))[:60]}
+    polecenie = [
+        "claude", "-p", zbuduj_polecenie(dane),
+        "--model", MODEL,
+        "--fallback-model", MODEL_ZAPASOWY,
+        *argumenty_zestawu(zestaw),
+        "--output-format", "json",
+        "--json-schema", json.dumps(SCHEMAT, ensure_ascii=False),
+        "--no-session-persistence",
+        "--mcp-config", MCP_KONFIGURACJA,
+        # Wbudowane narzędzia CLI: wyłącznie ToolSearch (definicje narzędzi MCP bywają odroczone).
+        "--tools", "ToolSearch",
+        "--permission-mode", "dontAsk",
+        "--allowed-tools", *NARZEDZIA_LEX,
+        "--disallowed-tools", *NARZEDZIA_ZAKAZANE,
+    ]
+
+    profil = wymuszony_profil or nastepny_profil()
+    srodowisko = srodowisko_cli(profil)
+    try:
+        polecenie = polecenie_w_piaskownicy(polecenie, zestaw)
+    except RuntimeError as blad:
+        return {"ok": False, "kod": "brak_piaskownicy", "opis": str(blad)[:200]}
 
     start = time.time()
     proces = subprocess.run(
@@ -502,6 +619,7 @@ def uruchom_cli(dane: dict, wymuszony_profil: str = "") -> dict:
 
     wynik["_meta"] = {
         "silnik": "code-cli",
+        "agent": zestaw.nazwa,
         "konto": os.path.basename(profil),
         "model": MODEL,
         "modele_uzyte": sorted((koperta.get("modelUsage") or {}).keys()),
@@ -929,6 +1047,9 @@ class Uchwyt(BaseHTTPRequestHandler):
                      "na_karencji": sum(1 for v in _limity.values() if v > time.time()),
                      "limit_znakow": LIMIT_ZNAKOW_ODPOWIEDZI,
                      "maks_tokenow": MAKS_TOKENOW_WYJSCIA or "bez limitu",
+                     "piaskownica": PIASKOWNICA,
+                     "agenci": {n: os.path.isfile(z.prompt) and os.path.isfile(z.ustawienia)
+                                for n, z in ZESTAWY_AGENTOW.items()},
                      "most": _stan_mostu()})
         self._odpowiedz(200, stan)
 
@@ -1106,6 +1227,9 @@ class Uchwyt(BaseHTTPRequestHandler):
         if not (dane.get("pytanie") or "").strip():
             self._odpowiedz(400, {"blad": "puste pytanie"})
             return
+        if zestaw_agenta(dane) is None:
+            self._odpowiedz(400, {"blad": "nieznany agent", "agenci": sorted(ZESTAWY_AGENTOW)})
+            return
 
         zapytanie_id = str(uuid.uuid4())
         with _zamek:
@@ -1141,6 +1265,10 @@ def main() -> None:
         print("silnik danaco-lex: wznowiono karencje %d konta/kont"
               % wznowione, flush=True)
     przygotuj_rozmowe()
+    for nazwa, zestaw in ZESTAWY_AGENTOW.items():
+        if not (os.path.isfile(zestaw.prompt) and os.path.isfile(zestaw.ustawienia)):
+            print("UWAGA: niekompletny zestaw agenta %s w %s — jego biegi skończą się błędem CLI"
+                  % (nazwa, zestaw.katalog), flush=True)
     serwer = ThreadingHTTPServer((ADRES, PORT), Uchwyt)
     print("silnik danaco-lex: nasluch %s:%s, model %s, profile %d"
           % (ADRES, PORT, MODEL, len(PROFILE)), flush=True)
