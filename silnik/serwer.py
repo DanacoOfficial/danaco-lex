@@ -46,17 +46,23 @@ KATALOG_AGENTOW = os.path.realpath(os.environ.get("LEX_SILNIK_AGENCI", os.path.j
 
 def _zestaw(nazwa: str) -> types.SimpleNamespace:
     katalog = os.path.join(KATALOG_AGENTOW, nazwa)
+    # prompt-systemowy.md: /szukaj i faza przeszukiwania /rozmowa; prompt-rozbioru.md, prompt-analizy.md:
+    # fazy rozbioru i omówienia pętli /rozmowa.
     return types.SimpleNamespace(nazwa=nazwa, katalog=katalog,
                                  prompt=os.path.join(katalog, "prompt-systemowy.md"),
+                                 prompt_rozbioru=os.path.join(katalog, "prompt-rozbioru.md"),
+                                 prompt_analizy=os.path.join(katalog, "prompt-analizy.md"),
                                  ustawienia=os.path.join(katalog, "ustawienia.json"))
 
 
 ZESTAWY_AGENTOW = {n: _zestaw(n) for n in ("danaco-lex", "e-kancelaria")}
-# Żądanie /szukaj bez pola `agent` pochodzi od witryny danaco-lex.pl (kontrakt sprzed izolacji).
+# Żądanie /szukaj albo /rozmowa bez pola `agent` pochodzi od witryny danaco-lex.pl (kontrakt sprzed izolacji).
 AGENT_DOMYSLNY = "danaco-lex"
 
-# Prompt wyszukiwania pętli /rozmowa (wyłącznie danaco-lex.pl) — ten sam plik co zestaw danaco-lex.
-PROMPT = os.environ.get("LEX_SILNIK_PROMPT", ZESTAWY_AGENTOW[AGENT_DOMYSLNY].prompt)
+
+def zestaw_kompletny(zestaw: types.SimpleNamespace) -> bool:
+    return all(os.path.isfile(p) for p in (zestaw.prompt, zestaw.prompt_rozbioru, zestaw.prompt_analizy,
+                                           zestaw.ustawienia))
 
 # Model wyszukiwarki: Sonnet 5 (§ 5.1 zlecenia), ta sama wartosc dla obu
 # witryn. Domyslna rowna konfiguracji — utrata pliku srodowiska albo
@@ -865,15 +871,8 @@ import petla  # noqa: E402
 import walidator_u2  # noqa: E402
 
 SCIEZKA_BAZY = os.environ.get("LEX_SCIEZKA_BAZY", "/srv/danaco/lex/lex.db")
-PROMPT_ANALIZY = os.environ.get(
-    "LEX_SILNIK_PROMPT_ANALIZY",
-    os.path.join(KATALOG, "prompt-analizy.md"))
-# Faza rozbioru dostaje wlasny, waski prompt: pelny prompt wyszukiwania
-# (22 KB regul przepisywania tresci) kosztowal 66 s samego czasu do pierwszego
-# tokenu, a w tej fazie nie jest do niczego potrzebny.
-PROMPT_ROZBIORU = os.environ.get(
-    "LEX_SILNIK_PROMPT_ROZBIORU",
-    os.path.join(KATALOG, "prompt-rozbioru.md"))
+# Prompty faz pętli są w zestawie agenta (prompt_rozbioru, prompt_analizy). Faza rozbioru dostaje
+# wlasny, waski prompt: pelny prompt wyszukiwania kosztowal 66 s samego czasu do pierwszego tokenu.
 
 _budzet_rozmowy = {}
 _schemat_analizy = None
@@ -889,22 +888,26 @@ def _log(tekst):
 
 def _srodowisko_profilu():
     """Zwraca środowisko z kolejnym kontem rotacji — ta sama karuzela,
-    z której korzysta trasa /szukaj."""
-    profil = nastepny_profil()
-    srodowisko = dict(os.environ)
-    srodowisko["CLAUDE_CONFIG_DIR"] = profil
-    srodowisko["HOME"] = os.path.dirname(profil)
-    plik_tokenu = os.path.join(profil, "oauth-token")
-    if os.path.isfile(plik_tokenu):
-        with open(plik_tokenu, encoding="utf-8") as f:
-            srodowisko["CLAUDE_CODE_OAUTH_TOKEN"] = f.read().strip()
-    return srodowisko
+    z której korzysta trasa /szukaj. Biała lista zmiennych, bez sekretu usługi."""
+    return srodowisko_cli(nastepny_profil())
 
 
-def _wywolywacz():
+def _wywolywacz(zestaw: types.SimpleNamespace):
+    """Wywołania CLI pętli /rozmowa w izolacji agenta: ustawienia zestawu i piaskownica jak w /szukaj."""
     return petla.Wywolywacz(MODEL, MODEL_ZAPASOWY, MCP_KONFIGURACJA,
                             NARZEDZIA_LEX, NARZEDZIA_ZAKAZANE,
-                            KATALOG_PRACY, _srodowisko_profilu, _log)
+                            KATALOG_PRACY, _srodowisko_profilu, _log,
+                            argumenty_zestawu=["--settings", zestaw.ustawienia, "--setting-sources", ""],
+                            owijka=lambda polecenie: polecenie_w_piaskownicy(polecenie, zestaw))
+
+
+def _watek_rozmowy(sesja) -> threading.Thread:
+    zestaw = sesja.zestaw
+    return threading.Thread(
+        target=petla.przeprowadz,
+        args=(sesja, _wywolywacz(zestaw), zestaw.prompt, zestaw.prompt_analizy,
+              _schemat_analizy, _mapa_skrotow, zestaw.prompt_rozbioru),
+        daemon=True)
 
 
 def przygotuj_rozmowe():
@@ -1048,8 +1051,7 @@ class Uchwyt(BaseHTTPRequestHandler):
                      "limit_znakow": LIMIT_ZNAKOW_ODPOWIEDZI,
                      "maks_tokenow": MAKS_TOKENOW_WYJSCIA or "bez limitu",
                      "piaskownica": PIASKOWNICA,
-                     "agenci": {n: os.path.isfile(z.prompt) and os.path.isfile(z.ustawienia)
-                                for n, z in ZESTAWY_AGENTOW.items()},
+                     "agenci": {n: zestaw_kompletny(z) for n, z in ZESTAWY_AGENTOW.items()},
                      "most": _stan_mostu()})
         self._odpowiedz(200, stan)
 
@@ -1110,20 +1112,21 @@ class Uchwyt(BaseHTTPRequestHandler):
         if not (1 <= len(fraza) <= 2000):
             self._odpowiedz(400, {"blad": "fraza ma miec 1..2000 znakow"})
             return
+        zestaw = zestaw_agenta(dane)
+        if zestaw is None:
+            self._odpowiedz(400, {"blad": "nieznany agent", "agenci": sorted(ZESTAWY_AGENTOW)})
+            return
 
         _sprzataj_sesje()
         sesja = petla.Sesja(fraza, dict(_budzet_rozmowy), _log)
         sesja.schemat_pelny = _schemat_pelny
+        # Agent sesji jest stały: doprecyzowanie biegnie w tym samym zestawie.
+        sesja.zestaw = zestaw
         with _zamek_sesji:
             _sesje[sesja.id] = sesja
-        _log("rozmowa %s START fraza=%r" % (sesja.id[:8], fraza[:80]))
+        _log("rozmowa %s START agent=%s fraza=%r" % (sesja.id[:8], zestaw.nazwa, fraza[:80]))
 
-        watek = threading.Thread(
-            target=petla.przeprowadz,
-            args=(sesja, _wywolywacz(), PROMPT, PROMPT_ANALIZY,
-                  _schemat_analizy, _mapa_skrotow, PROMPT_ROZBIORU),
-            daemon=True)
-        watek.start()
+        _watek_rozmowy(sesja).start()
 
         self._otworz_strumien()
         self._ramka({"nr": 0, "typ": "lex.utworzona", "id_sesji": sesja.id,
@@ -1193,11 +1196,7 @@ class Uchwyt(BaseHTTPRequestHandler):
         sesja.start = time.time()
         for w in sesja.wymiary:
             w["_pokryty"] = False
-        threading.Thread(
-            target=petla.przeprowadz,
-            args=(sesja, _wywolywacz(), PROMPT, PROMPT_ANALIZY,
-                  _schemat_analizy, _mapa_skrotow, PROMPT_ROZBIORU),
-            daemon=True).start()
+        _watek_rozmowy(sesja).start()
         self._odpowiedz(200, {"ok": True, "id_sesji": sesja.id,
                               "strumien": "/rozmowa/strumien?id_sesji=%s"
                                           % sesja.id})
@@ -1266,7 +1265,7 @@ def main() -> None:
               % wznowione, flush=True)
     przygotuj_rozmowe()
     for nazwa, zestaw in ZESTAWY_AGENTOW.items():
-        if not (os.path.isfile(zestaw.prompt) and os.path.isfile(zestaw.ustawienia)):
+        if not zestaw_kompletny(zestaw):
             print("UWAGA: niekompletny zestaw agenta %s w %s — jego biegi skończą się błędem CLI"
                   % (nazwa, zestaw.katalog), flush=True)
     serwer = ThreadingHTTPServer((ADRES, PORT), Uchwyt)

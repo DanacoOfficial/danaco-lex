@@ -88,9 +88,12 @@ class ZestawyAgentow(unittest.TestCase):
     def test_zestawy_kompletne(self):
         self.assertEqual(sorted(S.ZESTAWY_AGENTOW), sorted(AGENCI))
         for nazwa, z in S.ZESTAWY_AGENTOW.items():
-            self.assertTrue(os.path.isfile(z.prompt), nazwa)
-            self.assertTrue(os.path.isfile(z.ustawienia), nazwa)
-            self.assertTrue(os.path.isfile(os.path.join(z.katalog, "README.md")), nazwa)
+            for plik in (z.prompt, z.prompt_rozbioru, z.prompt_analizy, z.ustawienia,
+                         os.path.join(z.katalog, "README.md")):
+                self.assertTrue(os.path.isfile(plik), plik)
+            self.assertTrue(S.zestaw_kompletny(z), nazwa)
+            self.assertEqual(os.path.dirname(z.prompt_rozbioru), z.katalog)
+            self.assertEqual(os.path.dirname(z.prompt_analizy), z.katalog)
 
     def test_ustawienia_wylaczaja_kontekst_fabryczny(self):
         for nazwa, z in S.ZESTAWY_AGENTOW.items():
@@ -101,8 +104,9 @@ class ZestawyAgentow(unittest.TestCase):
                 self.assertIs(u.get(klucz), False, f"{nazwa}: {klucz}")
 
     def test_prompt_e_kancelarii_na_start_bez_zmian_merytorycznych(self):
-        self.assertEqual(czytaj(S.ZESTAWY_AGENTOW["e-kancelaria"].prompt),
-                         czytaj(S.ZESTAWY_AGENTOW["danaco-lex"].prompt))
+        a, b = S.ZESTAWY_AGENTOW["danaco-lex"], S.ZESTAWY_AGENTOW["e-kancelaria"]
+        for pole in ("prompt", "prompt_rozbioru", "prompt_analizy"):
+            self.assertEqual(czytaj(getattr(b, pole)), czytaj(getattr(a, pole)), pole)
 
     def test_rozne_pliki_kazdego_agenta(self):
         a, b = S.ZESTAWY_AGENTOW["danaco-lex"], S.ZESTAWY_AGENTOW["e-kancelaria"]
@@ -116,8 +120,79 @@ class ZestawyAgentow(unittest.TestCase):
         self.assertEqual(S.zestaw_agenta({"agent": "e-kancelaria"}).nazwa, "e-kancelaria")
         self.assertIsNone(S.zestaw_agenta({"agent": "czat"}))
 
-    def test_petla_rozmowy_uzywa_promptu_danaco_lex(self):
-        self.assertEqual(S.PROMPT, S.ZESTAWY_AGENTOW["danaco-lex"].prompt)
+    def test_brak_promptow_poza_zestawami(self):
+        for plik in ("prompt-wyszukiwarki.md", "prompt-analizy.md", "prompt-rozbioru.md"):
+            self.assertFalse(os.path.exists(os.path.join(KATALOG, plik)), plik)
+
+
+class PetlaRozmowy(unittest.TestCase):
+    """Wywołania CLI pętli /rozmowa (petla.Wywolywacz) w izolacji agenta."""
+
+    def _wywolania(self, nazwa: str) -> list:
+        z = S.ZESTAWY_AGENTOW[nazwa]
+        zapis = []
+
+        def run(polecenie, *a, **k):
+            zapis.append(("run", polecenie, k.get("env")))
+            return subprocess.CompletedProcess(polecenie, 0, '{"result": "{}"}', "")
+
+        def popen(polecenie, *a, **k):
+            zapis.append(("popen", polecenie, k.get("env")))
+            return mock.Mock()
+
+        with mock.patch.object(S.petla.subprocess, "run", run), \
+                mock.patch.object(S.petla.subprocess, "Popen", popen), \
+                mock.patch.object(S, "PIASKOWNICA", "bwrap"), mock.patch.object(S, "BWRAP", sys.executable), \
+                mock.patch.dict(os.environ, {"LEX_SILNIK_SEKRET": SEKRET}), \
+                mock.patch.object(S, "nastepny_profil", return_value=PROFIL):
+            w = S._wywolywacz(z)
+            w.raz("rozbior", z.prompt_rozbioru, S.petla.SCHEMAT_ROZBIORU)
+            w.strumien("przeszukiwanie", z.prompt, 10)
+            w.raz("omowienie", z.prompt_analizy, None)
+        return zapis
+
+    def test_kazda_faza_w_piaskownicy_z_wlasnym_zestawem(self):
+        for nazwa in AGENCI:
+            z = S.ZESTAWY_AGENTOW[nazwa]
+            inny = S.ZESTAWY_AGENTOW[next(n for n in AGENCI if n != nazwa)]
+            wywolania = self._wywolania(nazwa)
+            self.assertEqual([r for r, _, _ in wywolania], ["run", "popen", "run"])
+            for (_, polecenie, _), prompt in zip(wywolania, (z.prompt_rozbioru, z.prompt, z.prompt_analizy)):
+                self.assertEqual(polecenie[0], sys.executable)
+                self.assertEqual(wartosc(polecenie, "--system-prompt-file"), prompt)
+                self.assertEqual(wartosc(polecenie, "--settings"), z.ustawienia)
+                self.assertEqual(wartosc(polecenie, "--setting-sources"), "")
+                self.assertEqual(wartosc(polecenie, "--permission-mode"), "dontAsk")
+                self.assertIn("--strict-mcp-config", polecenie)
+                self.assertEqual(sorted(zamontowane(polecenie)), sorted([z.katalog, MCP]))
+                self.assertNotIn(inny.katalog, zamontowane(polecenie))
+                ukryte = [polecenie[i + 1] for i, p in enumerate(polecenie) if p == "--tmpfs"]
+                if os.path.isdir("/etc/claude-code"):
+                    self.assertIn("/etc/claude-code", ukryte)
+
+    def test_narzedzia_tylko_w_fazie_przeszukiwania(self):
+        rozbior, przeszukiwanie, omowienie = (p for _, p, _ in self._wywolania("e-kancelaria"))
+        self.assertEqual(wartosc(rozbior, "--tools"), "")
+        self.assertEqual(wartosc(omowienie, "--tools"), "")
+        self.assertNotIn("--mcp-config", rozbior)
+        self.assertEqual(wartosc(przeszukiwanie, "--tools"), "ToolSearch")
+        self.assertEqual(wartosc(przeszukiwanie, "--mcp-config"), MCP)
+
+    def test_srodowisko_faz_bez_sekretu(self):
+        for _, _, env in self._wywolania("danaco-lex"):
+            self.assertNotIn(SEKRET, env.values())
+            self.assertFalse([k for k in env if k.startswith("LEX_")])
+            for k, v in S.ZMIENNE_IZOLACJI_CLI.items():
+                self.assertEqual(env.get(k), v, k)
+
+    def test_watek_rozmowy_bierze_prompty_zestawu_sesji(self):
+        z = S.ZESTAWY_AGENTOW["e-kancelaria"]
+        sesja = mock.Mock(zestaw=z)
+        watek = S._watek_rozmowy(sesja)
+        self.assertIs(watek._target, S.petla.przeprowadz)
+        _, wyw, prompt, prompt_analizy, _, _, prompt_rozbioru = watek._args
+        self.assertEqual((prompt, prompt_analizy, prompt_rozbioru), (z.prompt, z.prompt_analizy, z.prompt_rozbioru))
+        self.assertEqual(wyw.argumenty_zestawu, ["--settings", z.ustawienia, "--setting-sources", ""])
 
 
 class PolecenieCli(unittest.TestCase):
@@ -200,8 +275,8 @@ class TrasaSzukaj(unittest.TestCase):
     def tearDownClass(cls):
         cls.serwer.shutdown()
 
-    def _post(self, cialo: dict):
-        zadanie = urllib.request.Request(self.adres + "/szukaj", data=json.dumps(cialo).encode(), method="POST",
+    def _post(self, cialo: dict, trasa: str = "/szukaj"):
+        zadanie = urllib.request.Request(self.adres + trasa, data=json.dumps(cialo).encode(), method="POST",
                                          headers={"X-Lex-Sekret": S.SEKRET, "Content-Type": "application/json"})
         try:
             with urllib.request.urlopen(zadanie, timeout=10) as o:
@@ -224,6 +299,14 @@ class TrasaSzukaj(unittest.TestCase):
             self.assertEqual(kod, 200)
             self.assertEqual(uruchom.call_args[0][0].get("agent"), oczekiwany)
 
+    def test_rozmowa_nieznany_agent_400(self):
+        with mock.patch.object(S, "_schemat_analizy", {"type": "object"}), \
+                mock.patch.object(S, "_watek_rozmowy") as watek, mock.patch("builtins.print"):
+            kod, tresc = self._post({"fraza": "przedawnienie", "agent": "obcy"}, "/rozmowa")
+        self.assertEqual(kod, 400)
+        self.assertEqual(tresc["agenci"], sorted(AGENCI))
+        watek.assert_not_called()
+
     def test_stan_podaje_zestawy(self):
         with mock.patch("builtins.print"), mock.patch.object(S, "_stan_mostu", return_value="sprawny"):
             with urllib.request.urlopen(self.adres + "/stan", timeout=10) as o:
@@ -236,9 +319,10 @@ class TrasaSzukaj(unittest.TestCase):
 class ProbaKontekstu(unittest.TestCase):
     def test_brak_warstwy_serwera_i_sekretu_w_kontekscie(self):
         proces = subprocess.run([sys.executable, os.path.join(KATALOG, "proba_kontekstu.py"), "--json"],
-                                capture_output=True, text=True, timeout=600)
+                                capture_output=True, text=True, timeout=900)
         self.assertEqual(proces.returncode, 0, proces.stdout[-2000:] + proces.stderr[-2000:])
         raport = json.loads(proces.stdout)
+        self.assertEqual(len(raport["agenci"]), 4)
         for r in raport["agenci"]:
             self.assertTrue(r["wlasny_prompt"], r)
             self.assertTrue(r["piaskownica"], r)

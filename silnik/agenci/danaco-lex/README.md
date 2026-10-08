@@ -13,6 +13,8 @@ MCP `lex-baza-prawa` i `ToolSearch`. Ten sam prompt służy pętli `/rozmowa` wi
 |---|---|---|---|
 | `README.md` | ten plik | admin | tak |
 | `prompt-systemowy.md` | prompt systemowy agenta (dawniej `silnik/prompt-wyszukiwarki.md`, treść bez zmian) | właściciel | tak |
+| `prompt-rozbioru.md` | faza rozbioru pętli `/rozmowa` (dawniej `silnik/prompt-rozbioru.md`, treść bez zmian) | właściciel | tak |
+| `prompt-analizy.md` | faza omówienia pętli `/rozmowa` (dawniej `silnik/prompt-analizy.md`, treść bez zmian) | właściciel | tak |
 | `ustawienia.json` | ustawienia Claude Code biegu (`--settings`) | admin | tak |
 
 ## Sprzątanie

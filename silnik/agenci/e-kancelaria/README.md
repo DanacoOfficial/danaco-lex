@@ -17,6 +17,8 @@ Treść redaguje właściciel; zmiana tego pliku nie wpływa na witrynę danaco-
 |---|---|---|---|
 | `README.md` | ten plik | admin | tak |
 | `prompt-systemowy.md` | prompt systemowy agenta C | właściciel | tak |
+| `prompt-rozbioru.md` | faza rozbioru pętli `/rozmowa` z `agent: "e-kancelaria"` (na start kopia z `danaco-lex`) | właściciel | tak |
+| `prompt-analizy.md` | faza omówienia pętli `/rozmowa` z `agent: "e-kancelaria"` (na start kopia z `danaco-lex`) | właściciel | tak |
 | `ustawienia.json` | ustawienia Claude Code biegu (`--settings`) | admin | tak |
 
 ## Sprzątanie

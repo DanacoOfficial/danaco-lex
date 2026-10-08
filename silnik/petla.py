@@ -418,7 +418,8 @@ class Wywolywacz:
     konta z `serwer.py`, żeby rotacja kont pozostała w jednym miejscu."""
 
     def __init__(self, model, model_zapasowy, mcp, narzedzia_lex,
-                 narzedzia_zakazane, katalog_pracy, srodowisko_profilu, log=print):
+                 narzedzia_zakazane, katalog_pracy, srodowisko_profilu, log=print,
+                 argumenty_zestawu=(), owijka=None):
         self.model = model
         self.model_zapasowy = model_zapasowy
         self.mcp = mcp
@@ -427,12 +428,20 @@ class Wywolywacz:
         self.katalog_pracy = katalog_pracy
         self.srodowisko_profilu = srodowisko_profilu
         self.log = log
+        # Izolacja agenta: ustawienia zestawu (--settings, --setting-sources "") i piaskownica
+        # z serwer.py (owijka: polecenie -> polecenie w bwrap).
+        self.argumenty_zestawu = list(argumenty_zestawu)
+        self.owijka = owijka or (lambda cmd: cmd)
 
     def _podstawa(self, prompt_plik, schemat, z_narzedziami, budzet_usd):
         cmd = ["claude", "-p",
                "--model", self.model,
                "--fallback-model", self.model_zapasowy,
                "--system-prompt-file", prompt_plik,
+               *self.argumenty_zestawu,
+               "--permission-mode", "dontAsk",
+               # Wbudowane narzędzia CLI: przy przeszukiwaniu tylko ToolSearch (odroczone definicje MCP).
+               "--tools", "ToolSearch" if z_narzedziami else "",
                "--no-session-persistence"]
         if schemat is not None:
             cmd += ["--json-schema", json.dumps(schemat, ensure_ascii=False)]
@@ -455,7 +464,7 @@ class Wywolywacz:
             limit_s=120, budzet_usd=None):
         """Jedno wywołanie bez narzędzi, odpowiedź w JSON."""
         cmd = self._podstawa(prompt_plik, schemat, False, budzet_usd)
-        cmd += ["--output-format", "json", polecenie_tekst]
+        cmd = self.owijka(cmd + ["--output-format", "json", polecenie_tekst])
         proces = subprocess.run(cmd, cwd=self.katalog_pracy,
                                 env=self.srodowisko_profilu(),
                                 capture_output=True, text=True, timeout=limit_s)
@@ -471,7 +480,7 @@ class Wywolywacz:
     def strumien(self, polecenie_tekst, prompt_plik, limit_s):
         """Wywołanie Z narzędziami, strumień NDJSON na stdout."""
         cmd = self._podstawa(prompt_plik, None, True, None)
-        cmd += ["--output-format", "stream-json", "--verbose", polecenie_tekst]
+        cmd = self.owijka(cmd + ["--output-format", "stream-json", "--verbose", polecenie_tekst])
         return subprocess.Popen(cmd, cwd=self.katalog_pracy,
                                 env=self.srodowisko_profilu(),
                                 stdout=subprocess.PIPE,
