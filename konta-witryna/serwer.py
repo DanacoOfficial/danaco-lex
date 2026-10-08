@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Usluga kont danaco-lex.pl: rejestracja linkiem, sesje, okres bezplatny,
 kredyty, subskrypcje, zapisane, historia biegow, poczta serwisowa.
-Stoi na danaco-system, nasluch tylko na tunelu WireGuard, sekret w X-Lex-Sekret.
+Stoi na danaco-server, nasluch tylko na 127.0.0.1 (za witryna), sekret w X-Lex-Sekret.
 O dostepie rozstrzyga wylacznie bramka_dostepu po stronie serwera.
 """
 
@@ -26,7 +26,7 @@ import sys
 sys.path.insert(0, KATALOG)
 import szablony  # noqa: E402
 
-ADRES = os.environ.get("LEX_KONTA_ADRES", "10.66.0.1")
+ADRES = os.environ.get("LEX_KONTA_ADRES", "127.0.0.1")
 PORT = int(os.environ.get("LEX_KONTA_PORT", "8794"))
 SEKRET = os.environ.get("LEX_KONTA_SEKRET", "")
 BAZA = os.environ.get("LEX_KONTA_BAZA", "/var/lib/danaco-lex-konta/konta.db")

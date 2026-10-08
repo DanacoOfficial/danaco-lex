@@ -38,7 +38,7 @@ import walidator_u2
 KATALOG = os.path.dirname(os.path.abspath(__file__))
 SCIEZKA_KONTRAKTU = os.environ.get(
     "LEX_ROZMOWA_KONTRAKT",
-    "/srv/danaco/danaco-lex-pl/silnik/kontrakt.json")
+    os.path.join(KATALOG, "kontrakt.json"))
 
 REPOZYTORIA = ("przepisy", "orzecznictwo", "komentarze", "linie")
 

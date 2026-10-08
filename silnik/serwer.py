@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Silnik wyszukiwarki danaco-lex.pl — Claude Code CLI, model Haiku.
+"""Silnik wyszukiwarki danaco-lex.pl — Claude Code CLI, model Sonnet 5.
 
 Uzytkownik pisze zwyklym jezykiem, czego szuka. Silnik uklada za niego
 zapytania do bazy prawa Danaco LEX (most MCP przez tunel do danaco-data),
@@ -10,10 +10,12 @@ Konta: cztery subskrypcje Operatora uzywane wymiennie (rotacja karuzelowa),
 konto na limicie dostaje karencje i oddaje prace nastepnemu.
 """
 
+import calendar
 import itertools
 import json
 import hmac
 import os
+import re
 import subprocess
 import threading
 import time
@@ -24,7 +26,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 KATALOG = os.path.dirname(os.path.abspath(__file__))
 
-ADRES = os.environ.get("LEX_SILNIK_ADRES", "10.66.0.1")
+ADRES = os.environ.get("LEX_SILNIK_ADRES", "127.0.0.1")
 PORT = int(os.environ.get("LEX_SILNIK_PORT", "8793"))
 SEKRET = os.environ.get("LEX_SILNIK_SEKRET", "")
 KATALOG_PRACY = os.environ.get("LEX_SILNIK_KATALOG_PRACY",
@@ -36,9 +38,10 @@ MCP_KONFIGURACJA = os.environ.get("LEX_SILNIK_MCP",
 PROMPT = os.environ.get("LEX_SILNIK_PROMPT",
                         os.path.join(KATALOG, "prompt-wyszukiwarki.md"))
 
-# Model: Haiku. Wyszukiwanie to praca narzedziowa — dobor zapytan, przejscie
-# po wynikach i zwiezle omowienie. Opus byloby tu placeniem za nic.
-MODEL = os.environ.get("LEX_SILNIK_MODEL", "claude-haiku-4-5-20251001")
+# Model wyszukiwarki: Sonnet 5 (§ 5.1 zlecenia), ta sama wartosc dla obu
+# witryn. Domyslna rowna konfiguracji — utrata pliku srodowiska albo
+# nadpisania systemd nie moze po cichu zejsc na tanszy model.
+MODEL = os.environ.get("LEX_SILNIK_MODEL", "claude-sonnet-5")
 MODEL_ZAPASOWY = os.environ.get("LEX_SILNIK_MODEL_ZAPASOWY", "claude-haiku-4-5-20251001")
 
 # Cztery konta Operatora, uzywane wymiennie.
@@ -49,13 +52,28 @@ PROFILE = [s.strip() for s in os.environ.get(
     "/var/lib/danaco-lex-silnik/profil-dnaharnowicz,"
     "/var/lib/danaco-lex-silnik/profil-dnacompl").split(",") if s.strip()]
 
+# Karencja liczy sie z czasu resetu podanego przez CLI. Stale ponizej sa
+# uzywane TYLKO wtedy, gdy komunikat nie da sie odczytac (W-27: stala 6 h
+# bywala krotsza niz czas do resetu i konto wracalo wciaz zablokowane).
 KARENCJA_LIMITU_S = int(os.environ.get("LEX_SILNIK_KARENCJA_LIMITU", "3600"))
-# Limit tygodniowy nie wraca po godzinie. Krotka karencja powodowala, ze konto
-# wyczerpane na tydzien wracalo do rotacji i zjadalo kolejny bieg uzytkownika.
-KARENCJA_TYGODNIA_S = int(os.environ.get("LEX_SILNIK_KARENCJA_TYGODNIA", "21600"))
+KARENCJA_TYGODNIA_S = int(os.environ.get("LEX_SILNIK_KARENCJA_TYGODNIA", "86400"))
+# Zapas po resecie — konto wraca chwile po odnowieniu okna, nie w jego sekundzie.
+KARENCJA_MARGINES_S = int(os.environ.get("LEX_SILNIK_KARENCJA_MARGINES", "120"))
+# Sufit karencji. Najdluzsze okno to tydzien; dluzszy wynik odczytu znaczy,
+# ze komunikat byl nietypowy — nie wolno wtedy odstawic konta na rok.
+KARENCJA_MAKS_S = int(os.environ.get("LEX_SILNIK_KARENCJA_MAKS", "691200"))
+PLIK_KARENCJI = os.environ.get(
+    "LEX_SILNIK_KARENCJE", "/var/lib/danaco-lex-silnik/karencje.json")
 _limity: dict = {}
 _licznik_profilu = itertools.count()
 _zamek_profilu = threading.Lock()
+
+# Limit pojedynczej odpowiedzi (§ 5.3). Dotyczy WYLACZNIE wyszukiwarki.
+# 0 = bez limitu. Wejscie nie jest ograniczane po stronie serwisu.
+# Pomiar 07.09.2026 pokazal, ze 1000 znakow i 500 tokenow nie miesci
+# kompletu elementow — wartosci zapada Operator, tu jest tylko mechanizm.
+LIMIT_ZNAKOW_ODPOWIEDZI = int(os.environ.get("LEX_SILNIK_LIMIT_ZNAKOW", "0"))
+MAKS_TOKENOW_WYJSCIA = os.environ.get("LEX_SILNIK_MAKS_TOKENOW", "").strip()
 
 WZORCE_LIMITU = ("session limit", "usage limit", "weekly limit",
                  "rate limit", '"api_error_status":429')
@@ -293,10 +311,104 @@ def _limit_tygodniowy(tekst: str) -> bool:
     return "weekly limit" in (tekst or "").lower()
 
 
-def oznacz_limit(profil: str, surowe: str = "") -> None:
-    okres = KARENCJA_TYGODNIA_S if _limit_tygodniowy(surowe) else KARENCJA_LIMITU_S
+# CLI podaje czas resetu w samym komunikacie odmowy, np.
+# "You've hit your weekly limit · resets Sep 5, 6am (UTC)" albo
+# "... resets 11pm (UTC)". Karencja ma sie opierac na tym czasie, nie na
+# stalej — inaczej konto wraca do rotacji wciaz zablokowane (W-27).
+_MIESIACE = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6,
+             "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12}
+_WZORZEC_RESETU = re.compile(
+    r"resets?\s+(?:at\s+)?(?:(?P<mies>[A-Za-z]{3})[a-z]*\s+(?P<dzien>\d{1,2})\s*,?\s*)?"
+    r"(?P<godz>\d{1,2})(?::(?P<min>\d{2}))?\s*(?P<pol>am|pm)?",
+    re.IGNORECASE)
+
+
+def czas_resetu(tekst: str, teraz: float = 0.0) -> float:
+    """Znacznik czasu UTC resetu limitu odczytany z komunikatu CLI.
+    0.0, gdy komunikat nie niesie czasu albo ma nieznana postac."""
+    dopasowanie = _WZORZEC_RESETU.search(tekst or "")
+    if not dopasowanie:
+        return 0.0
+    teraz = teraz or time.time()
+    baza = time.gmtime(teraz)
+    godzina = int(dopasowanie.group("godz"))
+    minuta = int(dopasowanie.group("min") or 0)
+    polowa = (dopasowanie.group("pol") or "").lower()
+    if polowa == "pm" and godzina < 12:
+        godzina += 12
+    if polowa == "am" and godzina == 12:
+        godzina = 0
+    if godzina > 23 or minuta > 59:
+        return 0.0
+    mies = _MIESIACE.get((dopasowanie.group("mies") or "").lower()[:3], 0)
+    dzien = int(dopasowanie.group("dzien") or 0)
+    if mies and dzien:
+        # Rok nie jest podawany: bierzemy ten, przy ktorym reset wypada
+        # najblizej w przyszlosci wzgledem chwili obecnej.
+        najlepszy = 0.0
+        for rok in (baza.tm_year - 1, baza.tm_year, baza.tm_year + 1):
+            try:
+                kandydat = calendar.timegm(
+                    (rok, mies, dzien, godzina, minuta, 0, 0, 0, 0))
+            except (ValueError, OverflowError):
+                continue
+            if kandydat > teraz and (not najlepszy or kandydat < najlepszy):
+                najlepszy = kandydat
+        return najlepszy
+    # Sama godzina — najblizsze jej wystapienie, dzis albo jutro.
+    dzisiaj = calendar.timegm((baza.tm_year, baza.tm_mon, baza.tm_mday,
+                              godzina, minuta, 0, 0, 0, 0))
+    return dzisiaj if dzisiaj > teraz else dzisiaj + 86400
+
+
+def oznacz_limit(profil: str, surowe: str = "") -> float:
+    """Karencja nigdy krotsza niz czas do resetu limitu. Gdy CLI nie poda
+    czasu resetu, zostaje stala zapasowa i wpis w dzienniku."""
+    teraz = time.time()
+    reset = czas_resetu(surowe, teraz)
+    if teraz < reset <= teraz + KARENCJA_MAKS_S:
+        okres = reset - teraz + KARENCJA_MARGINES_S
+        zrodlo = "reset"
+    else:
+        okres = KARENCJA_TYGODNIA_S if _limit_tygodniowy(surowe) else KARENCJA_LIMITU_S
+        zrodlo = "stala"
     with _zamek_profilu:
-        _limity[profil] = time.time() + okres
+        _limity[profil] = teraz + okres
+    print("silnik-lex karencja konto=%s zrodlo=%s sekund=%d do=%s" % (
+        os.path.basename(profil), zrodlo, int(okres),
+        time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(teraz + okres))),
+        flush=True)
+    zapisz_karencje()
+    return okres
+
+
+# Karencje w samej pamieci znikaly przy restarcie jednostki (Restart=always),
+# wiec konto na limicie tygodniowym wracalo do rotacji po pieciu sekundach.
+def zapisz_karencje() -> None:
+    with _zamek_profilu:
+        migawka = dict(_limity)
+    try:
+        katalog = os.path.dirname(PLIK_KARENCJI)
+        if katalog:
+            os.makedirs(katalog, exist_ok=True)
+        with open(PLIK_KARENCJI, "w", encoding="utf-8") as f:
+            json.dump(migawka, f)
+    except OSError as blad:
+        print("silnik-lex karencje: zapis nieudany (%s)" % blad, flush=True)
+
+
+def wczytaj_karencje() -> int:
+    try:
+        with open(PLIK_KARENCJI, encoding="utf-8") as f:
+            dane = json.load(f) or {}
+    except (OSError, ValueError):
+        return 0
+    teraz = time.time()
+    with _zamek_profilu:
+        for profil, do_kiedy in dane.items():
+            if isinstance(do_kiedy, (int, float)) and do_kiedy > teraz:
+                _limity[profil] = float(do_kiedy)
+        return len(_limity)
 
 
 def nastepny_profil() -> str:
@@ -346,6 +458,10 @@ def uruchom_cli(dane: dict, wymuszony_profil: str = "") -> dict:
     if os.path.isfile(plik_tokenu):
         with open(plik_tokenu, encoding="utf-8") as f:
             srodowisko["CLAUDE_CODE_OAUTH_TOKEN"] = f.read().strip()
+    # CLI 2.1.207 nie ma przelacznika max-tokens; limit wyjscia da sie
+    # narzucic wylacznie zmienna srodowiskowa procesu (§ 5.3).
+    if MAKS_TOKENOW_WYJSCIA:
+        srodowisko["CLAUDE_CODE_MAX_OUTPUT_TOKENS"] = MAKS_TOKENOW_WYJSCIA
 
     start = time.time()
     proces = subprocess.run(
@@ -433,6 +549,20 @@ _PRZYZNANIE_BRAKU = _re.compile(
     _re.IGNORECASE)
 
 
+# Prompt wymienia szesc sekcji odpowiedzi, a schemat `/szukaj` jest plaska
+# lista zdan — model wstawial wiec zdania-naglowki „Ustalenie:", „Podstawa:"
+# z pusta kotwica. Naglowek z trescia zostaje bez zmian; odpada sam
+# naglowek, ktory dla czytelnika nie niesie nic.
+_NAGLOWEK_SEKCJI = _re.compile(
+    r"^\s*(ustalenie|podstawa(?:\s+prawna)?|warunek|warunki|orzecznictwo|luka|luki|kierunek)\s*[:\-–—]?\s*$",
+    _re.IGNORECASE)
+
+
+def sam_naglowek_sekcji(zdanie: str) -> bool:
+    """Zdanie jest wylacznie nazwa sekcji, bez tresci pod nia."""
+    return bool(_NAGLOWEK_SEKCJI.match((zdanie or "").strip()))
+
+
 def _zdanie_do_wyrzucenia(zdanie: str) -> bool:
     tekst = (zdanie or "").strip()
     if not tekst:
@@ -472,8 +602,19 @@ def odchwaszcz_odpowiedz(wynik: dict) -> dict:
         return wynik
 
     wynik["brak_trafien"] = False
-    zostaje = [z for z in zdania
-               if isinstance(z, dict) and not _zdanie_do_wyrzucenia(z.get("zdanie", ""))]
+    zostaje = []
+    naglowkow = 0
+    for z in zdania:
+        if not isinstance(z, dict) or _zdanie_do_wyrzucenia(z.get("zdanie", "")):
+            continue
+        if sam_naglowek_sekcji(z.get("zdanie", "")) \
+                and not (z.get("kotwica") or "").strip():
+            naglowkow += 1
+            continue
+        zostaje.append(z)
+    if naglowkow:
+        print("silnik-lex naglowki sekcji: usunieto %d zdanie/zdan bez tresci"
+              % naglowkow, flush=True)
     usuniete = len(zdania) - len(zostaje)
     if not any((z.get("kotwica") or "").strip() for z in zostaje):
         usuniete = len(zdania)
@@ -481,8 +622,29 @@ def odchwaszcz_odpowiedz(wynik: dict) -> dict:
     if usuniete:
         print("silnik-lex podpowiedz: usunieto %d zdanie/zdan bez wartosci "
               "(zostalo %d)" % (usuniete, len(zostaje)), flush=True)
-    wynik["odpowiedz"] = zostaje
+    wynik["odpowiedz"] = domknij_w_granicy(zostaje, wynik)
     return wynik
+
+
+def domknij_w_granicy(zdania: list, wynik: dict) -> list:
+    """Granica merytoryczna § 5.3 liczona osobno dla tej odpowiedzi.
+    Odcinamy CALYMI zdaniami — odpowiedz nigdy nie urywa sie w polowie.
+    Przy LIMIT_ZNAKOW_ODPOWIEDZI = 0 mechanizm nie zmienia niczego."""
+    if LIMIT_ZNAKOW_ODPOWIEDZI <= 0 or not zdania:
+        return zdania
+    zostaje, uzyte = [], 0
+    for z in zdania:
+        dlugosc = len((z.get("zdanie") or "").strip())
+        if zostaje and uzyte + dlugosc + 1 > LIMIT_ZNAKOW_ODPOWIEDZI:
+            break
+        zostaje.append(z)
+        uzyte += dlugosc + 1
+    if len(zostaje) < len(zdania):
+        wynik.setdefault("_uzupelnienia", {})["odpowiedz_przycieta"] = True
+        print("silnik-lex granica odpowiedzi: %d z %d zdan, %d znakow "
+              "(limit %d)" % (len(zostaje), len(zdania), uzyte,
+                              LIMIT_ZNAKOW_ODPOWIEDZI), flush=True)
+    return zostaje
 
 
 # Bledy, przy ktorych warto powtorzyc bieg na innym koncie. Poza limitem sa to
@@ -669,7 +831,7 @@ def _sesja(id_sesji):
 
 
 _most_bufor = {"czas": 0.0, "stan": "nieznany"}
-_MOST_URL = os.environ.get("LEX_MOST_URL", "http://10.66.0.2:8014/mcp")
+_MOST_URL = os.environ.get("LEX_MOST_URL", "http://127.0.0.1:8014/mcp")
 
 
 def _stan_mostu() -> str:
@@ -765,6 +927,8 @@ class Uchwyt(BaseHTTPRequestHandler):
             stan = dict(_licznik)
         stan.update({"model": MODEL, "profile": len(PROFILE),
                      "na_karencji": sum(1 for v in _limity.values() if v > time.time()),
+                     "limit_znakow": LIMIT_ZNAKOW_ODPOWIEDZI,
+                     "maks_tokenow": MAKS_TOKENOW_WYJSCIA or "bez limitu",
                      "most": _stan_mostu()})
         self._odpowiedz(200, stan)
 
@@ -972,6 +1136,10 @@ def main() -> None:
     if not SEKRET:
         raise SystemExit("Brak LEX_SILNIK_SEKRET — silnik nie wstaje bez sekretu.")
     os.makedirs(KATALOG_PRACY, exist_ok=True)
+    wznowione = wczytaj_karencje()
+    if wznowione:
+        print("silnik danaco-lex: wznowiono karencje %d konta/kont"
+              % wznowione, flush=True)
     przygotuj_rozmowe()
     serwer = ThreadingHTTPServer((ADRES, PORT), Uchwyt)
     print("silnik danaco-lex: nasluch %s:%s, model %s, profile %d"

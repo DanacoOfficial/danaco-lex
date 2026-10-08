@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Test od konca do konca: rejestracja przez witryne -> list w Stalwart -> link -> sesja -> panel -> bramka wyszukiwarki.
-# Uruchamiany na danaco-system (ma IMAP skrzynki testowej). Adres testowy: test@danaco-group.pl.
+# Uruchamiany na danaco-server (IMAP skrzynki testowej 127.0.0.1:2143). Adres testowy: test@danaco-group.pl.
 set -u
-K=/srv/danaco/danaco-mail/serwer/konfiguracja; TP=$(sudo cat $K/test.haslo); DO=test@danaco-group.pl; W=https://danaco-lex.pl
+K=/etc/danaco/danaco-hotmail; TP=$(sudo cat $K/test.haslo); DO=test@danaco-group.pl; W=https://danaco-lex.pl
 if [ "${POMIN_LIST:-0}" != "1" ]; then
 echo "--- 1. prosba o link rejestracyjny"
 curl -s -X POST $W/api/konto/link -H 'Content-Type: application/json' -H "Origin: $W" -d "{\"email\":\"$DO\",\"cel\":\"rejestracja\",\"zgoda_regulamin\":true,\"powrot\":\"/szukaj\"}"; echo
@@ -26,7 +26,7 @@ curl -s -b /tmp/lex-cookie-root.txt $W/api/konto/sesja; echo
 curl -s -o /dev/null -w 'panel bez ciasteczka: %{http_code} -> %{redirect_url}\n' $W/panel
 echo "--- 5. szukaj: bez sesji vs z sesja"
 curl -s $W/szukaj | grep -o 'Wyszukiwarka działa po zalogowaniu' | head -1
-curl -s -b /tmp/lex-cookie-root.txt $W/szukaj | grep -o 'Kredyty: <strong>[0-9]* z [0-9]*' | head -1
+curl -s -b /tmp/lex-cookie-root.txt $W/szukaj | grep -o 'Pytania: <strong>[0-9]*<!-- --> z <!-- -->[0-9]*' | sed 's/<!-- -->//g' | head -1
 curl -s -o /dev/null -w 'api/szukaj bez sesji: %{http_code}\n' -X POST $W/api/szukaj -H 'Content-Type: application/json' -H "Origin: $W" -d '{"pytanie":"x"}'
 echo "--- 6. bieg wyszukiwarki z sesja (do 3 min)"
 T0=$(date +%s)

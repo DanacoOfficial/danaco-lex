@@ -15,7 +15,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 def _env(k, d=""): return os.environ.get(k, d)
 PORT       = int(_env("KONTA_PORT", "8772"))
 ADRES      = _env("KONTA_ADRES", "127.0.0.1")
-DB         = _env("KONTA_DB", "/srv/danaco/danaco-lex-pl/konta/konta.db")
+DB         = _env("KONTA_DB", "/var/lib/danaco-lex-konta/konta-backend.db")
 LIMIT_IP   = int(_env("KONTA_LIMIT_IP", "3"))
 TRIAL_DNI  = int(_env("KONTA_TRIAL_DNI", "7"))
 SESJA_DNI  = int(_env("KONTA_SESJA_DNI", "14"))

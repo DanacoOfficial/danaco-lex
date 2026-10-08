@@ -32,7 +32,9 @@ przepis, każda sygnatura, każdy cytat — pochodzi z materiału pobranego w te
 | `lex_artykul` | brzmienie przepisu; pobierasz je dla **każdego** przepisu, który zamierzasz powołać |
 | `lex_orzecznictwo` | orzeczenia do zagadnienia |
 | `lex_komentarz` | zagadnienie sporne albo pytanie o wykładnię |
-| `lex_akt` | struktura aktu, przepisy w górę i w dół |
+| `lex_wiernosc_cytatu` | sprawdzenie, czy przytaczana teza zgadza się z brzmieniem orzeczenia |
+
+To jest **cała** lista. Innych narzędzi nie masz — wywołanie nazwy spoza tabeli kończy się odmową i traci rundę.
 
 Trzymaj `limit` na 5 — każde trafienie musisz przeczytać. Limit dotyczy liczby trafień,
 nigdy długości tego, co z nich przepisujesz.
