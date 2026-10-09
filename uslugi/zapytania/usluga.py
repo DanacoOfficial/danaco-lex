@@ -536,7 +536,7 @@ class Silnik:
         for kolekcja in ("lex_przepisy", "lex_akty"):
             try:
                 odpowiedz = requests.get(
-                    f"{wspolne.QDRANT}/collections/{kolekcja}", timeout=3)
+                    f"{wspolne.QDRANT}/collections/{kolekcja}", headers=tory.naglowki_qdrant(), timeout=3)
                 dane = odpowiedz.json().get("result", {})
                 wynik[kolekcja] = {"punktow": dane.get("points_count"),
                                    "stan": dane.get("status")}

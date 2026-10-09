@@ -6,6 +6,7 @@ zrodla/wyciag zdjęto 21.09.2026 razem z surowcem starej bazy
 (float32, 1024 wymiary, znormalizowane). Ładunek punktu wg planu rozdz. 12.2.
 Idempotentny: ponowne uruchomienie nadpisuje punkty o tych samych identyfikatorach.
 """
+import os
 import argparse
 import json
 import sys
@@ -17,6 +18,19 @@ import requests
 KORZEN = Path(__file__).resolve().parents[2]
 W = KORZEN / "zrodla_biblioteka" / "wyciag" / "wektory"
 QDRANT = "http://127.0.0.1:6333"
+def _naglowki_qdrant() -> dict:
+    """Nagłówek api-key Qdranta: LEX_QDRANT_KLUCZ albo wiersz QDRANT__SERVICE__API_KEY= z /etc/danaco/qdrant/qdrant.env."""
+    klucz = os.environ.get("LEX_QDRANT_KLUCZ", "")
+    if not klucz:
+        try:
+            with open(os.environ.get("LEX_QDRANT_KLUCZ_PLIK", "/etc/danaco/qdrant/qdrant.env"), encoding="utf-8") as plik:
+                for wiersz in plik:
+                    if wiersz.startswith("QDRANT__SERVICE__API_KEY="):
+                        klucz = wiersz.split("=", 1)[1].strip()
+        except OSError:
+            pass
+    return {"api-key": klucz} if klucz else {}
+
 WYMIAR = 1024
 
 
@@ -27,7 +41,7 @@ def podepnij_alias(alias: str, kolekcja: str) -> None:
     zostaje obok jako droga odwrotu. Przy jednym egzemplarzu bazy to jedyne
     cofnięcie, jakim dysponujemy.
     """
-    r = requests.post(f"{QDRANT}/collections/aliases", json={"actions": [
+    r = requests.post(f"{QDRANT}/collections/aliases", headers=_naglowki_qdrant(), json={"actions": [
         {"create_alias": {"collection_name": kolekcja, "alias_name": alias}}]}, timeout=60)
     if r.status_code != 200:
         sys.exit(f"Qdrant odmówił aliasu {alias} → {kolekcja}: {r.status_code} {r.text[:200]}")
@@ -35,7 +49,7 @@ def podepnij_alias(alias: str, kolekcja: str) -> None:
 
 
 def zaloz(nazwa: str) -> None:
-    r = requests.put(f"{QDRANT}/collections/{nazwa}", json={
+    r = requests.put(f"{QDRANT}/collections/{nazwa}", headers=_naglowki_qdrant(), json={
         "vectors": {"size": WYMIAR, "distance": "Cosine"},
         "optimizers_config": {"default_segment_number": 4},
         "hnsw_config": {"m": 16, "ef_construct": 128},
@@ -75,7 +89,7 @@ def zasil(nazwa: str, etykiety: Path, wektory: Path, wsad: int = 256) -> int:
                             "w_mocy": m.get("w_mocy")}
                 pid = j + 1
             punkty.append({"id": pid, "vector": v[j].tolist(), "payload": ladunek})
-        r = requests.put(f"{QDRANT}/collections/{nazwa}/points?wait=false",
+        r = requests.put(f"{QDRANT}/collections/{nazwa}/points?wait=false", headers=_naglowki_qdrant(),
                          json={"points": punkty}, timeout=120)
         if r.status_code != 200:
             sys.exit(f"Qdrant odmówił zapisu do {nazwa}: {r.status_code} {r.text[:200]}")
@@ -117,7 +131,7 @@ def main() -> int:
             podepnij_alias(alias, kolekcja)
     print(json.dumps(wynik, ensure_ascii=False))
     for k in wynik:
-        r = requests.get(f"{QDRANT}/collections/{k}", timeout=30).json()
+        r = requests.get(f"{QDRANT}/collections/{k}", headers=_naglowki_qdrant(), timeout=30).json()
         print(k, "points_count =", r["result"]["points_count"])
     return 0
 

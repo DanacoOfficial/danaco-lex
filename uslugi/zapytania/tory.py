@@ -15,6 +15,7 @@ po rangach.
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 import threading
@@ -32,6 +33,23 @@ from uslugi.zapytania import skroty
 
 # Sprawy łączone w jednej sygnaturze: KIO rozdziela je kreską, TSUE spójnikiem
 # „i" (w `sygnatura_norm` „I") albo samą spacją przed kolejnym „C-".
+# Klucz API Qdranta (nagłówek api-key): zmienna LEX_QDRANT_KLUCZ albo wiersz QDRANT__SERVICE__API_KEY= z pliku
+# LEX_QDRANT_KLUCZ_PLIK (domyślnie /etc/danaco/qdrant/qdrant.env, ten sam plik czyta kontener). Brak klucza = bez nagłówka.
+PLIK_KLUCZA_QDRANT = Path(os.environ.get("LEX_QDRANT_KLUCZ_PLIK", "/etc/danaco/qdrant/qdrant.env"))
+
+
+def naglowki_qdrant() -> dict[str, str]:
+    klucz = os.environ.get("LEX_QDRANT_KLUCZ", "")
+    if not klucz:
+        try:
+            for wiersz in PLIK_KLUCZA_QDRANT.read_text(encoding="utf-8").splitlines():
+                if wiersz.startswith("QDRANT__SERVICE__API_KEY="):
+                    klucz = wiersz.split("=", 1)[1].strip()
+        except OSError:
+            klucz = ""
+    return {"api-key": klucz} if klucz else {}
+
+
 RX_SYGNATURA_LACZONA = re.compile(r"^(?:KIO(?:/[A-Z]{1,3})? |[CTF]-)\d")
 RX_CZLONY_SPRAW_LACZONYCH = re.compile(r"\s*\|\s*|\s+I\s+(?=[CTF]-\d)|\s+(?=[CTF]-\d)")
 
@@ -575,7 +593,7 @@ class TorWektorowy:
     @property
     def gotowy(self) -> bool:
         try:
-            odpowiedz = requests.get(f"{wspolne.QDRANT}/collections", timeout=3)
+            odpowiedz = requests.get(f"{wspolne.QDRANT}/collections", headers=naglowki_qdrant(), timeout=3)
             return odpowiedz.status_code == 200
         except requests.RequestException:
             return False
@@ -586,6 +604,7 @@ class TorWektorowy:
         odpowiedz = requests.post(
             f"{wspolne.QDRANT}/collections/{kolekcja}/points/search",
             json={"vector": wektor, "limit": ile, "with_payload": True},
+            headers=naglowki_qdrant(),
             timeout=60,
         )
         if odpowiedz.status_code != 200:
