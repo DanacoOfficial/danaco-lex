@@ -69,6 +69,16 @@ def zestaw_kompletny(zestaw: types.SimpleNamespace) -> bool:
 # nadpisania systemd nie moze po cichu zejsc na tanszy model.
 MODEL = os.environ.get("LEX_SILNIK_MODEL", "claude-sonnet-5")
 MODEL_ZAPASOWY = os.environ.get("LEX_SILNIK_MODEL_ZAPASOWY", "claude-haiku-4-5-20251001")
+# Modele według agenta (polecenie właściciela z 09.10.2026): e-kancelaria na Sonnet 5.5, zapasowy Haiku 5.5;
+# pozostałe agenty na MODEL i MODEL_ZAPASOWY.
+MODELE_AGENTOW = {
+    "e-kancelaria": (os.environ.get("LEX_SILNIK_MODEL_EKANCELARIA", "claude-sonnet-5-5"),
+                     os.environ.get("LEX_SILNIK_MODEL_ZAPASOWY_EKANCELARIA", "claude-haiku-5-5")),
+}
+
+
+def modele_agenta(zestaw: types.SimpleNamespace) -> tuple[str, str]:
+    return MODELE_AGENTOW.get(zestaw.nazwa, (MODEL, MODEL_ZAPASOWY))
 
 # Cztery konta Operatora, uzywane wymiennie.
 PROFILE = [s.strip() for s in os.environ.get(
@@ -563,10 +573,11 @@ def uruchom_cli(dane: dict, wymuszony_profil: str = "") -> dict:
     zestaw = zestaw_agenta(dane)
     if zestaw is None:
         return {"ok": False, "kod": "nieznany_agent", "opis": str(dane.get("agent"))[:60]}
+    model, model_zapasowy = modele_agenta(zestaw)
     polecenie = [
         "claude", "-p", zbuduj_polecenie(dane),
-        "--model", MODEL,
-        "--fallback-model", MODEL_ZAPASOWY,
+        "--model", model,
+        "--fallback-model", model_zapasowy,
         *argumenty_zestawu(zestaw),
         "--output-format", "json",
         "--json-schema", json.dumps(SCHEMAT, ensure_ascii=False),
@@ -627,7 +638,7 @@ def uruchom_cli(dane: dict, wymuszony_profil: str = "") -> dict:
         "silnik": "code-cli",
         "agent": zestaw.nazwa,
         "konto": os.path.basename(profil),
-        "model": MODEL,
+        "model": modele_agenta(zestaw)[0],
         "modele_uzyte": sorted((koperta.get("modelUsage") or {}).keys()),
         "wykonano": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "czas_ms": czas_ms,
@@ -894,7 +905,7 @@ def _srodowisko_profilu():
 
 def _wywolywacz(zestaw: types.SimpleNamespace):
     """Wywołania CLI pętli /rozmowa w izolacji agenta: ustawienia zestawu i piaskownica jak w /szukaj."""
-    return petla.Wywolywacz(MODEL, MODEL_ZAPASOWY, MCP_KONFIGURACJA,
+    return petla.Wywolywacz(*modele_agenta(zestaw), MCP_KONFIGURACJA,
                             NARZEDZIA_LEX, NARZEDZIA_ZAKAZANE,
                             KATALOG_PRACY, _srodowisko_profilu, _log,
                             argumenty_zestawu=["--settings", zestaw.ustawienia, "--setting-sources", ""],
