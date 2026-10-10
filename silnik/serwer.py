@@ -520,8 +520,7 @@ PIASKOWNICA = os.environ.get("LEX_SILNIK_PIASKOWNICA", "bwrap")
 BWRAP = os.environ.get("LEX_SILNIK_BWRAP", "/usr/bin/bwrap")
 UKRYTE_W_PIASKOWNICY = (
     "/var/lib", "/etc/danaco", "/run", "/tmp", "/home", "/root", "/srv", "/mnt", "/opt",
-    "/danaco-projects", "/danaco-services", "/danaco-user", "/danaco-cloud", "/danaco-trash",
-    "/danaco-cache", "/danaco-config", "/danaco-mail", "/danaco-server",
+    "/danaco-server",
     "/etc/claude-code",
 )
 # Konfiguracja CLI w biegu: ulotny katalog w /tmp piaskownicy, osobny dla każdego biegu (bez profilu konta).
@@ -556,7 +555,7 @@ def polecenie_w_piaskownicy(polecenie: list, zestaw: types.SimpleNamespace) -> l
     w = [BWRAP, "--die-with-parent", "--unshare-pid", "--unshare-ipc", "--unshare-uts",
          "--unshare-cgroup-try", "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc"]
     for sciezka in UKRYTE_W_PIASKOWNICY:
-        # Dowiązanie (np. /danaco-projects -> /danaco-server/...) nie przyjmie tmpfs; jego cel jest ukryty osobno.
+        # Dowiązanie nie przyjmie tmpfs; jego cel jest ukryty osobno.
         if os.path.isdir(sciezka) and not os.path.islink(sciezka):
             w += ["--tmpfs", sciezka]
     for sciezka in ODCZYT_W_PIASKOWNICY + tuple(katalogi_cli()):
