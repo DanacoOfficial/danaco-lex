@@ -11,7 +11,7 @@ Usługi i konta serwera; właściciel katalogu nadrzędnego.
 | Plik/katalog | Rola | Kto tworzy | Trwały |
 |---|---|---|---|
 | `README.md` | ten opis | porządkowanie 07.10.2026 | tak |
-| `data/` | dane działającej usługi (bazy, pliki użytkowników, katalogi domowe kont usług); poza gitem | NIEZNANE | tak |
+| `data/` | dane usług LEX PL: `witryna/` (danaco-lex, witryna), `konta/` (danaco-lex-konta), `silnik/` (danaco-lex-silnik), `repo/` (danaco-lex-repo) — katalogi domowe kont usług z ich bazami; poza gitem. Zawartość zarządzana przez usługi danaco-lex-*. | przeprowadzka | tak |
 
 ## Sprzątanie
 NIEZNANE - do decyzji (brak automatycznego czyszczenia, dopóki właściciel nie ustali reguły).
