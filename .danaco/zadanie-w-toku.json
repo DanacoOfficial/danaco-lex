@@ -1,7 +1,7 @@
 {
   "opis": "Kompletny plan wykonawczy domykajacy bledy, braki i luki bazy lex; nastepnie raport koncowy planujacy budowe komponentow silnikowych przy bazie lex: cotygodniowa aktualizacja (niedziela 24:00-6:00) do bazy roboczej z pewnych zrodel, wersjonowanie aktow i orzecznictwa, powiadomienie e-mail o zakresie, osobny skrypt testu sprawnosci i poprawnosci, automatyczna synchronizacja na produkcje po przejsciu testu, migawka produkcyjna do /kopie (jeden nadpisywany plik z data), cofniecie przy pogorszeniu i przeniesienie do /aktualizacje/cofniete, zrodla przyjete do /aktualizacje/dodane, pelne przygotowanie aktualizacji (indeksowanie, wektorowanie, powiazania), silniki wykonujace, testujace, zatwierdzajace i cofajace, samowystarczalnosc bez ingerencji przez miesiace, silniki wyszukiwania, generowania i ekstrakcji, generator PDF wg standardu Danaco Core dla kazdego aktu i orzeczenia w repozytorium lex, integracja z danaco-lex.pl, e-kancelaria.app, danaco-hub, eadmin, plugin danaco lexai, danaco core",
   "rozpoczeto": "2026-09-15T14:53:15.885901+00:00",
-  "katalogProjektu": "/danaco/projekty/danaco-lex",
+  "katalogProjektu": "/danaco-server/danaco-projects/danaco-lex",
   "prob": 0,
   "kroki": [
     {
@@ -62,7 +62,7 @@
     },
     {
       "czas": "2026-09-15T15:26:11.466429+00:00",
-      "tekst": "Silnik migawki produkcyjnej gotowy (produkcja/silniki/migawka.py): pg_dump + migawki Qdrant do jednego nadpisywanego katalogu /danaco/projekty/danaco-lex/bazy-danych/lex-migawka, manifest z data i liczbami, podmiana atomowa, tryb pustej aktualizacji. Sciezki kontrolne i funkcja liczb sprawdzone. Obieg /danaco/projekty/danaco-lex/produkcja/aktualizacje zalozony z sudo."
+      "tekst": "Silnik migawki produkcyjnej gotowy (produkcja/silniki/migawka.py): pg_dump + migawki Qdrant do jednego nadpisywanego katalogu /danaco-server/danaco-projects/danaco-lex/bazy-danych/lex-migawka, manifest z data i liczbami, podmiana atomowa, tryb pustej aktualizacji. Sciezki kontrolne i funkcja liczb sprawdzone. Obieg /danaco-server/danaco-projects/danaco-lex/produkcja/aktualizacje zalozony z sudo."
     },
     {
       "czas": "2026-09-15T15:27:49.950468+00:00",
@@ -138,7 +138,7 @@
     },
     {
       "czas": "2026-09-15T16:36:03.583101+00:00",
-      "tekst": "Przenosiny danaco-lex potwierdzone (peer danaco-lex-c2): wszystko pod /danaco/projekty/danaco-lex, stare katalogi /danaco/{bazy-danych,qdrant,kopie,aktualizacje} skasowane. Moj pg_dump bazowy skasowany przez peera (jego blad, 8-min okno) - baza relacyjna teraz single-copy bez kopii. Peer: NIE zdejmuj pg_dumpa (brak mandatu, Operator swiadomie single-copy, pyta Operatora 3 raz). Wczytania domkniecia WSTRZYMANE do odpowiedzi. Workflow ZATRZYMANY (jeden agent zapisal 200 jednostek mimo sucho; G7 robi UPDATE w miejscu - ryzyko przy braku kopii). Poprawiono migawka.py na nowa sciezke; peer poprawil obieg/powiadomienie/test."
+      "tekst": "Przenosiny danaco-lex potwierdzone (peer danaco-lex-c2): wszystko pod /danaco-server/danaco-projects/danaco-lex, stare katalogi /danaco/{bazy-danych,qdrant,kopie,aktualizacje} skasowane. Moj pg_dump bazowy skasowany przez peera (jego blad, 8-min okno) - baza relacyjna teraz single-copy bez kopii. Peer: NIE zdejmuj pg_dumpa (brak mandatu, Operator swiadomie single-copy, pyta Operatora 3 raz). Wczytania domkniecia WSTRZYMANE do odpowiedzi. Workflow ZATRZYMANY (jeden agent zapisal 200 jednostek mimo sucho; G7 robi UPDATE w miejscu - ryzyko przy braku kopii). Poprawiono migawka.py na nowa sciezke; peer poprawil obieg/powiadomienie/test."
     },
     {
       "czas": "2026-09-15T16:37:40.724984+00:00",
@@ -234,11 +234,11 @@
     },
     {
       "czas": "2026-09-15T17:34:58.120103+00:00",
-      "tekst": "NOWE ZLECENIE: domkniecie calego planu danaco-lex-instytucje - zrodla, edycje, repozytorium, zdalne na GitHubie, automatyka, produkcja i preview z kopia bezpieczenstwa. Plan zatwierdzony: /danaco/uzytkownik/danaco-root/.claude/plans/splendid-greeting-sunbeam.md. Katalog docelowy /danaco/projekty/danaco-lex-instytucje obok danaco-lex."
+      "tekst": "NOWE ZLECENIE: domkniecie calego planu danaco-lex-instytucje - zrodla, edycje, repozytorium, zdalne na GitHubie, automatyka, produkcja i preview z kopia bezpieczenstwa. Plan zatwierdzony: /danaco/uzytkownik/danaco-root/.claude/plans/splendid-greeting-sunbeam.md. Katalog docelowy /danaco-server/danaco-projects/danaco-lex-instytucje obok danaco-lex."
     },
     {
       "czas": "2026-09-15T17:38:32.032842+00:00",
-      "tekst": "Etapy 1-3 planu wykonane. Sprzatniete 13 GB artefaktow sesyjnych (scratchpady zakonczonych sesji, bash-edit-diff) - zostaly tylko dwie sesje zywe; dysk 365 -> 374 GB wolnego. W projekcie usuniete __pycache__, dzienniki biegow, nieuzywany venv 33 MB i martwe repozytorium zastane. Projekt przeniesiony do /danaco/projekty/danaco-lex-instytucje z ukladem kod/robocza/wytwor/produkcja; zrodla datowane dniem pobrania, pokolenia nieuzywane w robocza/zaniechane. Usluga przestawiona na nowe sciezki (env + systemd), piec tras API odpowiada 200, most e-kancelarii aktywny. Caly lancuch przeliczony z nowego korzenia: 22 329 instytucji, 0 spornych, podglad 22 340 kart, 0 zerwanych odnosnikow, kod 0. Repozytorium git zalozone, 1185 plikow, 100 przez LFS, pierwszy commit. ZDALNE: repozytorium DanacoGroup/DanacoLexInstytucje nie istnieje na GitHubie, a tokenu API w srodowisku nie ma (sprawdzone .config, /etc/danaco, .netrc, .git-credentials) - klucz SSH dziala do pushowania, ale nie do zakladania repozytorium. Przygotowane do pierwszego push; ide dalej z automatyka."
+      "tekst": "Etapy 1-3 planu wykonane. Sprzatniete 13 GB artefaktow sesyjnych (scratchpady zakonczonych sesji, bash-edit-diff) - zostaly tylko dwie sesje zywe; dysk 365 -> 374 GB wolnego. W projekcie usuniete __pycache__, dzienniki biegow, nieuzywany venv 33 MB i martwe repozytorium zastane. Projekt przeniesiony do /danaco-server/danaco-projects/danaco-lex-instytucje z ukladem kod/robocza/wytwor/produkcja; zrodla datowane dniem pobrania, pokolenia nieuzywane w robocza/zaniechane. Usluga przestawiona na nowe sciezki (env + systemd), piec tras API odpowiada 200, most e-kancelarii aktywny. Caly lancuch przeliczony z nowego korzenia: 22 329 instytucji, 0 spornych, podglad 22 340 kart, 0 zerwanych odnosnikow, kod 0. Repozytorium git zalozone, 1185 plikow, 100 przez LFS, pierwszy commit. ZDALNE: repozytorium DanacoGroup/DanacoLexInstytucje nie istnieje na GitHubie, a tokenu API w srodowisku nie ma (sprawdzone .config, /etc/danaco, .netrc, .git-credentials) - klucz SSH dziala do pushowania, ale nie do zakladania repozytorium. Przygotowane do pierwszego push; ide dalej z automatyka."
     },
     {
       "czas": "2026-09-15T17:42:28.835874+00:00",

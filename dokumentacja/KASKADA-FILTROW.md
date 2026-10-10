@@ -504,7 +504,7 @@ Z tego wynikają trzy reguły:
 Połączenie:
 
 ```bash
-cd /danaco/projekty/danaco-lex
+cd /danaco-server/danaco-projects/danaco-lex
 export PATH=/danaco/programy/postgresql-18/bin:$PATH
 export LD_LIBRARY_PATH=/danaco/programy/postgresql-18/usr/lib/x86_64-linux-gnu
 export DANACO_LEX_DSN="postgresql://lex_budowa:$(cat bazy-danych/sekrety/lex_budowa.haslo)@127.0.0.1:5432/lex"

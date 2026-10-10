@@ -20,7 +20,7 @@ from pathlib import Path
 
 import psycopg
 
-PROJEKT = Path("/danaco/projekty/danaco-lex")
+PROJEKT = Path("/danaco-server/danaco-projects/danaco-lex")
 SKLAD = PROJEKT / "zrodla_biblioteka/akty"
 ZASTAPIONE = SKLAD / "_zastapione-ogloszony"
 DSN = "dbname=lex user=lex_budowa host=127.0.0.1 port=5432"

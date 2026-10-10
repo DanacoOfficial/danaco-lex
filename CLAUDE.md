@@ -2,7 +2,7 @@
 
 ## Gdzie co leży
 
-Wszystko, co należy do danaco-lex, leży pod `/danaco/projekty/danaco-lex`. Poza projektem nie
+Wszystko, co należy do danaco-lex, leży pod `/danaco-server/danaco-projects/danaco-lex`. Poza projektem nie
 zakładaj katalogów tego projektu — Operator kasuje to, co nie stoi u swojego właściciela.
 
 | Zasób | Ścieżka |

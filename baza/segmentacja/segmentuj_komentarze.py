@@ -25,7 +25,7 @@ from segmentuj_przepisy import (
     rozstrzygnij_splaszczenie,
 )
 
-PROJEKT = "/danaco/projekty/danaco-lex"
+PROJEKT = "/danaco-server/danaco-projects/danaco-lex"
 NAZWISKO = r"[A-ZŁŚŻŹĆŃÓĘĄ][\w\-']+"
 IMIE = r"[A-ZŁŚŻŹĆŃÓĘĄ][\w\-'.]+"
 OSOBA = rf"{IMIE}(?:\s+{IMIE}){{0,2}}\s+{NAZWISKO}(?:-{NAZWISKO})?"

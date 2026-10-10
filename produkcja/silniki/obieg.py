@@ -31,7 +31,7 @@ KORZEN = Path(__file__).resolve().parents[2]
 SILNIKI = KORZEN / "produkcja" / "silniki"
 PY_LEX = "/danaco/programy/srodowiska/lex/bin/python3"
 
-AKTUALIZACJE = Path("/danaco/projekty/danaco-lex/produkcja/aktualizacje")
+AKTUALIZACJE = Path("/danaco-server/danaco-projects/danaco-lex/produkcja/aktualizacje")
 STOP = AKTUALIZACJE / "STOP"
 DZIENNIK = AKTUALIZACJE / "dziennik.jsonl"
 

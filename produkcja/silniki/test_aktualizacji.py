@@ -34,7 +34,7 @@ psycopg = pytest.importorskip("psycopg")
 KORZEN = Path(__file__).resolve().parents[2]
 DSN = (os.environ.get("DANACO_LEX_DSN") or os.environ.get("LEX_DSN")
        or "host=127.0.0.1 dbname=lex user=lex_budowa")
-AKTUALIZACJE = Path("/danaco/projekty/danaco-lex/produkcja/aktualizacje")
+AKTUALIZACJE = Path("/danaco-server/danaco-projects/danaco-lex/produkcja/aktualizacje")
 PROG_SPADKU = 0.01   # dopuszczalny spadek wskaźnika trafień na zestaw
 
 TABELE = ["akty.akt", "akty.jednostka", "akty.brzmienie",
