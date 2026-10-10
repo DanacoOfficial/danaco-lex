@@ -15,14 +15,14 @@ idą poza projekt, a ślad zmian trzyma git i `CHANGELOG.md`.
 
 | Katalog | Zawartość |
 |---|---|
-| `zrodla_biblioteka/` | **jedyne miejsce materiału źródłowego**, wyłącznie `.txt`, jeden dokument = jeden plik: `akty`, `orzeczenia`, `interpretacje-podatkowe`, `komentarze`, `linie-orzecznicze`, `wzory-pism`, `pismiennictwo`. Zasady, układ i spis braków: `zrodla_biblioteka/README.md` |
-| `baza/` | **budowa bazy**: `schematy/`, `segmentacja/`, `normy/`, `biblioteka/`, `wektory/`, `indeksy/`, `czyszczenie/`, `walidacja/`, `kopia/`, `konfiguracja/`, `narzedzia-tekstu/`, `naprawy/` |
+| `zrodla_biblioteka/` | **jedyne miejsce materiału źródłowego**, wyłącznie `.txt`, jeden dokument = jeden plik: `akty`, `orzeczenia`, `interpretacje-podatkowe`, `komentarze`, `linie-orzecznicze`, `wzory-pism`, `pismiennictwo`. Zasady, układ i spis braków: `zrodla_biblioteka/README.md`. Zawartość zarządzana przez biegi biblioteki (agenci projektu). |
+| `baza/` | **budowa bazy**: `schematy/`, `segmentacja/`, `normy/`, `biblioteka/`, `wektory/`, `indeksy/`, `czyszczenie/`, `walidacja/`, `kopia/`, `konfiguracja/`, `narzedzia-tekstu/`, `naprawy/`. Zawartość zarządzana przez git (repozytorium projektu). |
 | `bazy-danych/` | **dane produkcyjne**: klaster PostgreSQL, skład Qdranta, archiwum WAL, kopia bazy, sekrety |
-| `produkcja/` | utrzymanie produkcji: `silniki/` (obieg aktualizacji), `bramka/` (wskaźnik trafień — warunek wejścia), `jednostki/` (odpisy systemd), `konfiguracja/`, `aktualizacje/` |
-| `uslugi/` | usługa zapytań na :8713 (`zapytania/`) |
-| `most/` | most API nad bazą — ścieżka wkompilowana w jednostki systemd, nie przenosić |
+| `produkcja/` | utrzymanie produkcji: `silniki/` (obieg aktualizacji), `bramka/` (wskaźnik trafień — warunek wejścia), `jednostki/` (odpisy systemd), `konfiguracja/`, `aktualizacje/`. Zawartość zarządzana przez git (repozytorium projektu). |
+| `uslugi/` | usługa zapytań na :8713 (`zapytania/`). Zawartość zarządzana przez git (repozytorium projektu). |
+| `most/` | most API nad bazą — ścieżka wkompilowana w jednostki systemd, nie przenosić. Zawartość zarządzana przez git (repozytorium projektu). |
 | `kontrola/` | pomiary: umowa biblioteki, skład aktów, drzewo, zgodność z bazą, oznaczenia jednostek, rozjazd organu, strażnik źródeł, rejestr luk |
-| `dokumentacja/` | reguły obowiązujące, projekt docelowy i wiedza o materiale |
+| `dokumentacja/` | reguły obowiązujące, projekt docelowy i wiedza o materiale. Zawartość zarządzana przez git (repozytorium projektu). |
 
 ### Co powstaje przy budowie
 
@@ -80,22 +80,22 @@ Usługi `danaco-lex-zapytania`, `danaco-lex-api`, `danaco-lex-asystent`, `danaco
 | `.gitignore` | wykluczenia repozytorium: biblioteka, dane, biegi, środowiska | admin | tak |
 | `.github/` | przepływy GitHub Actions (`workflows/claude.yml`). Zawartość zarządzana przez git. | admin | tak |
 | `.claude/` | ustawienia projektu dla Claude Code (`settings.json`, `settings.local.json`, blokada zadań). Zawartość zarządzana przez Claude Code. | Claude Code | nie |
-| `.danaco/` | stan pracy agentów: `zadanie-w-toku.json`, `skrzynka.pozycja`, `.klucz` (klucz skrzynki, sekret) | agenci projektu | nie |
+| `.danaco/` | stan pracy agentów: `zadanie-w-toku.json`, `skrzynka.pozycja`, `.klucz` (klucz skrzynki, sekret). Zawartość zarządzana przez agentów projektu. | agenci projektu | nie |
 | `.venv-lex/` | środowisko Pythona skryptów budowy bazy (`baza/segmentacja`) i obiegu aktualizacji (`produkcja/jednostki/danaco-lex-aktualizacja.service`, `produkcja/silniki`). Zawartość zarządzana przez venv. | przeprowadzka | tak |
-| `zrodla_biblioteka/` | biblioteka źródeł `.txt` (jedyne miejsce materiału źródłowego); opis w `zrodla_biblioteka/README.md` | agenci projektu | tak |
-| `zrodla-surowe/`, `zrodla-uzupelnienie-z-archiwum-vps-2026-09/`, `zrodla-oryginaly-sprzed-napraw-2026-09/` | materiał surowy, uzupełnienia z archiwum VPS i kopie plików biblioteki sprzed napraw (droga cofnięcia napraw — nie czyścić); opisy w ich `README.md` | agenci projektu | tak |
-| `autotezy-gpu/` | tezy wygenerowane na maszynach GPU we wrześniu 2026 (`AUTOTEZY-GPU.md`) | agenci projektu | tak |
-| `baza/` | budowa bazy: schematy, segmentacja, normy, wektory, indeksy, walidacja, kopia, konfiguracja | agenci projektu | tak |
+| `zrodla_biblioteka/` | biblioteka źródeł `.txt` (jedyne miejsce materiału źródłowego); opis w `zrodla_biblioteka/README.md`. Zawartość zarządzana przez biegi biblioteki (agenci projektu). | agenci projektu | tak |
+| `zrodla-surowe/`, `zrodla-uzupelnienie-z-archiwum-vps-2026-09/`, `zrodla-oryginaly-sprzed-napraw-2026-09/` | materiał surowy, uzupełnienia z archiwum VPS i kopie plików biblioteki sprzed napraw (droga cofnięcia napraw — nie czyścić); opisy w ich `README.md`. Zawartość zarządzana przez agentów projektu (materiał źródłowy). | agenci projektu | tak |
+| `autotezy-gpu/` | tezy wygenerowane na maszynach GPU we wrześniu 2026 (`AUTOTEZY-GPU.md`). Zawartość zarządzana przez agentów projektu (materiał źródłowy). | agenci projektu | tak |
+| `baza/` | budowa bazy: schematy, segmentacja, normy, wektory, indeksy, walidacja, kopia, konfiguracja. Zawartość zarządzana przez git (repozytorium projektu). | agenci projektu | tak |
 | `bazy-danych/` | dane produkcyjne: klaster PostgreSQL, skład Qdranta, sekrety, archiwum WAL, kopie. Zawartość zarządzana przez PostgreSQL i Qdrant. | przeprowadzka | tak |
-| `kopie-bazy-lex/` | kopie bazy LEX do zachowania; opis w `kopie-bazy-lex/README.md` | admin | tak |
-| `produkcja/` | utrzymanie produkcji: silniki aktualizacji, bramka, odpisy jednostek, aktualizacje | agenci projektu | tak |
-| `uslugi/` | usługa zapytań (`zapytania/`, 127.0.0.1:8713) i moduły wspólne | agenci projektu | tak |
-| `most/` | API LEX v2 (127.0.0.1:8761), repozytorium prawa (127.0.0.1:8015), mosty MCP; ścieżka w jednostkach systemd | agenci projektu | tak |
+| `kopie-bazy-lex/` | kopie bazy LEX do zachowania; opis w `kopie-bazy-lex/README.md`. Zawartość zarządzana przez administratora (kopie bazy). | admin | tak |
+| `produkcja/` | utrzymanie produkcji: silniki aktualizacji, bramka, odpisy jednostek, aktualizacje. Zawartość zarządzana przez git (repozytorium projektu). | agenci projektu | tak |
+| `uslugi/` | usługa zapytań (`zapytania/`, 127.0.0.1:8713) i moduły wspólne. Zawartość zarządzana przez git (repozytorium projektu). | agenci projektu | tak |
+| `most/` | API LEX v2 (127.0.0.1:8761), repozytorium prawa (127.0.0.1:8015), mosty MCP; ścieżka w jednostkach systemd. Zawartość zarządzana przez git (repozytorium projektu). | agenci projektu | tak |
 | `lex-zapytania/` | środowisko Pythona (`srodowisko/`) i modele (`modele/`) usługi `danaco-lex-zapytania`. Zawartość zarządzana przez venv i pobieranie modeli. | przeprowadzka | tak |
-| `environments/` | dane środowiska produkcyjnego usług LEX (`production/asystent`, `production/embedder`) | przeprowadzka | tak |
+| `environments/` | dane środowiska produkcyjnego usług LEX (`production/asystent`, `production/embedder`). Zawartość zarządzana przez usługi LEX. | przeprowadzka | tak |
 | `lustra-repozytoriow/` | lustra bare repozytoriów bazy LEX i instytucji (`REPOZYTORIA.md`). Zawartość zarządzana przez git. | admin | tak |
-| `biegi/` | wyniki biegów ładowarek, segmentacji i pomiarów poza gitem (`$DANACO_LEX_ROBOCZE`) | agenci projektu | nie |
-| `dokumentacja/` | reguły, decyzje Operatora, projekt docelowy | agenci projektu | tak |
+| `biegi/` | wyniki biegów ładowarek, segmentacji i pomiarów poza gitem (`$DANACO_LEX_ROBOCZE`). Zawartość zarządzana przez biegi projektu. | agenci projektu | nie |
+| `dokumentacja/` | reguły, decyzje Operatora, projekt docelowy. Zawartość zarządzana przez git (repozytorium projektu). | agenci projektu | tak |
 
 ## Sprzątanie
 Wyniki biegów (`biegi/`) odtwarzają się z biblioteki i bazy, poza kopiami sprzed napraw. Kopie bazy i lustra kasuje się wyłącznie decyzją właściciela, przez kosz.
