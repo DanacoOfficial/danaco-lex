@@ -1,4 +1,4 @@
-# /danaco-projects/danaco-lex-pl
+# /danaco-server/danaco-projects/danaco-lex-pl
 
 ## Cel
 Projekt danaco-lex-pl: witryna danaco-lex.pl i konta użytkowników LEX (usługi danaco-lex-witryna, danaco-lex-konta-witryna).
