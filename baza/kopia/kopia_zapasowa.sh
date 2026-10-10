@@ -15,7 +15,7 @@
 # Nic nie trafia na dysk systemowy (decyzja 18). Nic w bibliotece nie jest kasowane.
 set -uo pipefail
 
-PROJEKT=/danaco/projekty/danaco-lex
+PROJEKT=/danaco-server/danaco-projects/danaco-lex
 KORZEN=${KOPIA_KORZEN:-/danaco/projekty/danaco-lex/bazy-danych/kopie}
 STEMPEL=${KOPIA_STEMPEL:-$(date -u +%Y%m%dT%H%M%SZ)}
 KOPIA="$KORZEN/$STEMPEL"
@@ -366,7 +366,7 @@ for k, _, pliki in os.walk(kopia):
         pozycje.append({"plik": os.path.relpath(s, kopia), "bajty": b})
 pozycje.sort(key=lambda x: -x["bajty"])
 try:
-    rewizja = subprocess.run(["git", "-C", "/danaco/projekty/danaco-lex", "rev-parse", "HEAD"],
+    rewizja = subprocess.run(["git", "-C", "/danaco-server/danaco-projects/danaco-lex", "rev-parse", "HEAD"],
                              capture_output=True, text=True).stdout.strip()
 except Exception:
     rewizja = ""

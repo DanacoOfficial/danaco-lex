@@ -31,7 +31,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 CEL = Path(os.environ.get(
-    "LEX_MIGAWKA", "/danaco/projekty/danaco-lex/bazy-danych/kopie/migawka-biezaca"))
+    "LEX_MIGAWKA", "/danaco-server/danaco-projects/danaco-lex/bazy-danych/kopie/migawka-biezaca"))
 DSN_HOST = "127.0.0.1"
 DSN_PORT = "5432"
 DSN_DB = "lex"
