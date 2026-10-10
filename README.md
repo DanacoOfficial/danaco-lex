@@ -62,3 +62,40 @@ leżą na partycji danych, w katalogu projektu.
 6. `dokumentacja/DRZEWO-BIBLIOTEKI.md` — spis materiału źródłowego
 
 Danaco Core CRS v1.1.0 / © Danaco Holding Group
+
+## Cel
+Projekt bazy prawa DanacoLex: biblioteka źródeł, budowa i utrzymanie bazy (PostgreSQL, Qdrant) oraz usługi, które ją obsługują. Szczegóły układu wyżej, w rozdziale „Układ katalogów”.
+
+## Kto korzysta
+Usługi `danaco-lex-zapytania`, `danaco-lex-api`, `danaco-lex-asystent`, `danaco-lex-repo`, mosty LEX, `danaco-postgresql-18`, kontener `qdrant`; właściciel i agenci prowadzący budowę bazy.
+
+## Wykaz
+| Plik/katalog | Rola | Kto tworzy | Trwały |
+|---|---|---|---|
+| `README.md` | ten opis | admin | tak |
+| `CLAUDE.md` | zasady pracy agentów w projekcie, stan zabezpieczeń bazy | admin | tak |
+| `CHANGELOG.md` | dziennik zmian bazy i napraw (historia) | agenci projektu | tak |
+| `LICENSE` | licencja kodu projektu | admin | tak |
+| `.git/` | repozytorium kodu projektu (GitHub DanacoGroup/danaco-lex). Zawartość zarządzana przez git. | admin | tak |
+| `.gitignore` | wykluczenia repozytorium: biblioteka, dane, biegi, środowiska | admin | tak |
+| `.github/` | przepływy GitHub Actions (`workflows/claude.yml`). Zawartość zarządzana przez git. | admin | tak |
+| `.claude/` | ustawienia projektu dla Claude Code (`settings.json`, `settings.local.json`, blokada zadań). Zawartość zarządzana przez Claude Code. | Claude Code | nie |
+| `.danaco/` | stan pracy agentów: `zadanie-w-toku.json`, `skrzynka.pozycja`, `.klucz` (klucz skrzynki, sekret) | agenci projektu | nie |
+| `.venv-lex/` | środowisko Pythona skryptów budowy bazy (`baza/segmentacja`) i obiegu aktualizacji (`produkcja/jednostki/danaco-lex-aktualizacja.service`, `produkcja/silniki`). Zawartość zarządzana przez venv. | przeprowadzka | tak |
+| `zrodla_biblioteka/` | biblioteka źródeł `.txt` (jedyne miejsce materiału źródłowego); opis w `zrodla_biblioteka/README.md` | agenci projektu | tak |
+| `zrodla-surowe/`, `zrodla-uzupelnienie-z-archiwum-vps-2026-09/`, `zrodla-oryginaly-sprzed-napraw-2026-09/` | materiał surowy, uzupełnienia z archiwum VPS i kopie plików biblioteki sprzed napraw (droga cofnięcia napraw — nie czyścić); opisy w ich `README.md` | agenci projektu | tak |
+| `autotezy-gpu/` | tezy wygenerowane na maszynach GPU we wrześniu 2026 (`AUTOTEZY-GPU.md`) | agenci projektu | tak |
+| `baza/` | budowa bazy: schematy, segmentacja, normy, wektory, indeksy, walidacja, kopia, konfiguracja | agenci projektu | tak |
+| `bazy-danych/` | dane produkcyjne: klaster PostgreSQL, skład Qdranta, sekrety, archiwum WAL, kopie. Zawartość zarządzana przez PostgreSQL i Qdrant. | przeprowadzka | tak |
+| `kopie-bazy-lex/` | kopie bazy LEX do zachowania; opis w `kopie-bazy-lex/README.md` | admin | tak |
+| `produkcja/` | utrzymanie produkcji: silniki aktualizacji, bramka, odpisy jednostek, aktualizacje | agenci projektu | tak |
+| `uslugi/` | usługa zapytań (`zapytania/`, 127.0.0.1:8713) i moduły wspólne | agenci projektu | tak |
+| `most/` | API LEX v2 (127.0.0.1:8761), repozytorium prawa (127.0.0.1:8015), mosty MCP; ścieżka w jednostkach systemd | agenci projektu | tak |
+| `lex-zapytania/` | środowisko Pythona (`srodowisko/`) i modele (`modele/`) usługi `danaco-lex-zapytania`. Zawartość zarządzana przez venv i pobieranie modeli. | przeprowadzka | tak |
+| `environments/` | dane środowiska produkcyjnego usług LEX (`production/asystent`, `production/embedder`) | przeprowadzka | tak |
+| `lustra-repozytoriow/` | lustra bare repozytoriów bazy LEX i instytucji (`REPOZYTORIA.md`). Zawartość zarządzana przez git. | admin | tak |
+| `biegi/` | wyniki biegów ładowarek, segmentacji i pomiarów poza gitem (`$DANACO_LEX_ROBOCZE`) | agenci projektu | nie |
+| `dokumentacja/` | reguły, decyzje Operatora, projekt docelowy | agenci projektu | tak |
+
+## Sprzątanie
+Wyniki biegów (`biegi/`) odtwarzają się z biblioteki i bazy, poza kopiami sprzed napraw. Kopie bazy i lustra kasuje się wyłącznie decyzją właściciela, przez kosz.
