@@ -525,13 +525,13 @@ UKRYTE_W_PIASKOWNICY = (
 )
 # Konfiguracja CLI w biegu: ulotny katalog w /tmp piaskownicy, osobny dla każdego biegu (bez profilu konta).
 KONFIGURACJA_CLI_W_PIASKOWNICY = "/tmp/konfiguracja-cli"
-ODCZYT_W_PIASKOWNICY = ("/danaco-server/danaco-services/claude-code", "/danaco-server/danaco-services/claude-code",
-                        "/run/systemd/resolve")
+# Katalogi silnika Code CLI (bin/ i wersje/<wersja>/ magazynu) dobiera katalogi_cli z łańcucha dowiązań programu.
+ODCZYT_W_PIASKOWNICY = ("/run/systemd/resolve",)
 
 
-def katalogi_cli(polecenie: str = "claude") -> list:
-    """Katalogi całego łańcucha dowiązań polecenia CLI (/usr/local/bin/claude → …/bin/claude-uslugi → wersje/…)."""
-    sciezka = shutil.which(polecenie, path=os.environ.get("PATH", "/usr/local/bin:/usr/bin:/bin"))
+def katalogi_cli(polecenie: str = "") -> list:
+    """Katalogi całego łańcucha dowiązań programu CLI (code-cli/bin/claude-produkcja → wersje/<wersja>/claude)."""
+    sciezka = shutil.which(polecenie or petla.PROGRAM_CLAUDE, path=os.environ.get("PATH", "/usr/local/bin:/usr/bin:/bin"))
     katalogi: list = []
     for _ in range(10):
         if not sciezka:
@@ -574,7 +574,7 @@ def uruchom_cli(dane: dict, wymuszony_profil: str = "") -> dict:
         return {"ok": False, "kod": "nieznany_agent", "opis": str(dane.get("agent"))[:60]}
     model, model_zapasowy = modele_agenta(zestaw)
     polecenie = [
-        "claude", "-p", zbuduj_polecenie(dane),
+        petla.PROGRAM_CLAUDE, "-p", zbuduj_polecenie(dane),
         "--model", model,
         "--fallback-model", model_zapasowy,
         *argumenty_zestawu(zestaw),

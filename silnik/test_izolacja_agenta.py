@@ -239,7 +239,7 @@ class PolecenieCli(unittest.TestCase):
         self.assertIn("--unshare-pid", polecenie)
         i = polecenie.index("--setenv")
         self.assertEqual(polecenie[i:i + 3], ["--setenv", "CLAUDE_CONFIG_DIR", S.KONFIGURACJA_CLI_W_PIASKOWNICY])
-        self.assertEqual(polecenie[polecenie.index("--") + 1], "claude")
+        self.assertEqual(polecenie[polecenie.index("--") + 1], S.petla.PROGRAM_CLAUDE)
 
     def test_piaskownica_montuje_tylko_wlasny_zestaw(self):
         for nazwa in AGENCI:
@@ -260,7 +260,7 @@ class PolecenieCli(unittest.TestCase):
 
     def test_bez_piaskownicy_polecenie_bez_owijki(self):
         _, polecenie, env = bieg({"pytanie": "x", "agent": "e-kancelaria"}, piaskownica="brak")
-        self.assertEqual(polecenie[0], "claude")
+        self.assertEqual(polecenie[0], S.petla.PROGRAM_CLAUDE)
         self.assertNotIn(SEKRET, env.values())
 
 

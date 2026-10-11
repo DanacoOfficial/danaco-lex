@@ -35,6 +35,9 @@ import uuid
 
 import walidator_u2
 
+# Silnik Code CLI z magazynu serwera (przypięcie produkcji); stara instalacja claude-code nie jest używana.
+PROGRAM_CLAUDE = os.environ.get("LEX_SILNIK_CLAUDE_BIN", "/danaco-server/danaco-services/code-cli/bin/claude-produkcja")
+
 KATALOG = os.path.dirname(os.path.abspath(__file__))
 SCIEZKA_KONTRAKTU = os.environ.get(
     "LEX_ROZMOWA_KONTRAKT",
@@ -434,7 +437,7 @@ class Wywolywacz:
         self.owijka = owijka or (lambda cmd: cmd)
 
     def _podstawa(self, prompt_plik, schemat, z_narzedziami, budzet_usd):
-        cmd = ["claude", "-p",
+        cmd = [PROGRAM_CLAUDE, "-p",
                "--model", self.model,
                "--fallback-model", self.model_zapasowy,
                "--system-prompt-file", prompt_plik,
