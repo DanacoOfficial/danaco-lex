@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Logowanie kontem testowym (link z listu) i kontrola stron repozytorium z sesja.
 set -u
-K=/danaco-server/danaco-config/secrets/danaco-mail/hotmail; TP=$(sudo cat $K/test.haslo); DO=test@danaco-group.pl; W=https://danaco-lex.pl
+K=/etc/danaco/secrets/danaco-mail/hotmail; TP=$(sudo cat $K/test.haslo); DO=test@danaco-group.pl; W=https://danaco-lex.pl
 curl -s -X POST $W/api/konto/link -H 'Content-Type: application/json' -H "Origin: $W" -d "{\"email\":\"$DO\",\"cel\":\"logowanie\",\"powrot\":\"/repo\"}"; echo; sleep 22
 NR=$(curl -s "imap://127.0.0.1:2143/INBOX" -u "$DO:$TP" -X 'UID SEARCH FROM "noreply@danaco-lex.pl" SUBJECT "logowania"' | grep -o '[0-9]*' | tail -1)
 LINK=$(curl -s "imap://127.0.0.1:2143/INBOX;UID=$NR;SECTION=TEXT" -u "$DO:$TP" | python3 -c "

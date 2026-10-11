@@ -2,7 +2,7 @@
 # Test od konca do konca: rejestracja przez witryne -> list w Stalwart -> link -> sesja -> panel -> bramka wyszukiwarki.
 # Uruchamiany na danaco-server (IMAP skrzynki testowej 127.0.0.1:2143). Adres testowy: test@danaco-group.pl.
 set -u
-K=/danaco-server/danaco-config/secrets/danaco-mail/hotmail; TP=$(sudo cat $K/test.haslo); DO=test@danaco-group.pl; W=https://danaco-lex.pl
+K=/etc/danaco/secrets/danaco-mail/hotmail; TP=$(sudo cat $K/test.haslo); DO=test@danaco-group.pl; W=https://danaco-lex.pl
 if [ "${POMIN_LIST:-0}" != "1" ]; then
 echo "--- 1. prosba o link rejestracyjny"
 curl -s -X POST $W/api/konto/link -H 'Content-Type: application/json' -H "Origin: $W" -d "{\"email\":\"$DO\",\"cel\":\"rejestracja\",\"zgoda_regulamin\":true,\"powrot\":\"/szukaj\"}"; echo
