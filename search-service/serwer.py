@@ -80,13 +80,21 @@ MODELE_AGENTOW = {
 def modele_agenta(zestaw: types.SimpleNamespace) -> tuple[str, str]:
     return MODELE_AGENTOW.get(zestaw.nazwa, (MODEL, MODEL_ZAPASOWY))
 
-# Cztery konta Operatora, uzywane wymiennie.
-PROFILE = [s.strip() for s in os.environ.get(
-    "LEX_SILNIK_PROFILE",
-    "/var/lib/danaco-lex-silnik/profil-core,"
-    "/var/lib/danaco-lex-silnik/profil-group,"
-    "/var/lib/danaco-lex-silnik/profil-dnaharnowicz,"
-    "/var/lib/danaco-lex-silnik/profil-dnacompl").split(",") if s.strip()]
+# Konta modelu. Tryb "rotacja" (F1.3, D5): pieciu kont Danaco Official wg pomiaru zapasu `danaco-model-accounts`,
+# tokeny z /etc/danaco/secrets/api/model-accounts (patrz konta_rotacja.py). Tryb "profile" (domyslny): cztery
+# dotychczasowe profile Operatora, uzywane wymiennie.
+KONTA_TRYB = os.environ.get("LEX_SILNIK_KONTA", "profile")
+import konta_rotacja  # noqa: E402
+
+if KONTA_TRYB == "rotacja":
+    PROFILE = konta_rotacja.profile()
+else:
+    PROFILE = [s.strip() for s in os.environ.get(
+        "LEX_SILNIK_PROFILE",
+        "/var/lib/danaco-lex-silnik/profil-core,"
+        "/var/lib/danaco-lex-silnik/profil-group,"
+        "/var/lib/danaco-lex-silnik/profil-dnaharnowicz,"
+        "/var/lib/danaco-lex-silnik/profil-dnacompl").split(",") if s.strip()]
 
 # Karencja liczy sie z czasu resetu podanego przez CLI. Stale ponizej sa
 # uzywane TYLKO wtedy, gdy komunikat nie da sie odczytac (W-27: stala 6 h
@@ -450,6 +458,14 @@ def wczytaj_karencje() -> int:
 def nastepny_profil() -> str:
     with _zamek_profilu:
         teraz = time.time()
+        if KONTA_TRYB == "rotacja":
+            # Konto z najwiekszym zapasem wg pomiaru, z pominieciem kont w karencji (pomiar odswieza sie co 5 min,
+            # karencja po bledzie limitu dziala od razu).
+            kolejnosc, zrodlo = konta_rotacja.kolejnosc_profili(PROFILE)
+            for kandydat in kolejnosc:
+                if _limity.get(kandydat, 0) <= teraz:
+                    print("silnik-lex rotacja konto=%s zrodlo=%s" % (os.path.basename(kandydat), zrodlo), flush=True)
+                    return kandydat
         for _ in range(len(PROFILE)):
             kandydat = PROFILE[next(_licznik_profilu) % len(PROFILE)]
             if _limity.get(kandydat, 0) <= teraz:
@@ -502,7 +518,13 @@ def srodowisko_cli(profil: str) -> dict:
     srodowisko["CLAUDE_CONFIG_DIR"] = profil
     srodowisko["HOME"] = os.path.dirname(profil)
     plik_tokenu = os.path.join(profil, "oauth-token")
-    if os.path.isfile(plik_tokenu):
+    token_konta = None
+    if KONTA_TRYB == "rotacja":
+        konta_rotacja.przygotuj_profil(profil)
+        token_konta = konta_rotacja.token(os.path.basename(profil))
+        if token_konta:
+            srodowisko["CLAUDE_CODE_OAUTH_TOKEN"] = token_konta
+    if not token_konta and os.path.isfile(plik_tokenu):
         with open(plik_tokenu, encoding="utf-8") as f:
             srodowisko["CLAUDE_CODE_OAUTH_TOKEN"] = f.read().strip()
     # CLI 2.1.207 nie ma przelacznika max-tokens; limit wyjscia da sie
