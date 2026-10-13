@@ -4,7 +4,7 @@
 # Wydanie = .next/standalone + .next/static + public; dowiazanie current; restart uslugi;
 # kontrola dostarczonego CSS na klasy warstwy komponentow (sam "Compiled" nic nie dowodzi).
 # Sciezki po przeprowadzce katalogow (10.2026): wydania w /danaco-server/danaco-projects/danaco-lex-pl/releases,
-# usluga danaco-lex-witryna startuje z releases/current (dowiazanie wzgledne).
+# usluga danaco-lex-site startuje z releases/current (dowiazanie wzgledne).
 set -euo pipefail
 NAZWA="${1:?podaj nazwe wydania}"
 PROJEKT=/danaco-server/danaco-projects/danaco-lex-pl
@@ -29,10 +29,10 @@ done
 echo "CSS: $(du -ch $C | tail -1 | cut -f1), klasy warstwy komponentow obecne"
 przelacz() { ln -sfn "$1" "$WYDANIA/current"; }
 przelacz "$WYDANIE"
-systemctl restart danaco-lex-witryna; sleep 6
-systemctl is-active danaco-lex-witryna >/dev/null || { echo "usluga nie wstala — powrot do $POPRZEDNIE"; przelacz "$POPRZEDNIE"; systemctl restart danaco-lex-witryna; exit 3; }
+systemctl restart danaco-lex-site; sleep 6
+systemctl is-active danaco-lex-site >/dev/null || { echo "usluga nie wstala — powrot do $POPRZEDNIE"; przelacz "$POPRZEDNIE"; systemctl restart danaco-lex-site; exit 3; }
 KOD=$(curl -sS -o /dev/null -w '%{http_code}' https://danaco-lex.pl/)
-[ "$KOD" = "200" ] || { echo "strona glowna $KOD — powrot do $POPRZEDNIE"; przelacz "$POPRZEDNIE"; systemctl restart danaco-lex-witryna; exit 4; }
+[ "$KOD" = "200" ] || { echo "strona glowna $KOD — powrot do $POPRZEDNIE"; przelacz "$POPRZEDNIE"; systemctl restart danaco-lex-site; exit 4; }
 echo "wdrozone: $R (poprzednie: $POPRZEDNIE)"
 # Porzadek: zostaja 2 ostatnie wydania (biezace + jedno do wycofania); rm przenosi do kosza.
 find "$WYDANIA" -mindepth 1 -maxdepth 1 -type d -printf '%T@ %p\n' | sort -rn | tail -n +3 | cut -d' ' -f2- \
