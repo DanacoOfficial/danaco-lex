@@ -1,0 +1,2987 @@
+{
+ "nazwa": "KONTRAKT-ROZMOWY",
+ "wersja": "1.0.0",
+ "data": "2026-09-05",
+ "produkt": "Danaco LEX",
+ "dokument_nadrzedny": "/srv/danaco/konsolidacja-lex/plan/SPEC-WYSZUKIWARKA.md",
+ "postac_czytelna": "KONTRAKT-ROZMOWY.md",
+ "wersja_api_lex": "1.7",
+ "zrodlo_slownikow": {
+  "baza": "/srv/danaco/lex/lex.db",
+  "tryb": "mode=ro",
+  "busy_timeout_ms": 120000,
+  "data_odczytu": "2026-09-05T14:27:00Z/2026-09-05T14:34:00Z",
+  "pliki": [
+   "slowniki.json",
+   "slowniki-lekkie.json"
+  ],
+  "skrypt": "_slowniki.py"
+ },
+ "maszyna_stanow": {
+  "stany": [
+   "utworzona",
+   "rozbior",
+   "dopytanie",
+   "odpowiedz_uzytkownika",
+   "przeszukiwanie",
+   "selekcja",
+   "odpowiedz",
+   "doprecyzowanie",
+   "zamknieta"
+  ],
+  "poczatkowy": "utworzona",
+  "koncowy": "zamknieta",
+  "przejscia": [
+   {
+    "z": "utworzona",
+    "do": "rozbior",
+    "wyzwalacz": "strumien otwarty"
+   },
+   {
+    "z": "rozbior",
+    "do": "dopytanie",
+    "wyzwalacz": "lex.pytanie (zmienia_zbior=true)"
+   },
+   {
+    "z": "rozbior",
+    "do": "przeszukiwanie",
+    "wyzwalacz": "plan rund gotowy"
+   },
+   {
+    "z": "dopytanie",
+    "do": "odpowiedz_uzytkownika",
+    "wyzwalacz": "lex.odpowiedz_na_pytanie"
+   },
+   {
+    "z": "dopytanie",
+    "do": "przeszukiwanie",
+    "wyzwalacz": "pominieto=true albo pytanie_ttl_s"
+   },
+   {
+    "z": "odpowiedz_uzytkownika",
+    "do": "dopytanie",
+    "wyzwalacz": "drugie pytanie (najwyzej 2 na sesje)"
+   },
+   {
+    "z": "odpowiedz_uzytkownika",
+    "do": "przeszukiwanie",
+    "wyzwalacz": "plan rund gotowy"
+   },
+   {
+    "z": "przeszukiwanie",
+    "do": "przeszukiwanie",
+    "wyzwalacz": "kolejna runda"
+   },
+   {
+    "z": "przeszukiwanie",
+    "do": "selekcja",
+    "wyzwalacz": "warunek stopu"
+   },
+   {
+    "z": "selekcja",
+    "do": "odpowiedz",
+    "wyzwalacz": "reranking zamkniety, rejestr_trafien zamrozony"
+   },
+   {
+    "z": "odpowiedz",
+    "do": "doprecyzowanie",
+    "wyzwalacz": "pole kontynuacji"
+   },
+   {
+    "z": "odpowiedz",
+    "do": "zamknieta",
+    "wyzwalacz": "lex.zakonczono"
+   },
+   {
+    "z": "doprecyzowanie",
+    "do": "przeszukiwanie",
+    "wyzwalacz": "nowa fraza w tej samej sesji"
+   }
+  ],
+  "przejscia_awaryjne": [
+   {
+    "warunek": "rundy >= rundy_maks",
+    "do": "selekcja",
+    "powod": "limit_rund"
+   },
+   {
+    "warunek": "czas > czas_calkowity_s",
+    "do": "odpowiedz",
+    "powod": "limit_czasu"
+   },
+   {
+    "warunek": "tokeny/wywolania > budzet",
+    "do": "odpowiedz",
+    "powod": "budzet"
+   },
+   {
+    "warunek": "brak_postepu_rund rund bez nowego identyfikatora",
+    "do": "selekcja",
+    "powod": "brak_postepu"
+   },
+   {
+    "warunek": "kazdy wymiar ma trafienie",
+    "do": "selekcja",
+    "powod": "pokrycie"
+   },
+   {
+    "warunek": "brak odpowiedzi przez pytanie_ttl_s",
+    "do": "przeszukiwanie",
+    "powod": null,
+    "skutek": "wariantowe=true"
+   },
+   {
+    "warunek": "blad transportu/API/walidatora po 1 poprawce",
+    "do": "zamknieta",
+    "ramka": "lex.blad"
+   }
+  ],
+  "powody_zakonczenia": {
+   "pokrycie": "Zakonczono: kazdy rozpoznany watek zapytania ma trafienie.",
+   "limit_rund": "Zakonczono po N rundach (limit N). Wyniki moga byc niepelne.",
+   "limit_czasu": "Zakonczono po N s (limit N s). Wyniki moga byc niepelne.",
+   "budzet": "Zakonczono: wyczerpany budzet sesji. Wyniki moga byc niepelne.",
+   "brak_postepu": "Zakonczono: dwie kolejne rundy nie przyniosly nowych trafien."
+  }
+ },
+ "transport": {
+  "rodzaj": "SSE",
+  "content_type": "text/event-stream; charset=utf-8",
+  "naglowki_obowiazkowe": [
+   "Cache-Control: no-cache, no-transform",
+   "Connection: keep-alive",
+   "X-Accel-Buffering: no"
+  ],
+  "trasy": {
+   "start": "POST /rozmowa",
+   "odpowiedz_na_pytanie": "POST /rozmowa/odpowiedz",
+   "doprecyzowanie": "POST /rozmowa/doprecyzuj",
+   "wznowienie": "GET /rozmowa/strumien?id_sesji=..."
+  },
+  "ramka": {
+   "pola": [
+    "retry (raz, na starcie)",
+    "id: <nr>",
+    "event: <nazwa lex.*>",
+    "data: <JSON>"
+   ],
+   "puls": ": puls co sse_puls_s (nie podnosi nr)",
+   "pola_wspolne_json": [
+    "typ",
+    "id_sesji",
+    "nr",
+    "czas"
+   ]
+  },
+  "wznowienie": {
+   "naglowek": "Last-Event-ID",
+   "odtwarza": "ramki o nr > Last-Event-ID",
+   "sesja_nie_przerywana": true,
+   "bledy": {
+    "sesja_nieznana": "HTTP 410 + lex.blad{kod:sesja_wygasla}",
+    "starsze_niz_bufor": "lex.blad{kod:luka_w_dzienniku} + pelny stan"
+   }
+  }
+ },
+ "komunikaty": {
+  "do_serwera": {
+   "lex.zapytanie": {
+    "pola": {
+     "fraza": {
+      "typ": "string",
+      "min": 1,
+      "maks": 2000,
+      "obowiazkowe": true
+     },
+     "id_sesji": {
+      "typ": "string|null",
+      "format": "uuid4",
+      "obowiazkowe": false,
+      "warunek": "wymagane przy doprecyzowaniu"
+     },
+     "kontekst_poprzedni": {
+      "typ": "object|null",
+      "obowiazkowe": false,
+      "pola": {
+       "id_sesji": {
+        "typ": "string",
+        "obowiazkowe": true
+       },
+       "tura": {
+        "typ": "integer",
+        "min": 1,
+        "obowiazkowe": true
+       },
+       "zachowaj_trafienia": {
+        "typ": "boolean",
+        "domyslnie": true,
+        "obowiazkowe": false
+       }
+      }
+     },
+     "zbiory_wymuszone": {
+      "typ": "array<enum:repozytorium>",
+      "obowiazkowe": false
+     },
+     "filtry_wymuszone": {
+      "typ": "object:filtry",
+      "obowiazkowe": false,
+      "uwaga": "model nie moze ich rozluznic"
+     }
+    },
+    "przyklad": {
+     "fraza": "przedawnienie roszczenia o zaplate wynagrodzenia z umowy o dzielo",
+     "id_sesji": null,
+     "kontekst_poprzedni": null
+    }
+   },
+   "lex.odpowiedz_na_pytanie": {
+    "pola": {
+     "id_sesji": {
+      "typ": "string",
+      "obowiazkowe": true
+     },
+     "id_pytania": {
+      "typ": "string",
+      "obowiazkowe": true
+     },
+     "wybrana_opcja": {
+      "typ": "string|null",
+      "obowiazkowe": false
+     },
+     "tekst": {
+      "typ": "string|null",
+      "maks": 500,
+      "obowiazkowe": false
+     },
+     "pominieto": {
+      "typ": "boolean",
+      "obowiazkowe": false
+     }
+    },
+    "regula": "dokladnie jedno z wybrana_opcja / tekst / pominieto=true; inaczej 400",
+    "przyklad": {
+     "id_sesji": "5f1e...",
+     "id_pytania": "p1",
+     "wybrana_opcja": null,
+     "tekst": null,
+     "pominieto": true
+    }
+   }
+  },
+  "do_klienta": {
+   "lex.rozbior": {
+    "pola": {
+     "wymiary": {
+      "typ": "array<object>",
+      "min": 1,
+      "maks": 8,
+      "obowiazkowe": true,
+      "pola": {
+       "id": {
+        "typ": "string",
+        "obowiazkowe": true
+       },
+       "nazwa": {
+        "typ": "string",
+        "obowiazkowe": true
+       },
+       "rodzaj": {
+        "typ": "enum",
+        "wartosci": [
+         "instytucja",
+         "jednostka_redakcyjna",
+         "podmiot",
+         "czynnosc",
+         "termin",
+         "kwota",
+         "sad",
+         "dziedzina",
+         "okres"
+        ],
+        "obowiazkowe": true
+       },
+       "wartosc_rozpoznana": {
+        "typ": "string|null",
+        "obowiazkowe": true
+       }
+      }
+     },
+     "ocena_okreslonosci": {
+      "typ": "number",
+      "min": 0,
+      "maks": 1,
+      "obowiazkowe": true
+     },
+     "okreslonosc_slownie": {
+      "typ": "enum",
+      "wartosci": [
+       "ogolne",
+       "czesciowo_okreslone",
+       "okreslone"
+      ],
+      "obowiazkowe": true,
+      "progi": "<0.34 / <0.67 / >=0.67"
+     },
+     "zbiory_planowane": {
+      "typ": "array<enum:repozytorium>",
+      "min": 1,
+      "maks": 4,
+      "obowiazkowe": true
+     },
+     "zlozone": {
+      "typ": "boolean",
+      "obowiazkowe": true,
+      "skutek": "rundy_maks 6 -> 10"
+     },
+     "plan_rund": {
+      "typ": "array<string>",
+      "maks": 10,
+      "obowiazkowe": false
+     }
+    },
+    "przyklad": {
+     "typ": "lex.rozbior",
+     "id_sesji": "5f1e...",
+     "nr": 2,
+     "czas": "2026-09-05T14:31:01Z",
+     "wymiary": [
+      {
+       "id": "w1",
+       "nazwa": "przedawnienie roszczen z umowy o dzielo",
+       "rodzaj": "instytucja",
+       "wartosc_rozpoznana": "art. 646 KC"
+      },
+      {
+       "id": "w2",
+       "nazwa": "poczatek biegu terminu",
+       "rodzaj": "termin",
+       "wartosc_rozpoznana": null
+      }
+     ],
+     "ocena_okreslonosci": 0.62,
+     "okreslonosc_slownie": "czesciowo_okreslone",
+     "zbiory_planowane": [
+      "przepisy",
+      "orzecznictwo",
+      "komentarze",
+      "linie"
+     ],
+     "zlozone": false
+    }
+   },
+   "lex.pytanie": {
+    "pola": {
+     "id_pytania": {
+      "typ": "string",
+      "obowiazkowe": true
+     },
+     "tresc": {
+      "typ": "string",
+      "min": 1,
+      "maks": 300,
+      "obowiazkowe": true
+     },
+     "opcje": {
+      "typ": "array<object>",
+      "min": 2,
+      "maks": 4,
+      "obowiazkowe": true,
+      "pola": {
+       "wartosc": {
+        "typ": "string",
+        "obowiazkowe": true
+       },
+       "etykieta": {
+        "typ": "string",
+        "maks": 80,
+        "obowiazkowe": true
+       },
+       "skutek": {
+        "typ": "string",
+        "maks": 120,
+        "obowiazkowe": true
+       }
+      }
+     },
+     "czy_mozna_pominac": {
+      "typ": "boolean",
+      "obowiazkowe": true,
+      "stala": true
+     },
+     "pole_wlasne": {
+      "typ": "boolean",
+      "obowiazkowe": true,
+      "stala": true
+     },
+     "zmienia_zbior": {
+      "typ": "boolean",
+      "obowiazkowe": true,
+      "stala": true,
+      "uwaga": "false = pytanie zabronione, serwer odrzuca"
+     },
+     "czym_zmienia": {
+      "typ": "string",
+      "min": 1,
+      "maks": 200,
+      "obowiazkowe": true
+     },
+     "numer_pytania": {
+      "typ": "integer",
+      "min": 1,
+      "maks": 2,
+      "obowiazkowe": true
+     }
+    },
+    "przyklad": {
+     "typ": "lex.pytanie",
+     "id_sesji": "5f1e...",
+     "nr": 3,
+     "czas": "2026-09-05T14:31:03Z",
+     "id_pytania": "p1",
+     "tresc": "Czy chodzi o umowe o dzielo, czy o umowe zlecenia?",
+     "opcje": [
+      {
+       "wartosc": "dzielo",
+       "etykieta": "umowa o dzielo",
+       "skutek": "zawezi do art. 646 KC i orzecznictwa o dwuletnim terminie"
+      },
+      {
+       "wartosc": "zlecenie",
+       "etykieta": "umowa zlecenia",
+       "skutek": "zawezi do art. 751 KC i terminu dwuletniego dla uslug"
+      }
+     ],
+     "czy_mozna_pominac": true,
+     "pole_wlasne": true,
+     "zmienia_zbior": true,
+     "czym_zmienia": "rozdziela dwa rozne przepisy o przedawnieniu i dwa zbiory orzeczen",
+     "numer_pytania": 1
+    }
+   },
+   "lex.postep_wyszukiwania": {
+    "pola": {
+     "numer_rundy": {
+      "typ": "integer",
+      "min": 1,
+      "obowiazkowe": true
+     },
+     "rund_maks": {
+      "typ": "integer",
+      "obowiazkowe": true
+     },
+     "zapytanie_wykonane": {
+      "typ": "object:wywolanie_szukaj",
+      "obowiazkowe": true
+     },
+     "liczba_trafien": {
+      "typ": "integer",
+      "min": 0,
+      "obowiazkowe": true
+     },
+     "liczba_nowych": {
+      "typ": "integer",
+      "min": 0,
+      "obowiazkowe": true,
+      "uwaga": "0 dwa razy z rzedu -> brak_postepu"
+     },
+     "opis": {
+      "typ": "string",
+      "min": 1,
+      "maks": 200,
+      "obowiazkowe": true
+     },
+     "wymiary_pokryte": {
+      "typ": "array<string>",
+      "obowiazkowe": true
+     },
+     "czas_od_startu_ms": {
+      "typ": "integer",
+      "obowiazkowe": true
+     }
+    },
+    "przyklad": {
+     "typ": "lex.postep_wyszukiwania",
+     "id_sesji": "5f1e...",
+     "nr": 7,
+     "czas": "2026-09-05T14:31:09Z",
+     "numer_rundy": 3,
+     "rund_maks": 6,
+     "zapytanie_wykonane": {
+      "zapytanie": "legitymacja czynna nabywcy wierzytelnosci",
+      "zbiory": [
+       "orzecznictwo"
+      ],
+      "filtry": {
+       "sad_typ": [
+        "SN"
+       ],
+       "data_od": 2015
+      },
+      "limit": 12,
+      "od": 0
+     },
+     "liczba_trafien": 14,
+     "liczba_nowych": 9,
+     "opis": "runda 3/6 - szukam orzecznictwa Sadu Najwyzszego o legitymacji czynnej nabywcy wierzytelnosci",
+     "wymiary_pokryte": [
+      "w1"
+     ],
+     "czas_od_startu_ms": 8420
+    }
+   },
+   "lex.trafienia_czastkowe": {
+    "pola": {
+     "repozytorium": {
+      "typ": "enum:repozytorium",
+      "obowiazkowe": true
+     },
+     "numer_rundy": {
+      "typ": "integer",
+      "min": 1,
+      "obowiazkowe": true
+     },
+     "rekordy": {
+      "typ": "array<rekord_repozytorium>",
+      "obowiazkowe": true,
+      "uwaga": "serwer nie ucina tresci"
+     },
+     "liczba_wszystkich_w_repozytorium": {
+      "typ": "integer|null",
+      "obowiazkowe": true,
+      "uwaga": "null = nieustalona; interfejs nie podstawia dlugosci tablicy"
+     },
+     "pokazano_od": {
+      "typ": "integer",
+      "min": 0,
+      "obowiazkowe": true
+     },
+     "fasety": {
+      "typ": "object:fasety",
+      "obowiazkowe": false,
+      "warunek": "obowiazkowe w pierwszej ramce danego repozytorium w turze"
+     },
+     "przyrostowo": {
+      "typ": "boolean",
+      "obowiazkowe": true
+     }
+    }
+   },
+   "lex.analiza": {
+    "pola": {
+     "sekcje": {
+      "typ": "object:schemat_analizy",
+      "obowiazkowe": true
+     },
+     "rejestr_przypisow": {
+      "typ": "array<{nr,identyfikator_stabilny}>",
+      "obowiazkowe": true
+     },
+     "kolejnosc_repozytoriow": {
+      "typ": "array<enum:repozytorium>",
+      "dlugosc": 4,
+      "obowiazkowe": true,
+      "uwaga": "ustala model, nie kod; wszystkie cztery, takze puste"
+     },
+     "wariantowe": {
+      "typ": "boolean",
+      "obowiazkowe": true
+     },
+     "budzet_niepelny": {
+      "typ": "boolean",
+      "obowiazkowe": true
+     },
+     "zastrzezenie": {
+      "typ": "string",
+      "obowiazkowe": true,
+      "stala": "To nie jest porada prawna.",
+      "uwaga": "interfejs renderuje tym samym stopniem pisma co tresc omowienia"
+     },
+     "walidacja": {
+      "typ": "object",
+      "obowiazkowe": true,
+      "pola": {
+       "u2": {
+        "typ": "enum",
+        "wartosci": [
+         "przeszla",
+         "nieudana"
+        ]
+       },
+       "poprawek": {
+        "typ": "integer",
+        "min": 0,
+        "maks": 1
+       }
+      }
+     }
+    }
+   },
+   "lex.zakonczono": {
+    "pola": {
+     "powod": {
+      "typ": "enum",
+      "wartosci": [
+       "pokrycie",
+       "limit_rund",
+       "limit_czasu",
+       "budzet",
+       "brak_postepu"
+      ],
+      "obowiazkowe": true
+     },
+     "powod_tekst": {
+      "typ": "string",
+      "obowiazkowe": true
+     },
+     "rund_wykonanych": {
+      "typ": "integer",
+      "obowiazkowe": true
+     },
+     "czas_calkowity_ms": {
+      "typ": "integer",
+      "obowiazkowe": true
+     },
+     "trafien_lacznie": {
+      "typ": "integer",
+      "obowiazkowe": true
+     },
+     "zapytania_wykonane": {
+      "typ": "array<object:wywolanie_szukaj>",
+      "obowiazkowe": true
+     },
+     "zuzycie": {
+      "typ": "object",
+      "obowiazkowe": true,
+      "pola": [
+       "tokeny_wej",
+       "tokeny_wyj",
+       "wywolan_modelu",
+       "wywolan_szukaj"
+      ]
+     }
+    }
+   },
+   "lex.blad": {
+    "dodane_ponad_spec": true,
+    "uzasadnienie": "bez tego kanalu klient nie odroznia zerwanego polaczenia od zakonczonej sesji",
+    "pola": {
+     "kod": {
+      "typ": "enum",
+      "wartosci": [
+       "sesja_wygasla",
+       "luka_w_dzienniku",
+       "api_niedostepne",
+       "walidacja_nieudana",
+       "przeciazenie"
+      ],
+      "obowiazkowe": true
+     },
+     "komunikat": {
+      "typ": "string",
+      "obowiazkowe": true
+     },
+     "mozna_ponowic": {
+      "typ": "boolean",
+      "obowiazkowe": true
+     }
+    }
+   }
+  }
+ },
+ "narzedzie_szukaj": {
+  "sygnatura": "szukaj(zapytanie, zbiory[], filtry{}, limit) -> {trafienia[], liczba_wszystkich, fasety}",
+  "argumenty": {
+   "zapytanie": {
+    "typ": "string",
+    "min": 1,
+    "maks": 2000,
+    "obowiazkowe": true
+   },
+   "zbiory": {
+    "typ": "array<enum:repozytorium>",
+    "min": 1,
+    "maks": 4,
+    "obowiazkowe": true
+   },
+   "filtry": {
+    "typ": "object:filtry",
+    "obowiazkowe": false
+   },
+   "limit": {
+    "typ": "integer",
+    "min": 1,
+    "maks": 50,
+    "domyslnie": 12,
+    "obowiazkowe": false,
+    "uwaga": "na kazdy zbior osobno; suma na runde <= limit_sumaryczny_rundy"
+   },
+   "od": {
+    "typ": "integer",
+    "min": 0,
+    "maks": 1000,
+    "domyslnie": 0,
+    "obowiazkowe": false
+   },
+   "sortowanie": {
+    "typ": "enum",
+    "wartosci": [
+     "trafnosc",
+     "data_malejaco",
+     "data_rosnaco",
+     "kolejnosc_w_akcie"
+    ],
+    "domyslnie": "trafnosc",
+    "obowiazkowe": false,
+    "uwaga": "kolejnosc_w_akcie tylko dla przepisow"
+   }
+  },
+  "zwrot": {
+   "trafienia": {
+    "typ": "object<repozytorium, array<rekord>>"
+   },
+   "liczba_wszystkich": {
+    "typ": "object<repozytorium, integer>"
+   },
+   "zakres_liczby": {
+    "typ": "object<repozytorium, enum:okno|baza>",
+    "obowiazkowe": true
+   },
+   "fasety": {
+    "typ": "object:fasety"
+   },
+   "material_niepelny": {
+    "typ": "boolean"
+   },
+   "pominieto": {
+    "typ": "object<repozytorium, integer>"
+   },
+   "zapytanie_wykonane": {
+    "typ": "object"
+   }
+  },
+  "faseta_pozycja": {
+   "wartosc": "string|null",
+   "etykieta": "string",
+   "liczba": "integer>=1"
+  },
+  "faseta_reguly": [
+   "wartosc jest dokladnie tym, co przyjmie filtr; etykieta jest dla czlowieka",
+   "pozycja {wartosc:null, etykieta:'bez wskazania'} dokladana, gdy rekordow bez wartosci > 10% okna",
+   "zakres_faset: okno | baza - obowiazkowe obok kazdej fasety",
+   "fasety sa jedynym dozwolonym zrodlem wartosci filtrow dla modelu"
+  ],
+  "material_do_modelu": {
+   "przepis": "caly artykuly.tekst, bez ucinania",
+   "teza": "cala orzeczenia.teza / autotezy_ai.teza, bez ucinania",
+   "dokument_dlugi": "okno_chunkow fragmentow wybranych pod katem zapytania (chunki/chunki_int8), nie poczatek pliku",
+   "linia": "cala linie.tresc",
+   "przy_przekroczeniu": "material_niepelny=true -> lex.analiza.budzet_niepelny=true i sekcja luka"
+  }
+ },
+ "api_lex_stan": {
+  "adres": "http://10.66.0.2:8761",
+  "wersja_kontraktu": "1.7",
+  "zrodlo": "/srv/danaco/30-api-wyszukiwania/api_lex.py",
+  "jest": [
+   "/szukaj (zakres: przepisy|orzecznictwo|komentarze|linie)",
+   "/szukaj_pakiet (limit_przepisy|limit_orzeczenia|limit_komentarze|limit_linie 1..50, pole typy)",
+   "filtry sad_typ, rodzaj, dziedzina, rok_od/rok_do (data_od/data_do) - tekst albo lista",
+   "stronicowanie od 0..1000 + opis {od,ile,zwrocono,dopasowanych_w_oknie,okno_kandydatow,wiecej}",
+   "przypis gotowy do cytowania (przypis_orzeczenia / przypis_przepisu)",
+   "/artykul (normalizacja skrotu, aliasy)",
+   "/aktualnosc (metryka + brzmienie_na_dzien)",
+   "/orzeczenie (tekst stronicowany od/dlugosc 0..20000)",
+   "/komentarz",
+   "orzeczen_przypisanych przy przepisie"
+  ],
+  "brakuje": [
+   {
+    "czego": "jeden punkt szukaj() ze zbiorami, kompletem filtrow i limitem per zbior",
+    "skutek": "model sklada /szukaj_pakiet recznie; filtry dzialaja WYLACZNIE na orzeczenia"
+   },
+   {
+    "czego": "filtry akt, autor, wydawnictwo, rok, status dla przepisow/komentarzy/linii",
+    "skutek": "tabela filtrow z par. 4 specyfikacji niewykonalna"
+   },
+   {
+    "czego": "liczba_wszystkich liczona na bazie",
+    "skutek": "licznik 'pokazano 15 z 342' niewykonalny; jest tylko liczba w oknie"
+   },
+   {
+    "czego": "fasety",
+    "skutek": "model nie ma z czego dobrac zawezenia"
+   },
+   {
+    "czego": "identyfikator_stabilny w rekordach",
+    "skutek": "walidator U2 nie ma czego sprawdzac"
+   },
+   {
+    "czego": "tresc_pelna w wynikach wyszukiwania",
+    "skutek": "jest tylko migawka; pelne tresci w /artykul, /komentarz, /orzeczenie"
+   },
+   {
+    "czego": "nawigacja po akcie (poprzedni_slug, nastepny_slug, okno +/-25)",
+    "skutek": "par. 6.1 specyfikacji niewykonalny; kolejnosc po artykuly.pozycja"
+   },
+   {
+    "czego": "podzial dokumentu orzeczenia na czesci",
+    "skutek": "par. 6.2 niewykonalny wprost; podzial na zadanie przez danaco-lex-pdf + generator_orzeczen.py, z buforem"
+   },
+   {
+    "czego": "sortowanie inne niz trafnosc",
+    "skutek": "argument sortowanie bez pokrycia"
+   }
+  ],
+  "ograniczenia_zastane": {
+   "DANACO_LEX_ROWNOLEGLE": 4,
+   "BRAMKA_CZEKAJ_S": 30,
+   "DANACO_LEX_MAKS_WATKOW": 64,
+   "MAKS_CIALO_B": 65536,
+   "_MAKS_KANDYDATOW": 300,
+   "_NADMIAR": 8,
+   "LIMITY_POL.zapytanie": 2000
+  }
+ },
+ "identyfikator_trafienia": {
+  "wzorzec": "^(przepis|orzeczenie|komentarz|linia):[^\\s]+$",
+  "postacie": {
+   "przepisy": {
+    "postac": "przepis:<akt_skrot>:<numer_kanon|numer>",
+    "przyklad": "przepis:KC:1029^1",
+    "weryfikacja": "SELECT id FROM artykuly WHERE akt_skrot=? AND COALESCE(numer_kanon,numer)=?",
+    "indeks": "idx_art_akt_kanon / idx_art_akt_numer",
+    "uzasadnienie": "artykuly.id nie jest stabilne (wersja_id); para (akt, numer kanoniczny) jest niezmiennikiem redakcyjnym"
+   },
+   "orzecznictwo": {
+    "postac": "orzeczenie:<orzeczenia.id>",
+    "przyklad": "orzeczenie:2530071",
+    "weryfikacja": "SELECT 1 FROM orzeczenia WHERE id=?",
+    "indeks": "klucz glowny"
+   },
+   "komentarze": {
+    "postac": "komentarz:<komentarze.id>",
+    "przyklad": "komentarz:2914",
+    "weryfikacja": "SELECT 1 FROM komentarze WHERE id=?",
+    "indeks": "klucz glowny"
+   },
+   "linie": {
+    "postac": "linia:<linie.id>",
+    "przyklad": "linia:665",
+    "weryfikacja": "SELECT 1 FROM linie WHERE id=?",
+    "indeks": "klucz glowny"
+   }
+  },
+  "uwaga_numeracji": "artykuly.numer niesie postac sklejona (10291), numer_kanon postac z daszkiem (1029^1); kluczem jest numer_kanon, gdy niepusty"
+ },
+ "walidator_u2": {
+  "modul": "walidator_u2.py",
+  "wejscie_publiczne": "sprawdz(analiza: dict, rejestr: dict) -> dict",
+  "zbiory_dozwolone": {
+   "ID": "identyfikator_stabilny wszystkich trafien sesji (rejestr serwerowy, nie deklaracja modelu)",
+   "SYG": "normalizuj_sygnature(sygnatura) dla orzecznictwa i dla linie.orzeczenia[]",
+   "ART": "(akt_norm, numer_norm) dla przepisow oraz (kodeks, numer_artykulu) dla komentarzy"
+  },
+  "normalizacja_sygnatury": {
+   "funkcja": "lex_wspolne.normalizuj_sygnature",
+   "kod": "re.sub(r'\\s+', ' ', syg).strip(' .;,').upper()",
+   "uwaga": "NIE uzywac luzniejszej normalizacji z pobierz_orzeczenia_sp.py"
+  },
+  "wzorce": {
+   "sygnatura_pl": "(?<![\\w/\\u2013-])(?:[IVXLC]{1,4}[ \\u00a0]+)?[A-Z\\u0104\\u0106\\u0118\\u0141\\u0143\\u00d3\\u015a\\u0179\\u017b][A-Za-z\\u0104\\u0106\\u0118\\u0141\\u0143\\u00d3\\u015a\\u0179\\u017b\\u0105\\u0107\\u0119\\u0142\\u0144\\u00f3\\u015b\\u017a\\u017c]{0,4}(?:[ \\u00a0]*/[ \\u00a0]*[A-Z\\u0104\\u0106\\u0118\\u0141\\u0143\\u00d3\\u015a\\u0179\\u017b][A-Za-z\\u0105\\u0107\\u0119\\u0142\\u0144\\u00f3\\u015b\\u017a\\u017c]{0,3})?[ \\u00a0]+\\d{1,5}/\\d{2,4}(?![\\w/])",
+   "sygnatura_ue": "\\bC[-\\u2011\\u2013]\\d{1,4}/\\d{2}\\b",
+   "artykul": "art(?:\\.|yku[\\u0142l](?:u|em|owi|ach|y|e|\\u00f3w)?)?[ \\u00a0]*(\\d{1,4})(?:[ \\u00a0]*(?:\\((\\d{1,2})\\)|\\^(\\d{1,2})|([\\u00b9\\u00b2\\u00b3\\u2074\\u2075\\u2076\\u2077\\u2078\\u2079\\u2070]+)))?([a-z](?![a-z\\u0105\\u0107\\u0119\\u0142\\u0144\\u00f3\\u015b\\u017a\\u017c]))?"
+  },
+  "okno_aktu_znakow": 60,
+  "zwroty_asekuracyjne": [
+   "zalezy od okolicznosci",
+   "warto skonsultowac",
+   "zaleca sie konsultacje",
+   "kazdy przypadek jest inny",
+   "trudno jednoznacznie",
+   "moze sie okazac",
+   "w zaleznosci od sytuacji",
+   "nalezy rozwazyc",
+   "wskazane jest zasiegniecie"
+  ],
+  "naruszenia": [
+   "sygnatura_spoza_zbioru",
+   "artykul_spoza_zbioru",
+   "artykul_bez_aktu",
+   "przypis_spoza_rejestru",
+   "brak_przypisu",
+   "zwrot_asekuracyjny",
+   "parafraza",
+   "brak_wartosci_liczbowej",
+   "usrednienie_rozbieznosci",
+   "budzet_nieoznaczony",
+   "teza_spoza_zbioru"
+  ],
+  "wszystkie_naruszenia_twarde": true,
+  "rekomendacja": {
+   "postepowanie": "jedna runda poprawki modelu, po niej twarde odrzucenie calej odpowiedzi",
+   "po_odrzuceniu": "lex.analiza z sekcjami 'brak' + lex.blad{kod:walidacja_nieudana}; wyniki repozytoriow zostaja widoczne",
+   "uzasadnienie": [
+    "sekcje 1-4 sa obowiazkowe - wyciecie zdania zostawia omowienie bez ustalenia albo bez podstawy",
+    "zmyslona sygnatura podwaza caly wywod, bo pozostale zdania stoja na tym samym blednym obrazie materialu",
+    "wycinanie stwarza pozor poprawnosci - uzytkownik nie widzi, ze cos usunieto",
+    "jedna runda poprawki jest tania i usuwa wiekszosc naruszen; druga to sygnal, ze material nie pokrywa pytania"
+   ],
+   "wyniki_nigdy_nie_kasowane": "pochodza z bazy, nie z modelu"
+  },
+  "testy_do_odbioru": [
+   "sygnatura zmyslona",
+   "sygnatura prawdziwa spoza sesji",
+   "art. 505^1 obecny",
+   "art. 505^1 nieobecny",
+   "artykul bez wskazania aktu",
+   "przypis do nieistniejacego identyfikatora",
+   "sekcja 1 bez przypisu",
+   "kazdy zwrot asekuracyjny",
+   "parafraza art. 118 KC",
+   "termin bez wartosci liczbowej",
+   "stanowisko rozbiezne z jednym stanowiskiem",
+   "material_niepelny bez oznaczenia",
+   "cytat tezy spoza rejestru",
+   "odpowiedz w pelni poprawna (musi przejsc)"
+  ]
+ },
+ "schemat_analizy": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "ustalenie",
+   "podstawa",
+   "warunek",
+   "orzecznictwo",
+   "luka",
+   "kierunek"
+  ],
+  "$defs": {
+   "zdanie": {
+    "type": "string",
+    "minLength": 20,
+    "maxLength": 400,
+    "pattern": "^[^\\n]+[.?!]$"
+   },
+   "przypis": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "nr",
+     "trafienie"
+    ],
+    "properties": {
+     "nr": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "trafienie": {
+      "type": "string",
+      "pattern": "^(przepis|orzeczenie|komentarz|linia):[^\\s]+$"
+     }
+    }
+   },
+   "wartosc_liczbowa": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "rodzaj",
+     "wartosc"
+    ],
+    "properties": {
+     "rodzaj": {
+      "enum": [
+       "termin",
+       "kwota",
+       "data"
+      ]
+     },
+     "wartosc": {
+      "type": "string"
+     },
+     "jednostka": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   },
+   "sekcja_z_przypisem": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "zdanie",
+     "przypisy"
+    ],
+    "properties": {
+     "zdanie": {
+      "$ref": "#/$defs/zdanie"
+     },
+     "przypisy": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+       "$ref": "#/$defs/przypis"
+      }
+     },
+     "wartosci_liczbowe": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/wartosc_liczbowa"
+      }
+     }
+    }
+   },
+   "sekcja_warunkowa": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "zdanie",
+     "obecna"
+    ],
+    "properties": {
+     "zdanie": {
+      "oneOf": [
+       {
+        "$ref": "#/$defs/zdanie"
+       },
+       {
+        "const": "brak"
+       }
+      ]
+     },
+     "obecna": {
+      "type": "boolean"
+     },
+     "przypisy": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+       "$ref": "#/$defs/przypis"
+      }
+     }
+    }
+   }
+  },
+  "properties": {
+   "ustalenie": {
+    "$ref": "#/$defs/sekcja_z_przypisem"
+   },
+   "podstawa": {
+    "$ref": "#/$defs/sekcja_z_przypisem"
+   },
+   "warunek": {
+    "$ref": "#/$defs/sekcja_z_przypisem"
+   },
+   "orzecznictwo": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "zdanie",
+     "przypisy",
+     "stanowisko"
+    ],
+    "properties": {
+     "zdanie": {
+      "$ref": "#/$defs/zdanie"
+     },
+     "przypisy": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+       "$ref": "#/$defs/przypis"
+      }
+     },
+     "wartosci_liczbowe": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/wartosc_liczbowa"
+      }
+     },
+     "stanowisko": {
+      "enum": [
+       "dominujace",
+       "rozbiezne",
+       "jednolite",
+       "brak"
+      ]
+     },
+     "stanowiska": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "opis",
+        "przypisy"
+       ],
+       "properties": {
+        "opis": {
+         "type": "string",
+         "minLength": 10,
+         "maxLength": 300
+        },
+        "przypisy": {
+         "type": "array",
+         "minItems": 1,
+         "items": {
+          "$ref": "#/$defs/przypis"
+         }
+        }
+       }
+      }
+     }
+    },
+    "if": {
+     "properties": {
+      "stanowisko": {
+       "const": "rozbiezne"
+      }
+     }
+    },
+    "then": {
+     "required": [
+      "stanowiska"
+     ]
+    }
+   },
+   "luka": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "zdanie",
+     "obecna"
+    ],
+    "properties": {
+     "zdanie": {
+      "oneOf": [
+       {
+        "$ref": "#/$defs/zdanie"
+       },
+       {
+        "const": "brak"
+       }
+      ]
+     },
+     "obecna": {
+      "type": "boolean"
+     },
+     "przypisy": {
+      "type": "array",
+      "maxItems": 0
+     }
+    }
+   },
+   "kierunek": {
+    "$ref": "#/$defs/sekcja_warunkowa"
+   }
+  },
+  "reguly_dodatkowe": [
+   "sekcje 1-4 obowiazkowe, kazda z co najmniej jednym przypisem",
+   "sekcja luka nie moze miec przypisow (mowi o tym, czego nie ma)",
+   "gdy zdanie mowi o terminie, kwocie albo dacie, wartosci_liczbowe nie moze byc puste",
+   "stanowisko=rozbiezne wymaga co najmniej dwoch stanowisk - usrednienie niemozliwe strukturalnie",
+   "objetosc 4-6 zdan wymuszona schematem: 4 sekcje obowiazkowe + 2 warunkowe, po jednym zdaniu"
+  ]
+ },
+ "repozytoria": {
+  "wykaz": [
+   "przepisy",
+   "orzecznictwo",
+   "komentarze",
+   "linie"
+  ],
+  "zasada": "rekord nalezy do dokladnie jednego repozytorium; osobne zapytanie, limit, stronicowanie, sortowanie i filtry",
+  "pola_wspolne": {
+   "repozytorium": {
+    "typ": "enum:repozytorium",
+    "ob": true,
+    "skad": "wyliczane (lex_wspolne.ZAKRESY)"
+   },
+   "identyfikator_stabilny": {
+    "typ": "string",
+    "ob": true,
+    "skad": "wyliczane",
+    "brak_w_api": true
+   },
+   "liczba_wszystkich_w_repozytorium": {
+    "typ": "integer|null",
+    "ob": true,
+    "skad": "BRAK",
+    "uwaga": "API zwraca tylko dopasowanych_w_oknie / okno_kandydatow"
+   },
+   "ranga": {
+    "typ": "number",
+    "ob": true,
+    "skad": "silnik (ranga/_ranga/_podobienstwo)"
+   },
+   "warstwy": {
+    "typ": "array<string>",
+    "ob": true,
+    "skad": "silnik (fts/autotezy/znaczeniowa)"
+   },
+   "przypis": {
+    "typ": "string|null",
+    "ob": true,
+    "skad": "api_lex.przypis_orzeczenia/przypis_przepisu"
+   },
+   "licencja": {
+    "typ": "string",
+    "ob": true,
+    "skad": "baza:*.licencja"
+   }
+  },
+  "przepisy": {
+   "tresc_pelna": {
+    "typ": "string",
+    "ob": true,
+    "skad": "baza:artykuly.tekst",
+    "uwaga": "API zwraca dzis migawka"
+   },
+   "struktura_jednostki": {
+    "typ": "array<{poziom,oznaczenie,tekst,dzieci}>",
+    "ob": true,
+    "skad": "BRAK",
+    "poziomy": [
+     "paragraf",
+     "punkt",
+     "litera",
+     "tiret"
+    ]
+   },
+   "kolejnosc_w_akcie": {
+    "typ": "integer",
+    "ob": true,
+    "skad": "baza:artykuly.pozycja",
+    "indeks": "ix_art_akt_poz"
+   },
+   "slug_jednostki": {
+    "typ": "string",
+    "ob": true,
+    "skad": "wyliczane z numer_kanon",
+    "brak_w_api": true,
+    "przyklady": {
+     "1029^1": "art-1029-1",
+     "446a": "art-446a",
+     "124": "art-124"
+    },
+    "uwaga": "obecne art-${numer.toLowerCase()} daje art-10291 i myli z art. 10291"
+   },
+   "poprzedni_slug": {
+    "typ": "string|null",
+    "ob": true,
+    "skad": "wyliczane po artykuly.pozycja",
+    "brak_w_api": true
+   },
+   "nastepny_slug": {
+    "typ": "string|null",
+    "ob": true,
+    "skad": "wyliczane po artykuly.pozycja",
+    "brak_w_api": true
+   },
+   "uchylony": {
+    "typ": "boolean",
+    "ob": true,
+    "skad": "BRAK kolumny; heurystyka z tekstu '(uchylony)'"
+   },
+   "sciezka_strukturalna": {
+    "typ": "array<{poziom,oznaczenie,tytul}>",
+    "ob": true,
+    "skad": "BRAK"
+   },
+   "stan_na_dzien": {
+    "typ": "string:data",
+    "ob": true,
+    "skad": "baza:akty.wersja_od/wersja_do + lex_wersje.brzmienie_na_dzien"
+   },
+   "data_wejscia_w_zycie": {
+    "typ": "string:data|null",
+    "ob": true,
+    "skad": "baza:akty.wejscie_w_zycie"
+   },
+   "akt_zmieniajacy": {
+    "typ": "string|null",
+    "ob": true,
+    "skad": "BRAK per artykul; czesciowo akty.akt_macierzysty/eli_macierzysty"
+   },
+   "publikator": {
+    "typ": "string|null",
+    "ob": true,
+    "skad": "baza:akty.publikator"
+   },
+   "tekst_jednolity": {
+    "typ": "object|null",
+    "ob": true,
+    "skad": "baza:akty.rola_tj + akty_tj_powiazania"
+   },
+   "akt_skrot": {
+    "typ": "string",
+    "ob": true,
+    "skad": "baza:artykuly.akt_skrot"
+   },
+   "akt_nazwa": {
+    "typ": "string",
+    "ob": true,
+    "skad": "baza:akty.nazwa przez lex_nazwy"
+   },
+   "numer": {
+    "typ": "string",
+    "ob": true,
+    "skad": "baza:artykuly.numer"
+   },
+   "numer_kanon": {
+    "typ": "string|null",
+    "ob": true,
+    "skad": "baza:artykuly.numer_kanon"
+   },
+   "oznaczenie": {
+    "typ": "string",
+    "ob": true,
+    "skad": "baza:artykuly.oznaczenie"
+   },
+   "tytul": {
+    "typ": "string|null",
+    "ob": true,
+    "skad": "baza:artykuly.tytul"
+   },
+   "cytat": {
+    "typ": "string",
+    "ob": true,
+    "skad": "wyliczane (lex_nazwy)"
+   },
+   "orzeczen_przypisanych": {
+    "typ": "integer",
+    "ob": false,
+    "skad": "/szukaj_pakiet"
+   }
+  },
+  "orzecznictwo": {
+   "teza_pelna": {
+    "typ": "string|null",
+    "ob": true,
+    "skad": "baza:orzeczenia.teza; przy NULL autotezy_ai.teza (po danaco_id); przy braku obu sentencja z orzeczenia.tekst OZNACZONA jako sentencja",
+    "autotezy_status": [
+     {
+      "wartosc": "zaakceptowana",
+      "liczba": 83696
+     },
+     {
+      "wartosc": "surowa",
+      "liczba": 3460
+     }
+    ],
+    "regula": "tez o statusie 'surowa' nie wolno podawac jako tezy - tylko material roboczy"
+   },
+   "rodzaj_orzeczenia": {
+    "typ": "string",
+    "ob": true,
+    "skad": "baza:orzeczenia.rodzaj",
+    "uwaga": "warianty; postac kanoniczna przez _rodzaj_norm"
+   },
+   "sklad": {
+    "typ": "string|null",
+    "ob": true,
+    "skad": "BRAK kolumny",
+    "uwaga": "czesciowo zaszyty w rodzaj jako sufiks (siedmiu sedziow, calej izby, pelnego skladu, polaczonych Izb, zasada prawna)"
+   },
+   "status": {
+    "typ": "string|null",
+    "ob": true,
+    "skad": "baza:orzeczenia.status",
+    "uwaga": "status rekordu, NIE status prawny"
+   },
+   "status_prawny": {
+    "typ": "enum",
+    "ob": true,
+    "skad": "BRAK",
+    "wartosci": [
+     "prawomocne",
+     "uchylone",
+     "zdezaktualizowane",
+     "nieustalony"
+    ]
+   },
+   "charakter": {
+    "typ": "enum",
+    "ob": true,
+    "skad": "wyliczane z rodzaj+sad_typ",
+    "brak_w_api": true,
+    "wartosci": [
+     "orzeczenie",
+     "interpretacja",
+     "informacja_urzedowa"
+    ],
+    "uzasadnienie": "198 254 interpretacji podatkowych nie moze isc pod etykieta orzeczenia"
+   },
+   "instancja": {
+    "typ": "object{wartosc,pewnosc}",
+    "ob": true,
+    "skad": "wyliczane z sad_typ",
+    "pewnosc": [
+     "wyprowadzona",
+     "brak"
+    ]
+   },
+   "zastapione_przez": {
+    "typ": "string|null",
+    "ob": true,
+    "skad": "BRAK",
+    "uwaga": "duplikat_danaco_id to deduplikacja, nie nastepstwo prawne"
+   },
+   "url_zrodla": {
+    "typ": "string|null",
+    "ob": true,
+    "skad": "wyliczane z zrodlo + zrodlo_ref",
+    "brak_w_api": true,
+    "uwaga": "21 wierszy ma zrodlo postaci 'standardyprawa:<ID>'"
+   },
+   "czesci_dokumentu": {
+    "typ": "array<{nazwa,od,do,tekst}>",
+    "ob": true,
+    "skad": "BRAK",
+    "nazwy": [
+     "sentencja",
+     "stan_faktyczny",
+     "zarzuty",
+     "uzasadnienie_prawne",
+     "koszty"
+    ],
+    "wykonanie": "podzial na zadanie przez danaco-lex-pdf (danaco-system) / generator_orzeczen.py (danaco-data), z buforem"
+   },
+   "struktura_rozpoznana": {
+    "typ": "boolean",
+    "ob": true,
+    "skad": "BRAK",
+    "uwaga": "false => tekst surowy z jawna adnotacja, nigdy zgadywany podzial"
+   },
+   "tresc_pelna": {
+    "typ": "string",
+    "ob": true,
+    "skad": "baza:orzeczenia.tekst przez /orzeczenie (od/dlugosc)"
+   },
+   "sygnatura": {
+    "typ": "string",
+    "ob": true,
+    "skad": "baza:orzeczenia.sygnatura"
+   },
+   "sygnatura_norm": {
+    "typ": "string",
+    "ob": true,
+    "skad": "baza:orzeczenia.sygnatura_norm"
+   },
+   "sad": {
+    "typ": "string",
+    "ob": true,
+    "skad": "baza:orzeczenia.sad"
+   },
+   "sad_typ": {
+    "typ": "string",
+    "ob": true,
+    "skad": "baza:orzeczenia.sad_typ"
+   },
+   "dziedzina": {
+    "typ": "string|null",
+    "ob": true,
+    "skad": "baza:orzeczenia.dziedzina"
+   },
+   "data_wyroku": {
+    "typ": "string:data|null",
+    "ob": true,
+    "skad": "baza:orzeczenia.data_wyroku"
+   },
+   "lex_nr": {
+    "typ": "string|null",
+    "ob": true,
+    "skad": "baza:orzeczenia.lex_nr"
+   },
+   "tytul": {
+    "typ": "string|null",
+    "ob": true,
+    "skad": "baza:orzeczenia.tytul"
+   },
+   "tekst_znakow": {
+    "typ": "integer|null",
+    "ob": true,
+    "skad": "baza:orzeczenia.tekst_znakow"
+   }
+  },
+  "komentarze": {
+   "tresc_pelna": {
+    "typ": "string",
+    "ob": true,
+    "skad": "baza:komentarze.tresc",
+    "uwaga": "API zwraca dzis migawka + chunk"
+   },
+   "tytul": {
+    "typ": "string|null",
+    "ob": true,
+    "skad": "baza:komentarze.tytul_artykulu / publikacja"
+   },
+   "wydawnictwo": {
+    "typ": "string|null",
+    "ob": true,
+    "skad": "baza:komentarze.wydawnictwo",
+    "wypelnienie": "24%"
+   },
+   "wydanie": {
+    "typ": "string|null",
+    "ob": true,
+    "skad": "BRAK kolumny"
+   },
+   "rok": {
+    "typ": "string|null",
+    "ob": true,
+    "skad": "baza:komentarze.rok_wydania",
+    "wypelnienie": "24%"
+   },
+   "stan_prawny_komentarza": {
+    "typ": "string|null",
+    "ob": true,
+    "skad": "baza:komentarze.stan_prawny",
+    "wypelnienie": "24%",
+    "uzycie": "ostrzezenie par. 6.3 porownuje z akty.wersja_od komentowanego aktu"
+   },
+   "autor_stopien": {
+    "typ": "string|null",
+    "ob": true,
+    "skad": "BRAK"
+   },
+   "autor_afiliacja": {
+    "typ": "string|null",
+    "ob": true,
+    "skad": "BRAK"
+   },
+   "id_dokumentu_zrodlowego": {
+    "typ": "string|null",
+    "ob": true,
+    "skad": "baza:komentarze.sciezka / hash"
+   },
+   "kodeks": {
+    "typ": "string",
+    "ob": true,
+    "skad": "baza:komentarze.kodeks"
+   },
+   "numer_artykulu": {
+    "typ": "string",
+    "ob": true,
+    "skad": "baza:komentarze.numer_artykulu"
+   },
+   "autor": {
+    "typ": "string|null",
+    "ob": true,
+    "skad": "baza:komentarze.autor"
+   },
+   "kompletnosc": {
+    "typ": "string|null",
+    "ob": true,
+    "skad": "baza:komentarze.kompletnosc"
+   },
+   "liczba_znakow": {
+    "typ": "integer|null",
+    "ob": true,
+    "skad": "baza:komentarze.liczba_znakow"
+   }
+  },
+  "linie": {
+   "omowienie_pelne": {
+    "typ": "string",
+    "ob": true,
+    "skad": "baza:linie.tresc"
+   },
+   "orzeczenia": {
+    "typ": "array<{sygnatura,data,stanowisko,identyfikator_stabilny}>",
+    "ob": true,
+    "skad": "BRAK tabeli wiazacej; liczba_cytowanych to liczba, nie wykaz"
+   },
+   "stanowisko_dominujace": {
+    "typ": "string|null",
+    "ob": true,
+    "skad": "BRAK"
+   },
+   "stanowiska_odmienne": {
+    "typ": "array<{opis,orzeczenia}>",
+    "ob": true,
+    "skad": "BRAK"
+   },
+   "okres_od": {
+    "typ": "string:data|null",
+    "ob": true,
+    "skad": "BRAK",
+    "uwaga": "linie.rok to rok publikacji linii"
+   },
+   "okres_do": {
+    "typ": "string:data|null",
+    "ob": true,
+    "skad": "BRAK"
+   },
+   "status_sporu": {
+    "typ": "enum|null",
+    "ob": true,
+    "skad": "BRAK",
+    "uwaga": "linie.status ma jedna wartosc dla wszystkich 1115 wierszy (aktualna)"
+   },
+   "tytul": {
+    "typ": "string",
+    "ob": true,
+    "skad": "baza:linie.tytul"
+   },
+   "autor": {
+    "typ": "string|null",
+    "ob": true,
+    "skad": "baza:linie.autor"
+   },
+   "publikator": {
+    "typ": "string|null",
+    "ob": true,
+    "skad": "baza:linie.publikator"
+   },
+   "rok": {
+    "typ": "string|null",
+    "ob": true,
+    "skad": "baza:linie.rok"
+   },
+   "dziedzina": {
+    "typ": "string|null",
+    "ob": true,
+    "skad": "baza:linie.dziedzina"
+   },
+   "zagadnienie": {
+    "typ": "string|null",
+    "ob": true,
+    "skad": "baza:linie.zagadnienie"
+   },
+   "liczba_pogladow": {
+    "typ": "integer|null",
+    "ob": true,
+    "skad": "baza:linie.liczba_pogladow"
+   },
+   "liczba_cytowanych": {
+    "typ": "integer|null",
+    "ob": true,
+    "skad": "baza:linie.liczba_cytowanych"
+   }
+  }
+ },
+ "braki_w_bazie": {
+  "wspolne": [
+   "identyfikator_stabilny",
+   "liczba_wszystkich_w_repozytorium"
+  ],
+  "przepisy": [
+   "struktura_jednostki",
+   "slug_jednostki",
+   "poprzedni_slug",
+   "nastepny_slug",
+   "uchylony",
+   "sciezka_strukturalna",
+   "akt_zmieniajacy",
+   "tresc_pelna w wynikach"
+  ],
+  "orzecznictwo": [
+   "sklad",
+   "zastapione_przez",
+   "url_zrodla",
+   "czesci_dokumentu",
+   "struktura_rozpoznana",
+   "teza_pelna przy teza IS NULL",
+   "charakter",
+   "status_prawny",
+   "instancja"
+  ],
+  "komentarze": [
+   "wydanie",
+   "autor_stopien",
+   "autor_afiliacja",
+   "wydawnictwo/rok/stan_prawny wypelnione w 24%"
+  ],
+  "linie": [
+   "orzeczenia[]",
+   "stanowisko_dominujace",
+   "stanowiska_odmienne",
+   "okres_od",
+   "okres_do",
+   "status_sporu"
+  ],
+  "indeksy_do_zalozenia": [
+   "orzeczenia(rodzaj)",
+   "orzeczenia(status)"
+  ],
+  "dowod_kosztu": "GROUP BY rodzaj 214,4 s; GROUP BY status 203,9 s (przejscie tabeli ~66 GB)"
+ },
+ "filtry": {
+  "ksztalt_wspolny": [
+   "akt",
+   "sad",
+   "sad_typ",
+   "dziedzina",
+   "rodzaj",
+   "data_od",
+   "data_do",
+   "autor",
+   "rok",
+   "wydawnictwo",
+   "status"
+  ],
+  "limity_pola": {
+   "pozycji_maks": 20,
+   "dlugosc_pozycji_maks": 60,
+   "zrodlo": "api_lex._lista_tekstow"
+  },
+  "normalizacja": {
+   "tekst": "casefold",
+   "dziedzina": "bez_diakrytykow + casefold + [spacja,_]->myslnik (api_lex._dziedzina_norm)",
+   "rodzaj": "pierwszy czlon bez ogonkow (api_lex._rodzaj_norm)",
+   "akt": "api_lex.znormalizuj_akt + akty_aliasy"
+  },
+  "per_repozytorium": {
+   "przepisy": {
+    "akt": {
+     "zrodlo": "akty.skrot",
+     "zbior": "otwarty",
+     "liczba_wartosci": 37944,
+     "podpowiedzi": "z faset",
+     "top_wg_liczby_artykulow": [
+      {
+       "wartosc": "KPC",
+       "liczba": 2147
+      },
+      {
+       "wartosc": "DU/2024/1568",
+       "liczba": 2008
+      },
+      {
+       "wartosc": "DU/2023/1550",
+       "liczba": 1995
+      },
+      {
+       "wartosc": "DU/2021/1805",
+       "liczba": 1954
+      },
+      {
+       "wartosc": "DU/2026/468",
+       "liczba": 1952
+      },
+      {
+       "wartosc": "DU/2020/1575",
+       "liczba": 1940
+      },
+      {
+       "wartosc": "DU/2019/1460",
+       "liczba": 1802
+      },
+      {
+       "wartosc": "DU/2018/1360",
+       "liczba": 1790
+      },
+      {
+       "wartosc": "DU/2018/155",
+       "liczba": 1768
+      },
+      {
+       "wartosc": "DU/2016/1822",
+       "liczba": 1740
+      },
+      {
+       "wartosc": "DU/2014/101",
+       "liczba": 1673
+      },
+      {
+       "wartosc": "KC",
+       "liczba": 1308
+      }
+     ]
+    },
+    "galaz": {
+     "zrodlo": "akty.dziedzina",
+     "zbior": "zamkniety",
+     "wartosci": [
+      {
+       "wartosc": "administracyjne",
+       "liczba": 95
+      },
+      {
+       "wartosc": "pracy-i-ubezpieczen",
+       "liczba": 40
+      },
+      {
+       "wartosc": "cywilne",
+       "liczba": 37
+      },
+      {
+       "wartosc": "gospodarcze",
+       "liczba": 36
+      },
+      {
+       "wartosc": "ustrojowe",
+       "liczba": 32
+      },
+      {
+       "wartosc": "podatkowe",
+       "liczba": 18
+      },
+      {
+       "wartosc": "karne",
+       "liczba": 14
+      },
+      {
+       "wartosc": "miedzynarodowe",
+       "liczba": 11
+      },
+      {
+       "wartosc": "konstytucyjne",
+       "liczba": 6
+      },
+      {
+       "wartosc": "pozostale",
+       "liczba": 5
+      },
+      {
+       "wartosc": "postepowania-szczegolne",
+       "liczba": 4
+      }
+     ],
+     "bez_wartosci": 37646,
+     "ostrzezenie": "kolumna wypelniona w 0,79% wierszy - filtr odsiewa 99,2% aktow"
+    },
+    "stan_na_dzien": {
+     "zrodlo": "akty.status + lex_wersje.brzmienie_na_dzien",
+     "zbior": "zamkniety",
+     "wartosci": [
+      {
+       "wartosc": "obowiązujący",
+       "liczba": 13166
+      },
+      {
+       "wartosc": "uchylony",
+       "liczba": 9089
+      },
+      {
+       "wartosc": "wygasł",
+       "liczba": 5678
+      },
+      {
+       "wartosc": "objęty tekstem jednolitym",
+       "liczba": 5211
+      },
+      {
+       "wartosc": "jednorazowy",
+       "liczba": 3463
+      },
+      {
+       "wartosc": "archiwalny",
+       "liczba": 1337
+      }
+     ],
+     "rola_tj": [
+      {
+       "wartosc": "tekst jednolity (kopia)",
+       "liczba": 4546
+      },
+      {
+       "wartosc": "reprezentant tekstu jednolitego",
+       "liczba": 3545
+      },
+      {
+       "wartosc": "brzmienie pierwotne (kopia)",
+       "liczba": 2124
+      },
+      {
+       "wartosc": "duplikat skrótu",
+       "liczba": 34
+      }
+     ]
+    }
+   },
+   "orzecznictwo": {
+    "sad_typ": {
+     "zrodlo": "orzeczenia.sad_typ",
+     "zbior": "zamkniety",
+     "indeks": "idx_orz_filtr",
+     "wartosci": [
+      {
+       "wartosc": "WSA",
+       "liczba": 1802482
+      },
+      {
+       "wartosc": "NSA",
+       "liczba": 445957
+      },
+      {
+       "wartosc": "SN",
+       "liczba": 202892
+      },
+      {
+       "wartosc": "interpretacja",
+       "liczba": 198254
+      },
+      {
+       "wartosc": "SO",
+       "liczba": 159554
+      },
+      {
+       "wartosc": "powszechny",
+       "liczba": 144503
+      },
+      {
+       "wartosc": "SA",
+       "liczba": 89740
+      },
+      {
+       "wartosc": "inny",
+       "liczba": 58109
+      },
+      {
+       "wartosc": "SR",
+       "liczba": 31752
+      },
+      {
+       "wartosc": "KIO",
+       "liczba": 22094
+      },
+      {
+       "wartosc": "TK",
+       "liczba": 10031
+      },
+      {
+       "wartosc": "TSUE",
+       "liczba": 3925
+      }
+     ],
+     "uwaga": "'interpretacja' to interpretacje podatkowe, nie sad; 'powszechny' to worek na sady powszechne bez rozpoznanego szczebla"
+    },
+    "instancja": {
+     "zrodlo": "BRAK kolumny - wyprowadzana z sad_typ",
+     "mapa": {
+      "SR": "pierwsza",
+      "SO": "pierwsza albo druga (nierozstrzygalne)",
+      "SA": "druga",
+      "SN": "kasacyjna/nadzwyczajna",
+      "NSA": "kasacyjna",
+      "WSA": "pierwsza",
+      "TK": "poza instancja",
+      "TSUE": "poza instancja",
+      "KIO": "poza instancja",
+      "powszechny": "brak",
+      "inny": "brak",
+      "interpretacja": "brak"
+     }
+    },
+    "rodzaj": {
+     "zrodlo": "orzeczenia.rodzaj",
+     "zbior": "otwarty",
+     "liczba_wartosci": 45,
+     "czas_group_by_s": 214.4,
+     "indeks": null,
+     "wartosci": [
+      {
+       "wartosc": "wyrok",
+       "liczba": 1492851
+      },
+      {
+       "wartosc": "postanowienie",
+       "liczba": 1276524
+      },
+      {
+       "wartosc": "Interpretacja indywidualna",
+       "liczba": 184652
+      },
+      {
+       "wartosc": "postanowienie SN",
+       "liczba": 119789
+      },
+      {
+       "wartosc": "",
+       "liczba": 30321
+      },
+      {
+       "wartosc": "zarządzenie",
+       "liczba": 14776
+      },
+      {
+       "wartosc": "uzasadnienie",
+       "liczba": 13770
+      },
+      {
+       "wartosc": "wyrok SN",
+       "liczba": 12670
+      },
+      {
+       "wartosc": "Wiążąca informacja stawkowa",
+       "liczba": 11389
+      },
+      {
+       "wartosc": "uchwała",
+       "liczba": 4420
+      },
+      {
+       "wartosc": null,
+       "liczba": 3824
+      },
+      {
+       "wartosc": "Zmiana interpretacji indywidualnej",
+       "liczba": 1289
+      },
+      {
+       "wartosc": "zarzadzenie",
+       "liczba": 837
+      },
+      {
+       "wartosc": "Wiążąca informacja akcyzowa",
+       "liczba": 533
+      },
+      {
+       "wartosc": "orzeczenie",
+       "liczba": 413
+      },
+      {
+       "wartosc": "uchwała SN",
+       "liczba": 307
+      },
+      {
+       "wartosc": "wyciąg z protokołu",
+       "liczba": 158
+      },
+      {
+       "wartosc": "uchwala",
+       "liczba": 152
+      },
+      {
+       "wartosc": "Odpowiedź na interpelację/zapytanie poselskie",
+       "liczba": 100
+      }
+     ],
+     "ogon_ponizej_100": [
+      {
+       "wartosc": "Broszura informacyjna",
+       "liczba": 70
+      },
+      {
+       "wartosc": "Interpretacja ogólna",
+       "liczba": 61
+      },
+      {
+       "wartosc": "decyzja",
+       "liczba": 56
+      },
+      {
+       "wartosc": "Zmiana wiążącej informacji stawkowej",
+       "liczba": 43
+      },
+      {
+       "wartosc": "Informacja o wydaniu opinii zabezpieczającej",
+       "liczba": 40
+      },
+      {
+       "wartosc": "uchwała siedmiu sędziów SN",
+       "liczba": 38
+      },
+      {
+       "wartosc": "postanowienie siedmiu sędziów SN",
+       "liczba": 31
+      },
+      {
+       "wartosc": "nakaz",
+       "liczba": 31
+      },
+      {
+       "wartosc": "postanowienie SN SD",
+       "liczba": 29
+      },
+      {
+       "wartosc": "Orzeczenia sądów",
+       "liczba": 22
+      },
+      {
+       "wartosc": "Wytyczne/wyjaśnienia Ministerstwa Finansów",
+       "liczba": 18
+      },
+      {
+       "wartosc": "Pigułka wiedzy/uzgodnienie",
+       "liczba": 16
+      },
+      {
+       "wartosc": "uchwała całej izby SN",
+       "liczba": 12
+      },
+      {
+       "wartosc": "opinia",
+       "liczba": 11
+      },
+      {
+       "wartosc": "Informacja o odmowie wydania opinii",
+       "liczba": 10
+      },
+      {
+       "wartosc": "Odpowiedź dla senatorów",
+       "liczba": 9
+      },
+      {
+       "wartosc": "wyrok SN SD",
+       "liczba": 6
+      },
+      {
+       "wartosc": "uchwała SN SD",
+       "liczba": 5
+      },
+      {
+       "wartosc": "uchwała siedmiu sędziów SN zasada prawna",
+       "liczba": 2
+      },
+      {
+       "wartosc": "uchwała pełnego składu SN",
+       "liczba": 2
+      },
+      {
+       "wartosc": "z dnia 28 stycznia 2026 r.",
+       "liczba": 1
+      },
+      {
+       "wartosc": "z dnia 28 stycznia 2014 r.",
+       "liczba": 1
+      },
+      {
+       "wartosc": "wyrok siedmiu sędziów SN",
+       "liczba": 1
+      },
+      {
+       "wartosc": "uchwała połączonych Izb SN zasada prawna",
+       "liczba": 1
+      },
+      {
+       "wartosc": "Zmiana interpretacji ogólnej",
+       "liczba": 1
+      },
+      {
+       "wartosc": "Informacja Ministerstwa Finansów przekazywana do mediów na zapytania dziennikarzy",
+       "liczba": 1
+      }
+     ],
+     "kanoniczne": [
+      "wyrok",
+      "postanowienie",
+      "uchwala",
+      "zarzadzenie",
+      "uzasadnienie",
+      "opinia",
+      "orzeczenie",
+      "decyzja",
+      "nakaz",
+      "interpretacja",
+      "wiazaca",
+      "zmiana",
+      "wytyczne",
+      "broszura",
+      "informacja",
+      "odpowiedz",
+      "pigulka",
+      "wyciag"
+     ],
+     "usterki_danych": [
+      "dwa wiersze z data w polu rodzaju"
+     ]
+    },
+    "dziedzina": {
+     "zrodlo": "orzeczenia.dziedzina",
+     "zbior": "zamkniety",
+     "indeks": "idx_orz_filtr",
+     "wartosci": [
+      {
+       "wartosc": "administracyjne",
+       "liczba": 724536
+      },
+      {
+       "wartosc": "podatkowe",
+       "liczba": 198241
+      },
+      {
+       "wartosc": "cywilne",
+       "liczba": 68262
+      },
+      {
+       "wartosc": "karne",
+       "liczba": 30975
+      },
+      {
+       "wartosc": "ubezpieczen",
+       "liczba": 17529
+      },
+      {
+       "wartosc": "gospodarcze",
+       "liczba": 13444
+      },
+      {
+       "wartosc": "pracy",
+       "liczba": 7040
+      },
+      {
+       "wartosc": "kontrola-nadzwyczajna",
+       "liczba": 4682
+      },
+      {
+       "wartosc": "dyscyplinarne",
+       "liczba": 206
+      },
+      {
+       "wartosc": "zagadnienia-prawne",
+       "liczba": 86
+      }
+     ],
+     "bez_wartosci": 2104292,
+     "wypelnienie": "33,6%",
+     "aliasy_wejsciowe": {
+      "prawo-pracy": "pracy",
+      "praca": "pracy",
+      "ubezpieczenia": "ubezpieczen",
+      "ubezpieczen-spolecznych": "ubezpieczen",
+      "prawo-cywilne": "cywilne",
+      "prawo-karne": "karne",
+      "prawo-administracyjne": "administracyjne",
+      "prawo-podatkowe": "podatkowe",
+      "podatki": "podatkowe",
+      "prawo-gospodarcze": "gospodarcze",
+      "handlowe": "gospodarcze"
+     },
+     "uwaga": "alias pracy-i-ubezpieczen nie wystepuje ani razu w orzeczenia.dziedzina (tylko w akty.dziedzina)"
+    },
+    "status": {
+     "zrodlo": "orzeczenia.status",
+     "zbior": "zamkniety",
+     "czas_group_by_s": 203.9,
+     "indeks": null,
+     "wartosci": [
+      {
+       "wartosc": "aktualna",
+       "liczba": 189362
+      },
+      {
+       "wartosc": "podglad-portalms",
+       "liczba": 81552
+      },
+      {
+       "wartosc": "nieaktualna",
+       "liczba": 13135
+      },
+      {
+       "wartosc": "wymaga_walidacji",
+       "liczba": 28
+      }
+     ],
+     "bez_wartosci": 2885216,
+     "wypelnienie": "9,0%",
+     "uwaga": "status rekordu w bazie, NIE status prawny orzeczenia z par. 5 specyfikacji"
+    },
+    "sad": {
+     "zrodlo": "orzeczenia.sad",
+     "zbior": "otwarty",
+     "podpowiedzi": "wylacznie z faset",
+     "czas_group_by_s": 222.7,
+     "indeks": null,
+     "top12": [
+      {
+       "wartosc": "Wojewódzki Sąd Administracyjny",
+       "liczba": 1202395
+      },
+      {
+       "wartosc": "Naczelny Sąd Administracyjny",
+       "liczba": 445680
+      },
+      {
+       "wartosc": "Sąd Najwyższy",
+       "liczba": 202892
+      },
+      {
+       "wartosc": "Sąd powszechny",
+       "liczba": 201323
+      },
+      {
+       "wartosc": "Wojewódzki Sąd Administracyjny w Warszawie",
+       "liczba": 155494
+      },
+      {
+       "wartosc": "Sąd Okręgowy",
+       "liczba": 82181
+      },
+      {
+       "wartosc": "Sąd Apelacyjny",
+       "liczba": 59077
+      },
+      {
+       "wartosc": "Wojewódzki Sąd Administracyjny we Wrocławiu",
+       "liczba": 52747
+      },
+      {
+       "wartosc": "Wojewódzki Sąd Administracyjny w Gliwicach",
+       "liczba": 51109
+      },
+      {
+       "wartosc": "Dyrektor Izby Skarbowej w Warszawie",
+       "liczba": 41738
+      },
+      {
+       "wartosc": "Dyrektor Izby Skarbowej w Katowicach",
+       "liczba": 41243
+      },
+      {
+       "wartosc": "Wojewódzki Sąd Administracyjny w Poznaniu",
+       "liczba": 41156
+      }
+     ],
+     "uwaga": "wartosci 'Dyrektor Izby Skarbowej ...' to organy wydajace interpretacje, nie sady - patrz pole charakter; wartosci ogolne (bez miasta) to rekordy bez rozpoznanej jednostki"
+    },
+    "data": {
+     "zrodlo": "orzeczenia.data_wyroku",
+     "indeks": "ix_orz_data",
+     "postac": "RRRR-MM-DD albo sam rok",
+     "zakres_wejscia": [
+      1900,
+      2100
+     ],
+     "zakres_w_bazie": [
+      1961,
+      2026
+     ],
+     "bez_daty": 261,
+     "rozklad_lat": [
+      {
+       "wartosc": null,
+       "liczba": 57
+      },
+      {
+       "wartosc": "",
+       "liczba": 204
+      },
+      {
+       "wartosc": "1961",
+       "liczba": 1
+      },
+      {
+       "wartosc": "1971",
+       "liczba": 1
+      },
+      {
+       "wartosc": "1972",
+       "liczba": 1
+      },
+      {
+       "wartosc": "1974",
+       "liczba": 1
+      },
+      {
+       "wartosc": "1975",
+       "liczba": 1
+      },
+      {
+       "wartosc": "1982",
+       "liczba": 5
+      },
+      {
+       "wartosc": "1983",
+       "liczba": 1
+      },
+      {
+       "wartosc": "1985",
+       "liczba": 2
+      },
+      {
+       "wartosc": "1986",
+       "liczba": 7
+      },
+      {
+       "wartosc": "1987",
+       "liczba": 10
+      },
+      {
+       "wartosc": "1988",
+       "liczba": 569
+      },
+      {
+       "wartosc": "1989",
+       "liczba": 490
+      },
+      {
+       "wartosc": "1990",
+       "liczba": 412
+      },
+      {
+       "wartosc": "1991",
+       "liczba": 610
+      },
+      {
+       "wartosc": "1992",
+       "liczba": 886
+      },
+      {
+       "wartosc": "1993",
+       "liczba": 1135
+      },
+      {
+       "wartosc": "1994",
+       "liczba": 1724
+      },
+      {
+       "wartosc": "1995",
+       "liczba": 1731
+      },
+      {
+       "wartosc": "1996",
+       "liczba": 1819
+      },
+      {
+       "wartosc": "1997",
+       "liczba": 2388
+      },
+      {
+       "wartosc": "1998",
+       "liczba": 2905
+      },
+      {
+       "wartosc": "1999",
+       "liczba": 2614
+      },
+      {
+       "wartosc": "2000",
+       "liczba": 2934
+      },
+      {
+       "wartosc": "2001",
+       "liczba": 3481
+      },
+      {
+       "wartosc": "2002",
+       "liczba": 3232
+      },
+      {
+       "wartosc": "2003",
+       "liczba": 2839
+      },
+      {
+       "wartosc": "2004",
+       "liczba": 69099
+      },
+      {
+       "wartosc": "2005",
+       "liczba": 83812
+      },
+      {
+       "wartosc": "2006",
+       "liczba": 83150
+      },
+      {
+       "wartosc": "2007",
+       "liczba": 100499
+      },
+      {
+       "wartosc": "2008",
+       "liczba": 160571
+      },
+      {
+       "wartosc": "2009",
+       "liczba": 169590
+      },
+      {
+       "wartosc": "2010",
+       "liczba": 184983
+      },
+      {
+       "wartosc": "2011",
+       "liczba": 200896
+      },
+      {
+       "wartosc": "2012",
+       "liczba": 218052
+      },
+      {
+       "wartosc": "2013",
+       "liczba": 274260
+      },
+      {
+       "wartosc": "2014",
+       "liczba": 307789
+      },
+      {
+       "wartosc": "2015",
+       "liczba": 277594
+      },
+      {
+       "wartosc": "2016",
+       "liczba": 225458
+      },
+      {
+       "wartosc": "2017",
+       "liczba": 208625
+      },
+      {
+       "wartosc": "2018",
+       "liczba": 166545
+      },
+      {
+       "wartosc": "2019",
+       "liczba": 124736
+      },
+      {
+       "wartosc": "2020",
+       "liczba": 95993
+      },
+      {
+       "wartosc": "2021",
+       "liczba": 47454
+      },
+      {
+       "wartosc": "2022",
+       "liczba": 30929
+      },
+      {
+       "wartosc": "2023",
+       "liczba": 34050
+      },
+      {
+       "wartosc": "2024",
+       "liczba": 32136
+      },
+      {
+       "wartosc": "2025",
+       "liczba": 28620
+      },
+      {
+       "wartosc": "2026",
+       "liczba": 14392
+      }
+     ]
+    },
+    "zrodlo_rekordu": {
+     "zrodlo": "orzeczenia.zrodlo",
+     "indeks": "idx_orz_zrodlo",
+     "wartosci": [
+      {
+       "wartosc": "standardyprawa",
+       "liczba": 1944063
+      },
+      {
+       "wartosc": "archiwum-danaco",
+       "liczba": 800237
+      },
+      {
+       "wartosc": "eureka",
+       "liczba": 198254
+      },
+      {
+       "wartosc": "sn",
+       "liczba": 136613
+      },
+      {
+       "wartosc": "portalms",
+       "liczba": 83667
+      },
+      {
+       "wartosc": "korpus-md",
+       "liczba": 4291
+      },
+      {
+       "wartosc": "saos",
+       "liczba": 1287
+      },
+      {
+       "wartosc": "tk",
+       "liczba": 564
+      }
+     ],
+     "usterka": "21 wierszy postaci 'standardyprawa:<ID>' - porownywac czlon przed dwukropkiem"
+    }
+   },
+   "komentarze": {
+    "akt": {
+     "zrodlo": "komentarze.kodeks",
+     "zbior": "zamkniety",
+     "indeks": "idx_kom_przepis",
+     "wartosci": [
+      {
+       "wartosc": "KC",
+       "liczba": 992
+      },
+      {
+       "wartosc": "KPC",
+       "liczba": 572
+      },
+      {
+       "wartosc": "KK",
+       "liczba": 448
+      },
+      {
+       "wartosc": "KPK",
+       "liczba": 398
+      },
+      {
+       "wartosc": "KKW",
+       "liczba": 395
+      },
+      {
+       "wartosc": "KPA",
+       "liczba": 226
+      },
+      {
+       "wartosc": "USUS",
+       "liczba": 200
+      },
+      {
+       "wartosc": "RachunkU",
+       "liczba": 51
+      },
+      {
+       "wartosc": "KC_PRZYP",
+       "liczba": 25
+      },
+      {
+       "wartosc": "USNP",
+       "liczba": 20
+      },
+      {
+       "wartosc": "KPC_PRZYP",
+       "liczba": 14
+      },
+      {
+       "wartosc": "PWKK",
+       "liczba": 11
+      },
+      {
+       "wartosc": "KPK_OPRAC",
+       "liczba": 7
+      },
+      {
+       "wartosc": "UKSC",
+       "liczba": 4
+      },
+      {
+       "wartosc": "UKWH",
+       "liczba": 3
+      },
+      {
+       "wartosc": "USNP_PRZYP",
+       "liczba": 3
+      },
+      {
+       "wartosc": "UDE",
+       "liczba": 2
+      },
+      {
+       "wartosc": "KKS",
+       "liczba": 1
+      },
+      {
+       "wartosc": "KK_PRZYP",
+       "liczba": 1
+      },
+      {
+       "wartosc": "KSH",
+       "liczba": 1
+      },
+      {
+       "wartosc": "PrAut",
+       "liczba": 1
+      },
+      {
+       "wartosc": "UODO",
+       "liczba": 1
+      },
+      {
+       "wartosc": "UPNO",
+       "liczba": 1
+      },
+      {
+       "wartosc": "USUS_PRZYP",
+       "liczba": 1
+      }
+     ],
+     "uwaga": "sufiksy _PRZYP i _OPRAC to przypisy i opracowania, nie komentarze do kodeksu"
+    },
+    "autor": {
+     "zrodlo": "komentarze.autor",
+     "zbior": "zamkniety",
+     "indeks": "idx_kom_autor",
+     "liczba_wartosci": 51
+    },
+    "rok": {
+     "zrodlo": "komentarze.rok_wydania",
+     "zbior": "zamkniety",
+     "wartosci": [
+      {
+       "wartosc": "2005",
+       "liczba": 1
+      },
+      {
+       "wartosc": "2012",
+       "liczba": 1
+      },
+      {
+       "wartosc": "2013",
+       "liczba": 2
+      },
+      {
+       "wartosc": "2014",
+       "liczba": 2
+      },
+      {
+       "wartosc": "2015",
+       "liczba": 3
+      },
+      {
+       "wartosc": "2016",
+       "liczba": 4
+      },
+      {
+       "wartosc": "2017",
+       "liczba": 4
+      },
+      {
+       "wartosc": "2019",
+       "liczba": 2
+      },
+      {
+       "wartosc": "2020",
+       "liczba": 6
+      },
+      {
+       "wartosc": "2021",
+       "liczba": 2
+      },
+      {
+       "wartosc": "2022",
+       "liczba": 1
+      },
+      {
+       "wartosc": "2023",
+       "liczba": 5
+      },
+      {
+       "wartosc": "2024",
+       "liczba": 4
+      },
+      {
+       "wartosc": "2025",
+       "liczba": 155
+      },
+      {
+       "wartosc": "2026",
+       "liczba": 627
+      }
+     ],
+     "bez_wartosci": 2559
+    },
+    "wydawnictwo": {
+     "zrodlo": "komentarze.wydawnictwo",
+     "zbior": "zamkniety",
+     "wartosci": [
+      {
+       "wartosc": "Danaco LEX",
+       "liczba": 811
+      },
+      {
+       "wartosc": "WK",
+       "liczba": 5
+      },
+      {
+       "wartosc": "LEX",
+       "liczba": 3
+      }
+     ],
+     "bez_wartosci": 2559,
+     "ostrzezenie": "filtr obejmuje 24% zbioru"
+    },
+    "kompletnosc": {
+     "zrodlo": "komentarze.kompletnosc",
+     "wartosci": [
+      {
+       "wartosc": "full",
+       "liczba": 59
+      },
+      {
+       "wartosc": "fragment",
+       "liczba": 39
+      }
+     ],
+     "bez_wartosci": 3280
+    }
+   },
+   "linie": {
+    "galaz": {
+     "zrodlo": "linie.dziedzina",
+     "zbior": "zamkniety",
+     "wartosci": [
+      {
+       "wartosc": "administracyjne",
+       "liczba": 539
+      },
+      {
+       "wartosc": "cywilne",
+       "liczba": 327
+      },
+      {
+       "wartosc": "karne",
+       "liczba": 74
+      },
+      {
+       "wartosc": "zamówienia publiczne",
+       "liczba": 31
+      },
+      {
+       "wartosc": "pracy i ubezpieczeń",
+       "liczba": 27
+      }
+     ],
+     "bez_wartosci": 117,
+     "uwaga": "zapis rozni sie od akty.dziedzina (spacje i ogonki) - normalizowac przez _dziedzina_norm"
+    },
+    "stan": {
+     "zrodlo": "linie.status",
+     "wartosci": [
+      {
+       "wartosc": "aktualna",
+       "liczba": 1115
+      }
+     ],
+     "ostrzezenie": "jedna wartosc dla wszystkich 1115 wierszy - filtr ustalona/sporna bez pokrycia w bazie"
+    },
+    "liczba_orzeczen": {
+     "zrodlo": "linie.liczba_cytowanych",
+     "postac": "przedzial od/do",
+     "zakres": [
+      0,
+      57
+     ],
+     "liczba_pogladow_zakres": [
+      0,
+      7
+     ]
+    },
+    "okres": {
+     "zrodlo": "linie.rok",
+     "wartosci": [
+      {
+       "wartosc": "2014",
+       "liczba": 12
+      },
+      {
+       "wartosc": "2015",
+       "liczba": 4
+      },
+      {
+       "wartosc": "2016",
+       "liczba": 3
+      },
+      {
+       "wartosc": "2017",
+       "liczba": 7
+      },
+      {
+       "wartosc": "2018",
+       "liczba": 3
+      },
+      {
+       "wartosc": "2019",
+       "liczba": 9
+      },
+      {
+       "wartosc": "2020",
+       "liczba": 9
+      },
+      {
+       "wartosc": "2021",
+       "liczba": 8
+      },
+      {
+       "wartosc": "2022",
+       "liczba": 6
+      },
+      {
+       "wartosc": "2026",
+       "liczba": 1054
+      }
+     ],
+     "uwaga": "rok publikacji linii, nie okres orzeczen - filtr 'okres' wymaga pol okres_od/okres_do"
+    }
+   }
+  }
+ },
+ "budzet": {
+  "rundy_maks": 6,
+  "rundy_maks_zlozone": 10,
+  "czas_do_pierwszego_wyniku_s": 20,
+  "czas_calkowity_s": 90,
+  "brak_postepu_rund": 2,
+  "pytania_maks_sesja": 2,
+  "pytania_maks_tura": 1,
+  "pytanie_ttl_s": 120,
+  "prog_dopytania": 0.5,
+  "limit_domyslny": 12,
+  "limit_maks": 50,
+  "limit_sumaryczny_rundy": 60,
+  "wywolan_szukaj_maks": 24,
+  "wywolan_modelu_maks": 10,
+  "tokeny_wejscie_maks": 120000,
+  "tokeny_wyjscie_maks": 8000,
+  "tokeny_material_maks": 90000,
+  "okno_chunkow": 3,
+  "sesja_ttl_s": 900,
+  "bufor_ramek": 500,
+  "sse_retry_ms": 3000,
+  "sse_puls_s": 15,
+  "poprawek_walidatora_maks": 1,
+  "parafraza_prog": 0.6,
+  "rundy_rownolegle_maks": 2,
+  "miejsce_konfiguracji": "kontrakt.json -> budzet; nadpisanie DANACO_LEX_ROZMOWA_<NAZWA>",
+  "log_nadpisan": "serwer przy starcie loguje kazda wartosc nadpisana",
+  "podzial_wywolan_modelu": {
+   "rozbior": 1,
+   "rundy": 6,
+   "reranking": 2,
+   "omowienie": 1
+  }
+ },
+ "co_rozstrzyga": [
+  "maszyne stanow z przejsciami awaryjnymi i tekstem powodu zakonczenia",
+  "transport SSE: ramka, numeracja, puls, wznowienie Last-Event-ID, cztery trasy",
+  "komplet komunikatow z typami, obowiazkowoscia i przykladami",
+  "sygnature szukaj() z filtrami, zwrotem i fasetami oraz jawna liste brakow API",
+  "identyfikator trafienia weryfikowalny jednym SELECT po indeksie",
+  "schemat odpowiedzi analitycznej wymuszajacy objetosc i przypisy struktura, nie promptem",
+  "walidator U2: zbiory, wzorce, naruszenia, rekomendacje z uzasadnieniem, testy",
+  "wszystkie pola par. 10 specyfikacji z typem, obowiazkowoscia i pochodzeniem",
+  "slowniki wartosci filtrow odczytane z bazy, z liczbami i ostrzezeniami",
+  "budzety liczbowo, z miejscem konfiguracji i zachowaniem po przekroczeniu"
+ ],
+ "czego_nie_rozstrzyga": [
+  {
+   "co": "wybor konkretnych modeli do czterech rol",
+   "dlaczego": "zalezy od kont i limitow, ktore zmieniaja sie niezaleznie od kodu"
+  },
+  {
+   "co": "ksztalt interfejsu (panel dwukolumnowy, Custom Highlight API, czytnik aktu)",
+   "dlaczego": "kontrakt daje im dane, nie narzuca ukladu"
+  },
+  {
+   "co": "algorytm rerankingu",
+   "dlaczego": "silnik ma wlasne RRF; kontrakt ustala tylko, ze reranking jest osobnym krokiem"
+  },
+  {
+   "co": "tresc promptow",
+   "dlaczego": "par. 3 specyfikacji wymaga wymuszenia schematem wyjscia, nie promptem"
+  },
+  {
+   "co": "sposob uzupelnienia brakow z braki_w_bazie",
+   "dlaczego": "rozstrzyga kolejka poobiektowa po zakonczeniu wektoryzacji"
+  },
+  {
+   "co": "pelny wykaz nazw sadow i 37 944 skrotow aktow",
+   "dlaczego": "zbiory otwarte; model dobiera je wylacznie z faset, nigdy z pamieci"
+  },
+  {
+   "co": "migracja schematu bazy",
+   "dlaczego": "trzy biegi pisarza (wektoryzacja, odsiew, wersje) sa nietykalne"
+  }
+ ]
+}
