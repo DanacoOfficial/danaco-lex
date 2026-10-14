@@ -1,6 +1,6 @@
 [Unit]
 Description=Danaco LEX — API v2 zgodne z api_lex.py nad PostgreSQL lex (127.0.0.1:8761) · Danaco Core CRS
-Documentation=file:///danaco/projekty/danaco-lex/dokumentacja/SRODOWISKO-PRODUKCYJNE.md
+Documentation=file:///danaco-projects/danaco-lex/most/UWAGA-NIEPELNA-BAZA.md
 After=network.target danaco-postgresql-18.service
 Wants=danaco-postgresql-18.service
 
@@ -8,16 +8,16 @@ Wants=danaco-postgresql-18.service
 Type=simple
 User=danaco-serwis
 Group=danaco-projekty
-WorkingDirectory=/danaco/projekty/danaco-lex/most
+WorkingDirectory=/danaco-server/danaco-projects/danaco-lex/repositories/danaco-lex/most
 EnvironmentFile=/etc/danaco/api-lex.env
-ExecStart=/danaco/projekty/danaco-core/.venv-most/bin/python /danaco/projekty/danaco-lex/most/api_lex_v2.py
+ExecStart=/danaco-server/danaco-services/runtimes/venv-most/app/bin/python /danaco-server/danaco-projects/danaco-lex/repositories/danaco-lex/most/api_lex_v2.py
 Restart=always
 RestartSec=3
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
 ProtectHome=true
-ReadOnlyPaths=/danaco/projekty/danaco-lex/most /danaco/projekty/danaco-core/.venv-most
+ReadOnlyPaths=/danaco-server/danaco-projects/danaco-lex/repositories/danaco-lex/most /danaco-server/danaco-services/runtimes/venv-most/app
 
 [Install]
 WantedBy=multi-user.target

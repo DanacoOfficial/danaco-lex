@@ -6,13 +6,13 @@ Danaco LEX — cienki klient HTTP API LEX (konsolidacja 05.09.2026)
 
 Od 05.09.2026 indeks wyszukiwania LEX (faiss + magazyn wektorów + ONNX, ~4,7 GB
 w pamięci) trzyma WYŁĄCZNIE jeden proces: usługa danaco-lex-api
-(api_lex.py, 10.66.0.2:8761). Witryna lex-web i mosty MCP nie budują już
+(dziś api_lex_v2.py, 127.0.0.1:8761). Witryna lex-web i mosty MCP nie budują już
 własnego `LexNavigator` — pytają API tym klientem.
 
 Zasady:
   • zero zależności poza biblioteką standardową (urllib),
   • token systemowy z DANACO_LEX_TOKEN (jednostki systemd: EnvironmentFile=
-    /srv/danaco/baza-lex/api/.env); brak tokenu = odmowa startu (fail-closed),
+    /etc/danaco/most-<nazwa>.env); brak tokenu = odmowa startu (fail-closed),
   • każdy błąd (sieć, limit czasu, kod HTTP, zły JSON, zerwana odpowiedź
     w połowie ciała) wraca jako {"blad": "..."} — klient NIGDY nie rzuca
     wyjątku do wywołującego (końcowe `except Exception`, naprawy 05.09.2026),
@@ -20,7 +20,7 @@ Zasady:
   • bez własnego semafora: bramkę współbieżności ma api_lex (DANACO_LEX_ROWNOLEGLE).
 
 Zmienne środowiskowe:
-  DANACO_LEX_API_URL          domyślnie http://10.66.0.2:8761
+  DANACO_LEX_API_URL          domyślnie http://127.0.0.1:8761
   DANACO_LEX_TOKEN            wymagany
   DANACO_LEX_KLIENT_LIMIT_S   limit czasu wyszukiwań (domyślnie 60 s)
   DANACO_LEX_KLIENT_ODCZYT_S  limit czasu odczytów po kluczu (domyślnie 10 s)
@@ -52,7 +52,7 @@ class KlientLexApi:
             raise BrakTokenu(
                 "DANACO_LEX_TOKEN nie jest ustawiony — klient API LEX odmawia "
                 "startu. Jednostka systemd powinna mieć "
-                "EnvironmentFile=/srv/danaco/baza-lex/api/.env")
+                "EnvironmentFile=/etc/danaco/most-<nazwa>.env")
         self.limit_szukania = float(os.environ.get("DANACO_LEX_KLIENT_LIMIT_S", "60"))
         self.limit_odczytu = float(os.environ.get("DANACO_LEX_KLIENT_ODCZYT_S", "10"))
 

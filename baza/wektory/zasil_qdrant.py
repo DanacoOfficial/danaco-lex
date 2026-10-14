@@ -19,11 +19,11 @@ KORZEN = Path(__file__).resolve().parents[2]
 W = KORZEN / "zrodla_biblioteka" / "wyciag" / "wektory"
 QDRANT = "http://127.0.0.1:6333"
 def _naglowki_qdrant() -> dict:
-    """Nagłówek api-key Qdranta: LEX_QDRANT_KLUCZ albo wiersz QDRANT__SERVICE__API_KEY= z /danaco-server/danaco-config/secrets/danaco-lex/qdrant.env."""
+    """Nagłówek api-key Qdranta: LEX_QDRANT_KLUCZ albo wiersz QDRANT__SERVICE__API_KEY= z /etc/danaco/secrets/danaco-lex/qdrant.env."""
     klucz = os.environ.get("LEX_QDRANT_KLUCZ", "")
     if not klucz:
         try:
-            with open(os.environ.get("LEX_QDRANT_KLUCZ_PLIK", "/danaco-server/danaco-config/secrets/danaco-lex/qdrant.env"), encoding="utf-8") as plik:
+            with open(os.environ.get("LEX_QDRANT_KLUCZ_PLIK", "/etc/danaco/secrets/danaco-lex/qdrant.env"), encoding="utf-8") as plik:
                 for wiersz in plik:
                     if wiersz.startswith("QDRANT__SERVICE__API_KEY="):
                         klucz = wiersz.split("=", 1)[1].strip()

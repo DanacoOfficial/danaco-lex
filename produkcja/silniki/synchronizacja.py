@@ -28,7 +28,7 @@ Trzy twarde warunki (wszystkie z potknięć 15.09.2026):
      ciche i bezskuteczne — najgorszy rodzaj awarii. Wymaga jawnego potwierdzenia
      `--usluga-czyta-alias`, które ustawia się dopiero po przełączeniu usługi.
 
-    /danaco/programy/srodowiska/lex/bin/python3 produkcja/silniki/synchronizacja.py --sucho --schematy akty,wspolne
+    /danaco-server/danaco-projects/danaco-lex/.venv-lex/srodowisko/bin/python3 produkcja/silniki/synchronizacja.py --sucho --schematy akty,wspolne
     …/synchronizacja.py --qdrant --alias przepisy --nowa lex_przepisy_v2 --usluga-czyta-alias --zatwierdz
     …/synchronizacja.py --schematy akty,wspolne --zatwierdz
     …/synchronizacja.py --sprzataj --schematy akty,wspolne          # po sprawdzianie wskaźnika
@@ -48,7 +48,7 @@ from pathlib import Path
 
 def _qget(sciezka: str) -> tuple[int, dict]:
     try:
-        with urllib.request.urlopen(f"{QDRANT}{sciezka}", timeout=20) as o:
+        with urllib.request.urlopen(urllib.request.Request(f"{QDRANT}{sciezka}", headers=_naglowki_qdrant()), timeout=20) as o:
             return o.status, json.loads(o.read())
     except urllib.error.HTTPError as e:
         return e.code, {}
@@ -57,7 +57,7 @@ def _qget(sciezka: str) -> tuple[int, dict]:
 def _qpost(sciezka: str, cialo: dict) -> tuple[int, str]:
     req = urllib.request.Request(f"{QDRANT}{sciezka}",
                                  data=json.dumps(cialo).encode(),
-                                 headers={"content-type": "application/json"}, method="POST")
+                                 headers={"content-type": "application/json", **_naglowki_qdrant()}, method="POST")
     try:
         with urllib.request.urlopen(req, timeout=30) as o:
             return o.status, o.read().decode()[:200]
@@ -66,9 +66,22 @@ def _qpost(sciezka: str, cialo: dict) -> tuple[int, str]:
 
 KORZEN = Path(__file__).resolve().parents[2]
 SILNIKI = KORZEN / "produkcja" / "silniki"
-PY_LEX = "/danaco/programy/srodowiska/lex/bin/python3"
+PY_LEX = "/danaco-server/danaco-projects/danaco-lex/.venv-lex/srodowisko/bin/python3"
 QDRANT = os.environ.get("QDRANT_URL", "http://127.0.0.1:6333")
-SRODOWISKO = "/danaco/programy/postgresql-18/srodowisko.sh"
+def _naglowki_qdrant() -> dict:
+    """Nagłówek api-key Qdranta: LEX_QDRANT_KLUCZ albo wiersz QDRANT__SERVICE__API_KEY= z /etc/danaco/secrets/danaco-lex/qdrant.env."""
+    klucz = os.environ.get("LEX_QDRANT_KLUCZ", "")
+    if not klucz:
+        try:
+            with open(os.environ.get("LEX_QDRANT_KLUCZ_PLIK", "/etc/danaco/secrets/danaco-lex/qdrant.env"), encoding="utf-8") as plik:
+                for wiersz in plik:
+                    if wiersz.startswith("QDRANT__SERVICE__API_KEY="):
+                        klucz = wiersz.split("=", 1)[1].strip()
+        except OSError:
+            pass
+    return {"api-key": klucz} if klucz else {}
+
+SRODOWISKO = "/danaco-server/danaco-services/postgresql/app/srodowisko.sh"
 MIGAWKA = Path(os.environ.get("LEX_MIGAWKA", str(KORZEN / "bazy-danych" / "kopie" / "migawka-biezaca")))
 HOST, PORT, USER, BAZA = "127.0.0.1", "5432", "lex_budowa", "lex"
 # Klucz blokady doradczej dla całej operacji zamiany — jeden bieg naraz na całą bazę.

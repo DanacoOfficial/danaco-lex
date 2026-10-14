@@ -5,30 +5,55 @@ i gałęzie prawa, komentarze i linie orzecznicze — działająca zarazem jako 
 i jako repozytorium do ręcznego przeglądania.
 
 Połączenia: PostgreSQL `127.0.0.1:5432` (baza `lex`), Qdrant `127.0.0.1:6333`,
-usługa zapytań `127.0.0.1:8713`.
+usługa zapytań `127.0.0.1:8713`, API LEX `127.0.0.1:8761`, repozytorium prawa `127.0.0.1:8015`.
+
+## Stan
+
+- Biblioteka źródeł (5 453 127 plików `.txt`) jest w naprawie — zgodność plików ze źródłami
+  wydawców nie jest jeszcze potwierdzona.
+- Baza powstaje od nowa z biblioteki. Do tego czasu usługi pracują na niepełnej bazie i ich
+  wyników nie należy traktować jako miarodajnych (`uslugi/UWAGA-NIEPELNA-BAZA.md`).
+- Kopii bazy nie ma, archiwizacja WAL jest wyłączona — `CLAUDE.md`, rozdział „Stan zabezpieczeń”.
 
 ## Układ katalogów
 
 W katalogu projektu stoją wyłącznie cztery rzeczy: biblioteka źródeł, to, co bazę buduje,
-to, co bazę utrzymuje na produkcji, i to, co bazę obsługuje. Nic poza tym — wyniki biegów
-idą poza projekt, a ślad zmian trzyma git i `CHANGELOG.md`.
+to, co bazę utrzymuje na produkcji, i to, co bazę obsługuje. Wyniki biegów idą poza projekt,
+a ślad zmian trzyma git i `CHANGELOG.md`.
 
-| Katalog | Zawartość |
-|---|---|
-| `zrodla_biblioteka/` | **jedyne miejsce materiału źródłowego**, wyłącznie `.txt`, jeden dokument = jeden plik: `akty`, `orzeczenia`, `interpretacje-podatkowe`, `komentarze`, `linie-orzecznicze`, `wzory-pism`, `pismiennictwo`. Zasady, układ i spis braków: `zrodla_biblioteka/README.md`. Zawartość zarządzana przez biegi biblioteki (agenci projektu). |
-| `baza/` | **budowa bazy**: `schematy/`, `segmentacja/`, `normy/`, `biblioteka/`, `wektory/`, `indeksy/`, `czyszczenie/`, `walidacja/`, `kopia/`, `konfiguracja/`, `narzedzia-tekstu/`, `naprawy/`. Zawartość zarządzana przez git (repozytorium projektu). |
-| `bazy-danych/` | **dane produkcyjne**: klaster PostgreSQL, skład Qdranta, archiwum WAL, kopia bazy, sekrety |
-| `produkcja/` | utrzymanie produkcji: `silniki/` (obieg aktualizacji), `bramka/` (wskaźnik trafień — warunek wejścia), `jednostki/` (odpisy systemd), `konfiguracja/`, `aktualizacje/`. Zawartość zarządzana przez git (repozytorium projektu). |
-| `uslugi/` | usługa zapytań na :8713 (`zapytania/`). Zawartość zarządzana przez git (repozytorium projektu). |
-| `most/` | most API nad bazą — ścieżka wkompilowana w jednostki systemd, nie przenosić. Zawartość zarządzana przez git (repozytorium projektu). |
-| `kontrola/` | pomiary: umowa biblioteki, skład aktów, drzewo, zgodność z bazą, oznaczenia jednostek, rozjazd organu, strażnik źródeł, rejestr luk |
-| `dokumentacja/` | reguły obowiązujące, projekt docelowy i wiedza o materiale. Zawartość zarządzana przez git (repozytorium projektu). |
+- `zrodla_biblioteka/` — **jedyne miejsce materiału źródłowego**, wyłącznie `.txt`, jeden dokument
+  = jeden plik: `akty`, `orzeczenia`, `interpretacje-podatkowe`, `komentarze`, `linie-orzecznicze`,
+  `wzory-pism`, `pismiennictwo`. Zasady, układ i spis braków: `zrodla_biblioteka/README.md`.
+  Treść biblioteki jest poza gitem (`.gitignore`); w repozytorium stoi tylko jej opis.
+- `baza/` — **budowa bazy**:
+  - `schematy/` — tabele i schematy PostgreSQL, zakładane przez `zaloz_baze.sh`,
+  - `segmentacja/` — rozbiór aktów na jednostki redakcyjne, rozwiązywanie skrótów, tor dosłowny,
+  - `normy/` — rozbiór normy tezy do jednostek aktu,
+  - `wektory/` — wektory BGE-M3 (ONNX), kolekcje Qdranta i ich kontrola,
+  - `indeksy/` — numery DanacoLex i indeksy btree,
+  - `walidacja/` — sprawdzenia po założeniu bazy,
+  - `kopia/` — kopia zapasowa, sprawdzenie odtworzenia, przycinanie archiwum WAL,
+  - `konfiguracja/` — nastawy serwera i dostęp do klastra,
+  - pliki: `zaloz_baze.sh` (założenie bazy), `nazwy_galezi.py` (skrót publikatora → katalog biblioteki),
+    `skladanie_tekstu_jednolitego.py`, `POLACZENIE.md` (jak połączyć się z bazą).
+- `bazy-danych/` — **dane produkcyjne**: klaster PostgreSQL, skład Qdranta, sekrety oraz katalogi
+  na archiwum WAL i kopię bazy (dziś puste).
+- `produkcja/` — utrzymanie produkcji: `silniki/` (obieg aktualizacji z drogą odwrotu),
+  `bramka/` (wskaźnik trafień — warunek wejścia), `jednostki/` (odpisy jednostek systemd),
+  `aktualizacje/`.
+- `uslugi/` — usługa zapytań na :8713 (`zapytania/`).
+- `most/` — API LEX v2 (:8761), repozytorium prawa dla e-kancelarii (:8015) i mosty MCP;
+  ścieżka wkompilowana w jednostki systemd — nie przenosić.
+- `dokumentacja/` — reguły obowiązujące, decyzje Operatora, projekt docelowy i wiedza o materiale.
 
-### Co powstaje przy budowie
+### Wyniki biegów
 
-Ładowarki i silnik segmentacji liczą pliki pośrednie (TSV, JSONL) w katalogu roboczym
-poza projektem — ścieżkę podaje `baza/miejsca.py`. W całości odtwarzają się z biblioteki
-i z bazy. Ręcznie ułożone warstwy poprawek do tego nie należą i leżą w repozytorium
+Ładowarki, segmentacja i pomiary piszą wykazy (TSV, JSONL) poza gitem, w katalogu biegów
+`biegi/` projektu (`/danaco-server/danaco-projects/danaco-lex/biegi`, od przeprowadzki katalogów 05.10.2026;
+inną ścieżkę podaje zmienna `$DANACO_LEX_ROBOCZE`, `baza/miejsca.py`). W całości odtwarzają się
+z biblioteki i z bazy. Wyjątek: w tym samym katalogu leżą kopie plików biblioteki sprzed każdej
+zmiany (`zdjete/<data>-<powód>/`; od 07.10.2026 dotychczasowe kopie w `zrodla-oryginaly-sprzed-napraw-2026-09/`) — to jedyna droga cofnięcia napraw biblioteki,
+tego katalogu nie czyścić. Ręcznie ułożone warstwy poprawek leżą w repozytorium
 (`baza/segmentacja/skroty/`).
 
 ### Odwołania do napraw w opisach
@@ -50,15 +75,15 @@ nie przepisanie danych. Pełne brzmienie w `CLAUDE.md`.
 ## Zasada nadrzędna
 
 **Nic nie trafia na dysk systemowy.** Cały materiał, wytwory i katalogi danych usług
-leżą na partycji danych, w katalogu projektu.
+leżą na partycji danych (`/danaco-server/danaco-projects`) — w katalogu projektu albo w katalogu biegów.
 
 ## Gdzie zacząć czytanie
 
 1. `CLAUDE.md` — zasady pracy nad bazą i wejścia na produkcję
 2. `zrodla_biblioteka/README.md` — zasady biblioteki, układ gałęzi i spis braków
 3. `CHANGELOG.md` — co zrobiono i kiedy
-4. `dokumentacja/ZRODLA-ZAMKNIECIE-I-UKLAD.md` — stan źródeł i czego brakuje
-5. `dokumentacja/REJESTR-LUK.md` — co w bazie jest niedomknięte
+4. `dokumentacja/DECYZJE-OPERATORA.md` — rejestr decyzji Operatora
+5. `dokumentacja/ZRODLA-ZAMKNIECIE-I-UKLAD.md` — stan źródeł i czego brakuje
 6. `dokumentacja/DRZEWO-BIBLIOTEKI.md` — spis materiału źródłowego
 
 Danaco Core CRS v1.1.0 / © Danaco Holding Group

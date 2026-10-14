@@ -15,8 +15,8 @@ Poprzednia migawka jest podmieniana atomowo: nowa powstaje obok, po sukcesie
 katalog docelowy jest zamieniany. Dzięki temu przerwany bieg nie zostawia bazy
 bez ważnej migawki.
 
-    /danaco/programy/srodowiska/lex/bin/python3 produkcja/silniki/migawka.py
-    /danaco/programy/srodowiska/lex/bin/python3 produkcja/silniki/migawka.py --sprawdz
+    /danaco-server/danaco-projects/danaco-lex/.venv-lex/srodowisko/bin/python3 produkcja/silniki/migawka.py
+    /danaco-server/danaco-projects/danaco-lex/.venv-lex/srodowisko/bin/python3 produkcja/silniki/migawka.py --sprawdz
 """
 from __future__ import annotations
 
@@ -37,8 +37,21 @@ DSN_PORT = "5432"
 DSN_DB = "lex"
 DSN_USER = "lex_budowa"
 QDRANT = os.environ.get("QDRANT_URL", "http://127.0.0.1:6333")
+def _naglowki_qdrant() -> dict:
+    """Nagłówek api-key Qdranta: LEX_QDRANT_KLUCZ albo wiersz QDRANT__SERVICE__API_KEY= z /etc/danaco/secrets/danaco-lex/qdrant.env."""
+    klucz = os.environ.get("LEX_QDRANT_KLUCZ", "")
+    if not klucz:
+        try:
+            with open(os.environ.get("LEX_QDRANT_KLUCZ_PLIK", "/etc/danaco/secrets/danaco-lex/qdrant.env"), encoding="utf-8") as plik:
+                for wiersz in plik:
+                    if wiersz.startswith("QDRANT__SERVICE__API_KEY="):
+                        klucz = wiersz.split("=", 1)[1].strip()
+        except OSError:
+            pass
+    return {"api-key": klucz} if klucz else {}
+
 KOLEKCJE = ["lex_akty", "lex_przepisy", "lex_tezy", "lex_orzeczenia"]
-SRODOWISKO = "/danaco/programy/postgresql-18/srodowisko.sh"
+SRODOWISKO = "/danaco-server/danaco-services/postgresql/app/srodowisko.sh"
 
 
 def _psql_env() -> dict:
@@ -88,19 +101,19 @@ def zrzut_qdrant(kat: Path) -> list[str]:
     zrobione = []
     for nazwa in KOLEKCJE:
         try:
-            with urllib.request.urlopen(f"{QDRANT}/collections/{nazwa}", timeout=10) as o:
+            with urllib.request.urlopen(urllib.request.Request(f"{QDRANT}/collections/{nazwa}", headers=_naglowki_qdrant()), timeout=10) as o:
                 if o.status != 200:
                     continue
         except Exception:
             continue
         req = urllib.request.Request(
-            f"{QDRANT}/collections/{nazwa}/snapshots", method="POST")
+            f"{QDRANT}/collections/{nazwa}/snapshots", headers=_naglowki_qdrant(), method="POST")
         try:
             with urllib.request.urlopen(req, timeout=300) as o:
                 odp = json.loads(o.read())
             nazwa_migawki = odp["result"]["name"]
-            with urllib.request.urlopen(
-                f"{QDRANT}/collections/{nazwa}/snapshots/{nazwa_migawki}", timeout=600
+            with urllib.request.urlopen(urllib.request.Request(
+                f"{QDRANT}/collections/{nazwa}/snapshots/{nazwa_migawki}", headers=_naglowki_qdrant()), timeout=600
             ) as o:
                 (kat / f"{nazwa}.snapshot").write_bytes(o.read())
             zrobione.append(nazwa)

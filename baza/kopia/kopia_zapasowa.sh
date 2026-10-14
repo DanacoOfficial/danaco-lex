@@ -16,7 +16,7 @@
 set -uo pipefail
 
 PROJEKT=/danaco-server/danaco-projects/danaco-lex
-KORZEN=${KOPIA_KORZEN:-/danaco/projekty/danaco-lex/bazy-danych/kopie}
+KORZEN=${KOPIA_KORZEN:-/danaco-server/danaco-projects/danaco-lex/bazy-danych/kopie}
 STEMPEL=${KOPIA_STEMPEL:-$(date -u +%Y%m%dT%H%M%SZ)}
 KOPIA="$KORZEN/$STEMPEL"
 # Minimalny zapas wolnego miejsca na /danaco, poniżej którego etap się nie zaczyna.
@@ -29,17 +29,28 @@ DSN_PORT=5432
 DSN_BAZA="lex"
 DSN_UZYTKOWNIK=${PGUSER_KOPIA:-lex_budowa}
 QDRANT=http://127.0.0.1:6333
+# Klucz API Qdranta z pliku sekretu (ten sam czyta kontener); nagłówek idzie do curl przez deskryptor, nie przez argumenty procesu.
+PLIK_KLUCZA_QDRANT=${LEX_QDRANT_KLUCZ_PLIK:-/danaco-server/danaco-config/secrets/danaco-lex/qdrant.env}
+qcurl() {
+	local klucz
+	klucz=$(sed -n 's/^QDRANT__SERVICE__API_KEY=//p' "$PLIK_KLUCZA_QDRANT" 2>/dev/null)
+	if [ -n "$klucz" ]; then
+		curl -H @<(printf 'api-key: %s\n' "$klucz") "$@"
+	else
+		curl "$@"
+	fi
+}
 # Ile najdłużej czekać na ciszę ładowania przed zrzutem bazy i ile ma trwać cisza (sekundy).
 CZEKAJ_MAX=${CZEKAJ_MAX:-14400}
 CISZA_SEK=${CISZA_SEK:-300}
 
-. /danaco/programy/postgresql-18/srodowisko.sh 2>/dev/null || true
+. /danaco-server/danaco-services/postgresql/app/srodowisko.sh 2>/dev/null || true
 export PGPASSFILE="${PGPASSFILE:-$HOME/.pgpass}"
 
 log() { printf '%s  %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*"; }
 blad() { log "BŁĄD: $*"; echo "$*" >>"$KOPIA/BLEDY.txt"; }
 
-wolne_gb() { df -BG --output=avail /danaco | tail -1 | tr -dc '0-9'; }
+wolne_gb() { df -BG --output=avail /danaco-server/danaco-projects | tail -1 | tr -dc '0-9'; }
 
 sprawdz_miejsce() {
 	local w
@@ -116,7 +127,7 @@ etap_qdrant() {
 	# Kolekcje czytamy z serwera. Wpisane na sztywno „lex_przepisy lex_akty" pomijały
 	# cztery z sześciu kolekcji — kopia obejmuje majątek, nie wybrane szuflady.
 	local kolekcje
-	kolekcje=$(curl -sS "$QDRANT/collections" |
+	kolekcje=$(qcurl -sS "$QDRANT/collections" |
 		python3 -c 'import sys,json; print(" ".join(sorted(k["name"] for k in json.load(sys.stdin)["result"]["collections"])))' 2>/dev/null)
 	if [ -z "${kolekcje:-}" ]; then
 		blad "qdrant: nie udało się odczytać wykazu kolekcji"
@@ -125,22 +136,22 @@ etap_qdrant() {
 	log "kolekcje do zabezpieczenia: $kolekcje"
 	for kol in $kolekcje; do
 		log "migawka Qdrant: $kol"
-		nazwa=$(curl -sS -X POST "$QDRANT/collections/$kol/snapshots?wait=true" |
+		nazwa=$(qcurl -sS -X POST "$QDRANT/collections/$kol/snapshots?wait=true" |
 			python3 -c 'import sys,json; print(json.load(sys.stdin)["result"]["name"])' 2>/dev/null)
 		if [ -z "${nazwa:-}" ]; then
 			blad "qdrant $kol: nie powstała migawka"
 			rc=1
 			continue
 		fi
-		if ! curl -sS -f -o "$KOPIA/qdrant/$nazwa" "$QDRANT/collections/$kol/snapshots/$nazwa"; then
+		if ! qcurl -sS -f -o "$KOPIA/qdrant/$nazwa" "$QDRANT/collections/$kol/snapshots/$nazwa"; then
 			blad "qdrant $kol: pobranie $nazwa"
 			rc=1
 		else
 			log "gotowe $nazwa: $(du -h "$KOPIA/qdrant/$nazwa" | cut -f1)"
 		fi
-		# Kasujemy migawkę po stronie serwera — inaczej zostaje drugi egzemplarz w /danaco/qdrant.
-		curl -sS -X DELETE "$QDRANT/collections/$kol/snapshots/$nazwa" >/dev/null
-		curl -sS "$QDRANT/collections/$kol" >"$KOPIA/qdrant/$kol-opis.json"
+		# Kasujemy migawkę po stronie serwera — inaczej zostaje drugi egzemplarz w bazy-danych/qdrant/storage.
+		qcurl -sS -X DELETE "$QDRANT/collections/$kol/snapshots/$nazwa" >/dev/null
+		qcurl -sS "$QDRANT/collections/$kol" >"$KOPIA/qdrant/$kol-opis.json"
 	done
 	return $rc
 }
@@ -335,7 +346,7 @@ etap_baza_fizyczna() {
 
 	# Od tej chwili przycinanie archiwum WAL ma trzymać wszystko od tego segmentu,
 	# a nie ostatnie szesnaście — inaczej odtworzenie do punktu w czasie nie ma
-	# z czego odtwarzać. Czyta to `produkcja/silniki/przycinaj_wal.sh`.
+	# z czego odtwarzać. Czyta to `baza/kopia/przycinaj_wal.sh`.
 	if [ -n "$od_segmentu" ]; then
 		echo "$od_segmentu" >"$PROJEKT/bazy-danych/wal-archiwum/PUNKT-ODCIECIA"
 		log "punkt odcięcia archiwum WAL ustawiony na $od_segmentu"

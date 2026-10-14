@@ -23,19 +23,21 @@ to JSON, nie ma stron, formularzy ani stylów. Nasłuch wyłącznie na 127.0.0.1
 | `GET /stan` | — | liczby z ostatniego biegu; nigdy nie liczy na żywo |
 
 Uruchomienie:
-    nohup /danaco/programy/srodowiska/wiedza/bin/python -m uslugi.zapytania.usluga \
-        > <katalog biegów>/dzienniki/usluga-zapytan.log 2>&1 &
+    jednostka systemd danaco-lex-zapytania.service (produkcja/jednostki/), ręcznie:
+    lex-zapytania/srodowisko/bin/python -m uslugi.zapytania.usluga --adres 127.0.0.1 --port 8713
 """
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import threading
 import time
 import traceback
 from concurrent import futures
 from dataclasses import dataclass
+from datetime import date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
@@ -52,6 +54,47 @@ DZIENNIK = wspolne.DZIENNIKI / "usluga-zapytan-czasy.jsonl"
 
 # Progi z rozdz. 13.3 — usługa ich nie wymusza, tylko odnotowuje przekroczenie.
 PROG_ADRESOWANE_MS = 10.0
+
+
+class BladZadania(ValueError):
+    """Błąd po stronie pytającego — odpowiedź 400, nie 500 (07.10.2026, runda 3)."""
+
+
+def _liczba(w, domyslna: int, lo: int, hi: int, pole: str = "limit") -> int:
+    if isinstance(w, list):
+        w = w[0] if w else None
+    if w is None or w == "":
+        return domyslna
+    if isinstance(w, bool):
+        raise BladZadania(f"pole `{pole}` musi być liczbą")
+    try:
+        return max(lo, min(hi, int(w)))
+    except (TypeError, ValueError):
+        raise BladZadania(f"pole `{pole}` musi być liczbą") from None
+
+
+def _data(w, pole: str = "stan_na") -> str | None:
+    if w is None or w == "":
+        return None
+    if not isinstance(w, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", w.strip()):
+        raise BladZadania(f"pole `{pole}` musi być datą RRRR-MM-DD")
+    try:
+        return date.fromisoformat(w.strip()).isoformat()
+    except ValueError:
+        raise BladZadania(f"pole `{pole}` musi być datą RRRR-MM-DD") from None
+
+
+def _kod_bledu(blad: BaseException) -> int:
+    """400 dla błędnych danych wejściowych, 504 dla przekroczonego limitu czasu zapytania."""
+    if isinstance(blad, (BladZadania, json.JSONDecodeError, UnicodeDecodeError)):
+        return 400
+    nazwy = {k.__name__ for k in type(blad).__mro__}
+    if type(blad).__module__.startswith("psycopg"):
+        if "QueryCanceled" in nazwy:
+            return 504
+        if "DataError" in nazwy:
+            return 400
+    return 500
 PROG_OPISOWE_MS = 120.0
 # Złożenie RAG plan liczy osobno: „rząd 20 ms na jednostkę".
 PROG_ZLOZENIA_MS = 20.0
@@ -149,7 +192,7 @@ class Silnik:
         niczego po dwoch milionach wierszy.
         """
         pg = wspolne.postgres()
-        ile = min(int((pytania.get("limit") or ["25"])[0]), 500)
+        ile = _liczba(pytania.get("limit"), 25, 1, 500)
         if not sciezka:
             kat = pg.pytaj("SELECT kod, nazwa, ile FROM wspolne.filtr "
                            "WHERE kategoria='kategorie' ORDER BY ile DESC")
@@ -200,7 +243,7 @@ class Silnik:
         if kategoria not in self.KRYTERIA:
             return {"blad": f"nieznana kategoria: {kategoria}",
                     "dostepne": sorted(self.KRYTERIA)}
-        ile = min(int(pobierz("limit", "20")), 100)
+        ile = _liczba(pobierz("limit", "20"), 20, 1, 100)
         warunki, dane = [], {}
         for nazwa, wzor in self.KRYTERIA[kategoria].items():
             wartosc = pobierz(nazwa)
@@ -219,10 +262,17 @@ class Silnik:
             zrodlo = ("FROM orzecznictwo.orzeczenie o "
                       "LEFT JOIN wspolne.sad s ON s.id = o.sad_id WHERE " + gdzie)
             wynikow = pg.pytaj("SELECT count(*) AS ile " + zrodlo, dane)[0]["ile"]
+            # Zapowiedź (left(tresc)) liczona dopiero po LIMIT: w jednym zapytaniu
+            # PostgreSQL rozpakowywał treść wszystkich 2,8 mln orzeczeń przed
+            # sortowaniem — 14 s, ponad limit 8 s, /zasoby bez kryteriów dawało
+            # 500. Po zmianie 0,2 s (07.10.2026, runda 3).
             wiersze = pg.pytaj(
-                "SELECT o.nr, o.sygnatura, o.data_orzeczenia, o.rodzaj, o.organ, "
-                "       s.nazwa AS sad, left(o.tresc, 300) AS zapowiedz " + zrodlo +
-                " ORDER BY o.data_orzeczenia DESC NULLS LAST LIMIT %(ile)s", {**dane, "ile": ile})
+                "SELECT w.nr, w.sygnatura, w.data_orzeczenia, w.rodzaj, w.organ, w.sad, "
+                "       left(t.tresc, 300) AS zapowiedz FROM ("
+                "SELECT o.nr, o.sygnatura, o.data_orzeczenia, o.rodzaj, o.organ, s.nazwa AS sad " + zrodlo +
+                " ORDER BY o.data_orzeczenia DESC NULLS LAST LIMIT %(ile)s) w"
+                " JOIN orzecznictwo.orzeczenie t ON t.nr = w.nr"
+                " ORDER BY w.data_orzeczenia DESC NULLS LAST", {**dane, "ile": ile})
             wyniki = [{"nr": wspolne.numer(w["nr"]), "sygnatura": w["sygnatura"],
                        "data": str(w["data_orzeczenia"]) if w["data_orzeczenia"] else None,
                        "rodzaj": w["rodzaj"], "organ": w["organ"], "sad": w["sad"],
@@ -265,7 +315,7 @@ class Silnik:
     def przegladaj(self, sciezka: list[str], pytania: dict) -> dict:
         """Polki przegladania: dziedziny, rodzaje, ustawy kodeksowe, terytorium."""
         pg = wspolne.postgres()
-        ile = min(int((pytania.get("limit") or ["200"])[0]), 1000)
+        ile = _liczba(pytania.get("limit"), 200, 1, 1000)
         if not sciezka:
             wiersze = pg.pytaj(
                 "SELECT kod, nazwa FROM wspolne.polka "
@@ -278,7 +328,7 @@ class Silnik:
                      FROM akty.akt_haslo ah JOIN akty.akt a ON a.id = ah.akt_id
                     WHERE ah.haslo_id = %(h)s AND a.w_mocy
                     ORDER BY a.rok DESC NULLS LAST, a.tytul LIMIT %(ile)s""",
-                {"h": int(sciezka[1]), "ile": ile})
+                {"h": _liczba(sciezka[1], 0, 0, 2**31 - 1, "haslo"), "ile": ile})
             return {"haslo": sciezka[1], "aktow": len(wiersze),
                     "akty": [{"nr": wspolne.numer(w["nr"]) if w["nr"] else None,
                               "eli": w["eli"], "skrot": w["skrot"],
@@ -361,8 +411,14 @@ class Silnik:
             # (powód i liczby: `uslugi/zapytania/tory.py`, nota „tor pełnotekstowy
             # — zdjęty"). Układ równoległy zostaje, bo wróci do niego tor krótkich
             # wektorów po przebudowie.
+            def _tor_wektorowy():
+                try:
+                    return self.wektorowy.szukaj(tekst, kolekcja, limit * 2)
+                finally:
+                    wspolne.zamknij_postgres_watku()
+
             zadania = {
-                "wektorowy": lambda: self.wektorowy.szukaj(tekst, kolekcja, limit * 2),
+                "wektorowy": _tor_wektorowy,
             }
             with futures.ThreadPoolExecutor(max_workers=len(zadania)) as pula:
                 zlecone = {nazwa: pula.submit(bieg) for nazwa, bieg in zadania.items()}
@@ -382,6 +438,11 @@ class Silnik:
             if zloz_rag and pozycja.trafienie.rodzaj == "jednostka":
                 klucz = self._klucz(pozycja.trafienie, r)
                 obiekt = zlozenie.zloz(self.sklad, klucz, stan_na, orzeczen=orzeczen)
+                if obiekt is None:
+                    zapasowy = self._klucz_po_eli(pozycja.trafienie, klucz)
+                    if zapasowy is not None:
+                        klucz = zapasowy
+                        obiekt = zlozenie.zloz(self.sklad, klucz, stan_na, orzeczen=orzeczen)
                 if obiekt is not None:
                     wpis.update(obiekt)
                 else:
@@ -444,6 +505,38 @@ class Silnik:
             numer = zlozenie._numer_z_oznaczenia(trafienie.etykieta.split("·")[0])
         return zlozenie.KluczJednostki(skrot, rz.norm_jednostka(numer) if numer else None,
                                        eli=eli)
+
+    def _klucz_po_eli(self, trafienie: tory.Trafienie,
+                      klucz: zlozenie.KluczJednostki) -> zlozenie.KluczJednostki | None:
+        """Klucz zapasowy trafienia wektorowego: ELI z ładunku i numer, jaki nosi baza.
+
+        Ładunek wektorów trzyma skrót aktu z dawnej lex.db („KRO”, „DU/1964/93”,
+        „ORDYNACJA-PODATKOWA”), a `akty.akt.skrot` inny („KRIO”) albo żaden.
+        Złożenie po skrócie nie znajdowało wtedy jednostki, a most API gubił
+        trafienie w całości: „władza rodzicielska” i „rozwód z orzeczeniem
+        o winie” dawały pusty wynik, choć wektor trafił w art. 93 i 57 KRO
+        (07.10.2026). ELI ładunku jest tożsamością aktu; numer bierzemy dokładny,
+        a gdy go nie ma — spłaszczony („613” w etykiecie to `61^3` w bazie).
+        """
+        if trafienie.tor == "dosłowny" or not trafienie.eli or not klucz.numer_norm:
+            return None
+        if wspolne.tryb() != "postgresql":
+            return None
+        w = wspolne.schemat
+        numer = klucz.numer_norm
+        wiersze = wspolne.postgres().pytaj(
+            f"""SELECT j.numer_kanon
+                FROM {w('akty')}.jednostka j
+                JOIN {w('akty')}.akt a ON a.id = j.akt_id
+                WHERE a.eli = %(eli)s
+                  AND (j.numer_kanon = %(numer)s OR replace(j.numer_kanon, '^', '') = %(numer)s)
+                ORDER BY (j.numer_kanon = %(numer)s) DESC, j.pozycja
+                LIMIT 1""",
+            {"eli": trafienie.eli, "numer": numer},
+        )
+        if not wiersze:
+            return None
+        return zlozenie.KluczJednostki(None, wiersze[0]["numer_kanon"], eli=trafienie.eli)
 
     def _do_dziennika(self, odpowiedz: dict) -> None:
         """Dziennik czasów — z niego liczy się dotrzymanie progów z rozdz. 13.3."""
@@ -552,6 +645,12 @@ SILNIK = Silnik()
 
 
 class Obsluga(BaseHTTPRequestHandler):
+    def finish(self) -> None:
+        try:
+            super().finish()
+        finally:
+            wspolne.zamknij_postgres_watku()
+
     server_version = "DanacoLEX/1.0"
     protocol_version = "HTTP/1.1"
 
@@ -576,10 +675,17 @@ class Obsluga(BaseHTTPRequestHandler):
         czesci = [unquote(c) for c in rozbity.path.strip("/").split("/") if c]
         pytania = parse_qs(rozbity.query)
         try:
+            if any("\x00" in c for c in czesci) or "\x00" in unquote(rozbity.query):
+                raise BladZadania("adres zawiera niedozwolony znak NUL")
             self._kieruj_get(czesci, pytania)
         except Exception as blad:
-            traceback.print_exc()
-            self._blad(500, f"{type(blad).__name__}: {blad}")
+            kod = _kod_bledu(blad)
+            if kod == 500:
+                traceback.print_exc()
+            opis = f"{type(blad).__name__}: {blad}"
+            if kod == 504:
+                opis = "zapytanie przekroczyło limit czasu bazy (8 s) — zawęź kryteria"
+            self._blad(kod, opis)
 
     def _kieruj_get(self, czesci: list[str], pytania: dict) -> None:
         if not czesci or czesci == ["stan"]:
@@ -636,13 +742,17 @@ class Obsluga(BaseHTTPRequestHandler):
             jednostka = czesci[4]
             klucz = _klucz_z_adresu(eli, jednostka)
             if klucz is None:
-                self._blad(400, f"nie rozumiem adresu jednostki „{jednostka}”")
+                # Adres poprawny, a jednostki w akcie nie ma — to 404, nie 400.
+                if re.match(r"^(?:art|par|§)[-.]?\s*\d", jednostka, re.IGNORECASE):
+                    self._blad(404, f"brak jednostki „{jednostka}” w akcie {eli}")
+                else:
+                    self._blad(400, f"nie rozumiem adresu jednostki „{jednostka}”")
                 return
             if len(czesci) == 6 and czesci[5] == "brzmienia":
                 self._odpowiedz(200, {"adres": f"/akty/{eli}/{jednostka}",
                                       "brzmienia": SILNIK.sklad.brzmienia(klucz)})
                 return
-            stan_na = pytania.get("stan_na", [None])[0]
+            stan_na = _data(pytania.get("stan_na", [None])[0])
             obiekt = zlozenie.zloz(SILNIK.sklad, klucz, stan_na)
             self._odpowiedz(200 if obiekt else 404,
                             obiekt or {"blad": f"brak jednostki {jednostka} w akcie {eli}"})
@@ -668,20 +778,27 @@ class Obsluga(BaseHTTPRequestHandler):
         try:
             dlugosc = int(self.headers.get("Content-Length") or 0)
             zadanie = json.loads(self.rfile.read(dlugosc) or b"{}")
-            tekst = (zadanie.get("tekst") or "").strip()
+            if not isinstance(zadanie, dict):
+                raise BladZadania("ciało żądania musi być obiektem JSON")
+            tekst = zadanie.get("tekst")
+            if tekst is not None and not isinstance(tekst, str):
+                raise BladZadania("pole `tekst` musi być tekstem")
+            tekst = (tekst or "").replace("\x00", " ").strip()
             if not tekst:
                 self._blad(400, "pole `tekst` jest wymagane")
                 return
             self._odpowiedz(200, SILNIK.zapytanie(
                 tekst,
-                stan_na=zadanie.get("stan_na"),
-                limit=int(zadanie.get("limit") or 10),
+                stan_na=_data(zadanie.get("stan_na")),
+                limit=_liczba(zadanie.get("limit"), 10, 1, 200),
                 zloz_rag=bool(zadanie.get("zlozenie", True)),
-                orzeczen=int(zadanie.get("orzeczen") or zlozenie.ORZECZEN_NA_STRONE),
+                orzeczen=_liczba(zadanie.get("orzeczen"), zlozenie.ORZECZEN_NA_STRONE, 0, 500, "orzeczen"),
             ))
         except Exception as blad:
-            traceback.print_exc()
-            self._blad(500, f"{type(blad).__name__}: {blad}")
+            kod = _kod_bledu(blad)
+            if kod == 500:
+                traceback.print_exc()
+            self._blad(kod, f"{type(blad).__name__}: {blad}")
 
 
 def _klucz_z_adresu(eli: str, jednostka: str) -> zlozenie.KluczJednostki | None:
@@ -689,10 +806,11 @@ def _klucz_z_adresu(eli: str, jednostka: str) -> zlozenie.KluczJednostki | None:
     import re
     import sqlite3
 
-    m = re.match(r"^(?:art|par|§)[-.]?\s*([0-9]+[a-z]*(?:_\d+)?)$", jednostka, re.IGNORECASE)
+    # Indeks górny w adresie: `art-385_1`, `art-385-1` (slug API), `art-385^1`, `art-385¹`.
+    m = re.match(r"^(?:art|par|§)[-.]?\s*([0-9]+[a-z]*)(?:[-_^](\d+)|([⁰¹²³⁴⁵⁶⁷⁸⁹]+))?$", jednostka, re.IGNORECASE)
     if not m:
         return None
-    numer = rz.norm_jednostka(m.group(1))
+    numer = rz.norm_jednostka(m.group(1) + (f"^{m.group(2)}" if m.group(2) else m.group(3) or ""))
     if wspolne.tryb() == "postgresql":
         # Sam numer jednostki nie jest tożsamością — `art-415` ma kilkaset
         # aktów. Adres rozwiązujemy przez ELI, a skrót aktu dokładamy dla
@@ -738,7 +856,9 @@ def main() -> int:
     a = p.parse_args()
     if a.adres not in ("127.0.0.1", "localhost", "::1"):
         sys.exit("Usługa nasłuchuje wyłącznie na pętli zwrotnej (rozdz. 13.3).")
-    serwer = ThreadingHTTPServer((a.adres, a.port), Obsluga)
+    # Kolejka nasłuchu 128 zamiast domyślnych 5: przy serii równoczesnych
+    # pytań z API i mostów jądro zrywało połączenia (07.10.2026).
+    serwer = type("Serwer", (ThreadingHTTPServer,), {"request_queue_size": 128})((a.adres, a.port), Obsluga)
     print(f"usługa zapytań: http://{a.adres}:{a.port} · skład: {wspolne.tryb()}", flush=True)
     if not a.bez_rozgrzania:
         # Rozgrzanie w wątku pobocznym: gniazdo jest już otwarte, więc agent

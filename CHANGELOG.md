@@ -1,7 +1,140 @@
 # Dziennik zmian — Danaco LEX
 
-Ślad zmian trzyma git i ten plik. Katalogu z rejestrami w projekcie nie ma
-(decyzja Operatora z 21.09.2026).
+Ślad zmian kodu i opisów trzyma git i ten plik. Biblioteka źródeł jest poza gitem — ślad jej
+zmian to kopie sprzed zmiany z `MANIFEST.tsv` w katalogu biegów (`zdjete/<data>-<powód>/`)
+i ten plik. Katalogu z rejestrami w projekcie nie ma (decyzja Operatora z 21.09.2026).
+
+## 07.10.2026
+
+**Obsługa zapytań — poprawki z audytu (weryfikacja, obszar 1).** Treść bazy bez zmian.
+
+- `most/api_lex_v2.py`, `most/repo_prawa_v2.py`: spis i nawigacja jednostek aktu (`/akt_spis`,
+  `/akt_nawigacja`, repozytorium `/akty/{skrot}`, `/struktura/{skrot}`) układane liczbowo
+  (`kolejnosc_naturalna`): kolumna `akty.jednostka.pozycja` jest ułożona jak tekst
+  (29 → 3 → 30 → 300) we wszystkich kodeksach, więc nawigacja podawała złych sąsiadów.
+  Akt z numeracją inną niż arabska zostaje w kolejności z bazy.
+- `most/api_lex_v2.py`: `znajdz_akt` — gdy brak dokładnego trafienia albo trafiony jest tylko akt
+  uchylony, rozstrzyga słownik skrótów usługi zapytań: „Konstytucja RP” i „Konstytucja” dawały
+  „nie odnaleziono aktu” albo Konstytucję MOP, „Konstytucja Rzeczypospolitej Polskiej” —
+  konstytucję z 1921 r.
+- `most/api_lex_v2.py`, `most/repo_prawa_v2.py`: połączenie z PostgreSQL zamykane po każdym
+  żądaniu (po serii 300 żądań zostawało 40 bezczynnych połączeń przy `max_connections` 100);
+  kolejka nasłuchu 128 zamiast 5 także w `uslugi/zapytania/usluga.py` (przy 32 równoczesnych
+  klientach jądro zrywało połączenia).
+- Kopie sprzed zmian: `*.przed-audytu-20261007` obok plików.
+
+**Obsługa zapytań — runda 2 weryfikacji (obszar 1).** Treść bazy bez zmian.
+
+- `uslugi/zapytania/rozbior.py`: `norm_jednostka` zapisuje indeks górny jako `^n`, tak jak
+  `akty.jednostka.numer_kanon` (było `_n`). Każde zapytanie adresowane z indeksem górnym
+  („art. 385¹ kc”, „art. 22¹ kp”) mijało tor dosłowny i dostawało z wektora cudzy przepis
+  (art. 221 Prawa lotniczego, art. 613 Pzp). Próba 60 losowych jednostek z indeksem górnym
+  w ośmiu kodeksach: 60/60 trafień toru dosłownego. Postacie `385_1` i `385[1]` są przyjmowane.
+- `uslugi/zapytania/zlozenie.py`: `_numer_z_oznaczenia` nie gubi indeksu górnego („Art. 680¹”
+  składało się jako art. 680).
+- `uslugi/zapytania/usluga.py`: trafienie wektorowe, którego nie dało się złożyć po skrócie
+  z ładunku („KRO”, „DU/1964/93”, „ORDYNACJA-PODATKOWA” — baza ma „KRIO”, „KC” albo brak skrótu),
+  jest składane po ELI z ładunku i numerze z bazy (dokładnym, a gdy go nie ma — spłaszczonym:
+  „613” → `61^3`). Bez tego 40 ze 125 trafień w 25 zapytaniach opisowych nie miało składu,
+  a API gubiło je w całości: „władza rodzicielska” i „rozwód z orzeczeniem o winie” dawały pusty
+  wynik. Po zmianie 0 ze 125. Adres `/akty/{eli}/art-385-1` (także `art-385^1`, `art-385¹`)
+  rozpoznawany; brak jednostki w akcie daje 404 zamiast 400.
+- `uslugi/wspolne.py`, `uslugi/zapytania/usluga.py`: połączenie wątku z PostgreSQL zamykane na
+  końcu żądania i zadania toru (przy 32 klientach wisiało do 27 bezczynnych połączeń); zapasowa
+  droga przez `psql` dostaje `LD_LIBRARY_PATH` z paczki PostgreSQL (bez niego psql nie startuje).
+- `most/api_lex_v2.py`: `/akt_spis` z `wokol` podanym liczbą dawał 500; pola tekstowe przyjmują
+  liczbę całkowitą („jednostka”: 415); błędny nagłówek Content-Length daje 400.
+- Bramka `wskaznik_trafien.py` po zmianach: A1 1,0; A2 0,985; A3 0,977; B 0,127; C 0,683;
+  D 0,503/0,268 — bez zmian względem pomiaru z 21.09 i z rana.
+
+**Obsługa zapytań — runda 3 weryfikacji (obszar 1).** Treść bazy bez zmian.
+
+- `most/api_lex_v2.py`: filtr `sad` (fragment nazwy sądu, opisany w narzędziu MCP
+  `lex_szukaj_z_parametrami`) dawał 500 UndefinedTable — licznik orzeczeń nie miał złączenia
+  z `wspolne.sad`. Pola dat (`data`, `filtry.data_od`/`data_do`) i znak NUL w polach tekstowych
+  dają 400 zamiast 500 z PostgreSQL (`data_iso`). Filtry `akt`, `autor`, `wydawnictwo`, `status`
+  i `sortowanie` z opisu narzędzia MCP były przyjmowane bez skutku — działają teraz na oknie
+  kandydatów (`_filtry_okna`, `_sortuj_okno`).
+- `uslugi/zapytania/usluga.py`: `/zasoby` bez kryteriów dawało 500 (zapowiedź `left(tresc)`
+  liczona dla 2,8 mln orzeczeń przed sortowaniem, 14 s przy limicie 8 s) — zapowiedź liczona
+  po LIMIT, 0,2 s. Błędne dane wejściowe (`limit`, `stan_na`, `tekst` nie-tekst, zły JSON,
+  NUL w adresie) dają 400, przekroczony limit czasu bazy 504 zamiast 500.
+- `most/repo_prawa_v2.py`: NUL w adresie i błędne daty w filtrach dają 400 zamiast 500.
+- `danaco-core/baza-lex-asystent-pdf/pdf/serwer_pdf.py`: drugie żądanie o brakujące orzeczenie
+  (w ciągu 5 min) dawało 500 `blad_skladu` zamiast 404; chwilowy błąd odczytu nie blokuje już
+  ponownej próby.
+
+## 27.09.2026
+
+**Biblioteka: 5 453 127 plików** (policzone z dysku 27.09 — tyle samo co rano 24.09).
+
+**Ręczna naprawa — stan łączny od 24.09.** Plik po pliku sprawdzono 8 771 plików (dzienniki
+w katalogu biegów: `przeglad-reczny/agenci/agent-NN.tsv`, `przeglad-reczny/skany-obowiazujace.tsv`):
+5 338 poprawionych, 742 poprawione z uwagą, 578 poprawionych z luką (rysunek z druku oznaczony
+`[BRAK TEKSTU]`), 605 dobrych z uwagą, 215 dobrych, 1 156 bez treści u źródła, 136 niepewnych.
+Kopie sprzed zmian: `zdjete/20260924-agenci-reczna-naprawa`, `zdjete/20260924-reczne-pobranie`.
+
+**Kodeks cywilny przywrócony do pełnej treści.** `akty/dziennik-ustaw/1964/DzU_1964_93.txt` po
+niedokończonym przepisaniu z 25.09 kończył się na art. 537 § 1 (brakowało art. 537 § 2 – art. 1088
+i podpisów). Wróciła treść sprzed 25.09 — pełna, bez oznaczeń jednostek; częściowe przepisanie
+art. 1–537 leży w `zdjete/20260927-czesciowe-przepisanie`.
+
+**Fala 5 (20 agentów) uruchomiona ok. 15:00 i zatrzymana przez koordynatora po ok. 6 minutach** —
+błąd koordynatora, tokeny poszły na rozruch agentów. Efekt: 12 plików poprawionych, 21 zapisów
+z 25.09 bez wpisu sprawdzonych i wpisanych (`przeglad-reczny/agenci/NIEZAPISANE-fala2…4.tsv`).
+
+**Audyt „co teraz zrobić”** — jedna orkiestracja z jednym weryfikatorem: 300 losowych plików
+porównywanych programem z tekstem urzędowego źródła; wyniki w katalogu biegów,
+`audyt-domkniecia-20260927/co-dalej/`. Wcześniejszy szacunek „ok. 60% plików dobrych” (próba
+z 24.09 oceniana czytaniem, bez porównania ze źródłem) jest nieważny — tak oceniane pliki miały błędy.
+
+**Porządki w projekcie** (do kosza serwera; śledzone pliki zostają w historii gita):
+- zdjęto pamięci podręczne (`.pytest_cache`, `.ruff_cache`, `__pycache__`);
+- zdjęto kod zakończony albo martwy: `baza/biblioteka/orzeczenia_do_biblioteki.py`;
+  `baza/indeksy/buduj_indeksy.py`, `11-sprawdzenie.sql`, `dzienniki_resortowe_nr.py`;
+  `baza/segmentacja/cofniecie_centralne_html.py`; `baza/walidacja/porzadek_indeksu.sql`,
+  `walidacja_budowy.py`; `baza/wektory/sprawdzian_wektory_jednostek.py`, `sprawdzian_wektory_orzeczen.py`,
+  `sprawdzian_wektory_tezy.py`, `wektory_tezy.py`, `zasil_autotezy_v3.py`, `buduj_etykiety_autotez.py`,
+  `wektory_orzeczenia.py`; `baza/narzedzia-tekstu/`;
+- zdjęto słownik wyszukiwania pełnotekstowego (`baza/schematy/07_slownik_polski.sql`,
+  `baza/przygotuj_slownik_polski.sh`, `baza/konfiguracja/polski.stop`) razem z jego krokiem
+  w `baza/zaloz_baze.sh` i sprawdzeniem w `baza/walidacja/sprawdzenia.sql`;
+- zdjęto starą kopię `baza/konfiguracja/danaco-postgresql-18.service` (aktualny odpis:
+  `produkcja/jednostki/`), `dokumentacja/REJESTR-LUK.md`, `dokumentacja/POLKA-PRZEGLADANIA.md`;
+- usunięto puste katalogi: `baza/czyszczenie`, `baza/biblioteka`, `baza/naprawy`, `baza/indeksy/testy`
+  i 11 pustych katalogów roczników w bibliotece;
+- przebudowano `README.md` (stan i układ katalogów), `CLAUDE.md` (zasady pracy na bibliotece,
+  katalog biegów, stan Qdranta) i `LICENSE` (MIT → licencja zastrzeżona Danaco Holding Group
+  z opisem statusu materiałów zewnętrznych).
+
+**Otwarte:**
+- 97 plików kodu usuniętych z dysku przed 27.09 bez zapisu w gicie (m.in. `kontrola/`,
+  `baza/miejsca.py`) — przywrócić albo potwierdzić; bez `baza/miejsca.py` nie działają
+  `baza/segmentacja/segmentuj_przepisy.py` i `lokalne_terytorium.py`;
+- `baza/zaloz_baze.sh` szuka `baza/sprawdzenia.sql`, a plik leży w `baza/walidacja/`;
+- ręczna naprawa wstrzymana — dalszy tok po wyniku audytu.
+
+## 25.09.2026
+
+**Ręczna naprawa agentami.** Biblioteka podzielona na 30 zakresów
+(`przeglad-reczny/agenci/PODZIAL.tsv`), 20 agentów naraz (limit klienta). Każdy plik poprawiany
+pojedynczo, z kopią i wpisem w dzienniku. Cztery fale zatrzymał limit API: limit sesji ok. 00:27,
+01:56 i 06:56, limit tygodniowy ok. 11:12. Zapisy przerwane przed wpisem w dzienniku spisano
+w `NIEZAPISANE-fala2…4.tsv` i domknięto 27.09.
+
+**CBOSA** (orzeczenia.nsa.gov.pl) nie odpowiadała od ok. 06:30 — agenci sądów administracyjnych
+czekali; 27.09 serwis znów działał.
+
+**Ustalenia agentów** (`przeglad-reczny/agenci/UWAGI-KOORDYNACJI-20260925.md`): orzeczenia WSA i NSA
+ucięte na 64 KiB (błąd dawnego pobrania, ok. 5 tys. plików), tysiące plików z samą tezą bez treści,
+śmieci strony CBOSA w treści, akty z HTML ISAP bez oznaczeń jednostek (z kodem „var tree”).
+
+## 24.09.2026 (wieczór)
+
+**Wszystkie biegi skryptowe z 24.09 cofnięto** na polecenie Operatora
+(`zdjete/20260924-cofniecie-dnia/MANIFEST.tsv`): 491 396 plików przywrócono z kopii sprzed zmian,
+9 093 pliki dodane tego dnia odłożono. Biblioteka wróciła do 5 453 127 plików; zostało ok. 100
+poprawek ręcznych. Liczby z wpisu „24.09.2026” niżej opisują stan przed cofnięciem.
 
 ## 24.09.2026
 

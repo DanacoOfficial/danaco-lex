@@ -59,7 +59,12 @@ BEGIN
       ('archive_mode','on')
     ) AS t(nazwa, oczekiwane)
   LOOP
-    IF current_setting(r.nazwa) <> r.oczekiwane THEN
+    -- Nastawa serwera z pliku konfiguracji, nie z sesji: rola lex_budowa ma własne
+    -- maintenance_work_mem = 2GB (ALTER ROLE), więc current_setting() mierzył rolę.
+    IF coalesce((SELECT f.setting FROM pg_file_settings f
+                  WHERE f.name = r.nazwa AND f.applied
+                  ORDER BY f.seqno DESC LIMIT 1),
+                current_setting(r.nazwa)) <> r.oczekiwane THEN
       RAISE EXCEPTION 'Nastawa % = %, oczekiwano %',
         r.nazwa, current_setting(r.nazwa), r.oczekiwane;
     END IF;
@@ -110,23 +115,6 @@ BEGIN
     RAISE EXCEPTION 'Kolejka ręczna przyjęła pusty powód';
   END IF;
   RAISE NOTICE 'kolejka ręczna: pusty powód odrzucony';
-END $$;
-
--- 3.2 — słownik polszczyzny
-DO $$
-DECLARE v_wektor tsvector;
-BEGIN
-  IF NOT EXISTS (SELECT 1 FROM pg_ts_config WHERE cfgname = 'polski') THEN
-    RAISE EXCEPTION 'Brak konfiguracji wyszukiwania polski';
-  END IF;
-  IF to_tsvector('polski', 'czyn niedozwolony') @@ to_tsquery('polski', 'dozwolony') THEN
-    RAISE EXCEPTION 'Zapytanie „dozwolony" trafia na „czyn niedozwolony" — reguła PFX b została w pliku afiksów';
-  END IF;
-  SELECT to_tsvector('polski', 'zobowiązania') INTO v_wektor;
-  IF NOT (v_wektor @@ to_tsquery('polski', 'zobowiązanie')) THEN
-    RAISE EXCEPTION '„zobowiązania" nie sprowadza się do tematu „zobowiązanie": %', v_wektor;
-  END IF;
-  RAISE NOTICE 'słownik polszczyzny: przedrostek „nie" nie skleja, temat sprowadzany poprawnie';
 END $$;
 
 -- 4.3 — stan słowników

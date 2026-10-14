@@ -15,10 +15,10 @@
 # Podczas wczytania treści orzeczeń (57 GB) i dokładania nowych orzeczeń WAL
 # przyrasta o dziesiątki gigabajtów; bez tego archiwum zapełniłoby dysk.
 #
-#   ZOSTAW=16 INTERWAL=120 produkcja/silniki/przycinaj_wal.sh
+#   ZOSTAW=16 INTERWAL=120 baza/kopia/przycinaj_wal.sh
 set -uo pipefail
-. /danaco/programy/postgresql-18/srodowisko.sh 2>/dev/null || true
-A=/danaco/projekty/danaco-lex/bazy-danych/wal-archiwum
+. /danaco-server/danaco-services/postgresql/app/srodowisko.sh 2>/dev/null || true
+A=/danaco-server/danaco-projects/danaco-lex/bazy-danych/wal-archiwum
 ZOSTAW=${ZOSTAW:-16}
 INTERWAL=${INTERWAL:-120}
 while true; do

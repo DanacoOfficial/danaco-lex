@@ -15,7 +15,7 @@ Człony sklejone z wydziałem („IC" = „I C") wchodzą dopiero od 20 orzecze�
 to śmieci ekstrakcji, a krótkie sklejki („XP", „VU") zbyt łatwo spotkać poza
 sygnaturą.
 
-    /danaco/programy/srodowiska/lex/bin/python3 uslugi/zapytania/buduj_repertoria.py
+    /danaco-server/danaco-projects/danaco-lex/.venv-lex/srodowisko/bin/python3 uslugi/zapytania/buduj_repertoria.py
 """
 from __future__ import annotations
 

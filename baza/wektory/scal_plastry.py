@@ -6,7 +6,7 @@ własnego pliku. Ten skrypt skleja plastry po kolei i sprawdza, czy razem dają
 dokładnie tyle wektorów, ile jest etykiet — plaster niedokończony albo policzony
 przy innym podziale zostałby inaczej sklejony po cichu w zły sposób.
 
-    /danaco/programy/srodowiska/wiedza/bin/python3 baza/wektory/scal_plastry.py tezy 3
+    /danaco-server/danaco-projects/danaco-lex/lex-zapytania/srodowisko/bin/python3 baza/wektory/scal_plastry.py tezy 3
 """
 from __future__ import annotations
 

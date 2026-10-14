@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Repozytorium prawa v2 — odczyt JSON dla e-kancelaria.app i generatora PDF,
-zgodny z kontraktem serwer_repo.py (danaco-lex-repo, 10.66.0.2:8015), nad nową
+zgodny z kontraktem serwer_repo.py (danaco-lex-repo, dziś 127.0.0.1:8015), nad nową
 bazą PostgreSQL `lex` zamiast lex.db.
 
 Trasy (GET, nagłówek X-Lex-Sekret poza /stan):
@@ -21,8 +21,10 @@ import os
 import re
 import sys
 import time
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler
 from urllib.parse import parse_qs, unquote, urlparse
+
+import psycopg
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from api_lex_v2 import (
@@ -33,8 +35,12 @@ from api_lex_v2 import (
     numer_norm,
     publikator,
     pytaj,
+    rodzina,
+    Serwer,
+    kolejnosc_naturalna,
     sygnatura_norm,
     tezy_orzeczenia,
+    zamknij_polaczenie,
     tresc_orzeczenia,
     usluga,
 )
@@ -122,9 +128,9 @@ def znajdz_akt_po_kluczu(skrot: str) -> dict | None:
 
 
 def jednostki_aktu(akt_id: int) -> list[dict]:
-    return pytaj("""SELECT j.id, j.numer_kanon AS numer, j.numer_kanon, j.oznaczenie, j.tytul, j.pozycja, j.uchylony, j.poziom, j.nr,
+    return kolejnosc_naturalna(pytaj("""SELECT j.id, j.numer_kanon AS numer, j.numer_kanon, j.oznaczenie, j.tytul, j.pozycja, j.uchylony, j.poziom, j.nr,
                            (SELECT length(b.tekst) FROM akty.brzmienie b WHERE b.jednostka_id = j.id ORDER BY upper_inf(b.obowiazuje) DESC, lower(b.obowiazuje) DESC NULLS LAST LIMIT 1) AS dl
-                      FROM akty.jednostka j WHERE j.akt_id = %s ORDER BY j.pozycja, j.id""", (akt_id,))
+                      FROM akty.jednostka j WHERE j.akt_id = %s ORDER BY j.pozycja, j.id""", (akt_id,)))
 
 
 def rekord_orz(o: dict) -> dict:
@@ -196,14 +202,16 @@ def op_jednostka(skrot, numer):
     j = next((x for x in warianty if (x["numer_kanon"] or "").lower() == k), warianty[0])
     idx = next(i for i, x in enumerate(wszystkie) if x["id"] == j["id"])
     b = jeden("SELECT tekst, obowiazuje::text AS obowiazuje FROM akty.brzmienie WHERE jednostka_id = %s ORDER BY upper_inf(obowiazuje) DESC, lower(obowiazuje) DESC NULLS LAST LIMIT 1", (j["id"],))
-    razem = jeden("SELECT count(*) AS n FROM orzecznictwo.orzeczenie WHERE przepis_glowny_id = %s AND duplikat_do IS NULL", (j["id"],))["n"]
-    lista = pytaj(SQL_ORZ + """ WHERE o.przepis_glowny_id = %s AND o.duplikat_do IS NULL
+    # Orzeczenia i komentarze bywają przypięte do bliźniaka „3051” jednostki „305^1”.
+    ids = rodzina(j["id"])
+    razem = jeden("SELECT count(*) AS n FROM orzecznictwo.orzeczenie WHERE przepis_glowny_id = ANY(%s) AND duplikat_do IS NULL", (ids,))["n"]
+    lista = pytaj(SQL_ORZ + """ WHERE o.przepis_glowny_id = ANY(%s) AND o.duplikat_do IS NULL
         ORDER BY CASE o.stan_tezy WHEN 'z-teza' THEN 0 WHEN 'z-autoteza' THEN 1 ELSE 2 END,
                  CASE o.organ WHEN 'TK' THEN 0 WHEN 'SN' THEN 1 WHEN 'NSA' THEN 2 WHEN 'TSUE' THEN 3 WHEN 'SA' THEN 5 WHEN 'WSA' THEN 6 WHEN 'SO' THEN 7 WHEN 'SR' THEN 8 ELSE 9 END,
-                 o.data_orzeczenia DESC NULLS LAST LIMIT 30""", (j["id"],))
+                 o.data_orzeczenia DESC NULLS LAST LIMIT 30""", (ids,))
     kom = pytaj("""SELECT k.id, k.autor, p.tytul AS publikacja, p.rok AS rok_wydania, p.wydawnictwo, k.stan_prawny, k.tytul_artykulu, k.znakow AS liczba_znakow
                     FROM pismiennictwo.komentarz k LEFT JOIN pismiennictwo.publikacja p ON p.id = k.publikacja_id
-                   WHERE k.jednostka_id = %s AND NOT coalesce(k.duplikat_starej_bazy, false) ORDER BY k.stan_prawny DESC NULLS LAST, k.id""", (j["id"],))
+                   WHERE k.jednostka_id = ANY(%s) AND NOT coalesce(k.duplikat_starej_bazy, false) ORDER BY k.stan_prawny DESC NULLS LAST, k.id""", (ids,))
     def wpis(x, wybrany=None):
         d = {"numer": x["numer"], "numer_kanon": x["numer_kanon"], "numer_druk": x["oznaczenie"], "oznaczenie": x["oznaczenie"],
              "oznaczenie_czyste": x["oznaczenie"], "tytul": x["tytul"], "pozycja": x["pozycja"], "danaco_sygnatura": etykieta_nr(x["nr"])}
@@ -269,6 +277,19 @@ def op_drzewo_orzecznictwa(p):
     return {"poziom": "sad", "dziedzina": dz, "sad_typ": st, "galezie": [{"nazwa": x["nazwa"], "orzeczen": x["ile"]} for x in w]}
 
 
+def jednostka_trafienia(wynik: dict) -> int | None:
+    """Jednostka trafienia usługi; jej `przepis.nr` gubi indeks górny („305¹” → art. 305)."""
+    nr = re.sub(r"\D", "", str((wynik.get("przepis") or {}).get("nr") or ""))
+    j = jeden("SELECT id, akt_id, numer_kanon FROM akty.jednostka WHERE nr = %s", (int(nr),)) if nr else None
+    if not j:
+        return None
+    k = numer_norm(wynik.get("oznaczenie") or "")
+    if k and (j["numer_kanon"] or "").lower() != k:
+        j = jeden("SELECT id FROM akty.jednostka WHERE akt_id = %s AND lower(numer_kanon) = %s ORDER BY pozycja LIMIT 1",
+                  (j["akt_id"], k)) or j
+    return j["id"]
+
+
 def op_orzeczenia(p):
     q = par(p, "q", 300); sad = par(p, "sad", 20); dz = par(p, "dziedzina", 40); sad_nazwa = par(p, "sad_nazwa", 120)
     od_d, do_d = par(p, "od", 10), par(p, "do", 10); sygn = par(p, "sygnatura", 60); strona, od = strona_z(p)
@@ -294,10 +315,14 @@ def op_orzeczenia(p):
         odp = usluga("/zapytanie", {"tekst": q, "limit": 5})
         nry: list[int] = []
         for wynik in odp.get("wyniki") or []:
-            for o in (wynik.get("przepis") or {}).get("orzeczenia") or wynik.get("orzeczenia") or []:
-                m = re.search(r"(\d{6,10})", str(o.get("nr") or ""))
-                if m and int(m.group(1)) not in nry:
-                    nry.append(int(m.group(1)))
+            jid = jednostka_trafienia(wynik)
+            if jid is None:
+                continue
+            for o in pytaj("""SELECT o.nr FROM orzecznictwo.orzeczenie o WHERE o.przepis_glowny_id = ANY(%s) AND o.duplikat_do IS NULL
+                ORDER BY CASE o.stan_tezy WHEN 'z-teza' THEN 0 WHEN 'z-autoteza' THEN 1 ELSE 2 END, o.data_orzeczenia DESC NULLS LAST
+                LIMIT %s""", (rodzina(jid), LIMIT_FTS)):
+                if o["nr"] not in nry:
+                    nry.append(o["nr"])
             if len(nry) >= LIMIT_FTS:
                 break
         w = pytaj(SQL_ORZ + f" {gdzie} AND o.nr = ANY(%(nry)s)", {**param, "nry": nry}) if nry else []
@@ -431,6 +456,12 @@ TRASY = [
 
 
 class Uchwyt(BaseHTTPRequestHandler):
+    def finish(self):
+        try:
+            super().finish()
+        finally:
+            zamknij_polaczenie()
+
     server_version = "danaco-lex-repo/2.0"
 
     def log_message(self, fmt, *args):
@@ -449,6 +480,10 @@ class Uchwyt(BaseHTTPRequestHandler):
         u = urlparse(self.path)
         if u.path != "/stan" and not hmac.compare_digest(self.headers.get("X-Lex-Sekret", ""), SEKRET):
             return self._odpowiedz(403, {"ok": False, "kod": "brak_uprawnienia"})
+        # Znak NUL w adresie albo parametrze: PostgreSQL odrzuca go w tekście
+        # (DataError → 500). To błąd pytającego — 400 (07.10.2026, runda 3).
+        if "\x00" in unquote(u.path) or "\x00" in unquote(u.query):
+            return self._odpowiedz(400, {"ok": False, "kod": "niedozwolony_znak"})
         p = parse_qs(u.query)
         for wzor, op in TRASY:
             m = wzor.match(u.path)
@@ -457,6 +492,9 @@ class Uchwyt(BaseHTTPRequestHandler):
                     return self._odpowiedz(200, op(m, p))
                 except Blad as b:
                     return self._odpowiedz(b.kod, {"ok": False, "kod": b.powod})
+                except psycopg.errors.DataError:
+                    # Np. data 2020-13-45 albo 2020-02-30 w filtrze — błędne dane wejściowe.
+                    return self._odpowiedz(400, {"ok": False, "kod": "bledne_dane"})
                 except Exception as blad:
                     sys.stdout.write(f"BLAD {u.path}: {type(blad).__name__}: {blad}\n"); sys.stdout.flush()
                     return self._odpowiedz(500, {"ok": False, "kod": "blad_wewnetrzny"})
@@ -464,8 +502,7 @@ class Uchwyt(BaseHTTPRequestHandler):
 
 
 def main():
-    serwer = ThreadingHTTPServer((ADRES, PORT), Uchwyt)
-    serwer.daemon_threads = True
+    serwer = Serwer((ADRES, PORT), Uchwyt)
     print(f"[danaco-lex-repo-v2] http://{ADRES}:{PORT} — PostgreSQL lex", flush=True)
     serwer.serve_forever()
 

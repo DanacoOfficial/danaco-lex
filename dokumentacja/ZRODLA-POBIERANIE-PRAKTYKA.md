@@ -27,7 +27,7 @@ w kodzie, ani z ręki. Pliki robocze (PDF-y, bufory) trzymaj w `tempfile` poza s
 **Skąd ta zasada — wypadek z 16.09.2026.** Tego dnia z gałęzi `DzUrzCentr` zniknęły
 cztery katalogi publikatorów: o 15:32 GDOŚ, o 15:54 jednym ruchem ABW, GUM i UTK.
 Nie było to przeniesienie ani nadpisanie, tylko kasowanie katalogu składu z powłoki.
-Materiał dał się odzyskać wyłącznie dlatego, że `/danaco/programy/bin/rm` przenosi do
+Materiał dał się odzyskać wyłącznie dlatego, że `/danaco-server/danaco-services/trash-fs/app/bin/rm` przenosi do
 kosza. Sprzątanie zrobił bieg, który uruchamiał pobieracz, przed powtórzeniem pobrania —
 sam pobieracz niczego nie kasuje.
 

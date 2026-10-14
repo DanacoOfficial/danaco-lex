@@ -10,7 +10,7 @@ Tryby (bez --zatwierdz nic nie idzie do produkcyjnych kolekcji ani do bazy):
   --precyzja                zgodność frazy z tytułem redakcyjnym (złoty standard), tylko odczyt
   --wczytaj                 zasilenie 3 kolekcji Qdrant partiami; wymaga --klucz i --zatwierdz
 
-Interpreter: /danaco/programy/srodowiska/wiedza/bin/python3 (psycopg + onnxruntime + numpy).
+Interpreter: /danaco-server/danaco-projects/danaco-lex/lex-zapytania/srodowisko/bin/python3 (psycopg + onnxruntime + numpy).
 Wektory: BGE-M3 ONNX, CPU, wymiar 1024, OKNO 128, normalizacja L2 (wzór licz_wektory_onnx.py).
 
 Mapa kolekcji (potwierdzona odtworzeniem wektora produkcyjnego, cos=1.0000):
@@ -29,16 +29,28 @@ import unicodedata
 from pathlib import Path
 
 DSN = os.environ.get("LEX_DSN", "host=127.0.0.1 dbname=lex user=lex_budowa")
-MODEL = "/danaco/programy/modele/embedder"
+MODEL = "/danaco-server/danaco-projects/danaco-lex/lex-zapytania/modele/embedder"
 QDRANT = os.environ.get("QDRANT_URL", "http://127.0.0.1:6333")
+def _naglowki_qdrant() -> dict:
+    """Nagłówek api-key Qdranta: LEX_QDRANT_KLUCZ albo wiersz QDRANT__SERVICE__API_KEY= z /etc/danaco/secrets/danaco-lex/qdrant.env."""
+    klucz = os.environ.get("LEX_QDRANT_KLUCZ", "")
+    if not klucz:
+        try:
+            with open(os.environ.get("LEX_QDRANT_KLUCZ_PLIK", "/etc/danaco/secrets/danaco-lex/qdrant.env"), encoding="utf-8") as plik:
+                for wiersz in plik:
+                    if wiersz.startswith("QDRANT__SERVICE__API_KEY="):
+                        klucz = wiersz.split("=", 1)[1].strip()
+        except OSError:
+            pass
+    return {"api-key": klucz} if klucz else {}
+
 WYMIAR = 1024
 OKNO = 128
 WSAD = 32
 KOLEKCJE = ("lex_przepisy", "lex_przepisy_rozczl", "lex_przepisy_trzy")
-SCRATCH_DOMYSLNY = (
-    "/danaco/uzytkownik/danaco-root/tmp/claude-1001/-danaco-projekty-danaco-lex/"
-    "cf475d36-d472-4998-9ba1-08f9f4815491/scratchpad/proba"
-)
+# Dawniej katalog roboczy sesji Claude konta danaco-root — zniknął przy przeprowadzce
+# katalogów (05.10.2026); wynik próby idzie do katalogu biegów projektu.
+SCRATCH_DOMYSLNY = "/danaco-server/danaco-projects/danaco-lex/biegi/wektory-jednostki-proba"
 
 # ─────────────────────────────── wyrażenia ──────────────────────────────────
 RX_WS = re.compile(r"\s+")
@@ -286,7 +298,7 @@ def klucze_qdrant(kolekcja: str = "lex_przepisy") -> set[tuple[str, str, str]]:
         ciało = {"limit": 4096, "with_payload": ["eli", "oznaczenie"], "with_vector": False}
         if offset is not None:
             ciało["offset"] = offset
-        r = requests.post(f"{QDRANT}/collections/{kolekcja}/points/scroll", json=ciało, timeout=120)
+        r = requests.post(f"{QDRANT}/collections/{kolekcja}/points/scroll", headers=_naglowki_qdrant(), json=ciało, timeout=120)
         r.raise_for_status()
         wynik = r.json()["result"]
         for p in wynik["points"]:
@@ -517,7 +529,7 @@ def tryb_wczytania(args) -> dict:
         nonlocal wyslane
         for kol, punkty in bufory.items():
             if punkty and (wymus or len(punkty) >= wsad):
-                r = requests.put(f"{QDRANT}/collections/{kol}/points?wait=false",
+                r = requests.put(f"{QDRANT}/collections/{kol}/points?wait=false", headers=_naglowki_qdrant(),
                                  json={"points": punkty}, timeout=180)
                 if r.status_code != 200:
                     raise SystemExit(f"Qdrant odmówił zapisu do {kol}: {r.status_code} {r.text[:200]}")

@@ -74,7 +74,7 @@ from uslugi import wspolne
 # repozytorium. Kopia robocza zostaje jako zapas dla biegów, które ją odtwarzają.
 POPRAWKA_SKROTOW_REPO = (wspolne.KORZEN / "baza" / "segmentacja" / "skroty"
                          / "poprawka-skrotow.jsonl")
-POPRAWKA_SKROTOW_ROBOCZA = wspolne.DZIENNIKI.parent / "skroty" / "poprawka-skrotow.jsonl"
+POPRAWKA_SKROTOW_ROBOCZA = wspolne.ROBOCZE / "skroty" / "poprawka-skrotow.jsonl"
 POPRAWKA_SKROTOW = (POPRAWKA_SKROTOW_REPO if POPRAWKA_SKROTOW_REPO.exists()
                     else POPRAWKA_SKROTOW_ROBOCZA)
 

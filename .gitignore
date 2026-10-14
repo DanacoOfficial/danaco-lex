@@ -44,3 +44,13 @@ __pycache__/
 *.lock
 *.pid
 *.out
+
+# Od przeprowadzki katalogów (05.10.2026) w projekcie stoją też: katalog biegów
+# (wykazy i kopie sprzed zmian w bibliotece, ~5 GB) oraz środowisko i model usługi
+# zapytań (lex-zapytania, ~5,6 GB) — żadne z nich nie wchodzi do repozytorium.
+/biegi/
+/lex-zapytania/
+/.venv-lex/
+
+# Klucz narzędzi sesji (.danaco) — sekret, nigdy do repozytorium (był śledzony od 42d237d7; zdjęty z indeksu 07.10.2026).
+/.danaco/.klucz

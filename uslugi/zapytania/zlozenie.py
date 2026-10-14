@@ -867,7 +867,8 @@ def zloz(sklad: Sklad, klucz: KluczJednostki, stan_na: str | None = None,
 def _numer_z_oznaczenia(oznaczenie: str | None) -> str:
     import re
 
-    m = re.search(r"(?:art\.?|§)\s*([0-9]+[a-z]*)", oznaczenie or "", re.IGNORECASE)
+    # Indeks górny należy do numeru: „Art. 385¹” to 385^1, nie art. 385 (07.10.2026).
+    m = re.search(r"(?:art\.?|§)\s*([0-9]+[a-z]*(?:[⁰¹²³⁴⁵⁶⁷⁸⁹]+|\^\d+|\[\d+\])?)", oznaczenie or "", re.IGNORECASE)
     return m.group(1) if m else ""
 
 

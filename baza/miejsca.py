@@ -7,9 +7,10 @@ kod, dokumentacja i warstwa produkcyjna.
 
   OPISY    — opisy stanu, które mają sens trwale (drzewo biblioteki, metryka bazy);
              idą do `dokumentacja/`, więc wchodzą do gita jak każdy opis,
-  ROBOCZE  — wykazy biegów: plik po pliku, setki MB. Poza projektem, bo są
-             odtwarzalne i nie są opisem stanu. Ścieżkę można podać zmienną
-             `DANACO_LEX_ROBOCZE`.
+  ROBOCZE  — wykazy biegów: plik po pliku, setki MB; odtwarzalne, nie są opisem
+             stanu, więc poza gitem. Od przeprowadzki katalogów (05.10.2026, decyzja
+             SYS-05 A) leżą w `biegi/` projektu, nie w `$TMPDIR` konta. Inną ścieżkę
+             można podać zmienną `DANACO_LEX_ROBOCZE` (pełna ścieżka katalogu).
 """
 from __future__ import annotations
 
@@ -18,8 +19,9 @@ from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[1]
 OPISY = KORZEN / "dokumentacja"
-ROBOCZE = Path(os.environ.get("DANACO_LEX_ROBOCZE")
-               or os.environ.get("TMPDIR", "/tmp")) / "danaco-lex-biegi"
+# Dawniej `$TMPDIR/danaco-lex-biegi` — usługa uruchamiana przez systemd (bez TMPDIR)
+# pisała wtedy do /tmp, a narzędzia konta admin do jego katalogu tymczasowego.
+ROBOCZE = Path(os.environ.get("DANACO_LEX_ROBOCZE") or (KORZEN.parents[1] / "environments" / "production" / "data" / "biegi"))
 
 
 ROBOCZE.mkdir(parents=True, exist_ok=True)

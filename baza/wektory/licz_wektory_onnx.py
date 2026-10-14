@@ -14,7 +14,7 @@ Wewnątrz partii etykiety idą do modelu **posortowane po długości**, a wracaj
 na swoje miejsca — dopełnienie krótkich zdań zerami do najdłuższego w paczce
 jest tu główną stratą czasu.
 
-    /danaco/programy/srodowiska/wiedza/bin/python3 baza/wektory/licz_wektory_onnx.py akty
+    /danaco-server/danaco-projects/danaco-lex/lex-zapytania/srodowisko/bin/python3 baza/wektory/licz_wektory_onnx.py akty
 """
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ from transformers import AutoTokenizer
 
 KORZEN = Path(__file__).resolve().parents[2]
 W = KORZEN / "zrodla_biblioteka" / "wyciag" / "wektory"
-MODEL = "/danaco/programy/modele/embedder"
+MODEL = "/danaco-server/danaco-projects/danaco-lex/lex-zapytania/modele/embedder"
 WYMIAR = 1024
 WSAD = 32
 PARTIA = 2048

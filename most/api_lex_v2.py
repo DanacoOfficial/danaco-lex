@@ -78,6 +78,23 @@ def polaczenie() -> psycopg.Connection:
     return con
 
 
+def zamknij_polaczenie() -> None:
+    """Zamyka połączenie wątku po obsłudze żądania.
+
+    ThreadingHTTPServer (HTTP/1.0) obsługuje każde żądanie w nowym wątku, więc
+    połączenie wątku i tak nie służy drugiemu żądaniu. Bez jawnego zamknięcia
+    zostawało do sprzątania pamięci: po serii 300 żądań API trzymało 40 bezczynnych
+    połączeń z klastrem lex (max_connections 100) (07.10.2026).
+    """
+    con = getattr(_lokalne, "con", None)
+    _lokalne.con = None
+    if con is not None and not con.closed:
+        try:
+            con.close()
+        except Exception:
+            pass
+
+
 def pytaj(sql: str, param: tuple | dict = ()) -> list[dict]:
     try:
         with polaczenie().cursor() as kur:
@@ -117,10 +134,13 @@ def numer_norm(surowy: str | None) -> str:
     """'art. 385¹', 'art-385-1', '385^1', 'Art. 415 § 1' → klucz numer_kanon ('385^1')."""
     if not surowy:
         return ""
-    s = surowy.strip().translate(_INDEKS_GORNY)
+    # Indeks górny i zapis „305[1]” to „305^1”; samo tłumaczenie cyfr dawało
+    # „3051” i trafiało w inną jednostkę (07.10.2026).
+    s = re.sub(r"\[(\d+)\]", r"^\1", surowy.strip())
+    s = re.sub(r"([⁰¹²³⁴⁵⁶⁷⁸⁹]+)", lambda m: "^" + m.group(1).translate(_INDEKS_GORNY), s)
+    s = re.sub(r"^art-", "", s, flags=re.IGNORECASE)
     s = re.sub(r"^(art\.?|§|par\.?|ust\.?)\s*", "", s, flags=re.IGNORECASE)
     s = re.sub(r"\s*§.*$", "", s)                       # '415 § 1' → jednostka główna
-    s = s.replace("art-", "")
     m = re.match(r"^(\d+[a-z]?)[-^](\d+)$", s, flags=re.IGNORECASE)
     if m:
         return f"{m.group(1)}^{m.group(2)}"
@@ -154,9 +174,34 @@ def tekst(dane: dict, pole: str, wymagane: bool = True, domyslne: str | None = N
         if wymagane:
             raise BladWejscia(f"wymagane pole: {pole}")
         return domyslne
+    if isinstance(w, int) and not isinstance(w, bool):
+        w = str(w)  # „jednostka”: 415 — numer podany liczbą (07.10.2026)
     if not isinstance(w, str):
         raise BladWejscia(f"pole {pole} musi być tekstem")
+    if "\x00" in w:  # PostgreSQL odrzuca NUL w tekście (DataError → 500), 07.10.2026 runda 3
+        raise BladWejscia(f"pole {pole} zawiera niedozwolony znak NUL")
     return w.strip()
+
+
+def data_iso(w, pole: str = "data", sam_rok: bool = False) -> str | None:
+    """Data RRRR-MM-DD (w filtrach także sam rok RRRR).
+
+    Zła wartość daje 400 zamiast 500 z PostgreSQL (InvalidDatetimeFormat,
+    DatetimeFieldOverflow) — 07.10.2026, runda 3.
+    """
+    if w is None or (isinstance(w, str) and not w.strip()):
+        return None
+    if isinstance(w, bool) or not isinstance(w, (str, int)):
+        raise BladWejscia(f"pole {pole} musi być datą RRRR-MM-DD")
+    w = str(w).strip()
+    if sam_rok and re.fullmatch(r"\d{4}", w):
+        return w
+    if re.match(r"^\d{4}-\d{2}-\d{2}[T ]", w):
+        w = w[:10]  # znacznik czasu ISO — PostgreSQL też go przyjmował jako datę
+    try:
+        return datetime.strptime(w, "%Y-%m-%d").date().isoformat()
+    except ValueError:
+        raise BladWejscia(f"pole {pole} musi być datą RRRR-MM-DD") from None
 
 
 # ── akty i jednostki ─────────────────────────────────────────────────────────
@@ -168,6 +213,30 @@ SELECT a.id, a.eli, a.skrot, a.nazwa_potoczna, a.tytul, a.publikator, a.rok, a.p
 """
 
 
+_akt_z_uslugi: dict[str, str | None] = {}
+
+
+def eli_z_uslugi(nazwa: str) -> str | None:
+    """ELI aktu według słownika skrótów usługi zapytań (skroty.py).
+
+    Słownik zna postaci, których kolumny akty.akt nie mają: „Konstytucja RP”
+    (w bazie skrót „Konst. RP”), formy zależne („Konstytucji RP”) i poprawkę
+    imienników (KKW z 1997 r., nie z 1969 r.). Bierzemy wyłącznie trafienie
+    adresowane toru dosłownego — trafienie wektorowe nie rozstrzyga o akcie.
+    """
+    if nazwa in _akt_z_uslugi:
+        return _akt_z_uslugi[nazwa]
+    odp = usluga("/zapytanie", {"tekst": f"art. 1 {nazwa}", "limit": 1}, limit_s=5)
+    if "blad" in odp:
+        return None
+    w = (odp.get("wyniki") or [{}])[0]
+    eli = w.get("eli") if w.get("adresowane") and "dosłowny" in (w.get("tory") or []) else None
+    if len(_akt_z_uslugi) > 2000:
+        _akt_z_uslugi.clear()
+    _akt_z_uslugi[nazwa] = eli
+    return eli
+
+
 def znajdz_akt(nazwa: str) -> dict | None:
     n = (nazwa or "").strip()
     if not n:
@@ -176,6 +245,16 @@ def znajdz_akt(nazwa: str) -> dict | None:
      WHERE a.eli = %(n)s OR upper(a.skrot) = upper(%(n)s) OR lower(a.nazwa_potoczna) = lower(%(n)s)
         OR a.id IN (SELECT akt_id FROM akty.akt_oznaczenie WHERE lower(oznaczenie) = lower(%(n)s))
      ORDER BY a.w_mocy DESC NULLS LAST, a.rok DESC LIMIT 1""", {"n": n})
+    if w and (w.get("w_mocy") or w.get("eli") == n):
+        return w
+    # Brak dokładnego trafienia albo trafiony tylko akt uchylony (imiennik,
+    # np. „Konstytucja Rzeczypospolitej Polskiej” z 1921 r.): rozstrzyga słownik
+    # skrótów usługi zapytań (07.10.2026).
+    eli = eli_z_uslugi(n)
+    if eli and (not w or eli != w.get("eli")):
+        z_uslugi = jeden(SQL_AKT + " WHERE a.eli = %(e)s LIMIT 1", {"e": eli})
+        if z_uslugi:
+            return z_uslugi
     if w:
         return w
     n2 = re.sub(r"^(ustawa|rozporządzenie)\s+(z dnia\s+[^.]*r\.\s*[-–—]?\s*)?", "", n, flags=re.IGNORECASE).strip(" .-–—")
@@ -225,15 +304,27 @@ def etykieta_nr(nr: int | None) -> str | None:
     return f"[DanacoLex nr {int(nr):010d}]" if nr is not None else None
 
 
+_DOPISEK_PUBLIKATORA = re.compile(r"\s+[A-Z]{2}/\d{4}/\d+$")
+
+
+def oznaczenie_jednostki(j: dict) -> str:
+    """Oznaczenie bez dopisku publikatora: 313 tys. jednostek ma w bazie „Art. 52 DU/2025/277”
+    (07.10.2026); akt idzie osobnym polem, więc dopisek tylko psuł cytat."""
+    ozn = _DOPISEK_PUBLIKATORA.sub("", (j.get("oznaczenie") or "").strip())
+    if not ozn:
+        return f"art. {j.get('numer_kanon') or ''}"
+    return "art." + ozn[4:] if ozn.startswith("Art.") else ozn
+
+
 def rekord_przepisu(a: dict, j: dict, b: dict | None) -> dict:
     numer = j.get("numer_kanon") or ""
-    ozn = j.get("oznaczenie") or f"art. {numer}"
+    ozn = oznaczenie_jednostki(j)
     return {
         "akt": nazwa_aktu(a), "akt_skrot": a.get("skrot"), "tytul_aktu": a.get("tytul"),
         "eli": a.get("eli"), "publikator": publikator(a), "status": a.get("status"),
         "jednostka": ozn, "oznaczenie": ozn, "numer": numer, "numer_norm": numer,
         "slug_jednostki": "art-" + numer.replace("^", "-"),
-        "cytat": f"{ozn} {dopelniacz(nazwa_aktu(a))}",
+        "cytat": f"{ozn} {dopelniacz(nazwa_aktu(a), a.get('tytul') or '')}",
         "tekst": (b or {}).get("tekst"), "tresc": (b or {}).get("tekst"),
         "obowiazuje": (b or {}).get("obowiazuje"), "uchylony": bool(j.get("uchylony")),
         "kolejnosc_w_akcie": j.get("pozycja"),
@@ -253,8 +344,18 @@ _DOPELNIACZE = {"kodeks cywilny": "Kodeksu cywilnego", "kodeks karny": "Kodeksu 
                 "konstytucja rzeczypospolitej polskiej": "Konstytucji Rzeczypospolitej Polskiej"}
 
 
-def dopelniacz(nazwa: str) -> str:
-    return _DOPELNIACZE.get(nazwa.strip().lower(), f"ustawy „{nazwa}”" if not nazwa.lower().startswith("ustaw") else nazwa)
+_RODZAJE_AKTU = {"rozporządzenie": "rozporządzenia", "obwieszczenie": "obwieszczenia", "uchwała": "uchwały",
+                 "zarządzenie": "zarządzenia", "dekret": "dekretu", "umowa": "umowy", "ustawa": "ustawy"}
+
+
+def dopelniacz(nazwa: str, tytul: str = "") -> str:
+    if nazwa.strip().lower() in _DOPELNIACZE:
+        return _DOPELNIACZE[nazwa.strip().lower()]
+    if nazwa.lower().startswith("ustaw"):
+        return nazwa
+    # Rozporządzenie nie jest ustawą (07.10.2026: „§ 1 ustawy »w sprawie…«”).
+    rodzaj = _RODZAJE_AKTU.get((tytul or "").strip().split(" ")[0].lower(), "ustawy")
+    return f"{rodzaj} „{nazwa}”"
 
 
 # ── orzeczenia ───────────────────────────────────────────────────────────────
@@ -277,7 +378,8 @@ def tezy_orzeczenia(nr: int, ile: int = 3) -> list[str]:
     (SELECT teza, 1 FROM pismiennictwo.autoteza
       WHERE orzeczenie_nr = %(nr)s AND do_publikacji AND teza IS NOT NULL)
     ORDER BY r LIMIT %(ile)s""", {"nr": nr, "ile": ile})
-    return [x["teza"] for x in w]
+    # Znaki z obszaru prywatnego Unicode to resztki składu źródła, nie treść tezy.
+    return [t for t in (re.sub(r"\s*\n\s*(?=\n)", "", re.sub(r"[\ue000-\uf8ff]", "", x["teza"])).strip() for x in w) if t]
 
 
 def rekord_orzeczenia(o: dict, z_tezami: bool = True) -> dict:
@@ -310,12 +412,43 @@ def przypis(o: dict) -> str | None:
     return f"{rodzaj.capitalize()} {sad} z {data}, {o['sygnatura']}, {etykieta_nr(o['nr'])}"
 
 
+_rodziny: dict[int, list[int]] = {}
+
+
+def rodzina(jednostka_id: int) -> list[int]:
+    """Jednostka „305^1” i jej bliźniak „3051” z tym samym brzmieniem.
+
+    Wczytanie spłaszczyło indeks górny w części jednostek: orzeczenia i linie
+    wiszą na „3051”, brzmienia i komentarze na „305^1”. Bliźniaka uznajemy
+    tylko przy zgodnym początku treści — „art. 438” obok „art. 43^8” zostaje osobno.
+    """
+    if jednostka_id in _rodziny:
+        return _rodziny[jednostka_id]
+    w = pytaj(r"""
+    WITH j AS (SELECT id, akt_id, numer_kanon FROM akty.jednostka WHERE id = %(j)s)
+    SELECT DISTINCT x.id FROM j
+      JOIN akty.jednostka x ON x.akt_id = j.akt_id AND x.id <> j.id
+       AND (x.numer_kanon = replace(j.numer_kanon, '^', '') OR replace(x.numer_kanon, '^', '') = j.numer_kanon)
+       AND x.numer_kanon <> j.numer_kanon
+      JOIN akty.brzmienie bx ON bx.jednostka_id = x.id
+      JOIN akty.brzmienie bj ON bj.jednostka_id = j.id
+     WHERE left(regexp_replace(regexp_replace(bx.tekst, '^\s*Art\.\s*[0-9a-z\[\]^]+\s*\.?\s*', '', 'i'), '\s+', ' ', 'g'), 120)
+         = left(regexp_replace(regexp_replace(bj.tekst, '^\s*Art\.\s*[0-9a-z\[\]^]+\s*\.?\s*', '', 'i'), '\s+', ' ', 'g'), 120)""",
+              {"j": jednostka_id})
+    if len(_rodziny) > 5000:
+        _rodziny.clear()
+    _rodziny[jednostka_id] = [jednostka_id] + [x["id"] for x in w]
+    return _rodziny[jednostka_id]
+
+
 def orzeczenia_po_jednostce(jednostka_id: int, limit: int, od: int = 0, filtry: dict | None = None) -> tuple[list[dict], int]:
-    warunki = ["o.przepis_glowny_id = %(j)s", "o.duplikat_do IS NULL"]
-    param: dict = {"j": jednostka_id, "limit": limit, "od": od}
+    warunki = ["o.przepis_glowny_id = ANY(%(j)s)", "o.duplikat_do IS NULL"]
+    param: dict = {"j": rodzina(jednostka_id), "limit": limit, "od": od}
     warunki += warunki_filtrow(filtry, param)
     where = " AND ".join(warunki)
-    ile = jeden(f"SELECT count(*) AS ile FROM orzecznictwo.orzeczenie o WHERE {where}", param)["ile"]
+    # Filtr „sad” odwołuje się do s.nazwa — licznik też potrzebuje złączenia z wspolne.sad
+    # (bez niego UndefinedTable → 500, 07.10.2026 runda 3).
+    ile = jeden(f"SELECT count(*) AS ile FROM orzecznictwo.orzeczenie o LEFT JOIN wspolne.sad s ON s.id = o.sad_id WHERE {where}", param)["ile"]
     w = pytaj(SQL_ORZ + f""" WHERE {where}
      ORDER BY CASE o.stan_tezy WHEN 'z-teza' THEN 0 WHEN 'z-autoteza' THEN 1 ELSE 2 END,
               CASE o.organ WHEN 'TK' THEN 0 WHEN 'SN' THEN 1 WHEN 'NSA' THEN 2 WHEN 'TSUE' THEN 3
@@ -345,8 +478,10 @@ def warunki_filtrow(filtry: dict | None, param: dict) -> list[str]:
     if (v := lista("rok")):
         param["f_rok"] = [int(x) for x in v if str(x).isdigit()]; w.append("extract(year FROM o.data_orzeczenia)::int = ANY(%(f_rok)s)")
     if (v := lista("data_od")):
+        v = [data_iso(v[0], "data_od", sam_rok=True)]
         param["f_od"] = v[0] if len(v[0]) > 4 else f"{v[0]}-01-01"; w.append("o.data_orzeczenia >= %(f_od)s::date")
     if (v := lista("data_do")):
+        v = [data_iso(v[0], "data_do", sam_rok=True)]
         param["f_do"] = v[0] if len(v[0]) > 4 else f"{v[0]}-12-31"; w.append("o.data_orzeczenia <= %(f_do)s::date")
     return w
 
@@ -388,14 +523,14 @@ def komentarze_po_jednostce(jednostka_id: int, a: dict | None = None, j: dict | 
     SELECT k.id, k.nr, k.kodeks, k.numer_artykulu, k.autor, k.tytul_artykulu, k.stan_prawny,
            k.kompletnosc, k.tresc, k.znakow, k.tezy, p.tytul AS publikacja, p.wydawnictwo, p.rok
       FROM pismiennictwo.komentarz k LEFT JOIN pismiennictwo.publikacja p ON p.id = k.publikacja_id
-     WHERE k.jednostka_id = %s AND NOT coalesce(k.duplikat_starej_bazy, false)
-     ORDER BY k.stan_prawny DESC NULLS LAST, p.rok DESC NULLS LAST, k.id""", (jednostka_id,))
+     WHERE k.jednostka_id = ANY(%s) AND NOT coalesce(k.duplikat_starej_bazy, false)
+     ORDER BY k.stan_prawny DESC NULLS LAST, p.rok DESC NULLS LAST, k.id""", (rodzina(jednostka_id),))
     out = []
     for k in w:
         out.append({
             "id": k["id"], "_id": k["id"], "kodeks": k["kodeks"], "akt": nazwa_aktu(a) if a else k["kodeks"],
-            "numer_artykulu": k["numer_artykulu"], "jednostka": (j or {}).get("oznaczenie") or f"art. {k['numer_artykulu']}",
-            "cytat": f"{(j or {}).get('oznaczenie') or 'art. ' + str(k['numer_artykulu'])} {dopelniacz(nazwa_aktu(a))}" if a else None,
+            "numer_artykulu": k["numer_artykulu"], "jednostka": (oznaczenie_jednostki(j) if j else f"art. {k['numer_artykulu']}"),
+            "cytat": f"{oznaczenie_jednostki(j) if j else 'art. ' + str(k['numer_artykulu'])} {dopelniacz(nazwa_aktu(a), a.get('tytul') or '')}" if a else None,
             "autor": k["autor"], "tytul_artykulu": k["tytul_artykulu"], "publikacja": k["publikacja"],
             "wydawnictwo": k["wydawnictwo"], "rok": k["rok"], "stan_prawny": k["stan_prawny"],
             "kompletnosc": k["kompletnosc"], "tresc": k["tresc"], "tresc_pelna": k["tresc"],
@@ -409,9 +544,9 @@ def linie_po_jednostce(jednostka_id: int, limit: int = 5) -> list[dict]:
     SELECT l.id, l.nr, l.rodzaj, l.tytul, l.autor, l.rok, l.status, l.dziedzina, l.zagadnienie,
            l.orzeczen, l.orzeczenie_wiodace, l.ugruntowana, left(l.tresc, 1200) AS tresc
       FROM pismiennictwo.linia l
-     WHERE l.jednostka_id = %s
+     WHERE l.jednostka_id = ANY(%s)
      ORDER BY (l.rodzaj = 'zrodlowa') DESC, l.ugruntowana DESC NULLS LAST, l.orzeczen DESC NULLS LAST
-     LIMIT %s""", (jednostka_id, limit))
+     LIMIT %s""", (rodzina(jednostka_id), limit))
     return [{"id": x["id"], "_id": x["id"], "rodzaj": x["rodzaj"], "tytul": x["tytul"], "autor": x["autor"],
              "rok": x["rok"], "status": x["status"], "dziedzina": x["dziedzina"], "zagadnienie": x["zagadnienie"],
              "orzeczen": x["orzeczen"], "orzeczenie_wiodace": etykieta_nr(x["orzeczenie_wiodace"]),
@@ -442,21 +577,38 @@ def pakiet_z_uslugi(fraza: str, limity: dict, typy: set[str] | None, filtry: dic
             pak["trasa"] = "klucz-sygnatura"
             return pak
     widziane_o: set[int] = set()
+    widziane_j: set[int] = set()
     for wynik in odp.get("wyniki") or []:
         p = wynik.get("przepis") or {}
-        jid = wynik.get("id")
-        if not jid:
-            continue
-        j = jeden("SELECT j.*, a.id AS akt_id2 FROM akty.jednostka j JOIN akty.akt a ON a.id = j.akt_id WHERE j.id = %s", (jid,))
+        # Jednostkę wskazuje numer DanacoLex z `przepis.nr`. Pole `id` toru
+        # wektorowego to identyfikator punktu Qdrant (dawne artykuly.id z lex.db),
+        # a nie akty.jednostka.id — szukanie po nim dawało obcy przepis (07.10.2026).
+        nr = re.sub(r"\D", "", str(p.get("nr") or wynik.get("nr") or ""))
+        if nr:
+            j = jeden("SELECT j.*, a.id AS akt_id2 FROM akty.jednostka j JOIN akty.akt a ON a.id = j.akt_id WHERE j.nr = %s", (int(nr),))
+        elif "wektorowy" not in (wynik.get("tory") or []) and wynik.get("id"):
+            j = jeden("SELECT j.*, a.id AS akt_id2 FROM akty.jednostka j JOIN akty.akt a ON a.id = j.akt_id WHERE j.id = %s", (wynik["id"],))
+        else:
+            j = None
         if not j:
             continue
+        # Usługa gubi indeks górny („Art. 305¹” → nr art. 305), więc numer
+        # z oznaczenia trafienia rozstrzyga, gdy różni się od wskazanego.
+        k = numer_norm(wynik.get("oznaczenie") or (wynik.get("etykieta") or "").split("·")[0])
+        if k and (j.get("numer_kanon") or "").lower() != k:
+            inna = jeden("SELECT j.*, j.akt_id AS akt_id2 FROM akty.jednostka j WHERE j.akt_id = %s AND lower(j.numer_kanon) = %s "
+                         "ORDER BY j.pozycja LIMIT 1", (j["akt_id"], k))
+            j = inna or j
+        if j["id"] in widziane_j:
+            continue
+        widziane_j.add(j["id"])
         a = jeden(SQL_AKT + " WHERE a.id = %s", (j["akt_id"],))
         if typy is None or "artykul" in typy:
             if len(pak["przepisy"]) < lim_p:
                 r = rekord_przepisu(a, j, brzmienie(j["id"]))
                 # RRF zdjęty 21.09.2026 z usługą trzech torów; kolejność ustala
-                # usługa, a most zachowuje ją bez własnej rangi.
-                r["_ranga"] = 1.0
+                # usługa, a ranga to jej miara podobieństwa.
+                r["_ranga"] = wynik.get("miara", 1.0)
                 r["_warstwy"] = wynik.get("tory") or []
                 pak["przepisy"].append(r)
         if typy is None or "orzeczenie" in typy:
@@ -494,7 +646,12 @@ def stan_bazy() -> dict:
     global _stan_bufor
     if _stan_bufor and time.time() - _stan_bufor[0] < 600:
         return _stan_bufor[1]
-    w = pytaj("SELECT schemaname || '.' || relname AS t, n_live_tup AS n FROM pg_stat_user_tables")
+    # pg_class.reltuples (szacunek z ANALYZE), bo n_live_tup z pg_stat_user_tables
+    # zeruje się po awarii klastra i /stan pokazywał pustą bazę (07.10.2026).
+    w = pytaj("""SELECT n.nspname || '.' || c.relname AS t, greatest(c.reltuples, 0)::bigint AS n
+                   FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+                  WHERE c.relkind IN ('r', 'p')
+                    AND n.nspname IN ('akty', 'orzecznictwo', 'pismiennictwo', 'wspolne')""")
     m = {x["t"]: x["n"] for x in w}
     stan = {"orzeczenia": m.get("orzecznictwo.orzeczenie", 0), "akty": m.get("akty.akt", 0),
             "artykuly": m.get("akty.jednostka", 0), "brzmienia": m.get("akty.brzmienie", 0),
@@ -562,10 +719,10 @@ def trasa_artykul(dane: dict) -> dict:
     j = znajdz_jednostke(a["id"], jednostka)
     if not j:
         return {"znaleziono": False, "akt": nazwa_aktu(a), "jednostka": jednostka, "powod": "nie odnaleziono jednostki w tym akcie"}
-    b = brzmienie(j["id"], dane.get("data"))
+    b = brzmienie(j["id"], data_iso(dane.get("data")))
     r = rekord_przepisu(a, j, b)
     r["brzmien_historycznych"] = jeden("SELECT count(*) AS n FROM akty.brzmienie WHERE jednostka_id = %s", (j["id"],))["n"]
-    r["orzeczen"] = jeden("SELECT count(*) AS n FROM orzecznictwo.orzeczenie WHERE przepis_glowny_id = %s AND duplikat_do IS NULL", (j["id"],))["n"]
+    r["orzeczen"] = jeden("SELECT count(*) AS n FROM orzecznictwo.orzeczenie WHERE przepis_glowny_id = ANY(%s) AND duplikat_do IS NULL", (rodzina(j["id"]),))["n"]
     r["komentarzy"] = jeden("SELECT count(*) AS n FROM pismiennictwo.komentarz WHERE jednostka_id = %s", (j["id"],))["n"]
     return {"znaleziono": True, **r}
 
@@ -604,7 +761,7 @@ def trasa_orzeczenie(dane: dict) -> dict:
         j = jeden("SELECT j.*, a.eli, a.nazwa_potoczna, a.tytul, a.skrot FROM akty.jednostka j JOIN akty.akt a ON a.id = j.akt_id WHERE j.id = %s", (o["przepis_glowny_id"],))
         if j:
             pg = {"akt": j.get("nazwa_potoczna") or j.get("tytul"), "akt_skrot": j.get("skrot"), "eli": j.get("eli"),
-                  "jednostka": j.get("oznaczenie"), "numer": j.get("numer_kanon"), "identyfikator_stabilny": etykieta_nr(j.get("nr"))}
+                  "jednostka": oznaczenie_jednostki(j), "numer": j.get("numer_kanon"), "identyfikator_stabilny": etykieta_nr(j.get("nr"))}
     d["przepis_glowny"] = pg
     d["linie"] = [{"id": x["linia_id"], "pozycja": x["pozycja"]} for x in pytaj("SELECT linia_id, pozycja FROM pismiennictwo.linia_orzeczenie WHERE orzeczenie_nr = %s LIMIT 20", (o["nr"],))]
     if dlugosc > 0:
@@ -653,6 +810,47 @@ def trasa_pakiet(dane: dict) -> dict:
     return pakiet_z_uslugi(zagadnienie, {}, None)
 
 
+def _wartosci(filtry: dict, pole: str) -> list[str]:
+    v = filtry.get(pole)
+    if v is None or v == "" or v == []:
+        return []
+    return [str(x).strip().lower() for x in (v if isinstance(v, list) else [v]) if str(x).strip()]
+
+
+def _filtry_okna(traf: dict, filtry: dict) -> None:
+    """Filtry `akt`, `autor`, `wydawnictwo` i `status` z opisu narzędzia MCP.
+
+    Most lex_szukaj_z_parametrami obiecuje je agentowi, a API przyjmowało je
+    po cichu bez skutku (07.10.2026, runda 3). Działają na oknie kandydatów
+    (zakres_liczby = 'okno'); filtry orzeczeń idą do SQL w warunki_filtrow.
+    """
+    akty = _wartosci(filtry, "akt")
+    if akty:
+        eli, skroty = set(), set(akty)
+        for n in akty:
+            a = znajdz_akt(n)
+            if a:
+                eli.add(a.get("eli")); skroty.add((a.get("skrot") or "").lower())
+        traf["przepisy"] = [r for r in traf["przepisy"]
+                            if r.get("eli") in eli or (r.get("akt_skrot") or "").lower() in skroty]
+        traf["komentarze"] = [r for r in traf["komentarze"] if (r.get("kodeks") or "").lower() in skroty]
+    for pole, zbiory in (("autor", ("komentarze", "linie")), ("wydawnictwo", ("komentarze",)),
+                         ("status", ("przepisy", "linie"))):
+        w = _wartosci(filtry, pole)
+        if w:
+            for z in zbiory:
+                traf[z] = [r for r in traf[z] if any(x in (r.get(pole) or "").lower() for x in w)]
+
+
+def _sortuj_okno(traf: dict, sortowanie: str) -> None:
+    if sortowanie in ("data_malejaco", "data_rosnaco"):
+        odwrotnie = sortowanie == "data_malejaco"
+        for z, pole in (("orzecznictwo", "data_wyroku"), ("komentarze", "rok"), ("linie", "rok")):
+            traf[z] = sorted(traf[z], key=lambda r: str(r.get(pole) or ""), reverse=odwrotnie)
+    elif sortowanie == "kolejnosc_w_akcie":
+        traf["przepisy"] = sorted(traf["przepisy"], key=lambda r: (r.get("eli") or "", _klucz_numeru(r.get("numer") or "") or (10**9,)))
+
+
 def trasa_narzedzie_szukaj(dane: dict) -> dict:
     zapytanie = tekst(dane, "zapytanie")
     limit = liczba(dane, "limit", 12)
@@ -663,6 +861,8 @@ def trasa_narzedzie_szukaj(dane: dict) -> dict:
     typy = {{"przepisy": "artykul", "orzecznictwo": "orzeczenie", "komentarze": "komentarz", "linie": "linia"}[s] for s in zbiory}
     pak = pakiet_z_uslugi(zapytanie, {"limit_przepisy": limit, "limit_orzeczenia": limit + od, "limit_komentarze": limit, "limit_linie": limit}, typy, filtry)
     traf = {s: (pak.get(s) or []) for s in ("przepisy", "orzecznictwo", "komentarze", "linie")}
+    _filtry_okna(traf, filtry or {})
+    _sortuj_okno(traf, str(dane.get("sortowanie") or "trafnosc"))
     traf["orzecznictwo"] = traf["orzecznictwo"][od: od + limit]
     niepelny = False
     for i, r in enumerate(traf["orzecznictwo"]):
@@ -684,13 +884,40 @@ def trasa_narzedzie_szukaj(dane: dict) -> dict:
             "material_niepelny": niepelny, "trasa": pak.get("trasa")}
 
 
+_RX_NUMER_KANON = re.compile(r"^(\d+)([a-z]*)(?:\^(\d+)([a-z]*))?((?:_[a-z]+\d*[a-z]*)*)$", re.IGNORECASE)
+_RX_CZLON = re.compile(r"_([a-z]+?)(\d*)([a-z]*)(?=_|$)", re.IGNORECASE)
+
+
+def _klucz_numeru(numer: str) -> tuple | None:
+    m = _RX_NUMER_KANON.match(numer or "")
+    if not m:
+        return None
+    czlony = tuple((c.group(1).lower(), int(c.group(2) or 0), c.group(3).lower()) for c in _RX_CZLON.finditer(m.group(5) or ""))
+    return (int(m.group(1)), m.group(2).lower(), int(m.group(3) or 0), (m.group(4) or "").lower(), czlony)
+
+
+def kolejnosc_naturalna(wiersze: list[dict], pole: str = "numer_kanon") -> list[dict]:
+    """Jednostki aktu w kolejności numerów: 3, 3^1, 4, …, 29, 30, 300.
+
+    Kolumna akty.jednostka.pozycja jest ułożona jak tekst (29 → 3 → 30 → 300),
+    więc spis i nawigacja podawały złych sąsiadów (07.10.2026). Porządek
+    liczbowy obowiązuje tylko wtedy, gdy wszystkie numery aktu mają postać
+    arabską („415”, „385^1”, „69_pkt2_lita”); akt o innej numeracji zostaje
+    w kolejności z bazy.
+    """
+    klucze = [_klucz_numeru(w.get(pole) or "") for w in wiersze]
+    if not wiersze or any(k is None for k in klucze):
+        return wiersze
+    return [w for _, _, w in sorted(zip(klucze, range(len(wiersze)), wiersze), key=lambda t: (t[0], t[1]))]
+
+
 def spis_jednostek(a: dict) -> list[dict]:
-    return pytaj("SELECT id, numer_kanon, oznaczenie, tytul, uchylony, nr, poziom, pozycja FROM akty.jednostka WHERE akt_id = %s ORDER BY pozycja, id", (a["id"],))
+    return kolejnosc_naturalna(pytaj("SELECT id, numer_kanon, oznaczenie, tytul, uchylony, nr, poziom, pozycja FROM akty.jednostka WHERE akt_id = %s ORDER BY pozycja, id", (a["id"],)))
 
 
 def wpis_jednostki(j: dict, i: int) -> dict:
     numer = j.get("numer_kanon") or ""
-    return {"numer": numer, "numer_norm": numer, "oznaczenie": j.get("oznaczenie"), "tytul": j.get("tytul"),
+    return {"numer": numer, "numer_norm": numer, "oznaczenie": oznaczenie_jednostki(j), "tytul": j.get("tytul"),
             "slug_jednostki": "art-" + numer.replace("^", "-"), "kolejnosc_w_akcie": i,
             "uchylony": bool(j.get("uchylony")), "identyfikator_stabilny": etykieta_nr(j.get("nr"))}
 
@@ -700,7 +927,7 @@ def trasa_akt_spis(dane: dict) -> dict:
     if not a:
         return {"znaleziono": False, "akt": dane.get("akt"), "powod": "nie odnaleziono aktu"}
     wszystkie = spis_jednostek(a)
-    wokol = numer_norm(dane.get("wokol") or "")
+    wokol = numer_norm(tekst(dane, "wokol", wymagane=False, domyslne="") or "")
     promien = liczba(dane, "promien", 25, lo=0, hi=500)
     if wokol:
         idx = next((i for i, j in enumerate(wszystkie) if (j.get("numer_kanon") or "").lower() in (wokol, wokol.replace("^", ""))), None)
@@ -730,6 +957,173 @@ def trasa_akt_nawigacja(dane: dict) -> dict:
             "wieloznaczna": len(idx) > 1, "warianty": [wpis_jednostki(wszystkie[x], x) for x in idx] if len(idx) > 1 else []}
 
 
+def trasa_aktualnosc(dane: dict) -> dict:
+    """Metryka aktu i brzmienie jednostki na dzień — jednym zapytaniem (karta wyniku)."""
+    a = znajdz_akt(tekst(dane, "akt"))
+    if not a:
+        return {"znaleziono": False, "akt": dane.get("akt"), "powod": "nie odnaleziono aktu"}
+    metryka = {"nazwa": nazwa_aktu(a), "status": a.get("status"), "publikator": publikator(a),
+               "wejscie_w_zycie": a["wejscie_w_zycie"].isoformat() if a.get("wejscie_w_zycie") else None,
+               "wersja_od": None, "w_mocy": a.get("w_mocy"), "eli": a.get("eli")}
+    odp: dict = {"znaleziono": True, "metryka_aktu": metryka}
+    jednostka = tekst(dane, "jednostka", wymagane=False, domyslne="") or ""
+    j = znajdz_jednostke(a["id"], jednostka) if jednostka else None
+    if j:
+        b = brzmienie(j["id"], data_iso(dane.get("data")))
+        od = re.match(r"^[\[(](\d{4}-\d{2}-\d{2})", (b or {}).get("obowiazuje") or "")
+        metryka["wersja_od"] = od.group(1) if od else None
+        odp["artykul"] = {"znaleziono": bool(b), "oznaczenie": oznaczenie_jednostki(j), "tytul": j.get("tytul"),
+                          "tekst": (b or {}).get("tekst"), "obowiazuje": (b or {}).get("obowiazuje")}
+    elif jednostka:
+        odp["artykul"] = {"znaleziono": False, "powod": "nie odnaleziono jednostki w tym akcie"}
+    return odp
+
+
+# ── linia orzecznicza i powołania (graf cytowań) ─────────────────────────────
+# Tor pełnotekstowy zdjęty, więc dopasowanie do frazy to udział rdzeni słów
+# frazy obecnych w tezach orzeczenia. Kolejność filarów daje baza (linie).
+
+_SLOWA_PUSTE = {"oraz", "jest", "przez", "przy", "jako", "albo", "lub", "który", "która", "które",
+                "jakie", "jaki", "czy", "kiedy", "gdy", "jeżeli", "sprawie", "według", "podstawie"}
+
+
+def _rdzenie(t: str) -> set[str]:
+    return {s[:5] for s in tekst_norm(t).split() if len(s) > 3 and s not in _SLOWA_PUSTE}
+
+
+def _tezy_hurtem(nry: list[int]) -> dict[int, str]:
+    if not nry:
+        return {}
+    w = pytaj("""
+    SELECT orzeczenie_nr AS nr, string_agg(teza, ' ') AS t FROM (
+      SELECT orzeczenie_nr, teza FROM pismiennictwo.teza
+       WHERE orzeczenie_nr = ANY(%(n)s) AND duplikat_do IS NULL AND teza IS NOT NULL
+      UNION ALL
+      SELECT orzeczenie_nr, teza FROM pismiennictwo.autoteza
+       WHERE orzeczenie_nr = ANY(%(n)s) AND do_publikacji AND teza IS NOT NULL) x
+    GROUP BY orzeczenie_nr""", {"n": nry})
+    return {x["nr"]: x["t"] for x in w}
+
+
+def _dopasowania(rdzenie: set[str], nry: list[int]) -> dict[int, float | None]:
+    if not rdzenie:
+        return {}
+    tezy = _tezy_hurtem(nry)
+    return {nr: (len(rdzenie & _rdzenie(tezy[nr])) / len(rdzenie) if nr in tezy else None) for nr in nry}
+
+
+def _procent(v: float | None, gora: float | None) -> int | None:
+    return None if v is None or not gora else round(100 * v / gora)
+
+
+def _wiersz_nurtu(o: dict) -> dict:
+    return {"id": o["nr"], "sygnatura": o.get("sygnatura"), "sad": o.get("sad") or nazwa_organu(o.get("organ")),
+            "sad_typ": o.get("organ"), "rodzaj": o.get("rodzaj"),
+            "data_wyroku": o["data_orzeczenia"].isoformat() if o.get("data_orzeczenia") else None}
+
+
+def _powolan(nr: int) -> int:
+    return jeden("SELECT count(*) AS n FROM orzecznictwo.cytowanie WHERE cytowane_nr = %s", (nr,))["n"]
+
+
+def trasa_cytowane_przez(dane: dict) -> dict:
+    sygnatura = tekst(dane, "sygnatura", wymagane=False)
+    ident = liczba(dane, "id", None, lo=1, hi=9_999_999_999)
+    if not sygnatura and ident is None:
+        raise BladWejscia("wymagane pole: sygnatura albo id")
+    o = orzeczenie_po_nr(ident) if ident is not None else orzeczenie_po_sygnaturze(sygnatura)
+    if not o:
+        return {"znaleziono": False, "id": ident, "sygnatura": sygnatura}
+    zapytanie = tekst(dane, "zapytanie", wymagane=False)
+    limit = liczba(dane, "limit", 15, lo=1, hi=50)
+    ile = _powolan(o["nr"])
+    pula = pytaj(SQL_ORZ + """ JOIN orzecznictwo.cytowanie c ON c.cytujace_nr = o.nr
+     WHERE c.cytowane_nr = %s AND o.duplikat_do IS NULL
+     ORDER BY o.data_orzeczenia DESC NULLS LAST, o.nr DESC LIMIT %s""", (o["nr"], 400 if zapytanie else limit))
+    rdzenie = _rdzenie(zapytanie or "")
+    dop = _dopasowania(rdzenie, [x["nr"] for x in pula])
+    gora = max((v for v in dop.values() if v), default=None)
+    if rdzenie:
+        pula.sort(key=lambda x: -(dop.get(x["nr"]) or 0))
+        uszeregowane = "dopasowanie do frazy (tezy), potem od najnowszych"
+    else:
+        uszeregowane = "od najnowszych (brak frazy)"
+    pozycje = [{**_wiersz_nurtu(x), "dopasowanie": round(dop[x["nr"]], 3) if dop.get(x["nr"]) is not None else None,
+                "dopasowanie_procent": _procent(dop.get(x["nr"]), gora)} for x in pula[:limit]]
+    return {"znaleziono": True, "id": o["nr"], "sygnatura": o.get("sygnatura"), "liczba_wszystkich": ile,
+            "pokazano": len(pozycje), "uszeregowane": uszeregowane, "zapytanie": zapytanie,
+            "skala_frazy": {"gora": round(gora, 3), "dol": 0.0} if gora else None, "pozycje": pozycje}
+
+
+def trasa_linia_orzecznicza(dane: dict) -> dict:
+    zapytanie = tekst(dane, "zapytanie")
+    filarow = liczba(dane, "filary", 4, lo=1, hi=10)
+    na_filar = liczba(dane, "na_filar", 5, lo=1, hi=20)
+    odp = usluga("/zapytanie", {"tekst": zapytanie, "limit": 5})
+    if "blad" in odp:
+        return {"znaleziono": False, "zapytanie": zapytanie, "nurtow": 0, "nurty": [], "powod": odp["blad"]}
+    linie: list[dict] = []
+    sygn = (odp.get("rozbior") or {}).get("sygnatura")
+    if sygn and (o := orzeczenie_po_sygnaturze(sygn)):
+        linie = pytaj("""SELECT l.* FROM pismiennictwo.linia l JOIN pismiennictwo.linia_orzeczenie lo ON lo.linia_id = l.id
+                          WHERE lo.orzeczenie_nr = %s AND l.orzeczenie_wiodace IS NOT NULL
+                          ORDER BY l.ugruntowana DESC NULLS LAST, l.wiazan_mocnych DESC NULLS LAST LIMIT %s""",
+                      (o["nr"], filarow))
+    jednostki: list[int] = []
+    for wynik in odp.get("wyniki") or []:
+        nr = re.sub(r"\D", "", str((wynik.get("przepis") or {}).get("nr") or ""))
+        j = jeden("SELECT id, akt_id, numer_kanon FROM akty.jednostka WHERE nr = %s", (int(nr),)) if nr else None
+        k = numer_norm(wynik.get("oznaczenie") or "")
+        if j and k and (j["numer_kanon"] or "").lower() != k:
+            j = jeden("SELECT id, akt_id, numer_kanon FROM akty.jednostka WHERE akt_id = %s AND lower(numer_kanon) = %s "
+                      "ORDER BY pozycja LIMIT 1", (j["akt_id"], k)) or j
+        if j and j["id"] not in jednostki:
+            jednostki.append(j["id"])
+    widziane_f = {x["orzeczenie_wiodace"] for x in linie}
+    for jid in jednostki:
+        if len(linie) >= filarow:
+            break
+        for l in pytaj("""SELECT * FROM pismiennictwo.linia WHERE jednostka_id = ANY(%s) AND orzeczenie_wiodace IS NOT NULL
+                           ORDER BY ugruntowana DESC NULLS LAST, wiazan_mocnych DESC NULLS LAST, orzeczen DESC NULLS LAST
+                           LIMIT %s""", (rodzina(jid), filarow)):
+            if l["orzeczenie_wiodace"] not in widziane_f and len(linie) < filarow:
+                widziane_f.add(l["orzeczenie_wiodace"]); linie.append(l)
+    if not linie:
+        return {"znaleziono": False, "zapytanie": zapytanie, "skala_frazy": None, "nurtow": 0, "nurty": [],
+                "powod": "brak linii orzeczniczych przy przepisach, w które trafia fraza"}
+    rdzenie = _rdzenie(zapytanie)
+    surowe = []
+    for l in linie:
+        f = orzeczenie_po_nr(l["orzeczenie_wiodace"])
+        if not f:
+            continue
+        czl = pytaj(SQL_ORZ + """ JOIN pismiennictwo.linia_orzeczenie lo ON lo.orzeczenie_nr = o.nr
+         WHERE lo.linia_id = %s AND o.nr <> %s AND o.duplikat_do IS NULL
+         ORDER BY lo.miernik DESC NULLS LAST, lo.pozycja LIMIT 60""", (l["id"], f["nr"]))
+        surowe.append((l, f, czl))
+    dop = _dopasowania(rdzenie, [f["nr"] for _, f, _ in surowe] + [x["nr"] for _, _, c in surowe for x in c])
+    gora = max((v for v in dop.values() if v), default=None)
+    nurty = []
+    for l, f, czl in surowe:
+        czl.sort(key=lambda x: -(dop.get(x["nr"]) or 0))
+        czlonkowie = [{**_wiersz_nurtu(x), "dopasowanie_procent": _procent(dop.get(x["nr"]), gora)} for x in czl[:na_filar]]
+        lata = sorted(x["data_wyroku"][:4] for x in czlonkowie if x["data_wyroku"])
+        tezy = tezy_orzeczenia(f["nr"], 1)
+        powolan = _powolan(f["nr"])
+        nurty.append({"filar": {**_wiersz_nurtu(f), "teza": tezy[0] if tezy else None, "powolan": powolan,
+                                "dopasowanie": dop.get(f["nr"]), "dopasowanie_procent": _procent(dop.get(f["nr"]), gora)},
+                      "linia": {"id": l["id"], "tytul": l.get("tytul"), "ugruntowana": l.get("ugruntowana"),
+                                "identyfikator_stabilny": etykieta_nr(l.get("nr"))},
+                      "powolan_wszystkich": powolan, "pokazano": len(czlonkowie),
+                      "okres": {"od": lata[0], "do": lata[-1]} if lata else {"od": None, "do": None},
+                      "czlonkowie": czlonkowie})
+    return {"znaleziono": bool(nurty), "zapytanie": zapytanie,
+            "skala_frazy": {"gora": round(gora, 3), "dol": 0.0} if gora else None,
+            "nurtow": len(nurty), "nurty": nurty,
+            "uwaga": "materiał do linii: filary to orzeczenia wiodące linii przy przepisach trafionych frazą; "
+                     "stanowisko dominujące, odmienne i rozbieżność nazywa model"}
+
+
 def trasa_stan() -> dict:
     return {"stan_bazy": stan_bazy(), "stan_z": datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds"),
             "stan_ttl_s": 600, "baza": "PostgreSQL lex (danaco-server)", "nasluch": f"{ADRES}:{PORT}",
@@ -750,11 +1144,25 @@ TRASY_POST = {"/szukaj": trasa_szukaj, "/szukaj_pakiet": trasa_szukaj_pakiet, "/
               "/artykul": trasa_artykul, "/komentarz": trasa_komentarz, "/orzeczenie": trasa_orzeczenie,
               "/wiernosc": trasa_wiernosc, "/pakiet": trasa_pakiet, "/narzedzie_szukaj": trasa_narzedzie_szukaj,
               "/akt_spis": trasa_akt_spis, "/akt_nawigacja": trasa_akt_nawigacja,
-              "/aktualnosc": lambda d: {"znaleziono": True, "uwaga": "trasa zachowana dla zgodności; wersjonowanie w /artykul z polem data"}}
+              "/aktualnosc": trasa_aktualnosc, "/cytowane_przez": trasa_cytowane_przez,
+              "/linia_orzecznicza": trasa_linia_orzecznicza}
+
+
+class Serwer(ThreadingHTTPServer):
+    # Domyślna kolejka nasłuchu (5) przy kilkunastu równoczesnych klientach
+    # (mosty, witryna, repozytorium) kończyła się zerwaniem połączenia (07.10.2026).
+    request_queue_size = 128
+    daemon_threads = True
 
 
 class Uchwyt(BaseHTTPRequestHandler):
     server_version = "DanacoLexApi/2.0"
+
+    def finish(self) -> None:
+        try:
+            super().finish()
+        finally:
+            zamknij_polaczenie()
 
     def log_message(self, format, *args):
         sys.stdout.write("%s %s\n" % (self.address_string(), format % args)); sys.stdout.flush()
@@ -790,7 +1198,10 @@ class Uchwyt(BaseHTTPRequestHandler):
         obsluga = TRASY_POST.get(sciezka)
         if obsluga is None:
             return self._odp(404, {"blad": "nieznana trasa"})
-        dl = int(self.headers.get("Content-Length") or 0)
+        try:
+            dl = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            return self._odp(400, {"blad": "niepoprawny nagłówek Content-Length"})
         try:
             dane = json.loads(self.rfile.read(dl).decode("utf-8") or "{}")
             if not isinstance(dane, dict):
@@ -809,8 +1220,7 @@ class Uchwyt(BaseHTTPRequestHandler):
 
 
 def main() -> None:
-    serwer = ThreadingHTTPServer((ADRES, PORT), Uchwyt)
-    serwer.daemon_threads = True
+    serwer = Serwer((ADRES, PORT), Uchwyt)
     print(f"[api-lex-v2] http://{ADRES}:{PORT} — PostgreSQL lex + usługa {USLUGA} — kontrakt {WERSJA_KONTRAKTU}", flush=True)
     serwer.serve_forever()
 

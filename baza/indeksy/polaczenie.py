@@ -2,7 +2,7 @@
 """Warstwa dostępu do bazy `lex` dla rozdz. 10 i 11 planu budowy.
 
 Na serwerze nie ma sterownika Pythona do PostgreSQL (ani `psycopg`, ani `psycopg2`),
-a PostgreSQL 18 leży w `/danaco/programy/postgresql-18` rozpakowany z pakietu, więc
+a PostgreSQL 18 leży w `/danaco-server/danaco-services/postgresql/app` rozpakowany z pakietu, więc
 `psql` nie widzi `libpq.so.5` bez `LD_LIBRARY_PATH`. Ten moduł jest jedynym miejscem,
 które o tym wie: reszta kodu wywołuje `skalar`, `wiersze`, `wykonaj`.
 
@@ -36,7 +36,7 @@ _spec_m.loader.exec_module(_miejsca)
 # Metryki i zrzuty biegów nie leżą w repozytorium (decyzja z 21.09.2026).
 DZIENNIKI = Path(os.environ.get("DANACO_LEX_DZIENNIKI", _miejsca.roboczy("dzienniki")))
 
-PG_BIN = Path(os.environ.get("DANACO_PG_BIN", "/danaco/programy/postgresql-18/bin"))
+PG_BIN = Path(os.environ.get("DANACO_PG_BIN", "/danaco-server/danaco-services/postgresql/app/bin"))
 DSN = os.environ.get("DANACO_LEX_DSN", "postgresql://lex_budowa@127.0.0.1:5432/lex")
 
 SCHEMATY = ("wspolne", "akty", "orzecznictwo", "pismiennictwo", "repozytorium",

@@ -1,21 +1,27 @@
-MIT License
+Licencja zastrzeżona — Danaco LEX
 
-Copyright (c) 2026 DanacoGroup
+Copyright © 2026 Danaco Holding Group. Wszelkie prawa zastrzeżone.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. Kod, dokumentacja i baza danych Danaco LEX, w tym dobór, układ i opracowanie materiału
+   w bibliotece źródeł (metryczki, podział na jednostki, numery DanacoLex), są własnością
+   Danaco Holding Group. Bez pisemnej zgody Danaco Holding Group nie wolno ich kopiować,
+   rozpowszechniać, udostępniać osobom trzecim, sprzedawać ani wykorzystywać do budowy
+   innych produktów. Korzystać z nich mogą wyłącznie osoby i usługi, którym Danaco Holding
+   Group na to zezwoliła, i tylko w zakresie tego zezwolenia.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+2. Materiał zewnętrzny w bibliotece źródeł zachowuje swój status prawny:
+   a) teksty aktów normatywnych, orzeczeń sądów i trybunałów, interpretacji podatkowych
+      i innych urzędowych dokumentów nie są przedmiotem prawa autorskiego (art. 4 ustawy
+      z dnia 4 lutego 1994 r. o prawie autorskim i prawach pokrewnych); zastrzeżenie z pkt 1
+      obejmuje ich zbiór i opracowanie, a nie same teksty urzędowe;
+   b) dokumenty Unii Europejskiej pochodzą z EUR-Lex; ich ponowne wykorzystanie jest
+      dozwolone z podaniem źródła („© Unia Europejska, https://eur-lex.europa.eu”);
+   c) komentarze nabyte z LEX (Wolters Kluwer) i inne utwory chronione prawem autorskim są
+      wykorzystywane na podstawie licencji ich wydawców i wyłącznie w ich zakresie — nie wolno
+      ich rozpowszechniać;
+   d) piśmiennictwo z otwartych repozytoriów (m.in. Biblioteka Nauki, DOAJ, repozytoria
+      uczelniane) zachowuje licencje nadane przez autorów i wydawców.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+3. Oprogramowanie i materiał są dostarczane „tak jak są”, bez jakichkolwiek gwarancji, w tym
+   gwarancji zgodności z urzędowym brzmieniem. Wiążące jest wyłącznie brzmienie ogłoszone
+   w urzędowym publikatorze.

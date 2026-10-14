@@ -7,16 +7,16 @@ Wants=danaco-lex-api.service
 Type=simple
 User=danaco-serwis
 Group=danaco-projekty
-WorkingDirectory=/danaco-server/danaco-projects/danaco-lex/most
-EnvironmentFile=/danaco-server/danaco-config/secrets/e-kancelaria-app/most-ekancelaria.env
-ExecStart=/danaco-server/danaco-projects/danaco-core/.venv-most/bin/python /danaco-server/danaco-projects/danaco-lex/most/most_lex.py
+WorkingDirectory=/danaco-server/danaco-projects/danaco-lex/repositories/danaco-lex/most
+EnvironmentFile=/etc/danaco/secrets/e-kancelaria-app/most-ekancelaria.env
+ExecStart=/danaco-server/danaco-services/runtimes/venv-most/app/bin/python /danaco-server/danaco-projects/danaco-lex/repositories/danaco-lex/most/most_lex.py
 Restart=always
 RestartSec=3
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
 ProtectHome=true
-ReadOnlyPaths=/danaco-server/danaco-projects/danaco-lex/most /danaco-server/danaco-projects/danaco-core/.venv-most
+ReadOnlyPaths=/danaco-server/danaco-projects/danaco-lex/repositories/danaco-lex/most /danaco-server/danaco-services/runtimes/venv-most/app
 
 [Install]
 WantedBy=multi-user.target

@@ -12,6 +12,7 @@ Produkcji nie dotyka.
 """
 from __future__ import annotations
 
+import os
 import json
 import sys
 import time
@@ -26,8 +27,21 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from etykiety_rozczlonkowane import utnij
 
 W = Path(__file__).resolve().parents[1] / "zrodla_biblioteka" / "wyciag" / "wektory"
-MODEL = "/danaco/programy/modele/embedder"
+MODEL = "/danaco-server/danaco-projects/danaco-lex/lex-zapytania/modele/embedder"
 QDRANT = "http://127.0.0.1:6333"
+def _naglowki_qdrant() -> dict:
+    """Nagłówek api-key Qdranta: LEX_QDRANT_KLUCZ albo wiersz QDRANT__SERVICE__API_KEY= z /etc/danaco/secrets/danaco-lex/qdrant.env."""
+    klucz = os.environ.get("LEX_QDRANT_KLUCZ", "")
+    if not klucz:
+        try:
+            with open(os.environ.get("LEX_QDRANT_KLUCZ_PLIK", "/etc/danaco/secrets/danaco-lex/qdrant.env"), encoding="utf-8") as plik:
+                for wiersz in plik:
+                    if wiersz.startswith("QDRANT__SERVICE__API_KEY="):
+                        klucz = wiersz.split("=", 1)[1].strip()
+        except OSError:
+            pass
+    return {"api-key": klucz} if klucz else {}
+
 KOLEKCJA = "lex_przepisy_trzy"
 WYM = 1024
 ZRODLA = ("etykiety-przepisy-v2.jsonl", "etykiety-przepisy-v2-uzupelnienie.jsonl")
@@ -75,16 +89,16 @@ def main() -> int:
     num_teksty = json.loads((W / "rozczl-teksty.json").read_text(encoding="utf-8"))
     num_m = np.fromfile(W / "rozczl-bufor.f32", dtype=np.float32).reshape(-1, WYM)
     num_poz = {t: i for i, t in enumerate(num_teksty)}
-    requests.delete(f"{QDRANT}/collections/{KOLEKCJA}", timeout=60)
-    requests.put(f"{QDRANT}/collections/{KOLEKCJA}", json={
+    requests.delete(f"{QDRANT}/collections/{KOLEKCJA}", headers=_naglowki_qdrant(), timeout=60)
+    requests.put(f"{QDRANT}/collections/{KOLEKCJA}", headers=_naglowki_qdrant(), json={
         "vectors": {n: {"size": WYM, "distance": "Cosine"} for n in ("numer", "akt", "tytul")},
         "hnsw_config": {"m": 16, "ef_construct": 100}}, timeout=60).raise_for_status()
     for s0 in range(0, len(rekordy), 256):
         pk = [{"id": r["id"], "payload": {k: r[k] for k in ("eli", "akt", "oznaczenie", "numer", "nazwa", "tytul")},
                "vector": {"numer": num_m[num_poz[r["numer"]]].tolist(), "akt": m[poz[r["nazwa"]]].tolist(),
                           "tytul": m[poz[r["tytul"]]].tolist()}} for r in rekordy[s0:s0 + 256]]
-        requests.put(f"{QDRANT}/collections/{KOLEKCJA}/points?wait=true", json={"points": pk}, timeout=300).raise_for_status()
-    info = requests.get(f"{QDRANT}/collections/{KOLEKCJA}", timeout=60).json()["result"]
+        requests.put(f"{QDRANT}/collections/{KOLEKCJA}/points?wait=true", headers=_naglowki_qdrant(), json={"points": pk}, timeout=300).raise_for_status()
+    info = requests.get(f"{QDRANT}/collections/{KOLEKCJA}", headers=_naglowki_qdrant(), timeout=60).json()["result"]
     print(json.dumps({"kolekcja": KOLEKCJA, "punktow": info["points_count"]}), flush=True)
     return 0
 

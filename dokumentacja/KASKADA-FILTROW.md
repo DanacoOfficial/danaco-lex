@@ -505,8 +505,8 @@ Połączenie:
 
 ```bash
 cd /danaco-server/danaco-projects/danaco-lex
-export PATH=/danaco/programy/postgresql-18/bin:$PATH
-export LD_LIBRARY_PATH=/danaco/programy/postgresql-18/usr/lib/x86_64-linux-gnu
+export PATH=/danaco-server/danaco-services/postgresql/app/bin:$PATH
+export LD_LIBRARY_PATH=/danaco-server/danaco-services/postgresql/app/usr/lib/x86_64-linux-gnu
 export DANACO_LEX_DSN="postgresql://lex_budowa:$(cat bazy-danych/sekrety/lex_budowa.haslo)@127.0.0.1:5432/lex"
 psql "$DANACO_LEX_DSN" -X -f dokumentacja/pomiary-architektury/kaskada-filtrow.sql
 ```

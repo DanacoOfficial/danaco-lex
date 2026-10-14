@@ -2,7 +2,7 @@
 # Sprawdzenie kopii wedle rozdz. 15 planu: odtworzenie do bazy tymczasowej
 # i porównanie liczby wierszy trzech tabel z produkcją.
 #
-#   ./baza/kopia/sprawdz_odtworzenie.sh /danaco/projekty/danaco-lex/bazy-danych/kopie/<stempel>
+#   ./baza/kopia/sprawdz_odtworzenie.sh /danaco-server/danaco-projects/danaco-lex/bazy-danych/kopie/<stempel>
 #
 # Odtwarza SCHEMAT w całości (dowód, że DDL zrzutu jest kompletny) oraz DANE trzech
 # tabel kontrolnych. Pełne odtworzenie 24 GB przy pracującej budowie nie ma sensu —
@@ -16,7 +16,7 @@ BAZA_TESTOWA=${BAZA_TESTOWA:-lex_kopia_test}
 TABLICE=${TABLICE:-"akty.akt wspolne.sad pismiennictwo.publikacja"}
 WYNIK="$POKOLENIE/baza/SPRAWDZENIE-ODTWORZENIA.txt"
 
-. /danaco/programy/postgresql-18/srodowisko.sh 2>/dev/null || true
+. /danaco-server/danaco-services/postgresql/app/srodowisko.sh 2>/dev/null || true
 export PGPASSFILE="${PGPASSFILE:-$HOME/.pgpass}"
 H="-h 127.0.0.1 -p 5432 -U lex_budowa"
 

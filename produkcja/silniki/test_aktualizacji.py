@@ -16,7 +16,7 @@ Werdykt:
 Bazę roboczą wskazuje LEX_DSN; domyślnie produkcyjna — wtedy test jest kontrolą
 stanu, nie bramką aktualizacji.
 
-    /danaco/programy/srodowiska/lex/bin/python3 produkcja/silniki/test_aktualizacji.py --data 2026-09-20
+    /danaco-server/danaco-projects/danaco-lex/.venv-lex/srodowisko/bin/python3 produkcja/silniki/test_aktualizacji.py --data 2026-09-20
 """
 from __future__ import annotations
 

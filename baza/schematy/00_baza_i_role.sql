@@ -4,7 +4,7 @@
 -- Źródło ustaleń: PLAN-BUDOWY-I-INDEKSACJI.md, rozdz. 3.1
 --
 -- Hasło roli lex_odczyt podstawia skrypt zakładający przez zmienną :haslo_odczyt.
--- W repozytorium haseł nie ma — leżą w /danaco/bazy-danych/sekrety/.
+-- W repozytorium haseł nie ma — leżą w /danaco-server/danaco-projects/danaco-lex/bazy-danych/sekrety/.
 -- ---------------------------------------------------------------------------
 
 -- Rola odczytu dla usługi zapytań (rozdz. 13). Bez prawa zapisu.

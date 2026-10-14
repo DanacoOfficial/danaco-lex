@@ -6,14 +6,14 @@ Wants=danaco-postgresql-18.service
 
 [Service]
 Type=oneshot
-User=danaco-root
-Group=danaco-user
-WorkingDirectory=/danaco/projekty/danaco-lex
+User=admin
+Group=danaco-projekty
+WorkingDirectory=/danaco-server/danaco-projects/danaco-lex/repositories/danaco-lex
 # Konfiguracja SMTP powiadomienia i ewentualnego odbiorcy.
 EnvironmentFile=-/etc/danaco/lex-aktualizacja.env
 # Okno biegu: nie dłużej niż do 6:00 (6 godzin od północy plus zapas).
 TimeoutStartSec=7h
-ExecStart=/danaco/programy/srodowiska/lex/bin/python3 produkcja/silniki/obieg.py
+ExecStart=/danaco-server/danaco-projects/danaco-lex/environments/production/aktualizacje/app/.venv-lex/srodowisko/bin/python3 produkcja/silniki/obieg.py
 Nice=10
 IOSchedulingClass=idle
 

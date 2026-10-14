@@ -32,7 +32,7 @@ RX_DANACOLEX = re.compile(r"\[?DanacoLex(?:\s+nr)?\s*(\d{5,10})\]?", re.IGNORECA
 RX_GOLY_NUMER = re.compile(r"^\s*(\d{5,10})\s*$")
 RX_ELI = re.compile(r"\b(?:ELI\s+)?(DU|MP)/(\d{4})/(\d+)\b", re.IGNORECASE)
 RX_PRZEPIS = re.compile(
-    r"(?:^|\b)(?P<rodzaj>art\.?|§|ust\.?)\s*(?P<numer>\d+[a-z]*(?:[⁰¹²³⁴⁵⁶⁷⁸⁹]|\^\d+|_\d+)?)"
+    r"(?:^|\b)(?P<rodzaj>art\.?|§|ust\.?)\s*(?P<numer>\d+[a-z]*(?:[⁰¹²³⁴⁵⁶⁷⁸⁹]+|\^\d+|\[\d+\]|_\d+)?)"
     r"(?:\s*§\s*(?P<paragraf>\d+[a-z]*))?"
     r"(?:\s*ust\.?\s*(?P<ustep>\d+[a-z]*))?"
     r"(?:\s*pkt\s*(?P<punkt>\d+[a-z]*))?"
@@ -290,12 +290,22 @@ class Rozbior:
 
 
 def norm_jednostka(surowy: str) -> str:
-    """Numer jednostki do postaci porównywalnej: bez spacji, indeks górny na `_n`."""
+    """Numer jednostki do postaci `akty.jednostka.numer_kanon`: bez spacji, indeks górny na `^n`.
+
+    Baza trzyma indeks górny jako `385^1` (a podział jako `385^3_pkt1`). Rozbiór
+    zamieniał go na `385_1`, więc każde zapytanie adresowane z indeksem górnym
+    („art. 385¹ kc”, „art. 22¹ kp”) mijało tor dosłowny i spadało na wektor,
+    który oddawał cudzy przepis (art. 221 Prawa lotniczego) — 07.10.2026.
+    Zapis `385_1` (dawny klucz) i `385[1]` są nadal przyjmowane.
+    """
     s = (surowy or "").strip().lower().replace(" ", "")
-    for znak, cyfra in zip("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789"):
-        s = s.replace(znak, "_" + cyfra)
-    s = s.replace("^", "_")
+    s = re.sub(r"\[(\d+)\]", r"^\1", s)
+    s = re.sub(r"[⁰¹²³⁴⁵⁶⁷⁸⁹]+", lambda m: "^" + m.group(0).translate(_INDEKS_GORNY), s)
+    s = re.sub(r"^(\d+[a-z]*)_(\d+)(?=$|_[a-z])", r"\1^\2", s)
     return re.sub(r"[.\s]+$", "", s)
+
+
+_INDEKS_GORNY = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
 
 
 def norm_akt(surowy: str | None) -> str | None:

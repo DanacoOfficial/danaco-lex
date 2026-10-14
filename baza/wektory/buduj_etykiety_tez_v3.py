@@ -16,7 +16,7 @@ wektora to 128 tokenów.
 
     python-lex baza/wektory/buduj_etykiety_tez_v3.py --sucho
     python-lex baza/wektory/buduj_etykiety_tez_v3.py
-    /danaco/programy/srodowiska/wiedza/bin/python3 baza/wektory/licz_wektory_onnx.py tezy3 8
+    /danaco-server/danaco-projects/danaco-lex/lex-zapytania/srodowisko/bin/python3 baza/wektory/licz_wektory_onnx.py tezy3 8
 """
 from __future__ import annotations
 

@@ -3,14 +3,14 @@
 
 Od 05.09.2026 (konsolidacja): most NIE buduje własnego nawigatora ani nie
 ładuje indeksu do pamięci. Wszystkie narzędzia pytają jedyny proces z indeksem —
-usługę danaco-lex-api (api_lex.py, 10.66.0.2:8761) — przez cienkiego klienta
+usługę danaco-lex-api (api_lex_v2.py, 127.0.0.1:8761) — przez cienkiego klienta
 `klient_lex_api.KlientLexApi`. Dzięki temu most waży ~50 MB zamiast ~4,8 GB,
 a odpowiedź przychodzi w sekundach zamiast 140 s pierwszego ładowania.
 
 Jeden plik obsługuje trzy jednostki (MOST_NAZWA odróżnia je w dzienniku API):
   danaco-lex-most-pp          127.0.0.1:8012  — czat Pana Paragrafa (serwer_czat.py)
-  danaco-lex-most-ekancelaria 10.66.0.2:8013  — silnik e-kancelaria (mcp-lex.json)
-  danaco-lex-most-witryna     10.66.0.2:8014  — wyszukiwarka danaco-lex.pl
+  danaco-lex-most-ekancelaria 127.0.0.1:8013  — silnik e-kancelaria (mcp-lex.json)
+  danaco-lex-most-witryna     127.0.0.1:8014  — wyszukiwarka danaco-lex.pl
 
 Granica systemów bez zmian:
   • Danaco LEX      — prawo powszechne (akty, orzeczenia, komentarze)  → most MA dostęp

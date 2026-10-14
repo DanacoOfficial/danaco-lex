@@ -11,9 +11,9 @@
 # ---------------------------------------------------------------------------
 set -euo pipefail
 
-PG=/danaco/programy/postgresql-18
-PGDATA=/danaco/bazy-danych/postgresql-18/lex
-SEKRETY=/danaco/bazy-danych/sekrety
+PG=/danaco-server/danaco-services/postgresql/app
+PGDATA=/danaco-server/danaco-projects/danaco-lex/bazy-danych/postgresql-18/lex
+SEKRETY=/danaco-server/danaco-projects/danaco-lex/bazy-danych/sekrety
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SQL="$REPO/baza/schematy"
 
@@ -26,7 +26,7 @@ psql_p() { psql -v ON_ERROR_STOP=1 -X -q "$@"; }
 # --- serwer ---------------------------------------------------------------
 if ! pg_ctl -D "$PGDATA" status >/dev/null 2>&1; then
   echo "== uruchamiam serwer =="
-  pg_ctl -D "$PGDATA" -l /danaco/bazy-danych/postgresql-18/dzienniki/start.log -w -t 60 start
+  sudo systemctl start danaco-postgresql-18.service   # serwerem zarządza systemd (baza/POLACZENIE.md, rozdz. 4)
 fi
 
 if [[ "${1:-}" != "--sprawdz" ]]; then
@@ -46,13 +46,9 @@ if [[ "${1:-}" != "--sprawdz" ]]; then
     echo "== ${plik//_/ } =="
     psql_p -d lex -f "$SQL/${plik}.sql"
   done
-
-  echo "== 07 słownik polszczyzny =="
-  "$REPO/baza/przygotuj_slownik_polski.sh"
-  psql_p -d lex -f "$SQL/07_slownik_polski.sql"
 fi
 
 # --- sprawdzenia z rozdz. 3.1 i 4 -----------------------------------------
 echo "== sprawdzenia =="
-psql_p -d lex -f "$REPO/baza/sprawdzenia.sql"
+psql_p -d lex -f "$REPO/baza/walidacja/sprawdzenia.sql"
 echo "== gotowe =="

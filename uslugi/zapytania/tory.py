@@ -34,8 +34,8 @@ from uslugi.zapytania import skroty
 # Sprawy łączone w jednej sygnaturze: KIO rozdziela je kreską, TSUE spójnikiem
 # „i" (w `sygnatura_norm` „I") albo samą spacją przed kolejnym „C-".
 # Klucz API Qdranta (nagłówek api-key): zmienna LEX_QDRANT_KLUCZ albo wiersz QDRANT__SERVICE__API_KEY= z pliku
-# LEX_QDRANT_KLUCZ_PLIK (domyślnie /danaco-server/danaco-config/secrets/danaco-lex/qdrant.env, ten sam plik czyta kontener). Brak klucza = bez nagłówka.
-PLIK_KLUCZA_QDRANT = Path(os.environ.get("LEX_QDRANT_KLUCZ_PLIK", "/danaco-server/danaco-config/secrets/danaco-lex/qdrant.env"))
+# LEX_QDRANT_KLUCZ_PLIK (domyślnie /etc/danaco/secrets/danaco-lex/qdrant.env, ten sam plik czyta kontener). Brak klucza = bez nagłówka.
+PLIK_KLUCZA_QDRANT = Path(os.environ.get("LEX_QDRANT_KLUCZ_PLIK", "/etc/danaco/secrets/danaco-lex/qdrant.env"))
 
 
 def naglowki_qdrant() -> dict[str, str]:

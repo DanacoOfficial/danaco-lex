@@ -36,7 +36,9 @@ _spec_m = importlib.util.spec_from_file_location("miejsca", KORZEN / "baza" / "m
 _miejsca = importlib.util.module_from_spec(_spec_m)
 _spec_m.loader.exec_module(_miejsca)
 
-ZRODLA = KORZEN / "zrodla_biblioteka"
+# Dane projektu (biblioteka źródeł, biegi) leżą w environments/production/data projektu; zmienna DANACO_LEX_DANE podaje inny korzeń.
+DANE = Path(os.environ.get("DANACO_LEX_DANE") or (KORZEN.parents[1] / "environments" / "production" / "data"))
+ZRODLA = DANE / "zrodla_biblioteka"
 # Etykiety wektorów i indeksy przejściowe usługi nie są źródłem prawa — w bibliotece
 # nie stoją. Poprzedni skład (`wyciag/wektory`, `uslugi/indeksy`) zdjęto 21.09.2026
 # razem z materiałem pośrednim; nowa warstwa wektorowa policzy je w katalogu biegów.
@@ -44,15 +46,21 @@ ZRODLA = KORZEN / "zrodla_biblioteka"
 # wtedy z PostgreSQL-a i Qdranta.
 WEKTORY = _miejsca.roboczy("wektory")
 INDEKSY = _miejsca.roboczy("indeksy-uslugi")
-DZIENNIKI = _miejsca.roboczy("dzienniki")
+ROBOCZE = _miejsca.ROBOCZE
+# Dziennik czasów działającej usługi to dziennik aplikacji — jednostka systemd podaje
+# go zmienną LEX_DZIENNIKI (/danaco-server/danaco-services/logs/danaco-lex/production/zapytania);
+# bez niej zostaje katalog biegów, jak przy uruchomieniu ręcznym.
+DZIENNIKI = Path(os.environ["LEX_DZIENNIKI"]) if os.environ.get("LEX_DZIENNIKI") \
+    else _miejsca.roboczy("dzienniki")
 
 QDRANT = os.environ.get("LEX_QDRANT", "http://127.0.0.1:6333")
-MODEL_ZANURZEN = os.environ.get("LEX_MODEL", "/danaco/programy/modele/embedder")
-PSQL = "/danaco/programy/postgresql-18/bin/psql"
+MODEL_ZANURZEN = os.environ.get("LEX_MODEL", str(KORZEN.parents[1] / "environments" / "production" / "zapytania" / "data" / "modele" / "embedder"))
+PSQL = "/danaco-server/danaco-services/postgresql/app/bin/psql"
+PSQL_BIBLIOTEKI = "/danaco-server/danaco-services/postgresql/app/usr/lib/x86_64-linux-gnu"
 
 # Klaster `lex` z rozdz. 3.1 (dokumentacja/STAN-BUDOWY.md): nasłuch wyłącznie
 # na 127.0.0.1, rola `lex_odczyt` z wymuszonym `default_transaction_read_only`,
-# hasło z `~/.pgpass` (sekrety leżą w `/danaco/bazy-danych/sekrety/`, nie tutaj).
+# hasło z `~/.pgpass` (sekrety leżą w `bazy-danych/sekrety/` projektu, nie tutaj).
 PG_DSN = os.environ.get("LEX_PG_DSN", "host=127.0.0.1 port=5432 dbname=lex user=lex_odczyt")
 # Schematy budowy stoją bez przyrostka (STAN-BUDOWY.md, rozdz. 4.1); gdyby
 # publikacja z rozdz. 15 wprowadziła przyrostek, wystarczy zmienna środowiskowa.
@@ -226,8 +234,8 @@ class Postgres:
 
     psycopg    — sterownik w procesie, jedyny mieszczący się w budżecie rozdz. 13.1
                  (10 ms adresowane); instalacja, gdy skład stanie:
-                 `uv pip install --python /danaco/programy/srodowiska/wiedza/bin/python psycopg[binary]`
-    psql       — klient wiersza poleceń z /danaco/programy/postgresql-18; koszt
+                 `uv pip install --python lex-zapytania/srodowisko/bin/python psycopg[binary]`
+    psql       — klient wiersza poleceń z /danaco-server/danaco-services/postgresql/app; koszt
                  uruchomienia procesu to rząd 10 ms, więc budżetu nie trzyma, ale
                  pozwala usłudze pracować, zanim sterownik zostanie doinstalowany
     """
@@ -335,6 +343,10 @@ class Postgres:
             capture_output=True,
             text=True,
             timeout=60,
+            # libpq leży w paczce poza ścieżkami systemu (`srodowisko.sh`); bez tego
+            # psql nie startuje: „libpq.so.5: cannot open shared object file”.
+            env={**os.environ, "LD_LIBRARY_PATH": ":".join(
+                filter(None, [PSQL_BIBLIOTEKI, os.environ.get("LD_LIBRARY_PATH")]))},
         )
         if wynik.returncode != 0:
             raise RuntimeError(f"psql: {wynik.stderr.strip()[:300]}")
@@ -362,6 +374,26 @@ def postgres() -> Postgres:
     if pol is None:
         pol = _pg_watku.pol = Postgres()
     return pol
+
+
+def zamknij_postgres_watku() -> None:
+    """Zamyka połączenie bieżącego wątku (koniec żądania albo zadania toru).
+
+    Serwer zakłada wątek na każde żądanie, a tory dokładają własne wątki.
+    Połączenie wątku zostawało otwarte do sprzątania pamięci — po 600
+    żądaniach przy 32 klientach wisiało do 27 bezczynnych połączeń z klastrem
+    (limit 100), więc szczyt ruchu mógł wyczerpać pulę serwera (07.10.2026).
+    """
+    pol = getattr(_pg_watku, "pol", None)
+    if pol is None:
+        return
+    _pg_watku.pol = None
+    polaczenie = getattr(pol, "_polaczenie", None)
+    if polaczenie is not None:
+        try:
+            polaczenie.close()
+        except Exception:
+            pass
 
 
 def tryb(odswiez: bool = False) -> str:

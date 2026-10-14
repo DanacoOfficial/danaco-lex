@@ -1,6 +1,6 @@
 [Unit]
 Description=Danaco LEX — dzienniki serwera bazy: zostaje ostatnie 14 dni
-Documentation=file:///danaco/projekty/danaco-lex/CLAUDE.md
+Documentation=file:///danaco-projects/danaco-lex/CLAUDE.md
 
 [Service]
 Type=oneshot
@@ -8,4 +8,4 @@ User=admin
 # Serwer pisze jeden plik na dobę (postgresql-RRRR-MM-DD.log, czas Warszawy). Zostaje dziś i 13 dni
 # wstecz; starsze pliki są kasowane zwykłym rm — dziennik nie jest materiałem do kosza.
 Environment=TZ=Europe/Warsaw
-ExecStart=/bin/bash -c 'shopt -s nullglob; granica=$$(date -d "13 days ago" +%%Y-%%m-%%d); for f in /danaco/projekty/danaco-lex/bazy-danych/postgresql-18/dzienniki/postgresql-*.log; do d=$${f##*/postgresql-}; d=$${d%%.log}; if [[ "$$d" < "$$granica" ]]; then /bin/rm -f -- "$$f"; fi; done'
+ExecStart=/bin/bash -c 'shopt -s nullglob; granica=$$(date -d "13 days ago" +%%Y-%%m-%%d); for f in /danaco-server/danaco-services/logs/danaco-lex/production/postgresql/postgresql-*.log; do d=$${f##*/postgresql-}; d=$${d%%.log}; if [[ "$$d" < "$$granica" ]]; then /bin/rm -f -- "$$f"; fi; done'

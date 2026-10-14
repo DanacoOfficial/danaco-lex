@@ -68,15 +68,15 @@ publikatorów: dwa polecenia, o 15:32 i 15:54, każde obejmujące kilka katalog�
 Powód był porządkowy — poprawienie własnej wcześniejszej nazwy katalogu przez
 skasowanie go i pobranie od nowa.
 
-Uratowało je wyłącznie podstawienie `rm` z `/danaco/programy/bin/rm`, które przenosi
-kasowane pliki do `/danaco/kosz` zamiast je usuwać. Gdyby bieg wołał `/bin/rm` wprost
+Uratowało je wyłącznie podstawienie `rm` z `/danaco-server/danaco-services/trash-fs/app/bin/rm`, które przenosi
+kasowane pliki do `/danaco-server/danaco-trash` zamiast je usuwać. Gdyby bieg wołał `/bin/rm` wprost
 albo `shutil.rmtree`, przepadłyby tak jak PDF-y zachodniopomorskiego.
 
 Stąd reguła, obowiązująca każdy bieg i każdego agenta:
 
-0. **Kasuje się wyłącznie przez `/danaco/programy/bin/rm`.** Nigdy przez `/bin/rm`,
+0. **Kasuje się wyłącznie przez `/danaco-server/danaco-services/trash-fs/app/bin/rm`.** Nigdy przez `/bin/rm`,
    `shutil.rmtree`, `os.unlink` ani `Path.unlink` na czymkolwiek pod `zrodla_biblioteka/`.
-   Tylko ta nakładka przenosi pliki do `/danaco/kosz`, a więc tylko ona daje drogę
+   Tylko ta nakładka przenosi pliki do `/danaco-server/danaco-trash`, a więc tylko ona daje drogę
    odwrotu. Kasowanie z jej pominięciem jest nieodwracalne i tak właśnie przepadły
    PDF-y zachodniopomorskiego — 16 724 pliki, bezpowrotnie. Skrypty, które muszą
    usunąć plik roboczy, robią to poza `zrodla_biblioteka/`, po pełnej ścieżce.
@@ -94,7 +94,7 @@ Stąd reguła, obowiązująca każdy bieg i każdego agenta:
 
 Ubytek widać najszybciej po liczbie plików w gałęzi: `kontrola/kontrola_skladu.py`
 wypisuje ją dla każdej gałęzi przy każdym uruchomieniu. Liczba, która spadła między
-dwoma biegami, oznacza stratę i wymaga zajrzenia do `/danaco/kosz`.
+dwoma biegami, oznacza stratę i wymaga zajrzenia do `/danaco-server/danaco-trash`.
 
 ## Wytwór bez treści to też strata
 
