@@ -79,3 +79,5 @@ id_rsa*
 /.danaco/.klucz
 # package-lock.json witryny jest śledzony (npm ci w deploy/steps/build); lockfile npm nie podlega regule *.lock.
 !/apps/lex-pl/site/package-lock.json
+# Lokalne uprawnienia klienta Code CLI na tym serwerze (plik konta, nie część projektu).
+/.claude/settings.local.json
