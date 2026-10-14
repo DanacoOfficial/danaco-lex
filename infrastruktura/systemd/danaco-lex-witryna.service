@@ -1,35 +1,24 @@
 [Unit]
-Description=danaco-lex.pl — witryna (Next.js standalone) · Danaco Core CRS
-After=network-online.target wg-quick@wg0.service
+Description=danaco-lex.pl — witryna (Next.js standalone, 127.0.0.1:3300) · Danaco Core CRS
+After=network-online.target danaco-lex-api.service
 Wants=network-online.target
 
 [Service]
 Type=simple
 User=danaco-lex
-Group=danaco-lex
-WorkingDirectory=/srv/danaco/danaco-lex-pl/serwis/current
-EnvironmentFile=/srv/danaco/danaco-lex-pl/serwis/.env.production
-ExecStart=/usr/bin/node /srv/danaco/danaco-lex-pl/serwis/current/server.js
+Group=danaco-projekty
+WorkingDirectory=/danaco-server/danaco-projects/danaco-lex-pl/releases/current
+EnvironmentFile=/etc/danaco/lex-witryna.env
+ExecStart=/danaco-server/danaco-services/runtimes/node/app/bin/node /danaco-server/danaco-projects/danaco-lex-pl/releases/current/server.js
 Restart=always
 RestartSec=5
-StandardOutput=journal
-StandardError=journal
-
+# Node konczy sie kodem 143 na SIGTERM — to zwykle zatrzymanie, nie awaria (audyt 07.10.2026)
+SuccessExitStatus=143
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
 ProtectHome=true
-ProtectKernelTunables=true
-ProtectKernelModules=true
-ProtectControlGroups=true
-ProtectProc=invisible
-RestrictSUIDSGID=true
-RestrictRealtime=true
-RestrictNamespaces=true
-LockPersonality=true
-SystemCallArchitectures=native
-UMask=0077
-ReadOnlyPaths=/srv/danaco/danaco-lex-pl/serwis
+ReadOnlyPaths=/danaco-server/danaco-projects/danaco-lex-pl
 
 [Install]
 WantedBy=multi-user.target
