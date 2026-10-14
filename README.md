@@ -7,6 +7,27 @@ i jako repozytorium do ręcznego przeglądania.
 Połączenia: PostgreSQL `127.0.0.1:5432` (baza `lex`), Qdrant `127.0.0.1:6333`,
 usługa zapytań `127.0.0.1:8713`, API LEX `127.0.0.1:8761`, repozytorium prawa `127.0.0.1:8015`.
 
+## Układ monorepo (P11, 14.10.2026)
+
+Jedno repozytorium projektu `danaco-lex` (LEX i wchłonięty LEX.pl, wariant W1). Kod LEX leży w `services/lex/` z
+dotychczasowym układem wewnętrznym (`baza/`, `most/`, `uslugi/`, `produkcja/`, `assistant/`) — ścieżki względne
+(`KORZEN = parents[N]`) i pakiety Pythona działają bez zmian; w opisach niżej `baza/…` znaczy `services/lex/baza/…`.
+
+| Katalog | Zawartość | Skąd |
+|---|---|---|
+| `services/lex/` | baza, API LEX v2 i mosty MCP (`most/`), usługa zapytań (`uslugi/`), silniki produkcji, asystent | dawny korzeń repozytorium; asystent z `environments/production/asystent/app` |
+| `services/lex-pl/{accounts,accounts-site,search-service}` | usługi danaco-lex.pl | repozytorium `danaco-lex-pl/repositories/konta` (historia scalona) |
+| `apps/lex-pl/site/` | witryna danaco-lex.pl (Next.js) | `danaco-lex-pl/repositories/witryna/budowa/witryna` (historia scalona) |
+| `tools/lex-pl/site/` | kontrola języka witryny | `danaco-lex-pl/repositories/witryna/budowa` |
+| `docs/lex/`, `docs/lex-pl/` | dokumentacja LEX, materiały projektowe witryny, opisy dawnego projektu danaco-lex-pl | `dokumentacja/`, `witryna/budowa/danaco-lex`, korzeń `danaco-lex-pl` |
+| `deploy/` | przepis wydania (`release.conf`, `steps/`, `systemd/` — jednostki instaluje `deploy/steps/activate`) | P11 |
+
+Wydanie: `sudo danaco-managed-deploy --project /danaco-server/danaco-projects/danaco-lex --stage staging --ref <gałąź>`,
+potem `--stage production --release <data>-<skrót>`. Usługi działają z `environments/production/current` (wydanie
+tylko do odczytu); dane w `environments/production/{data,databases}`; środowiska Pythona w
+`/danaco-server/danaco-services/runtimes/{venv-lex,venv-lex-query,venv-lex-updates}` (S-7 B). Gałęzie dawnych
+repozytoriów LEX.pl: `archive/lex-pl-*/*`.
+
 ## Stan
 
 - Biblioteka źródeł (5 453 127 plików `.txt`) jest w naprawie — zgodność plików ze źródłami
@@ -36,8 +57,9 @@ a ślad zmian trzyma git i `CHANGELOG.md`.
   - `konfiguracja/` — nastawy serwera i dostęp do klastra,
   - pliki: `zaloz_baze.sh` (założenie bazy), `nazwy_galezi.py` (skrót publikatora → katalog biblioteki),
     `skladanie_tekstu_jednolitego.py`, `POLACZENIE.md` (jak połączyć się z bazą).
-- `bazy-danych/` — **dane produkcyjne**: klaster PostgreSQL, skład Qdranta, sekrety oraz katalogi
-  na archiwum WAL i kopię bazy (dziś puste).
+- `environments/production/databases/` projektu (poza repozytorium) — **dane produkcyjne**: klaster PostgreSQL
+  (`postgresql-18/{lex,socket}`), skład Qdranta (`qdrant/`), archiwum WAL (`wal-archive/`) i kopie (`backups/`);
+  sekrety w `/etc/danaco/secrets/danaco-lex/` (P11, O62).
 - `produkcja/` — utrzymanie produkcji: `silniki/` (obieg aktualizacji z drogą odwrotu),
   `bramka/` (wskaźnik trafień — warunek wejścia), `jednostki/` (odpisy jednostek systemd),
   `aktualizacje/`.
@@ -106,12 +128,12 @@ Usługi `danaco-lex-zapytania`, `danaco-lex-api`, `danaco-lex-asystent`, `danaco
 | `.github/` | przepływy GitHub Actions (`workflows/claude.yml`). Zawartość zarządzana przez git. | admin | tak |
 | `.claude/` | ustawienia projektu dla Claude Code (`settings.json`, `settings.local.json`, blokada zadań). Zawartość zarządzana przez Claude Code. | Claude Code | nie |
 | `.danaco/` | stan pracy agentów: `zadanie-w-toku.json`, `skrzynka.pozycja`, `.klucz` (klucz skrzynki, sekret). Zawartość zarządzana przez agentów projektu. | agenci projektu | nie |
-| `.venv-lex/` | środowisko Pythona skryptów budowy bazy (`baza/segmentacja`) i obiegu aktualizacji (`produkcja/jednostki/danaco-lex-aktualizacja.service`, `produkcja/silniki`). Zawartość zarządzana przez venv. | przeprowadzka | tak |
+| `/danaco-server/danaco-services/runtimes/venv-lex-updates/app` | środowisko Pythona skryptów budowy bazy (`services/lex/baza/segmentacja`) i obiegu aktualizacji (`services/lex/produkcja/jednostki/danaco-lex-aktualizacja.service`, `services/lex/produkcja/silniki`); S-7 B. Zawartość zarządzana przez venv. | P11 | tak |
 | `zrodla_biblioteka/` | biblioteka źródeł `.txt` (jedyne miejsce materiału źródłowego); opis w `zrodla_biblioteka/README.md`. Zawartość zarządzana przez biegi biblioteki (agenci projektu). | agenci projektu | tak |
 | `zrodla-surowe/`, `zrodla-uzupelnienie-z-archiwum-vps-2026-09/`, `zrodla-oryginaly-sprzed-napraw-2026-09/` | materiał surowy, uzupełnienia z archiwum VPS i kopie plików biblioteki sprzed napraw (droga cofnięcia napraw — nie czyścić); opisy w ich `README.md`. Zawartość zarządzana przez agentów projektu (materiał źródłowy). | agenci projektu | tak |
 | `autotezy-gpu/` | tezy wygenerowane na maszynach GPU we wrześniu 2026 (`AUTOTEZY-GPU.md`). Zawartość zarządzana przez agentów projektu (materiał źródłowy). | agenci projektu | tak |
 | `baza/` | budowa bazy: schematy, segmentacja, normy, wektory, indeksy, walidacja, kopia, konfiguracja. Zawartość zarządzana przez git (repozytorium projektu). | agenci projektu | tak |
-| `bazy-danych/` | dane produkcyjne: klaster PostgreSQL, skład Qdranta, sekrety, archiwum WAL, kopie. Zawartość zarządzana przez PostgreSQL i Qdrant. | przeprowadzka | tak |
+| `environments/production/databases/` (projekt) | dane produkcyjne: klaster PostgreSQL, skład Qdranta, archiwum WAL, kopie; sekrety w `/etc/danaco/secrets/danaco-lex/`. Zawartość zarządzana przez PostgreSQL i Qdrant. | P11 | tak |
 | `kopie-bazy-lex/` | kopie bazy LEX do zachowania; opis w `kopie-bazy-lex/README.md`. Zawartość zarządzana przez administratora (kopie bazy). | admin | tak |
 | `produkcja/` | utrzymanie produkcji: silniki aktualizacji, bramka, odpisy jednostek, aktualizacje. Zawartość zarządzana przez git (repozytorium projektu). | agenci projektu | tak |
 | `uslugi/` | usługa zapytań (`zapytania/`, 127.0.0.1:8713) i moduły wspólne. Zawartość zarządzana przez git (repozytorium projektu). | agenci projektu | tak |

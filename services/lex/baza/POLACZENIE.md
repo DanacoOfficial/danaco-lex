@@ -19,7 +19,7 @@ mark: dokument roboczy — haseł nie wpisywać
 | **Data** | 2026-09-15 |
 
 > **Haseł w repozytorium nie ma i nie będzie.** Leżą w
-> `/danaco-server/danaco-projects/danaco-lex/bazy-danych/sekrety/` z prawami `600`.
+> `/etc/danaco/secrets/danaco-lex/` z prawami `600`.
 
 ---
 
@@ -29,14 +29,14 @@ mark: dokument roboczy — haseł nie wpisywać
 |---|---|
 | Host | `127.0.0.1` |
 | Port | `5432` |
-| Gniazdo uniksowe | `/danaco-server/danaco-projects/danaco-lex/bazy-danych/postgresql-18/gniazdo` |
+| Gniazdo uniksowe | `/danaco-server/danaco-projects/danaco-lex/environments/production/databases/postgresql-18/socket` |
 | Baza | `lex` |
 | Uwierzytelnienie | `scram-sha-256` po pętli zwrotnej, `peer` lokalnie |
 
 | Rola | Do czego | Hasło |
 |---|---|---|
-| `lex_budowa` | właściciel; ładowacze, indeksacja, publikacja | `/danaco-server/danaco-projects/danaco-lex/bazy-danych/sekrety/lex_budowa.haslo` |
-| `lex_odczyt` | usługa zapytań (rozdz. 13); wymuszony tryb tylko do odczytu | `/danaco-server/danaco-projects/danaco-lex/bazy-danych/sekrety/lex_odczyt.haslo` |
+| `lex_budowa` | właściciel; ładowacze, indeksacja, publikacja | `/etc/danaco/secrets/danaco-lex/lex_budowa.haslo` |
+| `lex_odczyt` | usługa zapytań (rozdz. 13); wymuszony tryb tylko do odczytu | `/etc/danaco/secrets/danaco-lex/lex_odczyt.haslo` |
 
 Hasła są już wpisane do `~/.pgpass` konta `admin` (dawniej `danaco-root`), więc `psql`
 i `psycopg` łączą się bez pytania.
@@ -59,7 +59,7 @@ Bez wczytania `srodowisko.sh` binaria nie wystartują — biblioteki
 Środowisko `lex` z psycopg 3:
 
 ```bash
-/danaco-server/danaco-projects/danaco-lex/.venv-lex/srodowisko/bin/python3 -c "import psycopg; print(psycopg.__version__)"
+/danaco-server/danaco-services/runtimes/venv-lex-updates/app/bin/python3 -c "import psycopg; print(psycopg.__version__)"
 ```
 
 ```python
@@ -93,19 +93,19 @@ Jednostka jest włączona (`enabled`) — serwer wstaje po restarcie maszyny.
 | Element | Ścieżka |
 |---|---|
 | Binaria | `/danaco-server/danaco-services/postgresql/app/bin` |
-| Katalog danych | `/danaco-server/danaco-projects/danaco-lex/bazy-danych/postgresql-18/lex` |
+| Katalog danych | `/danaco-server/danaco-projects/danaco-lex/environments/production/databases/postgresql-18/lex` |
 | Nastawy (źródło prawdy) | `baza/konfiguracja/danaco-lex.conf` → kopiowane do katalogu danych |
 | Kontrola dostępu | `baza/konfiguracja/pg_hba.conf` |
 | Jednostka systemowa | `produkcja/jednostki/danaco-postgresql-18.service` (odpis) → `/etc/systemd/system/` |
 | Dzienniki serwera | `/danaco-server/danaco-services/logs/danaco-lex/production/postgresql/` |
-| Archiwum dziennika zapisu | `/danaco-server/danaco-projects/danaco-lex/bazy-danych/wal-archiwum/` |
-| Sekrety | `/danaco-server/danaco-projects/danaco-lex/bazy-danych/sekrety/` |
+| Archiwum dziennika zapisu | `/danaco-server/danaco-projects/danaco-lex/environments/production/databases/wal-archive/` |
+| Sekrety | `/etc/danaco/secrets/danaco-lex/` |
 
 Po zmianie `danaco-lex.conf` w repozytorium przenieś plik do katalogu danych
 i przeładuj serwer:
 
 ```bash
-cp baza/konfiguracja/danaco-lex.conf /danaco-server/danaco-projects/danaco-lex/bazy-danych/postgresql-18/lex/
+cp baza/konfiguracja/danaco-lex.conf /danaco-server/danaco-projects/danaco-lex/environments/production/databases/postgresql-18/lex/
 sudo systemctl reload danaco-postgresql-18.service
 ```
 

@@ -14,8 +14,8 @@ Każdy krok danych jest osobnym programem (silnikiem); ten plik nimi steruje,
 liczy czas, zapisuje dziennik i rozstrzyga rozgałęzienie. Kroki, których silniki
 powstają w domknięciu bazy, są wskazane w KROKI i wymienne bez zmiany logiki.
 
-    /danaco-server/danaco-projects/danaco-lex/.venv-lex/srodowisko/bin/python3 produkcja/silniki/obieg.py --sucho
-    /danaco-server/danaco-projects/danaco-lex/.venv-lex/srodowisko/bin/python3 produkcja/silniki/obieg.py
+    /danaco-server/danaco-services/runtimes/venv-lex-updates/app/bin/python3 produkcja/silniki/obieg.py --sucho
+    /danaco-server/danaco-services/runtimes/venv-lex-updates/app/bin/python3 produkcja/silniki/obieg.py
 """
 from __future__ import annotations
 
@@ -29,9 +29,9 @@ from pathlib import Path
 
 KORZEN = Path(__file__).resolve().parents[2]
 SILNIKI = KORZEN / "produkcja" / "silniki"
-PY_LEX = "/danaco-server/danaco-projects/danaco-lex/.venv-lex/srodowisko/bin/python3"
+PY_LEX = "/danaco-server/danaco-services/runtimes/venv-lex-updates/app/bin/python3"
 
-AKTUALIZACJE = Path("/danaco-server/danaco-projects/danaco-lex/produkcja/aktualizacje")
+AKTUALIZACJE = Path("/danaco-server/danaco-projects/danaco-lex/environments/production/data/updates")
 STOP = AKTUALIZACJE / "STOP"
 DZIENNIK = AKTUALIZACJE / "dziennik.jsonl"
 

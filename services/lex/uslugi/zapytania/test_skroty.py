@@ -7,7 +7,7 @@ nie rozwiązywała się do aktu i zapytanie adresowane spadało na tor wektorowy
 
 Uruchomienie:
 
-    /danaco-server/danaco-projects/danaco-lex/.venv-lex/srodowisko/bin/python3 uslugi/zapytania/test_skroty.py
+    /danaco-server/danaco-services/runtimes/venv-lex-updates/app/bin/python3 uslugi/zapytania/test_skroty.py
 """
 from __future__ import annotations
 

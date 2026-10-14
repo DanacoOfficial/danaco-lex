@@ -38,7 +38,7 @@ ATRAPY = (
 AGENCI = ("danaco-lex", "e-kancelaria")
 TRASY = ("szukaj", "rozmowa")
 # Katalog pracy produkcji: bieg sprzed izolacji startuje w nim, więc ładuje CLAUDE.md katalogów nadrzędnych.
-PRACA_PRODUKCJI = "/danaco-server/danaco-projects/danaco-lex-pl/environments/production/data/silnik/praca"
+PRACA_PRODUKCJI = "/danaco-server/danaco-projects/danaco-lex/environments/production/data/search-service/praca"
 SEKRET_PROBY = "sekret-proby-8793"
 
 # Znaczniki treści spoza zestawu agenta (fragmenty plików warstwy serwera).

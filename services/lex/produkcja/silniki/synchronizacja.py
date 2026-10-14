@@ -28,7 +28,7 @@ Trzy twarde warunki (wszystkie z potknięć 15.09.2026):
      ciche i bezskuteczne — najgorszy rodzaj awarii. Wymaga jawnego potwierdzenia
      `--usluga-czyta-alias`, które ustawia się dopiero po przełączeniu usługi.
 
-    /danaco-server/danaco-projects/danaco-lex/.venv-lex/srodowisko/bin/python3 produkcja/silniki/synchronizacja.py --sucho --schematy akty,wspolne
+    /danaco-server/danaco-services/runtimes/venv-lex-updates/app/bin/python3 produkcja/silniki/synchronizacja.py --sucho --schematy akty,wspolne
     …/synchronizacja.py --qdrant --alias przepisy --nowa lex_przepisy_v2 --usluga-czyta-alias --zatwierdz
     …/synchronizacja.py --schematy akty,wspolne --zatwierdz
     …/synchronizacja.py --sprzataj --schematy akty,wspolne          # po sprawdzianie wskaźnika
@@ -66,7 +66,7 @@ def _qpost(sciezka: str, cialo: dict) -> tuple[int, str]:
 
 KORZEN = Path(__file__).resolve().parents[2]
 SILNIKI = KORZEN / "produkcja" / "silniki"
-PY_LEX = "/danaco-server/danaco-projects/danaco-lex/.venv-lex/srodowisko/bin/python3"
+PY_LEX = "/danaco-server/danaco-services/runtimes/venv-lex-updates/app/bin/python3"
 QDRANT = os.environ.get("QDRANT_URL", "http://127.0.0.1:6333")
 def _naglowki_qdrant() -> dict:
     """Nagłówek api-key Qdranta: LEX_QDRANT_KLUCZ albo wiersz QDRANT__SERVICE__API_KEY= z /etc/danaco/secrets/danaco-lex/qdrant.env."""
@@ -82,7 +82,7 @@ def _naglowki_qdrant() -> dict:
     return {"api-key": klucz} if klucz else {}
 
 SRODOWISKO = "/danaco-server/danaco-services/postgresql/app/srodowisko.sh"
-MIGAWKA = Path(os.environ.get("LEX_MIGAWKA", str(KORZEN / "bazy-danych" / "kopie" / "migawka-biezaca")))
+MIGAWKA = Path(os.environ.get("LEX_MIGAWKA", "/danaco-server/danaco-projects/danaco-lex/environments/production/databases/backups/migawka-biezaca"))
 HOST, PORT, USER, BAZA = "127.0.0.1", "5432", "lex_budowa", "lex"
 # Klucz blokady doradczej dla całej operacji zamiany — jeden bieg naraz na całą bazę.
 KLUCZ_ZAMIANY = int(hashlib.sha1(b"lex-synchronizacja").hexdigest()[:15], 16)

@@ -1,0 +1,34 @@
+#!/bin/bash
+# deploy/steps/build ŹRÓDŁO WYJŚCIE — wydanie projektu danaco-lex (LEX + LEX.pl, W1).
+# Do wydania: services/ (Python bez budowy; środowiska: S-7 B — runtimes/venv-lex, runtimes/venv-lex-query), deploy/,
+# witryna danaco-lex.pl zbudowana tu z apps/lex-pl/site (Next.js standalone: server.js + .next/static + public).
+# Budowa z konta wywołującego (silnik nie uruchamia jej jako root); zależności npm do pamięci podręcznej konta, nie do ~.
+set -euo pipefail
+ZRODLO=$1 WYJSCIE=$2
+KONTO=$(id -un)
+PODRECZNA=/danaco-server/danaco-cache/accounts/$KONTO/tmp/npm-cache
+NODE=/danaco-server/danaco-services/runtimes/node-22/app/bin
+[ -x "$NODE/npm" ] || { echo "build: brak npm w $NODE" >&2; exit 1; }
+
+cp -a "$ZRODLO/services" "$ZRODLO/deploy" "$WYJSCIE/"
+
+# Witryna danaco-lex.pl (dotąd: tools/lex-pl/site/wdroz.sh po ręcznym npm run build).
+S=$ZRODLO/apps/lex-pl/site
+(
+	cd "$S"
+	export PATH=$NODE:$PATH npm_config_cache=$PODRECZNA npm_config_update_notifier=false NEXT_TELEMETRY_DISABLED=1
+	npm ci --no-audit --no-fund --loglevel=error
+	npm run build
+)
+[ -f "$S/.next/standalone/server.js" ] || { echo "build: brak .next/standalone/server.js" >&2; exit 1; }
+CEL=$WYJSCIE/apps/lex-pl/site
+mkdir -p "$CEL/.next/static"
+cp -a "$S/.next/standalone/." "$CEL/"
+cp -a "$S/.next/static/." "$CEL/.next/static/"
+cp -a "$S/public" "$CEL/public"
+# Kontrola z wdroz.sh: dostarczony CSS ma klasy warstwy komponentów (sam „Compiled” nic nie dowodzi).
+CSS=$(find "$CEL/.next/static" -name '*.css')
+for k in lx-pojemnik hero__tytul btn-hero naglowek; do
+	cat $CSS | grep -q "\.$k" || { echo "build: brak klasy .$k w dostarczonym CSS" >&2; exit 2; }
+done
+printf '%s\n' "${DANACO_RELEASE:?}" >"$WYJSCIE/VERSION"

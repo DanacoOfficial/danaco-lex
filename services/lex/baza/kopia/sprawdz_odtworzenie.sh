@@ -2,7 +2,7 @@
 # Sprawdzenie kopii wedle rozdz. 15 planu: odtworzenie do bazy tymczasowej
 # i porównanie liczby wierszy trzech tabel z produkcją.
 #
-#   ./baza/kopia/sprawdz_odtworzenie.sh /danaco-server/danaco-projects/danaco-lex/bazy-danych/kopie/<stempel>
+#   ./baza/kopia/sprawdz_odtworzenie.sh /danaco-server/danaco-projects/danaco-lex/environments/production/databases/backups/<stempel>
 #
 # Odtwarza SCHEMAT w całości (dowód, że DDL zrzutu jest kompletny) oraz DANE trzech
 # tabel kontrolnych. Pełne odtworzenie 24 GB przy pracującej budowie nie ma sensu —

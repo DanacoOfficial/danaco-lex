@@ -175,8 +175,8 @@ z rozdziału 2: mazowieckie i dzienniki resortowe.
 | zasady biblioteki, spis braków, spis wad zmierzonych | `zrodla_biblioteka/README.md` |
 | co i ile w bibliotece leży | `dokumentacja/DRZEWO-BIBLIOTEKI.md` (przelicza `kontrola/drzewo_zrodel.py`) |
 | wyniki biegów, wykazy plik po pliku, metryki | poza projektem — ścieżkę podaje `baza/miejsca.py` |
-| baza danych | `bazy-danych/postgresql-18` (PostgreSQL), `bazy-danych/qdrant` (wektory) |
-| kopie | `bazy-danych/kopie` (pełna kopia bazy 18.09, 46 GB), `bazy-danych/wal-archiwum` (19 GB); migawek Qdranta nie ma |
+| baza danych | `environments/production/databases/postgresql-18` (PostgreSQL), `environments/production/databases/qdrant` (wektory) |
+| kopie | `environments/production/databases/backups` (pełna kopia bazy 18.09, 46 GB), `environments/production/databases/wal-archive` (19 GB); migawek Qdranta nie ma |
 | kod | `baza/` (budowa), `kontrola/` (pomiary), `uslugi/` i `most/` (silnik i API), `produkcja/` (utrzymanie) |
 
 Czego **nie ma** i nie szukaj: katalogu z wykazami (`ewidencja`), kwarantanny,

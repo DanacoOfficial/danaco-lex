@@ -16,7 +16,7 @@
 set -uo pipefail
 
 PROJEKT=/danaco-server/danaco-projects/danaco-lex
-KORZEN=${KOPIA_KORZEN:-/danaco-server/danaco-projects/danaco-lex/bazy-danych/kopie}
+KORZEN=${KOPIA_KORZEN:-/danaco-server/danaco-projects/danaco-lex/environments/production/databases/backups}
 STEMPEL=${KOPIA_STEMPEL:-$(date -u +%Y%m%dT%H%M%SZ)}
 KOPIA="$KORZEN/$STEMPEL"
 # Minimalny zapas wolnego miejsca na /danaco, poniżej którego etap się nie zaczyna.
@@ -149,7 +149,7 @@ etap_qdrant() {
 		else
 			log "gotowe $nazwa: $(du -h "$KOPIA/qdrant/$nazwa" | cut -f1)"
 		fi
-		# Kasujemy migawkę po stronie serwera — inaczej zostaje drugi egzemplarz w bazy-danych/qdrant/storage.
+		# Kasujemy migawkę po stronie serwera — inaczej zostaje drugi egzemplarz w environments/production/databases/qdrant/storage.
 		qcurl -sS -X DELETE "$QDRANT/collections/$kol/snapshots/$nazwa" >/dev/null
 		qcurl -sS "$QDRANT/collections/$kol" >"$KOPIA/qdrant/$kol-opis.json"
 	done
@@ -348,7 +348,7 @@ etap_baza_fizyczna() {
 	# a nie ostatnie szesnaście — inaczej odtworzenie do punktu w czasie nie ma
 	# z czego odtwarzać. Czyta to `baza/kopia/przycinaj_wal.sh`.
 	if [ -n "$od_segmentu" ]; then
-		echo "$od_segmentu" >"$PROJEKT/bazy-danych/wal-archiwum/PUNKT-ODCIECIA"
+		echo "$od_segmentu" >"$PROJEKT/environments/production/databases/wal-archive/PUNKT-ODCIECIA"
 		log "punkt odcięcia archiwum WAL ustawiony na $od_segmentu"
 	fi
 
@@ -377,7 +377,7 @@ for k, _, pliki in os.walk(kopia):
         pozycje.append({"plik": os.path.relpath(s, kopia), "bajty": b})
 pozycje.sort(key=lambda x: -x["bajty"])
 try:
-    rewizja = subprocess.run(["git", "-C", "/danaco-server/danaco-projects/danaco-lex", "rev-parse", "HEAD"],
+    rewizja = subprocess.run(["git", "-C", "/danaco-server/danaco-projects/danaco-lex/repositories/danaco-lex", "rev-parse", "HEAD"],
                              capture_output=True, text=True).stdout.strip()
 except Exception:
     rewizja = ""

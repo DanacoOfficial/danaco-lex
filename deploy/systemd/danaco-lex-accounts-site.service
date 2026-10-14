@@ -1,0 +1,23 @@
+[Unit]
+RequiresMountsFor=/danaco-server
+Description=danaco-lex.pl — usługa kont serwisu: sesje, okres bezpłatny, kredyty (127.0.0.1:8794) · Danaco Core CRS
+After=network.target
+
+[Service]
+Type=simple
+User=danaco-lex-konta
+Group=danaco-projekty
+WorkingDirectory=@PROJECT_DIR@/environments/@STAGE@/current/services/lex-pl/accounts-site
+EnvironmentFile=/etc/danaco/secrets/danaco-lex-pl/lex-accounts-site.env
+ExecStart=/usr/bin/python3 -u @PROJECT_DIR@/environments/@STAGE@/current/services/lex-pl/accounts-site/serwer.py
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=@PROJECT_DIR@/environments/@STAGE@/data/accounts
+ReadOnlyPaths=@PROJECT_DIR@/environments/@STAGE@/current/services/lex-pl
+
+[Install]
+WantedBy=multi-user.target

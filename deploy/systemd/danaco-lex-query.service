@@ -1,0 +1,32 @@
+[Unit]
+Description=Danaco LEX — usługa zapytań (wyszukiwanie dosłowne i wektorowe, 127.0.0.1:8713) · Danaco Core CRS
+Documentation=file://@PROJECT_DIR@/repositories/danaco-lex/services/lex/uslugi/UWAGA-NIEPELNA-BAZA.md
+After=network.target danaco-postgresql-18.service
+Wants=danaco-postgresql-18.service
+
+[Service]
+Type=simple
+# F5.1 (13.10.2026): konto projektu; hasło roli lex_odczyt z pliku PGPASSFILE. P11: kod z wydania (services/lex),
+# środowisko Pythona runtimes/venv-lex-query (S-7 B, dawniej environments/production/zapytania/app/srodowisko),
+# model w data/query/models (dawniej environments/production/zapytania/data/modele).
+User=danaco-lex
+Group=danaco-lex
+WorkingDirectory=@PROJECT_DIR@/environments/@STAGE@/current/services/lex
+Environment=PYTHONUNBUFFERED=1
+Environment=PGPASSFILE=/etc/danaco/secrets/danaco-lex/pgpass-odczyt
+Environment=HF_HUB_OFFLINE=1
+Environment=LEX_MODEL=@PROJECT_DIR@/environments/@STAGE@/data/query/models/embedder
+Environment=LEX_DZIENNIKI=/danaco-server/danaco-services/logs/danaco-lex/production/zapytania
+Environment=DANACO_LEX_DANE=@PROJECT_DIR@/environments/@STAGE@/data
+Environment=DANACO_LEX_ROBOCZE=@PROJECT_DIR@/environments/@STAGE@/data/biegi
+ExecStart=/danaco-server/danaco-services/runtimes/venv-lex-query/app/bin/python -m uslugi.zapytania.usluga --adres 127.0.0.1 --port 8713
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+# Dawna nakładka isolation.conf (08–09.10.2026): zapis tylko dziennika zapytań i prywatnego /tmp.
+ProtectSystem=strict
+PrivateTmp=yes
+ReadWritePaths=/danaco-server/danaco-services/logs/danaco-lex/production/zapytania
+
+[Install]
+WantedBy=multi-user.target

@@ -12,8 +12,8 @@
 set -euo pipefail
 
 PG=/danaco-server/danaco-services/postgresql/app
-PGDATA=/danaco-server/danaco-projects/danaco-lex/bazy-danych/postgresql-18/lex
-SEKRETY=/danaco-server/danaco-projects/danaco-lex/bazy-danych/sekrety
+PGDATA=/danaco-server/danaco-projects/danaco-lex/environments/production/databases/postgresql-18/lex
+SEKRETY=/etc/danaco/secrets/danaco-lex
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SQL="$REPO/baza/schematy"
 

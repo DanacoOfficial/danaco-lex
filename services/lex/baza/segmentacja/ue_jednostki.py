@@ -25,8 +25,8 @@ wszystkie spelnione; inaczej caly akt zostaje bez rozbioru, z nazwanym powodem):
 Zapis addytywny: nowe wiersze `prawo_ue_budowa.jednostka_ue`, cofniecie przez
 `DELETE ... WHERE bieg = ...`.
 
-    /danaco-server/danaco-projects/danaco-lex/.venv-lex/srodowisko/bin/python3 baza/segmentacja/ue_jednostki.py --na-sucho [--probka N]
-    /danaco-server/danaco-projects/danaco-lex/.venv-lex/srodowisko/bin/python3 baza/segmentacja/ue_jednostki.py --wczytaj [--partia N]
+    /danaco-server/danaco-services/runtimes/venv-lex-updates/app/bin/python3 baza/segmentacja/ue_jednostki.py --na-sucho [--probka N]
+    /danaco-server/danaco-services/runtimes/venv-lex-updates/app/bin/python3 baza/segmentacja/ue_jednostki.py --wczytaj [--partia N]
 """
 from __future__ import annotations
 

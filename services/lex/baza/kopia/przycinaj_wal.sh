@@ -18,7 +18,7 @@
 #   ZOSTAW=16 INTERWAL=120 baza/kopia/przycinaj_wal.sh
 set -uo pipefail
 . /danaco-server/danaco-services/postgresql/app/srodowisko.sh 2>/dev/null || true
-A=/danaco-server/danaco-projects/danaco-lex/bazy-danych/wal-archiwum
+A=/danaco-server/danaco-projects/danaco-lex/environments/production/databases/wal-archive
 ZOSTAW=${ZOSTAW:-16}
 INTERWAL=${INTERWAL:-120}
 while true; do

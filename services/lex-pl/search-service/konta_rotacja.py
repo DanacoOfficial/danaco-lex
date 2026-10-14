@@ -25,7 +25,7 @@ POLECENIE_POMIARU = (os.environ.get("DANACO_MODEL_ACCOUNTS_PROGRAM")
                      or "/usr/local/sbin/danaco-model-accounts")
 KATALOG_PROFILI = os.environ.get(
     "LEX_SILNIK_PROFILE_KONT",
-    "/danaco-server/danaco-projects/danaco-lex-pl/environments/production/data/silnik/konta-modelu")
+    "/danaco-server/danaco-projects/danaco-lex/environments/production/data/search-service/konta-modelu")
 CZAS_POMIARU_S = 10
 
 

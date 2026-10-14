@@ -1,0 +1,25 @@
+[Unit]
+RequiresMountsFor=/danaco-server
+Description=danaco-lex.pl — usługa wyszukiwania (Claude Code CLI + serwer MCP 8014) (127.0.0.1:8793) · Danaco Core CRS
+After=network.target
+
+[Service]
+Type=simple
+User=danaco-lex-silnik
+Group=danaco-projekty
+# Dawna nakładka mcp-group.conf: grupa właściciela /etc/danaco/secrets/danaco-lex-pl/mcp-lex-site.json (root:danaco-lex-silnik 0640).
+SupplementaryGroups=danaco-lex-silnik
+WorkingDirectory=@PROJECT_DIR@/environments/@STAGE@/current/services/lex-pl/search-service
+EnvironmentFile=/etc/danaco/secrets/danaco-lex-pl/lex-search-service.env
+ExecStart=/usr/bin/python3 -u @PROJECT_DIR@/environments/@STAGE@/current/services/lex-pl/search-service/serwer.py
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=@PROJECT_DIR@/environments/@STAGE@/data/search-service
+ReadOnlyPaths=@PROJECT_DIR@/environments/@STAGE@/current/services/lex-pl
+
+[Install]
+WantedBy=multi-user.target

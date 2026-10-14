@@ -1,0 +1,25 @@
+[Unit]
+RequiresMountsFor=/danaco-server
+Description=danaco-lex.pl — serwis (Next.js standalone, 127.0.0.1:3300) · Danaco Core CRS
+After=network-online.target danaco-lex-api.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=danaco-lex
+Group=danaco-projekty
+WorkingDirectory=@PROJECT_DIR@/environments/@STAGE@/current/apps/lex-pl/site
+EnvironmentFile=/etc/danaco/secrets/danaco-lex-pl/lex-site.env
+ExecStart=/danaco-server/danaco-services/runtimes/node/app/bin/node @PROJECT_DIR@/environments/@STAGE@/current/apps/lex-pl/site/server.js
+Restart=always
+RestartSec=5
+# Node kończy się kodem 143 na SIGTERM — to zwykłe zatrzymanie, nie awaria (audyt 07.10.2026)
+SuccessExitStatus=143
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=@PROJECT_DIR@/environments/@STAGE@/current/apps/lex-pl/site
+
+[Install]
+WantedBy=multi-user.target

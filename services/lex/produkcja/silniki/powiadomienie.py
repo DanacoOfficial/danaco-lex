@@ -11,10 +11,10 @@ zmiennych środowiska:
     LEX_AKT_SMTP_HOST / _PORT / _UZYTKOWNIK / _HASLO / _NADAWCA / _ODBIORCA
 
 Gdy SMTP nie jest skonfigurowany, list nie ginie: ląduje jako plik w
-`/danaco-server/danaco-projects/danaco-lex/produkcja/aktualizacje/<data>/powiadomienie.txt` i wiersz trafia do dziennika.
+`/danaco-server/danaco-projects/danaco-lex/environments/production/data/updates/<data>/powiadomienie.txt` i wiersz trafia do dziennika.
 Silnik nie obiecuje wysyłki, której środowisko nie utrzymuje.
 
-    /danaco-server/danaco-projects/danaco-lex/.venv-lex/srodowisko/bin/python3 produkcja/silniki/powiadomienie.py --zakres zakres.json
+    /danaco-server/danaco-services/runtimes/venv-lex-updates/app/bin/python3 produkcja/silniki/powiadomienie.py --zakres zakres.json
 """
 from __future__ import annotations
 

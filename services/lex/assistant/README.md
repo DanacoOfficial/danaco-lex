@@ -1,4 +1,4 @@
-# /danaco-server/danaco-projects/danaco-lex/environments/production/asystent/app
+# services/lex/assistant — kod usługi danaco-lex-assistant (do P11 wdrażany poza repozytorium: environments/production/asystent/app)
 
 ## Cel
 

@@ -1,0 +1,26 @@
+[Unit]
+Description=Danaco LEX — backend Asystenta AI (headless Claude Code + MCP LexAI Pro)
+After=network-online.target danaco-mcp.service
+Wants=network-online.target
+RequiresMountsFor=/danaco-server
+
+[Service]
+Type=simple
+# F5.1 (13.10.2026): konto projektu. P11: kod z wydania (services/lex/assistant), dane asystenta w data/assistant
+# (dawniej environments/production/asystent/{app,data}).
+User=danaco-lex
+Group=danaco-lex
+WorkingDirectory=@PROJECT_DIR@/environments/@STAGE@/current/services/lex/assistant
+Environment=HOME=@PROJECT_DIR@/environments/@STAGE@/data/assistant
+EnvironmentFile=/etc/danaco/secrets/danaco-lex/assistant.env
+ExecStart=/usr/bin/python3 @PROJECT_DIR@/environments/@STAGE@/current/services/lex/assistant/asystent.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+# Dawna nakładka isolation.conf: zapis tylko katalogu danych asystenta (HOME, CLAUDE_CONFIG_DIR) i prywatnego /tmp.
+ProtectSystem=strict
+PrivateTmp=yes
+ReadWritePaths=@PROJECT_DIR@/environments/@STAGE@/data/assistant
+
+[Install]
+WantedBy=multi-user.target

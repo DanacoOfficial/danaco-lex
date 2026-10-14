@@ -16,7 +16,7 @@ Werdykt:
 Bazę roboczą wskazuje LEX_DSN; domyślnie produkcyjna — wtedy test jest kontrolą
 stanu, nie bramką aktualizacji.
 
-    /danaco-server/danaco-projects/danaco-lex/.venv-lex/srodowisko/bin/python3 produkcja/silniki/test_aktualizacji.py --data 2026-09-20
+    /danaco-server/danaco-services/runtimes/venv-lex-updates/app/bin/python3 produkcja/silniki/test_aktualizacji.py --data 2026-09-20
 """
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ psycopg = pytest.importorskip("psycopg")
 KORZEN = Path(__file__).resolve().parents[2]
 DSN = (os.environ.get("DANACO_LEX_DSN") or os.environ.get("LEX_DSN")
        or "host=127.0.0.1 dbname=lex user=lex_budowa")
-AKTUALIZACJE = Path("/danaco-server/danaco-projects/danaco-lex/produkcja/aktualizacje")
+AKTUALIZACJE = Path("/danaco-server/danaco-projects/danaco-lex/environments/production/data/updates")
 PROG_SPADKU = 0.01   # dopuszczalny spadek wskaźnika trafień na zestaw
 
 TABELE = ["akty.akt", "akty.jednostka", "akty.brzmienie",

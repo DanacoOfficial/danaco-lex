@@ -1,56 +1,81 @@
-# Biblioteka źródeł — majątek, nigdy do repozytorium. Do gita wchodzi tylko jej opis,
-# bo umowa o bibliotece musi być wersjonowana razem z kodem.
-/zrodla_biblioteka/*
-!/zrodla_biblioteka/README.md
+# Repozytorium projektu danaco-lex w układzie monorepo (wzorzec template-monorepo, P11; reguły LEX na końcu).
 
-# Dane produkcyjne: klaster PostgreSQL, skład Qdranta, archiwum WAL, kopie, sekrety.
-/bazy-danych/
-
-# Wyniki biegów, wykazy i metryki leżą poza projektem (baza/miejsca.py). Gdy jakiś
-# bieg mimo to zapisze coś do projektu, to nie wchodzi do repozytorium.
-/kontrola/**/*.jsonl
-/kontrola/**/*.tsv
-/kontrola/**/*.txt
-/kontrola/**/*.lst
-/kontrola/**/*.sha256
-*.przed-*
-*.pkl
-
-# Stan biegów aktualizacji produkcji — kod i odpisy jednostek zostają, stan nie.
-/produkcja/aktualizacje/dodane/
-/produkcja/aktualizacje/cofniete/
-
-# Sekrety — nigdy do projektu.
-*.env
-!/produkcja/**/*.env.wzor
-.env
-*.pem
-*.key
-id_ed25519*
-*-api.conf
-
-# Środowiska i bufory narzędzi.
-.venv/
-venv/
+# Zależności i środowiska języków
 node_modules/
+.pnpm-store/
+.venv/
+.venv-*/
+venv/
+.danaco-venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
+# Katalogi o nazwach ogólnych zakotwiczone w korzeniu (R10 weryfikacji P11). Kontrola: `git ls-files -ci --exclude-standard` = 0.
+/target/
+/vendor/
 
-# Dzienniki i blokady.
+# Wyniki budowy (miejsce: build/ projektu, poza repozytorium)
+dist/
+/build/
+/out/
+.next/
+.turbo/
+coverage/
+next-env.d.ts
+*.tsbuildinfo
+
+# Dane, dzienniki i wydania (miejsce: environments/ i releases/ projektu)
+/data/
+/logs/
 *.log
+/releases/
+/environments/
+
+# Sekrety (miejsce: /etc/danaco/secrets/danaco-lex/ i danaco-lex-pl/); wzory bez wartości wolno śledzić
+.env
+.env.*
+*.env
+!.env.example
+!.env.przyklad
+!/services/lex/produkcja/**/*.env.wzor
+_backups_env_*
+*.pem
+*.key
+*.p12
+*.pfx
+*.haslo
+*-api.conf
+id_ed25519*
+id_rsa*
+
+# Narzędzia pracy (nie są częścią projektu)
+.claude/worktrees/
+.idea/
+.vscode/
+*.swp
+.DS_Store
 *.lock
 *.pid
 *.out
 
-# Od przeprowadzki katalogów (05.10.2026) w projekcie stoją też: katalog biegów
-# (wykazy i kopie sprzed zmian w bibliotece, ~5 GB) oraz środowisko i model usługi
-# zapytań (lex-zapytania, ~5,6 GB) — żadne z nich nie wchodzi do repozytorium.
-/biegi/
-/lex-zapytania/
-/.venv-lex/
-
-# Klucz narzędzi sesji (.danaco) — sekret, nigdy do repozytorium (był śledzony od 42d237d7; zdjęty z indeksu 07.10.2026).
+# --- LEX ---------------------------------------------------------------------------------------------------------
+# Biblioteka źródeł — majątek, nigdy do repozytorium (dane: environments/production/data/zrodla_biblioteka).
+/zrodla_biblioteka/*
+!/zrodla_biblioteka/README.md
+# Wyniki biegów, wykazy i metryki leżą poza repozytorium (services/lex/baza/miejsca.py).
+/services/lex/kontrola/**/*.jsonl
+/services/lex/kontrola/**/*.tsv
+/services/lex/kontrola/**/*.txt
+/services/lex/kontrola/**/*.lst
+/services/lex/kontrola/**/*.sha256
+*.przed-*
+*.pkl
+# Stan biegów aktualizacji produkcji — kod i odpisy jednostek zostają, stan nie.
+/services/lex/produkcja/aktualizacje/dodane/
+/services/lex/produkcja/aktualizacje/cofniete/
+# Klucz narzędzi sesji (.danaco) — sekret, nigdy do repozytorium (zdjęty z indeksu 07.10.2026).
 /.danaco/.klucz
+# package-lock.json witryny jest śledzony (npm ci w deploy/steps/build); lockfile npm nie podlega regule *.lock.
+!/apps/lex-pl/site/package-lock.json

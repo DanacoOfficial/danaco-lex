@@ -15,8 +15,8 @@ Poprzednia migawka jest podmieniana atomowo: nowa powstaje obok, po sukcesie
 katalog docelowy jest zamieniany. Dzięki temu przerwany bieg nie zostawia bazy
 bez ważnej migawki.
 
-    /danaco-server/danaco-projects/danaco-lex/.venv-lex/srodowisko/bin/python3 produkcja/silniki/migawka.py
-    /danaco-server/danaco-projects/danaco-lex/.venv-lex/srodowisko/bin/python3 produkcja/silniki/migawka.py --sprawdz
+    /danaco-server/danaco-services/runtimes/venv-lex-updates/app/bin/python3 produkcja/silniki/migawka.py
+    /danaco-server/danaco-services/runtimes/venv-lex-updates/app/bin/python3 produkcja/silniki/migawka.py --sprawdz
 """
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 CEL = Path(os.environ.get(
-    "LEX_MIGAWKA", "/danaco-server/danaco-projects/danaco-lex/bazy-danych/kopie/migawka-biezaca"))
+    "LEX_MIGAWKA", "/danaco-server/danaco-projects/danaco-lex/environments/production/databases/backups/migawka-biezaca"))
 DSN_HOST = "127.0.0.1"
 DSN_PORT = "5432"
 DSN_DB = "lex"

@@ -11,8 +11,8 @@ bramkami i trzema przebiegami.
 Zapis addytywny do nowych tabel `<schemat>.jednostka_redakcyjna`; cofniecie
 przez `DELETE ... WHERE bieg = ...`.
 
-    /danaco-server/danaco-projects/danaco-lex/.venv-lex/srodowisko/bin/python3 baza/segmentacja/galezie_jednostki.py --galaz resortowe --na-sucho
-    /danaco-server/danaco-projects/danaco-lex/.venv-lex/srodowisko/bin/python3 baza/segmentacja/galezie_jednostki.py --galaz resortowe --wczytaj
+    /danaco-server/danaco-services/runtimes/venv-lex-updates/app/bin/python3 baza/segmentacja/galezie_jednostki.py --galaz resortowe --na-sucho
+    /danaco-server/danaco-services/runtimes/venv-lex-updates/app/bin/python3 baza/segmentacja/galezie_jednostki.py --galaz resortowe --wczytaj
 """
 from __future__ import annotations
 

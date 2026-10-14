@@ -7,7 +7,7 @@ Description=Danaco LEX — ciągłe przycinanie archiwum WAL podczas dużych zap
 
 [Service]
 Type=simple
-ExecStart=/danaco-server/danaco-projects/danaco-lex/baza/kopia/przycinaj_wal.sh
+ExecStart=/danaco-server/danaco-projects/danaco-lex/environments/production/current/services/lex/baza/kopia/przycinaj_wal.sh
 
 [Install]
 WantedBy=multi-user.target

@@ -29,7 +29,7 @@ TOKENY         = [t.strip() for t in _env("CLAUDE_CODE_OAUTH_TOKENY", "").split(
 MCP_TOKEN      = _env("DANACO_MCP_TOKEN", "")
 MCP_URL        = _env("DANACO_MCP_URL", "http://127.0.0.1:8760/mcp")
 MODEL          = _env("ASYSTENT_MODEL", "")            # np. claude-sonnet-4-5; puste = domyślny konta
-CONFIG_DIR     = _env("ASYSTENT_CONFIG_DIR", "/danaco-server/danaco-projects/danaco-lex/environments/production/asystent/data/claude-config")
+CONFIG_DIR     = _env("ASYSTENT_CONFIG_DIR", "/danaco-server/danaco-projects/danaco-lex/environments/production/data/assistant/claude-config")
 LIMIT_IP       = int(_env("ASYSTENT_LIMIT_IP", "3"))    # zapytań na IP/dobę (niezarejestrowany)
 MAX_ZNAKOW     = int(_env("ASYSTENT_MAX_ZNAKOW", "900"))# limit długości odpowiedzi (niezarejestrowany)
 MAX_PYTANIE    = int(_env("ASYSTENT_MAX_PYTANIE", "600"))
@@ -101,7 +101,7 @@ def _zapytaj_kontem(pytanie: str, token: str) -> dict:
     env.pop("CLAUDE_CODE_OAUTH_TOKENY", None)
     env["CLAUDE_CODE_OAUTH_TOKEN"] = token
     env["CLAUDE_CONFIG_DIR"] = CONFIG_DIR
-    env.setdefault("HOME", "/danaco-server/danaco-projects/danaco-lex/environments/production/asystent/app")
+    env.setdefault("HOME", "/danaco-server/danaco-projects/danaco-lex/environments/production/data/assistant")
     cmd = [CLAUDE_BIN, "-p", pytanie,
            "--output-format", "json",
            "--mcp-config", mcp_config_path(),

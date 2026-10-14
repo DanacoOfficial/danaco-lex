@@ -60,7 +60,7 @@ PSQL_BIBLIOTEKI = "/danaco-server/danaco-services/postgresql/app/usr/lib/x86_64-
 
 # Klaster `lex` z rozdz. 3.1 (dokumentacja/STAN-BUDOWY.md): nasłuch wyłącznie
 # na 127.0.0.1, rola `lex_odczyt` z wymuszonym `default_transaction_read_only`,
-# hasło z `~/.pgpass` (sekrety leżą w `bazy-danych/sekrety/` projektu, nie tutaj).
+# hasło z `~/.pgpass` (sekrety leżą w `/etc/danaco/secrets/danaco-lex/`, nie tutaj).
 PG_DSN = os.environ.get("LEX_PG_DSN", "host=127.0.0.1 port=5432 dbname=lex user=lex_odczyt")
 # Schematy budowy stoją bez przyrostka (STAN-BUDOWY.md, rozdz. 4.1); gdyby
 # publikacja z rozdz. 15 wprowadziła przyrostek, wystarczy zmienna środowiskowa.
