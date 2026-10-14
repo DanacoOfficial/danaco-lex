@@ -1,0 +1,17 @@
+# gitleaks — wyjątki repozytorium danaco-lex (S-12 B: reguły zamiast odcisków, bo odciski wiążą ścieżkę, a P11/P10.5
+# przenosi pliki). Wszystkie reguły wbudowane zostają (useDefault); wyjątki dotyczą wyłącznie ocenionych fałszywych trafień
+# generic-api-key z przeglądu 14.10.2026 (P11 grupa A).
+title = "danaco-lex"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Nazwy tabel schematu naprawy (identyfikatory z datą, np. w services/lex/baza/ladowanie/klasyfikacja_dziedzin.py) — nie klucze"
+regexTarget = "match"
+regexes = ['''naprawy\.[a-z0-9_]+''']
+
+[[allowlists]]
+description = "Sumy SHA-256 plików wyjścia systemu wizualnego witryny (docs/lex-pl/site-design/design/system/wyjscie/sumy.json)"
+regexTarget = "match"
+regexes = ['''\.(html|ts|css|js|json|svg)"\s*:\s*"[0-9a-f]{64}"''']
