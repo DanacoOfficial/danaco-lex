@@ -5,7 +5,7 @@ After=network.target
 
 [Service]
 Type=simple
-User=danaco-lex-konta
+User=danaco-lex-accounts
 Group=danaco-projekty
 WorkingDirectory=@PROJECT_DIR@/environments/@STAGE@/current/services/lex-pl/accounts-site
 EnvironmentFile=/etc/danaco/secrets/danaco-lex-pl/lex-accounts-site.env

@@ -36,8 +36,8 @@ _spec_m = importlib.util.spec_from_file_location("miejsca", KORZEN / "baza" / "m
 _miejsca = importlib.util.module_from_spec(_spec_m)
 _spec_m.loader.exec_module(_miejsca)
 
-# Dane projektu (biblioteka źródeł, biegi) leżą w environments/production/data projektu; zmienna DANACO_LEX_DANE podaje inny korzeń.
-DANE = Path(os.environ.get("DANACO_LEX_DANE") or (KORZEN.parents[1] / "environments" / "production" / "data"))
+# Dane projektu (biblioteka źródeł, biegi) leżą w environments/production/data projektu; zmienna DANACO_LEX_DATA podaje inny korzeń.
+DANE = Path(os.environ.get("DANACO_LEX_DATA") or (KORZEN.parents[1] / "environments" / "production" / "data"))
 ZRODLA = DANE / "zrodla_biblioteka"
 # Etykiety wektorów i indeksy przejściowe usługi nie są źródłem prawa — w bibliotece
 # nie stoją. Poprzedni skład (`wyciag/wektory`, `uslugi/indeksy`) zdjęto 21.09.2026

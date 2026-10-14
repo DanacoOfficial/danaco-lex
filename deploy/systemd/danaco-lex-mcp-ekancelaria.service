@@ -5,7 +5,7 @@ Wants=danaco-lex-api.service
 
 [Service]
 Type=simple
-User=danaco-serwis
+User=danaco-lex-api-service
 Group=danaco-projekty
 WorkingDirectory=@PROJECT_DIR@/environments/@STAGE@/current/services/lex/most
 EnvironmentFile=/etc/danaco/secrets/e-kancelaria-app/mcp-ekancelaria.env

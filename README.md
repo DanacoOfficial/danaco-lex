@@ -72,7 +72,7 @@ a ślad zmian trzyma git i `CHANGELOG.md`.
 
 Ładowarki, segmentacja i pomiary piszą wykazy (TSV, JSONL) poza gitem, w katalogu biegów
 `biegi/` projektu (`/danaco-server/danaco-projects/danaco-lex/biegi`, od przeprowadzki katalogów 05.10.2026;
-inną ścieżkę podaje zmienna `$DANACO_LEX_ROBOCZE`, `baza/miejsca.py`). W całości odtwarzają się
+inną ścieżkę podaje zmienna `$DANACO_LEX_WORK_DIR`, `baza/miejsca.py`). W całości odtwarzają się
 z biblioteki i z bazy. Wyjątek: w tym samym katalogu leżą kopie plików biblioteki sprzed każdej
 zmiany (`zdjete/<data>-<powód>/`; od 07.10.2026 dotychczasowe kopie w `zrodla-oryginaly-sprzed-napraw-2026-09/`) — to jedyna droga cofnięcia napraw biblioteki,
 tego katalogu nie czyścić. Ręcznie ułożone warstwy poprawek leżą w repozytorium
@@ -141,7 +141,7 @@ Usługi `danaco-lex-zapytania`, `danaco-lex-api`, `danaco-lex-asystent`, `danaco
 | `lex-zapytania/` | środowisko Pythona (`srodowisko/`) i modele (`modele/`) usługi `danaco-lex-zapytania`. Zawartość zarządzana przez venv i pobieranie modeli. | przeprowadzka | tak |
 | `environments/` | dane środowiska produkcyjnego usług LEX (`production/asystent`, `production/embedder`). Zawartość zarządzana przez usługi LEX. | przeprowadzka | tak |
 | `lustra-repozytoriow/` | lustra bare repozytoriów bazy LEX i instytucji (`REPOZYTORIA.md`). Zawartość zarządzana przez git. | admin | tak |
-| `biegi/` | wyniki biegów ładowarek, segmentacji i pomiarów poza gitem (`$DANACO_LEX_ROBOCZE`). Zawartość zarządzana przez biegi projektu. | agenci projektu | nie |
+| `biegi/` | wyniki biegów ładowarek, segmentacji i pomiarów poza gitem (`$DANACO_LEX_WORK_DIR`). Zawartość zarządzana przez biegi projektu. | agenci projektu | nie |
 | `dokumentacja/` | reguły, decyzje Operatora, projekt docelowy. Zawartość zarządzana przez git (repozytorium projektu). | agenci projektu | tak |
 
 ## Sprzątanie

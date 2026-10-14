@@ -55,16 +55,16 @@ class Kolejnosc(Podstawa):
 
     def test_obce_konto_z_pomiaru_jest_pomijane(self) -> None:
         self.zapisz_pomiar(["konto-9", "konto-2"])
-        self.assertEqual(konta_rotacja.kolejnosc_z_pomiaru(program=self.pomiar), ["konto-2"])
+        self.assertEqual(konta_rotacja.kolejnosc_z_pomiaru(program=self.pomiar), ["account-2"])
 
 
 class Tokeny(Podstawa):
     def test_token_konta_z_pliku_bez_bialych_znakow(self) -> None:
-        self.assertEqual(konta_rotacja.token("konto-2", self.tokeny), "sk-ant-oat01-proba2")
+        self.assertEqual(konta_rotacja.token("account-2", self.tokeny), "sk-ant-oat01-proba2")
 
     def test_nieczytelny_albo_obcy_token_to_none(self) -> None:
-        os.remove(os.path.join(self.tokeny, "konto-4"))
-        self.assertIsNone(konta_rotacja.token("konto-4", self.tokeny))
+        os.remove(os.path.join(self.tokeny, "account-4"))
+        self.assertIsNone(konta_rotacja.token("account-4", self.tokeny))
         self.assertIsNone(konta_rotacja.token("../etc/passwd", self.tokeny))
 
 

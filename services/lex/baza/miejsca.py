@@ -10,7 +10,7 @@ kod, dokumentacja i warstwa produkcyjna.
   ROBOCZE  — wykazy biegów: plik po pliku, setki MB; odtwarzalne, nie są opisem
              stanu, więc poza gitem. Od przeprowadzki katalogów (05.10.2026, decyzja
              SYS-05 A) leżą w `biegi/` projektu, nie w `$TMPDIR` konta. Inną ścieżkę
-             można podać zmienną `DANACO_LEX_ROBOCZE` (pełna ścieżka katalogu).
+             można podać zmienną `DANACO_LEX_WORK_DIR` (pełna ścieżka katalogu).
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ KORZEN = Path(__file__).resolve().parents[1]
 OPISY = KORZEN / "dokumentacja"
 # Dawniej `$TMPDIR/danaco-lex-biegi` — usługa uruchamiana przez systemd (bez TMPDIR)
 # pisała wtedy do /tmp, a narzędzia konta admin do jego katalogu tymczasowego.
-ROBOCZE = Path(os.environ.get("DANACO_LEX_ROBOCZE") or (KORZEN.parents[1] / "environments" / "production" / "data" / "biegi"))
+ROBOCZE = Path(os.environ.get("DANACO_LEX_WORK_DIR") or (KORZEN.parents[1] / "environments" / "production" / "data" / "biegi"))
 
 
 ROBOCZE.mkdir(parents=True, exist_ok=True)

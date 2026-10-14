@@ -58,7 +58,7 @@ INSTRUKCJA_MIEJSCA = os.path.join(KATALOG_MIEJSCA, "instrukcja.txt")
 for _plik in (USTAWIENIA_MIEJSCA, INSTRUKCJA_MIEJSCA):
     with open(_plik, "w", encoding="utf-8") as _f:
         _f.write("{}" if _plik.endswith(".json") else "Instrukcja miejsca.")
-ZMIENNE_MIEJSCA = {"CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1", "DISABLE_AUTOUPDATER": "1", "DANACO_MIEJSCE": "lex-pl/search-service"}
+ZMIENNE_MIEJSCA = {"CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1", "DISABLE_AUTOUPDATER": "1", "DANACO_PROFILE": "lex-pl/search-service"}
 POLECENIE_MIEJSCA = {
     "miejsce": "lex-pl/search-service", "program": sys.executable, "tryb": "pelne", "zmienne": ZMIENNE_MIEJSCA,
     "argumenty": ["-p", "--permission-prompts", "none", "--fallback-model", "claude-haiku-test",

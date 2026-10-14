@@ -13,12 +13,12 @@ User=danaco-lex
 Group=danaco-lex
 WorkingDirectory=@PROJECT_DIR@/environments/@STAGE@/current/services/lex
 Environment=PYTHONUNBUFFERED=1
-Environment=PGPASSFILE=/etc/danaco/secrets/danaco-lex/pgpass-odczyt
+Environment=PGPASSFILE=/etc/danaco/secrets/danaco-lex/pgpass-read
 Environment=HF_HUB_OFFLINE=1
 Environment=LEX_MODEL=@PROJECT_DIR@/environments/@STAGE@/data/query/models/embedder
 Environment=LEX_DZIENNIKI=/danaco-server/danaco-services/logs/danaco-lex/production/zapytania
-Environment=DANACO_LEX_DANE=@PROJECT_DIR@/environments/@STAGE@/data
-Environment=DANACO_LEX_ROBOCZE=@PROJECT_DIR@/environments/@STAGE@/data/biegi
+Environment=DANACO_LEX_DATA=@PROJECT_DIR@/environments/@STAGE@/data
+Environment=DANACO_LEX_WORK_DIR=@PROJECT_DIR@/environments/@STAGE@/data/biegi
 ExecStart=/danaco-server/danaco-services/runtimes/venv-lex-query/app/bin/python -m uslugi.zapytania.usluga --adres 127.0.0.1 --port 8713
 Restart=always
 RestartSec=5
