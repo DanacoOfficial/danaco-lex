@@ -1,4 +1,4 @@
-# repositories/danaco-lex/deploy — przepis wydania dla `danaco-managed-deploy --project`
+# danaco-lex/repository/deploy — przepis wydania dla `danaco-managed-deploy --project`
 
 ## Cel
 Katalog `deploy/` monorepo `danaco-lex`: przepis wydania dla `danaco-managed-deploy --project` (`release.conf`, `steps/`, `systemd/`) i konfiguracja wdrożeń.

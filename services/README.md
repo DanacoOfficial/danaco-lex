@@ -1,4 +1,4 @@
-# repositories/danaco-lex/services — usługi projektu
+# danaco-lex/repository/services — usługi projektu
 
 ## Cel
 Katalog `services/` monorepo `danaco-lex`: usługi projektu (`services/<produkt>/<usługa>`) uruchamiane z wydania przez `environments/<etap>/current`.

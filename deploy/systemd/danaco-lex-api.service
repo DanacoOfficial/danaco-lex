@@ -1,7 +1,7 @@
 [Unit]
 RequiresMountsFor=/danaco-server
 Description=Danaco LEX — API v2 zgodne z api_lex.py nad PostgreSQL lex (127.0.0.1:8761) · Danaco Core CRS
-Documentation=file://@PROJECT_DIR@/repositories/danaco-lex/services/lex/most/UWAGA-NIEPELNA-BAZA.md
+Documentation=file://@PROJECT_DIR@/repository/services/lex/most/UWAGA-NIEPELNA-BAZA.md
 After=network.target danaco-postgresql-18.service
 Wants=danaco-postgresql-18.service
 

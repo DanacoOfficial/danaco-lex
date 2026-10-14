@@ -16,8 +16,8 @@ import os
 import re
 import sys
 
-PAKIET = "/danaco-server/danaco-projects/danaco-lex/repositories/danaco-lex/docs/lex-pl/site-design"
-ZRODLA = "/danaco-server/danaco-projects/danaco-lex/repositories/danaco-lex/apps/lex-pl/site/src"
+PAKIET = "/danaco-server/danaco-projects/danaco-lex/repository/docs/lex-pl/site-design"
+ZRODLA = "/danaco-server/danaco-projects/danaco-lex/repository/apps/lex-pl/site/src"
 
 # Zaprzeczenie albo pytanie w tej samej linii — wtedy fraza nie jest twierdzeniem.
 ZAPRZECZENIE = re.compile(

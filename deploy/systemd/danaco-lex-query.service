@@ -1,6 +1,6 @@
 [Unit]
 Description=Danaco LEX — usługa zapytań (wyszukiwanie dosłowne i wektorowe, 127.0.0.1:8713) · Danaco Core CRS
-Documentation=file://@PROJECT_DIR@/repositories/danaco-lex/services/lex/uslugi/UWAGA-NIEPELNA-BAZA.md
+Documentation=file://@PROJECT_DIR@/repository/services/lex/uslugi/UWAGA-NIEPELNA-BAZA.md
 After=network.target danaco-postgresql-18.service
 Wants=danaco-postgresql-18.service
 

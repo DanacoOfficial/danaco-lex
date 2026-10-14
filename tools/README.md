@@ -1,4 +1,4 @@
-# repositories/danaco-lex/tools — narzędzia pracy z projektem
+# danaco-lex/repository/tools — narzędzia pracy z projektem
 
 ## Cel
 Katalog `tools/` monorepo `danaco-lex`: narzędzia pracy z projektem (skrypty administracyjne, budowy, kopii, kontroli), nie są częścią wydania usług.

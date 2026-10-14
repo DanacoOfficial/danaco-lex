@@ -26,7 +26,7 @@ coverage/
 next-env.d.ts
 *.tsbuildinfo
 
-# Dane, dzienniki i wydania (miejsce: environments/ i releases/ projektu)
+# Dane, dzienniki i wydania (miejsce: environments/ i build/ projektu)
 /data/
 /logs/
 *.log

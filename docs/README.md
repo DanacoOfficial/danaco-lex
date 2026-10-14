@@ -1,4 +1,4 @@
-# repositories/danaco-lex/docs — dokumentacja projektu w repozytorium
+# danaco-lex/repository/docs — dokumentacja projektu w repozytorium
 
 ## Cel
 Katalog `docs/` monorepo `danaco-lex`: dokumentacja projektu w repozytorium (architektura, decyzje, eksploatacja).

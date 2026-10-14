@@ -1,4 +1,4 @@
-# repositories/danaco-lex/apps — aplikacje projektu
+# danaco-lex/repository/apps — aplikacje projektu
 
 ## Cel
 Katalog `apps/` monorepo `danaco-lex`: aplikacje projektu (`apps/<produkt>/<aplikacja>`).
