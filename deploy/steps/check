@@ -12,13 +12,21 @@ BLEDY=0
 zle() { echo "check $ETAP: $*" >&2; BLEDY=$((BLEDY + 1)); }
 
 if [ "$ETAP" = staging ]; then
-	TMP=$(mktemp -d)
-	trap 'rm -rf -- "$TMP"' EXIT
-	n=0
-	while IFS= read -r -d '' f; do
-		n=$((n + 1))
-		PYTHONPYCACHEPREFIX=$TMP /usr/bin/python3 -m py_compile "$f" 2>"$TMP/blad" || zle "składnia $f: $(tail -1 "$TMP/blad")"
-	done < <(find "$WYDANIE" -name '*.py' -not -path '*/node_modules/*' -print0)
+	# Składnia wszystkich plików Pythona wydania: kompilacja w pamięci (bez .pyc — wydanie jest tylko do odczytu).
+	n=$(/usr/bin/python3 -I - "$WYDANIE" <<'PY'
+import pathlib, sys
+pliki = [p for p in pathlib.Path(sys.argv[1]).rglob("*.py") if "node_modules" not in p.parts]
+bledy = 0
+for p in pliki:
+    try:
+        compile(p.read_bytes(), str(p), "exec")
+    except SyntaxError as e:
+        bledy += 1
+        print(f"check staging: składnia {p}: {e.msg} (wiersz {e.lineno})", file=sys.stderr)
+print(len(pliki))
+sys.exit(1 if bledy else 0)
+PY
+	) || zle "błędy składni Pythona w wydaniu"
 	for f in $(klucz CHECK_FILES); do [ -e "$WYDANIE/$f" ] || zle "brak $f w wydaniu"; done
 	for j in $(klucz UNITS_production); do
 		for p in $(sed -n 's#^ExecStart=.*@PROJECT_DIR@/environments/@STAGE@/current/\([^ ]*\).*#\1#p' "$WYDANIE/deploy/systemd/$j"); do
