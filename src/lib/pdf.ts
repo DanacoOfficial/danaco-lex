@@ -1,5 +1,5 @@
-/** Łącze do generatora PDF na danaco-system. Zwraca plik albo stan przygotowania. */
-const ADRES = process.env.LEX_PDF_URL || "http://10.66.0.1:8796";
+/** Łącze do generatora PDF na danaco-server (127.0.0.1). Zwraca plik albo stan przygotowania. */
+const ADRES = process.env.LEX_PDF_URL || "http://127.0.0.1:8796";
 const SEKRET = process.env.LEX_PDF_SEKRET || "";
 const LIMIT_MS = Number(process.env.LEX_PDF_LIMIT_MS || 90_000);
 

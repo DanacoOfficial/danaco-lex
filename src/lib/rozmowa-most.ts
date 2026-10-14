@@ -14,7 +14,7 @@
 
 import { randomUUID } from "crypto";
 
-const API = process.env.LEX_API_URL || "http://10.66.0.2:8761";
+const API = process.env.LEX_API_URL || "http://127.0.0.1:8761";
 const TOKEN = process.env.LEX_API_TOKEN || "";
 const API_LIMIT_MS = Number(process.env.LEX_API_LIMIT_MS || 30_000);
 

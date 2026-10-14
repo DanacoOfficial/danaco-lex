@@ -4,7 +4,7 @@
  * usługa kont — ten moduł niczego nie sprawdza, tylko pobiera.
  */
 
-const ADRES = process.env.LEX_REPO_URL || "http://10.66.0.2:8015";
+const ADRES = process.env.LEX_REPO_URL || "http://127.0.0.1:8015";
 const SEKRET = process.env.LEX_REPO_SEKRET || "";
 const LIMIT_MS = Number(process.env.LEX_REPO_LIMIT_MS || 20_000);
 

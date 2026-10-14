@@ -31,7 +31,7 @@ export type Sesja =
   | { ok: true; zalogowany: false }
   | { ok: false; kod: string; opis?: string };
 
-const ADRES = process.env.LEX_KONTA_URL || "http://10.66.0.1:8794";
+const ADRES = process.env.LEX_KONTA_URL || "http://127.0.0.1:8794";
 const SEKRET = process.env.LEX_KONTA_SEKRET || "";
 const LIMIT_MS = Number(process.env.LEX_KONTA_LIMIT_MS || 10_000);
 

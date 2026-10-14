@@ -48,7 +48,7 @@ export type OdpowiedzSilnika =
   | { ok: true; wynik: WynikSzukania; czas_ms: number }
   | { ok: false; kod: string; opis?: string; czas_ms?: number };
 
-const ADRES = process.env.LEX_SILNIK_URL || "http://10.66.0.1:8793";
+const ADRES = process.env.LEX_SILNIK_URL || "http://127.0.0.1:8793";
 const SEKRET = process.env.LEX_SILNIK_SEKRET || "";
 const LIMIT_MS = Number(process.env.LEX_SILNIK_LIMIT_MS || 240_000);
 
