@@ -82,3 +82,6 @@ id_rsa*
 !/apps/lex-pl/site/package-lock.json
 # Lokalne uprawnienia klienta Code CLI na tym serwerze (plik konta, nie część projektu).
 /.claude/settings.local.json
+
+# Uzupełnienie wzorca template-monorepo (G3, 14.10.2026)
+*.pyc
