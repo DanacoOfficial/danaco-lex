@@ -50,7 +50,7 @@ def _zaladuj():
 S = _zaladuj()
 
 # Miejsce Code CLI lex-pl/search-service z atrapy: katalog z ustawieniami i instrukcją oraz wiersz polecenia
-# w kształcie wyniku `danaco-code-cli polecenie` (polecenie.json miejsca).
+# w kształcie wyniku `danaco-code-cli command` (polecenie.json miejsca).
 KATALOG_MIEJSCA = os.path.join(_TMP.name, "miejsce")
 os.makedirs(KATALOG_MIEJSCA, exist_ok=True)
 USTAWIENIA_MIEJSCA = os.path.join(KATALOG_MIEJSCA, "ustawienia.json")

@@ -63,7 +63,7 @@ class PobranieMiejsca(unittest.TestCase):
     def test_wywoluje_danaco_code_cli_polecenie(self):
         uruchom = uruchamiacz(stdout=json.dumps(DANE).encode())
         polecenie = m.wczytaj(code_cli="/usr/local/sbin/danaco-code-cli", uruchom=uruchom)
-        self.assertEqual(uruchom.wywolania[0][0], ["/usr/local/sbin/danaco-code-cli", "polecenie", "lex-pl/search-service"])
+        self.assertEqual(uruchom.wywolania[0][0], ["/usr/local/sbin/danaco-code-cli", "command", "lex-pl/search-service"])
         self.assertEqual(polecenie.miejsce, "lex-pl/search-service")
 
     def test_bledy_pobrania(self):

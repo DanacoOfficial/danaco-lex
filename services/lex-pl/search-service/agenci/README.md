@@ -5,7 +5,7 @@ Silnik 8793 obsługuje na trasie `/szukaj` dwa różne agenty: wyszukiwarkę wit
 z bazą Danaco LEX w e-kancelaria.app (agent C). Każdy ma tu własne prompty faz pętli `/rozmowa`
 (rozbiór, omówienie). Konfigurację Code CLI agenta `danaco-lex` (program, model, model zapasowy, prompt systemowy
 `--system-prompt-file`, ustawienia `--settings`, narzędzia, zmienne) daje miejsce `lex-pl/search-service`
-(`danaco-code-cli polecenie`); agent `e-kancelaria` do czasu własnego miejsca ma tu dodatkowo prompt systemowy
+(`danaco-code-cli command`); agent `e-kancelaria` do czasu własnego miejsca ma tu dodatkowo prompt systemowy
 i ustawienia CLI, które zastępują wartości miejsca (`nadpisania_agenta`, model Sonnet 5.5 i zapasowy Haiku 5.5).
 Bieg agenta ładuje wyłącznie swój zestaw; piaskownica `bwrap` montuje tylko katalog tego zestawu i plik
 konfiguracji MCP, zasłania zarządzaną konfigurację serwera (`/etc/claude-code`), katalogi `/danaco-server`,

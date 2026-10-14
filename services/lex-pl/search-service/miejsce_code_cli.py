@@ -3,7 +3,7 @@
 """Wiersz polecenia Code CLI usługi wyszukiwania z miejsca `lex-pl/search-service`.
 
 Program, model, model zapasowy, instrukcja systemowa, plik ustawień, narzędzia, tryb uprawnień, limit tur i zmienne
-środowiska pochodzą ze złożonej konfiguracji miejsca (`danaco-code-cli polecenie lex-pl/search-service`; źródło:
+środowiska pochodzą ze złożonej konfiguracji miejsca (`danaco-code-cli command lex-pl/search-service`; źródło:
 `danaco-config/danaco-code-cli-config/danaco-lex-pl-config/search-service/`). Kod usługi dokłada tylko to, co zależy od
 żądania: treść polecenia, schemat odpowiedzi, format wyjścia, konfigurację MCP, profil konta i piaskownicę.
 Gdy polecenia miejsca nie da się pobrać, bieg się nie zaczyna: usługa nie ma drugiej, zapasowej konfiguracji.
@@ -75,7 +75,7 @@ def _blad(opis: str) -> BladMiejsca:
 
 
 def z_danych(dane) -> PolecenieMiejsca:
-    """Sprawdza wynik `danaco-code-cli polecenie` i zwraca go jako `PolecenieMiejsca`."""
+    """Sprawdza wynik `danaco-code-cli command` i zwraca go jako `PolecenieMiejsca`."""
     if not isinstance(dane, dict):
         raise _blad("wynik nie jest obiektem JSON")
     program, argumenty, zmienne = dane.get("program"), dane.get("argumenty"), dane.get("zmienne")
@@ -112,7 +112,7 @@ def wczytaj(miejsce: str = MIEJSCE, code_cli: str = "", uruchom=subprocess.run) 
     if not WZOR_MIEJSCA.match(miejsce):
         raise _blad("nazwa miejsca nie ma postaci projekt/miejsce")
     try:
-        wynik = uruchom([code_cli, "polecenie", miejsce], stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        wynik = uruchom([code_cli, "command", miejsce], stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                         stdin=subprocess.DEVNULL, timeout=CZAS_POLECENIA_S, check=False,
                         env={"PATH": "/usr/local/bin:/usr/bin:/bin", "LC_ALL": "C.UTF-8"})
     except FileNotFoundError as blad:

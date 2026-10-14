@@ -10,7 +10,7 @@ Konta: cztery subskrypcje Operatora uzywane wymiennie (rotacja karuzelowa),
 konto na limicie dostaje karencje i oddaje prace nastepnemu.
 
 Konfiguracje Code CLI (program, model, model zapasowy, instrukcja systemowa, ustawienia, narzedzia, tryb uprawnien,
-limit tur, zmienne srodowiska) daje miejsce `lex-pl/search-service` (`miejsce_code_cli.py`, `danaco-code-cli polecenie`).
+limit tur, zmienne srodowiska) daje miejsce `lex-pl/search-service` (`miejsce_code_cli.py`, `danaco-code-cli command`).
 Kod dokłada tylko to, co zalezy od zadania: tresc polecenia, schemat odpowiedzi, format wyjscia, konfiguracje MCP,
 profil konta i piaskownice.
 """
