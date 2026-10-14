@@ -32,11 +32,11 @@ fi
 if [[ "${1:-}" != "--sprawdz" ]]; then
   # --- hasło roli odczytu -------------------------------------------------
   mkdir -p "$SEKRETY"; chmod 700 "$SEKRETY"
-  if [[ ! -s "$SEKRETY/lex_odczyt.haslo" ]]; then
-    openssl rand -base64 24 | tr -d '/+=' | head -c 28 > "$SEKRETY/lex_odczyt.haslo"
-    chmod 600 "$SEKRETY/lex_odczyt.haslo"
+  if [[ ! -s "$SEKRETY/lex-read.password" ]]; then
+    openssl rand -base64 24 | tr -d '/+=' | head -c 28 > "$SEKRETY/lex-read.password"
+    chmod 600 "$SEKRETY/lex-read.password"
   fi
-  HASLO_ODCZYT="$(cat "$SEKRETY/lex_odczyt.haslo")"
+  HASLO_ODCZYT="$(cat "$SEKRETY/lex-read.password")"
 
   echo "== 00 baza i role =="
   psql_p -d postgres -v haslo_odczyt="$HASLO_ODCZYT" -f "$SQL/00_baza_i_role.sql"

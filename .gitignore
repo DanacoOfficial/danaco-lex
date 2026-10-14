@@ -46,6 +46,7 @@ _backups_env_*
 *.p12
 *.pfx
 *.haslo
+*.password
 *-api.conf
 id_ed25519*
 id_rsa*

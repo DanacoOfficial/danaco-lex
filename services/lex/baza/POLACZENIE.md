@@ -35,8 +35,8 @@ mark: dokument roboczy — haseł nie wpisywać
 
 | Rola | Do czego | Hasło |
 |---|---|---|
-| `lex_budowa` | właściciel; ładowacze, indeksacja, publikacja | `/etc/danaco/secrets/danaco-lex/lex_budowa.haslo` |
-| `lex_odczyt` | usługa zapytań (rozdz. 13); wymuszony tryb tylko do odczytu | `/etc/danaco/secrets/danaco-lex/lex_odczyt.haslo` |
+| `lex_budowa` | właściciel; ładowacze, indeksacja, publikacja | `/etc/danaco/secrets/danaco-lex/lex-build.password` |
+| `lex_odczyt` | usługa zapytań (rozdz. 13); wymuszony tryb tylko do odczytu | `/etc/danaco/secrets/danaco-lex/lex-read.password` |
 
 Hasła są już wpisane do `~/.pgpass` konta `admin` (dawniej `danaco-root`), więc `psql`
 i `psycopg` łączą się bez pytania.
