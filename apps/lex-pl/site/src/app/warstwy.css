@@ -1,0 +1,74 @@
+/* Warstwa uzupelniajaca wobec tokenow pakietu identyfikacji.
+   Pakiet daje barwy, kroje i promienie; tu mieszkaja drabina warstw, apla,
+   ruch, pojemniki i rytm sekcji — zestrojone z e-kancelaria.app.
+   Standard DL-CSS-01: zero literalow barwy. Apla powstaje z color-mix
+   na tokenach pakietu, nie z wpisanych rgba. */
+
+:root {
+  /* Drabina warstw. Jedna, na caly serwis: element wyzej NIGDY nie moze
+     trafic pod element nizej. Powiadomienie stoi nad czatem celowo. */
+  --z-dropdown: 10;
+  --z-sticky: 20;
+  --z-overlay: 30;
+  --z-modal: 40;
+  --z-popover: 50;
+  --z-szuflada: 60;
+  --z-szuflada-tresc: 61;
+  --z-czat: 62;
+  --z-czat-panel: 63;
+  --z-czat-dymek: 64;
+  --z-toast: 80;
+  --z-tooltip: 90;
+
+  /* Apla: cztery stopnie bieli na ciemnym, dwa cienia na jasnym.
+     Skonczona lista — kazde inne przezroczenie jest bledem. */
+  --apla-biel-1: color-mix(in srgb, var(--color-text-light) 4%, transparent);
+  --apla-biel-2: color-mix(in srgb, var(--color-text-light) 8%, transparent);
+  --apla-biel-3: color-mix(in srgb, var(--color-text-light) 12%, transparent);
+  --apla-biel-4: color-mix(in srgb, var(--color-text-light) 20%, transparent);
+  --apla-ciemna-1: color-mix(in srgb, var(--color-bg-hero) 6%, transparent);
+  --apla-ciemna-2: color-mix(in srgb, var(--color-bg-hero) 10%, transparent);
+
+  /* Pojemniki i rytm sekcji */
+  --pojemnik-waski: 50rem;
+  --pojemnik: 87.5rem;
+  --pojemnik-szeroki: 100rem;
+  --odstep-sekcji: 6rem;
+  --odstep-sekcji-maly: 4rem;
+
+  /* Ruch. Jeden zestaw czasow — bez wlasnych przejsc w komponentach. */
+  --ruch-pojawienie: pojawienie 200ms ease-out;
+  --ruch-podniesienie: podniesienie 300ms ease-out;
+  --ruch-powiekszenie: powiekszenie 200ms ease-out;
+}
+
+@keyframes pojawienie {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes podniesienie {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes powiekszenie {
+  from { opacity: 0; transform: scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Kto prosi o mniej ruchu, dostaje mniej ruchu. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Karta uklada tresc w kolumne, a konczacy ja odsylacz stoi na dole — inaczej
+   w wierszu kart o roznej dlugosci opisu odsylacze wypadaja na roznej wysokosci.
+   Regula dopisana obok pakietu; komponenty.css zostaje bez zmian. */
+.lx-karta { display: flex; flex-direction: column; }
+.lx-karta > a:last-child { margin-top: auto; }
