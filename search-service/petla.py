@@ -18,8 +18,8 @@ prompt nie jest warunkiem stopu, tylko życzeniem. Limit rund, czasu i budżetu
 ma być mierzony i wymuszony przez serwer, bo to serwer odpowiada użytkownikowi
 za `powod` zakończenia.
 
-Model NIE jest tu dobierany — bierzemy ten sam, który stoi w `serwer.py`
-(dobór modeli to osobny, późniejszy etap).
+Model NIE jest tu dobierany — bierzemy ten sam, który stoi w miejscu Code CLI `lex-pl/search-service`
+(flaga `--model` z polecenia miejsca).
 
 Danaco Core CRS v1.0.0 / © Danaco Holding Group
 """
@@ -33,10 +33,11 @@ import threading
 import time
 import uuid
 
+import miejsce_code_cli
 import walidator_u2
 
-# Silnik Code CLI z magazynu serwera (przypięcie produkcji); stara instalacja claude-code nie jest używana.
-PROGRAM_CLAUDE = os.environ.get("LEX_SILNIK_CLAUDE_BIN", "/danaco-server/danaco-services/code-cli/bin/claude-produkcja")
+# Program Code CLI (z magazynu serwera), model i pozostałe flagi daje miejsce `lex-pl/search-service`
+# (miejsce_code_cli.py); petla.py nie zna ścieżki programu.
 
 KATALOG = os.path.dirname(os.path.abspath(__file__))
 SCIEZKA_KONTRAKTU = os.environ.get(
@@ -417,59 +418,51 @@ class Sesja:
 # ── Uruchamianie podprocesu CLI ─────────────────────────────────────────────
 
 class Wywolywacz:
-    """Cienka warstwa nad `claude -p`. Bierze budowanie polecenia i profil
-    konta z `serwer.py`, żeby rotacja kont pozostała w jednym miejscu."""
+    """Cienka warstwa nad `claude -p`. Program, model, ustawienia, tryb uprawnień i zmienne daje miejsce Code CLI
+    (`pobierz_miejsce`); profil konta, piaskownicę i rotację kont dostarcza `serwer.py`."""
 
-    def __init__(self, model, model_zapasowy, mcp, narzedzia_lex,
-                 narzedzia_zakazane, katalog_pracy, srodowisko_profilu, log=print,
-                 argumenty_zestawu=(), owijka=None):
-        self.model = model
-        self.model_zapasowy = model_zapasowy
+    def __init__(self, pobierz_miejsce, nadpisania, mcp, katalog_pracy, srodowisko_profilu, log=print,
+                 owijka=None):
+        # pobierz_miejsce() -> miejsce_code_cli.PolecenieMiejsca (BladMiejsca, gdy konfiguracji nie ma).
+        self.pobierz_miejsce = pobierz_miejsce
+        # Flagi agenta z własnym zestawem, które zastępują wiersz miejsca (serwer.nadpisania_agenta).
+        self.nadpisania = dict(nadpisania)
         self.mcp = mcp
-        self.narzedzia_lex = narzedzia_lex
-        self.narzedzia_zakazane = narzedzia_zakazane
         self.katalog_pracy = katalog_pracy
+        # srodowisko_profilu(miejsce) -> środowisko procesu z kolejnym kontem rotacji.
         self.srodowisko_profilu = srodowisko_profilu
         self.log = log
-        # Izolacja agenta: ustawienia zestawu (--settings, --setting-sources "") i piaskownica
-        # z serwer.py (owijka: polecenie -> polecenie w bwrap).
-        self.argumenty_zestawu = list(argumenty_zestawu)
-        self.owijka = owijka or (lambda cmd: cmd)
+        # owijka(polecenie, miejsce) -> polecenie w piaskownicy z serwer.py.
+        self.owijka = owijka or (lambda cmd, miejsce: cmd)
 
-    def _podstawa(self, prompt_plik, schemat, z_narzedziami, budzet_usd):
-        cmd = [PROGRAM_CLAUDE, "-p",
-               "--model", self.model,
-               "--fallback-model", self.model_zapasowy,
-               "--system-prompt-file", prompt_plik,
-               *self.argumenty_zestawu,
-               "--permission-mode", "dontAsk",
-               # Wbudowane narzędzia CLI: przy przeszukiwaniu tylko ToolSearch (odroczone definicje MCP).
-               "--tools", "ToolSearch" if z_narzedziami else "",
-               "--no-session-persistence"]
+    def _podstawa(self, miejsce, polecenie_tekst, prompt_plik, schemat, z_narzedziami, budzet_usd):
+        zastap = dict(self.nadpisania)
+        if not z_narzedziami:
+            # Faza bez narzędzi: model ma pracować na materiale, który już zebraliśmy. Odcięcie narzędzi jest
+            # jedynym pewnym sposobem — zakaz w prompcie bywa omijany. Własny prompt fazy zastępuje instrukcję miejsca.
+            # W fazie przeszukiwania zostaje instrukcja miejsca (albo agenta z własnym zestawem) i ToolSearch z miejsca.
+            zastap["--system-prompt-file"] = prompt_plik
+            zastap["--tools"] = ""
+        dodaj = ["--no-session-persistence"]
         if schemat is not None:
-            cmd += ["--json-schema", json.dumps(schemat, ensure_ascii=False)]
+            dodaj += ["--json-schema", json.dumps(schemat, ensure_ascii=False)]
         if budzet_usd:
-            cmd += ["--max-budget-usd", str(budzet_usd)]
+            dodaj += ["--max-budget-usd", str(budzet_usd)]
         if z_narzedziami:
-            cmd += ["--mcp-config", self.mcp, "--strict-mcp-config",
-                    "--allowed-tools", *self.narzedzia_lex,
-                    "--disallowed-tools", *self.narzedzia_zakazane]
-        else:
-            # Faza bez narzędzi: model ma pracować na materiale, który już
-            # zebraliśmy. Odcięcie narzędzi jest jedynym pewnym sposobem —
-            # zakaz w prompcie bywa omijany.
-            cmd += ["--strict-mcp-config",
-                    "--disallowed-tools", *(self.narzedzia_zakazane +
-                                            self.narzedzia_lex)]
-        return cmd
+            dodaj += ["--mcp-config", self.mcp]
+        return miejsce.wiersz(polecenie_tekst, zastap, dodaj)
 
     def raz(self, polecenie_tekst, prompt_plik, schemat=None,
             limit_s=120, budzet_usd=None):
         """Jedno wywołanie bez narzędzi, odpowiedź w JSON."""
-        cmd = self._podstawa(prompt_plik, schemat, False, budzet_usd)
-        cmd = self.owijka(cmd + ["--output-format", "json", polecenie_tekst])
+        try:
+            miejsce = self.pobierz_miejsce()
+        except miejsce_code_cli.BladMiejsca as blad:
+            return None, str(blad)
+        cmd = self._podstawa(miejsce, polecenie_tekst, prompt_plik, schemat, False, budzet_usd)
+        cmd = self.owijka(cmd + ["--output-format", "json"], miejsce)
         proces = subprocess.run(cmd, cwd=self.katalog_pracy,
-                                env=self.srodowisko_profilu(),
+                                env=self.srodowisko_profilu(miejsce),
                                 capture_output=True, text=True, timeout=limit_s)
         surowe = (proces.stdout or "") + (proces.stderr or "")
         if proces.returncode != 0:
@@ -482,10 +475,11 @@ class Wywolywacz:
 
     def strumien(self, polecenie_tekst, prompt_plik, limit_s):
         """Wywołanie Z narzędziami, strumień NDJSON na stdout."""
-        cmd = self._podstawa(prompt_plik, None, True, None)
-        cmd = self.owijka(cmd + ["--output-format", "stream-json", "--verbose", polecenie_tekst])
+        miejsce = self.pobierz_miejsce()
+        cmd = self._podstawa(miejsce, polecenie_tekst, prompt_plik, None, True, None)
+        cmd = self.owijka(cmd + ["--output-format", "stream-json", "--verbose"], miejsce)
         return subprocess.Popen(cmd, cwd=self.katalog_pracy,
-                                env=self.srodowisko_profilu(),
+                                env=self.srodowisko_profilu(miejsce),
                                 stdout=subprocess.PIPE,
                                 stderr=subprocess.PIPE,
                                 text=True, bufsize=1,

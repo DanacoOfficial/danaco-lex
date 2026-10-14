@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Silnik wyszukiwarki danaco-lex.pl — Claude Code CLI, model Sonnet 5.
+"""Silnik wyszukiwarki danaco-lex.pl — Claude Code CLI z miejsca `lex-pl/search-service`.
 
 Uzytkownik pisze zwyklym jezykiem, czego szuka. Silnik uklada za niego
 zapytania do bazy prawa Danaco LEX (most MCP przez tunel do danaco-data),
@@ -8,6 +8,11 @@ lista wykonanych zapytan. Nasluch wylacznie na adresie tunelu WireGuard.
 
 Konta: cztery subskrypcje Operatora uzywane wymiennie (rotacja karuzelowa),
 konto na limicie dostaje karencje i oddaje prace nastepnemu.
+
+Konfiguracje Code CLI (program, model, model zapasowy, instrukcja systemowa, ustawienia, narzedzia, tryb uprawnien,
+limit tur, zmienne srodowiska) daje miejsce `lex-pl/search-service` (`miejsce_code_cli.py`, `danaco-code-cli polecenie`).
+Kod dokłada tylko to, co zalezy od zadania: tresc polecenia, schemat odpowiedzi, format wyjscia, konfiguracje MCP,
+profil konta i piaskownice.
 """
 
 import calendar
@@ -39,15 +44,18 @@ MCP_KONFIGURACJA = os.environ.get("LEX_SILNIK_MCP",
                                   os.path.join(KATALOG, "mcp-lex.json"))
 
 # Zestawy agentów (izolacja agenta C, 08.10.2026): trasa /szukaj obsługuje dwa różne agenty — wyszukiwarkę
-# danaco-lex.pl i rozmowę z bazą e-kancelaria.app. Każdy ma katalog agenci/<nazwa> z własnym promptem
-# systemowym i ustawieniami CLI; bieg ładuje wyłącznie swój zestaw, a piaskownica montuje tylko jego katalog.
+# danaco-lex.pl i rozmowę z bazą e-kancelaria.app. Każdy ma katalog agenci/<nazwa> z promptami faz /rozmowa;
+# bieg ładuje wyłącznie swój zestaw, a piaskownica montuje tylko jego katalog.
+# Instrukcję systemową i ustawienia agenta danaco-lex daje miejsce Code CLI `lex-pl/search-service`.
+# Agent e-kancelaria do czasu własnego miejsca ma w zestawie własny prompt systemowy, ustawienia i modele,
+# które zastępują wartości miejsca (nadpisania_agenta).
 KATALOG_AGENTOW = os.path.realpath(os.environ.get("LEX_SILNIK_AGENCI", os.path.join(KATALOG, "agenci")))
 
 
 def _zestaw(nazwa: str) -> types.SimpleNamespace:
     katalog = os.path.join(KATALOG_AGENTOW, nazwa)
-    # prompt-systemowy.md: /szukaj i faza przeszukiwania /rozmowa; prompt-rozbioru.md, prompt-analizy.md:
-    # fazy rozbioru i omówienia pętli /rozmowa.
+    # prompt-systemowy.md i ustawienia.json: tylko agent z własnym zestawem (AGENCI_Z_WLASNYM_ZESTAWEM);
+    # prompt-rozbioru.md, prompt-analizy.md: fazy rozbioru i omówienia pętli /rozmowa.
     return types.SimpleNamespace(nazwa=nazwa, katalog=katalog,
                                  prompt=os.path.join(katalog, "prompt-systemowy.md"),
                                  prompt_rozbioru=os.path.join(katalog, "prompt-rozbioru.md"),
@@ -56,29 +64,42 @@ def _zestaw(nazwa: str) -> types.SimpleNamespace:
 
 
 ZESTAWY_AGENTOW = {n: _zestaw(n) for n in ("danaco-lex", "e-kancelaria")}
+AGENCI_Z_WLASNYM_ZESTAWEM = ("e-kancelaria",)
 # Żądanie /szukaj albo /rozmowa bez pola `agent` pochodzi od witryny danaco-lex.pl (kontrakt sprzed izolacji).
 AGENT_DOMYSLNY = "danaco-lex"
 
 
 def zestaw_kompletny(zestaw: types.SimpleNamespace) -> bool:
-    return all(os.path.isfile(p) for p in (zestaw.prompt, zestaw.prompt_rozbioru, zestaw.prompt_analizy,
-                                           zestaw.ustawienia))
+    pliki = [zestaw.prompt_rozbioru, zestaw.prompt_analizy]
+    if zestaw.nazwa in AGENCI_Z_WLASNYM_ZESTAWEM:
+        pliki += [zestaw.prompt, zestaw.ustawienia]
+    return all(os.path.isfile(p) for p in pliki)
 
-# Model wyszukiwarki: Sonnet 5 (§ 5.1 zlecenia), ta sama wartosc dla obu
-# witryn. Domyslna rowna konfiguracji — utrata pliku srodowiska albo
-# nadpisania systemd nie moze po cichu zejsc na tanszy model.
-MODEL = os.environ.get("LEX_SILNIK_MODEL", "claude-sonnet-5")
-MODEL_ZAPASOWY = os.environ.get("LEX_SILNIK_MODEL_ZAPASOWY", "claude-haiku-4-5-20251001")
-# Modele według agenta (polecenie właściciela z 09.10.2026): e-kancelaria na Sonnet 5.5, zapasowy Haiku 5.5;
-# pozostałe agenty na MODEL i MODEL_ZAPASOWY.
+
+# Model i model zapasowy agenta danaco-lex pochodzą z miejsca (flagi --model i --fallback-model).
+# Modele agenta z własnym zestawem (polecenie właściciela z 09.10.2026): e-kancelaria na Sonnet 5.5, zapasowy
+# Haiku 5.5 — do czasu własnego miejsca tego agenta.
 MODELE_AGENTOW = {
     "e-kancelaria": (os.environ.get("LEX_SILNIK_MODEL_EKANCELARIA", "claude-sonnet-5-5"),
                      os.environ.get("LEX_SILNIK_MODEL_ZAPASOWY_EKANCELARIA", "claude-haiku-5-5")),
 }
 
 
-def modele_agenta(zestaw: types.SimpleNamespace) -> tuple[str, str]:
-    return MODELE_AGENTOW.get(zestaw.nazwa, (MODEL, MODEL_ZAPASOWY))
+def nadpisania_agenta(zestaw: types.SimpleNamespace) -> dict:
+    """Flagi, którymi agent z własnym zestawem zastępuje wiersz miejsca; agent danaco-lex nie nadpisuje niczego."""
+    if zestaw.nazwa not in AGENCI_Z_WLASNYM_ZESTAWEM:
+        return {}
+    model, model_zapasowy = MODELE_AGENTOW[zestaw.nazwa]
+    return {"--model": model, "--fallback-model": model_zapasowy,
+            "--system-prompt-file": zestaw.prompt, "--settings": zestaw.ustawienia}
+
+
+def model_miejsca() -> str:
+    """Model agenta danaco-lex z miejsca (do /stan i dziennika); "niedostepny", gdy miejsca nie da się pobrać."""
+    try:
+        return miejsce_code_cli.wczytaj().model
+    except miejsce_code_cli.BladMiejsca:
+        return "niedostepny"
 
 # Cztery konta Operatora, uzywane wymiennie.
 PROFILE = [s.strip() for s in os.environ.get(
@@ -114,27 +135,12 @@ MAKS_TOKENOW_WYJSCIA = os.environ.get("LEX_SILNIK_MAKS_TOKENOW", "").strip()
 WZORCE_LIMITU = ("session limit", "usage limit", "weekly limit",
                  "rate limit", '"api_error_status":429')
 
-NARZEDZIA_LEX = [
-    "mcp__lex-baza-prawa__lex_szukaj",
-    "mcp__lex-baza-prawa__lex_pakiet",
-    "mcp__lex-baza-prawa__lex_artykul",
-    "mcp__lex-baza-prawa__lex_orzecznictwo",
-    "mcp__lex-baza-prawa__lex_komentarz",
-    "mcp__lex-baza-prawa__lex_wiernosc_cytatu",
-]
-# Wyszukiwarka nie ma powodu dotykac systemu plikow ani sieci. Jedynym
-# zrodlem jest baza prawa; kazde inne narzedzie tylko poszerza powierzchnie.
-NARZEDZIA_ZAKAZANE = ["Bash", "Read", "Write", "Edit", "Glob", "Grep",
-                      "WebSearch", "WebFetch", "Task",
-                      # Zmierzone 05.09 w biegu odbiorczym „art. 415 Kodeksu
-                      # cywilnego": model wykonal 8 wywolan `Skill` i jedno
-                      # `Workflow`, przepalil cale 90 s okna przeszukiwania
-                      # i ANI RAZU nie dotknal bazy (rund 0, trafien 0).
-                      # Zadne z nich nie ma tu zastosowania — jedynym zrodlem
-                      # jest baza prawa. `ToolSearch` ZOSTAJE dozwolone:
-                      # w tej wersji CLI definicje narzedzi MCP bywaja
-                      # odroczone i bez niego model do nich nie siega.
-                      "Skill", "Workflow"]
+# Narzedzia (ToolSearch i sześć narzędzi bazy prawa serwera MCP lex-baza-prawa) oraz zakazy (Bash, Read, Write, Edit,
+# Glob, Grep, WebSearch, WebFetch, Agent, Skill, Workflow) są w miejscu `lex-pl/search-service`:
+# `narzedzia.json` i `permissions.deny` w `ustawienia.json`. Uzasadnienie zakazu Skill i Workflow: pomiar 05.09
+# w biegu „art. 415 Kodeksu cywilnego" — model wykonał 8 wywołań `Skill` i jedno `Workflow`, przepalił całe 90 s okna
+# przeszukiwania i ani razu nie dotknął bazy. `ToolSearch` zostaje dozwolone: w tej wersji CLI definicje narzędzi MCP
+# bywają odroczone i bez niego model do nich nie sięga.
 
 ZAKRESY = {
     "wszystko": "przepisy, orzecznictwo, komentarze i linie orzecznicze",
@@ -477,27 +483,15 @@ def zestaw_agenta(dane: dict):
     return ZESTAWY_AGENTOW.get(str(dane.get("agent") or AGENT_DOMYSLNY))
 
 
-def argumenty_zestawu(zestaw: types.SimpleNamespace) -> list:
-    """Prompt systemowy i ustawienia agenta; bez ustawień użytkownika, projektu i serwerów MCP spoza polecenia."""
-    return ["--system-prompt-file", zestaw.prompt, "--settings", zestaw.ustawienia,
-            "--setting-sources", "", "--strict-mcp-config"]
-
-
 # Środowisko procesu CLI z białej listy. Reszta środowiska usługi (LEX_SILNIK_SEKRET) nie trafia do modelu.
 ZMIENNE_CLI = ("PATH", "LANG", "LC_ALL", "LC_CTYPE", "TZ", "PYTHONUNBUFFERED")
-# Kontekst fabryczny CLI poza zestawem agenta: CLAUDE.md, pamięć, skille i agenci wbudowani, instrukcje git.
-ZMIENNE_IZOLACJI_CLI = {
-    "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1", "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
-    "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1", "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
-    "CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS": "1", "CLAUDE_AGENT_SDK_DISABLE_BUILTIN_AGENTS": "1",
-    "DISABLE_AUTOUPDATER": "1",
-}
 
 
-def srodowisko_cli(profil: str) -> dict:
-    """Środowisko procesu CLI z białej listy plus token jednego profilu."""
+def srodowisko_cli(profil: str, miejsce: miejsce_code_cli.PolecenieMiejsca) -> dict:
+    """Środowisko procesu CLI: biała lista zmiennych usługi, zmienne miejsca (kontekst fabryczny CLI jest w miejscu
+    wyłączony) i token jednego profilu."""
     srodowisko = {k: v for k, v in os.environ.items() if k in ZMIENNE_CLI}
-    srodowisko.update(ZMIENNE_IZOLACJI_CLI)
+    srodowisko.update(miejsce.zmienne_biegu())
     srodowisko.setdefault("PATH", "/usr/local/bin:/usr/bin:/bin")
     srodowisko["CLAUDE_CONFIG_DIR"] = profil
     srodowisko["HOME"] = os.path.dirname(profil)
@@ -529,9 +523,9 @@ KONFIGURACJA_CLI_W_PIASKOWNICY = "/tmp/konfiguracja-cli"
 ODCZYT_W_PIASKOWNICY = ("/run/systemd/resolve",)
 
 
-def katalogi_cli(polecenie: str = "") -> list:
+def katalogi_cli(program: str) -> list:
     """Katalogi całego łańcucha dowiązań programu CLI (code-cli/bin/claude-produkcja → wersje/<wersja>/claude)."""
-    sciezka = shutil.which(polecenie or petla.PROGRAM_CLAUDE, path=os.environ.get("PATH", "/usr/local/bin:/usr/bin:/bin"))
+    sciezka = shutil.which(program, path=os.environ.get("PATH", "/usr/local/bin:/usr/bin:/bin"))
     katalogi: list = []
     for _ in range(10):
         if not sciezka:
@@ -546,8 +540,9 @@ def katalogi_cli(polecenie: str = "") -> list:
     return katalogi
 
 
-def polecenie_w_piaskownicy(polecenie: list, zestaw: types.SimpleNamespace) -> list:
-    """Polecenie CLI owinięte w bwrap: jedyny widoczny zestaw to `zestaw`, zapis tylko w ulotnym /tmp."""
+def polecenie_w_piaskownicy(polecenie: list, zestaw: types.SimpleNamespace,
+                            miejsce: miejsce_code_cli.PolecenieMiejsca) -> list:
+    """Polecenie CLI owinięte w bwrap: widoczne są konfiguracja miejsca i zestaw `zestaw`, zapis tylko w ulotnym /tmp."""
     if PIASKOWNICA != "bwrap":
         return polecenie
     if not os.path.isfile(BWRAP):
@@ -558,9 +553,9 @@ def polecenie_w_piaskownicy(polecenie: list, zestaw: types.SimpleNamespace) -> l
         # Dowiązanie nie przyjmie tmpfs; jego cel jest ukryty osobno.
         if os.path.isdir(sciezka) and not os.path.islink(sciezka):
             w += ["--tmpfs", sciezka]
-    for sciezka in ODCZYT_W_PIASKOWNICY + tuple(katalogi_cli()):
+    for sciezka in ODCZYT_W_PIASKOWNICY + tuple(katalogi_cli(miejsce.program)):
         w += ["--ro-bind-try", sciezka, sciezka]
-    for sciezka in (zestaw.katalog, MCP_KONFIGURACJA):
+    for sciezka in (miejsce.katalog, zestaw.katalog, MCP_KONFIGURACJA):
         if sciezka and os.path.exists(sciezka):
             w += ["--ro-bind", sciezka, sciezka]
     w += ["--setenv", "CLAUDE_CONFIG_DIR", KONFIGURACJA_CLI_W_PIASKOWNICY, "--setenv", "HOME", "/tmp",
@@ -572,27 +567,23 @@ def uruchom_cli(dane: dict, wymuszony_profil: str = "") -> dict:
     zestaw = zestaw_agenta(dane)
     if zestaw is None:
         return {"ok": False, "kod": "nieznany_agent", "opis": str(dane.get("agent"))[:60]}
-    model, model_zapasowy = modele_agenta(zestaw)
-    polecenie = [
-        petla.PROGRAM_CLAUDE, "-p", zbuduj_polecenie(dane),
-        "--model", model,
-        "--fallback-model", model_zapasowy,
-        *argumenty_zestawu(zestaw),
-        "--output-format", "json",
-        "--json-schema", json.dumps(SCHEMAT, ensure_ascii=False),
-        "--no-session-persistence",
-        "--mcp-config", MCP_KONFIGURACJA,
-        # Wbudowane narzędzia CLI: wyłącznie ToolSearch (definicje narzędzi MCP bywają odroczone).
-        "--tools", "ToolSearch",
-        "--permission-mode", "dontAsk",
-        "--allowed-tools", *NARZEDZIA_LEX,
-        "--disallowed-tools", *NARZEDZIA_ZAKAZANE,
-    ]
+    try:
+        miejsce = miejsce_code_cli.wczytaj()
+    except miejsce_code_cli.BladMiejsca as blad:
+        return {"ok": False, "kod": "brak_konfiguracji_miejsca", "opis": str(blad)[:300]}
+    # Z miejsca: program, model, instrukcja, ustawienia, narzędzia, tryb uprawnień, limit tur. Z kodu: treść zadania,
+    # schemat odpowiedzi, format wyjścia i konfiguracja MCP (serwer lex-baza-prawa nie ma wpisu w rejestrze miejsc).
+    polecenie = miejsce.wiersz(
+        zbuduj_polecenie(dane), nadpisania_agenta(zestaw),
+        ("--output-format", "json",
+         "--json-schema", json.dumps(SCHEMAT, ensure_ascii=False),
+         "--no-session-persistence",
+         "--mcp-config", MCP_KONFIGURACJA))
 
     profil = wymuszony_profil or nastepny_profil()
-    srodowisko = srodowisko_cli(profil)
+    srodowisko = srodowisko_cli(profil, miejsce)
     try:
-        polecenie = polecenie_w_piaskownicy(polecenie, zestaw)
+        polecenie = polecenie_w_piaskownicy(polecenie, zestaw, miejsce)
     except RuntimeError as blad:
         return {"ok": False, "kod": "brak_piaskownicy", "opis": str(blad)[:200]}
 
@@ -637,7 +628,7 @@ def uruchom_cli(dane: dict, wymuszony_profil: str = "") -> dict:
         "silnik": "code-cli",
         "agent": zestaw.nazwa,
         "konto": os.path.basename(profil),
-        "model": modele_agenta(zestaw)[0],
+        "model": nadpisania_agenta(zestaw).get("--model") or miejsce.model,
         "modele_uzyte": sorted((koperta.get("modelUsage") or {}).keys()),
         "wykonano": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "czas_ms": czas_ms,
@@ -877,6 +868,7 @@ _licznik = {"razem": 0, "w_toku": 0, "bledy": 0}
 # Trasa /szukaj zostaje bez zmian — obsługuje dzisiejszą witrynę. Rozmowa
 # analityczna to osobny zestaw tras, żeby wdrożenie jednej nie kładło drugiej.
 
+import miejsce_code_cli  # noqa: E402
 import petla  # noqa: E402
 import walidator_u2  # noqa: E402
 
@@ -896,19 +888,18 @@ def _log(tekst):
     print("silnik-lex %s" % tekst, flush=True)
 
 
-def _srodowisko_profilu():
+def _srodowisko_profilu(miejsce: miejsce_code_cli.PolecenieMiejsca):
     """Zwraca środowisko z kolejnym kontem rotacji — ta sama karuzela,
     z której korzysta trasa /szukaj. Biała lista zmiennych, bez sekretu usługi."""
-    return srodowisko_cli(nastepny_profil())
+    return srodowisko_cli(nastepny_profil(), miejsce)
 
 
 def _wywolywacz(zestaw: types.SimpleNamespace):
-    """Wywołania CLI pętli /rozmowa w izolacji agenta: ustawienia zestawu i piaskownica jak w /szukaj."""
-    return petla.Wywolywacz(*modele_agenta(zestaw), MCP_KONFIGURACJA,
-                            NARZEDZIA_LEX, NARZEDZIA_ZAKAZANE,
+    """Wywołania CLI pętli /rozmowa: konfiguracja z miejsca (przy każdym wywołaniu), nadpisania agenta z własnym
+    zestawem i piaskownica jak w /szukaj."""
+    return petla.Wywolywacz(lambda: miejsce_code_cli.wczytaj(), nadpisania_agenta(zestaw), MCP_KONFIGURACJA,
                             KATALOG_PRACY, _srodowisko_profilu, _log,
-                            argumenty_zestawu=["--settings", zestaw.ustawienia, "--setting-sources", ""],
-                            owijka=lambda polecenie: polecenie_w_piaskownicy(polecenie, zestaw))
+                            owijka=lambda polecenie, miejsce: polecenie_w_piaskownicy(polecenie, zestaw, miejsce))
 
 
 def _watek_rozmowy(sesja) -> threading.Thread:
@@ -1056,7 +1047,7 @@ class Uchwyt(BaseHTTPRequestHandler):
             return
         with _zamek:
             stan = dict(_licznik)
-        stan.update({"model": MODEL, "profile": len(PROFILE),
+        stan.update({"model": model_miejsca(), "miejsce": miejsce_code_cli.MIEJSCE, "profile": len(PROFILE),
                      "na_karencji": sum(1 for v in _limity.values() if v > time.time()),
                      "limit_znakow": LIMIT_ZNAKOW_ODPOWIEDZI,
                      "maks_tokenow": MAKS_TOKENOW_WYJSCIA or "bez limitu",
@@ -1280,7 +1271,7 @@ def main() -> None:
                   % (nazwa, zestaw.katalog), flush=True)
     serwer = ThreadingHTTPServer((ADRES, PORT), Uchwyt)
     print("silnik danaco-lex: nasluch %s:%s, model %s, profile %d"
-          % (ADRES, PORT, MODEL, len(PROFILE)), flush=True)
+          % (ADRES, PORT, model_miejsca(), len(PROFILE)), flush=True)
     print("silnik danaco-lex: rozmowa analityczna rundy<=%d (zlozone %d), "
           "czas<=%d s, pierwszy wynik<=%d s, wywolan szukaj<=%d"
           % (_budzet_rozmowy.get("rundy_maks"),

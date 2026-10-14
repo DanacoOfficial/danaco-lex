@@ -99,7 +99,9 @@ def prompty_agenta(S, agent: str, trasa: str) -> list:
     """Pliki promptów, które bieg agenta na danej trasie ma załadować (wersja z zestawami albo sprzed izolacji)."""
     if hasattr(S, "ZESTAWY_AGENTOW"):
         z = S.ZESTAWY_AGENTOW[agent]
-        return [z.prompt] if trasa == "szukaj" else [z.prompt_rozbioru, z.prompt, z.prompt_analizy]
+        # Agent bez własnego zestawu (danaco-lex) ma instrukcję systemową w miejscu Code CLI lex-pl/search-service.
+        prompt = z.prompt if agent in S.AGENCI_Z_WLASNYM_ZESTAWEM else S.miejsce_code_cli.wczytaj().argument("--system-prompt-file")
+        return [prompt] if trasa == "szukaj" else [z.prompt_rozbioru, prompt, z.prompt_analizy]
     return [S.PROMPT] if trasa == "szukaj" else [S.PROMPT_ROZBIORU, S.PROMPT, S.PROMPT_ANALIZY]
 
 

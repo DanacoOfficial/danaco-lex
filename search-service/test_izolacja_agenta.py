@@ -49,6 +49,30 @@ def _zaladuj():
 
 S = _zaladuj()
 
+# Miejsce Code CLI lex-pl/search-service z atrapy: katalog z ustawieniami i instrukcją oraz wiersz polecenia
+# w kształcie wyniku `danaco-code-cli polecenie` (polecenie.json miejsca).
+KATALOG_MIEJSCA = os.path.join(_TMP.name, "miejsce")
+os.makedirs(KATALOG_MIEJSCA, exist_ok=True)
+USTAWIENIA_MIEJSCA = os.path.join(KATALOG_MIEJSCA, "ustawienia.json")
+INSTRUKCJA_MIEJSCA = os.path.join(KATALOG_MIEJSCA, "instrukcja.txt")
+for _plik in (USTAWIENIA_MIEJSCA, INSTRUKCJA_MIEJSCA):
+    with open(_plik, "w", encoding="utf-8") as _f:
+        _f.write("{}" if _plik.endswith(".json") else "Instrukcja miejsca.")
+ZMIENNE_MIEJSCA = {"CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1", "DISABLE_AUTOUPDATER": "1", "DANACO_MIEJSCE": "lex-pl/search-service"}
+POLECENIE_MIEJSCA = {
+    "miejsce": "lex-pl/search-service", "program": sys.executable, "tryb": "pelne", "zmienne": ZMIENNE_MIEJSCA,
+    "argumenty": ["-p", "--permission-prompts", "none", "--fallback-model", "claude-haiku-test",
+                  "--model", "claude-sonnet-test", "--setting-sources", "", "--settings", USTAWIENIA_MIEJSCA,
+                  "--tools", "ToolSearch", "--permission-mode", "dontAsk",
+                  "--system-prompt-file", INSTRUKCJA_MIEJSCA, "--max-turns", "100", "--strict-mcp-config"],
+}
+
+
+def atrapa_miejsca():
+    """Zastępuje pobranie polecenia miejsca atrapą (bez uruchamiania `danaco-code-cli`)."""
+    return mock.patch.object(S.miejsce_code_cli, "wczytaj",
+                             side_effect=lambda *a, **k: S.miejsce_code_cli.z_danych(dict(POLECENIE_MIEJSCA)))
+
 KOPERTA = json.dumps({"result": json.dumps({
     "odpowiedz": [{"zdanie": "Termin przedawnienia wynosi sześć lat.", "kotwica": "art. 118 KC"}],
     "zapytania": [], "przepisy": [], "orzeczenia": [], "dalej": [], "brak_trafien": False}),
@@ -69,7 +93,7 @@ def bieg(dane: dict, piaskownica: str = "bwrap") -> tuple:
         return subprocess.CompletedProcess(polecenie, 0, KOPERTA, "")
 
     with mock.patch.object(S.subprocess, "run", run), mock.patch.object(S, "PIASKOWNICA", piaskownica), \
-            mock.patch.object(S, "BWRAP", sys.executable), \
+            atrapa_miejsca(), mock.patch.object(S, "BWRAP", sys.executable), \
             mock.patch.dict(os.environ, {"LEX_SILNIK_SEKRET": SEKRET}), mock.patch("builtins.print"):
         wynik = S.uruchom_cli(dane, wymuszony_profil=PROFIL)
     return wynik, zapis.get("polecenie"), zapis.get("env")
@@ -87,32 +111,38 @@ def zamontowane(polecenie: list) -> list:
 class ZestawyAgentow(unittest.TestCase):
     def test_zestawy_kompletne(self):
         self.assertEqual(sorted(S.ZESTAWY_AGENTOW), sorted(AGENCI))
+        # Prompt systemowy i ustawienia agenta danaco-lex są w miejscu Code CLI, w zestawie zostają prompty faz /rozmowa.
         for nazwa, z in S.ZESTAWY_AGENTOW.items():
-            for plik in (z.prompt, z.prompt_rozbioru, z.prompt_analizy, z.ustawienia,
-                         os.path.join(z.katalog, "README.md")):
+            pliki = [z.prompt_rozbioru, z.prompt_analizy, os.path.join(z.katalog, "README.md")]
+            if nazwa in S.AGENCI_Z_WLASNYM_ZESTAWEM:
+                pliki += [z.prompt, z.ustawienia]
+            for plik in pliki:
                 self.assertTrue(os.path.isfile(plik), plik)
             self.assertTrue(S.zestaw_kompletny(z), nazwa)
             self.assertEqual(os.path.dirname(z.prompt_rozbioru), z.katalog)
             self.assertEqual(os.path.dirname(z.prompt_analizy), z.katalog)
+        self.assertEqual(S.AGENCI_Z_WLASNYM_ZESTAWEM, ("e-kancelaria",))
+        self.assertFalse(os.path.exists(S.ZESTAWY_AGENTOW["danaco-lex"].prompt))
+        self.assertFalse(os.path.exists(S.ZESTAWY_AGENTOW["danaco-lex"].ustawienia))
 
     def test_ustawienia_wylaczaja_kontekst_fabryczny(self):
-        for nazwa, z in S.ZESTAWY_AGENTOW.items():
-            u = json.loads(czytaj(z.ustawienia))
+        for nazwa in S.AGENCI_Z_WLASNYM_ZESTAWEM:
+            u = json.loads(czytaj(S.ZESTAWY_AGENTOW[nazwa].ustawienia))
             for klucz in ("disableBundledSkills", "disableClaudeAiConnectors", "disableWorkflows"):
                 self.assertIs(u.get(klucz), True, f"{nazwa}: {klucz}")
             for klucz in ("autoMemoryEnabled", "includeGitInstructions", "attribution"):
                 self.assertIs(u.get(klucz), False, f"{nazwa}: {klucz}")
 
-    def test_prompt_e_kancelarii_na_start_bez_zmian_merytorycznych(self):
+    def test_prompty_faz_e_kancelarii_na_start_bez_zmian_merytorycznych(self):
         a, b = S.ZESTAWY_AGENTOW["danaco-lex"], S.ZESTAWY_AGENTOW["e-kancelaria"]
-        for pole in ("prompt", "prompt_rozbioru", "prompt_analizy"):
+        for pole in ("prompt_rozbioru", "prompt_analizy"):
             self.assertEqual(czytaj(getattr(b, pole)), czytaj(getattr(a, pole)), pole)
 
     def test_rozne_pliki_kazdego_agenta(self):
         a, b = S.ZESTAWY_AGENTOW["danaco-lex"], S.ZESTAWY_AGENTOW["e-kancelaria"]
         self.assertNotEqual(a.katalog, b.katalog)
-        self.assertNotEqual(a.prompt, b.prompt)
-        self.assertNotEqual(a.ustawienia, b.ustawienia)
+        self.assertNotEqual(a.prompt_rozbioru, b.prompt_rozbioru)
+        self.assertNotEqual(a.prompt_analizy, b.prompt_analizy)
 
     def test_wybor_zestawu(self):
         self.assertEqual(S.zestaw_agenta({}).nazwa, "danaco-lex")
@@ -141,7 +171,7 @@ class PetlaRozmowy(unittest.TestCase):
             return mock.Mock()
 
         with mock.patch.object(S.petla.subprocess, "run", run), \
-                mock.patch.object(S.petla.subprocess, "Popen", popen), \
+                mock.patch.object(S.petla.subprocess, "Popen", popen), atrapa_miejsca(), \
                 mock.patch.object(S, "PIASKOWNICA", "bwrap"), mock.patch.object(S, "BWRAP", sys.executable), \
                 mock.patch.dict(os.environ, {"LEX_SILNIK_SEKRET": SEKRET}), \
                 mock.patch.object(S, "nastepny_profil", return_value=PROFIL):
@@ -155,16 +185,23 @@ class PetlaRozmowy(unittest.TestCase):
         for nazwa in AGENCI:
             z = S.ZESTAWY_AGENTOW[nazwa]
             inny = S.ZESTAWY_AGENTOW[next(n for n in AGENCI if n != nazwa)]
+            wlasny = nazwa in S.AGENCI_Z_WLASNYM_ZESTAWEM
             wywolania = self._wywolania(nazwa)
             self.assertEqual([r for r, _, _ in wywolania], ["run", "popen", "run"])
-            for (_, polecenie, _), prompt in zip(wywolania, (z.prompt_rozbioru, z.prompt, z.prompt_analizy)):
+            # Fazy bez narzędzi mają własny prompt fazy; faza przeszukiwania — instrukcję miejsca albo agenta z zestawem.
+            instrukcja_przeszukiwania = z.prompt if wlasny else INSTRUKCJA_MIEJSCA
+            for (_, polecenie, _), prompt in zip(
+                    wywolania, (z.prompt_rozbioru, instrukcja_przeszukiwania, z.prompt_analizy)):
                 self.assertEqual(polecenie[0], sys.executable)
                 self.assertEqual(wartosc(polecenie, "--system-prompt-file"), prompt)
-                self.assertEqual(wartosc(polecenie, "--settings"), z.ustawienia)
+                self.assertEqual(wartosc(polecenie, "--settings"), z.ustawienia if wlasny else USTAWIENIA_MIEJSCA)
+                self.assertEqual(wartosc(polecenie, "--model"), "claude-sonnet-5-5" if wlasny else "claude-sonnet-test")
                 self.assertEqual(wartosc(polecenie, "--setting-sources"), "")
                 self.assertEqual(wartosc(polecenie, "--permission-mode"), "dontAsk")
                 self.assertIn("--strict-mcp-config", polecenie)
-                self.assertEqual(sorted(zamontowane(polecenie)), sorted([z.katalog, MCP]))
+                self.assertNotIn("--allowed-tools", polecenie)
+                self.assertNotIn("--disallowed-tools", polecenie)
+                self.assertEqual(sorted(zamontowane(polecenie)), sorted([KATALOG_MIEJSCA, z.katalog, MCP]))
                 self.assertNotIn(inny.katalog, zamontowane(polecenie))
                 ukryte = [polecenie[i + 1] for i, p in enumerate(polecenie) if p == "--tmpfs"]
                 if os.path.isdir("/etc/claude-code"):
@@ -182,7 +219,7 @@ class PetlaRozmowy(unittest.TestCase):
         for _, _, env in self._wywolania("danaco-lex"):
             self.assertNotIn(SEKRET, env.values())
             self.assertFalse([k for k in env if k.startswith("LEX_")])
-            for k, v in S.ZMIENNE_IZOLACJI_CLI.items():
+            for k, v in ZMIENNE_MIEJSCA.items():
                 self.assertEqual(env.get(k), v, k)
 
     def test_watek_rozmowy_bierze_prompty_zestawu_sesji(self):
@@ -192,7 +229,12 @@ class PetlaRozmowy(unittest.TestCase):
         self.assertIs(watek._target, S.petla.przeprowadz)
         _, wyw, prompt, prompt_analizy, _, _, prompt_rozbioru = watek._args
         self.assertEqual((prompt, prompt_analizy, prompt_rozbioru), (z.prompt, z.prompt_analizy, z.prompt_rozbioru))
-        self.assertEqual(wyw.argumenty_zestawu, ["--settings", z.ustawienia, "--setting-sources", ""])
+        self.assertEqual(wyw.nadpisania, S.nadpisania_agenta(z))
+
+    def test_agent_danaco_lex_nie_nadpisuje_miejsca(self):
+        self.assertEqual(S.nadpisania_agenta(S.ZESTAWY_AGENTOW["danaco-lex"]), {})
+        e = S.nadpisania_agenta(S.ZESTAWY_AGENTOW["e-kancelaria"])
+        self.assertEqual(sorted(e), ["--fallback-model", "--model", "--settings", "--system-prompt-file"])
 
 
 class PolecenieCli(unittest.TestCase):
@@ -202,18 +244,34 @@ class PolecenieCli(unittest.TestCase):
             self.assertTrue(wynik["ok"], wynik)
             self.assertEqual(wynik["wynik"]["_meta"]["agent"], nazwa)
             z = S.ZESTAWY_AGENTOW[nazwa]
-            self.assertEqual(wartosc(polecenie, "--system-prompt-file"), z.prompt)
-            self.assertEqual(wartosc(polecenie, "--settings"), z.ustawienia)
+            wlasny = nazwa in S.AGENCI_Z_WLASNYM_ZESTAWEM
+            self.assertEqual(wartosc(polecenie, "--system-prompt-file"), z.prompt if wlasny else INSTRUKCJA_MIEJSCA)
+            self.assertEqual(wartosc(polecenie, "--settings"), z.ustawienia if wlasny else USTAWIENIA_MIEJSCA)
+            self.assertEqual(wartosc(polecenie, "--model"), "claude-sonnet-5-5" if wlasny else "claude-sonnet-test")
+            self.assertEqual(wartosc(polecenie, "--fallback-model"), "claude-haiku-5-5" if wlasny else "claude-haiku-test")
+            self.assertEqual(wynik["wynik"]["_meta"]["model"], "claude-sonnet-5-5" if wlasny else "claude-sonnet-test")
             self.assertEqual(wartosc(polecenie, "--setting-sources"), "")
             self.assertEqual(wartosc(polecenie, "--tools"), "ToolSearch")
             self.assertEqual(wartosc(polecenie, "--permission-mode"), "dontAsk")
+            self.assertEqual(wartosc(polecenie, "--max-turns"), "100")
             self.assertIn("--strict-mcp-config", polecenie)
             self.assertEqual(wartosc(polecenie, "--mcp-config"), MCP)
+            self.assertIn("przedawnienie", wartosc(polecenie, "-p"))
+            self.assertNotIn("--allowed-tools", polecenie)
+            self.assertNotIn("--disallowed-tools", polecenie)
 
     def test_zadanie_bez_pola_agent_to_danaco_lex(self):
         wynik, polecenie, _ = bieg({"pytanie": "przedawnienie"})
         self.assertEqual(wynik["wynik"]["_meta"]["agent"], "danaco-lex")
-        self.assertEqual(wartosc(polecenie, "--system-prompt-file"), S.ZESTAWY_AGENTOW["danaco-lex"].prompt)
+        self.assertEqual(wartosc(polecenie, "--system-prompt-file"), INSTRUKCJA_MIEJSCA)
+
+    def test_brak_polecenia_miejsca_nie_uruchamia_cli(self):
+        with mock.patch.object(S.miejsce_code_cli, "wczytaj",
+                               side_effect=S.miejsce_code_cli.BladMiejsca("miejsce niedostępne")), \
+                mock.patch.object(S.subprocess, "run") as run:
+            wynik = S.uruchom_cli({"pytanie": "x"}, wymuszony_profil=PROFIL)
+        self.assertEqual(wynik["kod"], "brak_konfiguracji_miejsca")
+        run.assert_not_called()
 
     def test_nieznany_agent_nie_uruchamia_cli(self):
         wynik, polecenie, _ = bieg({"pytanie": "przedawnienie", "agent": "obcy"})
@@ -225,7 +283,7 @@ class PolecenieCli(unittest.TestCase):
         self.assertNotIn("LEX_SILNIK_SEKRET", env)
         self.assertNotIn(SEKRET, env.values())
         self.assertFalse([k for k in env if k.startswith("LEX_")])
-        for k, v in S.ZMIENNE_IZOLACJI_CLI.items():
+        for k, v in ZMIENNE_MIEJSCA.items():
             self.assertEqual(env.get(k), v, k)
         self.assertEqual(env.get("CLAUDE_CODE_OAUTH_TOKEN"), "token-testowy")
 
@@ -239,20 +297,21 @@ class PolecenieCli(unittest.TestCase):
         self.assertIn("--unshare-pid", polecenie)
         i = polecenie.index("--setenv")
         self.assertEqual(polecenie[i:i + 3], ["--setenv", "CLAUDE_CONFIG_DIR", S.KONFIGURACJA_CLI_W_PIASKOWNICY])
-        self.assertEqual(polecenie[polecenie.index("--") + 1], S.petla.PROGRAM_CLAUDE)
+        self.assertEqual(polecenie[polecenie.index("--") + 1], POLECENIE_MIEJSCA["program"])
 
     def test_piaskownica_montuje_tylko_wlasny_zestaw(self):
         for nazwa in AGENCI:
             _, polecenie, _ = bieg({"pytanie": "przedawnienie", "agent": nazwa})
             montowania = zamontowane(polecenie)
-            self.assertEqual(sorted(montowania), sorted([S.ZESTAWY_AGENTOW[nazwa].katalog, MCP]))
+            self.assertEqual(sorted(montowania), sorted([KATALOG_MIEJSCA, S.ZESTAWY_AGENTOW[nazwa].katalog, MCP]))
             inny = next(n for n in AGENCI if n != nazwa)
             self.assertNotIn(S.ZESTAWY_AGENTOW[inny].katalog, montowania)
             self.assertNotIn(KATALOG, montowania)
             self.assertNotIn(PROFIL, montowania)
 
     def test_brak_bwrap_odrzuca_bieg(self):
-        with mock.patch.object(S, "BWRAP", "/nie/ma/bwrap"), mock.patch.object(S, "PIASKOWNICA", "bwrap"):
+        with mock.patch.object(S, "BWRAP", "/nie/ma/bwrap"), mock.patch.object(S, "PIASKOWNICA", "bwrap"), \
+                atrapa_miejsca():
             with mock.patch.object(S.subprocess, "run") as run:
                 wynik = S.uruchom_cli({"pytanie": "x", "agent": "e-kancelaria"}, wymuszony_profil=PROFIL)
         self.assertEqual(wynik["kod"], "brak_piaskownicy")
@@ -260,7 +319,7 @@ class PolecenieCli(unittest.TestCase):
 
     def test_bez_piaskownicy_polecenie_bez_owijki(self):
         _, polecenie, env = bieg({"pytanie": "x", "agent": "e-kancelaria"}, piaskownica="brak")
-        self.assertEqual(polecenie[0], S.petla.PROGRAM_CLAUDE)
+        self.assertEqual(polecenie[0], POLECENIE_MIEJSCA["program"])
         self.assertNotIn(SEKRET, env.values())
 
 
