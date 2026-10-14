@@ -1,0 +1,107 @@
+{
+  "uwaga": "tekst zamieniony na kontury; pliki nie wymagaja instalacji krojow",
+  "pozycje": [
+    {
+      "nazwa": "billboard-6000x3000",
+      "svg": 19705,
+      "pdf": 21433,
+      "png": 52928
+    },
+    {
+      "nazwa": "citylight-1200x1800",
+      "svg": 81529,
+      "pdf": 71327,
+      "png": 193553
+    },
+    {
+      "nazwa": "wizytowka-awers-85x55",
+      "svg": 9003,
+      "pdf": 8623,
+      "png": 26608
+    },
+    {
+      "nazwa": "wizytowka-rewers-85x55",
+      "svg": 37518,
+      "pdf": 28585,
+      "png": 65154
+    },
+    {
+      "nazwa": "okladka-udostepniania-1200x630",
+      "svg": 44980,
+      "pdf": 37807,
+      "png": 58078
+    },
+    {
+      "nazwa": "rollup-850x2000",
+      "svg": 47622,
+      "pdf": 42915,
+      "png": 134959
+    },
+    {
+      "nazwa": "social-kwadrat-1080x1080",
+      "svg": 91470,
+      "pdf": 78864,
+      "png": 140577
+    },
+    {
+      "nazwa": "social-pion-1080x1920",
+      "svg": 73037,
+      "pdf": 62315,
+      "png": 149195
+    },
+    {
+      "nazwa": "papier-firmowy-A4",
+      "svg": 41752,
+      "pdf": 31568,
+      "png": 45564
+    },
+    {
+      "nazwa": "koperta-DL-220x110",
+      "svg": 14054,
+      "pdf": 12193,
+      "png": 17722
+    },
+    {
+      "nazwa": "teczka-220x307",
+      "svg": 72467,
+      "pdf": 45224,
+      "png": 639437
+    },
+    {
+      "nazwa": "logo-poziomy-deskryptor-285x64",
+      "svg": 14704,
+      "pdf": 11975,
+      "png": 47857
+    },
+    {
+      "nazwa": "baner-300x250",
+      "svg": 19717,
+      "pdf": 16841,
+      "png": 77505
+    },
+    {
+      "nazwa": "baner-336x280",
+      "svg": 19717,
+      "pdf": 16843,
+      "png": 69968
+    },
+    {
+      "nazwa": "baner-728x090",
+      "svg": 19026,
+      "pdf": 16272,
+      "png": 21592
+    },
+    {
+      "nazwa": "baner-320x100",
+      "svg": 14661,
+      "pdf": 12885,
+      "png": 36235
+    },
+    {
+      "nazwa": "baner-160x600",
+      "svg": 36162,
+      "pdf": 27216,
+      "png": 176318
+    }
+  ]
+}

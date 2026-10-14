@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Księga Marki Danaco LEX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --brand-primary:#2D6B48;--brand-dark:#1A4D2E;--gold:#AE8A38;--gold-hover:#C49E4A;
+  --gold-dark:#8C6F2D;--gold-darker:#6E5724;
+  --b100:#D9EDDF;--b400:#4FA87D;--b600:#2D6B48;--b700:#1A4D2E;--b800:#133A22;--b900:#0C1F14;
+  --page:#F3F1EB;--surface:#FFFFFF;--surface2:#F8F7F3;
+  --ink:#0C1F14;--ink2:#4A5C52;--ink3:#5F7168;
+  --light:#F3F1EB;--light2:rgba(243,241,235,.85);--light3:rgba(243,241,235,.5);
+  --bd:#D9D6CC;--bd-sub:#E8E5DD;--bd-light:rgba(243,241,235,.12);
+  --ok:#2D6B48;--err:#C4392A;--warn:#AE8A38;
+  --ui:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --disp:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",monospace;
+  --znak-rama:#8C6F2D;
+  --sh-sm:0 1px 3px rgba(12,31,20,.06),0 1px 2px rgba(12,31,20,.04);
+  --sh-md:0 4px 6px -1px rgba(12,31,20,.07),0 2px 4px -2px rgba(12,31,20,.04);
+  --sh-lg:0 10px 15px -3px rgba(12,31,20,.08),0 4px 6px -4px rgba(12,31,20,.05);
+  --shell:#EDEAE2;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--shell:#0A1710}}
+:root[data-theme="dark"]{--shell:#0A1710}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--shell);color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+.ksiega{max-width:1180px;margin:0 auto;background:var(--page);box-shadow:0 0 0 1px rgba(12,31,20,.08),0 40px 120px -40px rgba(12,31,20,.45)}
+.tytulowa{background:var(--b900);color:var(--light);--znak-rama:#AE8A38;padding:clamp(48px,6vw,96px) clamp(22px,5vw,72px)}
+.tytulowa h1{font-family:var(--disp);font-weight:700;font-size:clamp(40px,7vw,88px);line-height:.94;margin:12px 0 0;letter-spacing:-.02em}
+.tytulowa .pod{font-family:var(--disp);font-style:italic;font-size:clamp(18px,2.4vw,28px);color:var(--light2);margin:12px 0 0;max-width:36ch;line-height:1.24}
+.eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.19em;text-transform:uppercase;color:var(--gold-darker);margin:0}
+.tytulowa .eyebrow{color:var(--gold-hover)}
+dl.metryka{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--bd-light);border:1px solid var(--bd-light);border-radius:14px;overflow:hidden;margin:34px 0 0}
+dl.metryka div{background:rgba(12,31,20,.55);padding:13px 15px}
+dl.metryka dt{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:rgba(243,241,235,.72);margin:0 0 4px}
+dl.metryka dd{margin:0;font-family:var(--mono);font-size:12px;color:var(--light)}
+
+.korpus{padding:0 clamp(22px,5vw,72px) clamp(48px,5vw,88px)}
+section.rozdzial{padding:clamp(38px,4.4vw,64px) 0;border-top:1px solid var(--bd-sub)}
+section.rozdzial>h2{font-family:var(--disp);font-weight:700;font-size:clamp(27px,3.6vw,40px);line-height:1.06;margin:8px 0 0}
+.lead{max-width:64ch;color:var(--ink2);font-size:15.5px;margin:14px 0 0}
+h3.punkt{font-family:var(--disp);font-weight:700;font-size:21px;margin:34px 0 8px;display:flex;align-items:baseline;gap:10px}
+h3.punkt span.nr{font-family:var(--mono);font-size:12px;color:var(--gold-darker);font-weight:600}
+p{margin:0 0 12px;max-width:70ch;color:var(--ink2)}
+p.wiodacy{color:var(--ink);font-size:15.5px}
+.norma{border-left:3px solid var(--gold);padding:2px 0 2px 14px;margin:14px 0;max-width:70ch}
+.norma b.znacznik{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--gold-darker);display:block;margin-bottom:3px}
+.norma.twarda{border-left-color:var(--err)}
+.norma.twarda b.znacznik{color:var(--err)}
+.norma p{margin:0;color:var(--ink)}
+figure{margin:20px 0;background:var(--surface);border:1px solid var(--bd-sub);border-radius:14px;padding:22px;display:grid;gap:14px;justify-items:center}
+figure.ciemna{background:var(--b900);border-color:rgba(174,138,56,.28);color:var(--light);--znak-rama:#AE8A38}
+figure.przezroczysta{background:var(--surface2)}
+figcaption{font-family:var(--mono);font-size:10.5px;color:var(--ink2);text-align:center;max-width:64ch}
+figure.ciemna figcaption{color:rgba(243,241,235,.72)}
+.rzad{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;align-items:center;width:100%}
+.siatka{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px;width:100%}
+.przewin{overflow-x:auto;width:100%}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--bd-sub);vertical-align:top}
+th{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);font-weight:700;white-space:nowrap}
+td.m{font-family:var(--mono);font-size:11.5px;color:var(--ink3);white-space:nowrap}
+.tnum{font-variant-numeric:tabular-nums}
+code{font-family:var(--mono);font-size:12px;color:var(--gold-darker)}
+ol.kontrolna{max-width:70ch;padding-left:20px;color:var(--ink2)}
+ol.kontrolna li{margin-bottom:7px}
+.spis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,206px),1fr));gap:10px;margin-top:26px}
+.spis a{text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--bd-sub);border-radius:11px;padding:12px 14px;display:block}
+.spis a:hover{border-color:var(--gold)}
+.spis b{display:block;font-size:13.5px}
+.spis span{font-family:var(--mono);font-size:10.5px;color:var(--gold-darker)}
+.zle{color:var(--err);font-weight:600}
+.dobrze{color:var(--ok);font-weight:600}
+footer.stopka{background:var(--b900);color:var(--light2);--znak-rama:#AE8A38;padding:clamp(34px,4vw,60px) clamp(22px,5vw,72px);font-size:13px}
+footer.stopka h4{font-family:var(--disp);font-size:24px;color:var(--light);margin:0 0 10px;font-weight:700}
+@media(max-width:720px){p{max-width:none}}
+
+/* Ikony: jedno zrodlo — sprite z znak/ikony/sprite.svg, wstawiony w tresci.
+   Regula identyczna z .lx-ikona w komponenty.css (warstwa komponentow systemu);
+   symbole nosza sam ksztalt, bok i grubosc kreski ustawiaja wlasnosci. */
+.lx-ikona{width:var(--lx-ikona-bok,24px);height:var(--lx-ikona-bok,24px);flex:none;
+  fill:none;stroke:currentColor;stroke-width:var(--lx-ikona-kreska,1.6);
+  stroke-linecap:round;stroke-linejoin:round}
+</style>
+
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <!-- Zestaw ikon Danaco LEX. Wytworzony przez generuj-ikony.py — nie
+       edytowac recznie. Uzycie:
+       <svg class="lx-ikona" style="--lx-ikona-bok:20px"><use href="#lx-ikona-akt"/></svg>
+       Ikony dziedzicza barwe tekstu; bok i grubosc kreski ustawiaja
+       wlasnosci --lx-ikona-bok i --lx-ikona-kreska. -->
+  <symbol id="lx-ikona-akt" viewBox="0 0 24 24"><title>akt prawny</title><path d="M6 3h9l4 4v14H6z M15 3v4h4 M9 12h7 M9 16h5"/></symbol>
+  <symbol id="lx-ikona-akt-uchylony" viewBox="0 0 24 24"><title>akt uchylony</title><path d="M6 3h9l4 4v14H6z M15 3v4h4 M9 11l6 6 M15 11l-6 6"/></symbol>
+  <symbol id="lx-ikona-akt-przyszly" viewBox="0 0 24 24"><title>akt wchodzący w życie</title><path d="M6 3h9l4 4v14H6z M15 3v4h4 M12 11v3l2 1"/></symbol>
+  <symbol id="lx-ikona-jednostka" viewBox="0 0 24 24"><title>jednostka redakcyjna</title><path d="M4 6h16 M4 12h10 M4 18h13 M17 12h.01 M19 10a2 2 0 110 4 2 2 0 010-4"/></symbol>
+  <symbol id="lx-ikona-ustep" viewBox="0 0 24 24"><title>ustęp</title><path d="M5 5h14 M5 10h14 M5 15h9 M5 20h6"/></symbol>
+  <symbol id="lx-ikona-paragraf" viewBox="0 0 24 24"><title>paragraf</title><path d="M15 7a3 3 0 00-6 0c0 3.4 6 3 6 6.4a3 3 0 01-6 0 M15 10.6a3 3 0 00-6 0c0 3.4 6 3 6 6.4a3 3 0 01-6 0"/></symbol>
+  <symbol id="lx-ikona-zalacznik" viewBox="0 0 24 24"><title>załącznik</title><path d="M17 8.5V16a5 5 0 01-10 0V7a3.5 3.5 0 017 0v8.5a1.75 1.75 0 01-3.5 0V8.5"/></symbol>
+  <symbol id="lx-ikona-dziennik" viewBox="0 0 24 24"><title>pozycja dziennika</title><path d="M4 5h16v14H4z M4 9h16 M8 5v14"/></symbol>
+  <symbol id="lx-ikona-wersja" viewBox="0 0 24 24"><title>wersja czasowa</title><path d="M12 4a8 8 0 108 8 M12 7v5l3 2 M20 4v4h-4"/></symbol>
+  <symbol id="lx-ikona-os-wersji" viewBox="0 0 24 24"><title>oś wersji</title><path d="M4 12h16 M8 9v6 M14 9v6 M19 9v6"/></symbol>
+  <symbol id="lx-ikona-porownanie" viewBox="0 0 24 24"><title>porównanie brzmień</title><path d="M4 5h7v14H4z M13 5h7v14h-7z M6 9h3 M15 9h3 M6 13h3 M15 13h3"/></symbol>
+  <symbol id="lx-ikona-data-odniesienia" viewBox="0 0 24 24"><title>data odniesienia</title><path d="M5 6h14v14H5z M5 10h14 M9 4v4 M15 4v4 M12 14h.01"/></symbol>
+  <symbol id="lx-ikona-historia" viewBox="0 0 24 24"><title>historia zmian</title><path d="M4 12a8 8 0 108-8 M4 8v4h4 M12 8v4l3 2"/></symbol>
+  <symbol id="lx-ikona-archiwum" viewBox="0 0 24 24"><title>wersja archiwalna</title><path d="M3 6h18v4H3z M5 10v10h14V10 M10 14h4"/></symbol>
+  <symbol id="lx-ikona-obowiazuje" viewBox="0 0 24 24"><title>obowiązujący</title><path d="M12 3l8 4v6c0 4-3.4 7-8 8-4.6-1-8-4-8-8V7z M9 12l2 2 4-4"/></symbol>
+  <symbol id="lx-ikona-uchylony" viewBox="0 0 24 24"><title>uchylony</title><path d="M12 3l8 4v6c0 4-3.4 7-8 8-4.6-1-8-4-8-8V7z M9 9l6 6 M15 9l-6 6"/></symbol>
+  <symbol id="lx-ikona-wejdzie-w-zycie" viewBox="0 0 24 24"><title>wejdzie w życie</title><path d="M12 3l8 4v6c0 4-3.4 7-8 8-4.6-1-8-4-8-8V7z M12 8v4l3 2"/></symbol>
+  <symbol id="lx-ikona-zmieniony" viewBox="0 0 24 24"><title>zmieniony</title><path d="M12 3l8 4v6c0 4-3.4 7-8 8-4.6-1-8-4-8-8V7z M9 13l3-3 3 3"/></symbol>
+  <symbol id="lx-ikona-orzeczenie" viewBox="0 0 24 24"><title>orzeczenie</title><path d="M12 4v16 M5 9h14 M7 9l-2.4 5a3 3 0 004.8 0z M17 9l-2.4 5a3 3 0 004.8 0z M9 20h6"/></symbol>
+  <symbol id="lx-ikona-teza" viewBox="0 0 24 24"><title>teza orzeczenia</title><path d="M5 5h14v11H9l-4 4z M9 9h6 M9 12h4"/></symbol>
+  <symbol id="lx-ikona-sad" viewBox="0 0 24 24"><title>sąd</title><path d="M4 20h16 M6 20V10 M10 20V10 M14 20V10 M18 20V10 M3 10h18L12 4z"/></symbol>
+  <symbol id="lx-ikona-sygnatura" viewBox="0 0 24 24"><title>sygnatura</title><path d="M4 5h16v14H4z M7 9h4 M7 12h10 M7 15h7 M14 9h3"/></symbol>
+  <symbol id="lx-ikona-glosa" viewBox="0 0 24 24"><title>glosa i komentarz</title><path d="M4 5h16v10H12l-4 4v-4H4z M8 9h8 M8 12h5"/></symbol>
+  <symbol id="lx-ikona-uchwala" viewBox="0 0 24 24"><title>uchwała</title><path d="M6 4h12v16H6z M9 9h6 M9 13h6 M9 17h3"/></symbol>
+  <symbol id="lx-ikona-szukaj" viewBox="0 0 24 24"><title>wyszukiwanie</title><path d="M11 4.5a6.5 6.5 0 110 13 6.5 6.5 0 010-13 M15.6 15.6l4.4 4.4"/></symbol>
+  <symbol id="lx-ikona-pytanie" viewBox="0 0 24 24"><title>pytanie w języku naturalnym</title><path d="M4 4h16v12H11l-4.5 4v-4H4z M10 8.4a2.2 2.2 0 013.6 1.7c0 1.5-1.6 1.6-1.6 2.7 M12 14.4h.01"/></symbol>
+  <symbol id="lx-ikona-kotwica" viewBox="0 0 24 24"><title>kotwica źródła</title><path d="M10 13a4 4 0 006 .5l2-2a4 4 0 10-5.7-5.7L11 7 M14 11a4 4 0 00-6-.5l-2 2A4 4 0 109.7 18l1.3-1.3"/></symbol>
+  <symbol id="lx-ikona-pokrycie" viewBox="0 0 24 24"><title>pokrycie źródłami</title><path d="M4 15h3v4H4z M9 11h3v8H9z M14 8h3v11h-3z M19 5h1v14h-1z"/></symbol>
+  <symbol id="lx-ikona-fasety" viewBox="0 0 24 24"><title>fasety</title><path d="M4 6h16 M7 12h10 M10 18h4"/></symbol>
+  <symbol id="lx-ikona-zakres" viewBox="0 0 24 24"><title>zakres wyszukiwania</title><path d="M5 4h14v5H5z M5 12h14v8H5z M8 16h8"/></symbol>
+  <symbol id="lx-ikona-dziedzina" viewBox="0 0 24 24"><title>dziedzina prawa</title><path d="M4 7h16v13H4z M9 7V4h6v3 M4 12h16"/></symbol>
+  <symbol id="lx-ikona-trafienie" viewBox="0 0 24 24"><title>trafienie w treści</title><path d="M4 7h16 M4 12h7 M13 12h7 M4 17h16 M11 10v4"/></symbol>
+  <symbol id="lx-ikona-brak-podstawy" viewBox="0 0 24 24"><title>brak podstawy</title><path d="M4 15h3v4H4z M9 11h3v8H9z M15 6l6 6 M21 6l-6 6"/></symbol>
+  <symbol id="lx-ikona-cytat" viewBox="0 0 24 24"><title>cytowanie</title><path d="M8 7c-2 0-3 1.4-3 3.2S6.2 13 7.6 13c-.2 2-1.4 3-2.6 3.4 M17 7c-2 0-3 1.4-3 3.2s1.2 2.8 2.6 2.8c-.2 2-1.4 3-2.6 3.4"/></symbol>
+  <symbol id="lx-ikona-kopiuj" viewBox="0 0 24 24"><title>kopiuj</title><path d="M8 8h11v11H8z M5 16V5h11"/></symbol>
+  <symbol id="lx-ikona-pobierz" viewBox="0 0 24 24"><title>pobierz plik</title><path d="M12 4v10 M8 11l4 4 4-4 M5 19h14"/></symbol>
+  <symbol id="lx-ikona-pdf" viewBox="0 0 24 24"><title>eksport PDF</title><path d="M6 3h9l4 4v14H6z M15 3v4h4 M9 15h1.6a1.4 1.4 0 000-2.8H9V18"/></symbol>
+  <symbol id="lx-ikona-drukuj" viewBox="0 0 24 24"><title>drukuj</title><path d="M7 8V4h10v4 M5 8h14v7h-3v5H8v-5H5z M9 16h6"/></symbol>
+  <symbol id="lx-ikona-adres-trwaly" viewBox="0 0 24 24"><title>adres trwały wersji</title><path d="M8 7H6a4 4 0 000 8h2 M16 7h2a4 4 0 010 8h-2 M9.5 11h5 M12 17.5v3 M10 20.5h4"/></symbol>
+  <symbol id="lx-ikona-gestosc" viewBox="0 0 24 24"><title>gęstość widoku</title><path d="M4 6h16 M4 10h16 M4 14h16 M4 18h16"/></symbol>
+  <symbol id="lx-ikona-zaznacz" viewBox="0 0 24 24"><title>zaznaczenie fragmentu</title><path d="M4 18l3-9 3 9 M5 15h4 M13 7h7 M13 12h7 M13 17h4"/></symbol>
+  <symbol id="lx-ikona-panel-kontekstu" viewBox="0 0 24 24"><title>panel kontekstu</title><path d="M4 5h16v14H4z M15 5v14"/></symbol>
+  <symbol id="lx-ikona-nawigacja" viewBox="0 0 24 24"><title>nawigacja aktu</title><path d="M4 5h16v14H4z M9 5v14 M6 9h1.5 M6 12h1.5"/></symbol>
+  <symbol id="lx-ikona-rozwin" viewBox="0 0 24 24"><title>rozwinięcie</title><path d="M8 10l4 4 4-4"/></symbol>
+  <symbol id="lx-ikona-zwin" viewBox="0 0 24 24"><title>zwinięcie</title><path d="M8 14l4-4 4 4"/></symbol>
+  <symbol id="lx-ikona-zamknij" viewBox="0 0 24 24"><title>zamknięcie</title><path d="M6 6l12 12 M18 6L6 18"/></symbol>
+  <symbol id="lx-ikona-klawiatura" viewBox="0 0 24 24"><title>skróty klawiaturowe</title><path d="M3 7h18v10H3z M6 10h.01 M9 10h.01 M12 10h.01 M15 10h.01 M18 10h.01 M8 14h8"/></symbol>
+  <symbol id="lx-ikona-zgloszenie" viewBox="0 0 24 24"><title>zgłoszenie błędu</title><path d="M12 4l9 16H3z M12 10v4 M12 17h.01"/></symbol>
+  <symbol id="lx-ikona-zastrzezenie" viewBox="0 0 24 24"><title>granice systemu</title><path d="M12 4a8 8 0 100 16 8 8 0 000-16 M12 8v5 M12 16h.01"/></symbol>
+</svg>
+
+<div class="ksiega">
+<header class="tytulowa">
+  <p class="eyebrow">Danaco LEX · dokument wiążący · DL-KM-01</p>
+  <h1>Księga marki<br>Danaco LEX</h1>
+  <p class="pod">Konstrukcja znaku, materiał, typografia, motyw graficzny i katalog naruszeń</p>
+  <dl class="metryka">
+    <div><dt>Produkt</dt><dd>Danaco LEX — baza polskiego prawa</dd></div>
+    <div><dt>Relacja</dt><dd>marka siostrzana e-kancelaria.app</dd></div>
+    <div><dt>Status</dt><dd>wiążący dla wszystkich nośników</dd></div>
+    <div><dt>Wersja</dt><dd>2.0.0 · 2026-09-03</dd></div>
+    <div><dt>Dokument nadrzędny</dt><dd>znak/KSIEGA-ZNAKU.md</dd></div>
+    <div><dt>Tokeny</dt><dd>design/system/zrodlo/tokeny.json</dd></div>
+  </dl>
+  <p style="max-width:66ch;color:var(--light2);margin:26px 0 0;font-size:15px">Księga rozwija istniejącą księgę znaku o warstwy,
+    których ta nie obejmuje: materiał druku, okaz kroju, motyw graficzny, ikonografię, kierunek obrazu i ton głosu.
+    Wszystkie wymiary i barwy przeniesiono z dokumentu nadrzędnego bez zmian — rozbieżność między tym dokumentem
+    a księgą znaku rozstrzyga się na korzyść księgi znaku.</p>
+  <nav class="spis" aria-label="Spis rozdziałów" style="margin-top:30px">
+    <a href="#r1"><span>1</span><b>Idea i pozycja</b></a>
+    <a href="#r2"><span>2</span><b>Konstrukcja sygnetu</b></a>
+    <a href="#r3"><span>3</span><b>Konfiguracje</b></a>
+    <a href="#r4"><span>4</span><b>Pole ochronne i wielkości</b></a>
+    <a href="#r5"><span>5</span><b>Kolorystyka</b></a>
+    <a href="#r6"><span>6</span><b>Materiał i druk</b></a>
+    <a href="#r7"><span>7</span><b>Typografia</b></a>
+    <a href="#r8"><span>8</span><b>Motyw graficzny</b></a>
+    <a href="#r9"><span>9</span><b>Ikonografia</b></a>
+    <a href="#r10"><span>10</span><b>Obraz i ton głosu</b></a>
+    <a href="#r11"><span>11</span><b>Katalog naruszeń</b></a>
+    <a href="#r12"><span>12</span><b>Lista kontrolna</b></a>
+  </nav>
+</header>
+<div class="korpus">
+<section class="rozdzial" id="r1">
+  <p class="eyebrow">Rozdział 1</p>
+  <h2>Idea i pozycja marki</h2>
+  <p class="lead">Znak to trzy litery <code>lex</code> — człon nazwy niosący znaczenie — złożone krojem, którym mówi
+    cała rodzina marek Danaco, i ujęte w ramę dokumentu.</p>
+
+  <h3 class="punkt"><span class="nr">1.1</span> Dlaczego monogram, a nie symbol prawa</h3>
+  <p>Waga, tarcza, kolumna i paragraf są wspólnym zasobem branży. Nie identyfikują konkretnego serwisu, tylko dziedzinę —
+    a dziedzina jest tu wspólna dla kilkuset podmiotów. <code>lex</code> identyfikuje Danaco LEX i czyta się bez objaśnienia
+    w każdym języku, w którym słowo to funkcjonuje.</p>
+
+  <h3 class="punkt"><span class="nr">1.2</span> Dlaczego minuskuły</h3>
+  <p>Rodzina konsekwentnie stosuje minuskuły w monogramie (<code>ek</code> → <code>lex</code>) i w logotypie członu
+    produktowego. Wersaliki <code>LEX</code> występują wyłącznie w napisie „Danaco LEX”, gdzie oddzielają nazwę spółki
+    od nazwy produktu.</p>
+
+  <h3 class="punkt"><span class="nr">1.3</span> Podział barw liter</h3>
+  <div class="norma"><b class="znacznik">[NIENEGOCJOWALNE]</b>
+    <p>Pierwsza litera monogramu jest złota, pozostałe kremowe — tak samo jak w znaku e-kancelaria.app, gdzie złote jest
+      <code>e</code>, a kremowe <code>k</code>. Złoto oznacza pierwszą literę, nigdy dowolną.</p></div>
+
+  <h3 class="punkt"><span class="nr">1.4</span> Pozycja wobec marki siostrzanej</h3>
+  <p>e-kancelaria.app sprzedaje rozstrzygnięcie: analizę sprawy, strategię i gotowe pismo za jedną opłatą.
+    Danaco LEX udostępnia materiał źródłowy bezpłatnie. Dwie różne obietnice pod jednym domem wymagają
+    <b>tożsamej skóry i rozłącznych treści</b>. Skóra jest wspólna, słownik nie.</p>
+  <figure class="przezroczysta">
+    <div class="przewin"><table>
+      <tr><th>Wymiar</th><th>e-kancelaria.app</th><th>Danaco LEX</th></tr>
+      <tr><td>Obietnica</td><td>Analiza sprawy i gotowe pismo</td><td>Dostęp do tekstu prawa i odpowiedź ze źródeł</td></tr>
+      <tr><td>Model</td><td>Opłata jednorazowa</td><td>Bezpłatnie, bez konta</td></tr>
+      <tr><td>Odbiorca</td><td>Osoba w sprawie</td><td>Osoba szukająca przepisu; odbiorca zawodowy</td></tr>
+      <tr><td>Ton</td><td>Uspokajający, z terminem</td><td>Rzeczowy, z podstawą i granicą</td></tr>
+      <tr><td>Skóra wizualna</td><td colspan="2" style="color:var(--ok);font-weight:600">wspólna — paleta, kroje, siatka, komponenty</td></tr>
+    </table></div>
+    <figcaption>Rozdział obietnic przy wspólnej warstwie wizualnej.</figcaption>
+  </figure>
+</section>
+
+<section class="rozdzial" id="r2">
+  <p class="eyebrow">Rozdział 2</p>
+  <h2>Konstrukcja sygnetu</h2>
+  <p class="lead">Wszystkie wymiary wyrażone w jednostkach siatki; 1 jednostka = 1/64 boku znaku.</p>
+
+  <h3 class="punkt"><span class="nr">2.1</span> Siatka</h3>
+  <div class="norma"><b class="znacznik">[NIENEGOCJOWALNE]</b>
+    <p>Pole 64 × 64 jednostki (<code>viewBox="0 0 64 64"</code>), oś X w prawo, oś Y w dół.</p></div>
+
+  <h3 class="punkt"><span class="nr">2.2</span> Podłoże i kafel</h3>
+  <div class="norma"><b class="znacznik">[NIENEGOCJOWALNE]</b>
+    <p>Wariantem podstawowym znaku jest <b>rama z monogramem bez kafla</b>. Znak wchodzi bezpośrednio
+      na podłoże nośnika i dziedziczy jego barwę tła.</p></div>
+  <p>Kafel — prostokąt 64 × 64 o promieniu narożnika 14 (21,9 % boku) w barwie <code>#0C1F14</code> —
+    występuje wyłącznie tam, gdzie wymusza go nośnik maskujący narożniki: ikona aplikacji, awatar,
+    ikona adaptacyjna. Wariant <code>sygnet-kafel-pelny</code> ma promień 0.</p>
+  <div class="norma"><b class="znacznik">[REGUŁA]</b>
+    <p>Barwa znaku zależy od podłoża, nie od nośnika. Na podłożu ciemnym rama i pierwsza litera mają barwę
+      złota marki <code>#AE8A38</code> (5,31 : 1), pozostałe litery są kremowe. Na podłożu jasnym rama
+      i pierwsza litera mają barwę złota ciemnego <code>#8C6F2D</code> (4,20 : 1 na kremie, 4,74 : 1 na bieli),
+      pozostałe litery są w zieleni <code>#1A4D2E</code>.</p></div>
+
+  <h3 class="punkt"><span class="nr">2.3</span> Rama</h3>
+  <div class="norma"><b class="znacznik">[NIENEGOCJOWALNE]</b>
+    <p>Od (8, 8) do (56, 56), promień narożnika 3, linia 2,2 jednostki, łączenia zaokrąglone, barwa
+      <code>#AE8A38</code>, bez wypełnienia. Ścieżka identyczna z ramą znaku e-kancelaria.app.</p></div>
+  <figure class="przezroczysta">
+    <pre style="font-family:var(--mono);font-size:11px;margin:0;overflow-x:auto;color:var(--ink2);width:100%">M 11 8 H 53 A 3 3 0 0 1 56 11 V 53 A 3 3 0 0 1 53 56 H 11 A 3 3 0 0 1 8 53 V 11 A 3 3 0 0 1 11 8 Z</pre>
+    <figcaption>Ścieżka ramy — wartość wiążąca, kopiowana bez zmian do każdego pliku znaku.</figcaption>
+  </figure>
+
+  <h3 class="punkt"><span class="nr">2.4</span> Litery</h3>
+  <div class="norma"><b class="znacznik">[NIENEGOCJOWALNE]</b>
+    <p>Kontury glifów <code>l</code>, <code>e</code>, <code>x</code> kroju Cormorant Garamond w odmianie Bold
+      (oś <code>wght</code> = 700 kroju zmiennego, licencja SIL OFL 1.1), skala 0,028 jednostki na jednostkę kroju,
+      odstęp między glifami −0,2 jednostki. Litery są ścieżkami, nie tekstem — plik znaku nie zawiera odwołania do kroju.</p></div>
+  <figure>
+    <svg viewBox="0 0 64 64" style="width:min(100%,320px)" role="img" aria-label="Rysunek konstrukcyjny sygnetu">
+      <defs><pattern id="km-siatka" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M4 0H0V4" fill="none" stroke="#C7DFD0" stroke-width=".2"/></pattern></defs>
+      
+      <rect width="64" height="64" rx="14" fill="url(#km-siatka)" opacity=".2"/>
+      <g stroke="#2D6B48" stroke-width=".28" opacity=".55" stroke-dasharray=".8 .8">
+        <line x1="17.84" y1="0" x2="17.84" y2="64"/><line x1="46.15" y1="0" x2="46.15" y2="64"/>
+        <line x1="23.97" y1="0" x2="23.97" y2="64"/><line x1="33.89" y1="0" x2="33.89" y2="64"/>
+        <line x1="0" y1="21.68" x2="64" y2="21.68"/><line x1="0" y1="41.98" x2="64" y2="41.98"/>
+      </g>
+      <path d="M 11 8 H 53 A 3 3 0 0 1 56 11 V 53 A 3 3 0 0 1 53 56 H 11 A 3 3 0 0 1 8 53 V 11 A 3 3 0 0 1 11 8 Z" fill="none" stroke="var(--znak-rama)" stroke-width="2.2" stroke-linejoin="round"/>
+      <text y="41.98" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="28"><tspan x="17.414" fill="var(--znak-rama)">l</tspan><tspan x="23.074" fill="currentColor">e</tspan><tspan x="33.862" fill="currentColor">x</tspan></text>
+      <g fill="#8C6F2D" font-family="IBM Plex Mono" font-size="2">
+        <text x="1.4" y="20.8">21,68</text><text x="1.4" y="41">41,98</text>
+        <text x="15.6" y="62.6">17,84</text><text x="43.2" y="62.6">46,15</text>
+      </g>
+    </svg>
+    <div class="przewin"><table>
+      <tr><th>Wymiar</th><th>Wartość</th><th>Uwaga</th></tr>
+      <tr><td>Blok liter</td><td class="m tnum">28,31 × 20,64</td><td>szerokość × wysokość</td></tr>
+      <tr><td>Lewa krawędź bloku</td><td class="m tnum">x = 17,84</td><td>—</td></tr>
+      <tr><td>Górna krawędź bloku</td><td class="m tnum">y = 21,68</td><td>wysokość oczka</td></tr>
+      <tr><td>Linia bazowa</td><td class="m tnum">y = 41,98</td><td>—</td></tr>
+      <tr><td>Pozycja glifu <code>l</code></td><td class="m tnum">x = 17,84</td><td>barwa złota wg podłoża</td></tr>
+      <tr><td>Pozycja glifu <code>e</code></td><td class="m tnum">x = 23,97</td><td>barwa tekstu otoczenia</td></tr>
+      <tr><td>Pozycja glifu <code>x</code></td><td class="m tnum">x = 33,89</td><td>barwa tekstu otoczenia</td></tr>
+    </table></div>
+    <figcaption>Rysunek konstrukcyjny z liniami odniesienia i tablicą współrzędnych glifów.</figcaption>
+  </figure>
+
+  <h3 class="punkt"><span class="nr">2.5</span> Wariant uproszczony</h3>
+  <div class="norma"><b class="znacznik">[NIENEGOCJOWALNE]</b>
+    <p>Poniżej 24 px trzy litery w ramie tracą czytelność. Wariant uproszczony to sam inicjał <code>L</code>
+      w odmianie Bold, bez ramy, w skali 0,04816 (blok 23,98 × 30,10; lewa krawędź x = 20,01; linia bazowa y = 47,05),
+      w barwie ramy właściwej dla podłoża (złoto ciemne <code>#8C6F2D</code> na jasnym, złoto marki
+      <code>#AE8A38</code> na ciemnym). W źródle wariant ten występuje jako litera wycięta w pełnym kaflu;
+      decyzja 11 znosi kafel w całym systemie, więc także tutaj — poniżej 24 px kafel i tak zlewa się
+      z podłożem interfejsu, a nośnikiem rozpoznania jest kształt litery.
+      Jest to jedyne miejsce w systemie, w którym znak występuje jako pojedyncza litera.
+      Nie wolno używać samego <code>L</code> jako znaku powyżej 20 px.</p></div>
+
+  <h3 class="punkt"><span class="nr">2.6</span> Wariant adaptacyjny</h3>
+  <p>Kafel pełny, rama z monogramem przeskalowane do 74 % względem środka — treść mieści się w kole bezpiecznym ikon
+    adaptacyjnych. Wyłącznie plik <code>icon-maskable-512.png</code>.</p>
+  <figure>
+    <div class="rzad">
+      <span><svg viewBox="0 0 64 64" width="76" height="76" aria-label="Sygnet"><path d="M 11 8 H 53 A 3 3 0 0 1 56 11 V 53 A 3 3 0 0 1 53 56 H 11 A 3 3 0 0 1 8 53 V 11 A 3 3 0 0 1 11 8 Z" fill="none" stroke="var(--znak-rama)" stroke-width="2.2"/><text y="41.98" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="28"><tspan x="17.414" fill="var(--znak-rama)">l</tspan><tspan x="23.074" fill="currentColor">e</tspan><tspan x="33.862" fill="currentColor">x</tspan></text></svg></span>
+      <span><svg viewBox="0 0 64 64" width="76" height="76" aria-label="Kafel pełny" style="color:#F3EFE6"><rect width="64" height="64" fill="#0C1F14"/><path d="M 11 8 H 53 A 3 3 0 0 1 56 11 V 53 A 3 3 0 0 1 53 56 H 11 A 3 3 0 0 1 8 53 V 11 A 3 3 0 0 1 11 8 Z" fill="none" stroke="var(--znak-rama)" stroke-width="2.2"/><text y="41.98" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="28"><tspan x="17.414" fill="var(--znak-rama)">l</tspan><tspan x="23.074" fill="currentColor">e</tspan><tspan x="33.862" fill="currentColor">x</tspan></text></svg></span>
+      <span><svg viewBox="0 0 64 64" width="76" height="76" aria-label="Wariant adaptacyjny"><circle cx="32" cy="32" r="26" fill="none" stroke="#4FA87D" stroke-opacity=".4" stroke-dasharray="1.5 1.5" stroke-width=".5"/><g transform="translate(8.32 8.32) scale(0.74)"><path d="M 11 8 H 53 A 3 3 0 0 1 56 11 V 53 A 3 3 0 0 1 53 56 H 11 A 3 3 0 0 1 8 53 V 11 A 3 3 0 0 1 11 8 Z" fill="none" stroke="var(--znak-rama)" stroke-width="2.2"/><text y="41.98" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="28"><tspan x="17.414" fill="var(--znak-rama)">l</tspan><tspan x="23.074" fill="currentColor">e</tspan><tspan x="33.862" fill="currentColor">x</tspan></text></g></svg></span>
+      <span><svg viewBox="0 0 64 64" width="76" height="76" aria-label="Wariant uproszczony"><text x="18.66" y="47.05" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="48.16" fill="var(--znak-rama)">L</text></svg></span>
+    </div>
+    <figcaption>Sygnet · kafel pełny · wariant adaptacyjny z kołem bezpiecznym · wariant uproszczony.</figcaption>
+  </figure>
+</section>
+
+<section class="rozdzial" id="r3">
+  <p class="eyebrow">Rozdział 3</p>
+  <h2>Konfiguracje i drzewo doboru</h2>
+  <p class="lead">Siedem konfiguracji podstawowych, cztery warianty barwne, jedno drzewo decyzyjne.</p>
+
+  <h3 class="punkt"><span class="nr">3.1</span> Napis</h3>
+  <div class="norma"><b class="znacznik">[NIENEGOCJOWALNE]</b>
+    <p><code>Danaco LEX</code> złożone krojem Cormorant Garamond Bold z domyślnymi szerokościami glifów, bez zmiany
+      światła międzyliterowego. Człon <code>Danaco</code> i człon <code>LEX</code> mają odrębne barwy.
+      Napis jest ścieżkami w każdym pliku znaku.</p></div>
+
+  <h3 class="punkt"><span class="nr">3.2</span> Metryki układów</h3>
+  <figure class="przezroczysta">
+    <div class="przewin"><table>
+      <tr><th>Układ</th><th>Pole</th><th>Napis</th><th>Linia bazowa</th><th>Lewa krawędź</th></tr>
+      <tr><td>Poziomy</td><td class="m tnum">304 × 64</td><td class="m tnum">44 j.</td><td class="m tnum">y = 44</td><td class="m tnum">x = 78</td></tr>
+      <tr><td>Poziomy z deskryptorem</td><td class="m tnum">285 × 64</td><td class="m tnum">40 j.</td><td class="m tnum">y = 36</td><td class="m tnum">x = 79</td></tr>
+      <tr><td>Deskryptor</td><td class="m">—</td><td class="m tnum">10,5 j.</td><td class="m tnum">y = 54</td><td class="m tnum">x = 79</td></tr>
+      <tr><td>Pionowy</td><td class="m tnum">255 × 123</td><td class="m tnum">36 j.</td><td class="m">wyśrodkowany</td><td class="m">—</td></tr>
+    </table></div>
+    <figcaption>Odstęp sygnet–napis wynosi 14 jednostek w każdym układzie poziomym.</figcaption>
+  </figure>
+
+  <h3 class="punkt"><span class="nr">3.3</span> Deskryptor</h3>
+  <div class="norma"><b class="znacznik">[REGUŁA]</b>
+    <p><code>BAZA POLSKIEGO PRAWA</code> — Plus Jakarta Sans SemiBold (600), wersaliki, światło międzyliterowe 0,16 em.
+      Występuje wyłącznie w konfiguracjach <code>*-deskryptor</code> i nigdy nie jest dodawany ręcznie do innych.</p></div>
+  <figure>
+    <svg viewBox="0 0 285 64" style="width:min(100%,360px)" role="img" aria-label="Układ poziomy z deskryptorem">
+      
+      <path d="M 11 8 H 53 A 3 3 0 0 1 56 11 V 53 A 3 3 0 0 1 53 56 H 11 A 3 3 0 0 1 8 53 V 11 A 3 3 0 0 1 11 8 Z" fill="none" stroke="var(--znak-rama)" stroke-width="2.2"/>
+      <text y="41.98" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="28"><tspan x="17.414" fill="var(--znak-rama)">l</tspan><tspan x="23.074" fill="currentColor">e</tspan><tspan x="33.862" fill="currentColor">x</tspan></text>
+      <text x="79" y="36" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="40"><tspan fill="#1A4D2E">Danaco </tspan><tspan fill="#AE8A38">LEX</tspan></text>
+      <text x="79.6" y="54" font-family="Plus Jakarta Sans" font-weight="600" font-size="10.5" letter-spacing="1.68" fill="#1A4D2E">BAZA POLSKIEGO PRAWA</text>
+    </svg>
+    <figcaption>Układ poziomy z deskryptorem — konfiguracja pierwszego zetknięcia odbiorcy z marką.</figcaption>
+  </figure>
+
+  <h3 class="punkt"><span class="nr">3.4</span> Drzewo doboru</h3>
+  <div class="norma"><b class="znacznik">[REGUŁA]</b>
+    <p>1. Pole niższe niż 24 px → sygnet uproszczony. 2. Pole kwadratowe → sygnet (z kaflem; bez kafla wyłącznie na bieli).
+      3. Pole szersze niż 3 : 1 → układ poziomy; węższe → pionowy. 4. Pierwsze zetknięcie z marką → wersja z deskryptorem.
+      5. Tło ciemne → wariant <code>na-ciemnym</code>; reprodukcja jednobarwna → <code>mono</code>.</p></div>
+</section>
+
+<section class="rozdzial" id="r4">
+  <p class="eyebrow">Rozdział 4</p>
+  <h2>Pole ochronne i wielkości minimalne</h2>
+
+  <h3 class="punkt"><span class="nr">4.1</span> Moduł a</h3>
+  <div class="norma"><b class="znacznik">[REGUŁA]</b>
+    <p>Moduł <b>a</b> = 1/4 boku sygnetu (16 z 64 jednostek). Pole ochronne wynosi <b>a</b> z każdej strony obrysu znaku.
+      W polu ochronnym nie umieszcza się tekstu, innych znaków, elementów graficznych ani krawędzi formatu — łącznie
+      z krawędzią fotografii i cieniem obiektu sąsiedniego.</p></div>
+  <figure>
+    <svg viewBox="0 0 336 96" style="width:min(100%,420px)" role="img" aria-label="Pole ochronne">
+      <rect width="336" height="96" fill="rgba(174,138,56,.08)"/>
+      <rect x="16" y="16" width="304" height="64" fill="#fff" stroke="#AE8A38" stroke-dasharray="3 3" stroke-width=".8"/>
+      <g transform="translate(16 16)">
+        
+        <path d="M 11 8 H 53 A 3 3 0 0 1 56 11 V 53 A 3 3 0 0 1 53 56 H 11 A 3 3 0 0 1 8 53 V 11 A 3 3 0 0 1 11 8 Z" fill="none" stroke="var(--znak-rama)" stroke-width="2.2"/>
+        <text y="41.98" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="28"><tspan x="17.414" fill="var(--znak-rama)">l</tspan><tspan x="23.074" fill="currentColor">e</tspan><tspan x="33.862" fill="currentColor">x</tspan></text>
+        <text x="78" y="44" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="44"><tspan fill="#1A4D2E">Danaco </tspan><tspan fill="#AE8A38">LEX</tspan></text>
+      </g>
+      <g stroke="#8C6F2D" stroke-width=".7"><path d="M4 16 H14 M9 16 V80 M4 80 H14"/></g>
+      <text x="9" y="12" text-anchor="middle" font-family="IBM Plex Mono" font-size="7" fill="#8C6F2D">a</text>
+      <text x="168" y="92" text-anchor="middle" font-family="IBM Plex Mono" font-size="7.5" fill="#8C6F2D">a = 16 j. = 1/4 boku sygnetu</text>
+    </svg>
+    <figcaption>Pole ochronne układu poziomego. Obszar złocisty jest niedostępny dla jakiejkolwiek treści.</figcaption>
+  </figure>
+
+  <h3 class="punkt"><span class="nr">4.2</span> Tabela wielkości minimalnych</h3>
+  <figure class="przezroczysta">
+    <div class="przewin"><table>
+      <tr><th>Konfiguracja</th><th>Ekran</th><th>Druk</th></tr>
+      <tr><td>Sygnet uproszczony (inicjał <code>L</code>)</td><td class="m tnum">16 px</td><td class="m">—</td></tr>
+      <tr><td>Sygnet</td><td class="m tnum">24 px</td><td class="m tnum">8 mm</td></tr>
+      <tr><td>Logotyp (sam napis)</td><td class="m tnum">110 px szer.</td><td class="m tnum">26 mm</td></tr>
+      <tr><td>Układ poziomy</td><td class="m tnum">150 px szer.</td><td class="m tnum">34 mm</td></tr>
+      <tr><td>Układ poziomy z deskryptorem</td><td class="m tnum">230 px szer.</td><td class="m tnum">52 mm</td></tr>
+      <tr><td>Układ pionowy</td><td class="m tnum">100 px szer.</td><td class="m tnum">26 mm</td></tr>
+      <tr><td>Układ pionowy z deskryptorem</td><td class="m tnum">140 px szer.</td><td class="m tnum">34 mm</td></tr>
+    </table></div>
+    <figcaption>Próg 24 px: linia ramy 2,2/64 boku daje w 24 px 0,83 px — ostatnia wielkość oddawana jako ciągła.</figcaption>
+  </figure>
+  <p>Trzy litery zamiast dwóch skracają margines bezpieczeństwa wobec znaku e-kancelaria.app, dlatego wariant
+    uproszczony jest tu obowiązkowy już od 20 px, a nie zalecany.</p>
+  <figure>
+    <div class="rzad" style="align-items:flex-end">
+      <figure style="border:0;background:none;padding:0;margin:0;gap:8px"><svg viewBox="0 0 64 64" width="16" height="16"><text x="18.66" y="47.05" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="48.16" fill="var(--znak-rama)">L</text></svg><figcaption>16 px</figcaption></figure>
+      <figure style="border:0;background:none;padding:0;margin:0;gap:8px"><svg viewBox="0 0 64 64" width="20" height="20"><text x="18.66" y="47.05" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="48.16" fill="var(--znak-rama)">L</text></svg><figcaption>20 px · próg</figcaption></figure>
+      <figure style="border:0;background:none;padding:0;margin:0;gap:8px"><svg viewBox="0 0 64 64" width="24" height="24"><path d="M 11 8 H 53 A 3 3 0 0 1 56 11 V 53 A 3 3 0 0 1 53 56 H 11 A 3 3 0 0 1 8 53 V 11 A 3 3 0 0 1 11 8 Z" fill="none" stroke="var(--znak-rama)" stroke-width="2.2"/><text y="41.98" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="28"><tspan x="17.414" fill="var(--znak-rama)">l</tspan><tspan x="23.074" fill="currentColor">e</tspan><tspan x="33.862" fill="currentColor">x</tspan></text></svg><figcaption>24 px</figcaption></figure>
+      <figure style="border:0;background:none;padding:0;margin:0;gap:8px"><svg viewBox="0 0 64 64" width="40" height="40"><path d="M 11 8 H 53 A 3 3 0 0 1 56 11 V 53 A 3 3 0 0 1 53 56 H 11 A 3 3 0 0 1 8 53 V 11 A 3 3 0 0 1 11 8 Z" fill="none" stroke="var(--znak-rama)" stroke-width="2.2"/><text y="41.98" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="28"><tspan x="17.414" fill="var(--znak-rama)">l</tspan><tspan x="23.074" fill="currentColor">e</tspan><tspan x="33.862" fill="currentColor">x</tspan></text></svg><figcaption>40 px</figcaption></figure>
+      <figure style="border:0;background:none;padding:0;margin:0;gap:8px"><svg viewBox="0 0 64 64" width="64" height="64"><path d="M 11 8 H 53 A 3 3 0 0 1 56 11 V 53 A 3 3 0 0 1 53 56 H 11 A 3 3 0 0 1 8 53 V 11 A 3 3 0 0 1 11 8 Z" fill="none" stroke="var(--znak-rama)" stroke-width="2.2"/><text y="41.98" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="28"><tspan x="17.414" fill="var(--znak-rama)">l</tspan><tspan x="23.074" fill="currentColor">e</tspan><tspan x="33.862" fill="currentColor">x</tspan></text></svg><figcaption>64 px</figcaption></figure>
+    </div>
+    <figcaption>Drabina wielkości z zaznaczonym progiem przejścia na wariant uproszczony.</figcaption>
+  </figure>
+</section>
+<section class="rozdzial" id="r5">
+  <p class="eyebrow">Rozdział 5</p>
+  <h2>Kolorystyka</h2>
+  <p class="lead">Paleta jest w całości warstwą wspólną z e-kancelaria.app. Danaco LEX dokłada wyłącznie barwy niosące
+    informację prawną — nie dokłada barw zdobniczych.</p>
+
+  <h3 class="punkt"><span class="nr">5.1</span> Barwy znaku</h3>
+  <div class="norma"><b class="znacznik">[NIENEGOCJOWALNE]</b>
+    <p>Poniższa tablica jest zamknięta. Każda barwa znaku spoza niej jest naruszeniem, także zbliżona odcieniem.</p></div>
+  <figure class="przezroczysta">
+    <div class="przewin"><table>
+      <tr><th>Element</th><th>HEX</th><th>Token</th></tr>
+      <tr><td>Kafel (tylko nośniki maskujące narożniki)</td><td class="m">#0C1F14</td><td class="m">--color-brand-900</td></tr>
+      <tr><td>Rama, litera <code>l</code>, człon <code>LEX</code> — podłoże ciemne</td><td class="m">#AE8A38</td><td class="m">--color-brand-gold</td></tr>
+      <tr><td>Rama, litera <code>l</code>, człon <code>LEX</code> — podłoże jasne</td><td class="m">#8C6F2D</td><td class="m">--color-brand-gold-dark</td></tr>
+      <tr><td>Litery <code>e</code>, <code>x</code> — podłoże ciemne</td><td class="m">#F3F1EB</td><td class="m">--color-text-light</td></tr>
+      <tr><td>Litery <code>e</code>, <code>x</code> oraz człon <code>Danaco</code> — podłoże jasne</td><td class="m">#1A4D2E</td><td class="m">--color-brand-700</td></tr>
+      <tr><td>Człon <code>Danaco</code> na tle ciemnym</td><td class="m">#4FA87D</td><td class="m">--color-brand-400</td></tr>
+      <tr><td>Mono czarny / biały</td><td class="m">#000000 / #FFFFFF</td><td class="m">—</td></tr>
+    </table></div>
+  </figure>
+
+  <h3 class="punkt"><span class="nr">5.2</span> Skala marki</h3>
+  <figure>
+    <div class="siatka" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,96px),1fr))">
+      <div><div style="height:56px;border-radius:8px;background:#F0F7F3;border:1px solid #E8E5DD"></div><figcaption style="margin-top:6px">50 · F0F7F3</figcaption></div>
+      <div><div style="height:56px;border-radius:8px;background:#D9EDDF"></div><figcaption style="margin-top:6px">100 · D9EDDF</figcaption></div>
+      <div><div style="height:56px;border-radius:8px;background:#B3DBBF"></div><figcaption style="margin-top:6px">200 · B3DBBF</figcaption></div>
+      <div><div style="height:56px;border-radius:8px;background:#7CC29A"></div><figcaption style="margin-top:6px">300 · 7CC29A</figcaption></div>
+      <div><div style="height:56px;border-radius:8px;background:#4FA87D"></div><figcaption style="margin-top:6px">400 · 4FA87D</figcaption></div>
+      <div><div style="height:56px;border-radius:8px;background:#3D8B66"></div><figcaption style="margin-top:6px">500 · 3D8B66</figcaption></div>
+      <div><div style="height:56px;border-radius:8px;background:#2D6B48"></div><figcaption style="margin-top:6px">600 · 2D6B48</figcaption></div>
+      <div><div style="height:56px;border-radius:8px;background:#1A4D2E"></div><figcaption style="margin-top:6px">700 · 1A4D2E</figcaption></div>
+      <div><div style="height:56px;border-radius:8px;background:#133A22;--znak-rama:#AE8A38;color:var(--light)"></div><figcaption style="margin-top:6px">800 · 133A22</figcaption></div>
+      <div><div style="height:56px;border-radius:8px;background:#0C1F14;--znak-rama:#AE8A38;color:var(--light)"></div><figcaption style="margin-top:6px">900 · 0C1F14</figcaption></div>
+      <div><div style="height:56px;border-radius:8px;background:#C49E4A"></div><figcaption style="margin-top:6px">gold-hover</figcaption></div>
+      <div><div style="height:56px;border-radius:8px;background:#AE8A38"></div><figcaption style="margin-top:6px">gold</figcaption></div>
+      <div><div style="height:56px;border-radius:8px;background:#8C6F2D"></div><figcaption style="margin-top:6px">gold-dark</figcaption></div>
+      <div><div style="height:56px;border-radius:8px;background:#6E5724"></div><figcaption style="margin-top:6px">gold-darker</figcaption></div>
+    </div>
+    <figcaption>Dziesięć stopni zieleni i cztery stopnie złota — warstwa wspólna rodziny.</figcaption>
+  </figure>
+
+  <h3 class="punkt"><span class="nr">5.3</span> Pary tło / znak z pomiarem kontrastu</h3>
+  <p>Wartości zmierzone niezależnie z tokenów źródłowych (WCAG 2.1, próg 3 : 1 dla grafiki, 4,5 : 1 dla tekstu).
+    Pomiar wykonuje <code>narzedzia/generuj.py</code> przy każdym wydaniu tokenów — tablica nie jest przepisywana ręcznie.</p>
+  <figure class="przezroczysta">
+    <div class="przewin"><table>
+      <tr><th>Para</th><th>Próbka</th><th>Kontrast</th><th>Ocena</th></tr>
+      <tr><td>krem na kaflu</td><td><span style="background:#0C1F14;color:#F3F1EB;padding:3px 12px;border-radius:5px;font-family:var(--disp);font-weight:700;--znak-rama:#AE8A38;color:var(--light)">Aa</span></td><td class="m tnum">15,22 : 1</td><td class="dobrze">spełnia</td></tr>
+      <tr><td>brand-400 na kaflu</td><td><span style="background:#0C1F14;color:#4FA87D;padding:3px 12px;border-radius:5px;font-family:var(--disp);font-weight:700;--znak-rama:#AE8A38;color:var(--light)">Aa</span></td><td class="m tnum">5,92 : 1</td><td class="dobrze">spełnia</td></tr>
+      <tr><td>złoto na kaflu</td><td><span style="background:#0C1F14;color:#AE8A38;padding:3px 12px;border-radius:5px;font-family:var(--disp);font-weight:700;--znak-rama:#AE8A38;color:var(--light)">Aa</span></td><td class="m tnum">5,31 : 1</td><td class="dobrze">spełnia</td></tr>
+      <tr><td>brand-700 na bieli</td><td><span style="background:#FFFFFF;color:#1A4D2E;padding:3px 12px;border-radius:5px;font-family:var(--disp);font-weight:700">Aa</span></td><td class="m tnum">9,79 : 1</td><td class="dobrze">spełnia</td></tr>
+      <tr><td>brand-700 na kremie</td><td><span style="background:#F3F1EB;color:#1A4D2E;padding:3px 12px;border-radius:5px;font-family:var(--disp);font-weight:700">Aa</span></td><td class="m tnum">8,67 : 1</td><td class="dobrze">spełnia</td></tr>
+      <tr><td>złoto na bieli</td><td><span aria-hidden="true" style="background:#FFFFFF;color:#AE8A38;padding:3px 12px;border-radius:5px;font-family:var(--disp);font-weight:700">Aa</span></td><td class="m tnum">3,23 : 1</td><td class="dobrze">spełnia · tylko grafika</td></tr>
+      <tr><td>złoto marki na kremie</td><td><span aria-hidden="true" style="background:#F3F1EB;color:#AE8A38;padding:3px 12px;border-radius:5px;font-family:var(--disp);font-weight:700">Aa</span></td><td class="m tnum">2,86 : 1</td><td class="zle">nie spełnia</td></tr>
+      <tr><td>złoto ciemne na kremie</td><td><span aria-hidden="true" style="background:#F3F1EB;color:#8C6F2D;padding:3px 12px;border-radius:5px;font-family:var(--disp);font-weight:700">Aa</span></td><td class="m tnum">4,20 : 1</td><td class="dobrze">spełnia</td></tr>
+      <tr><td>złoto ciemne na bieli</td><td><span aria-hidden="true" style="background:#FFFFFF;color:#8C6F2D;padding:3px 12px;border-radius:5px;font-family:var(--disp);font-weight:700">Aa</span></td><td class="m tnum">4,74 : 1</td><td class="dobrze">spełnia</td></tr>
+    </table></div>
+  </figure>
+  <div class="norma twarda"><b class="znacznik">[NIENEGOCJOWALNE]</b>
+    <p>Na podłożu jasnym znak występuje w złocie ciemnym <code>#8C6F2D</code>. Złoto marki
+      <code>#AE8A38</code> na kremie daje 2,86 : 1 i jest zabronione — zarówno w znaku, jak i w tekście,
+      w każdym rozmiarze.</p></div>
+
+  <h3 class="punkt"><span class="nr">5.4</span> Rozszerzenie właściwe bazie prawnej</h3>
+  <p>Cztery barwy stanu prawnego to jedyne rozszerzenie palety w Danaco LEX. Są zarezerwowane dla informacji
+    o obowiązywaniu jednostki redakcyjnej i nie wolno ich użyć zdobniczo.</p>
+  <figure>
+    <div class="rzad">
+      <span style="display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:5px 12px;border-radius:999px;background:rgba(45,107,72,.10);color:#2D6B48"><i style="width:6px;height:6px;border-radius:50%;background:currentColor"></i>obowiązujący</span>
+      <span style="display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:5px 12px;border-radius:999px;background:rgba(196,57,42,.10);color:#C4392A"><i style="width:6px;height:6px;border-radius:50%;background:currentColor"></i>uchylony</span>
+      <span style="display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:5px 12px;border-radius:999px;background:rgba(174,138,56,.14);color:#6E5724"><i style="width:6px;height:6px;border-radius:50%;background:currentColor"></i>wchodzi w życie</span>
+      <span style="display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:5px 12px;border-radius:999px;background:rgba(95,113,104,.10);color:#5F7168"><i style="width:6px;height:6px;border-radius:50%;background:currentColor"></i>wersja archiwalna</span>
+    </div>
+    <figcaption>Stan nigdy nie jest przekazywany samą barwą — zawsze towarzyszy mu słowo.</figcaption>
+  </figure>
+</section>
+
+<section class="rozdzial" id="r6">
+  <p class="eyebrow">Rozdział 6</p>
+  <h2>Materiał i druk</h2>
+  <p class="lead">Na ekranie złoto jest wartością <code>#AE8A38</code>. W druku jest materiałem — i to materiał,
+    nie wartość, decyduje o wrażeniu marki na nośniku fizycznym.</p>
+
+  <h3 class="punkt"><span class="nr">6.1</span> Wzorce barwy</h3>
+  <figure class="przezroczysta">
+    <div class="przewin"><table>
+      <tr><th>Barwa</th><th>Ekran</th><th>Druk offsetowy</th><th>Folia</th></tr>
+      <tr><td>Zieleń marki (kafel)</td><td class="m">#0C1F14</td><td class="m">Pantone 5535 C</td><td class="m">—</td></tr>
+      <tr><td>Zieleń wiodąca</td><td class="m">#2D6B48</td><td class="m">Pantone 7729 C</td><td class="m">—</td></tr>
+      <tr><td>Złoto</td><td class="m">#AE8A38</td><td class="m">Pantone 872 C</td><td class="m">Kurz Luxor 220</td></tr>
+      <tr><td>Krem podłoża</td><td class="m">#F3F1EB</td><td class="m">papier barwiony w masie</td><td class="m">—</td></tr>
+    </table></div>
+    <figcaption>Wzorzec barwy złota jest fizyczny. Odwzorowanie na monitorze nie jest podstawą reklamacji druku.</figcaption>
+  </figure>
+  <div class="norma twarda"><b class="znacznik">[NIENEGOCJOWALNE]</b>
+    <p>Barwa przekazywana drukarni jest zawsze wzorcem Pantone, nigdy recepturą procesową. Rozkład na farby procesowe należy do drukarni i nie jest wartością wiążącą tej księgi — zależy od maszyny, podłoża i warunków suszenia, których księga nie zna. Odbitkę próbną ocenia się wobec wachlarza, nie wobec monitora.</p></div>
+  <div class="norma"><b class="znacznik">[REGUŁA]</b>
+    <p>Numery w tablicy 6.1 są propozycją do potwierdzenia wachlarzem Pantone Solid Coated i Uncoated na wybranym podłożu, przy pierwszym zleceniu. Numer przyjęty z monitora nie jest ustaleniem. Złoto Pantone 872 C jest barwą metaliczną i nie ma odpowiednika procesowego: tam, gdzie farba dodatkowa nie wchodzi w grę, złoto wychodzi jako folia albo jako barwa zastępcza z adnotacją, że nie jest to barwa marki.</p></div>
+
+  <h3 class="punkt"><span class="nr">6.2</span> Zabiegi uszlachetniające</h3>
+  <div class="norma"><b class="znacznik">[REGUŁA]</b>
+    <p>Folia na gorąco — wyłącznie na ramie znaku i na napisie, nigdy na tle ani na tekście bieżącym.
+      Tłoczenie ślepe — wyłącznie na sygnecie, głębokość 0,4 mm, matryca mosiężna.
+      Lakier wybiórczy matowy — wyłącznie jako pole pod znakiem na okładkach.</p></div>
+  <figure class="ciemna">
+    <div class="siatka">
+      <div style="background:#0C1F14;border-radius:10px;padding:26px 14px;text-align:center;--znak-rama:#AE8A38;color:var(--light)">
+        <span style="font-family:var(--disp);font-weight:700;font-size:36px;background:linear-gradient(102deg,#6E5724,#C9AC63 18%,#F5E7C2 34%,#AE8A38 50%,#7B6026 62%,#E4CB8C 78%,#F0DCA8 88%,#8C6F2D);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent">LEX</span>
+        <figcaption style="margin-top:10px">folia Kurz Luxor 220</figcaption></div>
+      <div style="background:#14261B;border-radius:10px;padding:26px 14px;text-align:center;--znak-rama:#AE8A38;color:var(--light)">
+        <svg viewBox="0 -78 175 104" width="128" height="76" role="img" aria-label="Okaz uszlachetnienia: napis LEX"><g fill="#14261B" style="filter:drop-shadow(0 1px 0 rgba(0,0,0,.55)) drop-shadow(0 -1px 0 rgba(255,255,255,.10))"><path d="M213 543V85Q213 61 217.0 48.5Q221 36 233.5 32.0Q246 28 270 28H304Q382 28 439.0 70.0Q496 112 515 182Q516 185 521.0 184.0Q526 183 526 180Q523 147 520.0 100.5Q517 54 517 15Q517 0 502 0H30Q28 0 28.0 6.0Q28 12 30 12Q61 12 76.0 17.0Q91 22 96.5 37.0Q102 52 102 81V544Q102 573 96.5 587.5Q91 602 76.0 607.5Q61 613 30 613Q28 613 28.0 619.0Q28 625 30 625Q54 625 87.5 623.5Q121 622 157 622Q195 622 227.0 623.5Q259 625 284 625Q287 625 287.0 619.0Q287 613 284 613Q254 613 238.5 607.5Q223 602 218.0 587.0Q213 572 213 543Z" transform="translate(0.00 0) scale(0.100000 -0.100000)"/><path d="M483 0H41Q38 0 38.0 6.0Q38 12 41 12Q72 12 87.0 17.0Q102 22 107.0 37.0Q112 52 112 81V544Q112 573 107.0 587.5Q102 602 87.0 607.5Q72 613 41 613Q38 613 38.0 619.0Q38 625 41 625H465Q475 625 475 616L477 483Q477 481 472.0 480.0Q467 479 465 482Q449 541 411.0 568.5Q373 596 311 596H281Q261 596 248.0 590.5Q235 585 229.0 573.0Q223 561 223 543V85Q223 66 228.0 53.0Q233 40 243.0 34.0Q253 28 269 28H302Q380 28 427.0 60.0Q474 92 496 159Q497 162 502.5 160.5Q508 159 508 157Q504 128 501.0 88.5Q498 49 498 15Q498 0 483 0ZM427 223Q427 264 396.0 287.5Q365 311 305 311H170V339H306Q365 339 395.5 359.5Q426 380 426 415Q426 418 431.5 418.0Q437 418 437 415Q437 382 436.5 363.5Q436 345 436 325Q436 300 437.5 276.0Q439 252 439 223Q439 221 433.0 221.0Q427 221 427 223Z" transform="translate(54.50 0) scale(0.100000 -0.100000)"/><path d="M404 0Q401 0 401.0 6.0Q401 12 404 12Q423 12 433.5 19.5Q444 27 428 51L117 533Q89 577 64.5 595.0Q40 613 12 613Q9 613 9.0 619.0Q9 625 12 625Q32 625 54.5 623.5Q77 622 97 622Q140 622 176.5 623.5Q213 625 241 625Q243 625 243.0 619.0Q243 613 241 613Q222 613 211.0 606.0Q200 599 216 573L533 83Q558 46 584.0 29.0Q610 12 644 12Q647 12 647.0 6.0Q647 0 644 0Q622 0 595.5 1.0Q569 2 539 2Q496 2 464.0 1.0Q432 0 404 0ZM5 0Q2 0 2.0 6.0Q2 12 5 12Q34 12 78.5 43.0Q123 74 175 146L298 312L316 298L205 140Q163 81 166.0 46.5Q169 12 218 12Q220 12 220.0 6.0Q220 0 218 0Q189 0 163.0 1.0Q137 2 94 2Q66 2 48.5 1.0Q31 0 5 0ZM335 312 317 326 428 484Q470 544 467.0 578.5Q464 613 415 613Q413 613 413.0 619.0Q413 625 415 625Q444 625 470.0 623.5Q496 622 539 622Q568 622 585.5 623.5Q603 625 628 625Q631 625 631.0 619.0Q631 613 628 613Q599 613 554.5 581.5Q510 550 457 478Z" transform="translate(109.70 0) scale(0.100000 -0.100000)"/></g></svg>
+        <figcaption style="margin-top:10px">tłoczenie ślepe 0,4 mm</figcaption></div>
+      <div style="background:#0C1F14;border-radius:10px;padding:26px 14px;text-align:center;--znak-rama:#AE8A38;color:var(--light)">
+        <svg viewBox="0 -78 175 104" width="128" height="76" role="img" aria-label="Okaz uszlachetnienia: napis LEX"><g fill="#0F2417" style="filter:drop-shadow(0 0 1px rgba(243,241,235,.3))"><path d="M213 543V85Q213 61 217.0 48.5Q221 36 233.5 32.0Q246 28 270 28H304Q382 28 439.0 70.0Q496 112 515 182Q516 185 521.0 184.0Q526 183 526 180Q523 147 520.0 100.5Q517 54 517 15Q517 0 502 0H30Q28 0 28.0 6.0Q28 12 30 12Q61 12 76.0 17.0Q91 22 96.5 37.0Q102 52 102 81V544Q102 573 96.5 587.5Q91 602 76.0 607.5Q61 613 30 613Q28 613 28.0 619.0Q28 625 30 625Q54 625 87.5 623.5Q121 622 157 622Q195 622 227.0 623.5Q259 625 284 625Q287 625 287.0 619.0Q287 613 284 613Q254 613 238.5 607.5Q223 602 218.0 587.0Q213 572 213 543Z" transform="translate(0.00 0) scale(0.100000 -0.100000)"/><path d="M483 0H41Q38 0 38.0 6.0Q38 12 41 12Q72 12 87.0 17.0Q102 22 107.0 37.0Q112 52 112 81V544Q112 573 107.0 587.5Q102 602 87.0 607.5Q72 613 41 613Q38 613 38.0 619.0Q38 625 41 625H465Q475 625 475 616L477 483Q477 481 472.0 480.0Q467 479 465 482Q449 541 411.0 568.5Q373 596 311 596H281Q261 596 248.0 590.5Q235 585 229.0 573.0Q223 561 223 543V85Q223 66 228.0 53.0Q233 40 243.0 34.0Q253 28 269 28H302Q380 28 427.0 60.0Q474 92 496 159Q497 162 502.5 160.5Q508 159 508 157Q504 128 501.0 88.5Q498 49 498 15Q498 0 483 0ZM427 223Q427 264 396.0 287.5Q365 311 305 311H170V339H306Q365 339 395.5 359.5Q426 380 426 415Q426 418 431.5 418.0Q437 418 437 415Q437 382 436.5 363.5Q436 345 436 325Q436 300 437.5 276.0Q439 252 439 223Q439 221 433.0 221.0Q427 221 427 223Z" transform="translate(54.50 0) scale(0.100000 -0.100000)"/><path d="M404 0Q401 0 401.0 6.0Q401 12 404 12Q423 12 433.5 19.5Q444 27 428 51L117 533Q89 577 64.5 595.0Q40 613 12 613Q9 613 9.0 619.0Q9 625 12 625Q32 625 54.5 623.5Q77 622 97 622Q140 622 176.5 623.5Q213 625 241 625Q243 625 243.0 619.0Q243 613 241 613Q222 613 211.0 606.0Q200 599 216 573L533 83Q558 46 584.0 29.0Q610 12 644 12Q647 12 647.0 6.0Q647 0 644 0Q622 0 595.5 1.0Q569 2 539 2Q496 2 464.0 1.0Q432 0 404 0ZM5 0Q2 0 2.0 6.0Q2 12 5 12Q34 12 78.5 43.0Q123 74 175 146L298 312L316 298L205 140Q163 81 166.0 46.5Q169 12 218 12Q220 12 220.0 6.0Q220 0 218 0Q189 0 163.0 1.0Q137 2 94 2Q66 2 48.5 1.0Q31 0 5 0ZM335 312 317 326 428 484Q470 544 467.0 578.5Q464 613 415 613Q413 613 413.0 619.0Q413 625 415 625Q444 625 470.0 623.5Q496 622 539 622Q568 622 585.5 623.5Q603 625 628 625Q631 625 631.0 619.0Q631 613 628 613Q599 613 554.5 581.5Q510 550 457 478Z" transform="translate(109.70 0) scale(0.100000 -0.100000)"/></g></svg>
+        <figcaption style="margin-top:10px">lakier wybiórczy matowy</figcaption></div>
+    </div>
+    <figcaption>Symulacja poglądowa trzech zabiegów na papierze barwionym w masie.</figcaption>
+  </figure>
+
+  <h3 class="punkt"><span class="nr">6.3</span> Podłoża</h3>
+  <p>Papier firmowy: 100 g niepowlekany, odcień kremowy. Wizytówka: 350 g barwiony w masie, zieleń.
+    Teczka: 300 g barwiony w masie, zieleń, nadruk motywu graficznego w kryciu 12 %.
+    Materiały wystawiennicze: baner 510 g matowy — folia i lakier nie występują na nośnikach wielkoformatowych.</p>
+</section>
+
+<section class="rozdzial" id="r7">
+  <p class="eyebrow">Rozdział 7</p>
+  <h2>Typografia</h2>
+  <p class="lead">Trzy kroje, trzy rozłączne role. Trzecia rola — krój danych prawnych — jest właściwa wyłącznie
+    Danaco LEX i nie występuje w marce siostrzanej.</p>
+
+  <h3 class="punkt"><span class="nr">7.1</span> Przypisanie ról</h3>
+  <div class="norma"><b class="znacznik">[NIENEGOCJOWALNE]</b>
+    <p>Cormorant Garamond — znak, tytuły, nagłówki odpowiedzi. Plus Jakarta Sans — interfejs, treść bieżąca,
+      deskryptor. IBM Plex Mono — dane prawne: sygnatury, oznaczenia jednostek redakcyjnych, pozycje dzienników, daty wersji.
+      Krój nie przechodzi między rolami. Sygnatura złożona krojem proporcjonalnym jest błędem, nie wyborem.</p></div>
+  <figure>
+    <div style="width:100%;border-bottom:1px solid var(--bd-sub);padding-bottom:18px">
+      <figcaption style="text-align:left;margin-bottom:8px">Cormorant Garamond · 400 / 600 / 700 / 600 kursywa</figcaption>
+      <p style="font-family:var(--disp);font-size:46px;line-height:1.04;margin:0;color:var(--ink);max-width:none">Ustawa z dnia<br><b>23 kwietnia 1964</b> <i style="color:var(--gold-dark)">Kodeks cywilny</i></p>
+      <p style="font-family:var(--disp);font-size:17px;color:var(--ink3);margin:10px 0 0">ĄĆĘŁŃÓŚŹŻ ąćęłńóśźż 0123456789 § ¶ № „polskie cudzysłowy”</p>
+    </div>
+    <div style="width:100%;border-bottom:1px solid var(--bd-sub);padding-bottom:18px">
+      <figcaption style="text-align:left;margin-bottom:8px">Plus Jakarta Sans · 400 / 500 / 600 / 700</figcaption>
+      <p style="font-size:16px;margin:0;color:var(--ink2);max-width:62ch">Wyszukiwarka odpowiada zdaniami, ale każde zdanie prowadzi do jednostki redakcyjnej. Nie zastępuje lektury aktu — skraca drogę do właściwego przepisu.</p>
+      <p style="font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-darker);margin:12px 0 0">Deskryptor · wersaliki 0,16 em</p>
+    </div>
+    <div style="width:100%">
+      <figcaption style="text-align:left;margin-bottom:8px">IBM Plex Mono · 400 / 500 / 600 · dane prawne</figcaption>
+      <p class="tnum" style="font-family:var(--mono);font-size:13.5px;line-height:1.95;margin:0;color:var(--ink)">Dz.U. 1964 nr 16 poz. 93<br>art. 118 KC · art. 120 § 1 KC<br>III CZP 45/19 · V ACa 1043/21<br>obowiązuje od 2018-07-09</p>
+    </div>
+    <figcaption>Okaz trzech krojów w rolach wiążących. Wszystkie na licencji SIL OFL 1.1.</figcaption>
+  </figure>
+
+  <h3 class="punkt"><span class="nr">7.2</span> Skala i miara kolumny</h3>
+  <figure class="przezroczysta">
+    <div class="przewin"><table>
+      <tr><th>Rola</th><th>Krój</th><th>Stopień</th><th>Interlinia</th><th>Miara</th></tr>
+      <tr><td>Tytuł ekranu otwarcia</td><td class="m">Cormorant 700</td><td class="m tnum">46–104 px</td><td class="m tnum">0,92</td><td class="m">16 słów</td></tr>
+      <tr><td>Nagłówek działu</td><td class="m">Cormorant 700</td><td class="m tnum">30–46 px</td><td class="m tnum">1,04</td><td class="m">—</td></tr>
+      <tr><td>Nagłówek odpowiedzi</td><td class="m">Cormorant 700</td><td class="m tnum">24 px</td><td class="m tnum">1,20</td><td class="m tnum">62ch</td></tr>
+      <tr><td>Treść jednostki redakcyjnej</td><td class="m">Plus Jakarta 400</td><td class="m tnum">16 px</td><td class="m tnum">1,70</td><td class="m tnum">68ch</td></tr>
+      <tr><td>Treść odpowiedzi</td><td class="m">Plus Jakarta 400</td><td class="m tnum">15 px</td><td class="m tnum">1,70</td><td class="m tnum">62ch</td></tr>
+      <tr><td>Interfejs</td><td class="m">Plus Jakarta 500/600</td><td class="m tnum">13–14 px</td><td class="m tnum">1,45</td><td class="m">—</td></tr>
+      <tr><td>Oznaczenie jednostki</td><td class="m">IBM Plex Mono 500</td><td class="m tnum">11,5 px</td><td class="m tnum">1,40</td><td class="m">—</td></tr>
+      <tr><td>Przypis i metryka</td><td class="m">IBM Plex Mono 400</td><td class="m tnum">10,5 px</td><td class="m tnum">1,50</td><td class="m">—</td></tr>
+    </table></div>
+    <figcaption>Miara kolumny jest dwuwartościowa: 68ch dla aktu, 62ch dla odpowiedzi gęściej przetykanej kotwicami.</figcaption>
+  </figure>
+
+  <h3 class="punkt"><span class="nr">7.3</span> Zasady składu polskiego</h3>
+  <div class="norma"><b class="znacznik">[REGUŁA]</b>
+    <p>Cudzysłowy polskie „ ”. Półpauza z odstępami jako myślnik zdaniowy — nigdy dywiz.
+      Spacja nierozdzielająca po jednoliterowych spójnikach i przed jednostkami: <code>art.&nbsp;118</code>,
+      <code>§&nbsp;1</code>, <code>3&nbsp;lata</code>. Numery pozycji dzienników bez łamania wiersza.</p></div>
+</section>
+
+<section class="rozdzial" id="r8">
+  <p class="eyebrow">Rozdział 8</p>
+  <h2>Motyw graficzny</h2>
+  <p class="lead">Marka prawnicza potrzebuje własnego wzoru, którego nie da się pobrać z biblioteki zdjęć.
+    Motyw Danaco LEX jest krzywą giloszową liczoną z funkcji parametrycznej — z tej samej rodziny wzorów,
+    którą znaczy się papiery wartościowe i dokumenty urzędowe.</p>
+
+  <h3 class="punkt"><span class="nr">8.1</span> Funkcja</h3>
+  <p>Dla warstwy <i>i</i> z <i>n</i> warstw, promienia bazowego <i>R</i>, liczby ramion <i>k</i> i mimośrodu <i>e</i>:</p>
+  <figure class="przezroczysta">
+    <pre style="font-family:var(--mono);font-size:12px;margin:0;width:100%;overflow-x:auto;color:var(--ink2)">t = i / n
+r = R · (1 − t · zbieżność)
+m(a) = r · (1 + e · cos(k·a + 2π·t))
+x(a) = cx + m(a) · cos(a + 0,22·t)
+y(a) = cy + m(a) · sin(a + 0,22·t) · spłaszczenie</pre>
+    <figcaption>Wzór motywu. Parametry są tokenami — nie wartościami wpisywanymi w pliku graficznym.</figcaption>
+  </figure>
+
+  <h3 class="punkt"><span class="nr">8.2</span> Parametry wiążące</h3>
+  <figure class="przezroczysta">
+    <div class="przewin"><table>
+      <tr><th>Zastosowanie</th><th>Ramion <i>k</i></th><th>Mimośród <i>e</i></th><th>Warstw <i>n</i></th><th>Barwa</th><th>Krycie</th></tr>
+      <tr><td>Okładka i materiały nadrzędne</td><td class="m tnum">7</td><td class="m tnum">0,30</td><td class="m tnum">30</td><td class="m">złoto</td><td class="m tnum">10–32 %</td></tr>
+      <tr><td>Tło ekranu i znak wodny</td><td class="m tnum">11</td><td class="m tnum">0,24</td><td class="m tnum">24</td><td class="m">brand-400</td><td class="m tnum">10–32 %</td></tr>
+      <tr><td>Nadruk teczki i papeterii</td><td class="m tnum">9</td><td class="m tnum">0,28</td><td class="m tnum">20</td><td class="m">złoto</td><td class="m tnum">12 %</td></tr>
+    </table></div>
+  </figure>
+  <figure class="ciemna">
+    <div style="position:relative;width:100%;aspect-ratio:16/6;border-radius:10px;overflow:hidden;background:#0C1F14;--znak-rama:#AE8A38;color:var(--light)">
+      <canvas id="km-gilosz" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"></canvas>
+      <div style="position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(60% 70% at 50% 50%,rgba(12,31,20,.68),rgba(12,31,20,.92))">
+        <span style="font-family:var(--disp);font-weight:700;font-size:clamp(24px,4vw,44px);color:#F3F1EB">Danaco <span style="color:#C49E4A">LEX</span></span>
+      </div>
+    </div>
+    <figcaption>Motyw w zastosowaniu okładkowym; wzór liczony na kanwie z parametrów z tablicy 8.2.</figcaption>
+  </figure>
+  <div class="norma"><b class="znacznik">[REGUŁA]</b>
+    <p>Motyw nigdy nie występuje pod tekstem czytanym ani pod znakiem bez przyciemnienia pola do krycia
+      nie mniejszego niż 68 %. Do druku motyw wychodzi jako krzywe, nie jako obraz rastrowy.</p></div>
+</section>
+<section class="rozdzial" id="r9">
+  <p class="eyebrow">Rozdział 9</p>
+  <h2>Ikonografia</h2>
+  <p class="lead">Zestaw rysowany na siatce 24 z linią 1,6 i zaokrągleniem końców — te same wartości, które ma
+    rama znaku po przeskalowaniu do tej siatki.</p>
+
+  <h3 class="punkt"><span class="nr">9.1</span> Geometria</h3>
+  <div class="norma"><b class="znacznik">[REGUŁA]</b>
+    <p>Siatka 24 × 24, pole bezpieczne 1 jednostka z każdej strony, linia 1,6, końce i łączenia zaokrąglone,
+      promień narożnika kształtu 2. Ikony są jednobarwne i dziedziczą barwę tekstu (<code>currentColor</code>).</p></div>
+
+  <h3 class="punkt"><span class="nr">9.2</span> Pojęcia właściwe bazie prawnej</h3>
+  <p>Biblioteki ogólne nie mają znaków dla pojęć, którymi ta baza operuje. Zestaw własny obejmuje: jednostkę redakcyjną,
+    wersję czasową, tezę orzeczenia, kotwicę źródła, akt uchylony, akt wchodzący w życie, porównanie brzmień,
+    zakres wyszukiwania, gęstość widoku.</p>
+  <figure>
+    <div class="siatka" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,104px),1fr))">
+      <figure style="border:0;background:none;padding:0;margin:0;gap:7px"><svg class="lx-ikona" viewBox="0 0 24 24" style="--lx-ikona-bok:30px;color:#1A4D2E" aria-hidden="true"><use href="#lx-ikona-akt"/></svg><figcaption>akt</figcaption></figure>
+      <figure style="border:0;background:none;padding:0;margin:0;gap:7px"><svg class="lx-ikona" viewBox="0 0 24 24" style="--lx-ikona-bok:30px;color:#1A4D2E" aria-hidden="true"><use href="#lx-ikona-jednostka"/></svg><figcaption>jednostka</figcaption></figure>
+      <figure style="border:0;background:none;padding:0;margin:0;gap:7px"><svg class="lx-ikona" viewBox="0 0 24 24" style="--lx-ikona-bok:30px;color:#1A4D2E" aria-hidden="true"><use href="#lx-ikona-wersja"/></svg><figcaption>wersja</figcaption></figure>
+      <figure style="border:0;background:none;padding:0;margin:0;gap:7px"><svg class="lx-ikona" viewBox="0 0 24 24" style="--lx-ikona-bok:30px;color:#1A4D2E" aria-hidden="true"><use href="#lx-ikona-obowiazuje"/></svg><figcaption>obowiązuje</figcaption></figure>
+      <figure style="border:0;background:none;padding:0;margin:0;gap:7px"><svg class="lx-ikona" viewBox="0 0 24 24" style="--lx-ikona-bok:30px;color:#C4392A" aria-hidden="true"><use href="#lx-ikona-uchylony"/></svg><figcaption>uchylony</figcaption></figure>
+      <figure style="border:0;background:none;padding:0;margin:0;gap:7px"><svg class="lx-ikona" viewBox="0 0 24 24" style="--lx-ikona-bok:30px;color:#1A4D2E" aria-hidden="true"><use href="#lx-ikona-kotwica"/></svg><figcaption>kotwica</figcaption></figure>
+      <figure style="border:0;background:none;padding:0;margin:0;gap:7px"><svg class="lx-ikona" viewBox="0 0 24 24" style="--lx-ikona-bok:30px;color:#1A4D2E" aria-hidden="true"><use href="#lx-ikona-orzeczenie"/></svg><figcaption>orzeczenie</figcaption></figure>
+      <figure style="border:0;background:none;padding:0;margin:0;gap:7px"><svg class="lx-ikona" viewBox="0 0 24 24" style="--lx-ikona-bok:30px;color:#1A4D2E" aria-hidden="true"><use href="#lx-ikona-porownanie"/></svg><figcaption>porównanie</figcaption></figure>
+      <figure style="border:0;background:none;padding:0;margin:0;gap:7px"><svg class="lx-ikona" viewBox="0 0 24 24" style="--lx-ikona-bok:30px;color:#1A4D2E" aria-hidden="true"><use href="#lx-ikona-szukaj"/></svg><figcaption>szukaj</figcaption></figure>
+      <figure style="border:0;background:none;padding:0;margin:0;gap:7px"><svg class="lx-ikona" viewBox="0 0 24 24" style="--lx-ikona-bok:30px;color:#1A4D2E" aria-hidden="true"><use href="#lx-ikona-gestosc"/></svg><figcaption>gęstość</figcaption></figure>
+      <figure style="border:0;background:none;padding:0;margin:0;gap:7px"><svg class="lx-ikona" viewBox="0 0 24 24" style="--lx-ikona-bok:30px;color:#6E5724" aria-hidden="true"><use href="#lx-ikona-wejdzie-w-zycie"/></svg><figcaption>wchodzi w życie</figcaption></figure>
+      <figure style="border:0;background:none;padding:0;margin:0;gap:7px"><svg class="lx-ikona" viewBox="0 0 24 24" style="--lx-ikona-bok:30px;color:#1A4D2E" aria-hidden="true"><use href="#lx-ikona-zakres"/></svg><figcaption>zakres</figcaption></figure>
+    </div>
+    <figcaption>Dwanaście z czterdziestu dziewięciu znaków zestawu. Pełny wykaz w pliku <code>ikony/WYKAZ.md</code>.</figcaption>
+  </figure>
+  <div class="norma twarda"><b class="znacznik">[NIENEGOCJOWALNE]</b>
+    <p>Ikona nie zastępuje etykiety w nawigacji prawnej. Występuje obok słowa, nigdy zamiast słowa.
+      Pomyłka użytkownika w wyborze zakresu wyszukiwania kosztuje go dostęp do właściwego przepisu.</p></div>
+</section>
+
+<section class="rozdzial" id="r10">
+  <p class="eyebrow">Rozdział 10</p>
+  <h2>Obraz i ton głosu</h2>
+
+  <h3 class="punkt"><span class="nr">10.1</span> Kierunek obrazu</h3>
+  <p>Marka siostrzana używa fotografii w niskim kluczu, wtopionej w zieleń. Danaco LEX dziedziczy krzywą tonalną
+    i sposób wtopienia, zmienia motyw: zamiast alegorii sprawiedliwości — <b>materia dokumentu</b>: krawędzie kart,
+    grzbiety tomów, faktura papieru, cień żaluzji na blacie.</p>
+  <div class="norma"><b class="znacznik">[REGUŁA]</b>
+    <p>Krycie fotografii nie przekracza 24 % na tle kafla. Alegoria wyroku (waga, młotek, sala rozpraw) jest wykluczona —
+      baza nie rozstrzyga sporu, więc obraz nie może tego obiecywać. Wykluczone są też zdjęcia osób w togach.</p></div>
+  <figure class="ciemna">
+    <div class="siatka" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr))">
+      <div style="aspect-ratio:4/5;border-radius:10px;overflow:hidden;position:relative;background:linear-gradient(160deg,#16301F,#0C1F14)">
+        <svg viewBox="0 0 120 150" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><g stroke="#4FA87D" stroke-opacity=".34" stroke-width="1"><path d="M0 40H120M0 52H120M0 64H120M0 76H120M0 88H120"/></g><rect y="98" width="120" height="52" fill="#0C1F14" fill-opacity=".55"/></svg>
+        <figcaption style="position:absolute;left:9px;bottom:7px;color:var(--light3);text-align:left">krawędzie kart</figcaption></div>
+      <div style="aspect-ratio:4/5;border-radius:10px;overflow:hidden;position:relative;background:linear-gradient(20deg,#0C1F14,#1A4D2E)">
+        <svg viewBox="0 0 120 150" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><g fill="#0C1F14" fill-opacity=".5"><rect y="6" width="120" height="12"/><rect y="30" width="120" height="12"/><rect y="54" width="120" height="12"/><rect y="78" width="120" height="12"/><rect y="102" width="120" height="12"/><rect y="126" width="120" height="12"/></g></svg>
+        <figcaption style="position:absolute;left:9px;bottom:7px;color:var(--light3);text-align:left">cień żaluzji</figcaption></div>
+      <div style="aspect-ratio:4/5;border-radius:10px;overflow:hidden;position:relative;background:radial-gradient(80% 60% at 30% 20%,#25543A,#0C1F14)">
+        <svg style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><filter id="km-z"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="4"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#km-z)" opacity=".22"/></svg>
+        <figcaption style="position:absolute;left:9px;bottom:7px;color:var(--light3);text-align:left">faktura papieru</figcaption></div>
+    </div>
+    <figcaption>Trzy tory tematyczne kierunku obrazu — makiety, nie zdjęcia docelowe.</figcaption>
+  </figure>
+
+  <h3 class="punkt"><span class="nr">10.2</span> Ton głosu</h3>
+  <div class="norma twarda"><b class="znacznik">[NIENEGOCJOWALNE]</b>
+    <p>Trzy reguły twarde: nigdy nie obiecywać wyniku sprawy; zawsze podawać podstawę; nigdy nie nazywać
+      odpowiedzi „poradą prawną”.</p></div>
+  <figure class="przezroczysta">
+    <div class="przewin"><table>
+      <tr><th>Sytuacja</th><th class="dobrze">Tak</th><th class="zle">Nie</th></tr>
+      <tr><td>Wynik wyszukiwania</td><td>Znaleziono 4 jednostki redakcyjne odpowiadające pytaniu.</td><td>Oto Twoja odpowiedź prawna!</td></tr>
+      <tr><td>Przepis uchylony</td><td>Ten przepis został uchylony 30 czerwca 2025. Pokazujemy wersję archiwalną.</td><td>Przepis nieaktualny.</td></tr>
+      <tr><td>Brak trafień</td><td>Brak trafień. Spróbuj nazwy instytucji prawnej zamiast opisu sytuacji.</td><td>Nic nie znaleziono.</td></tr>
+      <tr><td>Ocena sprawy</td><td>Poniższe przepisy dotyczą opisanej sytuacji. Ocena sprawy wymaga znajomości okoliczności.</td><td>Masz duże szanse wygrać.</td></tr>
+      <tr><td>Granica systemu</td><td>Serwis nie udziela porad prawnych.</td><td>Nasza porada prawna dla Ciebie:</td></tr>
+    </table></div>
+    <figcaption>Pełny słownik obejmuje 40 komunikatów systemu wraz z wariantem skróconym na urządzenia mobilne.</figcaption>
+  </figure>
+</section>
+
+<section class="rozdzial" id="r11">
+  <p class="eyebrow">Rozdział 11</p>
+  <h2>Katalog naruszeń</h2>
+  <div class="norma twarda"><b class="znacznik">[NIENEGOCJOWALNE]</b>
+    <p>Katalog jest zamknięty i wiążący. Numeracja odpowiada rozdziałowi 7 księgi znaku.</p></div>
+  <figure>
+    <div class="siatka" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))">
+      <figure style="border:0;background:none;padding:0;margin:0;gap:8px"><svg viewBox="0 0 64 64" width="66" height="66" style="transform:scaleX(1.3)"><path d="M 11 8 H 53 A 3 3 0 0 1 56 11 V 53 A 3 3 0 0 1 53 56 H 11 A 3 3 0 0 1 8 53 V 11 A 3 3 0 0 1 11 8 Z" fill="none" stroke="var(--znak-rama)" stroke-width="2.2"/><text y="41.98" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="28"><tspan x="17.414" fill="var(--znak-rama)">l</tspan><tspan x="23.074" fill="currentColor">e</tspan><tspan x="33.862" fill="currentColor">x</tspan></text></svg><figcaption class="zle">1 · rozciąganie, ściskanie, obrót</figcaption></figure>
+      <figure style="border:0;background:none;padding:0;margin:0;gap:8px"><svg viewBox="0 0 64 64" width="66" height="66"><path d="M 11 8 H 53 A 3 3 0 0 1 56 11 V 53 A 3 3 0 0 1 53 56 H 11 A 3 3 0 0 1 8 53 V 11 A 3 3 0 0 1 11 8 Z" fill="none" stroke="var(--znak-rama)" stroke-width="2.2"/><text y="41.98" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="28"><tspan x="17.414" fill="currentColor">l</tspan><tspan x="23.074" fill="currentColor">e</tspan><tspan x="33.862" fill="currentColor">x</tspan></text></svg><figcaption class="zle">2 · złoto nie na pierwszej literze</figcaption></figure>
+      <figure style="border:0;background:none;padding:0;margin:0;gap:8px"><svg viewBox="0 0 64 64" width="66" height="66"><defs><filter id="km-cien"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity=".9"/></filter></defs><g filter="url(#km-cien)"><path d="M 11 8 H 53 A 3 3 0 0 1 56 11 V 53 A 3 3 0 0 1 53 56 H 11 A 3 3 0 0 1 8 53 V 11 A 3 3 0 0 1 11 8 Z" fill="none" stroke="var(--znak-rama)" stroke-width="2.2"/><text y="41.98" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="28"><tspan x="17.414" fill="var(--znak-rama)">l</tspan><tspan x="23.074" fill="currentColor">e</tspan><tspan x="33.862" fill="currentColor">x</tspan></text></g></svg><figcaption class="zle">3 · cień, poświata, efekt przestrzenny</figcaption></figure>
+      <figure style="border:0;background:none;padding:0;margin:0;gap:8px"><svg viewBox="0 0 64 64" width="66" height="66" data-okaz="naruszenie"><path d="M 11 8 H 53 A 3 3 0 0 1 56 11 V 53 A 3 3 0 0 1 53 56 H 11 A 3 3 0 0 1 8 53 V 11 A 3 3 0 0 1 11 8 Z" fill="none" stroke="var(--znak-rama)" stroke-width="2.2"/><text x="32" y="43" font-family="Verdana, sans-serif" font-weight="700" font-size="22" text-anchor="middle"><tspan fill="var(--znak-rama)">l</tspan><tspan fill="currentColor">ex</tspan></text></svg><figcaption class="zle">4 · obcy krój monogramu</figcaption></figure>
+      <figure style="border:0;background:none;padding:0;margin:0;gap:8px"><svg viewBox="0 0 64 64" width="66" height="66"><path d="M 11 8 H 53 A 3 3 0 0 1 56 11 V 53 A 3 3 0 0 1 53 56 H 11 A 3 3 0 0 1 8 53 V 11 A 3 3 0 0 1 11 8 Z" fill="none" stroke="#AE8A38" stroke-width="4.4"/><text y="41.98" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="28"><tspan x="17.414" fill="var(--znak-rama)">l</tspan><tspan x="23.074" fill="currentColor">e</tspan><tspan x="33.862" fill="currentColor">x</tspan></text></svg><figcaption class="zle">7 · zmiana grubości ramy</figcaption></figure>
+      <figure style="border:0;background:none;padding:0;margin:0;gap:8px;background:#F3F1EB;border-radius:8px;padding:8px"><svg viewBox="0 0 64 64" width="52" height="52"><path d="M 11 8 H 53 A 3 3 0 0 1 56 11 V 53 A 3 3 0 0 1 53 56 H 11 A 3 3 0 0 1 8 53 V 11 A 3 3 0 0 1 11 8 Z" fill="none" stroke="#AE8A38" stroke-width="2.2"/><text y="41.98" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="28" fill="#AE8A38"><tspan x="17.414">l</tspan><tspan x="23.074">e</tspan><tspan x="33.862">x</tspan></text></svg><figcaption class="zle">11 · złoto marki na podłożu jasnym</figcaption></figure>
+    </div>
+    <figcaption>Sześć z dwunastu naruszeń w postaci rysunkowej.</figcaption>
+  </figure>
+  <figure class="przezroczysta">
+    <div class="przewin"><table>
+      <tr><th style="width:38px">Nr</th><th>Naruszenie</th><th>Dlaczego</th></tr>
+      <tr><td class="m tnum">1</td><td>Rozciąganie, ściskanie, obrót</td><td>Zmienia proporcję ramy wobec liter — znak przestaje być tym samym znakiem.</td></tr>
+      <tr><td class="m tnum">2</td><td>Zmiana barw poza tablicą 5.1, w tym złoto na innej literze niż pierwsza</td><td>Złoto oznacza pierwszą literę w całej rodzinie; przesunięcie zrywa regułę rodzinną.</td></tr>
+      <tr><td class="m tnum">3</td><td>Gradient, cień, poświata, drugi obrys, efekt przestrzenny</td><td>Znak jest płaski w każdej reprodukcji; efekt niszczy reprodukcję jednobarwną.</td></tr>
+      <tr><td class="m tnum">4</td><td>Zmiana kroju monogramu, napisu lub deskryptora</td><td>Krój jest nośnikiem tożsamości rodziny, nie wyborem składu.</td></tr>
+      <tr><td class="m tnum">5</td><td>Zmiana odstępu sygnet–napis lub światła międzyliterowego</td><td>Metryka układu jest wartością wiążącą (rozdz. 3.2).</td></tr>
+      <tr><td class="m tnum">6</td><td>Usunięcie ramy powyżej 20 px; dodanie ramy do wariantu uproszczonego</td><td>Rama jest elementem konstytutywnym powyżej progu i szumem poniżej.</td></tr>
+      <tr><td class="m tnum">7</td><td>Zmiana promienia kafla lub grubości ramy</td><td>Obie wartości są wspólne dla rodziny.</td></tr>
+      <tr><td class="m tnum">8</td><td>Sam inicjał <code>L</code> jako znak powyżej 20 px</td><td>Powyżej progu znakiem są trzy litery; inicjał sam nie identyfikuje marki.</td></tr>
+      <tr><td class="m tnum">9</td><td>Zapis nazwy inny niż <code>Danaco LEX</code></td><td>Formy odrzucone: DanacoLex, Danaco Lex, danaco lex.</td></tr>
+      <tr><td class="m tnum">10</td><td>Treść w polu ochronnym</td><td>Pole ochronne jest wymiarem znaku, nie zaleceniem kompozycyjnym.</td></tr>
+      <tr><td class="m tnum">11</td><td>Złoto marki <code>#AE8A38</code> na podłożu jasnym</td><td>Kontrast na kremie wynosi 2,86 : 1 — poniżej progu 3 : 1. Na jasnym obowiązuje złoto ciemne.</td></tr>
+      <tr><td class="m tnum">12</td><td>Zestawianie znaków rodziny bez pól ochronnych i wspólnej osi optycznej</td><td>Znaki mają różną długość napisu; wyrównanie geometryczne daje wrażenie przesunięcia.</td></tr>
+    </table></div>
+  </figure>
+</section>
+
+<section class="rozdzial" id="r12">
+  <p class="eyebrow">Rozdział 12</p>
+  <h2>Lista kontrolna przed oddaniem projektu</h2>
+  <p class="lead">Lista jest protokołem odbioru. Projekt, w którym choć jeden punkt nie przechodzi, wraca do poprawy
+    bez dyskusji merytorycznej.</p>
+  <ol class="kontrolna">
+    <li>Konfiguracja wybrana według drzewa doboru z rozdziału 3.4.</li>
+    <li>Plik pochodzi z katalogu <code>znak/</code>, nie z przerysowania ani z odtworzenia z obrazu rastrowego.</li>
+    <li>Rozmiar nie mniejszy niż w tablicy 4.2.</li>
+    <li>Pole ochronne <b>a</b> zachowane ze wszystkich stron, łącznie z krawędzią formatu i krawędzią fotografii.</li>
+    <li>Para tło/znak z tablicy 5.3 albo o kontraście zmierzonym nie mniejszym niż 3 : 1.</li>
+    <li>Wariant barwny dobrany do tła: na ciemnym złoto marki, na jasnym złoto ciemne.</li>
+    <li>Żadne z dwunastu naruszeń z rozdziału 11 nie występuje.</li>
+    <li>Kroje w rolach z rozdziału 7.1; dane prawne złożone krojem o stałej szerokości.</li>
+    <li>Barwy stanu prawnego użyte wyłącznie do informacji o obowiązywaniu.</li>
+    <li>Motyw graficzny wygenerowany z parametrów z tablicy 8.2, nie narysowany ręcznie.</li>
+    <li>Materiały do druku: barwy wg wzorców z tablicy 6.1, uszlachetnienia zgodne z regułą 6.2.</li>
+    <li>Znak nie występuje obok znaku marki siostrzanej bez pól ochronnych obu i wspólnej osi optycznej.</li>
+  </ol>
+</section>
+</div><!-- /korpus -->
+
+<footer class="stopka">
+  <h4>Rozstrzyganie rozbieżności</h4>
+  <p style="max-width:70ch;color:var(--light2)">Ta księga rozwija dokument nadrzędny <code style="color:#F0DCA8">znak/KSIEGA-ZNAKU.md</code>.
+    W razie rozbieżności co do wymiaru, barwy lub metryki rozstrzyga dokument nadrzędny; ta księga rozstrzyga
+    w sprawach, których dokument nadrzędny nie obejmuje: materiał druku, okaz kroju, motyw graficzny,
+    ikonografia, kierunek obrazu i ton głosu.</p>
+  <p style="margin:14px 0 0;font-family:var(--mono);font-size:11.5px;color:var(--light3)">DL-KM-01 · wersja 2.0.0 · 2026-09-03 · tokeny design/system/zrodlo/tokeny.json</p>
+</footer>
+</div><!-- /ksiega -->
+
+<script>
+(function(){
+  "use strict";
+  function gilosz(cv,o){
+    if(!cv) return;
+    var dpr=Math.min(window.devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;
+    if(!w||!h) return;
+    cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+    var g=cv.getContext("2d");if(!g) return;
+    g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+    var cx=w*.5,cy=h*.5,R=Math.max(w,h)*(o.skala||.55);
+    g.lineWidth=.6;
+    for(var i=0;i<o.warstwy;i++){
+      var t=i/o.warstwy,r=R*(1-t*.55);
+      g.strokeStyle=o.barwa.replace("ALPHA",(0.10+0.22*(1-t)).toFixed(3));
+      g.beginPath();
+      for(var a=0;a<=Math.PI*2+0.01;a+=0.012){
+        var m=r*(1+o.mimosrod*Math.cos(o.ramiona*a+t*Math.PI*2));
+        var x=cx+m*Math.cos(a+t*0.22),y=cy+m*Math.sin(a+t*0.22)*.55;
+        if(a===0)g.moveTo(x,y);else g.lineTo(x,y);
+      }
+      g.closePath();g.stroke();
+    }
+  }
+  function rysuj(){
+    gilosz(document.getElementById("km-gilosz"),
+      {barwa:"rgba(174,138,56,ALPHA)",ramiona:7,mimosrod:.30,warstwy:30,skala:.58});
+  }
+  rysuj();
+  var t;window.addEventListener("resize",function(){clearTimeout(t);t=setTimeout(rysuj,180);});
+})();
+</script>
+</body>
+</html>
