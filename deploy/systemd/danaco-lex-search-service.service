@@ -5,10 +5,10 @@ After=network.target
 
 [Service]
 Type=simple
-User=danaco-lex-search-agent
+User=danaco-lex-agent
 Group=danaco-projekty
-# Dawna nakładka mcp-group.conf: grupa właściciela /etc/danaco/secrets/danaco-lex-pl/mcp-lex-site.json (root:danaco-lex-search-agent 0640).
-SupplementaryGroups=danaco-lex-search-agent
+# Dawna nakładka mcp-group.conf: grupa właściciela /etc/danaco/secrets/danaco-lex-pl/mcp-lex-site.json (root:danaco-lex-agent 0640).
+SupplementaryGroups=danaco-lex-agent
 WorkingDirectory=@PROJECT_DIR@/environments/@STAGE@/current/services/lex-pl/search-service
 EnvironmentFile=/etc/danaco/secrets/danaco-lex-pl/lex-search-service.env
 ExecStart=/usr/bin/python3 -u @PROJECT_DIR@/environments/@STAGE@/current/services/lex-pl/search-service/serwer.py
