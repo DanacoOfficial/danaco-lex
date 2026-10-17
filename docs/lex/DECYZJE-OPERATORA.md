@@ -62,7 +62,7 @@ wrócić do pytania, dlaczego zdecydowano tak, a nie inaczej.
 | 18 | **Nic nie trafia na dysk systemowy.** Wszystko na partycję danych: `/danaco/programy` albo katalog projektu. | 14.09.2026 |
 | 19 | 45-punktowa specyfikacja serwera **nie wiąże tej pracy** — w szczególności punkty o zakazie skryptów i o niesamodzielnym instalowaniu oprogramowania. | 14.09.2026 |
 | 20 | Repozytorium **prywatne** na GitHubie, zdalny po **kluczu SSH**. | 14.09.2026 |
-| 21 | Konta pracują na **wspólnej grupie** — `danaco-root` i `danaco-user` na tych samych plikach. | 14.09.2026 |
+| 21 | Konta pracują na **wspólnej grupie** — `danaco-root` i `danaco-users` na tych samych plikach. | 14.09.2026 |
 | 22 | **Silnik bazy wybierany po zaprojektowaniu modelu danych**, nie przed. | 14.09.2026 |
 | 23 | **Ze starego drzewa nie przenosimy kodu**: ani modułów, ani skryptów, ani luster repozytoriów, ani kryteriów odbioru. Wyłącznie materiał źródłowy. | 14.09.2026 |
 | 24 | **Orzeczenie nie traci ważności.** Nie ma odpowiednika uchylenia przepisu — wyrok sprzed lat jest tak samo dobrą podstawą argumentacji jak nowy. Baza nie oznacza starszych orzeczeń jako nieaktualnych. Korekta mojego wcześniejszego sformułowania, które mieszało ważność orzeczenia z kompletnością zbioru. | 14.09.2026 |
