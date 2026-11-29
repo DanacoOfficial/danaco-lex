@@ -5,6 +5,8 @@
 </picture>
 </p>
 
+> **About.** Danaco LEX: Polish law database — versioned legal acts, case law and commentaries as a RAG search engine. Part of [Danaco Official](https://github.com/DanacoOfficial), owned by Danaco Holding Group sp. z o.o. The documentation below is written in Polish.
+
 # DanacoLex
 
 Baza prawa polskiego: akty prawne z pełnym wersjonowaniem, orzecznictwo z podziałem na sądy
