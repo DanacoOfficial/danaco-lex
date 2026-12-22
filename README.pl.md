@@ -1,48 +1,54 @@
+<p align="right"><a href="README.md">English</a> · <b>Polski</b></p>
+
+<img src="gallery/showcase/hero.pl.webp" alt="Danaco LEX: nie musisz umieć szukać, napisz, czego potrzebujesz. Dwa ekrany serwisu na telefonie" width="100%">
+
 <p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner.png" alt="Danaco LEX" width="100%">
-</picture>
+  <a href="docs/features.pl.md"><b>Funkcje</b></a> ·
+  <a href="docs/security.pl.md"><b>Bezpieczeństwo</b></a> ·
+  <a href="https://github.com/DanacoOfficial/danaco-lex/discussions"><b>Dyskusje</b></a>
 </p>
 
-# Danaco LEX
+Danaco LEX to baza polskiego prawa z wyszukiwarką, która rozumie zwykłe pytania. Odpowiada krótkimi zdaniami, a przy każdym podaje przepis albo wyrok.
 
-Baza prawa polskiego: wersjonowane akty prawne, orzecznictwo i komentarze z wyszukiwaniem znaczeniowym.
+## Pytanie zwykłymi słowami
 
-[English](README.md)
+<img src="gallery/motion/answer.pl.webp" alt="Pytanie o wypowiedzenie umowy o pracę i kolejne zdania odpowiedzi ze źródłami" width="100%">
 
-## Dla kogo
+## Widzisz, co sprawdzono
 
-Prawnicy, produkty legal-tech i asystenci AI, którzy potrzebują rzetelnego dostępu do prawa polskiego.
+<img src="gallery/showcase/sources.pl.webp" alt="Lista czterech zapytań z liczbą trafień oraz karty przepisów i orzeczeń" width="100%">
 
-## Najważniejsze funkcje
+## Pełne brzmienie, nie streszczenie
 
-- Akty prawne z pełną historią wersji i tekstami jednolitymi
-- Orzecznictwo uporządkowane według sądów i gałęzi prawa
-- Komentarze i linie orzecznicze
-- Wyszukiwanie znaczeniowe i pełnotekstowe, także dla asystentów AI (MCP)
-- API dla produktów Danaco, takich jak e-kancelaria.app
+<img src="gallery/showcase/provision.pl.webp" alt="Art. 415 Kodeksu cywilnego w pełnym brzmieniu, obowiązujący od 1965-01-01" width="100%">
 
-## Stan
+## Co obejmuje
 
-Baza jest odbudowywana z biblioteki źródeł; wyniki nie są jeszcze miarodajne. Korpus nie jest publikowany.
+| | |
+|---|---|
+| **Przepisy** | Akty prawne z historią wersji i stanem obowiązywania. |
+| **Orzecznictwo** | Sądy powszechne i administracyjne, Sąd Najwyższy, Trybunał Konstytucyjny, Krajowa Izba Odwoławcza. |
+| **Komentarze i linie** | Komentarze do przepisów i linie orzecznicze. |
+| **Klauzule niedozwolone** | Postanowienia z rejestru UOKiK. |
+| **Dostęp dla AI** | API i Model Context Protocol dla produktów prawnych. |
 
-## Dokumentacja
+[Wszystkie funkcje](docs/features.pl.md)
 
-- [Opis produktu](docs/product.pl.md)
-- [Przegląd architektury](docs/architecture.pl.md)
+## Warto wiedzieć
 
-## Dostępność
-
-Usługa prowadzona przez Danaco Holding Group. Kod źródłowy i dane nie są publikowane.
-Strona: https://www.danaco-group.pl
+- Baza jest budowana od nowa. Do końca prac jej wyniki nie są miarodajne, a serwis nie jest publicznie dostępny.
+- Odpowiedź na grafikach pochodzi z testu wyszukiwarki z 4 września 2026 r., sprzed przebudowy. Pokazujemy jej fragment.
+- LEX podaje źródła i nie udziela porad prawnych. Przed użyciem w piśmie sprawdź brzmienie w publikatorze.
+- Brak trafienia nie oznacza, że orzeczenia nie ma.
 
 ## Kontakt
 
-Pytania, prezentacje, licencje i zakup projektu: support@danaco-group.pl.
-Publiczne pytania i pomysły: [Dyskusje](https://github.com/DanacoOfficial/danaco-lex/discussions).
-Bezpieczeństwo: [SECURITY.md](SECURITY.md).
+| | |
+|---|---|
+| **Pokazy, licencje, dostęp do API** | [support@danaco-group.pl](mailto:support@danaco-group.pl) |
+| **Pytania i pomysły** | [Dyskusje](https://github.com/DanacoOfficial/danaco-lex/discussions) |
+| **Zgłoszenia bezpieczeństwa** | [Polityka bezpieczeństwa](SECURITY.md) |
 
 ## Licencja
 
-Copyright (c) 2026 Danaco Holding Group Sp. z o.o. Wszelkie prawa zastrzeżone. Zob. [LICENSE](LICENSE).
+Copyright © 2026 Danaco Holding Group Sp. z o.o. Wszelkie prawa zastrzeżone. Kod źródłowy i baza są prywatne. Zobacz [LICENSE](LICENSE).

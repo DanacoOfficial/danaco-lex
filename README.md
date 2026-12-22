@@ -1,48 +1,55 @@
+<p align="right"><b>English</b> · <a href="README.pl.md">Polski</a></p>
+
+<img src="gallery/showcase/hero.webp" alt="Danaco LEX: you don't have to know how to search, just write what you need. Two phone screens of the service" width="100%">
+
 <p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner.png" alt="Danaco LEX" width="100%">
-</picture>
+  <a href="docs/features.md"><b>Features</b></a> ·
+  <a href="docs/security.md"><b>Security</b></a> ·
+  <a href="https://github.com/DanacoOfficial/danaco-lex/discussions"><b>Discussions</b></a>
 </p>
 
-# Danaco LEX
+Danaco LEX is a database of Polish law with a search engine that understands plain questions. It answers in short sentences and names a provision or ruling beside each one.
 
-A database of Polish law: versioned legal acts, case law and commentaries, searchable by meaning.
+## A question in plain words
 
-[Polski](README.pl.md)
+<img src="gallery/motion/answer.webp" alt="A question about terminating an employment contract, answered sentence by sentence with sources" width="100%">
 
-## Who it is for
+## See what was checked
 
-Lawyers, legal-tech products and AI assistants that need reliable access to Polish law.
+<img src="gallery/showcase/sources.webp" alt="Four queries with hit counts, followed by cards of provisions and rulings" width="100%">
 
-## Key features
+## The full text, not a summary
 
-- Legal acts with full version history and consolidated texts
-- Case law organised by court and branch of law
-- Commentaries and case-law lines
-- Semantic and full-text search, also for AI assistants (MCP)
-- API for Danaco products such as e-kancelaria.app
+<img src="gallery/showcase/provision.webp" alt="Article 415 of the Polish Civil Code in full, in force since 1965-01-01" width="100%">
 
-## Status
+## What it covers
 
-The database is being rebuilt from its source library; results are not yet authoritative. The corpus is not published.
+| | |
+|---|---|
+| **Provisions** | Legal acts with version history and validity status. |
+| **Case law** | Common and administrative courts, the Supreme Court, the Constitutional Tribunal, the National Appeals Chamber. |
+| **Commentary** | Commentary on provisions and established lines of case law. |
+| **Unfair terms** | Contract terms from the Polish consumer authority's register. |
+| **Access for AI** | An API and the Model Context Protocol for legal products. |
 
-## Documentation
+[All features](docs/features.md)
 
-- [Product description](docs/product.md)
-- [Architecture overview](docs/architecture.md)
+## Good to know
 
-## Availability
-
-Hosted service operated by Danaco Holding Group. Source code and data are not published.
-Website: https://www.danaco-group.pl
+- The database is being rebuilt. Until that work ends its results are not authoritative and the service is not publicly available.
+- The answer in the graphics comes from a search test on 4 September 2026, before the rebuild. An excerpt is shown.
+- LEX provides sources, not legal advice. Check the official journal before citing a text in a filing.
+- No match does not mean that a ruling does not exist.
+- The service is in Polish.
 
 ## Contact
 
-Questions, demonstrations, licences and purchase of the project: support@danaco-group.pl.
-Public questions and ideas: [Discussions](https://github.com/DanacoOfficial/danaco-lex/discussions).
-Security: see [SECURITY.md](SECURITY.md).
+| | |
+|---|---|
+| **Demos, licences, API access** | [support@danaco-group.pl](mailto:support@danaco-group.pl) |
+| **Questions and ideas** | [Discussions](https://github.com/DanacoOfficial/danaco-lex/discussions) |
+| **Security reports** | [Security policy](SECURITY.md) |
 
 ## License
 
-Copyright (c) 2026 Danaco Holding Group Sp. z o.o. All rights reserved. See [LICENSE](LICENSE).
+Copyright © 2026 Danaco Holding Group Sp. z o.o. All rights reserved. The source code and database are private. See [LICENSE](LICENSE).
